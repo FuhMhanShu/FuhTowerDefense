@@ -26,9 +26,6 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                 if (!found) {
                     state = registry.create();
                     registry.emplace<Waves>(state, Waves{});
-                    // Startturm auf Bauplatz 2, bis man in M1.6 selbst baut.
-                    const auto tower = registry.create();
-                    registry.emplace<runtime::Attacker>(tower, runtime::Attacker{"tower-slot-2", 14.f, 1.f, 1.f, 0.f});
                 }
                 Waves waves = *registry.get<Waves>(state);
                 waves.time += step.seconds;
@@ -56,6 +53,8 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     registry.destroy(entity);
                     const auto despawn = registry.create();
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
+                    const auto reward = registry.create();
+                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", 10.0});
                     ++waves.defeated;
                 }
 

@@ -18,9 +18,11 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::waveSystem(4.0)); // alle 4 s ein Zombie
     module.systems.push_back(towerdefense::slotSystem());
     module.readout = [](const entity::Registry& registry) {
-        return std::vector<std::string>{"Spielmodul M1", towerdefense::selectionText(registry),
-                                        towerdefense::arrivedText(registry),
-                                        towerdefense::defeatedText(registry)};
+        // Höchstens acht Zeilen über alle Module.
+        std::vector<std::string> lines = towerdefense::selectionText(registry);
+        lines.push_back(towerdefense::arrivedText(registry));
+        lines.push_back(towerdefense::defeatedText(registry));
+        return lines;
     };
     std::string error;
     if (!catalog.add(std::move(module), error)) {
