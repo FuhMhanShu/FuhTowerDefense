@@ -1,5 +1,6 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
+#include "loot.hpp"
 #include "slots.hpp"
 #include "waves.hpp"
 
@@ -16,12 +17,14 @@ int main(int argc, char** argv) {
     project::NativeModule module;
     module.id = "native.tower-defense";
     module.systems.push_back(towerdefense::waveSystem(4.0)); // alle 4 s ein Zombie
+    module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(towerdefense::slotSystem());
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines = towerdefense::selectionText(registry);
         lines.push_back(towerdefense::arrivedText(registry));
         lines.push_back(towerdefense::defeatedText(registry));
+        for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
         return lines;
     };
     std::string error;
