@@ -1,8 +1,28 @@
 # Roadmap – FuhTowerDefense
 
-Engine-Aufgaben werden **nicht** hier geführt, sondern in der
-[Engine-Roadmap (TD-01–TD-08)](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/roadmap.md).
-Hier steht nur, was das Spiel braucht. Stand: 22.12.2026.
+Stand: 22.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
+[Engine-Anforderungen](engine-anforderungen.md) (IDs `GE-`, `GL-`, `CO-`).
+
+Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
+
+## Überblick
+
+| Meilenstein | Ergebnis | Größe | Braucht vor allem |
+| --- | --- | --- | --- |
+| M0 ✅ | Gerüst: Projekt, Level Adorf, Prefabs | – | – |
+| **M1** | Mini-Level komplett spielbar (3 Tage) | L | TD-01 bis TD-06 |
+| M2 | Dieses Level auf Top-Niveau | XL | TD-07, TD-08, GL Grafik |
+| M3 | Aufbaustrategie: Adorf abriegeln | L | TD-04 Ausbaustufe |
+| M4 | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
+| M5 | Looten im Action-RPG-Stil, Superwaffe, Kampagnen-Spielstand | L | Engine M8, M9 |
+| M6 | **Demo:** Prolog + Mittelalter als exportiertes Spiel | L | Engine M10 |
+| M7 | Akt I: Antike | L | GL Epoche |
+| M8 | Akt III: Zukunft | XL | GL neue Epoche |
+| M9 | Finale in der Jetztzeit, Dämonen | L | GL Dämonen |
+| M10 | Release 1.0 | L | Engine M10 |
+| Optional | Browser-Version, Gamepad | L | W0–W4 |
+
+M3, M4 und M5 bauen auf M2 auf, ihre Reihenfolge kann nach Spieltests getauscht werden.
 
 ## M0 · Gerüst ✅
 
@@ -10,32 +30,102 @@ Hier steht nur, was das Spiel braucht. Stand: 22.12.2026.
 
 ## M1 · Mini-Level komplett spielbar (aktuell)
 
-Ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Tage: looten, bauen, nachts je eine Welle.
-Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
+Mittelalter-Adorf: ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Tage looten, bauen, nachts je
+eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
-| Aufgabe | Engine-Paket | Abnahme |
-| --- | --- | --- |
-| Spiel als natives Modul | TD-01 (A, B.1 vorhanden) | Eigener Host lädt Adorf und führt feste Ticks aus |
-| Zombies spawnen und entfernen | TD-02 | Nach Neustart keine Reste, Projektdateien unverändert |
-| Kamera und Bauplatz-Auswahl | TD-03 | Bauplatz per Maus wählbar, ohne Spielfigur |
-| Pfad zur Basis | TD-04 | Zombie erreicht die Basis, Leben sinkt um 1 |
-| Turmangriff | TD-05 | Headless-Test: Turm besiegt Zombie, Gold steigt |
-| Bauen und UI | TD-06 | Gold wird nur bei gültigem Bau abgezogen |
-| Looten am Tag | – (Spiel) | 3 Kisten geben Holz/Stein, nur tagsüber neu gefüllt |
-| Tag → Dämmerung → Nacht | – (Spiel) | Welle startet erst ab der Dämmerung, auch per „Nacht jetzt starten“ |
-| 3 Nächte, Sieg, Niederlage | – (Spiel) | Beide Spielausgänge per Test erreichbar |
+| Schritt | Aufgabe | Anforderung | Abnahme |
+| --- | --- | --- | --- |
+| 1.1 | Spiel als natives Modul, eigener Host, Engine-Commit festgepinnt | TD-01 (A, B.1 vorhanden) | Host lädt Adorf, CI baut ihn |
+| 1.2 | Zombies spawnen und entfernen | TD-02 | Nach Neustart keine Reste |
+| 1.3 | Kamera und Bauplatz-Auswahl | TD-03 | Bauplatz per Maus wählbar |
+| 1.4 | Pfad zur Basis | TD-04 | Zombie erreicht die Basis, Leben sinkt |
+| 1.5 | Turmangriff | TD-05 | Headless-Test: Turm besiegt Zombie |
+| 1.6 | Bauen und UI | TD-06 | Gold nur bei gültigem Bau abgezogen |
+| 1.7 | Looten am Tag (3 Kisten) | Spiel | Nur tagsüber neu gefüllt |
+| 1.8 | Tag → Dämmerung → Nacht, „Nacht jetzt starten“ | Spiel, GE-02 | Welle erst ab Dämmerung |
+| 1.9 | 3 Nächte, Sieg, Niederlage | Spiel | Beide Ausgänge per Test |
+
+**Tor zu M2:** Fünf Testspieler ohne Erklärung; macht der Wechsel aus Looten und Verteidigen Spaß?
 
 ## M2 · Dieses Level auf Top-Niveau
 
-| Aufgabe | Engine-Paket | Abnahme |
+| Schritt | Aufgabe | Anforderung | Abnahme |
+| --- | --- | --- | --- |
+| 2.1 | Grafikstil entscheiden (Comic oder realistischer) | – | ADR mit Testbild aus der Engine |
+| 2.2 | Echte Adorf-OSM-Daten, Maßstab festlegen | [ADR-005](adr/005-kartenmassstab.md) | Gebäude und Straßen passen zum Gelände |
+| 2.3 | Straßen, Brücken, Licht verbessern | GL-01, GL-02 | Vorher/Nachher-Bilder aus dem Spiel |
+| 2.4 | Modelle für Zombie, Turm, Basis; Laufanimation | GL-03, GE-03 | Keine Platzhalter mehr |
+| 2.5 | Dämmerung und Nacht sichtbar, Wetter | GE-02 | Licht wechselt fließend |
+| 2.6 | Treffer-Effekte und Sound | TD-07 | Jeder Treffer sichtbar und hörbar |
+| 2.7 | Performance mit vielen Gegnern | TD-08, GE-03, GL-04 | Messwerte Pi 5, Ziel 30 FPS bei 720p |
+
+## M3 · Aufbaustrategie
+
+Konzept: [Aufbau](concepts/aufbau.md).
+
+| Schritt | Aufgabe | Anforderung | Abnahme |
+| --- | --- | --- | --- |
+| 3.1 | Feste Bauabschnitte, Zaun, Palisade, Steinmauer | TD-06 | Bau kostet Material, bleibt bis zum nächsten Tag |
+| 3.2 | Wege neu berechnen bei Hindernissen | GE-04 | Zombies nehmen die Lücke |
+| 3.3 | Mauern angreifen, beschädigen, reparieren | TD-05, GE-05 | Ohne freien Weg fällt der schwächste Abschnitt |
+| 3.4 | Tore, Gräben, Flüsse als Sperre | GE-04 | Kein Zombie läuft durch Wasser oder Mauer |
+
+## M4 · Kampftiefe
+
+- Gegner: Runner, Tank, Werfer, Boss ([Gegner](concepts/gegner.md))
+- Türme: Katapult, Frost, Magie mit Ausbaustufen ([Türme](concepts/tuerme-skills.md))
+- [Physik-Fallen](concepts/physik-fallen.md) und Skillbaum
+- Balancing-Werte in Datendateien, automatischer Test spielt Nächte headless durch
+
+**Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level.
+
+## M5 · Looten, Superwaffe, Spielstand
+
+| Schritt | Aufgabe | Anforderung |
 | --- | --- | --- |
-| Echte Adorf-OSM-Daten, Maßstab festlegen | – | Gebäude und Straßen passen zum Gelände ([ADR-005](adr/005-kartenmassstab.md)) |
-| Modelle für Zombie, Turm, Basis | – | Keine Platzhalter (Kapsel, Kiste) mehr |
-| Treffer-Effekte und Sound | TD-07 | Jeder Treffer ist sichtbar und hörbar |
-| Performance | TD-08 | Messwerte für Pi 5 dokumentiert, Ziel 30 FPS bei 720p |
+| 5.1 | Spielfigur am Tag, einfacher Nahkampf | TD-03, GE-06 |
+| 5.2 | Inventar und Ausrüstung | GE-07 |
+| 5.3 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 |
+| 5.4 | Speichern über mehrere Tage inklusive Modulzustand | GE-01 |
 
-## Backlog (erst nach M2)
+**Abnahme:** Spielstand laden ergibt dieselbe Nacht; die Glocke ist in einem Durchlauf erreichbar.
 
-Aufbaustrategie (Sperren, Tore, Gräben; braucht TD-04 mit Hindernissen und TD-06),
-Weitere Gegner und Türme, Superwaffen je Epoche, Finale in der Jetztzeit, Skillbaum, Physik-Fallen, Wetter, Action-RPG-Ausbau des Lootens (Inventar, Ausrüstung; Engine M8), Comic-Look als Option,
-weitere Vogtland-Orte, Zeitreise, Speichern/Export, WebGL, Release.
+## M6 · Demo (Prolog + Mittelalter)
+
+- Prolog in der Jetztzeit: Schwarmbeben, Spuren finden, Zeitsprung
+- Hauptmenü, Einstellungen, Zwischensequenzen als Bildtafeln (GE-08)
+- Export als fertiges Spiel für Windows und Linux (GE-09)
+
+**Abnahme:** Fremde Person installiert und spielt durch, ohne Hilfe. Erst danach weitere Epochen.
+
+## M7 · Antike (Akt I)
+
+Germanische Siedlung am selben Ort, eigene Gegner und Türme, Streitwagen, Donnerstein.
+Braucht GL-05. **Abnahme:** Neuer Akt entsteht ohne Änderung an der Spiellogik aus M1–M5.
+
+## M8 · Zukunft (Akt III)
+
+Laser, Drohnen, Riss-Kollapsor. Die Epoche `future` gibt es noch nicht (GL-06).
+
+## M9 · Finale in der Jetztzeit
+
+Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen, Boss mit Phasen (GL-07).
+
+## M10 · Release 1.0
+
+Balancing, Tutorial im Spiel, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
+(GE-10), Lizenzen prüfen, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
+
+## Optional
+
+Browser-Version (Engine-Stufen W0–W4), Gamepad (CO-01), weitere Vogtland-Orte.
+
+## Risiken
+
+| Risiko | Folge | Gegenmaßnahme |
+| --- | --- | --- |
+| Viele animierte Zombies auf Pi 5 (heute höchstens 16 Menschen) | Keine Horde | Früh in M1 eine Lastszene messen (GE-03) |
+| Engine und Spiel ändern sich gleichzeitig | Spiel bricht | Commit festpinnen, Update als eigener PR |
+| Vier Epochen sind sehr viel Inhalt | Kein fertiges Spiel | Demo (M6) zuerst, danach neu entscheiden |
+| Mauern und Wegfindung | Zombies bleiben hängen | Feste Bauabschnitte, Headless-Tests je Kombination |
+| Grafikstil spät entschieden | Modelle doppelt | Entscheidung in 2.1 vor allen Modellen |

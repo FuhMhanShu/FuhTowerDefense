@@ -19,7 +19,7 @@ Dazu Tore und Gräben. Flüsse und Hänge aus den Geo-Daten dienen als natürlic
   schwächsten Abschnitt an. Schäden werden am nächsten Tag repariert.
 - **Feste Bauabschnitte:** Jede Ortschaft hat vorgegebene Abschnitte, die man ausbaut.
   Freies Ziehen von Mauern kommt höchstens später.
-- **Nicht in M1:** Die Aufbaustrategie bleibt im Backlog. Sie braucht TD-06 (Platzierung) und
+- **Nicht in M1:** Die Aufbaustrategie ist [Meilenstein M3](../roadmap.md). Sie braucht TD-06 (Platzierung) und
   die spätere TD-04-Stufe (Pfade bei neuen Hindernissen).
 
 ![Belagerungsplan](../images/vision/konzept-bau-plan.png)
