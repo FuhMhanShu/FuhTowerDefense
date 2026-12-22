@@ -1,17 +1,14 @@
 # Wellen-System
 
-Wellen werden über `game.json` Regeln + Timer gesteuert.
+> Status: **geplant**, noch nicht umgesetzt.
 
-## Ablauf
 
-1. `wave_timer` läuft ab → Ereignis `timer`
-2. Regel erhöht `game.wave` um 1
-3. Spawn-Regeln für die neue Welle feuern
+1. `wave_timer` läuft ab
+2. `game.wave` steigt um 1
+3. Zombies der Welle spawnen
 4. Nächster Timer startet
 
-## Variablen
+`wave_timer` gibt es in `game.json` noch nicht. Ob Wellen über Regeln oder im nativen Modul
+laufen, wird in M1 entschieden; das Spawnen braucht TD-02.
 
-- `game.wave` – aktuelle Wellennummer
-- `game.gold` – Gold für Türme
-- `game.lives` – Leben der Basis
-- `game.skillpoints` – für Upgrades
+Variablen: `game.wave`, `game.gold`, `game.lives`, `game.skillpoints`.

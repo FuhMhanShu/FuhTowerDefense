@@ -1,6 +1,6 @@
-# Tutorial 8: Eigenen Vogtland-Ort importieren
+# Tutorial 4: Eigenen Vogtland-Ort importieren
 
-Über `geo_import` oder die geo_prep-Tools:
+Mit den geo_prep-Tools aus FuhGlGraphics (braucht Internet):
 
 ```sh
 python3 FuhGlGraphics/tools/geo_prep/geocode.py --query "Reichenbach, Vogtland, Germany"
@@ -10,6 +10,4 @@ python3 FuhGlGraphics/tools/geo_prep/fetch_osm.py --heightmap assets/geo/reichen
 
 Dann in `project.json` als Assets registrieren und ein Level mit `"kind": "geo"` anlegen.
 
-## Nächster Schritt
-
-[Tutorial 9: Zeitreise-Level](09-zeitreise.md)
+Koordinaten für `--bbox` liefert der erste Befehl.
