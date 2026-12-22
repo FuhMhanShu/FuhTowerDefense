@@ -3,7 +3,7 @@
 > Status: **geplant**, noch nicht umgesetzt.
 
 
-Alle folgen einem festen Wegpunkt-Pfad zur Basis. Nachts sind sie stärker.
+Alle folgen einem festen Wegpunkt-Pfad zur Basis. Sie kommen ab der Dämmerung; jede Nacht wird härter.
 
 | Typ | Tempo | Verhalten | Prefab |
 | --- | --- | --- | --- |

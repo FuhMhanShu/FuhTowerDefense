@@ -10,7 +10,8 @@ Hier steht nur, was das Spiel braucht. Stand: 22.12.2026.
 
 ## M1 · Mini-Level komplett spielbar (aktuell)
 
-Ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Wellen.
+Ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Tage: looten, bauen, nachts je eine Welle.
+Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
 | Aufgabe | Engine-Paket | Abnahme |
 | --- | --- | --- |
@@ -20,7 +21,9 @@ Ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Wellen.
 | Pfad zur Basis | TD-04 | Zombie erreicht die Basis, Leben sinkt um 1 |
 | Turmangriff | TD-05 | Headless-Test: Turm besiegt Zombie, Gold steigt |
 | Bauen und UI | TD-06 | Gold wird nur bei gültigem Bau abgezogen |
-| 3 Wellen, Sieg, Niederlage | – (Spiel) | Beide Spielausgänge per Test erreichbar |
+| Looten am Tag | – (Spiel) | 3 Kisten geben Holz/Stein, nur tagsüber neu gefüllt |
+| Tag → Dämmerung → Nacht | – (Spiel) | Welle startet erst ab der Dämmerung, auch per „Nacht jetzt starten“ |
+| 3 Nächte, Sieg, Niederlage | – (Spiel) | Beide Spielausgänge per Test erreichbar |
 
 ## M2 · Dieses Level auf Top-Niveau
 
@@ -33,5 +36,5 @@ Ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Wellen.
 
 ## Backlog (erst nach M2)
 
-Weitere Gegner und Türme, Skillbaum, Physik-Fallen, Tag-Nacht, Comic-Look als Option,
+Weitere Gegner und Türme, Skillbaum, Physik-Fallen, Wetter, Action-RPG-Ausbau des Lootens (Inventar, Ausrüstung; Engine M8), Comic-Look als Option,
 weitere Vogtland-Orte, Zeitreise, Speichern/Export, WebGL, Release.
