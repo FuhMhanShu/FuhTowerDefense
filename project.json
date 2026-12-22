@@ -6,7 +6,7 @@
   "startLevel": "levels/adorf.json",
   "levels": [],
   "game": "game.json",
-  "modules": [],
+  "modules": ["native.tower-defense"],
   "assets": [
     {
       "id": "spawn_point",

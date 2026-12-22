@@ -13,5 +13,5 @@ Der feste Engine-Commit steht in `engine.commit` (Start: `ba8d6a7`). Updates kom
 
 ## Konsequenzen
 
-- CI baut genau diesen Commit (`tools/build_engine.sh`).
+- CI baut genau diesen Commit (`tools/build.sh`).
 - Neue TD-Funktionen erst nach Anheben des Commits.

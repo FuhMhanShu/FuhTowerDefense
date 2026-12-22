@@ -28,21 +28,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil
 
-      - name: Festgepinnte Engine bauen
-        run: TARGETS=fuhgame_player tools/build_engine.sh "$RUNNER_TEMP/FuhGameEngine" -DFUHGL_LINUX_BACKEND=EGL
+      - name: Spiel mit festgepinnter Engine bauen
+        run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
-      - name: Level laden und Bild rendern
+      - name: Level in hoher und Standard-Qualität laden
         env:
           FUHGL_BACKEND: surfaceless
           EGL_PLATFORM: surfaceless
           LIBGL_ALWAYS_SOFTWARE: "1"
-          MESA_GL_VERSION_OVERRIDE: 3.1FC
-          MESA_GLSL_VERSION_OVERRIDE: "140"
         run: |
           set -o pipefail
-          timeout 60 "$RUNNER_TEMP/FuhGameEngine/build/fuhgame_player" . --once --screenshot smoke.ppm 2>&1 | tee smoke.log
+          timeout 200 build/fuh_tower_defense . --benchmark 3 --screenshot smoke.ppm 2>&1 | tee smoke.log
           grep -q "world 800 x 800" smoke.log
           grep -Eq "walkable cells [1-9]" smoke.log
+          grep -q "Benchmark high" smoke.log
+          grep -q "Native HUD: Spielmodul M1" smoke.log
+          timeout 100 build/fuh_tower_defense . --quality standard --once
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

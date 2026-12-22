@@ -1,7 +1,7 @@
 # Tutorial 2: Level Adorf erkunden
 
 ```sh
-../FuhGameEngine/build/fuhgame_editor .
+build/fuh_tower_defense . --editor
 ```
 
 Die Objekte stehen in `levels/adorf.json`. Die Welt reicht in X und Z von -400 bis 400,

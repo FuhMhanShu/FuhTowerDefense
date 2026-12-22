@@ -3,8 +3,8 @@
 Im Ordner dieses Repositorys:
 
 ```sh
-tools/build_engine.sh            # einmalig
-../FuhGameEngine/build/fuhgame_player .
+tools/build.sh                    # einmalig
+build/fuh_tower_defense .
 ```
 
 ![Level Adorf im Player](../images/tutorial/titel.png)

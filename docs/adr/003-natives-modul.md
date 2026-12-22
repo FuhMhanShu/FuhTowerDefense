@@ -1,6 +1,6 @@
 # ADR-003: Spiellogik als natives Modul
 
-**Status:** Vorgeschlagen
+**Status:** Akzeptiert
 **Datum:** 2026-12-22
 
 ## Kontext

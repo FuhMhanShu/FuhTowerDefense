@@ -2,9 +2,9 @@
 
 ## Heutiger Stand
 
-Das Repo enthält nur Projektdaten, noch keinen C++-Code. Die Spiellogik kommt in M1 als
-natives Modul ([ADR-003](adr/003-natives-modul.md)). Der Engine-Stand steht in
-`engine.commit`; ein Update ist ein eigener PR.
+`main.cpp` ist der eigene Host mit dem Modul `native.tower-defense` (noch ohne Spiellogik).
+Der Engine-Stand steht in `engine.commit`; ein Update ist ein eigener PR. Der Standard-Player
+der Engine lehnt das Projekt ab. Speichern, Laden und Export gehen mit Modulen noch nicht.
 
 ## Natives Modul
 
@@ -25,7 +25,7 @@ Einschränkung laut Engine-Doku: Speichern/Laden und Export gehen mit Modulen no
 
 ```sh
 python3 tests/check_project.py   # ohne Engine
-tools/build_engine.sh            # Player und Editor
+tools/build.sh                   # Spiel samt Engine
 ```
 
 Weitere Tests: [Plattform-Tests](tests.md).
