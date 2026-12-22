@@ -44,7 +44,7 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 | 1.3 ✅ | Kamera und Bauplatz-Auswahl | TD-03 | Bauplatz per Maus wählbar |
 | 1.4 ✅ | Pfad zur Basis | TD-04 | Zombie erreicht die Basis, Leben sinkt |
 | 1.5 ✅ | Turmangriff | TD-05 | Headless-Test: Turm besiegt Zombie |
-| 1.6 | Bauen und UI | TD-06 | Gold nur bei gültigem Bau abgezogen |
+| 1.6 ✅ | Bauen und UI | TD-06 | Gold nur bei gültigem Bau abgezogen |
 | 1.7 | Looten am Tag (3 Kisten) | Spiel | Nur tagsüber neu gefüllt |
 | 1.8 | Tag → Dämmerung → Nacht, „Nacht jetzt starten“ | Spiel, GE-02 | Welle erst ab Dämmerung |
 | 1.9 | 3 Nächte, Sieg, Niederlage | Spiel | Beide Ausgänge per Test |

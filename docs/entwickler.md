@@ -41,7 +41,7 @@ verloren. Die CI simuliert mit `--ticks 4500` und prüft, dass Leben sinken.
 WASD verschiebt die Kamera, Q/E dreht, Mausrad zoomt, Linksklick wählt einen Bauplatz
 (`slots.hpp`). Tab wechselt zur Spielfigur und zurück.
 
-## Turm (M1.5)
+## Türme bauen (M1.5, M1.6)
 
-Ein Startturm auf Bauplatz 2 (Reichweite 14 m, 1 Schaden je Sekunde). Zombies haben 6 Leben;
-ein Teil kommt noch durch.
+Erster Klick wählt einen Bauplatz, zweiter Klick baut (100 Gold). Ein Turm: 14 m Reichweite,
+1 Schaden je Sekunde. Zombies haben 6 Leben, jeder besiegte bringt 10 Gold.
