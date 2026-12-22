@@ -6,8 +6,7 @@
 ## Entscheidung
 
 Zombies folgen einem festen Wegpunkt-Pfad (Spawn → Wegpunkte → Basis),
-anstatt frei zu patrouillieren. Dafür wird das `npc.agent`-Verhalten um
-`follow_path` erweitert.
+anstatt frei zu patrouillieren. 
 
 ## Begründung
 
@@ -23,6 +22,6 @@ anstatt frei zu patrouillieren. Dafür wird das `npc.agent`-Verhalten um
 
 ## Konsequenzen
 
-- Engine-Änderung in `npc_agents.hpp/cpp` nötig
-- Neue Komponente `zombie.path` mit Wegpunkt-IDs
-- NavGrid muss den Pfad als begehbar markieren
+- Pfade kommen aus den Engine-Paketen TD-04 (Routen) und TD-02 (Spawnen), nicht aus
+  einer eigenen `npc.agent`-Erweiterung im Spiel.
+- Das Spiel definiert nur Wegpunkte und Reaktion auf die Ankunft.

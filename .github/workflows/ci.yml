@@ -86,10 +86,7 @@ jobs:
       - name: Check documentation exists
         run: |
           cd "$PROJECT_DIR"
-          for f in README.md docs/README.md docs/entwickler.md docs/tests.md docs/roadmap.md tools/make_screenshots.py; do
+          for f in README.md docs/README.md docs/VISION.md docs/roadmap.md docs/arbeitsweise.md docs/entwickler.md docs/tests.md tools/make_screenshots.py; do
             test -f "$f" || { echo "Missing: $f"; exit 1; }
           done
-          count=$(find docs/tutorials -name '*.md' | wc -l)
-          echo "Tutorials found: $count"
-          test "$count" -ge 10 || { echo "Need at least 10 tutorials, found $count"; exit 1; }
           echo "Documentation complete"

@@ -1,49 +1,36 @@
-# Entwickler-Doku – FuhTowerDefense
+# Entwickler-Doku
 
-Wie du das Spiel erweiterst und eigene Komponenten in der FuhGameEngine registrierst.
+## Heutiger Stand
 
-## Engine erweitern
+`main.cpp` startet nur `./fuhgame_player` als externen Prozess und enthält keine Spiellogik.
+Geplant ist ein natives Modul ([ADR-003](adr/003-natives-modul.md)).
 
-Da wir vollen Zugriff auf alle Repos haben (FuhGameEngine, FuhGlGraphics, FuhGLCore, bullet3),
-können wir die Engine direkt um Tower-Defense-spezifische Komponenten erweitern.
+## Natives Modul
 
-## Eigene Komponenten registrieren
+API und Beispiel stehen in der Engine, hier wird nichts dupliziert:
 
-In einer eigenen `main.cpp` (siehe `main.cpp` im Projekt):
+- [Externe native Gameplay-Module](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/native-modules.md)
+- Grafischer Host: `FuhGameEngine::fuhgame_hosts`, `fuhgame::host::runPlayer`
 
-```cpp
-#include <fuhgame/project/component_schema.hpp>
+Einschränkung laut Engine-Doku: Speichern/Laden und Export gehen mit Modulen noch nicht.
 
-project::ComponentSchemas schemas;
-project::registerGameComponents(schemas, error);
+## Wohin gehört Code?
 
-// Eigene Komponente: tower.attack
-schemas.add(
-    {"tower.attack", 1, {
-        {"range", FieldKind::Number, 10.0, 1.0, 100.0},
-        {"damage", FieldKind::Number, 5.0, 0.1, 1000.0},
-        {"fireRate", FieldKind::Number, 1.0, 0.1, 10.0}
-    }},
-    [](entity::Registry& reg, entity::Entity e, const Json& fields, std::string& err) {
-        // Komponente an Entity anhängen
-        return true;
-    },
-    error
-);
-```
-
-## Neue Zombie-Verhalten
-
-`GameNpc` in `game_components.hpp` erweitern um `follow_path` mit Wegpunkt-Liste.
+| Spiel-Repo | Engine-Repo |
+| --- | --- |
+| Wellen, Türme, Kosten, Level, Balancing, Assets | Wiederverwendbare Mechaniken (TD-02 ff.) |
 
 ## Build
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH=/path/to/FuhGameEngine/build/sdk
+# im Engine-Repo
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+cmake --install build --prefix "$PWD/build/sdk"
+
+# im Spiel-Repo
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/pfad/zu/FuhGameEngine/build/sdk
 cmake --build build --parallel 4
 ```
 
-## Tests
-
-Siehe [Plattform-Tests](tests.md).
+Tests: [Plattform-Tests](tests.md).

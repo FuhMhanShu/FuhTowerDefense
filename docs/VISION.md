@@ -3,6 +3,8 @@ successfully downloaded text file (SHA: ec15021bdca0b72e135ca94efe57b285cd507bcf
 > *„Ein Tower Defense, das an echten Orten spielt – mit Comic-Look, Tag und Nacht,
 > und einer Zeitreise durch die Epochen."*
 
+> Dieses Dokument beschreibt das **Ziel**. Den Stand zeigt die [README](../README.md#stand-heute).
+
 ## Das Kernversprechen
 
 FuhTowerDefense ist ein Tower Defense, das **nicht an Fantasie-Orten**, sondern an
@@ -38,55 +40,15 @@ Zombie-Horden auf.
 
 ### 3. Gegner: Die Untoten
 
-| Typ | Verhalten | Besonderheit |
-| --- | --- | --- |
-| **Grunt** | Langsam, steady | Standard-Zombie |
-| **Runner** | Schnell, wenig Leben | Sprintet zwischen Türmen durch |
-| **Tank** | Langsam, viel Leben | Zertrampelt Barrikaden |
-| **Zombie-Tier** | Rudel, klein | Hunde, Ratten – schwer zu treffen |
-| **Werfer** | Bleibt stehen, wirft Steine | Zerstört Türme aus der Distanz |
-| **Zauberer** | Magischer Angriff | Feurbälle, kann geheilt werden? |
-| **Boss** | Riesig, mehrere Phasen | Zombie-König, Endgegner |
-
-- Alle folgen einem festen **Wegpunkt-Pfad** (Spawn → … → Basis)
-- Nachts (im Tag-Nacht-Zyklus) sind Zombies **stärker** – taktische Entscheidung wann man kämpft
+Vom Grunt bis zum Zombie-König: [Gegner](concepts/gegner.md).
 
 ### 4. Zeitreise durch die Epochen
 
-Das Spiel beginnt im **Mittelalter** und führt durch eine Zeitreise:
-
-| Level | Epoche | `era` | Besonderheiten |
-| --- | --- | --- | --- |
-| 1–3 | **Mittelalter** | `medieval` | Burgen, Fachwerk, Katapulte, Armbrust-Türme |
-| 4–5 | **Antike** | `antique` | Säulen, griechische Tempel, Streitwagen-Türme |
-| 6–7 | **Jetztzeit** | `modern` | Moderne Gebäude, Autos, Scharfschützen-Türme |
-| 8+ | **Zukunft** | `future` (geplant) | Sci-Fi-Türme, Laser, Drohnen |
-
-- Epoche wechselt die Architektur (`prop.period` era), die Props und die Turm-Typen
-- Gleicher Ort, andere Zeit – z.B. Adorf im Mittelalter vs. Adorf heute
+Mittelalter, Antike, Jetztzeit, Zukunft: [Epochen](concepts/epochen.md).
 
 ### 5. Türme & Skill-System
 
-Jeder Turm hat einen **Skill-Baum** mit 3 Zweigen:
-
-```
-         Basis-Turm (Stufe 1)
-        /     |     \
-    Schaden  Reichweite  Spezial
-      |        |         |
-    Stufe 2  Stufe 2   Stufe 2
-      |        |         |
-    Stufe 3  Stufe 3   Stufe 3 (Max)
-```
-
-| Turm-Typ | Epoche | Spezial-Effekt |
-| --- | --- | --- |
-| **Armbrust-Turm** | Mittelalter | Schneller Schuss, niedriger Schaden |
-| **Katapult** | Mittelalter | AoE-Flächenschaden, langsam |
-| **Frost-Turm** | Mittelalter | Verlangsamt Zombies im Radius |
-| **Magie-Turm** | Mittelalter | Hoher Schaden, Mana-Kosten |
-| **Streitwagen** | Antike | Beweglicher Turm |
-| **Laser-Turm** | Zukunft | Durchschlagender Strahl |
+Türme mit drei Ausbauzweigen: [Türme & Skills](concepts/tuerme-skills.md).
 
 ### 6. Ressourcen & Loot
 
@@ -100,51 +62,23 @@ Jeder Turm hat einen **Skill-Baum** mit 3 Zweigen:
 
 ### 7. Physik & Umgebung als Waffe
 
-Die Bullet-Physik ist zentraler Bestandteil – die **Umgebung ist eine Waffe**:
+Steine, Balken, Barrikaden: [Physik-Fallen](concepts/physik-fallen.md).
 
-- **Steine von Hängen rollen lassen**: Große Felsbrocken (`physics.body`, hohe Masse)
-  liegen auf Hügeln. Per Falle auslösbar → rollen den Hang hinunter und zerquetschen Zombies
-- **Balken-Fallen**: `joints` (hinge) mit Motor – Balken fällt herunter
-- **Barrikaden bauen**: Mit Holz/Stein Mauern platzieren, die Zombies aufhalten
-- **Kettenreaktionen**: Stein trifft Fass → Explosion → mehr Schaden
-- **Zerstörbare Umgebung**: Türme können Kisten/Fässer angreifen → Loot
+### 8. Plattformen
 
-### 8. Hardware & Plattformen
+Primärziel Raspberry Pi 5 (30 FPS), skaliert bis High-End-PC. Gameplay überall gleich.
+Status je Plattform: [Plattform-Tests](tests.md).
 
-| Plattform | Tier | Status |
-| --- | --- | --- |
-| **Raspberry Pi 5** | L (GL 3.1, 30 FPS) | 🎯 Primärziel |
-| Desktop (Linux/Win/macOS) | M/H | ✅ CI grün |
-| ARM64 Boards | L/M | geplant |
-| **Browser (WebGL 2)** | L/M | geplant (Engine W2) |
-
-- Automatische Tier-Erkennung (GL-Version, GPU, RAM)
-- Gameplay identisch auf allen Tiers – nur Optik skaliert (Prinzip P10)
-
-## Stimmungsbilder (Konzept)
-
-Concept-Art im Comic-Look (dicke schwarze Outlines, kräftige Farben), erstellt als SVG → PNG:
+## Konzeptbilder (keine Spielszenen)
 
 | Bild | Szene |
 | --- | --- |
-| ![Adorf bei Tag](images/vision/konzept-adorf-tag.png) | Mittelalterliches Adorf, Wehrturm, Zombie-Horde am Horizont |
-| ![Nacht](images/vision/konzept-nacht-gewitter.png) | Mond, Fackeln, leuchtende Zombie-Augen – „Die Nacht gehört den Untoten" |
-| ![Zeitreise](images/vision/konzept-zeitreise-epochen.png) | Antike (Tempel) → Mittelalter (Burg) → Zukunft (Sci-Fi-Turm) |
-| ![Kampf](images/vision/konzept-kampf-physikfallen.png) | Turm schießt Pfeil, Stein rollt Hang hinunter, Explosion auf Zombies |
-| ![HUD](images/vision/konzept-hud-ui.png) | Comic-Style UI: Gold/Leben/Welle oben links, Turm-Leiste unten, Upgrade-Panel rechts |
-
-### Erweiterte Konzeptbilder (KI-generiert)
-
-KI-renderte Konzeptgrafiken im Comic-Look, die die Vision ausweiten:
-
-| Bild | Szene |
-| --- | --- |
-| ![Adorf bei Tag](images/vision/konzept-adorf-tag.svg) | Mittelalterliches Adorf mit Wehrtürmen, Zombie-Horde am Horizont |
-| ![Nachtgewitter](images/vision/konzept-nacht-gewitter.svg) | Nacht und Gewitter: Mond, Fackeln, leuchtende Zombie-Augen am Dorftor |
-| ![Zeitreise](images/vision/konzept-zeitreise-epochen.svg) | Zeitreise-Panorama: Antike, Mittelalter, Jetztzeit, Zukunft |
-| ![Kampf mit Physik-Fallen](images/vision/konzept-kampf-physikfallen.svg) | Katapult, Felsbrocken, Balkenfalle, explodierende Kettenreaktion |
-| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.svg) | Zombie-König an der Elstertalbrücke, Laser-Turm im Einsatz |
-| ![HUD/UI](images/vision/konzept-hud-ui.svg) | Comic-Style UI: Ressourcen, Turmleiste, Skillbaum, Tag-Nacht-Anzeige |
+| ![Adorf bei Tag](images/vision/konzept-adorf-tag.png) | Adorf bei Tag |
+| ![Nacht und Gewitter](images/vision/konzept-nacht-gewitter.png) | Nacht und Gewitter |
+| ![Zeitreise](images/vision/konzept-zeitreise-epochen.png) | Zeitreise |
+| ![Kampf mit Physik-Fallen](images/vision/konzept-kampf-physikfallen.png) | Kampf mit Physik-Fallen |
+| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.png) | Boss-Finale Plauen |
+| ![HUD-Konzept](images/vision/konzept-hud-ui.png) | HUD-Konzept |
 
 ## Technische Basis
 

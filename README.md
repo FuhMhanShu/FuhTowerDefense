@@ -4,30 +4,27 @@ Ein Tower Defense Spiel, das in **echten Orten des Vogtlands** (Sachsen, Deutsch
 Die Karten basieren auf OpenStreetMap-Daten und echtem Gelände. Verteidige mittelalterliche
 Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen durch die Epochen.
 
-![Titelbild](docs/images/tutorial/titel.png)
+> ⚠️ **Frühes Gerüst – noch nicht spielbar.** Alles unter „Vision“ ist geplant.
 
-> 📖 **Die komplette Vision** mit allen Features (Zombie-Typen, Zeitreise, Skill-System,
-> Physik-Fallen, Hardware-Ziele) ist in [docs/VISION.md](docs/VISION.md) dokumentiert.
+## Stand heute
 
-## Vision auf einen Blick
-
-| Feature | Beschreibung |
+| Vorhanden | Fehlt noch |
 | --- | --- |
-| **Echte Orte** | Adorf, Reichenbach, Klingenthal und weitere Vogtland-Orte via OpenStreetMap |
-| **Comic-Look** | Realistische Grafik mit leichtem Comic-/Cel-Shading-Look |
-| **Tag & Nacht** | Dynamischer Tag-Nacht-Zyklus mit Wetter (Sonne, Regen, Gewitter) |
-| **Zombie-Gegner** | Grunt, Runner, Tank, Werfer (schießt auf Türme), Zauberer, Bosse |
-| **Zeitreise** | Level in Antike → Mittelalter → Jetztzeit → Zukunft |
-| **Physik-Fallen** | Steine von Hängen rollen lassen, Balken, Barrikaden bauen |
-| **Skill-System** | Türme über Skillpunkte upgraden (Schaden, Reichweite, Spezial) |
-| **Ressourcen** | Gold (Kills), Skillpunkte (Elite-Gegner), Holz/Stein/Eisen (Loot) |
-| **Raspberry Pi 5** | Läuft auf Pi 5 mit GL 3.1 (Tier L, 30 FPS), skaliert auf High-End-PC |
-| **WebGL** | Spielbar im Browser (geplant, W2 der Engine-Roadmap) |
+| Level Adorf mit Höhendaten | Gebäude/Straßen von Adorf (derzeit Plauen-Ausschnitt) |
+| Prefabs für 3 Zombies, Basis, Wegpunkte, Bauplätze | Zombies laufen den Pfad nicht |
+| HUD mit Gold, Leben, Welle, Ressourcen | Wellen, Türme bauen und schießen |
+| Figur begehen (Engine-Player) | Sieg, Tag-Nacht, Fallen, Zeitreise |
 
-![Vision: Zombie-Horde im Vogtland](docs/images/vision/konzept-adorf-tag.png)
-![Vision: Nacht-Szene](docs/images/vision/konzept-nacht-gewitter.png)
-![Vision: Zeitreise](docs/images/vision/konzept-zeitreise-epochen.png)
-![Vision: HUD-Konzept](docs/images/vision/konzept-hud-ui.png)
+![Aktueller Stand im Player](docs/images/tutorial/titel.png)
+
+## Vision (geplant)
+
+Zombie-Wellen, Türme mit Skillbaum, Physik-Fallen, Tag und Nacht, Zeitreise durch die Epochen –
+an echten Orten des Vogtlands. Details: [docs/VISION.md](docs/VISION.md).
+
+![Konzeptbild, keine Spielszene](docs/images/vision/konzept-adorf-tag.png)
+
+*Konzeptbild, keine Spielszene.*
 
 ## Schnellstart
 
@@ -47,15 +44,17 @@ Oder mit dem Editor bearbeiten:
 ./build/fuhgame_editor ../FuhTowerDefense
 ```
 
-## Steuerung
+## Steuerung (Engine-Player)
 
 | Taste | Aktion |
 | --- | --- |
-| **Maus** | Kamera drehen/zoomen, Türme auswählen und platzieren |
-| **E** | Interagieren (Turm bauen, Kiste looten, Falle auslösen) |
-| **1–9** | Gegenstand/Turm-Schnellwahl |
+| **W A S D**, **Leertaste** | Laufen, Springen |
+| **Maus**, **Mausrad** | Kamera |
+| **C** | Kameramodus wechseln |
+| **E** | Interagieren |
+| **1–9** | Gegenstand benutzen |
 | **R** | Neustart |
-| **F5 / F9** | Schnellspeichern / laden |
+| **F5 / F9** | Speichern / Laden |
 | **Esc** | Pausenmenü |
 
 ## Projektstruktur
@@ -77,10 +76,11 @@ FuhTowerDefense/
 
 ## Dokumentation
 
-- [Tutorials](docs/README.md) – Schritt für Schritt das Spiel bauen
+- [Übersicht](docs/README.md) – Tutorials, Konzepte, Entscheidungen
 - [Entwickler-Doku](docs/entwickler.md) – Engine erweitern, eigene Komponenten
 - [Plattform-Tests](docs/tests.md) – Pi 5, Desktop, WebGL
-- [Roadmap](docs/roadmap.md) – geplante Features
+- [Roadmap](docs/roadmap.md) – Meilensteine mit Abnahmekriterien
+- [Arbeitsweise](docs/arbeitsweise.md) – Definition of Done, Doku-Regeln
 
 ## Lizenz
 
