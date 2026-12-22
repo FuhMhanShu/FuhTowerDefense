@@ -13,6 +13,26 @@ FuhTowerDefense ist ein Tower Defense, das **nicht an Fantasie-Orten**, sondern 
 entsprechen der Realität. Darauf baut ein strategisches Wellen-System gegen
 Zombie-Horden auf.
 
+## Der Tageskreislauf
+
+**Tagsüber looten, ab der Dämmerung verteidigen.** Die Zombiehorden kommen immer mit der Dämmerung.
+
+| Phase | Was passiert |
+| --- | --- |
+| **Tag** | Im Action-RPG-Stil die Umgebung erkunden und looten, dann bauen |
+| **Dämmerung** | Warnung, Rückweg ins Dorf, letzte Vorbereitungen |
+| **Nacht** | Horden greifen an, Verteidigung mit Türmen und Fallen |
+
+- Weiter draußen gibt es bessere Beute, aber der Rückweg kostet Zeit.
+- Die Nächte werden von Tag zu Tag härter.
+- „Nacht jetzt starten“ verhindert Leerlauf.
+
+![Konzept: Looten am Tag](images/vision/konzept-loot-tag.png)
+![Konzept: Dämmerung](images/vision/konzept-daemmerung.png)
+![Konzept: Angriff in der Nacht](images/vision/konzept-nachtangriff.png)
+
+*Konzeptbilder, keine Spielszenen.*
+
 ## Die Säulen der Vision
 
 ### 1. Echte Orte – das Vogtland

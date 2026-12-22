@@ -3,12 +3,12 @@
 > Status: **geplant**, noch nicht umgesetzt.
 
 
-1. `wave_timer` läuft ab
-2. `game.wave` steigt um 1
-3. Zombies der Welle spawnen
-4. Nächster Timer startet
+Wellen laufen nur nachts, siehe [Tageskreislauf](../VISION.md#der-tageskreislauf).
 
-`wave_timer` gibt es in `game.json` noch nicht. Ob Wellen über Regeln oder im nativen Modul
-laufen, wird in M1 entschieden; das Spawnen braucht TD-02.
+1. Dämmerung beginnt (Tag abgelaufen oder „Nacht jetzt starten“)
+2. Die Wellen der Nacht spawnen nacheinander
+3. Letzte Welle besiegt: nächster Tag
+
+Ob das über Regeln oder im nativen Modul läuft, wird in M1 entschieden; das Spawnen braucht TD-02.
 
 Variablen: `game.wave`, `game.gold`, `game.lives`, `game.skillpoints`.
