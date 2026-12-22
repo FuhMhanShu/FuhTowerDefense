@@ -10,10 +10,30 @@ Die Hölle kann in großen Abständen durch ein besonderes Ereignis untote Horde
 | I | Antike | Die Horden kommen zum ersten Mal |
 | II | Mittelalter | Der Riss öffnet sich erneut |
 | III | Zukunft | Die nächste Wiederkehr |
+| Finale | Jetztzeit | Zurück in der Gegenwart öffnet sich der Riss in einer dramatischen Szene erneut |
 
 Später können neben den Untoten auch Dämonen auftreten.
 
+## Superwaffen
+
+Jede Epoche hat ein langfristiges Ziel: Aus gelooteten Teilen entsteht eine Superwaffe,
+die die Horden der Hölle vernichtet.
+
+| Epoche | Superwaffe (Vorschlag) | Wirkung |
+| --- | --- | --- |
+| Antike | Donnerstein | Kettenblitze über das Schlachtfeld |
+| Mittelalter | Geweihte Glocke | Schallwellen vernichten Untote |
+| Zukunft | Riss-Kollapsor | Strahl aus dem Orbit schließt den Riss |
+
+![Donnerstein](../images/vision/konzept-waffe-antike.png)
+![Geweihte Glocke](../images/vision/konzept-waffe-mittelalter.png)
+![Riss-Kollapsor](../images/vision/konzept-waffe-zukunft.png)
+![Finale in der Jetztzeit](../images/vision/konzept-finale-jetztzeit.png)
+
 ## Offen
+
+- **Finale:** Waffe offen; Vorschlag: Relikte aller drei Superwaffen zu einem Riss-Siegel verbinden.
+- **Bauteile:** wie viele je Waffe und wo man sie findet.
 
 - **Auslöser:** Vorschlag ist ein Erdbebenschwarm (im Vogtland real bekannt) unter einem Blutmond.
 - **Prolog:** Welche Spuren man findet und wie man in die Vergangenheit gelangt.

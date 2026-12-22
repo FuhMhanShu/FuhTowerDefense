@@ -36,5 +36,5 @@ Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
 ## Backlog (erst nach M2)
 
-Weitere Gegner und Türme, Skillbaum, Physik-Fallen, Wetter, Action-RPG-Ausbau des Lootens (Inventar, Ausrüstung; Engine M8), Comic-Look als Option,
+Weitere Gegner und Türme, Superwaffen je Epoche, Finale in der Jetztzeit, Skillbaum, Physik-Fallen, Wetter, Action-RPG-Ausbau des Lootens (Inventar, Ausrüstung; Engine M8), Comic-Look als Option,
 weitere Vogtland-Orte, Zeitreise, Speichern/Export, WebGL, Release.

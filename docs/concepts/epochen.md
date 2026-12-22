@@ -11,6 +11,7 @@ Reihenfolge nach der [Story](story.md):
 | I | Antike | `antique` | Erste Horden, Streitwagen |
 | II | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
 | III | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
+| Finale | Jetztzeit | `modern` | Der Riss öffnet sich erneut |
 
 M1 bleibt das Mittelalter-Level.
 
