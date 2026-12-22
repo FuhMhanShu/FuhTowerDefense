@@ -49,11 +49,10 @@ Zombie-Horden auf.
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant
 - Attribution: © OpenStreetMap contributors (ODbL)
 
-### 2. Grafik: Realismus + leichter Comic-Look
+### 2. Grafik: stilisierter Comic-Look
 
-- **Basis**: Realistische 3D-Grafik mit PBR-Materialien, SSAO, SSR, Bloom, volumetrischem Nebel
-- **Comic-Look**: Post-Processing-Pass `Effect::ComicLook` (Posterize + Sobel-Kanten) als
-  wählbarer Look – gibt dem Realismus eine leichte Comic-Stilistik
+- **Stil**: Cel-Shading mit dunklen Konturen, siehe [Stilblatt](concepts/stil.md)
+- **Basis**: eigene Modelle mit flächigen Farben statt Fotorealismus
 - **Tag-Nacht-Zyklus**: `WeatherSystem` mit `setTimeOfDay(0–24h)`, Sonnenstand/-farbe,
   Mond, Sterne, Wetter (Sonne → Wolken → Regen → Gewitter)
 - **Hardware-Skalierung**: Tier L (Pi 5, GL 3.1, 720p/30 FPS) bis Tier H (High-End, alle Effekte)
