@@ -1,25 +1,23 @@
-// Testwelle für M1: erzeugt Zombies am Zombie-Spawn und entfernt sie nach einer Weile.
+// Testwelle für M1: Zombies laufen vom Zombie-Spawn zur Basis, jede Ankunft kostet ein Leben.
 #pragma once
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
 
-#include <vector>
 #include <string>
-#include <utility>
+#include <vector>
 
 namespace towerdefense {
 
 struct Waves {
     double time = 0.0, nextSpawn = 0.25;
-    int number = 0;
-    std::vector<std::pair<std::string, double>> alive; // Name, Zeit des Entfernens
+    int number = 0, arrived = 0;
 };
 
-inline fuhgame::project::NativeSystem waveSystem(double interval, double lifetime) {
+inline fuhgame::project::NativeSystem waveSystem(double interval) {
     using namespace fuhgame;
     return {{"tower-defense.waves", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Waves>()}},
-            [interval, lifetime](entity::Registry& registry, const entity::SystemStep& step) {
+            [interval](entity::Registry& registry, const entity::SystemStep& step) {
                 // Der Zustand liegt in der Registry, ein Neustart beginnt also leer.
                 entity::Entity state{};
                 bool found = false;
@@ -30,20 +28,36 @@ inline fuhgame::project::NativeSystem waveSystem(double interval, double lifetim
                 }
                 Waves waves = *registry.get<Waves>(state);
                 waves.time += step.seconds;
-                while (!waves.alive.empty() && waves.alive.front().second <= waves.time) {
-                    const auto request = registry.create();
-                    registry.emplace<runtime::DespawnRequest>(request, runtime::DespawnRequest{waves.alive.front().first});
-                    waves.alive.erase(waves.alive.begin());
+
+                // Angekommene Zombies: entfernen und ein Leben abziehen.
+                std::vector<std::pair<entity::Entity, std::string>> arrivals;
+                registry.each<runtime::Arrived>([&](entity::Entity entity, runtime::Arrived& arrived) {
+                    arrivals.emplace_back(entity, arrived.id);
+                });
+                for (const auto& [entity, name] : arrivals) {
+                    registry.destroy(entity);
+                    const auto despawn = registry.create();
+                    registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
+                    const auto life = registry.create();
+                    registry.emplace<runtime::VariableRequest>(life, runtime::VariableRequest{"game.lives", -1.0});
+                    ++waves.arrived;
                 }
+
                 if (waves.time >= waves.nextSpawn) {
                     const std::string name = "wave-zombie-" + std::to_string(++waves.number);
                     const auto request = registry.create();
-                    registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, "zombie", "zombie-spawn"});
-                    waves.alive.emplace_back(name, waves.time + lifetime);
+                    registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, "zombie", "zombie-spawn",
+                        {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}});
                     waves.nextSpawn += interval;
                 }
-                *registry.get<Waves>(state) = std::move(waves);
+                *registry.get<Waves>(state) = waves;
             }};
+}
+
+inline std::string arrivedText(const fuhgame::entity::Registry& registry) {
+    int arrived = 0;
+    registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& waves) { arrived = waves.arrived; });
+    return "Durchgebrochen: " + std::to_string(arrived);
 }
 
 } // namespace towerdefense
