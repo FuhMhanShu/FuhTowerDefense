@@ -19,6 +19,10 @@
     {"id": "arrow_tower", "path": "prefabs/towers/arrow_tower.json"},
     {"id": "arrow", "path": "prefabs/projectiles/arrow.json"},
     {"id": "adorf-heightmap", "path": "assets/geo/adorf.png"},
-    {"id": "adorf-osm", "path": "assets/geo/plauen-mini_osm.json"}
+    {"id": "adorf-osm", "path": "assets/geo/plauen-mini_osm.json"},
+    {"id": "campfire", "path": "effects/campfire.vfx.json"},
+    {"id": "embers", "path": "effects/embers.vfx.json"},
+    {"id": "magic", "path": "effects/magic.vfx.json"},
+    {"id": "rain", "path": "effects/rain.vfx.json"}
   ]
 }
