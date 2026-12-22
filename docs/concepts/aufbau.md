@@ -13,16 +13,14 @@ auf wenige Engstellen zu lenken, an denen Türme und Fallen wirken.
 
 Dazu Tore und Gräben. Flüsse und Hänge aus den Geo-Daten dienen als natürliche Sperren.
 
-## Regel (Vorschlag)
+## Entschieden
 
-Komplett abriegeln ist erlaubt, aber nie sicher: Zombies ohne freien Weg greifen den
-schwächsten Abschnitt an. Schäden werden am nächsten Tag repariert.
-
-## Offen
-
-- Freies Ziehen von Mauern oder feste Bauabschnitte (Vorschlag für den Anfang: feste Abschnitte).
-- Engine: Pfade bei neuen Hindernissen sind bei TD-04 erst eine spätere Ausbaustufe;
-  Platzierung braucht TD-06.
+- **Nie ganz sicher:** Komplett abriegeln ist erlaubt. Zombies ohne freien Weg greifen dann den
+  schwächsten Abschnitt an. Schäden werden am nächsten Tag repariert.
+- **Feste Bauabschnitte:** Jede Ortschaft hat vorgegebene Abschnitte, die man ausbaut.
+  Freies Ziehen von Mauern kommt höchstens später.
+- **Nicht in M1:** Die Aufbaustrategie bleibt im Backlog. Sie braucht TD-06 (Platzierung) und
+  die spätere TD-04-Stufe (Pfade bei neuen Hindernissen).
 
 ![Belagerungsplan](../images/vision/konzept-bau-plan.png)
 ![Baumodus](../images/vision/konzept-bau-modus.png)
