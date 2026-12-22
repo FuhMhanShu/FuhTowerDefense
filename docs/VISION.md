@@ -64,7 +64,10 @@ Vom Grunt bis zum Zombie-König: [Gegner](concepts/gegner.md).
 
 ### 4. Zeitreise durch die Epochen
 
-Mittelalter, Antike, Jetztzeit, Zukunft: [Epochen](concepts/epochen.md).
+Die Hölle öffnet sich in großen Abständen: zuerst in der Antike, dann im Mittelalter, dann in
+der Zukunft. Später folgen Dämonen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
+
+![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 
 ### 5. Türme & Skill-System
 
