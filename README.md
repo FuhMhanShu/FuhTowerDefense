@@ -24,8 +24,10 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | **Raspberry Pi 5** | Läuft auf Pi 5 mit GL 3.1 (Tier L, 30 FPS), skaliert auf High-End-PC |
 | **WebGL** | Spielbar im Browser (geplant, W2 der Engine-Roadmap) |
 
-![Vision: Zombie-Horde im Vogtland](docs/images/vision/vision-zombie-horde.png)
-![Vision: Tag-Nacht-Wechsel](docs/images/vision/vision-mittelalter-nacht.png)
+![Vision: Zombie-Horde im Vogtland](docs/images/vision/vision-adorf-tag.png)
+![Vision: Nacht-Szene](docs/images/vision/vision-nacht.png)
+![Vision: Zeitreise](docs/images/vision/vision-zeitreise.png)
+![Vision: HUD-Konzept](docs/images/vision/vision-hud.png)
 
 ## Schnellstart
 

@@ -123,13 +123,16 @@ Die Bullet-Physik ist zentraler Bestandteil – die **Umgebung ist eine Waffe**:
 
 ## Stimmungsbilder (Konzept)
 
- siehe `docs/images/vision/`:
+Concept-Art im Comic-Look (dicke schwarze Outlines, kräftige Farben), erstellt als SVG → PNG:
 
-- `vision-mittelalter-tag.png` – Adorf im Mittelalter bei Sonnenschein
-- `vision-mittelalter-nacht.png` – Dieselbe Szene bei Nacht mit Fackeln
-- `vision-comic-look.png` – Comic-Look aktiviert
-- `vision-zombie-horde.png` – Zombie-Horde auf dem Pfad
-- `vision-zeitreise.png` – Epoche-Vergleich Antike vs. Mittelalter
+| Bild | Szene |
+| --- | --- |
+| ![Adorf bei Tag](images/vision/vision-adorf-tag.png) | Mittelalterliches Adorf, Wehrturm, Zombie-Horde am Horizont |
+| ![Nacht](images/vision/vision-nacht.png) | Mond, Fackeln, leuchtende Zombie-Augen – „Die Nacht gehört den Untoten" |
+| ![Zeitreise](images/vision/vision-zeitreise.png) | Antike (Tempel) → Mittelalter (Burg) → Zukunft (Sci-Fi-Turm) |
+| ![Kampf](images/vision/vision-kampf.png) | Turm schießt Pfeil, Stein rollt Hang hinunter, Explosion auf Zombies |
+| ![Panorama](images/vision/vision-panorama.png) | Vogtland-Berge, Tal mit Dorf, Fluss, Kirche |
+| ![HUD](images/vision/vision-hud.png) | Comic-Style UI: Gold/Leben/Welle oben links, Turm-Leiste unten, Upgrade-Panel rechts |
 
 ## Technische Basis
 
