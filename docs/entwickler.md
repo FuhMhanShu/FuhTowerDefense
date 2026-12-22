@@ -35,3 +35,8 @@ Weitere Tests: [Plattform-Tests](tests.md).
 Alle 2 s erscheint ein Zombie am Zombie-Spawn und verschwindet nach 30 s (`waves.hpp`).
 Die CI prüft mit `--once --test-waves` (kurze Zeiten), dass erzeugt und entfernt wird.
 Die Zombies patrouillieren nur, sie laufen noch nicht zur Basis.
+
+## Kamera und Bauplätze (M1.3)
+
+WASD verschiebt die Kamera, Q/E dreht, Mausrad zoomt, Linksklick wählt einen Bauplatz
+(`slots.hpp`). Tab wechselt zur Spielfigur und zurück.

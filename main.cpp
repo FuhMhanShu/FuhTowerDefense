@@ -1,6 +1,7 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
 // --test-waves: sehr kurze Wellen, damit die CI auch das Entfernen sieht.
+#include "slots.hpp"
 #include "waves.hpp"
 
 #include <fuhgame/host/desktop.hpp>
@@ -20,8 +21,9 @@ int main(int argc, char** argv) {
     module.id = "native.tower-defense";
     // Alle 2 s ein Zombie, nach 30 s wieder weg: höchstens 16 gleichzeitig.
     module.systems.push_back(towerdefense::waveSystem(testWaves ? 0.1 : 2.0, testWaves ? 0.3 : 30.0));
-    module.readout = [](const entity::Registry&) {
-        return std::vector<std::string>{"Spielmodul M1"};
+    module.systems.push_back(towerdefense::slotSystem());
+    module.readout = [](const entity::Registry& registry) {
+        return std::vector<std::string>{"Spielmodul M1", towerdefense::selectionText(registry)};
     };
     std::string error;
     if (!catalog.add(std::move(module), error)) {
