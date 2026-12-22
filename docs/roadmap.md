@@ -26,7 +26,11 @@ M3, M4 und M5 bauen auf M2 auf, ihre Reihenfolge kann nach Spieltests getauscht 
 
 ## M0 · Gerüst ✅
 
-- [x] Projekt, Level Adorf mit Höhendaten, Basis-Prefabs, HUD-Variablen
+Am 22.12.2026 neu aufgesetzt.
+
+- [x] Projekt, Level Adorf (Gelände), Testpfad, Basis, Bauplätze, Kisten, Zombie, HUD-Variablen
+- [x] Engine-Stand festgepinnt ([ADR-004](adr/004-engine-version.md))
+- [x] CI prüft Projekt und lädt das Level
 
 ## M1 · Mini-Level komplett spielbar (aktuell)
 

@@ -10,22 +10,12 @@ env:
   PROJECT_DIR: ${{ github.workspace }}
 
 jobs:
-  validate-project:
+  check-project:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate JSON documents
-        run: |
-          python3 -c "
-          import json, glob, os
-          root = os.environ.get('PROJECT_DIR', '.')
-          files = [f'{root}/project.json', f'{root}/game.json']
-          files += glob.glob(f'{root}/levels/*.json')
-          files += glob.glob(f'{root}/prefabs/**/*.json', recursive=True)
-          for f in files:
-              with open(f) as fh: json.load(fh)
-          print(f'All {len(files)} JSON documents valid')
-          "
+      - name: Projekt, Level und Prefabs prüfen
+        run: python3 tests/check_project.py
 
   engine-smoke:
     runs-on: ubuntu-latest
@@ -33,20 +23,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Mesa for surfaceless rendering
+      - name: Mesa installieren
         run: |
           sudo apt-get update
           sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil
 
-      - name: Clone and build FuhGameEngine with EGL backend
-        run: |
-          cd "$PROJECT_DIR"
-          git clone --depth 1 https://github.com/FuhMhanShu/FuhGameEngine.git
-          cd FuhGameEngine
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFUHGL_LINUX_BACKEND=EGL
-          cmake --build build --parallel 4 --target fuhgame_player
+      - name: Festgepinnte Engine bauen
+        run: TARGETS=fuhgame_player tools/build_engine.sh "$RUNNER_TEMP/FuhGameEngine" -DFUHGL_LINUX_BACKEND=EGL
 
-      - name: Smoke test level load (GL 3.1 surfaceless)
+      - name: Level laden und Bild rendern
         env:
           FUHGL_BACKEND: surfaceless
           EGL_PLATFORM: surfaceless
@@ -54,39 +39,13 @@ jobs:
           MESA_GL_VERSION_OVERRIDE: 3.1FC
           MESA_GLSL_VERSION_OVERRIDE: "140"
         run: |
-          cd "$PROJECT_DIR/FuhGameEngine"
-          timeout 60 ./build/fuhgame_player "$PROJECT_DIR" --once 2>&1 | tee smoke.log
-          grep -q "Level adorf" smoke.log
+          set -o pipefail
+          timeout 60 "$RUNNER_TEMP/FuhGameEngine/build/fuhgame_player" . --once --screenshot smoke.ppm 2>&1 | tee smoke.log
           grep -q "world 800 x 800" smoke.log
+          grep -Eq "walkable cells [1-9]" smoke.log
+          python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
-      - name: Render screenshots for documentation
-        env:
-          FUHGL_BACKEND: surfaceless
-          EGL_PLATFORM: surfaceless
-          LIBGL_ALWAYS_SOFTWARE: "1"
-          MESA_GL_VERSION_OVERRIDE: 3.1FC
-          MESA_GLSL_VERSION_OVERRIDE: "140"
-          ENGINE_BUILD: ${{ github.workspace }}/FuhGameEngine/build
-          PROJECT: ${{ github.workspace }}
-        run: |
-          pip3 install Pillow
-          python3 "$PROJECT_DIR/tools/make_screenshots.py"
-          ls -la "$PROJECT_DIR/docs/images/tutorial/"*.png
-
-      - name: Upload screenshots as artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: tutorial-screenshots
-          path: docs/images/tutorial/*.png
-
-  docs-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Check documentation exists
-        run: |
-          cd "$PROJECT_DIR"
-          for f in README.md docs/README.md docs/VISION.md docs/roadmap.md docs/arbeitsweise.md docs/entwickler.md docs/tests.md tools/make_screenshots.py; do
-            test -f "$f" || { echo "Missing: $f"; exit 1; }
-          done
-          echo "Documentation complete"
+          name: smoke-bild
+          path: smoke.png

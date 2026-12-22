@@ -1,7 +1,0 @@
-{
-  "formatVersion": 1,
-  "id": "marker",
-  "entities": [
-    {"id": "base", "parent": null, "components": [{"type": "scene.transform", "version": 1, "fields": {}}]}
-  ]
-}

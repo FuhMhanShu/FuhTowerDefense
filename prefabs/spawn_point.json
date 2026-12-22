@@ -2,6 +2,16 @@
   "formatVersion": 1,
   "id": "spawn_point",
   "entities": [
-    {"id": "base", "parent": null, "components": [{"type": "scene.transform", "version": 1, "fields": {}}]}
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        }
+      ]
+    }
   ]
 }

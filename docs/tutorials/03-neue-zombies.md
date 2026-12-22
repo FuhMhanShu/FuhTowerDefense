@@ -1,6 +1,6 @@
 # Tutorial 3: Zombie-Prefab anlegen
 
-1. `prefabs/enemies/zombie_grunt.json` kopieren, z. B. als `zombie_sprinter.json`.
+1. `prefabs/enemies/zombie.json` kopieren, z. B. als `zombie_sprinter.json`.
 2. In der Kopie `id` ändern und bei `npc.agent` Werte anpassen (`speed`, `radius`, `height`).
 3. In `project.json` unter `assets` eintragen:
 

@@ -1,21 +1,21 @@
 # Tutorial 2: Level Adorf erkunden
 
-Öffne das Level im Editor:
-
 ```sh
-./build/fuhgame_editor ../FuhTowerDefense
+../FuhGameEngine/build/fuhgame_editor .
 ```
 
-Die Objekte stehen in `levels/adorf.json` (Koordinaten X / Z):
+Die Objekte stehen in `levels/adorf.json`. Die Welt reicht in X und Z von -400 bis 400,
+die Mitte ist 0 / 0. Die Höhe Y muss zum Gelände passen.
 
-| Objekt | Position |
+| Objekt | Position X / Z |
 | --- | --- |
-| Zombies (Grunt, Runner, Tank) | um 100 / 100 |
-| Wegpunkte 1–4 | 200/200 → 400/250 → 600/400 → 500/600 |
-| Bauplätze 1–3 | 300/300, 500/350, 450/500 |
-| Basis | 700 / 700 |
-| Spieler-Start | 400 / 400 |
+| Spieler-Start | 0 / 0 |
+| Zombie | -60 / -60 |
+| Wegpunkte 1–4 | -40/-40 → -10/-35 → 10/-10 → 20/20 |
+| Basis | 40 / 40 |
+| Bauplätze 1–3 | -28/-46, 2/-30, 8/12 |
+| Kisten 1–3 | -5/5, 30/-15, -30/20 |
 
-Wegpunkte und Bauplätze sind bisher nur Daten und Auslösezonen. Kisten dienen als Platzhalter.
+Weg, Bauplätze und Kisten sind bisher nur Daten und Auslösezonen mit Platzhaltern.
 
 Weiter: [Zombie-Prefab anlegen](03-neue-zombies.md)
