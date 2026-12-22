@@ -17,14 +17,10 @@ jobs:
       - name: Validate JSON documents
         run: |
           python3 -c "
-          import json, sys
-          for f in ['FuhTowerDefense/project.json', 'FuhTowerDefense/game.json', 'FuhTowerDefense/levels/adorf.json']:
+          import json, glob
+          for f in ['FuhTowerDefense/project.json', 'FuhTowerDefense/game.json'] + glob.glob('FuhTowerDefense/levels/*.json') + glob.glob('FuhTowerDefense/prefabs/**/*.json', recursive=True):
               with open(f) as fh: json.load(fh)
-              print(f'OK: {f}')
-          import glob
-          for f in glob.glob('FuhTowerDefense/prefabs/**/*.json', recursive=True):
-              with open(f) as fh: json.load(fh)
-          print('All prefab JSONs valid')
+          print('All JSON documents valid')
           "
 
   engine-smoke:
@@ -32,19 +28,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build FuhGameEngine
+      - name: Install Mesa for surfaceless rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil
+
+      - name: Clone and build FuhGameEngine with EGL backend
         run: |
           git clone --depth 1 https://github.com/FuhMhanShu/FuhGameEngine.git
           cd FuhGameEngine
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --parallel 4
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFUHGL_LINUX_BACKEND=EGL
+          cmake --build build --parallel 4 --target fuhgame_player
 
-      - name: Smoke test level load
+      - name: Smoke test level load (GL 3.1 surfaceless)
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MESA_GL_VERSION_OVERRIDE: 3.1FC
+          MESA_GLSL_VERSION_OVERRIDE: "140"
         run: |
           cd FuhGameEngine
           timeout 60 ./build/fuhgame_player ../FuhTowerDefense --once 2>&1 | tee smoke.log
           grep -q "Level adorf" smoke.log
           grep -q "world 800 x 800" smoke.log
+
+      - name: Render screenshots for documentation
+        env:
+          FUHGL_BACKEND: surfaceless
+          EGL_PLATFORM: surfaceless
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MESA_GL_VERSION_OVERRIDE: 3.1FC
+          MESA_GLSL_VERSION_OVERRIDE: "140"
+          ENGINE_BUILD: ${{ github.workspace }}/FuhGameEngine/build
+          PROJECT: ${{ github.workspace }}/FuhTowerDefense
+        run: |
+          pip3 install Pillow
+          python3 FuhTowerDefense/tools/make_screenshots.py
+          ls -la FuhTowerDefense/docs/images/tutorial/*.png
+
+      - name: Upload screenshots as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tutorial-screenshots
+          path: FuhTowerDefense/docs/images/tutorial/*.png
 
   docs-check:
     runs-on: ubuntu-latest
@@ -57,5 +84,7 @@ jobs:
           test -f FuhTowerDefense/docs/entwickler.md
           test -f FuhTowerDefense/docs/tests.md
           test -f FuhTowerDefense/docs/roadmap.md
-          ls FuhTowerDefense/docs/tutorials/*.md | wc -l | grep -q '^10$'
-          echo "Documentation complete"
+          test -f FuhTowerDefense/tools/make_screenshots.py
+          count=$(ls FuhTowerDefense/docs/tutorials/*.md 2>/dev/null | wc -l)
+          test "$count" -eq 10
+          echo "Documentation complete: $count tutorials"
