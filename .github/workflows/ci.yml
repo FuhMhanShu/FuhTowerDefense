@@ -1,0 +1,61 @@
+name: FuhTowerDefense CI
+
+on:
+  push:
+    branches: [main, 'vibe/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: FuhTowerDefense
+
+      - name: Validate JSON documents
+        run: |
+          python3 -c "
+          import json, sys
+          for f in ['FuhTowerDefense/project.json', 'FuhTowerDefense/game.json', 'FuhTowerDefense/levels/adorf.json']:
+              with open(f) as fh: json.load(fh)
+              print(f'OK: {f}')
+          import glob
+          for f in glob.glob('FuhTowerDefense/prefabs/**/*.json', recursive=True):
+              with open(f) as fh: json.load(fh)
+          print('All prefab JSONs valid')
+          "
+
+  engine-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build FuhGameEngine
+        run: |
+          git clone --depth 1 https://github.com/FuhMhanShu/FuhGameEngine.git
+          cd FuhGameEngine
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 4
+
+      - name: Smoke test level load
+        run: |
+          cd FuhGameEngine
+          timeout 60 ./build/fuhgame_player ../FuhTowerDefense --once 2>&1 | tee smoke.log
+          grep -q "Level adorf" smoke.log
+          grep -q "world 800 x 800" smoke.log
+
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check documentation exists
+        run: |
+          test -f FuhTowerDefense/README.md
+          test -f FuhTowerDefense/docs/README.md
+          test -f FuhTowerDefense/docs/entwickler.md
+          test -f FuhTowerDefense/docs/tests.md
+          test -f FuhTowerDefense/docs/roadmap.md
+          ls FuhTowerDefense/docs/tutorials/*.md | wc -l | grep -q '^10$'
+          echo "Documentation complete"

@@ -1,0 +1,8 @@
+build/
+*.ppm
+!docs/images/**/*.png
+docs/images/tutorial/*.png
+!docs/images/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store
