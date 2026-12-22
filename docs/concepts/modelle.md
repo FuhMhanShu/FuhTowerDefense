@@ -14,6 +14,17 @@ Platzhalter.
 - Detailstufen für Horden; Budgets werden nach der Lastmessung in M1 festgelegt.
 - Modelle liegen im Spiel-Repo; Herkunft und Lizenz werden je Modell notiert.
 
+## Stand: Platzhalter
+
+Grunt, Runner, Tank und Verteidiger liegen in `assets/models/` (je mit `_lod1`), erzeugt von
+`tools/make_zombie_csg.py` und `tools/make_figures.py`. Sie sind **Platzhalter** und werden im
+Verlauf der Entwicklung verbessert, spätestens bis Roadmap-Schritt 2.4.
+
+![Figuren](../images/vision/modell-figuren.png)
+
+Noch zu verbessern: weniger Dreiecke, Tank und Verteidiger detaillierter, weichere Gelenke,
+weitere Animationen (Stehen, Angreifen, Sterben).
+
 ## Offen
 
 - Wer die Modelle baut und mit welchem Werkzeug.

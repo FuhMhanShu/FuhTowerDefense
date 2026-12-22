@@ -135,9 +135,12 @@ def noise(p):
     x, y, z = p[...,0], p[...,1], p[...,2]
     return (np.sin(43*x+17*y) * np.sin(39*y-23*z) * np.sin(47*z+29*x))
 
+LO, HI = [-.52,-.04,-.24], [.52,1.94,.34]      # Rechenraum
+ANIM, DUR = "walk", 1.2
+
 def mesh(h):
     """Surface Nets: eine Ecke je geschnittener Zelle, ein Viereck je geschnittener Kante."""
-    lo = np.array([-.52,-.04,-.24]); hi = np.array([.52,1.94,.34])
+    lo = np.array(LO, float); hi = np.array(HI, float)
     ax = [np.arange(lo[i], hi[i], h, dtype=np.float32) for i in range(3)]
     D = np.full([len(a) for a in ax], 1.0, np.float32)
     for op, f, a, b, _, _, k in OPS:
@@ -226,7 +229,7 @@ def write_glb(path, V, N, F, fm, jt, wt):
         nodes.append({"name":name, "translation":(POS[IDX[name]] - (POS[IDX[parent]] if parent else 0)).tolist(),
                       **({"children":kids} if kids else {})})
     ibm = np.array([[1,0,0,0, 0,1,0,0, 0,0,1,0, -p[0],-p[1],-p[2],1] for p in POS], np.float32)
-    times = np.linspace(0, 1.2, 25, dtype=np.float32); poses = [pose(k/24) for k in range(25)]
+    times = np.linspace(0, DUR, 25, dtype=np.float32); poses = [pose(k/24) for k in range(25)]
     tin = put(times,5126,"SCALAR",mm=True); samplers, channels = [], []
     def channel(node, what, data, typ):
         samplers.append({"input":tin, "output":put(data,5126,typ), "interpolation":"LINEAR"})
@@ -237,7 +240,7 @@ def write_glb(path, V, N, F, fm, jt, wt):
     doc = {"asset":{"version":"2.0", "generator":"tools/make_zombie_csg.py"}, "scene":0,
            "scenes":[{"nodes":[0, len(nodes)-1]}], "nodes":nodes, "meshes":[{"name":"zombie", "primitives":prims}],
            "materials":mats, "skins":[{"joints":list(range(len(J))), "skeleton":0, "inverseBindMatrices":put(ibm,5126,"MAT4")}],
-           "animations":[{"name":"walk", "samplers":samplers, "channels":channels}],
+           "animations":[{"name":ANIM, "samplers":samplers, "channels":channels}],
            "accessors":acc, "bufferViews":views, "buffers":[{"byteLength":len(blob)}]}
     js = json.dumps(doc, separators=(",",":")).encode(); js += b" "*(-len(js) % 4); blob.extend(b"\0"*(-len(blob) % 4))
     path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28+len(js)+len(blob)) + struct.pack("<I4s", len(js), b"JSON")
