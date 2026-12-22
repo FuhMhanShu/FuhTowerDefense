@@ -22,6 +22,7 @@ bestehen bereits. Offen sind TD-01B.2b und TD-02 bis TD-08. Zusätzlich:
 | GE-08 | Einstellungsmenü, gestaltbare Menüs, Bildtafeln | Start- und Pausenmenü vorhanden | M6 |
 | GE-09 | Export eines Spiels mit nativem Modul | In TD-01 als offen genannt | M6 |
 | GE-10 | Mehrsprachigkeit | Offen (HUD-3) | M10 |
+| GE-11 | Eigene animierte glTF-Modelle importieren und in Spiel und Player darstellen | Im Engine-Code kein Aufruf des glTF-Laders gefunden | M2, Probe in M1 |
 
 ## FuhGlGraphics
 
@@ -29,11 +30,11 @@ bestehen bereits. Offen sind TD-01B.2b und TD-02 bis TD-08. Zusätzlich:
 | --- | --- | --- | --- |
 | GL-01 | Bessere Wege, Straßen, Brücken | Vorhanden, Qualität reicht nicht | M2 |
 | GL-02 | Besseres Licht, vor allem Dämmerung und Nacht | Vorhanden, ausbaufähig | M2 |
-| GL-03 | Zombie-Varianten aus dem Generator in der Engine nutzen | Zombie-Modus vorhanden | M2 |
+| GL-03 | Skelett-Animation aus glTF prüfen (eigene Modelle) | glTF-Lader mit Skinning vorhanden | M2 |
 | GL-04 | Skinning-Ersatz ohne SSBO (Pi 5) | GPU-Skinning braucht SSBO, sonst keine Verformung | M2 |
 | GL-05 | Antike: germanische Siedlung, passende Props | Antike-Props, Siedlung prüfen | M7 |
 | GL-06 | Epoche `future` | Fehlt | M8 |
-| GL-07 | Dämonen und Riss-Effekt | Kreaturen-Generator als Basis | M9 |
+| GL-07 | Riss-Effekt | Riss-Effekt offen; Dämonenmodelle kommen aus dem Spiel | M9 |
 
 ## FuhGLCore
 

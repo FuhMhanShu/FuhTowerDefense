@@ -51,10 +51,10 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
 | Schritt | Aufgabe | Anforderung | Abnahme |
 | --- | --- | --- | --- |
-| 2.1 | Grafikstil entscheiden (Comic oder realistischer) | – | ADR mit Testbild aus der Engine |
+| 2.1 | Grafikstil entscheiden (Comic oder realistischer), Stilblatt | – | ADR mit Testbild aus der Engine |
 | 2.2 | Echte Adorf-OSM-Daten, Maßstab festlegen | [ADR-005](adr/005-kartenmassstab.md) | Gebäude und Straßen passen zum Gelände |
 | 2.3 | Straßen, Brücken, Licht verbessern | GL-01, GL-02 | Vorher/Nachher-Bilder aus dem Spiel |
-| 2.4 | Modelle für Zombie, Turm, Basis; Laufanimation | GL-03, GE-03 | Keine Platzhalter mehr |
+| 2.4 | [Eigene Modelle](concepts/modelle.md) für Zombie und Menschen, dazu Turm und Basis; animiert | GE-03, GE-11 | Keine Platzhalter mehr, Stil passt zum Stilblatt |
 | 2.5 | Dämmerung und Nacht sichtbar, Wetter | GE-02 | Licht wechselt fließend |
 | 2.6 | Treffer-Effekte und Sound | TD-07 | Jeder Treffer sichtbar und hörbar |
 | 2.7 | Performance mit vielen Gegnern | TD-08, GE-03, GL-04 | Messwerte Pi 5, Ziel 30 FPS bei 720p |
@@ -100,7 +100,7 @@ Konzept: [Aufbau](concepts/aufbau.md).
 
 ## M7 · Antike (Akt I)
 
-Germanische Siedlung am selben Ort, eigene Gegner und Türme, Streitwagen, Donnerstein.
+Germanische Siedlung am selben Ort, eigene Gegner und Türme (eigene Modelle), Streitwagen, Donnerstein.
 Braucht GL-05. **Abnahme:** Neuer Akt entsteht ohne Änderung an der Spiellogik aus M1–M5.
 
 ## M8 · Zukunft (Akt III)
@@ -109,7 +109,7 @@ Laser, Drohnen, Riss-Kollapsor. Die Epoche `future` gibt es noch nicht (GL-06).
 
 ## M9 · Finale in der Jetztzeit
 
-Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen, Boss mit Phasen (GL-07).
+Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen (eigene Modelle), Boss mit Phasen (GL-07).
 
 ## M10 · Release 1.0
 

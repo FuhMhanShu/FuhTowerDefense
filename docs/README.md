@@ -11,6 +11,7 @@
 
 - [Story](concepts/story.md)
 - [Aufbaustrategie](concepts/aufbau.md)
+- [Eigene Modelle](concepts/modelle.md)
 - [Gegner](concepts/gegner.md)
 - [Türme & Skill-System](concepts/tuerme-skills.md)
 - [Wellen](concepts/wellen-system.md)
