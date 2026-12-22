@@ -1,4 +1,4 @@
-# Vision – FuhTowerDefense: Zombies im Vogtland
+successfully downloaded text file (SHA: 1349e2bbd86a3dfdb294803dc3ed0d1399025309)# Vision – FuhTowerDefense: Zombies im Vogtland
 
 > *„Ein Tower Defense, das an echten Orten spielt – mit Comic-Look, Tag und Nacht,
 > und einer Zeitreise durch die Epochen."*
@@ -133,6 +133,19 @@ Concept-Art im Comic-Look (dicke schwarze Outlines, kräftige Farben), erstellt 
 | ![Kampf](images/vision/vision-kampf.png) | Turm schießt Pfeil, Stein rollt Hang hinunter, Explosion auf Zombies |
 | ![Panorama](images/vision/vision-panorama.png) | Vogtland-Berge, Tal mit Dorf, Fluss, Kirche |
 | ![HUD](images/vision/vision-hud.png) | Comic-Style UI: Gold/Leben/Welle oben links, Turm-Leiste unten, Upgrade-Panel rechts |
+
+### Erweiterte Konzeptbilder (KI-generiert)
+
+KI-renderte Konzeptgrafiken im Comic-Look, die die Vision ausweiten:
+
+| Bild | Szene |
+| --- | --- |
+| ![Adorf bei Tag](images/vision/konzept-adorf-tag.jpg) | Mittelalterliches Adorf mit Wehrtürmen, Zombie-Horde am Horizont |
+| ![Nachtgewitter](images/vision/konzept-nacht-gewitter.jpg) | Nacht und Gewitter: Mond, Fackeln, leuchtende Zombie-Augen am Dorftor |
+| ![Zeitreise](images/vision/konzept-zeitreise-epochen.jpg) | Zeitreise-Panorama: Antike, Mittelalter, Jetztzeit, Zukunft |
+| ![Kampf mit Physik-Fallen](images/vision/konzept-kampf-physikfallen.jpg) | Katapult, Felsbrocken, Balkenfalle, explodierende Kettenreaktion |
+| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.jpg) | Zombie-König an der Elstertalbrücke, Laser-Turm im Einsatz |
+| ![HUD/UI](images/vision/konzept-hud-ui.jpg) | Comic-Style UI: Ressourcen, Turmleiste, Skillbaum, Tag-Nacht-Anzeige |
 
 ## Technische Basis
 
