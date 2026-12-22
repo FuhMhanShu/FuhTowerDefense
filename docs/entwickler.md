@@ -2,8 +2,9 @@
 
 ## Heutiger Stand
 
-`main.cpp` startet nur `./fuhgame_player` als externen Prozess und enthält keine Spiellogik.
-Geplant ist ein natives Modul ([ADR-003](adr/003-natives-modul.md)).
+Das Repo enthält nur Projektdaten, noch keinen C++-Code. Die Spiellogik kommt in M1 als
+natives Modul ([ADR-003](adr/003-natives-modul.md)). Der Engine-Stand steht in
+`engine.commit`; ein Update ist ein eigener PR.
 
 ## Natives Modul
 
@@ -20,17 +21,11 @@ Einschränkung laut Engine-Doku: Speichern/Laden und Export gehen mit Modulen no
 | --- | --- |
 | Wellen, Türme, Kosten, Level, Balancing, Assets | Wiederverwendbare Mechaniken (TD-02 ff.) |
 
-## Build
+## Build und Test
 
 ```sh
-# im Engine-Repo
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 4
-cmake --install build --prefix "$PWD/build/sdk"
-
-# im Spiel-Repo
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/pfad/zu/FuhGameEngine/build/sdk
-cmake --build build --parallel 4
+python3 tests/check_project.py   # ohne Engine
+tools/build_engine.sh            # Player und Editor
 ```
 
-Tests: [Plattform-Tests](tests.md).
+Weitere Tests: [Plattform-Tests](tests.md).

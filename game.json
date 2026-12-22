@@ -2,30 +2,80 @@
   "formatVersion": 1,
   "keepLevels": true,
   "variables": [
-    {"id": "gold", "initial": 200, "min": 0, "max": 99999, "hud": true, "label": "Gold"},
-    {"id": "lives", "initial": 20, "min": 0, "max": 99, "hud": true, "label": "Leben"},
-    {"id": "wave", "initial": 0, "min": 0, "max": 99, "hud": true, "label": "Welle"},
-    {"id": "skillpoints", "initial": 0, "min": 0, "max": 999, "hud": true, "label": "Skillpunkte"}
+    {
+      "id": "gold",
+      "initial": 200,
+      "min": 0,
+      "max": 99999,
+      "hud": true,
+      "label": "Gold"
+    },
+    {
+      "id": "lives",
+      "initial": 20,
+      "min": 0,
+      "max": 99,
+      "hud": true,
+      "label": "Leben"
+    },
+    {
+      "id": "wave",
+      "initial": 0,
+      "min": 0,
+      "max": 3,
+      "hud": true,
+      "label": "Welle"
+    },
+    {
+      "id": "day",
+      "initial": 1,
+      "min": 0,
+      "max": 3,
+      "hud": true,
+      "label": "Tag"
+    }
   ],
-  "timers": [
-    {"id": "daytime", "seconds": 300, "autostart": true, "hud": true, "label": "Tageszeit", "repeat": true}
-  ],
+  "timers": [],
   "items": [
-    {"id": "wood", "label": "Holz", "max": 999, "initial": 5},
-    {"id": "stone", "label": "Stein", "max": 999, "initial": 3},
-    {"id": "iron", "label": "Eisen", "max": 999, "initial": 0}
+    {
+      "id": "wood",
+      "label": "Holz",
+      "max": 999,
+      "initial": 0
+    },
+    {
+      "id": "stone",
+      "label": "Stein",
+      "max": 999,
+      "initial": 0
+    },
+    {
+      "id": "iron",
+      "label": "Eisen",
+      "max": 999,
+      "initial": 0
+    }
   ],
   "rules": [
     {
-      "id": "welcome",
-      "when": {"event": "start"},
-      "then": [{"do": "message", "text": "Willkommen im Vogtland! Verteidige Adorf vor den Zombies!"}]
-    },
-    {
       "id": "game-over",
-      "when": {"event": "variable", "source": "game.lives"},
-      "if": [{"variable": "game.lives", "compare": "<=", "value": 0}],
-      "then": [{"do": "lose", "text": "Adorf ist gefallen! Die Zombies haben gewonnen."}]
+      "when": {
+        "event": "variable",
+        "source": "game.lives"
+      },
+      "if": [
+        {
+          "variable": "game.lives",
+          "compare": "<=",
+          "value": 0
+        }
+      ],
+      "then": [
+        {
+          "do": "lose",
+          "text": "Adorf ist gefallen! Die Zombies haben gewonnen."
+        }
+      ]
     }
   ]
 }

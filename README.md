@@ -8,12 +8,12 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 
 ## Stand heute
 
-| Vorhanden | Fehlt noch |
+| Vorhanden | Fehlt noch (M1) |
 | --- | --- |
-| Level Adorf mit Höhendaten | Gebäude/Straßen von Adorf (derzeit Plauen-Ausschnitt) |
-| Prefabs für 3 Zombies, Basis, Wegpunkte, Bauplätze | Zombies laufen den Pfad nicht |
-| HUD mit Gold, Leben, Welle, Ressourcen | Wellen, Türme bauen und schießen |
-| Figur begehen (Engine-Player) | Sieg, Tag-Nacht, Fallen, Zeitreise |
+| Level Adorf mit Gelände, ohne Gebäude und Straßen | Eigenes Spielmodul |
+| Testpfad, Basis, 3 Bauplätze, 3 Kisten (Platzhalter) | Bauen, Schießen, Looten |
+| 1 Zombie, patrouilliert nur (Kapsel) | Wellen, Pfad zur Basis |
+| HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 
 ![Aktueller Stand im Player](docs/images/tutorial/titel.png)
 
@@ -29,19 +29,14 @@ an echten Orten des Vogtlands. Details: [docs/VISION.md](docs/VISION.md).
 ## Schnellstart
 
 ```sh
-# Engine bauen (einmalig)
-cd FuhGameEngine
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 4
+# Engine im festgepinnten Stand holen und bauen (einmalig)
+tools/build_engine.sh
 
 # Spiel starten
-./build/fuhgame_player ../FuhTowerDefense
-```
+../FuhGameEngine/build/fuhgame_player .
 
-Oder mit dem Editor bearbeiten:
-
-```sh
-./build/fuhgame_editor ../FuhTowerDefense
+# oder im Editor bearbeiten
+../FuhGameEngine/build/fuhgame_editor .
 ```
 
 ## Steuerung (Engine-Player)
@@ -67,10 +62,9 @@ FuhTowerDefense/
 ├── prefabs/
 │   ├── enemies/          # Zombie-Typen
 │   ├── towers/           # Turm-Typen
-│   ├── projectiles/      # Projektile
-│   └── ...               # Wegpunkte, Basis, Tower-Slots
-├── assets/geo/           # Höhendaten + OSM-Daten der Vogtland-Orte
-├── effects/              # VFX-Rezepte (Partikel, Licht)
+│   └── ...               # Wegpunkte, Basis, Bauplätze, Kisten
+├── assets/geo/           # Höhendaten + Modelle unter assets/models/
+├── engine.commit         # festgepinnter Engine-Stand
 └── docs/                 # Dokumentation & Tutorials
 ```
 

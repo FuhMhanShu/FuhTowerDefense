@@ -2,9 +2,27 @@
   "formatVersion": 1,
   "id": "waypoint",
   "entities": [
-    {"id": "base", "parent": null, "components": [
-      {"type": "scene.transform", "version": 1, "fields": {}},
-      {"type": "trigger.zone", "version": 1, "fields": {"size": [2, 3, 2], "once": false, "message": "", "who": "any"}}
-    ]}
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "prop.period",
+          "version": 1,
+          "fields": {
+            "era": "medieval",
+            "kind": "lantern",
+            "seed": 2,
+            "variation": 0.3,
+            "wear": 0.2
+          }
+        }
+      ]
+    }
   ]
 }

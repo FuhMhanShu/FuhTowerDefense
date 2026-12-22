@@ -9,9 +9,9 @@ Die CI klont immer den neuesten Engine-Stand; fremde Änderungen können das Spi
 
 ## Entscheidung
 
-Das Spiel nennt einen festen Engine-Commit (Start: `ba8d6a7`). Updates kommen als eigener PR.
+Der feste Engine-Commit steht in `engine.commit` (Start: `ba8d6a7`). Updates kommen als eigener PR.
 
 ## Konsequenzen
 
-- CI muss den Commit auschecken (noch umzusetzen).
+- CI baut genau diesen Commit (`tools/build_engine.sh`).
 - Neue TD-Funktionen erst nach Anheben des Commits.

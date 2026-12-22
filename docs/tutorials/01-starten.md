@@ -1,11 +1,10 @@
 # Tutorial 1: Spiel starten
 
-Voraussetzung: FuhGameEngine gebaut und dieses Repository daneben geklont
-(siehe [Schnellstart](../../README.md#schnellstart)).
+Im Ordner dieses Repositorys:
 
 ```sh
-cd FuhGameEngine
-./build/fuhgame_player ../FuhTowerDefense
+tools/build_engine.sh            # einmalig
+../FuhGameEngine/build/fuhgame_player .
 ```
 
 ![Level Adorf im Player](../images/tutorial/titel.png)

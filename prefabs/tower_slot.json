@@ -2,10 +2,41 @@
   "formatVersion": 1,
   "id": "tower_slot",
   "entities": [
-    {"id": "base", "parent": null, "components": [
-      {"type": "scene.transform", "version": 1, "fields": {}},
-      {"type": "prop.period", "version": 1, "fields": {"era": "medieval", "kind": "chest", "seed": 1, "variation": 0.3, "wear": 0.1}},
-      {"type": "trigger.zone", "version": 1, "fields": {"size": [3, 3, 3], "once": false, "message": "", "who": "player"}}
-    ]}
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "prop.period",
+          "version": 1,
+          "fields": {
+            "era": "medieval",
+            "kind": "trapdoor",
+            "seed": 1,
+            "variation": 0.3,
+            "wear": 0.2
+          }
+        },
+        {
+          "type": "trigger.zone",
+          "version": 1,
+          "fields": {
+            "size": [
+              3,
+              3,
+              3
+            ],
+            "once": false,
+            "message": "",
+            "who": "player"
+          }
+        }
+      ]
+    }
   ]
 }

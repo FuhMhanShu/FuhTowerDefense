@@ -18,4 +18,4 @@ Türme werden auf Bauplätzen gebaut und kosten Gold.
 
 3 Zweige (Schaden, Reichweite, Spezial) mit je 3 Stufen. Skillpunkte geben Elite-Gegner und Bosse.
 
-Offene Umsetzung: Prefab-Varianten (`arrow_tower_lv2`) oder Werte im nativen Modul.
+Offene Umsetzung: Prefab-Varianten (`tower_arrow_lv2`) oder Werte im nativen Modul.
