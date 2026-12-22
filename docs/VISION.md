@@ -78,6 +78,11 @@ Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit**.
 
 ![Finale in der Jetztzeit](images/vision/konzept-finale-jetztzeit.png)
 
+**Aufbaustrategie:** Ortschaften mit Zäunen, Palisaden, Mauern und Toren abriegeln
+([Aufbau](concepts/aufbau.md)).
+
+![Belagerungsplan](images/vision/konzept-bau-plan.png)
+
 ### 5. Türme & Skill-System
 
 Türme mit drei Ausbauzweigen: [Türme & Skills](concepts/tuerme-skills.md).
