@@ -43,7 +43,9 @@ jobs:
           grep -Eq "walkable cells [1-9]" smoke.log
           grep -q "Benchmark high" smoke.log
           grep -q "Native HUD: Spielmodul M1" smoke.log
-          timeout 100 build/fuh_tower_defense . --quality standard --once
+          timeout 100 build/fuh_tower_defense . --quality standard --once --test-waves 2>&1 | tee waves.log
+          grep -Eq "Spawned [1-9][0-9]*, removed [1-9]" waves.log
+          ! grep -Eq "Cannot (spawn|remove)" waves.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4
