@@ -10,7 +10,8 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 
 | Vorhanden | Fehlt noch (M1) |
 | --- | --- |
-| Level Adorf mit Gelände, ohne Gebäude und Straßen | Eigenes Spielmodul |
+| Level Adorf mit Gelände, ohne Gebäude und Straßen | Gebäude, Straßen, Gras |
+| Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
 | Testpfad, Basis, 3 Bauplätze, 3 Kisten (Platzhalter) | Bauen, Schießen, Looten |
 | 1 Zombie, patrouilliert nur (Kapsel) | Wellen, Pfad zur Basis |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
@@ -29,14 +30,16 @@ an echten Orten des Vogtlands. Details: [docs/VISION.md](docs/VISION.md).
 ## Schnellstart
 
 ```sh
-# Engine im festgepinnten Stand holen und bauen (einmalig)
-tools/build_engine.sh
+# Engine im festgepinnten Stand holen und das Spiel bauen
+tools/build.sh
 
-# Spiel starten
-../FuhGameEngine/build/fuhgame_player .
+# Spielen (hohe Grafik; ab OpenGL 3.3)
+build/fuh_tower_defense .
 
-# oder im Editor bearbeiten
-../FuhGameEngine/build/fuhgame_editor .
+# schwächere Hardware, Messung, Editor
+build/fuh_tower_defense . --quality standard
+build/fuh_tower_defense . --benchmark 300
+build/fuh_tower_defense . --editor
 ```
 
 ## Steuerung (Engine-Player)

@@ -23,6 +23,8 @@ for o in level["authored"]:
     x, _, z = o["transform"]["translation"]
     assert abs(x) <= 0.9 * half and abs(z) <= 0.9 * half, f"{o['id']}: außerhalb der Welt"
 
+assert "native.tower-defense" in project["modules"], "Spielmodul fehlt"
+
 # Was M1 braucht
 for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-1", "chest-2", "chest-3"]:
     assert i in ids, f"{i} fehlt im Level"

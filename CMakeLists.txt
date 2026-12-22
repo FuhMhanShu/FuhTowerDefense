@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 3.20)
+project(FuhTowerDefense LANGUAGES CXX)
+
+set(FUHGAME_ENGINE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../FuhGameEngine" CACHE PATH "FuhGameEngine-Quellen")
+add_subdirectory("${FUHGAME_ENGINE_DIR}" engine)
+
+add_executable(fuh_tower_defense main.cpp)
+target_compile_features(fuh_tower_defense PRIVATE cxx_std_17)
+target_link_libraries(fuh_tower_defense PRIVATE FuhGameEngine::fuhgame_hosts)
