@@ -1,7 +1,7 @@
 # FuhTowerDefense – Zombies im Vogtland
 
 Ein Tower Defense Spiel, das in **echten Orten des Vogtlands** (Sachsen, Deutschland) spielt.
-Die Karten basieren auf OpenStreetMap-Daten und echtem Gelände. Verteidige mittelalterliche
+Die Karten basieren auf echtem Gelände, OpenStreetMap-Daten sollen folgen. Verteidige mittelalterliche
 Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen durch die Epochen.
 
 > ⚠️ **Frühes Gerüst – noch nicht spielbar.** Alles unter „Vision“ ist geplant.
@@ -81,7 +81,8 @@ FuhTowerDefense/
 
 ## Lizenz
 
-MIT License – siehe [LICENSE](LICENSE). Kartendaten © OpenStreetMap contributors (ODbL),
-Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen).
+Code, Level und eigene Modelle: [MIT](LICENSE). Geodaten und Engine haben eigene Lizenzen, siehe
+[Lizenzen und Quellen](CREDITS.md). Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
+mit EU-DEM/Copernicus.
 
-Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) · [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics)
+Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) · [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu

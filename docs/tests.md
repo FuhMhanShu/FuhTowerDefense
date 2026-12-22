@@ -3,6 +3,8 @@
 ## Heute automatisiert (`.github/workflows/ci.yml`)
 
 - Projekt, Level und Prefabs passen zusammen (`tests/check_project.py`)
+- Geodaten haben Quellenangaben, auch im Spiel (`tests/check_project.py`)
+- Geodaten-Download gegen einen lokalen Testserver (`tests/test_fetch_geo.py`)
 - Linux x64: Player lädt Adorf, Zombie hat begehbares Gelände (GL 3.1, surfaceless)
 
 - Hohe und Standard-Qualität rendern, Zeitmessung läuft (llvmpipe, keine echten FPS-Werte)

@@ -18,5 +18,5 @@ prozedural generierter Welten. Jeder Level entspricht einem realen Ort im Vogtla
 ## Konsequenzen
 
 - Overpass API als externe Abhängigkeit beim Import
-- Attribution (ODbL) muss im Spiel angezeigt werden
+- Datenquellen müssen im Spiel genannt werden, siehe [Lizenzen und Quellen](../../CREDITS.md)
 - Große Weltareas brauchen Streaming (bereits in Engine)

@@ -30,4 +30,16 @@ for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-
     assert i in ids, f"{i} fehlt im Level"
 variables = {v["id"] for v in load(project["game"])["variables"]}
 assert {"gold", "lives", "wave", "day"} <= variables, "HUD-Variablen fehlen"
+# Geodaten brauchen Quellenangaben, auch im Spiel
+credits = (root / "CREDITS.md").read_text(encoding="utf-8")
+messages = " ".join(a.get("text", "") for r in level["logic"]["rules"] for a in r["then"])
+heightmap = assets[level["world"]["heightmapAsset"]]
+assert load(Path(heightmap).with_suffix(".json"))["attribution"], "Quellenangabe der Höhenkarte fehlt"
+for path in assets.values():
+    if path.startswith("assets/geo/"):
+        assert path in credits, f"{path} fehlt in CREDITS.md"
+assert "Höhendaten:" in messages, "Quelle der Höhendaten fehlt im Level"
+if level["world"]["featuresAsset"]:
+    assert "OpenStreetMap" in messages, "OSM-Quellenangabe fehlt im Level"
+
 print(f"OK: {len(assets)} Assets, {len(ids)} Objekte")
