@@ -6,7 +6,10 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 
 ![Titelbild](docs/images/tutorial/titel.png)
 
-## Vision
+> 📖 **Die komplette Vision** mit allen Features (Zombie-Typen, Zeitreise, Skill-System,
+> Physik-Fallen, Hardware-Ziele) ist in [docs/VISION.md](docs/VISION.md) dokumentiert.
+
+## Vision auf einen Blick
 
 | Feature | Beschreibung |
 | --- | --- |
@@ -20,6 +23,11 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | **Ressourcen** | Gold (Kills), Skillpunkte (Elite-Gegner), Holz/Stein/Eisen (Loot) |
 | **Raspberry Pi 5** | Läuft auf Pi 5 mit GL 3.1 (Tier L, 30 FPS), skaliert auf High-End-PC |
 | **WebGL** | Spielbar im Browser (geplant, W2 der Engine-Roadmap) |
+
+![Vision: Zombie-Horde im Vogtland](docs/images/vision/vision-adorf-tag.png)
+![Vision: Nacht-Szene](docs/images/vision/vision-nacht.png)
+![Vision: Zeitreise](docs/images/vision/vision-zeitreise.png)
+![Vision: HUD-Konzept](docs/images/vision/vision-hud.png)
 
 ## Schnellstart
 
