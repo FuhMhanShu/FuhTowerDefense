@@ -1,6 +1,5 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
-// --test-waves: sehr kurze Wellen, damit die CI auch das Entfernen sieht.
 #include "slots.hpp"
 #include "waves.hpp"
 
@@ -13,17 +12,14 @@
 
 int main(int argc, char** argv) {
     using namespace fuhgame;
-    bool testWaves = false;
-    for (int i = 1; i < argc; ++i)
-        if (std::string_view(argv[i]) == "--test-waves") testWaves = true;
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
-    // Alle 2 s ein Zombie, nach 30 s wieder weg: höchstens 16 gleichzeitig.
-    module.systems.push_back(towerdefense::waveSystem(testWaves ? 0.1 : 2.0, testWaves ? 0.3 : 30.0));
+    module.systems.push_back(towerdefense::waveSystem(4.0)); // alle 4 s ein Zombie
     module.systems.push_back(towerdefense::slotSystem());
     module.readout = [](const entity::Registry& registry) {
-        return std::vector<std::string>{"Spielmodul M1", towerdefense::selectionText(registry)};
+        return std::vector<std::string>{"Spielmodul M1", towerdefense::selectionText(registry),
+                                        towerdefense::arrivedText(registry)};
     };
     std::string error;
     if (!catalog.add(std::move(module), error)) {
@@ -35,7 +31,6 @@ int main(int argc, char** argv) {
     bool editor = false, quality = false;
     for (int i = 1; i < argc; ++i) {
         if (std::string_view(argv[i]) == "--editor") { editor = true; continue; }
-        if (std::string_view(argv[i]) == "--test-waves") continue;
         if (std::string_view(argv[i]) == "--quality") quality = true;
         args.push_back(argv[i]);
     }
