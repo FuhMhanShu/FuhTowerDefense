@@ -29,3 +29,9 @@ tools/build.sh                   # Spiel samt Engine
 ```
 
 Weitere Tests: [Plattform-Tests](tests.md).
+
+## Testwelle (M1.2)
+
+Alle 2 s erscheint ein Zombie am Zombie-Spawn und verschwindet nach 30 s (`waves.hpp`).
+Die CI prüft mit `--once --test-waves` (kurze Zeiten), dass erzeugt und entfernt wird.
+Die Zombies patrouillieren nur, sie laufen noch nicht zur Basis.
