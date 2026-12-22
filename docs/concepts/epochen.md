@@ -3,11 +3,15 @@
 > Status: **geplant**, noch nicht umgesetzt.
 
 
-| Level | Epoche | `era` | Besonderheiten |
+Reihenfolge nach der [Story](story.md):
+
+| Akt | Epoche | `era` | Besonderheiten |
 | --- | --- | --- | --- |
-| 1–3 | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
-| 4–5 | Antike | `antique` | Tempel, Streitwagen |
-| 6–7 | Jetztzeit | `modern` | Autos, Scharfschützen |
-| 8+ | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
+| Prolog | Jetztzeit | `modern` | Entdeckung alter Spuren |
+| I | Antike | `antique` | Erste Horden, Streitwagen |
+| II | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
+| III | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
+
+M1 bleibt das Mittelalter-Level.
 
 Gleicher Ort, andere Zeit: Architektur, Props und Türme wechseln.

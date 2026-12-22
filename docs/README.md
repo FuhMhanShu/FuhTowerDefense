@@ -9,6 +9,7 @@
 
 ## Konzepte (geplant, noch nicht umgesetzt)
 
+- [Story](concepts/story.md)
 - [Gegner](concepts/gegner.md)
 - [Türme & Skill-System](concepts/tuerme-skills.md)
 - [Wellen](concepts/wellen-system.md)
