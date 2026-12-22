@@ -19,7 +19,8 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::slotSystem());
     module.readout = [](const entity::Registry& registry) {
         return std::vector<std::string>{"Spielmodul M1", towerdefense::selectionText(registry),
-                                        towerdefense::arrivedText(registry)};
+                                        towerdefense::arrivedText(registry),
+                                        towerdefense::defeatedText(registry)};
     };
     std::string error;
     if (!catalog.add(std::move(module), error)) {
