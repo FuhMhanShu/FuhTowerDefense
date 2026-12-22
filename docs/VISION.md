@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 1349e2bbd86a3dfdb294803dc3ed0d1399025309)# Vision – FuhTowerDefense: Zombies im Vogtland
+successfully downloaded text file (SHA: ec15021bdca0b72e135ca94efe57b285cd507bcf)successfully downloaded text file (SHA: 1349e2bbd86a3dfdb294803dc3ed0d1399025309)# Vision – FuhTowerDefense: Zombies im Vogtland
 
 > *„Ein Tower Defense, das an echten Orten spielt – mit Comic-Look, Tag und Nacht,
 > und einer Zeitreise durch die Epochen."*
@@ -140,12 +140,12 @@ KI-renderte Konzeptgrafiken im Comic-Look, die die Vision ausweiten:
 
 | Bild | Szene |
 | --- | --- |
-| ![Adorf bei Tag](images/vision/konzept-adorf-tag.jpg) | Mittelalterliches Adorf mit Wehrtürmen, Zombie-Horde am Horizont |
-| ![Nachtgewitter](images/vision/konzept-nacht-gewitter.jpg) | Nacht und Gewitter: Mond, Fackeln, leuchtende Zombie-Augen am Dorftor |
-| ![Zeitreise](images/vision/konzept-zeitreise-epochen.jpg) | Zeitreise-Panorama: Antike, Mittelalter, Jetztzeit, Zukunft |
-| ![Kampf mit Physik-Fallen](images/vision/konzept-kampf-physikfallen.jpg) | Katapult, Felsbrocken, Balkenfalle, explodierende Kettenreaktion |
-| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.jpg) | Zombie-König an der Elstertalbrücke, Laser-Turm im Einsatz |
-| ![HUD/UI](images/vision/konzept-hud-ui.jpg) | Comic-Style UI: Ressourcen, Turmleiste, Skillbaum, Tag-Nacht-Anzeige |
+| ![Adorf bei Tag](images/vision/konzept-adorf-tag.svg) | Mittelalterliches Adorf mit Wehrtürmen, Zombie-Horde am Horizont |
+| ![Nachtgewitter](images/vision/konzept-nacht-gewitter.svg) | Nacht und Gewitter: Mond, Fackeln, leuchtende Zombie-Augen am Dorftor |
+| ![Zeitreise](images/vision/konzept-zeitreise-epochen.svg) | Zeitreise-Panorama: Antike, Mittelalter, Jetztzeit, Zukunft |
+| ![Kampf mit Physik-Fallen](images/vision/konzept-kampf-physikfallen.svg) | Katapult, Felsbrocken, Balkenfalle, explodierende Kettenreaktion |
+| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.svg) | Zombie-König an der Elstertalbrücke, Laser-Turm im Einsatz |
+| ![HUD/UI](images/vision/konzept-hud-ui.svg) | Comic-Style UI: Ressourcen, Turmleiste, Skillbaum, Tag-Nacht-Anzeige |
 
 ## Technische Basis
 
