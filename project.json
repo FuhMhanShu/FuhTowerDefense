@@ -6,7 +6,9 @@
   "startLevel": "levels/adorf.json",
   "levels": [],
   "game": "game.json",
-  "modules": ["native.tower-defense"],
+  "modules": [
+    "native.tower-defense"
+  ],
   "assets": [
     {
       "id": "spawn_point",
@@ -39,6 +41,10 @@
     {
       "id": "adorf-heightmap",
       "path": "assets/geo/adorf.png"
+    },
+    {
+      "id": "adorf-osm",
+      "path": "assets/geo/adorf_osm.json"
     }
   ]
 }

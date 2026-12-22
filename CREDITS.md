@@ -22,14 +22,18 @@ Die Kacheln fassen mehrere Quellen zusammen
 - SRTM und GMTED2010: courtesy of the U.S. Geological Survey
 - ETOPO1: DOC/NOAA/NESDIS/NCEI, U.S. National Oceanic and Atmospheric Administration
 
+`assets/geo/adorf_osm.json` (Gebäude, Straßen, Gewässer, Landnutzung) ist aus OpenStreetMap abgeleitet:
+© OpenStreetMap contributors. Die Datei steht unter der
+[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
+siehe [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). Stand: 22.12.2026.
+
 ## Vorgesehene Daten (noch nicht im Repo)
 
-`tools/fetch_adorf_geo.py` lädt sie nach `geo-raw/`; der Ordner wird nicht eingecheckt.
+`tools/fetch_adorf_geo.py` lädt sie (und die OSM-Rohdaten) nach `geo-raw/`; der Ordner wird nicht eingecheckt.
 
 | Daten | Quellenangabe | Lizenz |
 | --- | --- | --- |
 | Gelände, Oberfläche, 3D-Gebäude, Luftbilder | Quelle: GeoSN, dl-de/by-2-0, <https://www.geodaten.sachsen.de> | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) |
-| Straßen, Gewässer, Landnutzung | © OpenStreetMap contributors | [ODbL 1.0](https://www.openstreetmap.org/copyright) |
 
 Regeln, sobald daraus Spieldaten werden:
 
@@ -51,7 +55,7 @@ Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Li
 ## Wo die Angaben im Spiel stehen
 
 - Startmenü: Engine und Grafikbibliothek
-- Levelstart Adorf: Quelle der Höhendaten
+- Levelstart Adorf: Quellen der Karten- und Höhendaten
 
 ## Vor einer Veröffentlichung
 

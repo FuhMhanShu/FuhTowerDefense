@@ -7,7 +7,8 @@
 
 `worldSize` 800 staucht den quadratischen Ausschnitt der Adorf-Höhenkarte (ca. 2,9 km) auf
 800 Einheiten, also etwa 1 : 3,6. Die Engine modelliert Gebäude, Straßen und Bäume in 1 Einheit = 1 m.
-Die falschen OSM-Daten (Plauen-Ausschnitt) wurden beim Neuaufbau von M0 entfernt.
+Seit dem 22.12.2026 sind echte OSM-Daten von Adorf eingebunden. Dadurch stehen Häuser in echter
+Größe zu dicht, und die geraden Strecken zwischen einigen Wegpunkten führen durch Häuser.
 
 ## Vorschlag
 

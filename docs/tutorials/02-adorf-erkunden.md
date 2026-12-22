@@ -13,8 +13,11 @@ die Mitte ist 0 / 0. Die Höhe Y muss zum Gelände passen.
 | Zombie | -60 / -60 |
 | Wegpunkte 1–4 | -40/-40 → -10/-35 → 10/-10 → 20/20 |
 | Basis | 40 / 40 |
-| Bauplätze 1–3 | -28/-46, 2/-30, 8/12 |
+| Bauplätze 1–3 | -28/-46, 2/-30, 3/18 |
 | Kisten 1–3 | -5/5, 30/-15, -30/20 |
+
+Gebäude, Straßen und Gewässer kommen aus OpenStreetMap. Die Karte ist noch etwa 1 : 3,6 gestaucht
+([ADR-005](../adr/005-kartenmassstab.md)), gerade Strecken zwischen Wegpunkten führen teils durch Häuser.
 
 Weg, Bauplätze und Kisten sind bisher nur Daten und Auslösezonen mit Platzhaltern.
 

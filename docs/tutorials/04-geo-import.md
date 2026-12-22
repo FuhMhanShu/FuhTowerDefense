@@ -21,5 +21,12 @@ python3 tools/fetch_adorf_geo.py          # Gelände, Oberfläche, 3D-Gebäude, 
 python3 tools/fetch_adorf_geo.py --core   # nur um die Kartenmitte
 ```
 
-Die Rohdaten landen in `geo-raw/adorf/`. Das Spiel liest sie noch nicht, der Konverter fehlt (Roadmap 2.2).
-Bisher ist nur der Ablauf mit einem Testserver geprüft, nicht der Download vom echten Server.
+Die Rohdaten landen in `geo-raw/adorf/`. Für die GeoSN-Daten fehlt noch der Konverter (Roadmap 2.2).
+Der Download von den echten Servern hat am 22.12.2026 funktioniert (rund 190 MB).
+
+Die OSM-Rohdaten lassen sich schon umrechnen:
+
+```sh
+python3 FuhGlGraphics/tools/geo_prep/fetch_osm.py --heightmap assets/geo/adorf.json \
+  --input geo-raw/adorf/osm/adorf_overpass.json --out assets/geo/adorf_osm
+```

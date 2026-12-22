@@ -207,9 +207,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          8,
-          3.31,
-          12
+          3,
+          3.15,
+          18
         ],
         "rotation-degrees": [
           0,
@@ -317,7 +317,7 @@
   "world": {
     "kind": "geo",
     "heightmapAsset": "adorf-heightmap",
-    "featuresAsset": null,
+    "featuresAsset": "adorf-osm",
     "seed": 42,
     "grid": 257,
     "worldSize": 800
@@ -335,6 +335,10 @@
           {
             "do": "message",
             "text": "Adorf, Mittelalter: Halte die Basis!"
+          },
+          {
+            "do": "message",
+            "text": "Karte: (c) OpenStreetMap contributors (ODbL)"
           },
           {
             "do": "message",
