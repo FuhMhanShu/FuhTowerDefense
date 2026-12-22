@@ -44,26 +44,31 @@ jobs:
           grep -q "world 800 x 800" smoke.log
           grep -Eq "walkable cells [1-9]" smoke.log
           grep -q "Benchmark high" smoke.log
-          grep -q "Native HUD: Türme: 0" smoke.log
-          # Ohne Türme kommen Zombies durch.
-          timeout 150 build/fuh_tower_defense . --quality standard --ticks 4500 2>&1 | tee waves.log
-          grep -Eq "Spawned [1-9][0-9]*, removed [1-9]" waves.log
-          grep -Eq "Variable game.lives = 1[0-9]$" waves.log
-          ! grep -Eq "Cannot (spawn|remove)|Unknown variable" waves.log
+          grep -q "Native HUD: Tag 1 " smoke.log
+          run() { timeout 150 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
+          # Am Tag keine Zombies.
+          run --ticks 900 | tee calm.log
+          grep -q "Spawned 0, removed 0" calm.log
+          # Nacht mit N starten, ohne Türme: 8 Zombies brechen durch, danach Tag 2.
+          run --pick key:n --ticks 7000 | tee night.log
+          grep -q "Spawned 8, removed 8" night.log
+          grep -q "Variable game.lives = 12" night.log
+          grep -q "Native HUD: Tag 2 " night.log
+          ! grep -Eq "Cannot (spawn|remove)|Unknown variable" night.log
           # Zwei Türme passen ins Gold, der dritte nicht; sie besiegen Zombies.
           S=tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,tower-slot-3,tower-slot-3
-          timeout 150 build/fuh_tower_defense . --quality standard --pick $S --ticks 4500 2>&1 | tee build.log
+          run --pick $S,key:n --ticks 7000 | tee build.log
           grep -q "Native HUD: Zu wenig Gold" build.log
           grep -q "Native HUD: Türme: 2" build.log
           grep -Eq "Native HUD: Besiegt: [1-9]" build.log
-          # Kiste am Tag einmal plündern; am nächsten Tag ist sie wieder voll.
-          timeout 100 build/fuh_tower_defense . --quality standard --pick chest-1,chest-1 2>&1 | tee loot.log
+          # Kisten: einmal am Tag, nicht ab der Dämmerung, am nächsten Tag wieder voll.
+          run --pick chest-1,chest-1 | tee loot.log
           grep -q "Native HUD: Die Kiste ist leer" loot.log
-          timeout 150 build/fuh_tower_defense . --quality standard --pick chest-1,wait:5500,chest-1 2>&1 | tee night.log
-          grep -q "Native HUD: Nachts ist Looten zu gefährlich" night.log
-          timeout 150 build/fuh_tower_defense . --quality standard --pick chest-1,wait:7400,chest-1 2>&1 | tee day.log
-          grep -q "Native HUD: Tag 2, Kisten voll: 2" day.log
+          run --pick chest-1,key:n,chest-2 | tee dusk.log
+          grep -q "Native HUD: Looten geht nur am Tag" dusk.log
+          run --pick chest-1,key:n,wait:7000,chest-1 | tee day.log
           grep -q "Native HUD: Kiste: +30 Gold" day.log
+          grep -q "Native HUD: Kisten voll: 2" day.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

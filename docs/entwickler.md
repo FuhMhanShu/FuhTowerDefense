@@ -48,5 +48,9 @@ Erster Klick wählt einen Bauplatz, zweiter Klick baut (100 Gold). Ein Turm: 14 
 
 ## Looten (M1.7)
 
-Am Tag gibt ein Klick auf eine Kiste 30 Gold. Ein Tag dauert 90 s, die Nacht 30 s; mit jedem
-neuen Tag sind die Kisten wieder voll (`loot.hpp`).
+Am Tag gibt ein Klick auf eine Kiste 30 Gold. Mit jedem neuen Tag sind die Kisten wieder voll (`loot.hpp`).
+
+## Tag und Nacht (M1.8)
+
+90 s Tag, 10 s Dämmerung, dann Nacht bis die Welle vorbei ist (`daycycle.hpp`). Taste N
+startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Zombies, alle 3 s einer.
