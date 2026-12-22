@@ -48,6 +48,7 @@ jobs:
           timeout 150 build/fuh_tower_defense . --quality standard --ticks 4500 2>&1 | tee waves.log
           grep -Eq "Spawned [1-9][0-9]*, removed [1-9]" waves.log
           grep -Eq "Variable game.lives = 1[0-9]$" waves.log
+          grep -Eq "Native HUD: Besiegt: [1-9]" waves.log
           ! grep -Eq "Cannot (spawn|remove)|Unknown variable" waves.log
           timeout 100 build/fuh_tower_defense . --quality standard --pick tower-slot-2 2>&1 | tee pick.log
           grep -q "Picked: tower-slot-2" pick.log

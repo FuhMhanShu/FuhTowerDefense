@@ -12,11 +12,12 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | --- | --- |
 | Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
-| Testpfad, Basis, 3 Bauplätze, 3 Kisten (Platzhalter) | Bauen, Schießen, Looten |
-| 1 Zombie, patrouilliert nur (Kapsel) | Wellen, Pfad zur Basis |
+| Zombies laufen zur Basis; ein Startturm schießt | Bauen, Looten |
+| 3 Bauplätze per Maus wählbar, 3 Kisten (Platzhalter) | |
+| Testwelle: alle 4 s ein Zombie | Echte Wellen |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 
-![Aktueller Stand im Player](docs/images/tutorial/titel.png)
+![Aktueller Stand im Player](docs/images/stand-m1.png)
 
 ## Vision (geplant)
 
