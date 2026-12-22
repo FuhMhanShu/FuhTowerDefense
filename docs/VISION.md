@@ -47,7 +47,7 @@ Zombie-Horden auf.
 
 - Import via `geo_import` (Overpass API + Terrain Tiles)
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant
-- Attribution: © OpenStreetMap contributors (ODbL)
+- Quellenangaben: [Lizenzen und Quellen](../CREDITS.md)
 
 ### 2. Grafik: stilisierter Comic-Look
 
@@ -121,4 +121,4 @@ Status je Plattform: [Plattform-Tests](tests.md).
 - **FuhGameEngine** (C++17, CMake): ECS, Physik (Bullet3), Spiellogik (Regeln/Variablen), Editor, Player
 - **FuhGlGraphics**: Deferred Renderer, prozedurale Generatoren, Geo-Import, Weather, Comic-Look
 - **Projektformat**: JSON (project.json, levels/, prefabs/, game.json)
-- **Lizenz**: MIT (Spiel), Source-Available (Engine), ODbL (OSM-Daten)
+- **Lizenz**: MIT (Spiel), Source-Available (Engine), eigene Lizenzen für Geodaten, siehe [Lizenzen und Quellen](../CREDITS.md)

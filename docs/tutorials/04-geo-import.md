@@ -11,3 +11,15 @@ python3 FuhGlGraphics/tools/geo_prep/fetch_osm.py --heightmap assets/geo/reichen
 Dann in `project.json` als Assets registrieren und ein Level mit `"kind": "geo"` anlegen.
 
 Koordinaten für `--bbox` liefert der erste Befehl.
+
+Quellen der neuen Daten in [CREDITS.md](../../CREDITS.md) und `assets/geo/README.md` eintragen und im Level nennen.
+
+## Genauere Daten für Adorf
+
+```sh
+python3 tools/fetch_adorf_geo.py          # Gelände, Oberfläche, 3D-Gebäude, OSM
+python3 tools/fetch_adorf_geo.py --core   # nur um die Kartenmitte
+```
+
+Die Rohdaten landen in `geo-raw/adorf/`. Das Spiel liest sie noch nicht, der Konverter fehlt (Roadmap 2.2).
+Bisher ist nur der Ablauf mit einem Testserver geprüft, nicht der Download vom echten Server.

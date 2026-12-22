@@ -335,6 +335,14 @@
           {
             "do": "message",
             "text": "Adorf, Mittelalter: Halte die Basis!"
+          },
+          {
+            "do": "message",
+            "text": "Höhendaten: Terrain Tiles (Mapzen), EU-DEM/Copernicus,"
+          },
+          {
+            "do": "message",
+            "text": "USGS, NOAA. Details: CREDITS.md"
           }
         ]
       }

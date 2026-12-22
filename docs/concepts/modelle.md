@@ -12,7 +12,7 @@ Platzhalter.
 - Format glTF/GLB, mit Skelett und Animationen (mindestens Stehen, Laufen, Angreifen, Sterben).
 - Gleiche Körperformen teilen sich ein Skelett, damit Animationen wiederverwendbar sind.
 - Detailstufen für Horden; Budgets werden nach der Lastmessung in M1 festgelegt.
-- Modelle liegen im Spiel-Repo; Herkunft und Lizenz werden je Modell notiert.
+- Modelle liegen im Spiel-Repo; Herkunft und Lizenz stehen in [CREDITS.md](../../CREDITS.md).
 
 ## Stand: Platzhalter
 

@@ -118,7 +118,7 @@ Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen (eigen
 ## M10 · Release 1.0
 
 Balancing, Tutorial im Spiel, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
-(GE-10), Lizenzen prüfen, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
+(GE-10), [Lizenz-Checkliste](../CREDITS.md#vor-einer-veröffentlichung) abarbeiten, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
 
 ## Optional
 

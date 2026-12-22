@@ -1,4 +1,5 @@
 build/
+geo-raw/
 *.ppm
 __pycache__/
 *.pyc

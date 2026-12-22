@@ -1,0 +1,60 @@
+# Lizenzen und Quellen
+
+Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 22.12.2026.
+
+## Was die MIT-Lizenz abdeckt
+
+Die [MIT-Lizenz](LICENSE) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
+(`assets/models/`) und die Bilder (`docs/images/`). Modelle und Konzeptbilder entstehen aus den
+Skripten in `tools/`, der Screenshot aus dem Spiel.
+
+**Nicht** unter MIT stehen Geodaten (`assets/geo/`, `geo-raw/`) und die Engine. Dafür gelten die
+Lizenzen unten.
+
+## Im Repo enthaltene Daten
+
+`assets/geo/adorf.png` und `adorf.json` (Höhen von Adorf) stammen aus den
+[Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (AWS Open Data, Mapzen/Tilezen).
+Die Kacheln fassen mehrere Quellen zusammen
+([vollständige Liste](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)):
+
+- EU-DEM: Produced using Copernicus data and information funded by the European Union - EU-DEM layers
+- SRTM und GMTED2010: courtesy of the U.S. Geological Survey
+- ETOPO1: DOC/NOAA/NESDIS/NCEI, U.S. National Oceanic and Atmospheric Administration
+
+## Vorgesehene Daten (noch nicht im Repo)
+
+`tools/fetch_adorf_geo.py` lädt sie nach `geo-raw/`; der Ordner wird nicht eingecheckt.
+
+| Daten | Quellenangabe | Lizenz |
+| --- | --- | --- |
+| Gelände, Oberfläche, 3D-Gebäude, Luftbilder | Quelle: GeoSN, dl-de/by-2-0, <https://www.geodaten.sachsen.de> | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) |
+| Straßen, Gewässer, Landnutzung | © OpenStreetMap contributors | [ODbL 1.0](https://www.openstreetmap.org/copyright) |
+
+Regeln, sobald daraus Spieldaten werden:
+
+- Bei umgerechneten GeoSN-Daten den Zusatz „Daten verändert“ angeben.
+- Aus OSM abgeleitete Datensätze stehen beim Veröffentlichen wieder unter der ODbL.
+- OSM- und GeoSN-Daten in getrennten Dateien halten, damit die Lizenzen nicht vermischt werden.
+- Quelle in `assets/geo/README.md`, in der JSON-Datei neben den Daten und im Spiel nennen.
+
+## Engine und Bibliotheken
+
+- Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) by FuhMhanShu
+- Powered by [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu
+
+Beide sind Source-Available (nicht Open Source); kommerzielle Nutzung braucht eine Vereinbarung mit
+dem Rechteinhaber. Wer das MIT-Spiel weitergibt, muss diese Lizenzen also mit beachten.
+Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Lizenztexten in deren
+[THIRD_PARTY.md](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/THIRD_PARTY.md).
+
+## Wo die Angaben im Spiel stehen
+
+- Startmenü: Engine und Grafikbibliothek
+- Levelstart Adorf: Quelle der Höhendaten
+
+## Vor einer Veröffentlichung
+
+- [ ] `LICENSE`, `CREDITS.md`, `assets/geo/README.md` und die Lizenztexte der Engine liegen dem Spiel bei
+- [ ] Alle verwendeten Datenquellen werden im Spiel genannt
+- [ ] Herkunft und Lizenz neuer Modelle, Klänge und Schriften sind hier eingetragen

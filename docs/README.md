@@ -23,6 +23,7 @@
 ## Projekt und Technik
 
 - [Vision](VISION.md)
+- [Lizenzen und Quellen](../CREDITS.md)
 - [Roadmap](roadmap.md)
 - [Engine-Anforderungen](engine-anforderungen.md)
 - [Arbeitsweise](arbeitsweise.md)
