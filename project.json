@@ -1,0 +1,24 @@
+{
+  "formatVersion": 2,
+  "projectId": "fuh-tower-defense",
+  "name": "FuhTowerDefense - Zombies im Vogtland",
+  "engineVersion": "0.1.0",
+  "startLevel": "levels/adorf.json",
+  "levels": [],
+  "game": "game.json",
+  "modules": [],
+  "assets": [
+    {"id": "marker", "path": "prefabs/marker.json"},
+    {"id": "spawn_point", "path": "prefabs/spawn_point.json"},
+    {"id": "waypoint", "path": "prefabs/waypoint.json"},
+    {"id": "tower_slot", "path": "prefabs/tower_slot.json"},
+    {"id": "base", "path": "prefabs/base.json"},
+    {"id": "zombie_grunt", "path": "prefabs/enemies/zombie_grunt.json"},
+    {"id": "zombie_runner", "path": "prefabs/enemies/zombie_runner.json"},
+    {"id": "zombie_tank", "path": "prefabs/enemies/zombie_tank.json"},
+    {"id": "arrow_tower", "path": "prefabs/towers/arrow_tower.json"},
+    {"id": "arrow", "path": "prefabs/projectiles/arrow.json"},
+    {"id": "adorf-heightmap", "path": "assets/geo/adorf.png"},
+    {"id": "adorf-osm", "path": "assets/geo/plauen-mini_osm.json"}
+  ]
+}

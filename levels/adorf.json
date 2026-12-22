@@ -1,0 +1,53 @@
+{
+  "formatVersion": 2,
+  "id": "adorf",
+  "mode": "authored",
+  "authored": [
+    {"id": "spawn", "prefabAsset": "spawn_point", "variantAsset": null,
+     "transform": {"translation": [400, 0, 400], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "zombie-spawn", "prefabAsset": "marker", "variantAsset": null,
+     "transform": {"translation": [100, 0, 100], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "waypoint-1", "prefabAsset": "waypoint", "variantAsset": null,
+     "transform": {"translation": [200, 0, 200], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "waypoint-2", "prefabAsset": "waypoint", "variantAsset": null,
+     "transform": {"translation": [400, 0, 250], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "waypoint-3", "prefabAsset": "waypoint", "variantAsset": null,
+     "transform": {"translation": [600, 0, 400], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "waypoint-4", "prefabAsset": "waypoint", "variantAsset": null,
+     "transform": {"translation": [500, 0, 600], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "base", "prefabAsset": "base", "variantAsset": null,
+     "transform": {"translation": [700, 0, 700], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "tower-slot-1", "prefabAsset": "tower_slot", "variantAsset": null,
+     "transform": {"translation": [300, 0, 300], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "tower-slot-2", "prefabAsset": "tower_slot", "variantAsset": null,
+     "transform": {"translation": [500, 0, 350], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "tower-slot-3", "prefabAsset": "tower_slot", "variantAsset": null,
+     "transform": {"translation": [450, 0, 500], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "zombie-1", "prefabAsset": "zombie_grunt", "variantAsset": null,
+     "transform": {"translation": [100, 0, 100], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "zombie-2", "prefabAsset": "zombie_runner", "variantAsset": null,
+     "transform": {"translation": [120, 0, 90], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}},
+    {"id": "zombie-3", "prefabAsset": "zombie_tank", "variantAsset": null,
+     "transform": {"translation": [80, 0, 110], "rotation-degrees": [0, 0, 0], "scale": [1, 1, 1]}}
+  ],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "geo",
+    "heightmapAsset": "adorf-heightmap",
+    "featuresAsset": "adorf-osm",
+    "seed": 42,
+    "grid": 257,
+    "worldSize": 800
+  },
+  "logic": {
+    "variables": [],
+    "timers": [],
+    "rules": [
+      {"id": "level-start", "when": {"event": "start"},
+       "then": [{"do": "message", "text": "Level: Adorf im Vogtland - Mittelalter"}]},
+      {"id": "zombie-reached-base-1", "when": {"event": "npc_touch", "source": "zombie-1"},
+       "then": [{"do": "message", "text": "Ein Zombie hat die Basis erreicht!"}]}
+    ]
+  }
+}
