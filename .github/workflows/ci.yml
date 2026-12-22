@@ -56,6 +56,14 @@ jobs:
           grep -q "Native HUD: Zu wenig Gold" build.log
           grep -q "Native HUD: Türme: 2" build.log
           grep -Eq "Native HUD: Besiegt: [1-9]" build.log
+          # Kiste am Tag einmal plündern; am nächsten Tag ist sie wieder voll.
+          timeout 100 build/fuh_tower_defense . --quality standard --pick chest-1,chest-1 2>&1 | tee loot.log
+          grep -q "Native HUD: Die Kiste ist leer" loot.log
+          timeout 150 build/fuh_tower_defense . --quality standard --pick chest-1,wait:5500,chest-1 2>&1 | tee night.log
+          grep -q "Native HUD: Nachts ist Looten zu gefährlich" night.log
+          timeout 150 build/fuh_tower_defense . --quality standard --pick chest-1,wait:7400,chest-1 2>&1 | tee day.log
+          grep -q "Native HUD: Tag 2, Kisten voll: 2" day.log
+          grep -q "Native HUD: Kiste: +30 Gold" day.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

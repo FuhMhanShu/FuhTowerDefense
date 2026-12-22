@@ -41,7 +41,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 std::vector<entity::Entity> done; // keine Strukturänderung während each()
                 std::vector<std::string> clicks, paid, refused;
                 registry.each<runtime::Picked>([&](entity::Entity entity, runtime::Picked& picked) {
-                    clicks.push_back(picked.id);
+                    clicks.push_back(picked.id.rfind("tower-slot-", 0) == 0 ? picked.id : std::string());
                     done.push_back(entity);
                 });
                 registry.each<runtime::Spent>([&](entity::Entity entity, runtime::Spent& spent) {

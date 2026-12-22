@@ -45,3 +45,8 @@ WASD verschiebt die Kamera, Q/E dreht, Mausrad zoomt, Linksklick wählt einen Ba
 
 Erster Klick wählt einen Bauplatz, zweiter Klick baut (100 Gold). Ein Turm: 14 m Reichweite,
 1 Schaden je Sekunde. Zombies haben 6 Leben, jeder besiegte bringt 10 Gold.
+
+## Looten (M1.7)
+
+Am Tag gibt ein Klick auf eine Kiste 30 Gold. Ein Tag dauert 90 s, die Nacht 30 s; mit jedem
+neuen Tag sind die Kisten wieder voll (`loot.hpp`).
