@@ -79,7 +79,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tutorial-screenshots
-          /docs/images/tutorial/*.png
+          path: docs/images/tutorial/*.png
 
   docs-check:
     runs-on: ubuntu-latest
