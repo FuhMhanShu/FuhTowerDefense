@@ -8,8 +8,7 @@ Platzhalter.
 
 ## Regeln
 
-- Erst der Stil (Roadmap-Schritt 2.1) mit kurzem Stilblatt: Proportionen, Farben, Detailgrad.
-  Vorher entstehen keine endgültigen Modelle.
+- Maßgeblich ist das [Stilblatt](stil.md).
 - Format glTF/GLB, mit Skelett und Animationen (mindestens Stehen, Laufen, Angreifen, Sterben).
 - Gleiche Körperformen teilen sich ein Skelett, damit Animationen wiederverwendbar sind.
 - Detailstufen für Horden; Budgets werden nach der Lastmessung in M1 festgelegt.

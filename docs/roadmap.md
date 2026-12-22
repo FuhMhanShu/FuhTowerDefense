@@ -51,7 +51,7 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
 | Schritt | Aufgabe | Anforderung | Abnahme |
 | --- | --- | --- | --- |
-| 2.1 | Grafikstil entscheiden (Comic oder realistischer), Stilblatt | – | ADR mit Testbild aus der Engine |
+| 2.1 | [Comic-Stil](concepts/stil.md) (entschieden) in der Engine umsetzen | GE-12 | Testbild aus der Engine passt zum Stilblatt |
 | 2.2 | Echte Adorf-OSM-Daten, Maßstab festlegen | [ADR-005](adr/005-kartenmassstab.md) | Gebäude und Straßen passen zum Gelände |
 | 2.3 | Straßen, Brücken, Licht verbessern | GL-01, GL-02 | Vorher/Nachher-Bilder aus dem Spiel |
 | 2.4 | [Eigene Modelle](concepts/modelle.md) für Zombie und Menschen, dazu Turm und Basis; animiert | GE-03, GE-11 | Keine Platzhalter mehr, Stil passt zum Stilblatt |
@@ -128,4 +128,4 @@ Browser-Version (Engine-Stufen W0–W4), Gamepad (CO-01), weitere Vogtland-Orte.
 | Engine und Spiel ändern sich gleichzeitig | Spiel bricht | Commit festpinnen, Update als eigener PR |
 | Vier Epochen sind sehr viel Inhalt | Kein fertiges Spiel | Demo (M6) zuerst, danach neu entscheiden |
 | Mauern und Wegfindung | Zombies bleiben hängen | Feste Bauabschnitte, Headless-Tests je Kombination |
-| Grafikstil spät entschieden | Modelle doppelt | Entscheidung in 2.1 vor allen Modellen |
+| Comic-Look auf Pi 5 zu teuer | Stil nicht haltbar | GE-12 früh messen |
