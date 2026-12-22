@@ -33,7 +33,7 @@ an echten Orten des Vogtlands. Details: [docs/VISION.md](docs/VISION.md).
 # Engine im festgepinnten Stand holen und das Spiel bauen
 tools/build.sh
 
-# Spielen (hohe Grafik; ab OpenGL 3.3)
+# Spielen (hohe Grafik ab OpenGL 3.3, darunter automatisch Standard, auch Pi 5)
 build/fuh_tower_defense .
 
 # schwächere Hardware, Messung, Editor
