@@ -1,7 +1,7 @@
 # FuhTowerDefense – Zombies im Vogtland
 
 Ein Tower Defense Spiel, das in **echten Orten des Vogtlands** (Sachsen, Deutschland) spielt.
-Die Karten basieren auf echtem Gelände, OpenStreetMap-Daten sollen folgen. Verteidige mittelalterliche
+Die Karten basieren auf echtem Gelände, dazu Gebäude, Straßen und Gewässer aus OpenStreetMap. Verteidige mittelalterliche
 Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen durch die Epochen.
 
 > ⚠️ **Frühes Gerüst – noch nicht spielbar.** Alles unter „Vision“ ist geplant.
@@ -10,7 +10,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 
 | Vorhanden | Fehlt noch (M1) |
 | --- | --- |
-| Level Adorf mit Gelände, ohne Gebäude und Straßen | Gebäude, Straßen, Gras |
+| Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
 | Testpfad, Basis, 3 Bauplätze, 3 Kisten (Platzhalter) | Bauen, Schießen, Looten |
 | 1 Zombie, patrouilliert nur (Kapsel) | Wellen, Pfad zur Basis |
@@ -82,7 +82,8 @@ FuhTowerDefense/
 ## Lizenz
 
 Code, Level und eigene Modelle: [MIT](LICENSE). Geodaten und Engine haben eigene Lizenzen, siehe
-[Lizenzen und Quellen](CREDITS.md). Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
+[Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
+Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
 mit EU-DEM/Copernicus.
 
 Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) · [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu
