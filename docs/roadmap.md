@@ -41,7 +41,7 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 | --- | --- | --- | --- |
 | 1.1 ✅ | Spiel als natives Modul, eigener Host, Engine-Commit festgepinnt | TD-01 (A, B.1 vorhanden) | Host lädt Adorf, CI baut ihn |
 | 1.2 ✅ | Zombies spawnen und entfernen | TD-02 | Nach Neustart keine Reste |
-| 1.3 | Kamera und Bauplatz-Auswahl | TD-03 | Bauplatz per Maus wählbar |
+| 1.3 ✅ | Kamera und Bauplatz-Auswahl | TD-03 | Bauplatz per Maus wählbar |
 | 1.4 | Pfad zur Basis | TD-04 | Zombie erreicht die Basis, Leben sinkt |
 | 1.5 | Turmangriff | TD-05 | Headless-Test: Turm besiegt Zombie |
 | 1.6 | Bauen und UI | TD-06 | Gold nur bei gültigem Bau abgezogen |
