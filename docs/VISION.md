@@ -71,6 +71,13 @@ der Zukunft. Später folgen Dämonen. Details: [Story](concepts/story.md), [Epoc
 
 ![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 
+Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit**.
+
+**Superwaffen:** Jede Epoche hat eine, auf die man durch Looten hinarbeitet
+([Story](concepts/story.md#superwaffen)).
+
+![Finale in der Jetztzeit](images/vision/konzept-finale-jetztzeit.png)
+
 ### 5. Türme & Skill-System
 
 Türme mit drei Ausbauzweigen: [Türme & Skills](concepts/tuerme-skills.md).
