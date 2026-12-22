@@ -7,10 +7,11 @@ Reihenfolge nach der [Story](story.md):
 
 | Akt | Epoche | `era` | Besonderheiten |
 | --- | --- | --- | --- |
+| Prolog | Jetztzeit | `modern` | Entdeckung alter Spuren |
 | I | Antike | `antique` | Erste Horden, Streitwagen |
 | II | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
 | III | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
 
-Ob die Jetztzeit (`modern`) vorkommt, ist offen. M1 bleibt das Mittelalter-Level.
+M1 bleibt das Mittelalter-Level.
 
 Gleicher Ort, andere Zeit: Architektur, Props und Türme wechseln.

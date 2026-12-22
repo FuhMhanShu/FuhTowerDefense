@@ -6,6 +6,7 @@ Die Hölle kann in großen Abständen durch ein besonderes Ereignis untote Horde
 
 | Akt | Epoche | Inhalt |
 | --- | --- | --- |
+| Prolog | Jetztzeit | Nach einem Schwarmbeben werden alte Spuren früherer Horden entdeckt |
 | I | Antike | Die Horden kommen zum ersten Mal |
 | II | Mittelalter | Der Riss öffnet sich erneut |
 | III | Zukunft | Die nächste Wiederkehr |
@@ -15,7 +16,7 @@ Später können neben den Untoten auch Dämonen auftreten.
 ## Offen
 
 - **Auslöser:** Vorschlag ist ein Erdbebenschwarm (im Vogtland real bekannt) unter einem Blutmond.
-- **Jetztzeit:** keine Horden-Epoche; möglich als Prolog, in dem man alte Spuren findet.
+- **Prolog:** Welche Spuren man findet und wie man in die Vergangenheit gelangt.
 - **Antike im Vogtland:** eher germanische Siedlung als Säulentempel.
 
 ![Der erste Riss](../images/vision/konzept-story-erster-riss.png)
