@@ -17,7 +17,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
 | 3 Bauplätze per Maus wählbar, 3 Kisten | |
-| Je Nacht eine Welle (8, 12, 16 Zombies) | Weitere Gegnertypen |
+| Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner ab Nacht 2, Tank in Nacht 3 | Werfer, Boss |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 | Alle Modelle im Editor ansehen, ändern, durch animierte GLB ersetzen | |
 

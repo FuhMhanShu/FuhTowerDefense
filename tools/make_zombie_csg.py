@@ -137,6 +137,7 @@ def noise(p):
 
 LO, HI = [-.52,-.04,-.24], [.52,1.94,.34]      # Rechenraum
 ANIM, DUR = "walk", 1.2
+CLIPS = None                                   # [(Name, Dauer, Pose)]; None = nur ANIM
 
 def mesh(h):
     """Surface Nets: eine Ecke je geschnittener Zelle, ein Viereck je geschnittener Kante."""
@@ -220,7 +221,7 @@ def write_glb(path, V, N, F, fm, jt, wt):
         sel = F[fm == i]
         if not len(sel): continue
         prims.append({"attributes":attr, "indices":put(sel.astype(np.uint32).ravel(),5125,"SCALAR",34963), "material":len(mats)})
-        m = {"name":name, "pbrMetallicRoughness":{"baseColorFactor":[*col,1], "metallicFactor":0, "roughnessFactor":.9}}
+        m = {"name":name, "pbrMetallicRoughness":{"baseColorFactor":[*(round(c**2.2,5) for c in col),1], "metallicFactor":0, "roughnessFactor":.9}}
         if name == "auge": m["emissiveFactor"] = list(col)
         mats.append(m)
     nodes = []
@@ -229,18 +230,21 @@ def write_glb(path, V, N, F, fm, jt, wt):
         nodes.append({"name":name, "translation":(POS[IDX[name]] - (POS[IDX[parent]] if parent else 0)).tolist(),
                       **({"children":kids} if kids else {})})
     ibm = np.array([[1,0,0,0, 0,1,0,0, 0,0,1,0, -p[0],-p[1],-p[2],1] for p in POS], np.float32)
-    times = np.linspace(0, DUR, 25, dtype=np.float32); poses = [pose(k/24) for k in range(25)]
-    tin = put(times,5126,"SCALAR",mm=True); samplers, channels = [], []
-    def channel(node, what, data, typ):
-        samplers.append({"input":tin, "output":put(data,5126,typ), "interpolation":"LINEAR"})
-        channels.append({"sampler":len(samplers)-1, "target":{"node":node, "path":what}})
-    for name, i in IDX.items(): channel(i, "rotation", np.array([p[0][name] for p in poses], np.float32), "VEC4")
-    channel(0, "translation", np.array([POS[0]+p[1] for p in poses], np.float32), "VEC3")
+    animations = []
+    for clip, dur, at in CLIPS or [(ANIM, DUR, pose)]:
+        times = np.linspace(0, dur, 25, dtype=np.float32); poses = [at(k/24) for k in range(25)]
+        tin = put(times,5126,"SCALAR",mm=True); samplers, channels = [], []
+        def channel(node, what, data, typ):
+            samplers.append({"input":tin, "output":put(data,5126,typ), "interpolation":"LINEAR"})
+            channels.append({"sampler":len(samplers)-1, "target":{"node":node, "path":what}})
+        for name, i in IDX.items(): channel(i, "rotation", np.array([p[0][name] for p in poses], np.float32), "VEC4")
+        channel(0, "translation", np.array([POS[0]+p[1] for p in poses], np.float32), "VEC3")
+        animations.append({"name":clip, "samplers":samplers, "channels":channels})
     nodes.append({"name":"zombie", "mesh":0, "skin":0})
     doc = {"asset":{"version":"2.0", "generator":"tools/make_zombie_csg.py"}, "scene":0,
            "scenes":[{"nodes":[0, len(nodes)-1]}], "nodes":nodes, "meshes":[{"name":"zombie", "primitives":prims}],
            "materials":mats, "skins":[{"joints":list(range(len(J))), "skeleton":0, "inverseBindMatrices":put(ibm,5126,"MAT4")}],
-           "animations":[{"name":ANIM, "samplers":samplers, "channels":channels}],
+           "animations":animations,
            "accessors":acc, "bufferViews":views, "buffers":[{"byteLength":len(blob)}]}
     js = json.dumps(doc, separators=(",",":")).encode(); js += b" "*(-len(js) % 4); blob.extend(b"\0"*(-len(blob) % 4))
     path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28+len(js)+len(blob)) + struct.pack("<I4s", len(js), b"JSON")
