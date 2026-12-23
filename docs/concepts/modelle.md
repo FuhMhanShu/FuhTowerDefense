@@ -49,3 +49,8 @@ Der Player spielt sie einmal an der Stelle des Besiegten (`SpawnRequest::deathMo
 
 **Angriff:** `zombie-attack` (12 Bilder): ausholen und zuschlagen, einmal bei Ankunft an der
 Burgmauer (`arriveModel`, `arriveDistance` 2,9 m).
+
+**Kulisse:** `lantern` (Wegpunkte, Flamme flackert), `build-site` (Bauplätze), `graves`
+(Zombie-Spawn), alle in `props.hpp`, gesetzt von `decoSystem`.
+
+![Kulisse](../images/modell-kulisse-csg.png)

@@ -20,5 +20,8 @@ int main() {
     ok &= check("basis", towerdefense::props::baseFrames(3), 60000);
     ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 40000);
     ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 40000);
+    ok &= check("laterne", towerdefense::props::lanternFrames(3), 30000);
+    ok &= check("bauplatz", {towerdefense::props::buildSite()}, 30000);
+    ok &= check("graeber", {towerdefense::props::graves()}, 40000);
     return ok ? 0 : 1;
 }
