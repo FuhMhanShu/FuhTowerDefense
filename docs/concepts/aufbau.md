@@ -1,14 +1,19 @@
 # Aufbaustrategie
 
-> Status: **3.1 umgesetzt** (Abschnitte ausbauen). Zombies nehmen bisher weiter ihren festen Weg durch die Lücke;
-> Umwege (3.2) und Angriffe auf Mauern (3.3) fehlen noch.
+> Status: **3.1 und 3.2 umgesetzt**: Abschnitte ausbauen, Zombies suchen sich die Lücke.
+> Angriffe auf Mauern und Reparatur (3.3) fehlen noch.
 
 ![Palisade und Zaun am Markt, aus dem Spiel](../images/m3-bauabschnitte.png)
 
-**So geht es:** Tagsüber einen Abschnitt anklicken, nochmal klicken baut die nächste Stufe. Zwei Reihen mit je vier
-Abschnitten (7 m) sperren den Markt bis auf eine Lücke von 7 m: `wall-1` bis `wall-4` vor dem Markt, `wall-5` bis `wall-8`
-vor der Basis. Material liegt in den Kisten (je 8 Holz, 5 Stein, 1 Eisen). Es reicht nie für alles.
+**So geht es:** Tagsüber einen Abschnitt anklicken, nochmal klicken baut die nächste Stufe. Zwei Reihen mit je fünf
+Abschnitten (7 m) sperren den Markt: `wall-1` bis `wall-5` vor dem Markt, `wall-6` bis `wall-10` vor der Basis. Material liegt in den Kisten (je 8 Holz, 5 Stein, 1 Eisen). Es reicht nie für alles.
 Kosten und Stufen stehen in `sections.hpp`.
+
+**Umwege:** Bis zum Platz (`waypoint-2`) ist der Weg fest, danach nehmen die Zombies den kürzesten freien Weg zur Basis.
+Tagsüber zeigen rote Pfeile, wo sie laufen werden, und ändern sich mit jedem Bau. Alle Stufen sperren gleich gut. Bis 3.3
+bleibt in jeder Reihe eine Lücke offen, sonst kämen die Zombies nicht weiter und die Nacht würde nie enden.
+
+![Pfeile zeigen den Weg durch die Lücke](../images/m3-umweg.png)
 
 Tagsüber wird nicht nur gelootet, sondern auch die Ortschaft abgeriegelt. Ziel ist, die Horden
 auf wenige Engstellen zu lenken, an denen Türme und Fallen wirken.

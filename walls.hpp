@@ -3,6 +3,7 @@
 
 #include "daycycle.hpp"
 #include "sections.hpp"
+#include "waves.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -64,6 +65,8 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     if (!isWall(id)) continue;
                     const auto next = std::size_t(walls.stage[id] + 1);
                     if (next >= wallStages.size()) walls.message = "fertig ausgebaut";
+                    else if (lastGap(std::stoi(id.substr(5)), [&](int n) { return walls.stage["wall-" + std::to_string(n)]; }))
+                        walls.message = "letzte Lücke der Reihe, muss offen bleiben";
                     else if (!day) walls.message = "Bauen geht nur am Tag";
                     else if (!again) walls.message = std::string("nochmal klicken: ") + wallStages[next].name + " (" + costText(wallStages[next].cost) + ")";
                     else if (walls.pending.empty()) {
@@ -74,10 +77,18 @@ inline fuhgame::project::NativeSystem wallSystem() {
                             {{"game.stone", double(cost.stone)}, {"game.iron", double(cost.iron)}}});
                     }
                 }
-                registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
+                std::vector<std::pair<entity::Entity, std::string>> closing; // keine Strukturänderung während each()
+                registry.each<runtime::Prop>([&](entity::Entity entity, runtime::Prop& prop) {
                     const auto section = walls.stage.find(prop.at);
-                    if (section != walls.stage.end()) prop.model = wallStages[std::size_t(section->second)].model;
+                    if (section == walls.stage.end()) return;
+                    prop.model = wallStages[std::size_t(section->second)].model;
+                    if (section->second > 0 && !registry.get<runtime::Obstacle>(entity)) closing.emplace_back(entity, prop.at);
                 });
+                for (const auto& [entity, at] : closing) registry.emplace<runtime::Obstacle>(entity, runtime::Obstacle{at, 3.5f, .5f});
+                // Tagsüber zeigen Pfeile am Boden, wo die Horde nachts langläuft.
+                const bool preview = registry.get<runtime::RoutePreview>(state) != nullptr;
+                if (day && !preview) registry.emplace<runtime::RoutePreview>(state, runtime::RoutePreview{horde::start, horde::route()});
+                else if (!day && preview) registry.remove<runtime::RoutePreview>(state);
                 *registry.get<Walls>(state) = std::move(walls);
             }};
 }

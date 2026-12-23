@@ -339,6 +339,28 @@
       "variantAsset": null,
       "transform": {
         "translation": [
+          -27,
+          39.42,
+          6.2
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-4",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
           -25.5,
           39.38,
           13.04
@@ -356,7 +378,7 @@
       }
     },
     {
-      "id": "wall-4",
+      "id": "wall-5",
       "prefabAsset": "wall_section",
       "variantAsset": null,
       "transform": {
@@ -378,7 +400,7 @@
       }
     },
     {
-      "id": "wall-5",
+      "id": "wall-6",
       "prefabAsset": "wall_section",
       "variantAsset": null,
       "transform": {
@@ -400,7 +422,7 @@
       }
     },
     {
-      "id": "wall-6",
+      "id": "wall-7",
       "prefabAsset": "wall_section",
       "variantAsset": null,
       "transform": {
@@ -422,7 +444,29 @@
       }
     },
     {
-      "id": "wall-7",
+      "id": "wall-8",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          26,
+          37.85,
+          -5.4
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-9",
       "prefabAsset": "wall_section",
       "variantAsset": null,
       "transform": {
@@ -444,7 +488,7 @@
       }
     },
     {
-      "id": "wall-8",
+      "id": "wall-10",
       "prefabAsset": "wall_section",
       "variantAsset": null,
       "transform": {

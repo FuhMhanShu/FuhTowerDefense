@@ -85,6 +85,12 @@ jobs:
           run --pick chest-1,chest-2,wall-2,wall-2,wall-2,key:n,wait:7000,wall-2 | tee wallday.log
           grep -q "Native HUD: Tag 2 " wallday.log
           grep -q "Native HUD: Abschnitt 2: Steinmauer, gebaut" wallday.log # auf der Palisade vom Vortag
+          # Vier von fünf Abschnitten zu: Die Horde nimmt die Lücke, die letzte lässt sich nicht schließen.
+          run --pick chest-1,chest-2,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,key:n --ticks 7000 | tee gap.log
+          grep -q "Native HUD: Abschnitt 5: leer, letzte Lücke der Reihe" gap.log
+          grep -q "Spawned 8, removed 8" gap.log
+          if grep -q "Route preview: no way" gap.log; then exit 1; fi
+          test "$(grep "Route preview" gap.log | sort -u | wc -l)" -ge 2 # der Weg ändert sich mit dem Bau
           # Beide Ausgänge: ohne Türme verloren, mit zwei Türmen nach drei Nächten gewonnen.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "outcome lost" lost.log

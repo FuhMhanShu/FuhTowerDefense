@@ -19,7 +19,19 @@ constexpr std::array<WallStage, 4> wallStages{{{"leer", "wall-site", {}},
                                                {"Zaun", "fence", {5, 0, 0}},
                                                {"Palisade", "palisade", {12, 0, 0}},
                                                {"Steinmauer", "stone-wall", {0, 10, 2}}}};
-constexpr int wallCount = 8; // wall-1 bis wall-4 vor dem Markt, wall-5 bis wall-8 vor der Basis
+// Zwei Reihen quer über den Markt, je fünf Abschnitte von Nord nach Süd: wall-1 bis wall-5 vor dem
+// Markt, wall-6 bis wall-10 vor der Basis.
+constexpr int rowLength = 5, wallCount = 2 * rowLength;
+
+/// Solange Zombies Mauern noch nicht angreifen (M3.3), muss in jeder Reihe eine Lücke bleiben.
+/// `stage(n)`: Stufe von Abschnitt n (ab 1).
+template <class Stage> bool lastGap(int number, const Stage& stage) {
+    if (stage(number) > 0) return false;
+    const int first = (number - 1) / rowLength * rowLength + 1;
+    for (int n = first; n < first + rowLength; ++n)
+        if (n != number && stage(n) == 0) return false;
+    return true;
+}
 constexpr Materials startMaterials{10, 0, 0}, chestMaterials{8, 5, 1};
 
 inline std::string costText(const Materials& cost) {

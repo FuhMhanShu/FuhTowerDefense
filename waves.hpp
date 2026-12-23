@@ -15,6 +15,12 @@ namespace towerdefense {
 
 constexpr int lastDay = 3;
 
+// Bis zum Platz fester Weg, danach suchen sich die Zombies selbst die Lücke zur Basis (M3.2).
+namespace horde {
+constexpr const char* start = "zombie-spawn";
+inline std::vector<std::string> route() { return {"waypoint-1", "waypoint-2", "base"}; }
+} // namespace horde
+
 struct Waves {
     double time = 0.0, nextSpawn = 0.25;
     int number = 0, arrived = 0, defeated = 0;
@@ -91,8 +97,8 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     const std::string id = type.id, name = enemyName(type, ++waves.number);
                     --waves.left;
                     const auto request = registry.create();
-                    registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, id, "zombie-spawn",
-                        {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}, type.health, id, id + "-death",
+                    registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, id, horde::start,
+                        horde::route(), type.health, id, id + "-death",
                         id + "-attack", type.arriveDistance}); // greift vor der Burgmauer an
                     waves.nextSpawn = waves.time + interval;
                 }
