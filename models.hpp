@@ -19,13 +19,15 @@ inline fuhgame::project::NativeSystem modelSystem() {
                 registry.each<runtime::Model>([&](entity::Entity, runtime::Model&) { found = true; });
                 if (found) return;
                 // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
+                const auto keep = tower::mesh();
+                const auto castle = props::baseParts();
                 for (auto model : {runtime::Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
                                    runtime::Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
                                    runtime::Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
-                                   runtime::Model{"tower", {tower::mesh()}, 0.f},
+                                   runtime::Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
                                    runtime::Model{"archer", tower::shootFrames(12), 0.f},
                                    runtime::Model{"chest", props::chestFrames(), 0.f},
-                                   runtime::Model{"base", props::baseFrames(), 0.f},
+                                   runtime::Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
                                    runtime::Model{"lantern", props::lanternFrames(), 0.f},
                                    runtime::Model{"build-site", {props::buildSite()}, 0.f},
                                    runtime::Model{"graves", {props::graves()}, 0.f}}) {

@@ -2,6 +2,8 @@
 // und derselbe Schlurfgang wie tools/make_zombie_csg.py, gebaut mit fuhgl::render::sculpt.
 #pragma once
 
+#include "lighten.hpp"
+
 #include <fuhgl/render/sculpt.hpp>
 
 #include <algorithm>
@@ -237,15 +239,15 @@ inline std::vector<fuhgl::render::MeshData> posed(const sc::Model& model, int co
 }
 
 inline std::vector<fuhgl::render::MeshData> dieFrames(int count, float voxel) {
-    return posed(sculpt().build(voxel, paint), count, die, float(count - 1));
+    return posed(lighten(sculpt().build(voxel, paint), .001f), count, die, float(count - 1));
 }
 
 inline std::vector<fuhgl::render::MeshData> walkFrames(int count, float voxel) {
-    return posed(sculpt().build(voxel, paint), count, walk, float(count));
+    return posed(lighten(sculpt().build(voxel, paint), .001f), count, walk, float(count));
 }
 
 inline std::vector<fuhgl::render::MeshData> attackFrames(int count, float voxel) {
-    return posed(sculpt().build(voxel, paint), count, attack, float(count - 1));
+    return posed(lighten(sculpt().build(voxel, paint), .001f), count, attack, float(count - 1));
 }
 
 } // namespace towerdefense::zombie

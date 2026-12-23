@@ -13,7 +13,8 @@ Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
-`assets/geo/adorf.png` und `adorf.json` (Höhen von Adorf) stammen aus den
+`assets/geo/adorf.png` und `adorf.json` (Höhen von Adorf) und der Ausschnitt
+`assets/geo/adorf-markt.png` mit `adorf-markt.json` stammen aus den
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (AWS Open Data, Mapzen/Tilezen).
 Die Kacheln fassen mehrere Quellen zusammen
 ([vollständige Liste](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)):
@@ -22,8 +23,8 @@ Die Kacheln fassen mehrere Quellen zusammen
 - SRTM und GMTED2010: courtesy of the U.S. Geological Survey
 - ETOPO1: DOC/NOAA/NESDIS/NCEI, U.S. National Oceanic and Atmospheric Administration
 
-`assets/geo/adorf_osm.json` (Gebäude, Straßen, Gewässer, Landnutzung) ist aus OpenStreetMap abgeleitet:
-© OpenStreetMap contributors. Die Datei steht unter der
+`assets/geo/adorf_osm.json` und der Ausschnitt `assets/geo/adorf-markt_osm.json` (Gebäude, Straßen,
+Gewässer, Landnutzung) sind aus OpenStreetMap abgeleitet: © OpenStreetMap contributors. Beide Dateien stehen unter der
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
 siehe [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). Stand: 22.12.2026.
 

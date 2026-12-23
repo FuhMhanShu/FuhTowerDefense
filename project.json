@@ -39,12 +39,12 @@
       "path": "prefabs/enemies/zombie.json"
     },
     {
-      "id": "adorf-heightmap",
-      "path": "assets/geo/adorf.png"
+      "id": "adorf-markt-heightmap",
+      "path": "assets/geo/adorf-markt.png"
     },
     {
-      "id": "adorf-osm",
-      "path": "assets/geo/adorf_osm.json"
+      "id": "adorf-markt-osm",
+      "path": "assets/geo/adorf-markt_osm.json"
     }
   ]
 }
