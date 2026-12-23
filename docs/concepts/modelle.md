@@ -40,6 +40,18 @@ Offen: Angriff und Sterben der Zombies, Menschen, weitere Gegner.
 
 ![Kiste und Basis, einfache Vorschau](../images/modell-kiste-basis-csg.png)
 
+## Modelle im Editor ansehen und ändern
+
+`build/fuh_tower_defense . --editor`, dann rechts der Reiter **Meshes**: Er zeigt alle Modelle aus
+`gameModels()` (`models.hpp`) mit ihrer Bewegung. Polygone, Größe, Drehung und Farbe lassen sich ändern,
+ein Modell lässt sich durch eine GLB-Datei ersetzen. Änderungen stehen in `project.json` unter `meshes`
+und gelten im Spiel. Der C++-Code bleibt das Original.
+
+Bitte beachten: `zombie`, `zombie-attack` und `zombie-death` einzeln ändern. Ersetzte Modelle stehen
+still, weil der Import noch keine Animationen kennt. Mehr: Seite „Meshes“ in der Engine-Doku.
+
+![Zombie im Editor, 40 % der Polygone](../images/editor-meshes.png)
+
 ## Offen
 
 - Wer die Modelle baut und mit welchem Werkzeug.
