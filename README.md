@@ -19,6 +19,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | 3 Bauplätze per Maus wählbar, 3 Kisten | |
 | Je Nacht eine Welle (8, 12, 16 Zombies) | Weitere Gegnertypen |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
+| Alle Modelle im Editor ansehen, ändern, durch GLB ersetzen | Import mit Animationen |
 
 ![Aktueller Stand im Player](docs/images/stand-m1.png)
 
