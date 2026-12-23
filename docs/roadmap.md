@@ -76,7 +76,7 @@ Konzept: [Aufbau](concepts/aufbau.md).
 | --- | --- | --- | --- |
 | 3.1 ✅ | Feste Bauabschnitte, Zaun, Palisade, Steinmauer | TD-06 | Bau kostet Material, bleibt bis zum nächsten Tag |
 | 3.2 ✅ | Wege neu berechnen bei Hindernissen | GE-04 | Zombies nehmen die Lücke |
-| 3.3 | Mauern angreifen, beschädigen, reparieren | TD-05, GE-05 | Ohne freien Weg fällt der schwächste Abschnitt |
+| 3.3 ✅ | Mauern angreifen, beschädigen, reparieren | TD-05, GE-05 | Ohne freien Weg fällt der schwächste Abschnitt |
 | 3.4 | Tore, Gräben, Flüsse als Sperre | GE-04 | Kein Zombie läuft durch Wasser oder Mauer |
 
 ## M4 · Kampftiefe

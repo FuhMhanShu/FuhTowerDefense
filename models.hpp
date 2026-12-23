@@ -19,7 +19,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
     const auto keep = tower::mesh();
     const auto castle = props::baseParts();
-    const auto wall = barriers::stoneWall();
+    const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
             Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
@@ -33,7 +33,10 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"wall-site", {barriers::site()}, 0.f},
             Model{"fence", {barriers::fence()}, 0.f},
             Model{"palisade", {barriers::palisade()}, 0.f},
-            Model{"stone-wall", {wall.rest}, 0.f, wall.surface, "stone"}};
+            Model{"stone-wall", {wall.rest}, 0.f, wall.surface, "stone"},
+            Model{"fence-damaged", {barriers::fence(true)}, 0.f},
+            Model{"palisade-damaged", {barriers::palisade(true)}, 0.f},
+            Model{"stone-wall-damaged", {ruin.rest}, 0.f, ruin.surface, "stone"}};
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).

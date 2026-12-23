@@ -1,7 +1,7 @@
 # Aufbaustrategie
 
-> Status: **3.1 und 3.2 umgesetzt**: Abschnitte ausbauen, Zombies suchen sich die Lücke.
-> Angriffe auf Mauern und Reparatur (3.3) fehlen noch.
+> Status: **3.1 bis 3.3 umgesetzt**: Abschnitte ausbauen, Zombies suchen die Lücke oder schlagen sie ein, am Tag
+> wird repariert. Tore, Gräben und Flüsse (3.4) fehlen noch.
 
 ![Palisade und Zaun am Markt, aus dem Spiel](../images/m3-bauabschnitte.png)
 
@@ -10,10 +10,24 @@ Abschnitten (7 m) sperren den Markt: `wall-1` bis `wall-5` vor dem Markt, `wall-
 Kosten und Stufen stehen in `sections.hpp`.
 
 **Umwege:** Bis zum Platz (`waypoint-2`) ist der Weg fest, danach nehmen die Zombies den kürzesten freien Weg zur Basis.
-Tagsüber zeigen rote Pfeile, wo sie laufen werden, und ändern sich mit jedem Bau. Alle Stufen sperren gleich gut. Bis 3.3
-bleibt in jeder Reihe eine Lücke offen, sonst kämen die Zombies nicht weiter und die Nacht würde nie enden.
+Tagsüber zeigen rote Pfeile, wo sie laufen werden, und ändern sich mit jedem Bau.
 
 ![Pfeile zeigen den Weg durch die Lücke](../images/m3-umweg.png)
+
+**Angriff:** Ist die Reihe zu, nehmen Zombies höchstens etwa 60 m Umweg in Kauf (durch die Gassen wären es 100 m), sonst
+schlagen sie den schwächsten Abschnitt ein. Sie verteilen sich davor, das HUD warnt, und die Pfeile zeigen den Abschnitt
+schon am Tag. Eine offene Lücke nehmen sie immer lieber.
+
+| Stufe | Hält aus | Reparatur |
+| --- | --- | --- |
+| Zaun | 30 | Anteil von 5 Holz |
+| Palisade | 120 | Anteil von 12 Holz |
+| Steinmauer | 500 | Anteil von 10 Stein, 2 Eisen |
+
+Je Sekunde schlägt ein Zombie 1 ab, ein Runner 0,7, ein Tank 8. Unter 60 % sieht der Abschnitt beschädigt aus. Bei 0 ist er
+weg und muss neu gebaut werden. Türme schießen 18 m weit und erreichen damit die Angreifer vor der nächsten Reihe.
+
+![Links Angriff auf die Palisade, rechts Bresche in der Steinmauer](../images/m3-angriff.png)
 
 Tagsüber wird nicht nur gelootet, sondern auch die Ortschaft abgeriegelt. Ziel ist, die Horden
 auf wenige Engstellen zu lenken, an denen Türme und Fallen wirken.
@@ -28,7 +42,7 @@ Dazu Tore und Gräben. Flüsse und Hänge aus den Geo-Daten dienen als natürlic
 
 ## Entschieden
 
-- **Nie ganz sicher:** Komplett abriegeln ist erlaubt. Zombies ohne freien Weg greifen dann den
+- **Nie ganz sicher:** Komplett abriegeln ist erlaubt. Zombies ohne kurzen freien Weg greifen dann den
   schwächsten Abschnitt an. Schäden werden am nächsten Tag repariert.
 - **Feste Bauabschnitte:** Jede Ortschaft hat vorgegebene Abschnitte, die man ausbaut.
   Freies Ziehen von Mauern kommt höchstens später.
