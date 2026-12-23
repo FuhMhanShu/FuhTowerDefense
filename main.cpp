@@ -2,6 +2,7 @@
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
 #include "daycycle.hpp"
 #include "loot.hpp"
+#include "models.hpp"
 #include "slots.hpp"
 #include "waves.hpp"
 
@@ -19,6 +20,7 @@ int main(int argc, char** argv) {
     module.id = "native.tower-defense";
     module.systems.push_back(towerdefense::waveSystem(3.0)); // in der Welle alle 3 s ein Zombie
     module.systems.push_back(towerdefense::daySystem());
+    module.systems.push_back(towerdefense::modelSystem());
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(towerdefense::slotSystem());
     module.readout = [](const entity::Registry& registry) {

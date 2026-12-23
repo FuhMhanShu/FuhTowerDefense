@@ -33,6 +33,9 @@ jobs:
       - name: Spiel mit festgepinnter Engine bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
+      - name: CSG-Modelle prüfen
+        run: cmake --build build --parallel 4 --target models_test && build/models_test
+
       - name: Level in hoher und Standard-Qualität laden
         env:
           FUHGL_BACKEND: surfaceless
