@@ -1,8 +1,7 @@
 # Stilblatt
 
 > Status: **entschieden** am 22.12.2026: stilisierter Comic-Look wie beim CSG-Zombie.
-> Cel-Stufen und Konturen laufen in der Engine (`--style comic`, Voreinstellung
-> des Spiels); warmes Gegenlicht an den Kanten zur Sonne ist seit 23.12.2026 dabei.
+> Am 23.12.2026 auf 40 Prozent abgeschwächt (`--comic 40`, Voreinstellung des Spiels; `--comic 100` ist der alte Look); warmes Gegenlicht an den Kanten zur Sonne ist seit 23.12.2026 dabei.
 
 ![Referenz](../images/vision/modell-zombie-csg.png)
 

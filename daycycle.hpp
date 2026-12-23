@@ -1,6 +1,8 @@
 // M1.8: Tag -> Dämmerung -> Nacht. Die Nacht endet, wenn die Welle vorbei ist.
 #pragma once
 
+#include "sky.hpp"
+
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
 
@@ -10,20 +12,22 @@
 
 namespace towerdefense {
 
-constexpr double daySeconds = 90.0, duskSeconds = 10.0;
-
-enum class Phase { Day, Dusk, Night };
-
 struct Clock {
     int day = 1;
     Phase phase = Phase::Day;
     double time = 0.0; // seit Beginn der Phase
+    int preview = -1;  // mit V gewähltes Wetter, -1 = nach Plan
+    float hour = 7.f;  // gezeigte Uhrzeit
 };
 
 inline Clock currentClock(const fuhgame::entity::Registry& registry) {
     Clock clock;
     registry.each<Clock>([&](fuhgame::entity::Entity, const Clock& value) { clock = value; });
     return clock;
+}
+
+inline WeatherKind currentWeather(const Clock& clock) {
+    return clock.preview >= 0 ? WeatherKind(clock.preview) : plannedWeather(clock.day, clock.phase, clock.time);
 }
 
 inline fuhgame::project::NativeSystem daySystem() {
@@ -41,37 +45,44 @@ inline fuhgame::project::NativeSystem daySystem() {
                 Clock clock = *registry.get<Clock>(state);
                 clock.time += step.seconds;
 
-                // Taste N: „Nacht jetzt starten“.
+                // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten.
                 std::vector<entity::Entity> done;
                 bool startNow = false;
                 registry.each<runtime::Command>([&](entity::Entity entity, runtime::Command& command) {
                     startNow = startNow || command.name == "key.n";
+                    if (command.name == "key.v") clock.preview = clock.preview + 1 < weatherCount ? clock.preview + 1 : -1;
                     done.push_back(entity);
                 });
                 for (const auto entity : done) registry.destroy(entity);
 
                 if (clock.phase == Phase::Day && (startNow || clock.time >= daySeconds))
-                    clock = {clock.day, Phase::Dusk, 0.0};
+                    clock.phase = Phase::Dusk, clock.time = 0.0;
                 else if (clock.phase == Phase::Dusk && clock.time >= duskSeconds)
-                    clock = {clock.day, Phase::Night, 0.0};
+                    clock.phase = Phase::Night, clock.time = 0.0;
 
                 auto& light = registry.get<runtime::Daylight>(state)->level;
                 const float target = clock.phase == Phase::Day ? 1.f : clock.phase == Phase::Dusk ? 0.45f : 0.f;
                 const float change = float(step.seconds) / 4.f; // fließender Wechsel
                 light += std::clamp(target - light, -change, change);
-                // In der zweiten und dritten Nacht regnet es; der Regen setzt in der Dämmerung ein.
-                auto& rain = registry.get<runtime::Daylight>(state)->rain;
-                const float wet = clock.phase != Phase::Day && clock.day >= 2 ? (clock.day >= 3 ? 1.f : 0.5f) : 0.f;
-                rain += std::clamp(wet - rain, -change, change);
+                auto& sky = *registry.get<runtime::Daylight>(state);
+                clock.hour = nextHour(clock.hour, hourAt(clock.phase, clock.time), float(step.seconds));
+                sky.hour = clock.hour;
+                const Weather goal = weatherLook(currentWeather(clock));
+                const float drift = float(step.seconds) / 8.f; // Wolken ziehen langsam auf
+                sky.clouds += std::clamp(goal.clouds - sky.clouds, -drift, drift);
+                sky.rain += std::clamp(goal.rain - sky.rain, -drift, drift);
+                sky.storm += std::clamp(goal.storm - sky.storm, -drift, drift);
                 *registry.get<Clock>(state) = clock;
             }};
 }
 
 inline std::string clockText(const fuhgame::entity::Registry& registry) {
     const Clock clock = currentClock(registry);
-    const std::string day = std::to_string(clock.day);
-    if (clock.phase == Phase::Day) return "Tag " + day + " (N: Nacht jetzt starten)";
-    return (clock.phase == Phase::Dusk ? "Dämmerung, Tag " : "Nacht ") + day;
+    const std::string when = std::to_string(clock.day) + " (" + std::to_string(int(clock.hour) % 24) + " Uhr, " +
+                             (clock.phase == Phase::Night && currentWeather(clock) == WeatherKind::Sunny
+                                  ? "klar" : weatherLook(currentWeather(clock)).name) + ")";
+    if (clock.phase == Phase::Day) return "Tag " + when + " N: Nacht V: Wetter";
+    return (clock.phase == Phase::Dusk ? "Dämmerung, Tag " : "Nacht ") + when;
 }
 
 } // namespace towerdefense

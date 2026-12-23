@@ -1,8 +1,14 @@
 # Tag, Nacht und Wetter
 
-> Status: **geplant**, noch nicht umgesetzt.
+> Status: **umgesetzt** für Uhrzeit, Wetterplan und Himmel (Bild „high“); Einfluss auf das Spiel ist geplant.
 
+![Morgen, Mittag, Nacht, Gewitter](../images/himmel-wetter.png)
 
-Die Grafik-Bibliothek bringt ein `WeatherSystem` mit (`setTimeOfDay(0–24)`; Klar, Wolken,
-Bedeckt, Regen, Gewitter). Im Spiel ist es noch nicht angebunden: `daytime` in `game.json`
-ist nur ein Timer.
+| Tag | Tagsüber | Nacht |
+| --- | --- | --- |
+| 1 | sonnig, später wolkig | klar, Mond geht auf |
+| 2 | wolkig, dann bedeckt | Regen |
+| 3 | sonnig, dann bedeckt | Gewitter |
+
+Plan und Uhr stehen in `sky.hpp`. **V** schaltet das Wetter zum Ansehen durch.
+

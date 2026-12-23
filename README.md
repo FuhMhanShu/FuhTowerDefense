@@ -16,12 +16,13 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Zombies laufen zur Basis; Türme bauen und schießen | Tests mit fünf Spielern (Tor zu M2) |
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
+| Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
 | 3 Bauplätze per Maus wählbar, 3 Kisten | |
 | Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner ab Nacht 2, Tank in Nacht 3 | Werfer, Boss |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 | Alle Modelle im Editor ansehen, ändern, durch animierte GLB ersetzen | |
 
-![Aktueller Stand im Player](docs/images/stand-m1.png)
+![Aktueller Stand im Player: Morgen, Mittag, Nacht, Gewitter](docs/images/himmel-wetter.png)
 
 ## Vision (geplant)
 
@@ -51,10 +52,13 @@ build/fuh_tower_defense . --editor
 
 | Taste | Aktion |
 | --- | --- |
-| **W A S D**, **Leertaste** | Laufen, Springen |
-| **Maus**, **Mausrad** | Kamera |
-| **C** | Kameramodus wechseln |
-| **E** | Interagieren |
+| **W A S D** | Kamera verschieben |
+| **Mausrad** | Zoom |
+| **C** | Übersicht von oben und zurück |
+| **Rechte Maustaste**, **Bild auf/ab** | Kamera neigen (rechte Maustaste dreht auch) |
+| **Q / E** | Kamera drehen |
+| **N**, **V** | Nacht starten, Wetter durchschalten |
+| **Tab** | Figur steuern (dort: E interagieren, Maus schaut) |
 | **1–9** | Gegenstand benutzen |
 | **R** | Neustart |
 | **F5 / F9** | Speichern / Laden |

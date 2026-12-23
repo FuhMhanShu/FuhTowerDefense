@@ -31,7 +31,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 if (!found) {
                     state = registry.create();
                     registry.emplace<BuildSelection>(state, BuildSelection{});
-                    registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"spawn", 105.f});
+                    registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"waypoint-3", 90.f, 18.f, 95.f, 60.f});
                     for (const char* slot : {"tower-slot-1", "tower-slot-2", "tower-slot-3"}) {
                         const auto target = registry.create();
                         registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{slot, 3.f});

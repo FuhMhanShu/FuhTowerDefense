@@ -26,7 +26,8 @@
 
 - **Straßen:** Pflaster mit Relief, Feldwege mit Schotter. Steine größer als echt, sonst flimmern sie aus der
   Strategieansicht.
-- **Brücken:** gepflasterte Fahrbahn, Mauerwerk, Fahrbahn auf Straßenhöhe.
+- **Brücken:** gepflasterte Fahrbahn, Mauerwerk, Fahrbahn auf Straßenhöhe. Der Fluss läuft mindestens 0,9 m darunter
+  ([Bild](../images/bruecke-weisse-elster.png)).
 - **Weiße Elster:** fließt sichtbar von Süd nach Nord. OSM kennt sie hier nur als Fläche,
   `tools/crop_geo.py` macht daraus einen Flusslauf.
 - **Licht:** orange Abendsonne, bläulicher Mond, knapp ein Drittel der Fenster leuchtet, Laternen
