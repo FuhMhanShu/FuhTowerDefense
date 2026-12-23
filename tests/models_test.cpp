@@ -18,6 +18,17 @@ bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames,
 int main() {
     bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 9000);
     ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
+    ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
+    ok &= check("turm 3", {towerdefense::tower::mesh(2, .08f).rest}, 10000);
+    ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 6000);
+    ok &= check("frost", towerdefense::weapons::frostFrames(3), 6000);
+    for (const auto& small : {towerdefense::weapons::bolt(), towerdefense::weapons::boulder(), towerdefense::weapons::iceShard(),
+                              towerdefense::weapons::boltHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f)}) {
+        std::size_t most = 0;
+        for (const auto& frame : small) most = std::max(most, frame.indices.size() / 3);
+        std::cout << "geschoss/einschlag: " << most << " Dreiecke, " << small.size() << " Bilder\n";
+        ok &= most > 50 && most < 2500;
+    }
     ok &= check("schuetze", towerdefense::tower::shootFrames(4), 12000);
     ok &= check("kiste", towerdefense::props::chestFrames(), 9000);
     ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 16000);
