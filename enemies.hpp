@@ -12,11 +12,12 @@ struct EnemyType {
     int lives;            ///< so viele Leben kostet ein Durchbruch
     double gold;          ///< Belohnung fürs Besiegen
     float arriveDistance; ///< so weit vor der Basis schlägt er zu (Meter)
+    float strength;       ///< Schaden je Sekunde an Mauern
 };
 
-constexpr EnemyType zombieType{"zombie", 6.f, 1, 10.0, 2.9f};
-constexpr EnemyType runnerType{"runner", 3.f, 1, 8.0, 2.9f};  // schnell, wenig Leben
-constexpr EnemyType tankType{"tank", 24.f, 3, 30.0, 3.2f};    // langsam, viel Leben
+constexpr EnemyType zombieType{"zombie", 6.f, 1, 10.0, 2.9f, 1.f};
+constexpr EnemyType runnerType{"runner", 3.f, 1, 8.0, 2.9f, .7f};  // schnell, wenig Leben
+constexpr EnemyType tankType{"tank", 24.f, 3, 30.0, 3.2f, 8.f};    // langsam, viel Leben
 
 constexpr int waveSize(int day) { return 8 + 4 * (day - 1); }
 

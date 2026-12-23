@@ -13,6 +13,7 @@
 namespace towerdefense {
 
 constexpr int towerCost = 100;
+constexpr float towerRange = 18.f; // Meter; reicht vom Bauplatz bis vor die nächste Mauerreihe
 
 struct BuildSelection {
     std::string slot;            // leer: nichts gewählt
@@ -52,7 +53,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
 
                 for (const auto& slot : paid) {
                     const auto tower = registry.create();
-                    registry.emplace<runtime::Attacker>(tower, runtime::Attacker{slot, 14.f, 1.f, 1.f, 0.f, "tower", "archer", tower::platform});
+                    registry.emplace<runtime::Attacker>(tower, runtime::Attacker{slot, towerRange, 1.f, 1.f, 0.f, "tower", "archer", tower::platform});
                     selection.built.insert(slot);
                     selection.pending.clear();
                     selection.message = "Turm gebaut";
