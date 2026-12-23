@@ -65,7 +65,8 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
 Dazu in M2 gekommen (23.12.2026): dichte Vegetation, Gras, Wind, Tiere und treibende Blätter
 ([Landschaft](concepts/landschaft.md)). Für 2.7 sind die Modelle mit `reduceMesh` leichter
-(Zombie 26.380 → 6.048 Dreiecke); die Messung auf dem Pi 5 fehlt noch.
+(Zombie 26.380 → 6.048 Dreiecke); die Messung auf dem Pi 5 fehlt noch. Ebenfalls dazu: Fachwerkstadt mit
+Natursteinpflaster und ein etwas kräftigerer Comic-Look.
 
 ## M3 · Aufbaustrategie
 

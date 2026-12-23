@@ -15,6 +15,9 @@
 
 ## Technik
 
+Stärke seit 23.12.2026: 10 Farbstufen und kräftigere Linien. In der Ferne verblassen Innenlinien, sonst würden
+Fachwerkwände schwarz.
+
 Die Engine nutzt den Comic-Pass von FuhGlGraphics im Bild „high“ (OpenGL 3.3, GE-12). Darunter,
 auch auf dem Raspberry Pi mit Desktop-GL 3.1, bleibt das Bild „standard“ ohne Comic-Look. Die
 Leistung ist noch nicht gemessen.
