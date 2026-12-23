@@ -25,6 +25,7 @@
 
 - [Vision](VISION.md)
 - [Lizenzen und Quellen](../CREDITS.md)
+- [Wer darf was? (Lizenz-Kurzfassung)](../LICENSING.md)
 - [Roadmap](roadmap.md)
 - [Engine-Anforderungen](engine-anforderungen.md)
 - [Arbeitsweise](arbeitsweise.md)
@@ -40,3 +41,4 @@
 | [003](adr/003-natives-modul.md) | Spiellogik als natives Modul | Vorgeschlagen |
 | [004](adr/004-engine-version.md) | Engine-Version festpinnen | Vorgeschlagen |
 | [005](adr/005-kartenmassstab.md) | Kartenmaßstab | Vorgeschlagen |
+| [006](adr/006-lizenz.md) | Lizenz: nichtkommerziell frei | Akzeptiert |
