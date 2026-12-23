@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
-    module.systems.push_back(towerdefense::waveSystem(3.0)); // in der Welle alle 3 s ein Zombie
+    module.systems.push_back(towerdefense::waveSystem(3.0)); // in der Welle alle 3 s ein Gegner
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::decoSystem());
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System

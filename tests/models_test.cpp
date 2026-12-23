@@ -1,4 +1,5 @@
 // Modelle: vorhanden, animiert und innerhalb des Dreiecksbudgets.
+#include "../enemies.hpp"
 #include "../models.hpp"
 
 #include <algorithm>
@@ -38,5 +39,17 @@ int main() {
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
     const auto light = towerdefense::lighten(raw, .001f);
     ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
+    // Mischung je Nacht: erst Zombies, dann Runner, dann Tanks; der Name verrät den Typ.
+    for (int day = 1; day <= 3; ++day) {
+        int runners = 0, tanks = 0;
+        for (int i = 0; i < towerdefense::waveSize(day); ++i) {
+            const auto& type = towerdefense::enemyAt(day, i);
+            runners += &type == &towerdefense::runnerType;
+            tanks += &type == &towerdefense::tankType;
+            ok &= &towerdefense::enemyByName(towerdefense::enemyName(type, i + 1)) == &type;
+        }
+        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks\n";
+        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3);
+    }
     return ok ? 0 : 1;
 }

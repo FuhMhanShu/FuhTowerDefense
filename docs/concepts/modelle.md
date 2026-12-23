@@ -23,7 +23,7 @@ Verlauf der Entwicklung verbessert, spätestens bis Roadmap-Schritt 2.4.
 ![Figuren](../images/vision/modell-figuren.png)
 
 Noch zu verbessern: weniger Dreiecke, Tank und Verteidiger detaillierter, weichere Gelenke,
-weitere Animationen (Stehen, Angreifen, Sterben).
+Stehen. Runner und Tank haben Laufen, Angriff und Sterben und sind im Spiel.
 
 ## Stand im Spiel: CSG-Modelle mit Skelett und LOD
 
@@ -47,7 +47,11 @@ Basis (wehende Fahne) stehen in `props.hpp`. `tests/models_test.cpp` prüft alle
 
 ![Turm mit Relieftextur, aus dem Spiel](../images/turm-parallax.png)
 
-Offen: Angriff und Sterben der Zombies, Menschen, weitere Gegner.
+Runner und Tank kommen dagegen als GLB ins Spiel: Einträge unter `meshes` in `project.json` nennen Datei,
+Animation und Polygonanteil. Quelle ist die `_lod1`-Datei, das lädt schneller (6.000 und 7.300 Dreiecke).
+Neu erzeugen: `cd tools && python3 make_figures.py --nur-modelle`.
+
+Offen: Menschen, weitere Gegner.
 
 ![Kiste und Basis, einfache Vorschau](../images/modell-kiste-basis-csg.png)
 
@@ -60,8 +64,8 @@ und gelten im Spiel. Der C++-Code bleibt das Original.
 
 Ein Gegner besteht aus `zombie` (Laufen), `zombie-attack` und `zombie-death`. Zum Ersetzen dieselbe GLB-Datei
 allen dreien zuordnen, der Editor sucht die passende Animation am Namen aus. Zum Ausprobieren liegen
-`runner.glb` (Rennen), `tank.glb` (Gehen) und `verteidiger.glb` (Angriff) in `assets/models/`. Sie enthalten
-je nur eine Animation. Mehr: Seite „Meshes“ in der Engine-Doku.
+`runner.glb` (Rennen), `tank.glb` (Gehen) und `verteidiger.glb` (Angriff) in `assets/models/`. Der
+Verteidiger enthält nur diese eine Animation, Runner und Tank auch Angriff (`attack`) und Sterben (`death`). Mehr: Seite „Meshes“ in der Engine-Doku.
 
 ![Zombie im Editor, 40 % der Polygone](../images/editor-meshes.png)
 
