@@ -1,5 +1,6 @@
 // M3.1: Bauabschnitte tagsüber ausbauen: Zaun, Palisade, Steinmauer. Kostet Material aus den Kisten.
 // M3.3: Ohne freien Weg schlagen Zombies den schwächsten Abschnitt ein; am Tag wird repariert.
+// M3.4: Tore gehen mit T auf und zu, Gräben sind unüberwindbar.
 #pragma once
 
 #include "daycycle.hpp"
@@ -13,6 +14,7 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -25,23 +27,23 @@ struct Walls {
     bool repairing = false;              // die Zahlung ist eine Reparatur
     std::string attacked;                // zuletzt angegriffen
     std::string message;
+    std::set<std::string> open; // offene Tore
+    int gateOrders = 0;         // schon ausgeführte Befehle der Taste T
 };
 
-inline bool isWall(const std::string& id) { return id.rfind("wall-", 0) == 0; }
-
 inline int percent(const Walls& walls, const std::string& id) {
-    const float full = wallStages[std::size_t(walls.stage.at(id))].health;
+    const float full = stageOf(id, walls.stage.at(id)).health;
     return full > 0.f ? std::max(1, int(std::ceil(100.f * walls.health.at(id) / full))) : 0;
 }
 
 /// Was der nächste Klick auf den Abschnitt täte.
 inline std::string offer(const Walls& walls, const std::string& id) {
     const int stage = walls.stage.at(id);
-    if (stage > 0 && walls.health.at(id) < wallStages[std::size_t(stage)].health)
-        return "nochmal klicken: reparieren (" + costText(repairCost(stage, walls.health.at(id))) + ")";
-    const auto next = std::size_t(stage + 1);
-    if (next >= wallStages.size()) return "fertig ausgebaut";
-    return std::string("nochmal klicken: ") + wallStages[next].name + " (" + costText(wallStages[next].cost) + ")";
+    if (stage > 0 && walls.health.at(id) < stageOf(id, stage).health)
+        return "nochmal klicken: reparieren (" + costText(repairCost(stageOf(id, stage), walls.health.at(id))) + ")";
+    if (stage + 1 >= stageCount(id)) return "fertig ausgebaut";
+    const auto& next = stageOf(id, stage + 1);
+    return std::string("nochmal klicken: ") + next.name + " (" + costText(next.cost) + ")";
 }
 
 inline fuhgame::project::NativeSystem wallSystem() {
@@ -54,13 +56,12 @@ inline fuhgame::project::NativeSystem wallSystem() {
                 registry.each<Walls>([&](entity::Entity entity, Walls&) { state = entity; found = true; });
                 if (!found) {
                     Walls walls;
-                    for (int i = 1; i <= wallCount; ++i) {
-                        const std::string id = "wall-" + std::to_string(i);
+                    for (const auto& id : sectionIds()) {
                         walls.stage[id] = 0;
                         walls.health[id] = 0.f;
                         const auto target = registry.create();
                         registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{id, 2.2f, false});
-                        registry.emplace<runtime::Prop>(target, runtime::Prop{id, wallStages[0].model});
+                        registry.emplace<runtime::Prop>(target, runtime::Prop{id, stageOf(id, 0).model});
                     }
                     state = registry.create();
                     registry.emplace<Walls>(state, std::move(walls));
@@ -76,21 +77,22 @@ inline fuhgame::project::NativeSystem wallSystem() {
                 });
                 registry.each<runtime::Broken>([&](entity::Entity entity, runtime::Broken& broken) {
                     gone.push_back(entity);
-                    if (!isWall(broken.at)) return;
+                    if (!isSection(broken.at)) return;
                     walls.stage[broken.at] = 0;
                     walls.health[broken.at] = 0.f;
                     walls.message.clear();
+                    walls.open.erase(broken.at);
                 });
                 for (const auto entity : gone) registry.destroy(entity);
                 std::vector<std::string> clicks;
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked.id); });
                 registry.each<runtime::Spent>([&](entity::Entity, runtime::Spent& spent) {
-                    if (!isWall(spent.id)) return;
+                    if (!isSection(spent.id)) return;
                     walls.pending.clear();
                     if (!spent.paid) { walls.message = "Zu wenig Material"; return; }
                     int& stage = walls.stage[spent.id];
                     if (!walls.repairing) ++stage;
-                    walls.health[spent.id] = wallStages[std::size_t(stage)].health;
+                    walls.health[spent.id] = stageOf(spent.id, stage).health;
                     // Der nächste Klick baut weiter, also gleich den Preis zeigen.
                     walls.message = std::string(walls.repairing ? "repariert, " : "gebaut, ") + offer(walls, spent.id);
                 });
@@ -98,39 +100,55 @@ inline fuhgame::project::NativeSystem wallSystem() {
                 // Erster Klick wählt, zweiter Klick auf denselben Abschnitt baut die nächste Stufe.
                 const bool day = currentClock(registry).phase == Phase::Day;
                 for (const auto& id : clicks) {
-                    const bool again = isWall(id) && id == walls.selected;
-                    walls.selected = isWall(id) ? id : std::string();
+                    const bool again = isSection(id) && id == walls.selected;
+                    walls.selected = isSection(id) ? id : std::string();
                     walls.message.clear();
-                    if (!isWall(id)) continue;
+                    if (!isSection(id)) continue;
                     const int stage = walls.stage[id];
-                    const bool repair = stage > 0 && walls.health[id] < wallStages[std::size_t(stage)].health;
-                    const bool finished = !repair && std::size_t(stage + 1) >= wallStages.size();
+                    const bool repair = stage > 0 && walls.health[id] < stageOf(id, stage).health;
+                    const bool finished = !repair && stage + 1 >= stageCount(id);
                     if (!day && !finished) walls.message = "Bauen geht nur am Tag";
                     else if (!again || finished) walls.message = offer(walls, id);
                     else if (walls.pending.empty()) {
                         walls.pending = id;
                         walls.repairing = repair;
-                        const auto cost = repair ? repairCost(stage, walls.health[id]) : wallStages[std::size_t(stage + 1)].cost;
+                        const auto cost = repair ? repairCost(stageOf(id, stage), walls.health[id]) : stageOf(id, stage + 1).cost;
                         const auto request = registry.create();
                         registry.emplace<runtime::SpendRequest>(request, runtime::SpendRequest{id, "game.wood", double(cost.wood),
                             {{"game.stone", double(cost.stone)}, {"game.iron", double(cost.iron)}}});
                     }
                 }
+                // T: das gewählte Tor, sonst alle zusammen (ist eines zu, gehen alle auf).
+                const int orders = currentClock(registry).gateOrders;
+                if ((orders - walls.gateOrders) % 2) {
+                    std::vector<std::string> gates;
+                    for (const auto& [id, stage] : walls.stage)
+                        if (isGate(id) && stage > 0 && (!isGate(walls.selected) || id == walls.selected)) gates.push_back(id);
+                    const bool openAll = std::any_of(gates.begin(), gates.end(), [&](const auto& id) { return !walls.open.count(id); });
+                    for (const auto& id : gates) {
+                        if (openAll) walls.open.insert(id);
+                        else walls.open.erase(id);
+                    }
+                    walls.message.clear();
+                }
+                walls.gateOrders = orders;
                 std::vector<std::pair<entity::Entity, std::string>> closing, opening; // keine Strukturänderung während each()
                 registry.each<runtime::Prop>([&](entity::Entity entity, runtime::Prop& prop) {
                     const auto section = walls.stage.find(prop.at);
                     if (section == walls.stage.end()) return;
-                    const auto& stage = wallStages[std::size_t(section->second)];
+                    const auto& stage = stageOf(prop.at, section->second);
+                    const bool open = walls.open.count(prop.at) > 0;
                     const float health = walls.health[prop.at];
                     prop.model = stage.model;
-                    if (section->second > 0 && health < damagedShare * stage.health) prop.model += "-damaged";
+                    if (open) prop.model += "-open";
+                    else if (section->second > 0 && health < damagedShare * stage.health) prop.model += "-damaged";
                     auto* obstacle = registry.get<runtime::Obstacle>(entity);
                     if (section->second > 0 && !obstacle) closing.emplace_back(entity, prop.at);
                     else if (section->second == 0 && obstacle) opening.emplace_back(entity, prop.at);
-                    else if (obstacle) obstacle->health = health;
+                    else if (obstacle) obstacle->health = health, obstacle->gap = open ? gateGap : 0.f;
                 });
                 for (const auto& [entity, at] : closing)
-                    registry.emplace<runtime::Obstacle>(entity, runtime::Obstacle{at, 3.5f, .5f, walls.health[at], acceptedDetour});
+                    registry.emplace<runtime::Obstacle>(entity, runtime::Obstacle{at, 3.5f, isDitch(at) ? 1.4f : .5f, walls.health[at], acceptedDetour});
                 for (const auto& [entity, at] : opening) registry.remove<runtime::Obstacle>(entity);
                 if (day) walls.attacked.clear();
                 // Tagsüber zeigen Pfeile am Boden, wo die Horde nachts langläuft.
@@ -146,7 +164,8 @@ inline std::string wallText(const fuhgame::entity::Registry& registry) {
     registry.each<Walls>([&](fuhgame::entity::Entity, const Walls& value) { walls = value; });
     const auto state = [&](const std::string& id) {
         const int stage = walls.stage.at(id);
-        return "Abschnitt " + id.substr(5) + ": " + wallStages[std::size_t(stage)].name +
+        const std::string gate = !isGate(id) || stage == 0 ? "" : walls.open.count(id) ? " offen (T: zu)" : " zu (T: auf)";
+        return (isDitch(id) ? "Graben " : "Abschnitt ") + std::to_string(numberOf(id)) + ": " + stageOf(id, stage).name + gate +
                (stage > 0 && percent(walls, id) < 100 ? " " + std::to_string(percent(walls, id)) + " %" : "");
     };
     if (!walls.attacked.empty()) // nachts wichtiger als die Auswahl
@@ -154,7 +173,7 @@ inline std::string wallText(const fuhgame::entity::Registry& registry) {
     if (walls.selected.empty()) {
         int built = 0;
         for (const auto& [id, stage] : walls.stage) built += stage > 0;
-        return "Abschnitte gebaut: " + std::to_string(built) + " von " + std::to_string(wallCount);
+        return "Abschnitte gebaut: " + std::to_string(built) + " von " + std::to_string(walls.stage.size());
     }
     return state(walls.selected) + (walls.message.empty() ? "" : ", " + walls.message);
 }

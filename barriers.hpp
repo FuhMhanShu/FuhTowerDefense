@@ -76,6 +76,80 @@ inline fuhgl::render::MeshData palisade(bool damaged = false) {
     return lighten(m.build(.065f), .002f).mesh;
 }
 
+/// Tor mit 3,8 m Durchfahrt: seitlich Stämme, darüber ein Balken mit Dach. `iron`: Beschläge und dickere Pfosten.
+inline fuhgl::render::MeshData gate(bool iron, bool open, bool damaged = false) {
+    sc::Sculpt m;
+    const float post = iron ? .3f : .24f;
+    for (const float side : {-1.f, 1.f}) {
+        const float x = 2.22f * side;
+        m.add(sc::box({x, 1.55f, 0}, {2.f * post, 4.1f, 2.f * post}, .05f), bark);
+        if (iron) for (const float y : {.5f, 1.7f, 2.9f}) m.add(sc::box({x, y, 0}, {2.f * post + .07f, .16f, 2.f * post + .07f}, .03f), props::iron);
+        for (int i = 0; i < 3; ++i) { // Stämme bis zum nächsten Abschnitt
+            const float at = side * (2.64f + .37f * float(i)), h = 2.6f + .12f * vary(i, 2.3f + side);
+            m.add(sc::capsule({at, -.5f, 0}, {at, h, 0}, .2f, .2f), bark);
+            m.add(sc::capsule({at, h + .1f, 0}, {at, h + .55f, 0}, .18f, .03f), cut);
+        }
+        m.add(sc::capsule({x, 2.4f, .3f}, {x, -.2f, 1.5f}, .1f, .11f), plank);
+        m.add(sc::capsule({x, 2.75f, 0}, {x - side * .7f, 3.42f, 0}, .09f, .09f), plank);
+        // Torflügel an der Angel, offen nach innen geschwenkt.
+        const float turn = open ? 1.45f : damaged && side > 0.f ? .32f : 0.f, c = std::cos(turn), s = std::sin(turn);
+        const float hinge = side * (2.2f - post);
+        const auto leaf = [&](float along, float y, float out) { // along: von der Angel zur Mitte
+            return Vec3{hinge - side * along * c, y, along * s + out};
+        };
+        for (int i = 0; i < 6; ++i) {
+            const float at = .17f + .315f * float(i);
+            if (damaged && side < 0.f && (i == 3 || i == 4)) // abgebrochene Bretter
+                m.add(sc::capsule(leaf(at, .2f, 0), leaf(at, .75f, .03f), .13f, .05f), plank);
+            else m.add(sc::capsule(leaf(at, .22f, 0), leaf(at, 2.5f + .05f * vary(i, 3.1f), 0), .15f, .15f), i % 2 ? plank : bark);
+        }
+        const Vec3 band = iron ? props::iron : cut;
+        for (const float y : {.65f, 2.05f}) m.add(sc::capsule(leaf(.05f, y, -.13f), leaf(1.8f, y, -.13f), .075f, .075f), band);
+        m.add(sc::capsule(leaf(.15f, .75f, -.13f), leaf(1.7f, 1.95f, -.13f), .065f, .065f), band);
+    }
+    m.add(sc::box({0, 3.5f, 0}, {5.1f, .3f, .36f}, .05f), bark);
+    for (const float z : {-.32f, .32f}) // Schindeldach
+        for (int i = 0; i < 9; ++i) {
+            const float x = -2.4f + .6f * float(i), dy = .03f * vary(i, 2.7f + z);
+            m.add(sc::capsule({x, 4.02f + dy, z * .12f}, {x, 3.68f + dy, z * 1.9f}, .19f, .17f), i % 3 ? plank : bark);
+        }
+    m.add(sc::capsule({-2.75f, 4.12f, 0}, {2.75f, 4.12f, 0}, .11f, .11f), bark);
+    return lighten(m.build(.06f), .002f).mesh;
+}
+
+/// Abgesteckter Graben: nur Pflöcke und Seil.
+inline fuhgl::render::MeshData ditchSite() {
+    sc::Sculpt m;
+    for (const float z : {-1.2f, 1.2f})
+        for (int i = 0; i < 4; ++i) {
+            const float x = -3.2f + 2.13f * float(i);
+            m.add(sc::capsule({x, -.3f, z}, {x + .03f * vary(i, 2.f + z), .42f, z}, .06f, .05f), bark);
+            if (i < 3) m.add(sc::capsule({x, .34f, z}, {x + 2.13f, .34f, z}, .03f, .03f), rope);
+        }
+    m.add(sc::ball({2.4f, .05f, 0}, {.6f, .3f, .5f}), Vec3{.24f, .16f, .09f}); // erster Aushub
+    m.add(sc::capsule({2.3f, .1f, .1f}, {2.75f, 1.15f, -.2f}, .035f, .035f), cut);
+    return lighten(m.build(.04f)).mesh;
+}
+
+/// Graben mit Wällen und Spießen zum Feind. Das Gelände bleibt, wie es ist: Die Tiefe machen die Wälle
+/// und das dunkle Wasser dazwischen.
+inline fuhgl::render::MeshData ditch() {
+    sc::Sculpt m;
+    const Vec3 earth{.25f, .17f, .10f}, mud{.045f, .05f, .045f};
+    for (const float side : {-1.f, 1.f})
+        for (int i = 0; i < 9; ++i) {
+            const float x = -3.05f + .76f * float(i), h = .56f + .09f * vary(i, 2.3f + side);
+            m.add(sc::ball({x, .02f, side * (1.14f + .05f * vary(i, 3.7f))}, {.62f, h, .44f}), i % 4 == 2 ? props::moss : earth);
+        }
+    m.add(sc::box({0, .08f, 0}, {6.9f, .44f, 1.7f}, .04f), mud); // über dem Pflaster
+    for (int i = 0; i < 9; ++i) { // Spieße, abwechselnd steil und flach
+        const float x = -3.1f + .77f * float(i), up = i % 2 ? .95f : 1.3f, lean = .06f * vary(i, 1.9f);
+        m.add(sc::capsule({x, 0, .55f}, {x + lean, up * .8f, -.75f}, .09f, .08f), bark);
+        m.add(sc::capsule({x + lean, up * .8f, -.75f}, {x + lean, up, -1.08f}, .075f, .015f), cut);
+    }
+    return lighten(m.build(.05f), .003f).mesh;
+}
+
 /// Mauer mit Zinnen und Wehrgang; die Fugen macht die Relieftextur der Engine.
 inline Masonry stoneWall(bool damaged = false) {
     using props::masonry;
