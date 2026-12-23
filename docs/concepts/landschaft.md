@@ -10,6 +10,18 @@
 - **Ambient Life:** Vögel, Insekten und treibende Blätter am Tag, Glühwürmchen nachts, dazu passende
   Geräusche (Vögel, Grillen, Regen, Wind).
 
+## Straßen, Wasser, Licht (M2.3)
+
+![Links vorher, rechts nachher](../images/m2-3-vorher-nachher.png)
+
+- **Straßen:** Kopfsteinpflaster mit Relief, Feldwege mit Schotter. Steine doppelt so groß wie echt, sonst
+  flimmern sie aus der Strategieansicht.
+- **Brücken:** gepflasterte Fahrbahn, Mauerwerk, Fahrbahn auf Straßenhöhe.
+- **Weiße Elster:** fließt sichtbar von Süd nach Nord. OSM kennt sie hier nur als Fläche,
+  `tools/crop_geo.py` macht daraus einen Flusslauf.
+- **Licht:** orange Abendsonne, bläulicher Mond, knapp ein Drittel der Fenster leuchtet, Laternen
+  flackern (`runtime::Lamp`). Das Freiberger Tor glimmt giftgrün: Dort kommen die Zombies her.
+
 Alle Werte stehen in `levels/adorf.json` unter `world.landscape` und `ambience`. Bedeutung der Felder:
 [Engine-Doku](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/levels.md).
 
@@ -17,5 +29,6 @@ Alle Werte stehen in `levels/adorf.json` unter `world.landscape` und `ambience`.
 
 - Wind, Gras und Wandrelief gibt es nur im Bild „high“. „standard“ (Raspberry Pi) zeigt einfachere Pflanzen.
 - Bäume halten niemanden auf, Zombies laufen hindurch.
-- Flüsse und Teiche werden noch nicht als Wasser gezeichnet.
+- Weit weg vom Markt fehlt beim Schwenken Gelände: Geladen wird rund um die Spielfigur, nicht um die Kamera.
+- Laternen werfen keine Schatten.
 - Bildrate auf echter Hardware ist nicht gemessen.

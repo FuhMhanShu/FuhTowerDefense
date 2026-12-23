@@ -2,7 +2,7 @@
 
 > Status: **entschieden** am 22.12.2026: stilisierter Comic-Look wie beim CSG-Zombie.
 > Cel-Stufen und Konturen laufen in der Engine (`--style comic`, Voreinstellung
-> des Spiels); warmes Gegenlicht fehlt noch.
+> des Spiels); warmes Gegenlicht an den Kanten zur Sonne ist seit 23.12.2026 dabei.
 
 ![Referenz](../images/vision/modell-zombie-csg.png)
 

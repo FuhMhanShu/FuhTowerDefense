@@ -34,7 +34,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
 inline fuhgame::project::NativeSystem decoSystem() {
     using namespace fuhgame;
     struct Loop { double time = 0.0; int frames = 1; double rate = 0.0; };
-    return {{"tower-defense.deco", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::Prop>()}},
+    return {{"tower-defense.deco", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::Prop>(), entity::ComponentAccess::write<runtime::Lamp>()}},
             [](entity::Registry& registry, const entity::SystemStep& step) {
                 bool found = false;
                 registry.each<Loop>([&](entity::Entity entity, Loop& loop) {
@@ -43,17 +43,34 @@ inline fuhgame::project::NativeSystem decoSystem() {
                     registry.get<runtime::Prop>(entity)->frame = std::size_t(loop.time * loop.rate) % std::size_t(loop.frames);
                 });
                 if (found) return;
-                const auto add = [&](const char* at, const char* model, int frames, double rate, double start) {
+                const auto add = [&](const char* at, const char* model, int frames, double rate, double start, float light = 0.f) {
                     const auto entity = registry.create();
                     registry.emplace<Loop>(entity, Loop{start, frames, rate});
                     registry.emplace<runtime::Prop>(entity, runtime::Prop{at, model});
+                    if (light > 0.f) {
+                        runtime::Lamp lamp;
+                        lamp.at = at;
+                        lamp.intensity = light;
+                        lamp.height = light > 14.f ? 7.f : 4.5f; // höher als der Docht: weicher, größerer Lichtkegel
+                        lamp.radius = 26.f;
+                        registry.emplace<runtime::Lamp>(entity, lamp);
+                    }
                 };
-                add("base", "base", props::flagSteps, 10.0, 0.0);
+                add("base", "base", props::flagSteps, 10.0, 0.0, 16.f); // Feuerschein der Burg
                 int n = 0; // versetzt, damit die Laternen nicht im Takt flackern
                 for (const char* at : {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4"})
-                    add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n);
+                    add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n, 12.f);
                 for (const char* at : {"tower-slot-1", "tower-slot-2", "tower-slot-3"}) add(at, "build-site", 1, 0.0, 0.0);
                 add("zombie-spawn", "graves", 1, 0.0, 0.0);
+                // Das Tor glimmt giftig: Hier brechen die Zombies durch.
+                const auto gate = registry.create();
+                runtime::Lamp glow;
+                glow.at = "zombie-spawn";
+                glow.height = 1.2f;
+                glow.color[0] = .35f; glow.color[1] = 1.f; glow.color[2] = .30f;
+                glow.intensity = 14.f;
+                glow.radius = 18.f;
+                registry.emplace<runtime::Lamp>(gate, glow);
             }};
 }
 
