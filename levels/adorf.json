@@ -288,28 +288,6 @@
           1
         ]
       }
-    },
-    {
-      "id": "zombie-1",
-      "prefabAsset": "zombie",
-      "variantAsset": null,
-      "transform": {
-        "translation": [
-          -60,
-          2.6,
-          -60
-        ],
-        "rotation-degrees": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      }
     }
   ],
   "generator": null,

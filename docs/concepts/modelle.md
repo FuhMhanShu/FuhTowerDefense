@@ -25,6 +25,17 @@ Verlauf der Entwicklung verbessert, spätestens bis Roadmap-Schritt 2.4.
 Noch zu verbessern: weniger Dreiecke, Tank und Verteidiger detaillierter, weichere Gelenke,
 weitere Animationen (Stehen, Angreifen, Sterben).
 
+## Stand im Spiel: CSG-Modelle mit Skelett und LOD
+
+Der Zombie (`zombie.hpp`) übernimmt Formen, Skelett und Schlurfgang aus dem GIF-Generator und
+entsteht beim Start mit `fuhgl::render::sculpt`: 26.000 Dreiecke, 16 Animationsbilder, je drei
+Detailstufen. Der Turm (27.000) ist noch hartes CSG ohne Animation. `tests/models_test.cpp`
+prüft beide. Kein glTF: Die Modelle stehen als Code im Spielmodul.
+
+![Laufzyklus, einfache Vorschau](../images/modell-zombie-csg.png)
+
+Offen: Angriff und Sterben, Turm, Menschen, Basis, Kisten, weitere Gegner.
+
 ## Offen
 
 - Wer die Modelle baut und mit welchem Werkzeug.

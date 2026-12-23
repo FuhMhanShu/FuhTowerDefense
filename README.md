@@ -10,6 +10,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 
 | Vorhanden | Fehlt noch (M1) |
 | --- | --- |
+| Zombie als CSG-Modell mit Skelett und Laufanimation, Turm als CSG-Modell | Animationen der übrigen Modelle |
 | Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
 | Zombies laufen zur Basis; Türme bauen und schießen | Tests mit fünf Spielern (Tor zu M2) |
