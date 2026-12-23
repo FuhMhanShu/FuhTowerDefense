@@ -3,6 +3,7 @@
 
 #include "daycycle.hpp"
 #include "props.hpp"
+#include "sections.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -52,10 +53,12 @@ inline fuhgame::project::NativeSystem lootSystem() {
                     if (clock.phase != Phase::Day) loot.message = "Looten geht nur am Tag";
                     else if (!loot.empty.insert(id).second) loot.message = "Die Kiste ist leer";
                     else {
-                        loot.message = "Kiste: +" + std::to_string(chestGold) + " Gold";
-                        const auto reward = registry.create();
-                        registry.emplace<runtime::VariableRequest>(reward,
-                            runtime::VariableRequest{"game.gold", double(chestGold)});
+                        loot.message = "Kiste: +" + std::to_string(chestGold) + " Gold, " + costText(chestMaterials);
+                        for (const auto& [variable, amount] : {std::pair{"game.gold", chestGold}, {"game.wood", chestMaterials.wood},
+                                                               {"game.stone", chestMaterials.stone}, {"game.iron", chestMaterials.iron}}) {
+                            const auto reward = registry.create();
+                            registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{variable, double(amount)});
+                        }
                     }
                 }
                 // Geplünderte Kisten klappen auf, volle zu.

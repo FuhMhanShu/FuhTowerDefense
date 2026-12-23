@@ -11,6 +11,30 @@
       "label": "Gold"
     },
     {
+      "id": "wood",
+      "initial": 10,
+      "min": 0,
+      "max": 999,
+      "hud": true,
+      "label": "Holz"
+    },
+    {
+      "id": "stone",
+      "initial": 0,
+      "min": 0,
+      "max": 999,
+      "hud": true,
+      "label": "Stein"
+    },
+    {
+      "id": "iron",
+      "initial": 0,
+      "min": 0,
+      "max": 999,
+      "hud": true,
+      "label": "Eisen"
+    },
+    {
       "id": "lives",
       "initial": 20,
       "min": 0,
@@ -44,26 +68,7 @@
     }
   ],
   "timers": [],
-  "items": [
-    {
-      "id": "wood",
-      "label": "Holz",
-      "max": 999,
-      "initial": 0
-    },
-    {
-      "id": "stone",
-      "label": "Stein",
-      "max": 999,
-      "initial": 0
-    },
-    {
-      "id": "iron",
-      "label": "Eisen",
-      "max": 999,
-      "initial": 0
-    }
-  ],
+  "items": [],
   "rules": [
     {
       "id": "game-over",

@@ -4,6 +4,7 @@
 #include "loot.hpp"
 #include "models.hpp"
 #include "slots.hpp"
+#include "walls.hpp"
 #include "waves.hpp"
 
 #include <fuhgame/host/desktop.hpp>
@@ -22,14 +23,15 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::decoSystem());
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
+    module.systems.push_back(towerdefense::wallSystem()); // ebenso
     module.systems.push_back(towerdefense::slotSystem());
     module.models = towerdefense::gameModels;
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
         for (auto& line : towerdefense::selectionText(registry)) lines.push_back(std::move(line));
-        lines.push_back(towerdefense::arrivedText(registry));
-        lines.push_back(towerdefense::defeatedText(registry));
+        lines.push_back(towerdefense::wallText(registry));
+        lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
         return lines;
     };

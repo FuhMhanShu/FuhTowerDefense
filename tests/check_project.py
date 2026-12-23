@@ -35,10 +35,10 @@ for i in ["runner", "tank"]:
         assert mesh in meshes, f"Mesh {mesh} fehlt"
 
 # Was M1 braucht
-for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-1", "chest-2", "chest-3"]:
+for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-1", "chest-2", "chest-3"] + [f"wall-{n}" for n in range(1, 9)]:
     assert i in ids, f"{i} fehlt im Level"
 variables = {v["id"] for v in load(project["game"])["variables"]}
-assert {"gold", "lives", "wave", "day"} <= variables, "HUD-Variablen fehlen"
+assert {"gold", "lives", "wave", "day", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
 # Geodaten brauchen Quellenangaben, auch im Spiel
 credits = (root / "CREDITS.md").read_text(encoding="utf-8")
 messages = " ".join(a.get("text", "") for r in level["logic"]["rules"] for a in r["then"])
