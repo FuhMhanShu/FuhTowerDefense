@@ -184,13 +184,32 @@ inline std::vector<sc::JointPose> walk(float ph) {
     return p;
 }
 
-// Laufzyklus als fertige Netze, Blick nach -Z (Blickrichtung der Engine).
-inline std::vector<fuhgl::render::MeshData> walkFrames(int count, float voxel) {
-    const auto model = sculpt().build(voxel, paint);
+// Sterben, ph in 0..1: einknicken, nach hinten kippen, liegen bleiben.
+inline std::vector<sc::JointPose> die(float ph) {
+    using fuhgl::math::fromAxisAngle;
+    auto p = walk(0.f);
+    const auto turn = [](float x, float z = 0.f) { return fromAxisAngle(z, {0, 0, 1}) * fromAxisAngle(x, {1, 0, 0}); };
+    const float fall = ph * ph, knees = std::sin(ph * 3.1415927f);
+    p[Hips].rotation = turn(-1.5707963f * fall);
+    p[Hips].offset = {0, -.78f * fall - .1f * knees, -.55f * fall};
+    p[Spine].rotation = turn(.26f - .3f * ph);
+    p[Head].rotation = turn(-.16f - .25f * knees, .16f + .4f * ph);
+    p[ArmL].rotation = turn(-1.45f - 1.2f * knees + 1.3f * fall, -.05f + .7f * fall);
+    p[ArmR].rotation = turn(-1.05f - 1.0f * knees + .9f * fall, .08f - .8f * fall);
+    p[LegL].rotation = turn(-.5f * knees, .12f * fall);
+    p[LegR].rotation = turn(-.3f * knees, -.14f * fall);
+    p[ShinL].rotation = turn(.9f * knees);
+    p[ShinR].rotation = turn(.7f * knees);
+    return p;
+}
+
+// Netze in gegebenen Posen, Blick nach -Z (Blickrichtung der Engine).
+inline std::vector<fuhgl::render::MeshData> posed(const sc::Model& model, int count,
+                                                  std::vector<sc::JointPose> (*at)(float), float last) {
     const auto skeleton = bones();
     std::vector<fuhgl::render::MeshData> frames;
     for (int k = 0; k < count; ++k) {
-        auto mesh = sc::pose(model, skeleton, walk(float(k) / count));
+        auto mesh = sc::pose(model, skeleton, at(float(k) / last));
         for (std::size_t v = 0; v < mesh.vertexCount(); ++v) {
             float* f = &mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex];
             f[0] = -f[0]; f[2] = -f[2]; f[3] = -f[3]; f[5] = -f[5];
@@ -198,6 +217,14 @@ inline std::vector<fuhgl::render::MeshData> walkFrames(int count, float voxel) {
         frames.push_back(std::move(mesh));
     }
     return frames;
+}
+
+inline std::vector<fuhgl::render::MeshData> dieFrames(int count, float voxel) {
+    return posed(sculpt().build(voxel, paint), count, die, float(count - 1));
+}
+
+inline std::vector<fuhgl::render::MeshData> walkFrames(int count, float voxel) {
+    return posed(sculpt().build(voxel, paint), count, walk, float(count));
 }
 
 } // namespace towerdefense::zombie
