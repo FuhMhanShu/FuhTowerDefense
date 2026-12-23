@@ -59,6 +59,10 @@ inline fuhgame::project::NativeSystem daySystem() {
                 const float target = clock.phase == Phase::Day ? 1.f : clock.phase == Phase::Dusk ? 0.45f : 0.f;
                 const float change = float(step.seconds) / 4.f; // fließender Wechsel
                 light += std::clamp(target - light, -change, change);
+                // In der zweiten und dritten Nacht regnet es; der Regen setzt in der Dämmerung ein.
+                auto& rain = registry.get<runtime::Daylight>(state)->rain;
+                const float wet = clock.phase != Phase::Day && clock.day >= 2 ? (clock.day >= 3 ? 1.f : 0.5f) : 0.f;
+                rain += std::clamp(wet - rain, -change, change);
                 *registry.get<Clock>(state) = clock;
             }};
 }
