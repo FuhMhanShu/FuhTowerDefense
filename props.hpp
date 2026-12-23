@@ -99,4 +99,65 @@ inline std::vector<fuhgl::render::MeshData> baseFrames(int count = flagSteps) {
     return frames;
 }
 
+constexpr int lanternSteps = 6;
+
+// Wegpunkt: Laterne neben dem Weg (1,6 m versetzt), die Flamme flackert.
+inline std::vector<fuhgl::render::MeshData> lanternFrames(int count = lanternSteps) {
+    sc::Sculpt m;
+    m.add(sc::ball({1.6f, .08f, 0}, {.3f, .14f, .3f}), stone);
+    m.add(sc::capsule({1.6f, 0, 0}, {1.6f, 2.1f, 0}, .09f, .07f), pole);
+    m.add(sc::capsule({1.6f, 2.05f, 0}, {1.15f, 2.15f, 0}, .05f, .05f), pole, 0, .03f);
+    for (const float x : {1.f, 1.3f})
+        for (const float z : {-.15f, .15f}) m.add(sc::capsule({x, 1.55f, z}, {x, 2.f, z}, .03f, .03f), iron);
+    m.add(sc::box({1.15f, 1.52f, 0}, {.42f, .08f, .42f}, .02f), iron);
+    m.add(sc::capsule({1.15f, 2.02f, 0}, {1.15f, 2.2f, 0}, .28f, .03f), iron);
+    const auto post = m.build(.035f);
+    std::vector<fuhgl::render::MeshData> frames;
+    for (int k = 0; k < count; ++k) {
+        const float ph = 6.2831853f * float(k) / count;
+        sc::Sculpt fire;
+        fire.add(sc::capsule({1.15f, 1.64f, 0}, {1.15f + .03f * std::sin(ph), 1.82f + .05f * std::sin(2 * ph), 0}, .09f, .02f), gold);
+        auto frame = post.mesh;
+        sc::append(frame, fire.build(.02f).mesh);
+        frames.push_back(std::move(frame));
+    }
+    return frames;
+}
+
+// Bauplatz: gepflastertes Fundament mit Pflöcken und Seil.
+inline fuhgl::render::MeshData buildSite() {
+    sc::Sculpt m;
+    m.add(sc::box({0, .03f, 0}, {3.6f, .14f, 3.6f}, .06f), stone);
+    for (const float x : {-1.7f, 1.7f})
+        for (const float z : {-1.7f, 1.7f}) m.add(sc::capsule({x, 0, z}, {x, .75f, z}, .1f, .07f), oak);
+    for (const float s : {-1.7f, 1.7f}) {
+        m.add(sc::capsule({s, .6f, -1.7f}, {s, .6f, 1.7f}, .03f, .03f), brass);
+        m.add(sc::capsule({-1.7f, .6f, s}, {1.7f, .6f, s}, .03f, .03f), brass);
+    }
+    return m.build(.05f, [](const Vec3& p, const Vec3& c) {
+        if (c.x != stone.x) return c;
+        const bool joint = std::fmod(std::abs(p.x), .6f) < .07f || std::fmod(std::abs(p.z), .6f) < .07f;
+        return joint ? c * .6f : c;
+    }).mesh;
+}
+
+// Zombie-Spawn: schiefe Grabsteine und aufgewühlte Erde im Ring.
+inline fuhgl::render::MeshData graves() {
+    const Vec3 earth{.2f, .13f, .08f};
+    sc::Sculpt m;
+    for (int i = 0; i < 6; ++i) {
+        const float a = 6.2831853f * float(i) / 6, x = 2.4f * std::cos(a), z = 2.4f * std::sin(a);
+        const float lean = .12f * std::sin(2.7f * i), h = .75f + .12f * std::sin(1.9f * i);
+        m.add(sc::ball({x, .02f, z - .5f}, {.42f, .16f, .7f}), earth);
+        // Platte mit rundem Kopf, leicht schief, eingeritztes Kreuz auf beiden Seiten.
+        m.add(sc::box({x, .35f, z}, {.7f, .7f, .2f}, .04f), stone);
+        m.add(sc::ball({x + lean, h, z}, {.36f, .3f, .1f}), stone, 0, .12f);
+        for (const float side : {-.11f, .11f}) {
+            m.cut(sc::box({x, .55f, z + side}, {.09f, .46f, .07f}), dark);
+            m.cut(sc::box({x, .65f, z + side}, {.3f, .09f, .07f}), dark);
+        }
+    }
+    return m.build(.045f).mesh;
+}
+
 } // namespace towerdefense::props

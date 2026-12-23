@@ -25,29 +25,40 @@ inline fuhgame::project::NativeSystem modelSystem() {
                                    runtime::Model{"tower", {tower::mesh()}, 0.f},
                                    runtime::Model{"archer", tower::shootFrames(12), 0.f},
                                    runtime::Model{"chest", props::chestFrames(), 0.f},
-                                   runtime::Model{"base", props::baseFrames(), 0.f}}) {
+                                   runtime::Model{"base", props::baseFrames(), 0.f},
+                                   runtime::Model{"lantern", props::lanternFrames(), 0.f},
+                                   runtime::Model{"build-site", {props::buildSite()}, 0.f},
+                                   runtime::Model{"graves", {props::graves()}, 0.f}}) {
                     const auto entity = registry.create();
                     registry.emplace<runtime::Model>(entity, std::move(model));
                 }
             }};
 }
 
-// Die Fahne der Basis weht (12 Bilder, gut eine Sekunde je Schleife).
-inline fuhgame::project::NativeSystem flagSystem() {
+// Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).
+inline fuhgame::project::NativeSystem decoSystem() {
     using namespace fuhgame;
-    struct Flag { double time = 0.0; };
-    return {{"tower-defense.flag", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::Prop>()}},
+    struct Loop { double time = 0.0; int frames = 1; double rate = 0.0; };
+    return {{"tower-defense.deco", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::Prop>()}},
             [](entity::Registry& registry, const entity::SystemStep& step) {
                 bool found = false;
-                registry.each<Flag>([&](entity::Entity entity, Flag& flag) {
+                registry.each<Loop>([&](entity::Entity entity, Loop& loop) {
                     found = true;
-                    flag.time += step.seconds;
-                    registry.get<runtime::Prop>(entity)->frame = std::size_t(flag.time * 10.0) % props::flagSteps;
+                    loop.time += step.seconds;
+                    registry.get<runtime::Prop>(entity)->frame = std::size_t(loop.time * loop.rate) % std::size_t(loop.frames);
                 });
                 if (found) return;
-                const auto entity = registry.create();
-                registry.emplace<Flag>(entity, Flag{});
-                registry.emplace<runtime::Prop>(entity, runtime::Prop{"base", "base"});
+                const auto add = [&](const char* at, const char* model, int frames, double rate, double start) {
+                    const auto entity = registry.create();
+                    registry.emplace<Loop>(entity, Loop{start, frames, rate});
+                    registry.emplace<runtime::Prop>(entity, runtime::Prop{at, model});
+                };
+                add("base", "base", props::flagSteps, 10.0, 0.0);
+                int n = 0; // versetzt, damit die Laternen nicht im Takt flackern
+                for (const char* at : {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4"})
+                    add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n);
+                for (const char* at : {"tower-slot-1", "tower-slot-2", "tower-slot-3"}) add(at, "build-site", 1, 0.0, 0.0);
+                add("zombie-spawn", "graves", 1, 0.0, 0.0);
             }};
 }
 

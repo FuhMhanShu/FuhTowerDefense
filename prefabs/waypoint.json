@@ -10,17 +10,6 @@
           "type": "scene.transform",
           "version": 1,
           "fields": {}
-        },
-        {
-          "type": "prop.period",
-          "version": 1,
-          "fields": {
-            "era": "medieval",
-            "kind": "lantern",
-            "seed": 2,
-            "variation": 0.3,
-            "wear": 0.2
-          }
         }
       ]
     }
