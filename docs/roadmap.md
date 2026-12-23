@@ -55,10 +55,10 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 
 | Schritt | Aufgabe | Anforderung | Abnahme |
 | --- | --- | --- | --- |
-| 2.1 | [Comic-Stil](concepts/stil.md) (entschieden) in der Engine umsetzen | GE-12 | Testbild aus der Engine passt zum Stilblatt |
+| 2.1 ◐ | [Comic-Stil](concepts/stil.md) (entschieden) in der Engine umsetzen | GE-12 | Testbild aus der Engine passt zum Stilblatt |
 | 2.2 | Echte Adorf-OSM-Daten, Maßstab festlegen | [ADR-005](adr/005-kartenmassstab.md) | Gebäude und Straßen passen zum Gelände |
 | 2.3 | Straßen, Brücken, Licht verbessern | GL-01, GL-02 | Vorher/Nachher-Bilder aus dem Spiel |
-| 2.4 | [Eigene Modelle](concepts/modelle.md) für Zombie und Menschen, dazu Turm und Basis; animiert | GE-03, GE-11 | Keine Platzhalter mehr, Stil passt zum Stilblatt |
+| 2.4 ✅ | [Eigene Modelle](concepts/modelle.md) für Zombie und Menschen, dazu Turm und Basis; animiert | GE-03, GE-11 | Keine Platzhalter mehr, Stil passt zum Stilblatt |
 | 2.5 | Dämmerung und Nacht sichtbar, Wetter | GE-02 | Licht wechselt fließend |
 | 2.6 | Treffer-Effekte und Sound | TD-07 | Jeder Treffer sichtbar und hörbar |
 | 2.7 | Performance mit vielen Gegnern | TD-08, GE-03, GL-04 | Messwerte Pi 5, Ziel 30 FPS bei 720p |

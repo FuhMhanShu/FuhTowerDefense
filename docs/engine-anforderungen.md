@@ -23,7 +23,7 @@ bestehen bereits. Offen sind TD-01B.2b und TD-02 bis TD-08. Zusätzlich:
 | GE-09 | Export eines Spiels mit nativem Modul | In TD-01 als offen genannt | M6 |
 | GE-10 | Mehrsprachigkeit | Offen (HUD-3) | M10 |
 | GE-11 | Eigene animierte glTF-Modelle importieren und in Spiel und Player darstellen | Im Engine-Code kein Aufruf des glTF-Laders gefunden | M2, Probe in M1 |
-| GE-12 | Comic-Look (Cel-Stufen, Konturen) in Spiel und Player | Pass in FuhGlGraphics vorhanden, Engine ruft ihn nicht auf | Probe in M1, M2 |
+| GE-12 | Comic-Look (Cel-Stufen, Konturen) in Spiel und Player | Erledigt für „high“ (`--style comic`); ohne OpenGL 3.3 kein Comic-Look | Probe in M1, M2 |
 | GE-13 | Eigene Quellenangaben des Spiels in den Credits des Startmenüs | Startmenü nennt nur Engine und Grafik; Spiel zeigt die Quelle als Meldung beim Levelstart | M2 |
 
 Beim Neuaufbau von M0 aufgefallen: Der Player setzt Objekte nicht auf das Gelände, die Höhe steht
