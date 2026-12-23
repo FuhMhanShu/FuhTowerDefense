@@ -58,8 +58,10 @@ Offen: Angriff und Sterben der Zombies, Menschen, weitere Gegner.
 ein Modell lässt sich durch eine GLB-Datei ersetzen. Änderungen stehen in `project.json` unter `meshes`
 und gelten im Spiel. Der C++-Code bleibt das Original.
 
-Bitte beachten: `zombie`, `zombie-attack` und `zombie-death` einzeln ändern. Ersetzte Modelle stehen
-still, weil der Import noch keine Animationen kennt. Mehr: Seite „Meshes“ in der Engine-Doku.
+Ein Gegner besteht aus `zombie` (Laufen), `zombie-attack` und `zombie-death`. Zum Ersetzen dieselbe GLB-Datei
+allen dreien zuordnen, der Editor sucht die passende Animation am Namen aus. Zum Ausprobieren liegen
+`runner.glb` (Rennen), `tank.glb` (Gehen) und `verteidiger.glb` (Angriff) in `assets/models/`. Sie enthalten
+je nur eine Animation. Mehr: Seite „Meshes“ in der Engine-Doku.
 
 ![Zombie im Editor, 40 % der Polygone](../images/editor-meshes.png)
 
