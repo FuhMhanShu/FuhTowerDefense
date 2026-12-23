@@ -1,6 +1,7 @@
 // Eigene Modelle aus CSG (M2, GE-03): Zombie, Turm und Schütze. Ursprung am Boden, Blick nach -Z.
 #pragma once
 
+#include "barriers.hpp"
 #include "props.hpp"
 #include "tower.hpp"
 #include "zombie.hpp"
@@ -18,6 +19,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
     const auto keep = tower::mesh();
     const auto castle = props::baseParts();
+    const auto wall = barriers::stoneWall();
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
             Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
@@ -27,7 +29,11 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
             Model{"lantern", props::lanternFrames(), 0.f},
             Model{"build-site", {props::buildSite()}, 0.f},
-            Model{"graves", {props::graves()}, 0.f}};
+            Model{"graves", {props::graves()}, 0.f},
+            Model{"wall-site", {barriers::site()}, 0.f},
+            Model{"fence", {barriers::fence()}, 0.f},
+            Model{"palisade", {barriers::palisade()}, 0.f},
+            Model{"stone-wall", {wall.rest}, 0.f, wall.surface, "stone"}};
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).

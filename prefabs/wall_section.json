@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "wall_section",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        }
+      ]
+    }
+  ]
+}

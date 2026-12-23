@@ -45,7 +45,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     done.push_back(entity);
                 });
                 registry.each<runtime::Spent>([&](entity::Entity entity, runtime::Spent& spent) {
-                    (spent.paid ? paid : refused).push_back(spent.id);
+                    if (spent.id.rfind("tower-slot-", 0) == 0) (spent.paid ? paid : refused).push_back(spent.id);
                     done.push_back(entity);
                 });
                 for (const auto entity : done) registry.destroy(entity);

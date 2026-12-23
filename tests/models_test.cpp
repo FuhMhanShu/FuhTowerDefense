@@ -26,8 +26,11 @@ int main() {
     ok &= check("laterne", towerdefense::props::lanternFrames(3), 5000);
     ok &= check("bauplatz", {towerdefense::props::buildSite()}, 7000);
     ok &= check("graeber", {towerdefense::props::graves()}, 9000);
+    ok &= check("abschnitt", {towerdefense::barriers::site()}, 3000);
+    ok &= check("zaun", {towerdefense::barriers::fence()}, 4000);
+    ok &= check("palisade", {towerdefense::barriers::palisade()}, 6000);
     // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
-    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface}) {
+    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface}) {
         const auto triangles = wall.indices.size() / 3;
         float u = 0.f;
         for (std::size_t v = 0; v < wall.vertexCount(); ++v)

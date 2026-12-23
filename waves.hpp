@@ -103,7 +103,7 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
 inline std::string arrivedText(const fuhgame::entity::Registry& registry) {
     int arrived = 0;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& waves) { arrived = waves.arrived; });
-    return "Durchgebrochen: " + std::to_string(arrived);
+    return "durchgebrochen: " + std::to_string(arrived);
 }
 
 inline std::string defeatedText(const fuhgame::entity::Registry& registry) {
