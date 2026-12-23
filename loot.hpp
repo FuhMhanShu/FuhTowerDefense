@@ -2,6 +2,7 @@
 #pragma once
 
 #include "daycycle.hpp"
+#include "props.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -33,6 +34,7 @@ inline fuhgame::project::NativeSystem lootSystem() {
                     for (const char* chest : {"chest-1", "chest-2", "chest-3"}) {
                         const auto target = registry.create();
                         registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{chest, 2.f});
+                        registry.emplace<runtime::Prop>(target, runtime::Prop{chest, "chest"});
                     }
                 }
                 Loot loot = *registry.get<Loot>(state);
@@ -56,6 +58,12 @@ inline fuhgame::project::NativeSystem lootSystem() {
                             runtime::VariableRequest{"game.gold", double(chestGold)});
                     }
                 }
+                // Geplünderte Kisten klappen auf, volle zu.
+                registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
+                    if (prop.model != "chest") return;
+                    if (loot.empty.count(prop.at)) prop.frame = std::min<std::size_t>(prop.frame + 1, props::chestSteps - 1);
+                    else prop.frame = 0;
+                });
                 *registry.get<Loot>(state) = std::move(loot);
             }};
 }

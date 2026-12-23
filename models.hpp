@@ -1,6 +1,7 @@
 // Eigene Modelle aus CSG (M2, GE-03): Zombie, Turm und Schütze. Ursprung am Boden, Blick nach -Z.
 #pragma once
 
+#include "props.hpp"
 #include "tower.hpp"
 #include "zombie.hpp"
 
@@ -20,10 +21,31 @@ inline fuhgame::project::NativeSystem modelSystem() {
                 // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
                 for (auto model : {runtime::Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
                                    runtime::Model{"tower", {tower::mesh()}, 0.f},
-                                   runtime::Model{"archer", tower::shootFrames(12), 0.f}}) {
+                                   runtime::Model{"archer", tower::shootFrames(12), 0.f},
+                                   runtime::Model{"chest", props::chestFrames(), 0.f},
+                                   runtime::Model{"base", props::baseFrames(), 0.f}}) {
                     const auto entity = registry.create();
                     registry.emplace<runtime::Model>(entity, std::move(model));
                 }
+            }};
+}
+
+// Die Fahne der Basis weht (12 Bilder, gut eine Sekunde je Schleife).
+inline fuhgame::project::NativeSystem flagSystem() {
+    using namespace fuhgame;
+    struct Flag { double time = 0.0; };
+    return {{"tower-defense.flag", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::Prop>()}},
+            [](entity::Registry& registry, const entity::SystemStep& step) {
+                bool found = false;
+                registry.each<Flag>([&](entity::Entity entity, Flag& flag) {
+                    found = true;
+                    flag.time += step.seconds;
+                    registry.get<runtime::Prop>(entity)->frame = std::size_t(flag.time * 10.0) % props::flagSteps;
+                });
+                if (found) return;
+                const auto entity = registry.create();
+                registry.emplace<Flag>(entity, Flag{});
+                registry.emplace<runtime::Prop>(entity, runtime::Prop{"base", "base"});
             }};
 }
 

@@ -16,5 +16,7 @@ int main() {
     bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 40000);
     ok &= check("turm", {towerdefense::tower::mesh()}, 60000);
     ok &= check("schuetze", towerdefense::tower::shootFrames(4), 40000);
+    ok &= check("kiste", towerdefense::props::chestFrames(), 30000);
+    ok &= check("basis", towerdefense::props::baseFrames(3), 60000);
     return ok ? 0 : 1;
 }
