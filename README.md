@@ -4,7 +4,7 @@ Ein Tower Defense Spiel, das in **echten Orten des Vogtlands** (Sachsen, Deutsch
 Die Karten basieren auf echtem Gelände, dazu Gebäude, Straßen und Gewässer aus OpenStreetMap. Verteidige mittelalterliche
 Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen durch die Epochen.
 
-> ⚠️ **Frühes Gerüst – noch nicht spielbar.** Alles unter „Vision“ ist geplant.
+> ⚠️ **Früher Prototyp: M1 ist mit Platzhaltern spielbar.** Alles unter „Vision“ ist geplant.
 
 ## Stand heute
 
@@ -12,7 +12,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | --- | --- |
 | Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
-| Zombies laufen zur Basis; Türme bauen und schießen | Sieg nach 3 Nächten |
+| Zombies laufen zur Basis; Türme bauen und schießen | Tests mit fünf Spielern (Tor zu M2) |
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
 | 3 Bauplätze per Maus wählbar, 3 Kisten (Platzhalter) | |

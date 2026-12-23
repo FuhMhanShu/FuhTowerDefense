@@ -12,6 +12,8 @@
 
 namespace towerdefense {
 
+constexpr int lastDay = 3;
+
 struct Waves {
     double time = 0.0, nextSpawn = 0.25;
     int number = 0, arrived = 0, defeated = 0;
@@ -73,9 +75,15 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                 // Alle Zombies weg: nächster Tag.
                 if (clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
                     waves.number == waves.arrived + waves.defeated) {
-                    registry.each<Clock>([&](entity::Entity, Clock& value) { value = {clock.day + 1, Phase::Day, 0.0}; });
-                    const auto next = registry.create();
-                    registry.emplace<runtime::VariableRequest>(next, runtime::VariableRequest{"game.day", 1.0});
+                    // Nach der letzten Nacht bleibt der Tag stehen; die Regel "win" beendet das Spiel.
+                    const int day = std::min(clock.day + 1, lastDay);
+                    registry.each<Clock>([&](entity::Entity, Clock& value) { value = {day, Phase::Day, 0.0}; });
+                    const auto survived = registry.create();
+                    registry.emplace<runtime::VariableRequest>(survived, runtime::VariableRequest{"game.nights", 1.0});
+                    if (day != clock.day) {
+                        const auto next = registry.create();
+                        registry.emplace<runtime::VariableRequest>(next, runtime::VariableRequest{"game.day", 1.0});
+                    }
                 }
                 if (waves.left > 0 && waves.time >= waves.nextSpawn) {
                     --waves.left;

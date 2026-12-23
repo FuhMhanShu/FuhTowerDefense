@@ -69,6 +69,11 @@ jobs:
           run --pick chest-1,key:n,wait:7000,chest-1 | tee day.log
           grep -q "Native HUD: Kiste: +30 Gold" day.log
           grep -q "Native HUD: Kisten voll: 2" day.log
+          # Beide Ausgänge: ohne Türme verloren, mit zwei Türmen nach drei Nächten gewonnen.
+          run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
+          grep -q "outcome lost" lost.log
+          run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:10000 | tee won.log
+          grep -q "outcome won" won.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

@@ -54,3 +54,8 @@ Am Tag gibt ein Klick auf eine Kiste 30 Gold. Mit jedem neuen Tag sind die Kiste
 
 90 s Tag, 10 s Dämmerung, dann Nacht bis die Welle vorbei ist (`daycycle.hpp`). Taste N
 startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Zombies, alle 3 s einer.
+
+## Sieg und Niederlage (M1.9)
+
+Nach drei überstandenen Nächten gewinnt Adorf, bei 0 Leben ist es gefallen (Regeln in
+`game.json`). Die CI spielt beide Ausgänge durch.

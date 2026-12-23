@@ -47,7 +47,7 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 | 1.6 ✅ | Bauen und UI | TD-06 | Gold nur bei gültigem Bau abgezogen |
 | 1.7 ✅ | Looten am Tag (3 Kisten) | Spiel | Nur tagsüber neu gefüllt |
 | 1.8 ✅ | Tag → Dämmerung → Nacht, „Nacht jetzt starten“ | Spiel, GE-02 | Welle erst ab Dämmerung |
-| 1.9 | 3 Nächte, Sieg, Niederlage | Spiel | Beide Ausgänge per Test |
+| 1.9 ✅ | 3 Nächte, Sieg, Niederlage | Spiel | Beide Ausgänge per Test |
 
 **Tor zu M2:** Fünf Testspieler ohne Erklärung; macht der Wechsel aus Looten und Verteidigen Spaß?
 
