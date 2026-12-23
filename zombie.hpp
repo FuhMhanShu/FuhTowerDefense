@@ -203,6 +203,23 @@ inline std::vector<sc::JointPose> die(float ph) {
     return p;
 }
 
+// Angriff, ph in 0..1: ausholen, mit beiden Armen zuschlagen.
+inline std::vector<sc::JointPose> attack(float ph) {
+    using fuhgl::math::fromAxisAngle;
+    auto p = walk(0.f);
+    const auto turn = [](float x, float z = 0.f) { return fromAxisAngle(z, {0, 0, 1}) * fromAxisAngle(x, {1, 0, 0}); };
+    const float up = ph < .6f ? std::sin(ph / .6f * 1.5707963f) : std::max(0.f, 1.f - (ph - .6f) / .2f);
+    const float hit = ph < .6f ? 0.f : std::min(1.f, (ph - .6f) / .2f);
+    p[Spine].rotation = turn(.26f - .45f * up + .4f * hit);
+    p[Head].rotation = turn(-.16f - .3f * up + .35f * hit, .16f);
+    p[ArmL].rotation = turn(-1.45f - 1.45f * up + .8f * hit, -.12f);
+    p[ArmR].rotation = turn(-1.15f - 1.65f * up + .55f * hit, .14f);
+    p[LegL].rotation = turn(-.35f * hit);
+    p[ShinL].rotation = turn(.3f * hit);
+    p[LegR].rotation = turn(.2f * hit);
+    return p;
+}
+
 // Netze in gegebenen Posen, Blick nach -Z (Blickrichtung der Engine).
 inline std::vector<fuhgl::render::MeshData> posed(const sc::Model& model, int count,
                                                   std::vector<sc::JointPose> (*at)(float), float last) {
@@ -225,6 +242,10 @@ inline std::vector<fuhgl::render::MeshData> dieFrames(int count, float voxel) {
 
 inline std::vector<fuhgl::render::MeshData> walkFrames(int count, float voxel) {
     return posed(sculpt().build(voxel, paint), count, walk, float(count));
+}
+
+inline std::vector<fuhgl::render::MeshData> attackFrames(int count, float voxel) {
+    return posed(sculpt().build(voxel, paint), count, attack, float(count - 1));
 }
 
 } // namespace towerdefense::zombie
