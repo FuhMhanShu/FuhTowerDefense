@@ -20,6 +20,44 @@ def points(feature):
     return feature["rings"] if "rings" in feature else [feature["ring"]]
 
 
+def along(chain, count):
+    """`count` Punkte in gleichen Abständen auf einem Linienzug."""
+    chain = np.array(chain, dtype=float)
+    step = np.r_[0, np.cumsum(np.hypot(*np.diff(chain, axis=0).T))]
+    at = np.linspace(0, step[-1], count)
+    return np.stack([np.interp(at, step, chain[:, k]) for k in (0, 1)], axis=1)
+
+
+def as_river(lake, height, meters_per_pixel):
+    """Lange, schmale Wasserflächen sind Flüsse: OSM kennt die Weiße Elster hier nur als Fläche.
+    Die Engine legt eine Fläche flach wie einen See an; ein Flusslauf hat Gefälle, Bett und Strömung."""
+    if len(lake["rings"]) != 1:
+        return None
+    ring = np.array(lake["rings"][0], dtype=float)
+    if np.allclose(ring[0], ring[-1]):
+        ring = ring[:-1]
+    x, y = ring.T
+    area = abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))) / 2
+    length = np.hypot(*(ring - np.roll(ring, -1, axis=0)).T).sum() / 2
+    width = area / length
+    if length < 15 * width:
+        return None
+    distance = np.hypot(x[:, None] - x[None], y[:, None] - y[None])
+    a, b = sorted(np.unravel_index(distance.argmax(), distance.shape))  # Quelle und Mündung
+    count = max(8, int(length * meters_per_pixel / 8))
+    left = along(ring[a:b + 1], count)
+    right = along(np.r_[ring[b:], ring[:a + 1]][::-1], count)
+    # Gegenüberliegende Ufer: Die Bögen sind verschieden lang, deshalb der nächste Punkt statt des gleichen Anteils.
+    opposite = right[np.hypot(left[:, None, 0] - right[None, :, 0], left[:, None, 1] - right[None, :, 1]).argmin(axis=1)]
+    middle = (left + opposite) / 2
+    inside = lambda p: height[int(np.clip(p[1], 0, height.shape[0] - 1)), int(np.clip(p[0], 0, height.shape[1] - 1))]
+    tenth = max(2, count // 10)
+    if np.mean([inside(p) for p in middle[:tenth]]) < np.mean([inside(p) for p in middle[-tenth:]]):
+        middle = middle[::-1]  # OSM zeichnet Flüsse mit der Strömung, also bergab
+    return {"waterway": "river", "name": lake.get("name") or "", "width": round(width * meters_per_pixel, 1),
+            "tunnel": False, "points": middle.tolist()}
+
+
 def main():
     source, cx, cy, meters, target = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
     info = json.load(open(source + ".json", encoding="utf-8"))
@@ -55,6 +93,18 @@ def main():
 
     margin = 20  # Pixel: Straßen und Flüsse sollen bis über den Rand laufen
     move = lambda ring: [[round((x - x0) * FINER, 2), round((y - y0) * FINER, 2)] for x, y in ring]
+    lakes = []
+    for lake in osm["lakes"]:
+        river = as_river(lake, real, info["metersPerPixel"])
+        if river is None:
+            lakes.append(lake)
+            continue
+        # Nur das Stück auf der Karte, sonst fehlen dort die Höhen.
+        river["points"] = [p for p in river["points"] if x0 - 2 < p[0] < x0 + 2 * half + 2 and y0 - 2 < p[1] < y0 + 2 * half + 2]
+        if len(river["points"]) > 2:
+            print("Fluss aus Fläche:", river["width"], "m breit,", len(river["points"]), "Punkte")
+            osm["rivers"].append(river)
+    osm["lakes"] = lakes
     for kind in ("rivers", "lakes", "roads", "buildings", "landuse"):
         kept = []
         for feature in osm[kind]:
