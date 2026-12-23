@@ -14,10 +14,22 @@ int main() {
     check(chests * chestMaterials.stone >= wallStages[3].cost.stone && chests * chestMaterials.iron >= wallStages[3].cost.iron, "Stein für eine Mauer an Tag 1");
     check(startMaterials.wood + days * chests * chestMaterials.wood < wallCount * palisade, "nie alles ausgebaut");
     // Reparatur kostet nie mehr als neu bauen, ist bei voller Mauer umsonst und sonst nie.
-    check(costText(repairCost(2, 120.f)).empty(), "heil: nichts zu zahlen");
-    check(repairCost(2, 60.f).wood == 6 && repairCost(2, 119.f).wood == 1, "halbe und fast heile Palisade");
-    check(costText(repairCost(3, 250.f)) == "5 Stein, 1 Eisen", "halbe Mauer");
+    check(costText(repairCost(wallStages[2], 120.f)).empty(), "heil: nichts zu zahlen");
+    check(repairCost(wallStages[2], 60.f).wood == 6 && repairCost(wallStages[2], 119.f).wood == 1, "halbe und fast heile Palisade");
+    check(costText(repairCost(wallStages[3], 250.f)) == "5 Stein, 1 Eisen", "halbe Mauer");
     for (std::size_t stage = 2; stage < wallStages.size(); ++stage) check(wallStages[stage].health > 2.f * wallStages[stage - 1].health, "jede Stufe hält deutlich mehr");
+    // Nie ganz dicht: Vor dem Tor jeder Reihe liegt kein Graben, und jede Mauer und jedes Tor lässt sich einschlagen.
+    int ditches = 0;
+    for (const auto& id : sectionIds()) {
+        ditches += isDitch(id);
+        check(!isDitch(id) || !isGate(numberOf(id)), "kein Graben vor dem Tor");
+        for (int stage = 1; stage < stageCount(id); ++stage) check((stageOf(id, stage).health > 0.f) == isWall(id), "nur Gräben sind unzerstörbar");
+    }
+    check(ditches == wallCount - 2 && isGate(std::string("wall-3")) && isGate(std::string("wall-8")) && !isGate(std::string("wall-4")), "ein Tor je Reihe");
+    // Das Tor ist stärker als ein Zaun und schwächer als eine Mauer; eine ganze Reihe ist an Tag 1 drin.
+    check(gateStages[1].health > wallStages[1].health && gateStages[2].health < wallStages[3].health, "Tor zwischen Zaun und Mauer");
+    check(startMaterials.wood + 2 * chestMaterials.wood >= 4 * wallStages[1].cost.wood + gateStages[1].cost.wood &&
+          2 * chestMaterials.iron >= gateStages[1].cost.iron, "eine Reihe mit zwei Kisten");
     if (failures == 0) std::cout << "Bauabschnitte: ok\n";
     return failures == 0 ? 0 : 1;
 }
