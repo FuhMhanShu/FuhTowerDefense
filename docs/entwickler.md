@@ -60,7 +60,7 @@ Am Tag gibt ein Klick auf eine Kiste 30 Gold. Mit jedem neuen Tag sind die Kiste
 ## Tag und Nacht (M1.8)
 
 90 s Tag, 10 s Dämmerung, dann Nacht bis die Welle vorbei ist (`daycycle.hpp`). Taste N
-startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Zombies, alle 3 s einer.
+startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Gegner, alle 3 s einer; die Mischung steht in `enemies.hpp`.
 
 ## Sieg und Niederlage (M1.9)
 

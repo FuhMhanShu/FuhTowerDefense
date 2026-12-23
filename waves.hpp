@@ -1,7 +1,8 @@
-// Testwelle für M1: Zombies laufen vom Zombie-Spawn zur Basis, jede Ankunft kostet ein Leben.
+// Wellen: Gegner laufen vom Zombie-Spawn zur Basis, jede Ankunft kostet Leben (enemies.hpp).
 #pragma once
 
 #include "daycycle.hpp"
+#include "enemies.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/combat.hpp>
@@ -17,7 +18,7 @@ constexpr int lastDay = 3;
 struct Waves {
     double time = 0.0, nextSpawn = 0.25;
     int number = 0, arrived = 0, defeated = 0;
-    int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Zombies
+    int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Gegner
 };
 
 inline fuhgame::project::NativeSystem waveSystem(double interval) {
@@ -35,7 +36,7 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                 Waves waves = *registry.get<Waves>(state);
                 waves.time += step.seconds;
 
-                // Angekommene Zombies: entfernen und ein Leben abziehen.
+                // Angekommene Gegner: entfernen und Leben abziehen.
                 std::vector<std::pair<entity::Entity, std::string>> arrivals;
                 registry.each<runtime::Arrived>([&](entity::Entity entity, runtime::Arrived& arrived) {
                     arrivals.emplace_back(entity, arrived.id);
@@ -45,11 +46,11 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     const auto despawn = registry.create();
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
                     const auto life = registry.create();
-                    registry.emplace<runtime::VariableRequest>(life, runtime::VariableRequest{"game.lives", -1.0});
+                    registry.emplace<runtime::VariableRequest>(life, runtime::VariableRequest{"game.lives", -double(enemyByName(name).lives)});
                     ++waves.arrived;
                 }
 
-                // Besiegte Zombies entfernen.
+                // Besiegte Gegner: entfernen und Gold geben.
                 std::vector<std::pair<entity::Entity, std::string>> defeated;
                 registry.each<runtime::Defeated>([&](entity::Entity entity, runtime::Defeated& event) {
                     defeated.emplace_back(entity, event.id);
@@ -59,7 +60,7 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     const auto despawn = registry.create();
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
                     const auto reward = registry.create();
-                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", 10.0});
+                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", enemyByName(name).gold});
                     ++waves.defeated;
                 }
 
@@ -67,12 +68,12 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                 const Clock clock = currentClock(registry);
                 if (clock.phase != Phase::Day && waves.day != clock.day) {
                     waves.day = clock.day;
-                    waves.left = 8 + 4 * (clock.day - 1);
+                    waves.left = waveSize(clock.day);
                     waves.nextSpawn = waves.time;
                     const auto count = registry.create();
                     registry.emplace<runtime::VariableRequest>(count, runtime::VariableRequest{"game.wave", 1.0});
                 }
-                // Alle Zombies weg: nächster Tag.
+                // Alle Gegner weg: nächster Tag.
                 if (clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
                     waves.number == waves.arrived + waves.defeated) {
                     // Nach der letzten Nacht bleibt der Tag stehen; die Regel "win" beendet das Spiel.
@@ -86,12 +87,13 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     }
                 }
                 if (waves.left > 0 && waves.time >= waves.nextSpawn) {
+                    const EnemyType& type = enemyAt(waves.day, waveSize(waves.day) - waves.left);
+                    const std::string id = type.id, name = enemyName(type, ++waves.number);
                     --waves.left;
-                    const std::string name = "wave-zombie-" + std::to_string(++waves.number);
                     const auto request = registry.create();
-                    registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, "zombie", "zombie-spawn",
-                        {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}, 6.f, "zombie", "zombie-death",
-                        "zombie-attack", 2.9f}); // 6 Leben; greift vor der Burgmauer an
+                    registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, id, "zombie-spawn",
+                        {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}, type.health, id, id + "-death",
+                        id + "-attack", type.arriveDistance}); // greift vor der Burgmauer an
                     waves.nextSpawn = waves.time + interval;
                 }
                 *registry.get<Waves>(state) = waves;

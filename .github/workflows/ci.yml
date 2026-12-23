@@ -57,7 +57,7 @@ jobs:
           grep -q "Spawned 8, removed 8" night.log
           grep -q "Variable game.lives = 12" night.log
           grep -q "Native HUD: Tag 2 " night.log
-          ! grep -Eq "Cannot (spawn|remove)|Unknown variable" night.log
+          if grep -Eq "Cannot (spawn|remove)|Unknown variable" night.log; then exit 1; fi
           # Zwei Türme passen ins Gold, der dritte nicht; sie besiegen Zombies.
           S=tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,tower-slot-3,tower-slot-3
           run --pick $S,key:n --ticks 7000 | tee build.log
@@ -77,6 +77,10 @@ jobs:
           grep -q "outcome lost" lost.log
           run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:10000 | tee won.log
           grep -q "outcome won" won.log
+          # Runner und Tank haben eigene Modelle, nicht die Standardfigur der Engine.
+          grep -q "Model runner:" won.log
+          grep -q "Model tank-death:" won.log
+          if grep -Eq "Unknown model|Cannot" won.log; then exit 1; fi
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

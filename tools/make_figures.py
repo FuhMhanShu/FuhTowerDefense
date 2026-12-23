@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Platzhalter-Figuren Runner, Tank und Verteidiger auf Basis des CSG-Zombies."""
+"""Figuren Runner, Tank und Verteidiger auf Basis des CSG-Zombies.
+Runner und Tank bringen Laufen, Angriff und Umfallen mit. --nur-modelle spart die Bilder."""
+import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import make_zombie_model as zm
@@ -16,6 +18,7 @@ def use(pose, anim, dur, scale=(1,1,1), ops=None, remap={}):
     zm.POS[:] = BASE_POS * s                         # gleiches Array wie csg.POS
     zm.pose = csg.pose = pose
     csg.ANIM, csg.DUR = anim, dur
+    csg.CLIPS = None
     csg.OPS.clear()
     for op, f, a, b, mat, joint, k in (BASE_OPS if ops is None else ops):
         csg.OPS.append((op, lambda p, f=f: f(p/s)*s.min(), a*s, b*s, remap.get(mat, mat), joint, k))
@@ -40,6 +43,40 @@ def stomp(ph):
                   leg_l=(-.34*s,0,.05), leg_r=(.34*s,0,-.05), shin_l=(.1+.6*max(0,c),0,0), shin_r=(.1+.6*max(0,-c),0,0))
     return r, np.array([.04*s, .03*np.cos(2*w)-.02, 0])
 
+def swipe(ph):
+    """Runner: im Sprung mit beiden Klauen zuschlagen (endet in der Anfangspose)."""
+    up, hit = np.sin(np.pi*min(1, ph/.45))**2, np.sin(np.pi*np.clip((ph-.35)/.65, 0, 1))**2
+    r = base_pose(spine=(.45-.45*up+.35*hit,0,0), head=(-.40-.15*up+.1*hit,0,.10), arm_l=(-.5-1.9*up-.7*hit,0,-.15), arm_r=(-.5-1.9*up-.7*hit,0,.15),
+                  fore_l=(-.8+.5*hit,0,0), fore_r=(-.8+.5*hit,0,0), leg_l=(-.35-.35*hit,0,0), leg_r=(.35+.1*hit,0,0),
+                  shin_l=(.35+.2*hit,0,0), shin_r=(.45,0,0))
+    return r, np.array([0, -.06+.07*up-.05*hit, .16*hit])
+
+def slam(ph):
+    """Tank: beide Fäuste über den Kopf, dann auf den Boden (endet in der Anfangspose)."""
+    up = np.sin(np.pi/2*min(1, ph/.5)) if ph < .5 else max(0, 1-(ph-.5)/.12)
+    hit = 0 if ph < .5 else min(1, (ph-.5)/.12) * (1 if ph < .75 else max(0, 1-(ph-.75)/.25))
+    r = base_pose(spine=(.20-.40*up+.65*hit,0,0), head=(-.08-.2*up-.15*hit,0,0), arm_l=(-.25-2.5*up-.75*hit,0,.22-.25*max(up,hit)),
+                  arm_r=(-.25-2.5*up-.75*hit,0,-.22+.25*max(up,hit)), fore_l=(-.45+.25*hit,0,0), fore_r=(-.45+.25*hit,0,0),
+                  leg_l=(-.45*hit,0,.05), leg_r=(-.45*hit,0,-.05), shin_l=(.1+.75*hit,0,0), shin_r=(.1+.75*hit,0,0))
+    return r, np.array([0, .02*up-.13*hit, -.02*hit])
+
+def tumble(ph):
+    """Runner: aus vollem Lauf nach vorn hinschlagen, liegen bleiben."""
+    r0, o0 = run(0); fall = min(1, ph/.75)**2; k = np.sin(np.pi*ph)
+    r = base_pose(hips=(1.50*fall,0,0), spine=(.55*(1-fall)+.05*fall,0,.10*fall), head=(-.45-.25*fall,0,.10+.35*fall),
+                  arm_l=(.55*(1-fall)-3.0*fall,0,-.12-.35*fall), arm_r=(.55*(1-fall)-2.9*fall,0,.12+.65*fall), fore_l=(-.9+.8*fall,0,0), fore_r=(-.9+.75*fall,0,0),
+                  leg_l=(-.25*(1-fall)+.05*fall,0,.10*fall), leg_r=(-.25*(1-fall)+.05*fall,0,-.14*fall),
+                  shin_l=(.2+1.2*(1-fall)+.9*k,0,0), shin_r=(.2+.5*k,0,0))
+    return r, o0*(1-fall) + np.array([0, -.74*zm.POS[0][1]/.92*fall - .03*k, .55*fall])
+
+def topple(ph):
+    """Tank: schwankt, kippt dann wie ein Baum nach hinten."""
+    tilt = max(0, (ph-.3)/.7)**2; sway = np.sin(np.pi*min(1, ph/.3))*(1-tilt)
+    r = base_pose(hips=(-1.5708*tilt+.10*sway,0,.05*sway), spine=(.20+.22*sway-.25*tilt,0,0), head=(-.08+.3*sway-.15*tilt,0,.25*tilt),
+                  arm_l=(-.25-.5*sway-.6*tilt,0,.22+.85*tilt), arm_r=(-.25-.5*sway-.4*tilt,0,-.22-.95*tilt), fore_l=(-.45+.3*tilt,0,0), fore_r=(-.45+.3*tilt,0,0),
+                  leg_l=(-.12*tilt,0,.05+.10*tilt), leg_r=(-.05*tilt,0,-.05-.12*tilt), shin_l=(.1+.15*sway,0,0), shin_r=(.1+.15*sway,0,0))
+    return r, np.array([0, -.62*tilt - .02*sway, -.45*tilt])
+
 def thrust(ph):
     k = max(0, np.sin(2*np.pi*ph))**2                # 0 = Deckung, 1 = Speerstoß
     arm, lean = .45-.65*k, .06+.20*k
@@ -47,6 +84,18 @@ def thrust(ph):
                   arm_l=(-.40,0,-.10), fore_l=(-.45,0,0), leg_l=(-.34-.18*k,0,.04), leg_r=(.24,0,-.04),
                   shin_l=(.28+.2*k,0,0), shin_r=(.12,0,0))
     return r, np.array([0, -.06-.02*k, .12*k])
+
+def grounded(at):
+    """Bewegung so anheben oder senken, dass der tiefste Punkt der Figur auf dem Boden liegt."""
+    V, _, _, _, jt, wt = csg.build(.03)
+    def lowest(ph):
+        old, zm.pose = zm.pose, at
+        M = zm.skin(ph); zm.pose = old
+        R = np.array([r[1] for r, _ in M]); T = np.array([t[1] - r[1] @ zm.POS[i] for i, (r, t) in enumerate(M)])
+        return sum(wt[:,k]*((R[jt[:,k]]*V).sum(1) + T[jt[:,k]]) for k in range(4)).min()
+    def pose(ph):
+        r, off = at(ph); return r, off - np.array([0, lowest(ph), 0])
+    return pose
 
 # ---------- Verteidiger ----------
 def disc(c, n, radius, thick):
@@ -123,8 +172,10 @@ if __name__ == "__main__":
     for key, label in (("runner","Runner"), ("tank","Tank"), ("verteidiger","Verteidiger")):
         if key == "runner":
             use(run, "run", .7, (.82,.97,.85), remap={"hemd":"haut", "leder":"hose", "metall":"hose"})
+            csg.CLIPS = [("run",.7,run), ("attack",.9,grounded(swipe)), ("death",1.0,grounded(tumble))]
         elif key == "tank":
             use(stomp, "walk", 1.8, (1.40,1.10,1.40)); tank_extras()
+            csg.CLIPS = [("walk",1.8,grounded(stomp)), ("attack",1.6,grounded(slam)), ("death",1.6,grounded(topple))]
         else:
             use(thrust, "attack", 1.1, ops=defender())
         meshes = []
@@ -133,6 +184,7 @@ if __name__ == "__main__":
             path = ROOT/f"assets/models/{key}{suffix}.glb"
             csg.write_glb(path, *m); print(path.name, len(m[2]))
         figures.append((label, meshes[0], zm.pose, zm.POS.copy()))
+    if "--nur-modelle" in sys.argv: sys.exit()
 
     def frame(fig, ph, yaw, size):
         _, m, pose, pos = fig

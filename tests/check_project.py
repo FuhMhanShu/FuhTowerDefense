@@ -25,6 +25,15 @@ for o in level["authored"]:
 
 assert "native.tower-defense" in project["modules"], "Spielmodul fehlt"
 
+# Gegner: Prefab und drei Modelle je Typ; Zombie-Modelle baut models.hpp selbst
+meshes = {m["id"]: m for m in project.get("meshes", [])}
+for m in meshes.values():
+    assert "file" not in m or (root / m["file"]).is_file(), f"Mesh {m['id']} fehlt: {m['file']}"
+for i in ["runner", "tank"]:
+    assert i in assets, f"Prefab {i} fehlt"
+    for mesh in [i, i + "-attack", i + "-death"]:
+        assert mesh in meshes, f"Mesh {mesh} fehlt"
+
 # Was M1 braucht
 for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-1", "chest-2", "chest-3"]:
     assert i in ids, f"{i} fehlt im Level"

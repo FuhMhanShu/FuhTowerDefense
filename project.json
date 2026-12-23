@@ -39,12 +39,60 @@
       "path": "prefabs/enemies/zombie.json"
     },
     {
+      "id": "runner",
+      "path": "prefabs/enemies/runner.json"
+    },
+    {
+      "id": "tank",
+      "path": "prefabs/enemies/tank.json"
+    },
+    {
       "id": "adorf-markt-heightmap",
       "path": "assets/geo/adorf-markt.png"
     },
     {
       "id": "adorf-markt-osm",
       "path": "assets/geo/adorf-markt_osm.json"
+    }
+  ],
+  "meshes": [
+    {
+      "id": "runner",
+      "file": "assets/models/runner_lod1.glb",
+      "percent": 65,
+      "animation": "run",
+      "stride": 2.4
+    },
+    {
+      "id": "runner-attack",
+      "file": "assets/models/runner_lod1.glb",
+      "percent": 65,
+      "animation": "attack"
+    },
+    {
+      "id": "runner-death",
+      "file": "assets/models/runner_lod1.glb",
+      "percent": 65,
+      "animation": "death"
+    },
+    {
+      "id": "tank",
+      "file": "assets/models/tank_lod1.glb",
+      "percent": 32,
+      "animation": "walk",
+      "stride": 1.5
+    },
+    {
+      "id": "tank-attack",
+      "file": "assets/models/tank_lod1.glb",
+      "percent": 32,
+      "animation": "attack"
+    },
+    {
+      "id": "tank-death",
+      "file": "assets/models/tank_lod1.glb",
+      "percent": 32,
+      "animation": "death"
     }
   ]
 }
