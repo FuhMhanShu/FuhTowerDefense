@@ -92,8 +92,9 @@ FuhTowerDefense/
 
 ## Lizenz
 
-Code, Level und eigene Modelle: [MIT](LICENSE). Geodaten und Engine haben eigene Lizenzen, siehe
-[Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
+Code, Level und eigene Modelle: [PolyForm Noncommercial 1.0.0](LICENSE), kostenlos für Privatleute, Schulen und andere
+nichtkommerzielle Nutzung. Wer damit Geld verdienen will, braucht eine kostenpflichtige Lizenz: [Wer darf was?](LICENSING.md)
+Für die Engine gilt dasselbe. Geodaten haben eigene Lizenzen, siehe [Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
 Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
 mit EU-DEM/Copernicus.
 
