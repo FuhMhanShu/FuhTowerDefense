@@ -34,6 +34,9 @@ int main() {
     ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 16000);
     ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 9000);
     ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 9000);
+    ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 9000);
+    ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 9000);
+    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 9000);
     ok &= check("laterne", towerdefense::props::lanternFrames(3), 5000);
     ok &= check("bauplatz", {towerdefense::props::buildSite()}, 7000);
     ok &= check("graeber", {towerdefense::props::graves()}, 9000);
@@ -65,15 +68,21 @@ int main() {
     ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
     // Mischung je Nacht: erst Zombies, dann Runner, dann Tanks; der Name verrät den Typ.
     for (int day = 1; day <= 3; ++day) {
-        int runners = 0, tanks = 0;
+        int runners = 0, tanks = 0, throwers = 0, kings = 0;
         for (int i = 0; i < towerdefense::waveSize(day); ++i) {
             const auto& type = towerdefense::enemyAt(day, i);
             runners += &type == &towerdefense::runnerType;
             tanks += &type == &towerdefense::tankType;
+            throwers += &type == &towerdefense::throwerType;
+            kings += &type == &towerdefense::kingType;
             ok &= &towerdefense::enemyByName(towerdefense::enemyName(type, i + 1)) == &type;
         }
-        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks\n";
-        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3);
+        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << kings << " König\n";
+        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3) && (throwers > 0) == (day >= 2) && kings == (day == 3);
     }
+    // Der König wird nach und nach gefährlicher, seine Phasen kommen in Reihenfolge.
+    const float full = towerdefense::kingType.health;
+    ok &= towerdefense::kingPhase(full) == 0 && towerdefense::kingPhase(.6f * full) == 1 && towerdefense::kingPhase(.3f * full) == 2;
+    ok &= towerdefense::kingRagePace > 1.f && towerdefense::kingRageStrength > towerdefense::kingType.strength;
     return ok ? 0 : 1;
 }

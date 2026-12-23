@@ -2,6 +2,7 @@
 #pragma once
 
 #include "barriers.hpp"
+#include "horde.hpp"
 #include "props.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
@@ -25,6 +26,13 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
             Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
+            Model{"thrower", horde_models::throwerWalk(), 1.1f},
+            Model{"thrower-death", horde_models::throwerDie(), 0.f},
+            Model{"thrower-attack", horde_models::throwerThrow(), 0.f},
+            Model{"king", horde_models::kingWalk(), 1.1f * horde_models::kingScale},
+            Model{"king-death", horde_models::kingDie(), 0.f},
+            Model{"king-attack", horde_models::kingAttack(), 0.f},
+            Model{"stone-hit", weapons::rockHit(1.1f), 0.f},
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
             Model{"tower-3", {keep3.rest}, 0.f, keep3.surface, "stone"},

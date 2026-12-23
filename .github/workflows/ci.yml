@@ -114,21 +114,33 @@ jobs:
           timeout 150 build/fuh_tower_defense rich --quality standard --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
           grep -q "Spawned 8, removed 8" ditch.log
           for log in night gap through gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
-          # Beide Ausgänge: ohne Türme verloren, mit zwei Türmen nach drei Nächten gewonnen.
+          # Ohne Türme verloren; zwei Türme ohne Ausbau fallen den Werfern und dem König zum Opfer.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "outcome lost" lost.log
-          run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:10000 | tee won.log
-          grep -q "outcome won" won.log
-          # Zweite Taktik: Katapult und Frost statt Armbrust, jeden Tag ausgebaut, gewinnt auch.
+          run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:12000 | tee thrown.log
+          grep -q "outcome lost" thrown.log
+          grep -q "Native HUD: Türme: 0" thrown.log
+          # Drei Taktiken gewinnen: ausgebaute Armbrüste, Katapult mit Frost, dasselbe hinter Zäunen mit den meisten Leben.
           C=chest-1,chest-2,chest-3
+          T1=tower-slot-1,tower-slot-1
           K=tower-slot-2,tower-slot-2
-          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,tower-slot-4,tower-slot-4,key:n,wait:10000 | tee tactic.log
+          T3=tower-slot-3,tower-slot-3
+          T4=tower-slot-4,tower-slot-4
+          F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
+          run --pick $C,$T1,$K,key:n,wait:7000,$C,$K,$T3,key:n,wait:8000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
+          grep -q "outcome won" won.log
+          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
           grep -q "outcome won" tactic.log
           grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
-          grep -q "NPC steps into water or walls: 0" tactic.log
-          # Runner und Tank haben eigene Modelle, nicht die Standardfigur der Engine.
+          grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
+          run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
+          grep -q "outcome won" walls.log
+          for log in won tactic walls; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Alle Gegner haben eigene Modelle, nicht die Standardfigur der Engine.
           grep -q "Model runner:" won.log
           grep -q "Model tank-death:" won.log
+          grep -q "Model king:" won.log
+          grep -q "Model thrower-attack:" won.log
           if grep -Eq "Unknown model|Cannot" won.log; then exit 1; fi
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 

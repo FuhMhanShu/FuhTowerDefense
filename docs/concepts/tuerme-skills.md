@@ -18,8 +18,14 @@ Es gibt fünf Bauplätze. Zombies gehen um einen Turm herum.
 - **Katapult:** trifft Gruppen und zielt voraus, aber nichts näher als 7 m. Lohnt vor Mauern und Toren.
 - **Frost:** nimmt zuerst Gegner, die noch nicht gebremst sind. Gebremste schimmern blau. Mehrere Türme bremsen nicht stärker.
 
-**Zwei Taktiken gewinnen** im automatischen Spiel über drei Nächte: vier Armbrüste (20 von 20 Leben) oder ein Katapult mit
-Frost (15 von 20). Eine Armbrust allein verliert.
+**Taktiken** im automatischen Spiel über drei Nächte (mit [Werfern und König](gegner.md)):
+
+| Taktik | Ergebnis |
+| --- | --- |
+| Katapult und Frost hinter Zäunen | gewonnen, 19 von 20 Leben |
+| Katapult und Frost ohne Mauern | gewonnen, 14 |
+| Vier Armbrüste, zwei ausgebaut, ohne Mauern | gewonnen, 10 |
+| Zwei Armbrüste ohne Ausbau | verloren |
 
 **Werte ändern:** `towers.hpp`. Modelle: `weapons.hpp` (Katapult, Kristall, Geschosse, Einschläge) und `tower.hpp`.
 
