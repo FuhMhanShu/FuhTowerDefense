@@ -29,12 +29,13 @@ weitere Animationen (Stehen, Angreifen, Sterben).
 
 Der Zombie (`zombie.hpp`) übernimmt Formen, Skelett und Schlurfgang aus dem GIF-Generator und
 entsteht beim Start mit `fuhgl::render::sculpt`: 26.000 Dreiecke, 16 Animationsbilder, je drei
-Detailstufen. Der Turm (27.000) ist noch hartes CSG ohne Animation. `tests/models_test.cpp`
-prüft beide. Kein glTF: Die Modelle stehen als Code im Spielmodul.
+Detailstufen. Turm (50.000) und Armbrustschütze (37.000, 12 Bilder je Schuss) kommen aus
+`tower.hpp`; der Schütze dreht sich zum Ziel. `tests/models_test.cpp` prüft alle drei. Kein glTF: Die Modelle stehen als Code im Spielmodul.
 
 ![Laufzyklus, einfache Vorschau](../images/modell-zombie-csg.png)
+![Turm und Schuss, einfache Vorschau](../images/modell-turm-csg.png)
 
-Offen: Angriff und Sterben, Turm, Menschen, Basis, Kisten, weitere Gegner.
+Offen: Angriff und Sterben der Zombies, Menschen, Basis, Kisten, weitere Gegner.
 
 ## Offen
 

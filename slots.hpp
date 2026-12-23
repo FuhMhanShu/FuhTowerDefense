@@ -52,7 +52,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
 
                 for (const auto& slot : paid) {
                     const auto tower = registry.create();
-                    registry.emplace<runtime::Attacker>(tower, runtime::Attacker{slot, 14.f, 1.f, 1.f, 0.f, "tower"});
+                    registry.emplace<runtime::Attacker>(tower, runtime::Attacker{slot, 14.f, 1.f, 1.f, 0.f, "tower", "archer", tower::platform});
                     selection.built.insert(slot);
                     selection.pending.clear();
                     selection.message = "Turm gebaut";
