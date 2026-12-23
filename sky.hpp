@@ -41,7 +41,7 @@ inline WeatherKind plannedWeather(int day, Phase phase, double time) {
 inline float hourAt(Phase phase, double time) {
     if (phase == Phase::Day) return 7.f + 9.67f * float(std::min(time / daySeconds, 1.0));
     if (phase == Phase::Dusk) return 16.67f + 0.83f * float(std::min(time / duskSeconds, 1.0));
-    return 18.3f + 1.2f * float(std::min(time / 150.0, 1.0));
+    return 18.3f + 1.2f * float(std::min(time / 75.0, 1.0));
 }
 
 /// Gezeigte Uhrzeit: läuft zügig vorwärts, statt bei „Nacht jetzt“ oder am Morgen zu springen.
