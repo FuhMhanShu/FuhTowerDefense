@@ -20,6 +20,7 @@ inline fuhgame::project::NativeSystem modelSystem() {
                 if (found) return;
                 // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
                 for (auto model : {runtime::Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
+                                   runtime::Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
                                    runtime::Model{"tower", {tower::mesh()}, 0.f},
                                    runtime::Model{"archer", tower::shootFrames(12), 0.f},
                                    runtime::Model{"chest", props::chestFrames(), 0.f},

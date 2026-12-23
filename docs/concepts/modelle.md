@@ -43,3 +43,6 @@ Offen: Angriff und Sterben der Zombies, Menschen, weitere Gegner.
 ## Offen
 
 - Wer die Modelle baut und mit welchem Werkzeug.
+
+**Sterben:** `zombie-death` (10 Bilder, `dieFrames`): einknicken, nach hinten kippen, liegen.
+Der Player spielt sie einmal an der Stelle des Besiegten (`SpawnRequest::deathModel`).
