@@ -35,7 +35,7 @@ for i in ["runner", "tank"]:
         assert mesh in meshes, f"Mesh {mesh} fehlt"
 
 # Was M1 braucht
-for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-1", "chest-2", "chest-3"] + [f"wall-{n}" for n in range(1, 9)]:
+for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "tower-slot-1", "chest-1", "chest-2", "chest-3"] + [f"wall-{n}" for n in range(1, 11)]:
     assert i in ids, f"{i} fehlt im Level"
 variables = {v["id"] for v in load(project["game"])["variables"]}
 assert {"gold", "lives", "wave", "day", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
