@@ -12,17 +12,6 @@
           "fields": {}
         },
         {
-          "type": "prop.period",
-          "version": 1,
-          "fields": {
-            "era": "medieval",
-            "kind": "altar",
-            "seed": 5,
-            "variation": 0.3,
-            "wear": 0.2
-          }
-        },
-        {
           "type": "trigger.zone",
           "version": 1,
           "fields": {
