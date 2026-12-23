@@ -44,12 +44,12 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         if (std::string_view(argv[i]) == "--editor") { editor = true; continue; }
         if (std::string_view(argv[i]) == "--quality") quality = true;
-        if (std::string_view(argv[i]) == "--style") style = true;
+        if (std::string_view(argv[i]) == "--style" || std::string_view(argv[i]) == "--comic") style = true;
         args.push_back(argv[i]);
     }
     char flag[] = "--quality", high[] = "high";
     if (!editor && !quality) { args.push_back(flag); args.push_back(high); }
-    char styleFlag[] = "--style", comic[] = "comic"; // Stilblatt: docs/concepts/stil.md
+    char styleFlag[] = "--comic", comic[] = "40"; // Prozent, Stilblatt: docs/concepts/stil.md
     if (!editor && !style) { args.push_back(styleFlag); args.push_back(comic); }
     const int count = int(args.size());
     args.push_back(nullptr);
