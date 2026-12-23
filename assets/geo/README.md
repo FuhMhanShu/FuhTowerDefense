@@ -18,4 +18,4 @@ Copernicus data and information funded by the European Union - EU-DEM layers), S
 (courtesy of the U.S. Geological Survey) und ETOPO1 (NOAA).
 [Vollständige Liste](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
 
-Diese Daten stehen nicht unter der MIT-Lizenz des Spiels, siehe [CREDITS.md](../../CREDITS.md).
+Diese Daten stehen nicht unter der Lizenz des Spiels, siehe [CREDITS.md](../../CREDITS.md).

@@ -121,4 +121,4 @@ Status je Plattform: [Plattform-Tests](tests.md).
 - **FuhGameEngine** (C++17, CMake): ECS, Physik (Bullet3), Spiellogik (Regeln/Variablen), Editor, Player
 - **FuhGlGraphics**: Deferred Renderer, prozedurale Generatoren, Geo-Import, Weather, Comic-Look
 - **Projektformat**: JSON (project.json, levels/, prefabs/, game.json)
-- **Lizenz**: MIT (Spiel), Source-Available (Engine), eigene Lizenzen für Geodaten, siehe [Lizenzen und Quellen](../CREDITS.md)
+- **Lizenz**: PolyForm Noncommercial 1.0.0 (Spiel und Engine), eigene Lizenzen für Geodaten, siehe [Lizenzen und Quellen](../CREDITS.md)

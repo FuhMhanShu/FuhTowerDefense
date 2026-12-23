@@ -1,15 +1,14 @@
 # Lizenzen und Quellen
 
-Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 22.12.2026.
+Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 23.12.2026.
 
-## Was die MIT-Lizenz abdeckt
+## Was die Spiel-Lizenz abdeckt
 
-Die [MIT-Lizenz](LICENSE) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
+Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
 (`assets/models/`) und die Bilder (`docs/images/`). Modelle und Konzeptbilder entstehen aus den
 Skripten in `tools/`, der Screenshot aus dem Spiel.
 
-**Nicht** unter MIT stehen Geodaten (`assets/geo/`, `geo-raw/`) und die Engine. Dafür gelten die
-Lizenzen unten.
+**Nicht** darunter fallen Geodaten (`assets/geo/`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
@@ -47,9 +46,10 @@ Regeln, sobald daraus Spieldaten werden:
 
 - Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) by FuhMhanShu
 - Powered by [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu
+- Powered by [FuhGLCore](https://github.com/FuhMhanShu/FuhGLCore) by FuhMhanShu
 
-Beide sind Source-Available (nicht Open Source); kommerzielle Nutzung braucht eine Vereinbarung mit
-dem Rechteinhaber. Wer das MIT-Spiel weitergibt, muss diese Lizenzen also mit beachten.
+Alle drei stehen wie das Spiel unter PolyForm Noncommercial 1.0.0 (Quelltext einsehbar, nicht Open Source).
+Kommerzielle Nutzung braucht eine kostenpflichtige Lizenz des Rechteinhabers.
 Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Lizenztexten in deren
 [THIRD_PARTY.md](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/THIRD_PARTY.md).
 
@@ -60,6 +60,6 @@ Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Li
 
 ## Vor einer Veröffentlichung
 
-- [ ] `LICENSE`, `CREDITS.md`, `assets/geo/README.md` und die Lizenztexte der Engine liegen dem Spiel bei
+- [ ] `LICENSE`, `LICENSING.md`, `CREDITS.md`, `assets/geo/README.md` und die Lizenztexte der Engine liegen dem Spiel bei
 - [ ] Alle verwendeten Datenquellen werden im Spiel genannt
 - [ ] Herkunft und Lizenz neuer Modelle, Klänge und Schriften sind hier eingetragen
