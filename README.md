@@ -19,7 +19,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
 | 5 Bauplätze; Armbrust, Katapult und Frost mit je drei Stufen | Magie, Skillbaum |
 | 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
-| Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner ab Nacht 2, Tank in Nacht 3 | Werfer, Boss |
+| Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner und Werfer ab Nacht 2, Tank und König in Nacht 3 | Zauberer, Zombie-Tiere |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 | Alle Modelle im Editor ansehen, ändern, durch animierte GLB ersetzen | |
 

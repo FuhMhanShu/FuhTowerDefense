@@ -31,6 +31,9 @@ constexpr std::array<TowerType, 3> towerTypes{{
     {"frost", "Frost", 0.f, 26.f, 0.f, 1.3f,
      {{{90, .4f, 1.6f, 15.f, 1.8f, .4f, 2.5f}, {80, .7f, 1.5f, 16.f, 2.2f, .5f, 2.8f}, {120, 1.2f, 1.4f, 18.f, 2.7f, .6f, 3.2f}}}}}};
 
+/// Leben je Stufe; nur Werfer treffen Türme. Am Morgen ist alles wieder heil, Zerstörtes ist weg.
+constexpr std::array<float, towerLevels> towerHealth{40.f, 65.f, 100.f};
+
 inline std::string levelText(int level) { return " Stufe " + std::to_string(level + 1); }
 
 /// Schaden je Sekunde an einem einzelnen Ziel.

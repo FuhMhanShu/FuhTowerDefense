@@ -76,8 +76,8 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     health->second = obstacle.health;
                 });
                 registry.each<runtime::Broken>([&](entity::Entity entity, runtime::Broken& broken) {
+                    if (!isSection(broken.at)) return; // Türme: slots.hpp
                     gone.push_back(entity);
-                    if (!isSection(broken.at)) return;
                     walls.stage[broken.at] = 0;
                     walls.health[broken.at] = 0.f;
                     walls.message.clear();

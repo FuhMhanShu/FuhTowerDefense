@@ -51,6 +51,14 @@
       "path": "prefabs/enemies/tank.json"
     },
     {
+      "id": "thrower",
+      "path": "prefabs/enemies/thrower.json"
+    },
+    {
+      "id": "king",
+      "path": "prefabs/enemies/king.json"
+    },
+    {
       "id": "adorf-markt-heightmap",
       "path": "assets/geo/adorf-markt.png"
     },
