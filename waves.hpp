@@ -84,7 +84,7 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     waves.number == waves.arrived + waves.defeated) {
                     // Nach der letzten Nacht bleibt der Tag stehen; die Regel "win" beendet das Spiel.
                     const int day = std::min(clock.day + 1, lastDay);
-                    registry.each<Clock>([&](entity::Entity, Clock& value) { value = {day, Phase::Day, 0.0}; });
+                    registry.each<Clock>([&](entity::Entity, Clock& value) { value = {day, Phase::Day, 0.0, -1, 7.f, value.gateOrders}; });
                     const auto survived = registry.create();
                     registry.emplace<runtime::VariableRequest>(survived, runtime::VariableRequest{"game.nights", 1.0});
                     if (day != clock.day) {
@@ -99,7 +99,7 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     const auto request = registry.create();
                     registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, id, horde::start,
                         horde::route(), type.health, id, id + "-death",
-                        id + "-attack", type.arriveDistance}); // greift vor der Burgmauer an
+                        id + "-attack", type.arriveDistance, type.strength}); // greift vor der Burgmauer an
                     waves.nextSpawn = waves.time + interval;
                 }
                 *registry.get<Waves>(state) = waves;

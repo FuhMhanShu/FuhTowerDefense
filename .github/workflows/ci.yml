@@ -85,12 +85,35 @@ jobs:
           run --pick chest-1,chest-2,wall-2,wall-2,wall-2,key:n,wait:7000,wall-2 | tee wallday.log
           grep -q "Native HUD: Tag 2 " wallday.log
           grep -q "Native HUD: Abschnitt 2: Steinmauer, gebaut" wallday.log # auf der Palisade vom Vortag
-          # Vier von fünf Abschnitten zu: Die Horde nimmt die Lücke, die letzte lässt sich nicht schließen.
-          run --pick chest-1,chest-2,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,key:n --ticks 7000 | tee gap.log
-          grep -q "Native HUD: Abschnitt 5: leer, letzte Lücke der Reihe" gap.log
+          # Vier von fünf Abschnitten zu: Die Horde nimmt die Lücke und lässt die Zäune heil.
+          F=chest-1,chest-2,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4
+          run --pick $F,key:n --ticks 7000 | tee gap.log
+          grep -q "Native HUD: Abschnitt 4: Zaun$" gap.log || grep -q "Native HUD: Abschnitt 4: Zaun, gebaut" gap.log
           grep -q "Spawned 8, removed 8" gap.log
-          if grep -q "Route preview: no way" gap.log; then exit 1; fi
           test "$(grep "Route preview" gap.log | sort -u | wc -l)" -ge 2 # der Weg ändert sich mit dem Bau
+          # Reihe geschlossen: Sie schlagen den Zaun ein und kommen durch.
+          run --pick $F,wall-5,wall-5,key:n,wait:3000 | tee breach.log
+          grep -Eq "Native HUD: (ANGRIFF auf|DURCHBRUCH bei) Abschnitt" breach.log
+          run --pick $F,wall-5,wall-5,key:n --ticks 7000 | tee through.log
+          grep -q "Spawned 8, removed 8" through.log
+          # Palisaden und zwei Türme halten Nacht 1; am Tag wird repariert (Projektkopie mit mehr Material).
+          mkdir rich && cp -r project.json game.json levels prefabs assets rich/
+          python3 -c "import json; g = json.load(open('game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
+          P=$(for i in 1 2 3 4 5; do printf "wall-$i,wall-$i,wall-$i,"; done)
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
+          grep -q "Variable game.lives = 20" repair.log
+          grep -q "Native HUD: Abschnitt 2: Palisade, repariert" repair.log
+          # Tor: zu hält es, mit T offen läuft die Horde hindurch und lässt die Mauern stehen.
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick ${P}wall-3,key:n,key:t --ticks 7000 2>&1 | tee gate.log
+          grep -q "Native HUD: Abschnitt 3: Eisentor offen" gate.log
+          grep -q "Spawned 8, removed 8" gate.log
+          grep -q "Variable game.lives = 12" gate.log
+          if grep -q "DURCHBRUCH" gate.log; then exit 1; fi
+          # Gräben vor der ganzen Reihe lenken zum Tor; niemand läuft durch Wasser, Graben oder Mauer.
+          G=$(for i in 1 2 4 5; do printf "ditch-$i,ditch-$i,"; done)
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
+          grep -q "Spawned 8, removed 8" ditch.log
+          for log in night gap through gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Beide Ausgänge: ohne Türme verloren, mit zwei Türmen nach drei Nächten gewonnen.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "outcome lost" lost.log

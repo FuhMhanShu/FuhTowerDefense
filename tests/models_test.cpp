@@ -29,8 +29,18 @@ int main() {
     ok &= check("abschnitt", {towerdefense::barriers::site()}, 3000);
     ok &= check("zaun", {towerdefense::barriers::fence()}, 4000);
     ok &= check("palisade", {towerdefense::barriers::palisade()}, 6000);
+    ok &= check("zaun kaputt", {towerdefense::barriers::fence(true)}, 4000);
+    ok &= check("palisade kaputt", {towerdefense::barriers::palisade(true)}, 6000);
+    for (const bool iron : {false, true}) {
+        ok &= check("tor", {towerdefense::barriers::gate(iron, false)}, 9000);
+        ok &= check("tor offen", {towerdefense::barriers::gate(iron, true)}, 9000);
+        ok &= check("tor kaputt", {towerdefense::barriers::gate(iron, false, true)}, 9000);
+    }
+    ok &= check("graben abgesteckt", {towerdefense::barriers::ditchSite()}, 3000);
+    ok &= check("graben", {towerdefense::barriers::ditch()}, 6000);
     // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
-    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface}) {
+    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface,
+                             towerdefense::barriers::stoneWall(true).surface}) {
         const auto triangles = wall.indices.size() / 3;
         float u = 0.f;
         for (std::size_t v = 0; v < wall.vertexCount(); ++v)

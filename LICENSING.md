@@ -27,4 +27,4 @@ bitte ohne vertrauliche Angaben, denn Issues sind öffentlich.
 
 Die neue Lizenz gilt ab dem Commit, der sie einführt. Ältere Stände behalten die Lizenz, unter der sie veröffentlicht wurden:
 
-- Bis einschließlich Commit `12a0e04` (23. Dezember 2026): MIT-Lizenz.
+- Bis einschließlich Commit `15c425f` (23. Dezember 2026): MIT-Lizenz.

@@ -18,7 +18,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | 3 Kisten am Tag plündern | |
 | Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
 | 3 Bauplätze per Maus wählbar, 3 Kisten | |
-| 10 Bauabschnitte: Zaun, Palisade, Steinmauer; Zombies suchen sich die Lücke, Pfeile zeigen ihren Weg | Zombies greifen Mauern an (M3.3) |
+| 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
 | Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner ab Nacht 2, Tank in Nacht 3 | Werfer, Boss |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 | Alle Modelle im Editor ansehen, ändern, durch animierte GLB ersetzen | |
@@ -59,6 +59,7 @@ build/fuh_tower_defense . --editor
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera neigen (rechte Maustaste dreht auch) |
 | **Q / E** | Kamera drehen |
 | **N**, **V** | Nacht starten, Wetter durchschalten |
+| **T** | Tore öffnen oder schließen (das gewählte, sonst alle) |
 | **Tab** | Figur steuern (dort: E interagieren, Maus schaut) |
 | **1–9** | Gegenstand benutzen |
 | **R** | Neustart |

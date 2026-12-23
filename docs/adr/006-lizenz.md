@@ -16,4 +16,4 @@ Das Spiel steht wie Engine und Grafikbibliotheken unter PolyForm Noncommercial 1
 
 - Privatleute und Bildungseinrichtungen nutzen kostenlos, kommerzielle Nutzer brauchen eine Lizenz ([Kurzfassung](../../LICENSING.md)).
 - Geodaten behalten ihre Lizenzen ([CREDITS](../../CREDITS.md)).
-- Stände bis `12a0e04` bleiben unter MIT.
+- Stände bis `15c425f` bleiben unter MIT.
