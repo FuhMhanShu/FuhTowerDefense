@@ -40,14 +40,17 @@ int main(int argc, char** argv) {
     }
 
     std::vector<char*> args{argv[0]};
-    bool editor = false, quality = false;
+    bool editor = false, quality = false, style = false;
     for (int i = 1; i < argc; ++i) {
         if (std::string_view(argv[i]) == "--editor") { editor = true; continue; }
         if (std::string_view(argv[i]) == "--quality") quality = true;
+        if (std::string_view(argv[i]) == "--style") style = true;
         args.push_back(argv[i]);
     }
     char flag[] = "--quality", high[] = "high";
     if (!editor && !quality) { args.push_back(flag); args.push_back(high); }
+    char styleFlag[] = "--style", comic[] = "comic"; // Stilblatt: docs/concepts/stil.md
+    if (!editor && !style) { args.push_back(styleFlag); args.push_back(comic); }
     const int count = int(args.size());
     args.push_back(nullptr);
     return editor ? host::runEditor(count, args.data(), std::move(catalog))

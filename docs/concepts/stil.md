@@ -1,7 +1,8 @@
 # Stilblatt
 
 > Status: **entschieden** am 22.12.2026: stilisierter Comic-Look wie beim CSG-Zombie.
-> Noch nicht in der Engine nachgewiesen.
+> Cel-Stufen und Konturen laufen in der Engine (`--style comic`, Voreinstellung
+> des Spiels); warmes Gegenlicht fehlt noch.
 
 ![Referenz](../images/vision/modell-zombie-csg.png)
 
@@ -15,6 +16,8 @@
 
 ## Technik
 
-Das Referenzbild stammt aus `tools/make_zombie_csg.py`, nicht aus der Engine. FuhGlGraphics
-hat einen Comic-Pass (`shaders/deferred/comic.frag`) im Deferred-Renderer; die Engine nutzt ihn
-noch nicht (GE-12). Ob er auf dem Pi 5 schnell genug ist, muss gemessen werden.
+Die Engine nutzt den Comic-Pass von FuhGlGraphics im Bild „high“ (OpenGL 3.3, GE-12). Darunter,
+auch auf dem Raspberry Pi mit Desktop-GL 3.1, bleibt das Bild „standard“ ohne Comic-Look. Die
+Leistung ist noch nicht gemessen.
+
+![Aus der Engine](../images/comic-stil-engine.png)
