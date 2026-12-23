@@ -12,6 +12,7 @@
 - [Story](concepts/story.md)
 - [Aufbaustrategie](concepts/aufbau.md)
 - [Eigene Modelle](concepts/modelle.md)
+- [Landschaft, Vegetation, Wind, Tiere](concepts/landschaft.md)
 - [Stilblatt](concepts/stil.md)
 - [Gegner](concepts/gegner.md)
 - [Türme & Skill-System](concepts/tuerme-skills.md)

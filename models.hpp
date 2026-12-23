@@ -15,13 +15,16 @@ namespace towerdefense {
 inline std::vector<fuhgame::runtime::Model> gameModels() {
     using fuhgame::runtime::Model;
     // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
+    // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
+    const auto keep = tower::mesh();
+    const auto castle = props::baseParts();
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
             Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
-            Model{"tower", {tower::mesh()}, 0.f},
+            Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"archer", tower::shootFrames(12), 0.f},
             Model{"chest", props::chestFrames(), 0.f},
-            Model{"base", props::baseFrames(), 0.f},
+            Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
             Model{"lantern", props::lanternFrames(), 0.f},
             Model{"build-site", {props::buildSite()}, 0.f},
             Model{"graves", {props::graves()}, 0.f}};

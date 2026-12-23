@@ -1,5 +1,8 @@
 # Geodaten Adorf
 
+Das Spiel nutzt den Ausschnitt `adorf-markt` (800 × 800 m um den Markt, 1 Einheit = 1 m), erzeugt mit
+`python3 tools/crop_geo.py assets/geo/adorf 615 592 800 assets/geo/adorf-markt`. Quelle ist die große Karte:
+
 `adorf.png` (Höhen, 16 Bit) und `adorf.json` (Ausschnitt, Maßstab, Quelle): 1538 × 950 Pixel zu
 je rund 3 m.
 

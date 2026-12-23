@@ -1,6 +1,8 @@
 // Kisten (öffnen sich beim Plündern) und Basis (Fahne weht) aus fuhgl::render::sculpt.
 #pragma once
 
+#include "lighten.hpp"
+
 #include <fuhgl/render/sculpt.hpp>
 
 #include <algorithm>
@@ -16,7 +18,7 @@ constexpr int chestSteps = 6, flagSteps = 12;
 
 const Vec3 oak{.36f, .21f, .09f}, iron{.24f, .25f, .28f}, brass{.75f, .58f, .18f}, gold{1.f, .78f, .15f},
     dark{.07f, .04f, .02f}, stone{.46f, .44f, .41f}, moss{.24f, .30f, .16f}, red{.62f, .07f, .06f},
-    pole{.24f, .14f, .07f};
+    pole{.24f, .14f, .07f}, masonry{.84f, .80f, .74f};
 
 inline sc::Sculpt chestBody() {
     sc::Sculpt m;
@@ -40,8 +42,8 @@ inline sc::Sculpt chestLid() {
 
 // Bild 0 ist zu, das letzte offen. Vorderseite nach -Z.
 inline std::vector<fuhgl::render::MeshData> chestFrames(int count = chestSteps) {
-    const auto body = chestBody().build(.035f);
-    const auto lid = chestLid().build(.035f);
+    const auto body = lighten(chestBody().build(.035f));
+    const auto lid = lighten(chestLid().build(.035f));
     const std::vector<sc::Bone> hinge{{-1, {0, .7f, .42f}}};
     std::vector<fuhgl::render::MeshData> frames;
     for (int k = 0; k < count; ++k) {
@@ -55,16 +57,16 @@ inline std::vector<fuhgl::render::MeshData> chestFrames(int count = chestSteps) 
 
 inline sc::Sculpt keep() {
     sc::Sculpt m;
-    m.add(sc::box({0, .3f, 0}, {4.6f, .6f, 4.6f}, .15f), stone);
-    m.add(sc::box({0, 1.7f, 0}, {3.2f, 2.6f, 3.2f}, .12f), stone);
+    m.add(sc::box({0, .3f, 0}, {4.6f, .6f, 4.6f}, .15f), masonry);
+    m.add(sc::box({0, 1.7f, 0}, {3.2f, 2.6f, 3.2f}, .12f), masonry);
     for (const float x : {-1.6f, 1.6f})
         for (const float z : {-1.6f, 1.6f}) {
-            m.add(sc::capsule({x, .4f, z}, {x, 3.5f, z}, .55f, .48f), stone);
+            m.add(sc::capsule({x, .4f, z}, {x, 3.5f, z}, .55f, .48f), masonry);
             m.add(sc::capsule({x, 3.7f, z}, {x, 4.7f, z}, .66f, .05f), red, 0, .02f);
         }
     for (const float a : {-.9f, 0.f, .9f}) {
-        m.add(sc::box({a, 3.15f, -1.45f}, {.5f, .45f, .3f}, .05f), stone);
-        m.add(sc::box({a, 3.15f, 1.45f}, {.5f, .45f, .3f}, .05f), stone);
+        m.add(sc::box({a, 3.15f, -1.45f}, {.5f, .45f, .3f}, .05f), masonry);
+        m.add(sc::box({a, 3.15f, 1.45f}, {.5f, .45f, .3f}, .05f), masonry);
     }
     m.cut(sc::box({0, 1.05f, -1.6f}, {1.f, 1.5f, .5f}, .2f), dark);
     m.add(sc::box({0, 1.f, -1.38f}, {.9f, 1.4f, .1f}, .03f), oak);
@@ -73,13 +75,17 @@ inline sc::Sculpt keep() {
     return m;
 }
 
-// Die Fahne weht in einer Schleife.
-inline std::vector<fuhgl::render::MeshData> baseFrames(int count = flagSteps) {
-    const auto model = keep().build(.09f, [](const Vec3& p, const Vec3& c) {
-        if (c.x != stone.x) return c;
+// Burg ohne Fahne, Mauerwerk getrennt für die Relieftextur.
+inline Masonry baseParts() {
+    return splitMasonry(lighten(keep().build(.09f, [](const Vec3& p, const Vec3& c) {
+        if (c.x != masonry.x) return c;
         const float n = std::sin(5.3f * p.x + 2.1f * p.y) * std::sin(4.7f * p.z - 3.9f * p.y);
-        return p.y < 1.f && n > .25f ? moss : c * (std::fmod(std::abs(p.y), .5f) < .09f ? .7f : 1.f);
-    });
+        return p.y < 1.f && n > .25f ? moss : c;
+    })).mesh, masonry);
+}
+
+// Die Fahne weht in einer Schleife.
+inline std::vector<fuhgl::render::MeshData> baseFrames(const fuhgl::render::MeshData& rest, int count = flagSteps) {
     sc::Sculpt cloth;
     for (int i = 0; i < 10; ++i)
         cloth.add(sc::box({.14f + i * .19f, 6.55f, 0}, {.24f, 1.05f - i * .04f, .1f}, .03f), i == 4 || i == 5 ? gold : red);
@@ -92,7 +98,7 @@ inline std::vector<fuhgl::render::MeshData> baseFrames(int count = flagSteps) {
             float* f = &wave.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex];
             f[2] += .28f * std::min(f[0], 1.f) * std::sin(f[0] * 3.2f - phase);
         }
-        auto frame = model.mesh;
+        auto frame = rest;
         sc::append(frame, wave);
         frames.push_back(std::move(frame));
     }
@@ -111,7 +117,7 @@ inline std::vector<fuhgl::render::MeshData> lanternFrames(int count = lanternSte
         for (const float z : {-.15f, .15f}) m.add(sc::capsule({x, 1.55f, z}, {x, 2.f, z}, .03f, .03f), iron);
     m.add(sc::box({1.15f, 1.52f, 0}, {.42f, .08f, .42f}, .02f), iron);
     m.add(sc::capsule({1.15f, 2.02f, 0}, {1.15f, 2.2f, 0}, .28f, .03f), iron);
-    const auto post = m.build(.035f);
+    const auto post = lighten(m.build(.035f));
     std::vector<fuhgl::render::MeshData> frames;
     for (int k = 0; k < count; ++k) {
         const float ph = 6.2831853f * float(k) / count;
@@ -134,11 +140,11 @@ inline fuhgl::render::MeshData buildSite() {
         m.add(sc::capsule({s, .6f, -1.7f}, {s, .6f, 1.7f}, .03f, .03f), brass);
         m.add(sc::capsule({-1.7f, .6f, s}, {1.7f, .6f, s}, .03f, .03f), brass);
     }
-    return m.build(.05f, [](const Vec3& p, const Vec3& c) {
+    return lighten(m.build(.05f, [](const Vec3& p, const Vec3& c) {
         if (c.x != stone.x) return c;
         const bool joint = std::fmod(std::abs(p.x), .6f) < .07f || std::fmod(std::abs(p.z), .6f) < .07f;
         return joint ? c * .6f : c;
-    }).mesh;
+    })).mesh;
 }
 
 // Zombie-Spawn: schiefe Grabsteine und aufgewühlte Erde im Ring.
@@ -157,7 +163,7 @@ inline fuhgl::render::MeshData graves() {
             m.cut(sc::box({x, .65f, z + side}, {.3f, .09f, .07f}), dark);
         }
     }
-    return m.build(.045f).mesh;
+    return lighten(m.build(.045f)).mesh;
 }
 
 } // namespace towerdefense::props

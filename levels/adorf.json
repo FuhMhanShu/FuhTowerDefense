@@ -10,8 +10,8 @@
       "transform": {
         "translation": [
           0,
-          2.94,
-          0
+          38.72,
+          4
         ],
         "rotation-degrees": [
           0,
@@ -31,9 +31,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -60,
-          2.6,
-          -60
+          -83,
+          40.39,
+          -73
         ],
         "rotation-degrees": [
           0,
@@ -53,9 +53,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -40,
-          2.08,
-          -40
+          -74,
+          40.52,
+          -52
         ],
         "rotation-degrees": [
           0,
@@ -75,9 +75,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -10,
-          2.66,
-          -35
+          -61,
+          40.54,
+          2
         ],
         "rotation-degrees": [
           0,
@@ -97,9 +97,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          10,
-          3.86,
-          -10
+          -35,
+          39.65,
+          8
         ],
         "rotation-degrees": [
           0,
@@ -119,9 +119,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          20,
-          4.49,
-          20
+          15,
+          38.21,
+          -3
         ],
         "rotation-degrees": [
           0,
@@ -141,9 +141,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          40,
-          7.77,
-          40
+          60,
+          35.98,
+          -13
         ],
         "rotation-degrees": [
           0,
@@ -163,9 +163,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -28,
-          2.22,
-          -46
+          -68,
+          40.76,
+          10
         ],
         "rotation-degrees": [
           0,
@@ -185,9 +185,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          2,
-          4.84,
-          -30
+          -14,
+          39.02,
+          -5
         ],
         "rotation-degrees": [
           0,
@@ -207,9 +207,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          3,
-          3.15,
-          18
+          32,
+          37.85,
+          4
         ],
         "rotation-degrees": [
           0,
@@ -229,9 +229,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -5,
-          2.83,
-          5
+          -22,
+          39.29,
+          14
         ],
         "rotation-degrees": [
           0,
@@ -251,9 +251,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          30,
-          8.21,
-          -15
+          44,
+          36.71,
+          -21
         ],
         "rotation-degrees": [
           0,
@@ -273,9 +273,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -30,
-          2.43,
-          20
+          -94,
+          41.89,
+          19
         ],
         "rotation-degrees": [
           0,
@@ -294,11 +294,24 @@
   "overrides": [],
   "world": {
     "kind": "geo",
-    "heightmapAsset": "adorf-heightmap",
-    "featuresAsset": "adorf-osm",
+    "heightmapAsset": "adorf-markt-heightmap",
+    "featuresAsset": "adorf-markt-osm",
     "seed": 42,
-    "grid": 257,
-    "worldSize": 800
+    "grid": 401,
+    "worldSize": 800,
+    "landscape": {
+      "era": "medieval",
+      "trees": 6000,
+      "bushes": 7000,
+      "treeSpacing": 4,
+      "treeSize": 2,
+      "variants": 3,
+      "grass": 150000,
+      "clearRadius": 10,
+      "wind": 5,
+      "windDirection": 60,
+      "life": true
+    }
   },
   "logic": {
     "variables": [],
@@ -329,5 +342,10 @@
         ]
       }
     ]
+  },
+  "ambience": {
+    "weather": "clear",
+    "timeOfDay": 14,
+    "wind": 0.25
   }
 }

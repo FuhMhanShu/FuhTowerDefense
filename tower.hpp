@@ -1,6 +1,8 @@
 // Turm und Armbrustschütze aus fuhgl::render::sculpt; der Schütze dreht zum Ziel und schießt.
 #pragma once
 
+#include "lighten.hpp"
+
 #include <fuhgl/render/sculpt.hpp>
 
 #include <algorithm>
@@ -14,11 +16,14 @@ namespace sc = fuhgl::render::sculpt;
 
 constexpr float platform = 5.f; // Höhe, auf der der Schütze steht
 
-const Vec3 stone{.50f, .48f, .45f}, dark{.30f, .29f, .30f}, mortar{.24f, .23f, .22f}, wood{.30f, .18f, .09f},
+constexpr float masonryRadius = 3.f * 2.4f / 6.2831853f;
+
+const Vec3 stone{.86f, .83f, .78f}, dark{.30f, .29f, .30f}, wood{.30f, .18f, .09f},
     iron{.22f, .23f, .26f}, green{.18f, .30f, .16f}, leather{.16f, .10f, .06f}, skin{.72f, .52f, .38f},
     cloth{.55f, .10f, .08f}, black{.05f, .04f, .04f};
 
-inline fuhgl::render::MeshData mesh(float voxel = .06f) {
+// Die Mauerfugen macht die Engine mit einer Relieftextur, siehe splitMasonry().
+inline Masonry mesh(float voxel = .06f) {
     sc::Sculpt t;
     t.add(sc::ball({0, .25f, 0}, {1.75f, .45f, 1.75f}), dark);
     t.add(sc::capsule({0, .4f, 0}, {0, 4.4f, 0}, 1.3f, 1.05f), stone, 0, .08f);
@@ -33,15 +38,8 @@ inline fuhgl::render::MeshData mesh(float voxel = .06f) {
     for (const float a : {0.f, 1.5707963f, 3.1415927f}) // Schießscharten
         t.cut(sc::box({1.18f * std::cos(a), 2.9f, 1.18f * std::sin(a)}, {.22f, .65f, .22f}, .05f), black);
     t.cut(sc::box({0, -.5f, 0}, {5, 1, 5}), dark); // nichts unter dem Boden
-    const auto bricks = [](const Vec3& p, const Vec3& c) {
-        if (c.x != stone.x) return c;
-        const float row = p.y / .42f, column = std::atan2(p.z, p.x) * 2.55f + (int(row) % 2) * .5f;
-        const float fr = row - std::floor(row), fc = column - std::floor(column);
-        if (fr < .14f || fc < .08f) return mortar;
-        const int id = int(row) * 31 + int(std::floor(column)) * 17;
-        return c * (.88f + .06f * float(((id % 4) + 4) % 4));
-    };
-    return t.build(voxel, bricks).mesh;
+    // Umfang ist ein Vielfaches der Texturbreite, sonst hätte die Mauer hinten eine Naht.
+    return splitMasonry(lighten(t.build(voxel)).mesh, stone, masonryRadius);
 }
 
 enum Joint { Hips, Spine, Head, ArmL, ForeL, ArmR, ForeR, LegL, LegR };
@@ -113,8 +111,8 @@ inline std::vector<sc::JointPose> shoot(float ph) {
 }
 
 inline std::vector<fuhgl::render::MeshData> shootFrames(int count, float voxel = .016f) {
-    auto model = archer().build(voxel);
-    const auto weapon = crossbow().build(voxel * .75f);
+    auto model = lighten(archer().build(voxel));
+    const auto weapon = lighten(crossbow().build(voxel * .75f));
     for (std::size_t v = 0; v < weapon.mesh.vertexCount(); ++v) {
         model.joints.insert(model.joints.end(), {std::uint8_t(ForeR), 0, 0, 0});
         model.weights.insert(model.weights.end(), {1.f, 0.f, 0.f, 0.f});

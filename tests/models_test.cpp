@@ -1,6 +1,8 @@
 // Modelle: vorhanden, animiert und innerhalb des Dreiecksbudgets.
 #include "../models.hpp"
 
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 
 namespace {
@@ -8,20 +10,33 @@ bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames,
     const auto triangles = frames[0].indices.size() / 3;
     std::cout << name << ": " << triangles << " Dreiecke, " << frames.size() << " Bilder\n";
     const bool moving = frames.size() == 1 || frames[0].vertices != frames[1].vertices;
-    return triangles > 1000 && triangles <= budget && moving;
+    return triangles > 500 && triangles <= budget && moving;
 }
 } // namespace
 
 int main() {
-    bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 40000);
-    ok &= check("turm", {towerdefense::tower::mesh()}, 60000);
-    ok &= check("schuetze", towerdefense::tower::shootFrames(4), 40000);
-    ok &= check("kiste", towerdefense::props::chestFrames(), 30000);
-    ok &= check("basis", towerdefense::props::baseFrames(3), 60000);
-    ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 40000);
-    ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 40000);
-    ok &= check("laterne", towerdefense::props::lanternFrames(3), 30000);
-    ok &= check("bauplatz", {towerdefense::props::buildSite()}, 30000);
-    ok &= check("graeber", {towerdefense::props::graves()}, 40000);
+    bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 9000);
+    ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
+    ok &= check("schuetze", towerdefense::tower::shootFrames(4), 12000);
+    ok &= check("kiste", towerdefense::props::chestFrames(), 9000);
+    ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 16000);
+    ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 9000);
+    ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 9000);
+    ok &= check("laterne", towerdefense::props::lanternFrames(3), 5000);
+    ok &= check("bauplatz", {towerdefense::props::buildSite()}, 7000);
+    ok &= check("graeber", {towerdefense::props::graves()}, 9000);
+    // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
+    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface}) {
+        const auto triangles = wall.indices.size() / 3;
+        float u = 0.f;
+        for (std::size_t v = 0; v < wall.vertexCount(); ++v)
+            u = std::max(u, std::abs(wall.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + 9]));
+        std::cout << "mauer: " << triangles << " Dreiecke, u bis " << u << " m\n";
+        ok &= triangles > 100 && triangles < 9000 && u > 1.f;
+    }
+    // reduceMesh behält Gelenke: Der Zombie bewegt sich und ist leichter als der Rohling.
+    const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
+    const auto light = towerdefense::lighten(raw, .001f);
+    ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
     return ok ? 0 : 1;
 }

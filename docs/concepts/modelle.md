@@ -28,13 +28,24 @@ weitere Animationen (Stehen, Angreifen, Sterben).
 ## Stand im Spiel: CSG-Modelle mit Skelett und LOD
 
 Der Zombie (`zombie.hpp`) übernimmt Formen, Skelett und Schlurfgang aus dem GIF-Generator und
-entsteht beim Start mit `fuhgl::render::sculpt`: 26.000 Dreiecke, 16 Animationsbilder, je drei
-Detailstufen. Turm (50.000) und Armbrustschütze (37.000, 12 Bilder je Schuss) kommen aus
+entsteht beim Start mit `fuhgl::render::sculpt`: 6.000 Dreiecke, 16 Animationsbilder, je drei
+Detailstufen. Turm (6.300) und Armbrustschütze (9.700, 12 Bilder je Schuss) kommen aus
 `tower.hpp`; der Schütze dreht sich zum Ziel. Kisten (klappen beim Plündern auf) und
 Basis (wehende Fahne) stehen in `props.hpp`. `tests/models_test.cpp` prüft alle. Kein glTF: Die Modelle stehen als Code im Spielmodul.
 
 ![Laufzyklus, einfache Vorschau](../images/modell-zombie-csg.png)
 ![Turm und Schuss, einfache Vorschau](../images/modell-turm-csg.png)
+
+### Dreiecke sparen
+
+- `lighten()` in `lighten.hpp` ruft `reduceMesh` **einmal in der Ruhepose** auf und ordnet die Gelenke
+  wieder zu. Einzeln reduzierte Animationsbilder würden flimmern. Nicht für Flächen, die sich erst
+  später wellen (Fahne).
+- Mauerfugen von Turm und Burg sind keine Dreiecke mehr, sondern eine Steintextur mit Relief
+  (Parallax Mapping der Engine, nur Bild „high“): `splitMasonry()` trennt das Mauerwerk ab.
+- Regel für neue Modelle: Zuerst prüfen, ob ein Render-Feature der Engine das Detail liefern kann.
+
+![Turm mit Relieftextur, aus dem Spiel](../images/turm-parallax.png)
 
 Offen: Angriff und Sterben der Zombies, Menschen, weitere Gegner.
 
