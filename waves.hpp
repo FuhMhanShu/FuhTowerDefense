@@ -90,7 +90,8 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     const std::string name = "wave-zombie-" + std::to_string(++waves.number);
                     const auto request = registry.create();
                     registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, "zombie", "zombie-spawn",
-                        {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}, 6.f, "zombie", "zombie-death"}); // 6 Leben, eigenes Modell
+                        {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}, 6.f, "zombie", "zombie-death",
+                        "zombie-attack", 2.9f}); // 6 Leben; greift vor der Burgmauer an
                     waves.nextSpawn = waves.time + interval;
                 }
                 *registry.get<Waves>(state) = waves;

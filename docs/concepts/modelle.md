@@ -46,3 +46,6 @@ Offen: Angriff und Sterben der Zombies, Menschen, weitere Gegner.
 
 **Sterben:** `zombie-death` (10 Bilder, `dieFrames`): einknicken, nach hinten kippen, liegen.
 Der Player spielt sie einmal an der Stelle des Besiegten (`SpawnRequest::deathModel`).
+
+**Angriff:** `zombie-attack` (12 Bilder): ausholen und zuschlagen, einmal bei Ankunft an der
+Burgmauer (`arriveModel`, `arriveDistance` 2,9 m).
