@@ -6,6 +6,13 @@
 Der Engine-Stand steht in `engine.commit`; ein Update ist ein eigener PR. Der Standard-Player
 der Engine lehnt das Projekt ab. Speichern, Laden und Export gehen mit Modulen noch nicht.
 
+## Detailstufen (LOD)
+
+Fernes Gelände zeichnet die Engine automatisch gröber, das Spiel braucht dafür keinen Code.
+`--object-lod 2` oder `3` vereinfacht auch Gebäude und Pflanzen (experimentell: Löcher in
+Dächern, mehr Ladezeit und Speicher). Für eigene Meshes gibt es `makeLodMesh`. Einzelheiten:
+[LOD in der Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/lod.md).
+
 ## Natives Modul
 
 API und Beispiel stehen in der Engine, hier wird nichts dupliziert:
