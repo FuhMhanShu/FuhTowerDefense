@@ -13,7 +13,7 @@ Alle folgen einem festen Wegpunkt-Pfad zur Basis. Sie kommen ab der Dämmerung; 
 | Runner | 4,5 | 3 | 8 | 1 Leben | ab Nacht 2, jeder dritte |
 | Tank | 1,8 | 24 | 30 | 3 Leben | in Nacht 3, dreimal |
 
-Mit zwei Türmen ab Nacht 1 gewinnt man mit 10 von 20 Leben.
+Zwei Armbrüste der Stufe 1 ab Nacht 1 gewinnen knapp, mit 9 von 20 Leben.
 
 **Werte ändern:** Leben, Gold, Durchbruch und Mischung in `enemies.hpp`, Tempo und Größe in
 `prefabs/enemies/`, Aussehen in `project.json` unter `meshes` (Editor: Reiter „Meshes“).

@@ -20,10 +20,11 @@ constexpr float masonryRadius = 3.f * 2.4f / 6.2831853f;
 
 const Vec3 stone{.86f, .83f, .78f}, dark{.30f, .29f, .30f}, wood{.30f, .18f, .09f},
     iron{.22f, .23f, .26f}, green{.18f, .30f, .16f}, leather{.16f, .10f, .06f}, skin{.72f, .52f, .38f},
-    cloth{.55f, .10f, .08f}, black{.05f, .04f, .04f};
+    cloth{.55f, .10f, .08f}, black{.05f, .04f, .04f}, brass{.80f, .60f, .18f};
 
 // Die Mauerfugen macht die Engine mit einer Relieftextur, siehe splitMasonry().
-inline Masonry mesh(float voxel = .06f) {
+// Stufe 1 ist der schlichte Turm, Stufe 2 bekommt Eisenbänder und Banner, Stufe 3 Strebepfeiler und Gold.
+inline Masonry mesh(int level = 0, float voxel = .06f) {
     sc::Sculpt t;
     t.add(sc::ball({0, .25f, 0}, {1.75f, .45f, 1.75f}), dark);
     t.add(sc::capsule({0, .4f, 0}, {0, 4.4f, 0}, 1.3f, 1.05f), stone, 0, .08f);
@@ -37,6 +38,23 @@ inline Masonry mesh(float voxel = .06f) {
     t.add(sc::ball({.2f, .9f, -1.35f}, .07f), iron);
     for (const float a : {0.f, 1.5707963f, 3.1415927f}) // Schießscharten
         t.cut(sc::box({1.18f * std::cos(a), 2.9f, 1.18f * std::sin(a)}, {.22f, .65f, .22f}, .05f), black);
+    if (level > 0) {
+        for (const float y : {1.75f, 3.75f}) {
+            const float r = 1.36f - .0625f * y; // der Schaft wird nach oben schmaler
+            t.add(sc::ball({0, y, 0}, {r + .13f, .16f, r + .13f}), level > 1 ? brass : iron);
+        }
+        for (const float s : {-1.f, 1.f}) { // Banner links und rechts
+            t.add(sc::box({s * 1.36f, 3.3f, 0}, {.1f, 1.7f, .72f}, .03f), cloth);
+            t.add(sc::box({s * 1.41f, 3.4f, 0}, {.06f, .5f, .3f}, .03f), level > 1 ? brass : skin);
+            t.add(sc::capsule({s * 1.36f, 4.18f, -.46f}, {s * 1.36f, 4.18f, .46f}, .06f, .06f), wood);
+        }
+    }
+    if (level > 1)
+        for (int i = 0; i < 4; ++i) {
+            const float a = i * 1.5707963f + .7853982f;
+            t.add(sc::capsule({1.75f * std::cos(a), .1f, 1.75f * std::sin(a)}, {1.15f * std::cos(a), 3.1f, 1.15f * std::sin(a)}, .3f, .17f), dark);
+            t.add(sc::ball({1.72f * std::cos(a), platform + .02f, 1.72f * std::sin(a)}, .17f), brass);
+        }
     t.cut(sc::box({0, -.5f, 0}, {5, 1, 5}), dark); // nichts unter dem Boden
     // Umfang ist ein Vielfaches der Texturbreite, sonst hätte die Mauer hinten eine Naht.
     return splitMasonry(lighten(t.build(voxel)).mesh, stone, masonryRadius);

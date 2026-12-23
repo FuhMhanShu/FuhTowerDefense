@@ -19,6 +19,7 @@ struct Clock {
     int preview = -1;  // mit V gewähltes Wetter, -1 = nach Plan
     float hour = 7.f;  // gezeigte Uhrzeit
     int gateOrders = 0; // wie oft T gedrückt wurde, ausgeführt in walls.hpp
+    int towerOrders = 0; // ebenso B: Turmart wechseln, slots.hpp
 };
 
 inline Clock currentClock(const fuhgame::entity::Registry& registry) {
@@ -46,12 +47,13 @@ inline fuhgame::project::NativeSystem daySystem() {
                 Clock clock = *registry.get<Clock>(state);
                 clock.time += step.seconds;
 
-                // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore.
+                // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore, B: Turmart.
                 std::vector<entity::Entity> done;
                 bool startNow = false;
                 registry.each<runtime::Command>([&](entity::Entity entity, runtime::Command& command) {
                     startNow = startNow || command.name == "key.n";
                     clock.gateOrders += command.name == "key.t";
+                    clock.towerOrders += command.name == "key.b";
                     if (command.name == "key.v") clock.preview = clock.preview + 1 < weatherCount ? clock.preview + 1 : -1;
                     done.push_back(entity);
                 });

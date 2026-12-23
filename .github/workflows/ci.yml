@@ -21,7 +21,7 @@ jobs:
       - name: Uhrzeit und Wetterplan testen
         run: g++ -std=c++17 -Wall -Werror tests/sky_test.cpp -o /tmp/sky_test && /tmp/sky_test
       - name: Kosten der Bauabschnitte testen
-        run: g++ -std=c++17 -Wall -Werror tests/sections_test.cpp -o /tmp/sections_test && /tmp/sections_test
+        run: g++ -std=c++17 -Wall -Werror tests/sections_test.cpp -o /tmp/sections_test && /tmp/sections_test && g++ -std=c++17 -Wall -Werror tests/towers_test.cpp -o /tmp/towers_test && /tmp/towers_test
 
   engine-smoke:
     runs-on: ubuntu-latest
@@ -119,6 +119,13 @@ jobs:
           grep -q "outcome lost" lost.log
           run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:10000 | tee won.log
           grep -q "outcome won" won.log
+          # Zweite Taktik: Katapult und Frost statt Armbrust, jeden Tag ausgebaut, gewinnt auch.
+          C=chest-1,chest-2,chest-3
+          K=tower-slot-2,tower-slot-2
+          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,tower-slot-4,tower-slot-4,key:n,wait:10000 | tee tactic.log
+          grep -q "outcome won" tactic.log
+          grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
+          grep -q "NPC steps into water or walls: 0" tactic.log
           # Runner und Tank haben eigene Modelle, nicht die Standardfigur der Engine.
           grep -q "Model runner:" won.log
           grep -q "Model tank-death:" won.log
