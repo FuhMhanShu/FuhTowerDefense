@@ -38,7 +38,7 @@ for i in ["thrower", "king"]:
     assert i in assets, f"Prefab {i} fehlt"
 
 # Was M1 braucht
-for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "chest-1", "chest-2", "chest-3"] + [f"wall-{n}" for n in range(1, 11)] + [f"tower-slot-{n}" for n in range(1, 6)] + [f"ditch-{n}" for n in range(1, 11) if n % 5 != 3]:
+for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "chest-1", "chest-2", "chest-3"] + [f"wall-{n}" for n in range(1, 11)] + ["boulder-1", "boulder-2"] + [f"barrel-{n}" for n in range(1, 5)] + [f"tower-slot-{n}" for n in range(1, 6)] + [f"ditch-{n}" for n in range(1, 11) if n % 5 != 3]:
     assert i in ids, f"{i} fehlt im Level"
 variables = {v["id"] for v in load(project["game"])["variables"]}
 assert {"gold", "lives", "wave", "day", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"

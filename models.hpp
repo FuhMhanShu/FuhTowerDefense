@@ -6,6 +6,8 @@
 #include "props.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
+#include "trapkinds.hpp"
+#include "trapmodels.hpp"
 #include "weapons.hpp"
 #include "zombie.hpp"
 
@@ -50,6 +52,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"lantern", props::lanternFrames(), 0.f},
             Model{"build-site", {props::buildSite()}, 0.f},
             Model{"graves", {props::graves()}, 0.f},
+            Model{"boulder-site", {trapmodels::boulderSite()}, 0.f},
+            Model{"boulder-armed", {trapmodels::boulderArmed(trapKinds[0].radius)}, 0.f},
+            Model{"boulder-stone", {trapmodels::boulderStone(trapKinds[0].radius)}, 0.f},
+            Model{"barrel-site", {trapmodels::barrelSite()}, 0.f},
+            Model{"barrel-armed", {trapmodels::barrelArmed()}, 0.f},
+            Model{"barrel-blast", trapmodels::blast(trapKinds[1].radius), 0.f},
             Model{"wall-site", {barriers::site()}, 0.f},
             Model{"fence", {barriers::fence()}, 0.f},
             Model{"palisade", {barriers::palisade()}, 0.f},

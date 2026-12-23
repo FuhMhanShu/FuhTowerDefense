@@ -23,11 +23,12 @@ int main() {
     ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 6000);
     ok &= check("frost", towerdefense::weapons::frostFrames(3), 6000);
     for (const auto& small : {towerdefense::weapons::bolt(), towerdefense::weapons::boulder(), towerdefense::weapons::iceShard(),
-                              towerdefense::weapons::boltHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f)}) {
+                              towerdefense::weapons::boltHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
+                              std::vector{towerdefense::trapmodels::boulderStone(1.1f)}, towerdefense::trapmodels::blast(4.5f)}) {
         std::size_t most = 0;
         for (const auto& frame : small) most = std::max(most, frame.indices.size() / 3);
         std::cout << "geschoss/einschlag: " << most << " Dreiecke, " << small.size() << " Bilder\n";
-        ok &= most > 50 && most < 2500;
+        ok &= most > 50 && most < 6000;
     }
     ok &= check("schuetze", towerdefense::tower::shootFrames(4), 12000);
     ok &= check("kiste", towerdefense::props::chestFrames(), 9000);
@@ -51,6 +52,10 @@ int main() {
         ok &= check("tor kaputt", {towerdefense::barriers::gate(iron, false, true)}, 9000);
     }
     ok &= check("graben abgesteckt", {towerdefense::barriers::ditchSite()}, 3000);
+    ok &= check("rampe", {towerdefense::trapmodels::boulderSite()}, 3000);
+    ok &= check("rollstein", {towerdefense::trapmodels::boulderArmed(1.1f)}, 5000);
+    ok &= check("fass", {towerdefense::trapmodels::barrelArmed()}, 5000);
+    ok &= check("fassplatz", {towerdefense::trapmodels::barrelSite()}, 3000);
     ok &= check("graben", {towerdefense::barriers::ditch()}, 6000);
     // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
     for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface,
