@@ -1,6 +1,8 @@
 // Testwelle für M1: Zombies laufen vom Zombie-Spawn zur Basis, jede Ankunft kostet ein Leben.
 #pragma once
 
+#include "daycycle.hpp"
+
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/combat.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -13,11 +15,12 @@ namespace towerdefense {
 struct Waves {
     double time = 0.0, nextSpawn = 0.25;
     int number = 0, arrived = 0, defeated = 0;
+    int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Zombies
 };
 
 inline fuhgame::project::NativeSystem waveSystem(double interval) {
     using namespace fuhgame;
-    return {{"tower-defense.waves", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Waves>()}},
+    return {{"tower-defense.waves", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Waves>(), entity::ComponentAccess::write<Clock>()}},
             [interval](entity::Registry& registry, const entity::SystemStep& step) {
                 // Der Zustand liegt in der Registry, ein Neustart beginnt also leer.
                 entity::Entity state{};
@@ -58,12 +61,29 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     ++waves.defeated;
                 }
 
-                if (waves.time >= waves.nextSpawn) {
+                // Eine Welle je Tag, ab der Dämmerung.
+                const Clock clock = currentClock(registry);
+                if (clock.phase != Phase::Day && waves.day != clock.day) {
+                    waves.day = clock.day;
+                    waves.left = 8 + 4 * (clock.day - 1);
+                    waves.nextSpawn = waves.time;
+                    const auto count = registry.create();
+                    registry.emplace<runtime::VariableRequest>(count, runtime::VariableRequest{"game.wave", 1.0});
+                }
+                // Alle Zombies weg: nächster Tag.
+                if (clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
+                    waves.number == waves.arrived + waves.defeated) {
+                    registry.each<Clock>([&](entity::Entity, Clock& value) { value = {clock.day + 1, Phase::Day, 0.0}; });
+                    const auto next = registry.create();
+                    registry.emplace<runtime::VariableRequest>(next, runtime::VariableRequest{"game.day", 1.0});
+                }
+                if (waves.left > 0 && waves.time >= waves.nextSpawn) {
+                    --waves.left;
                     const std::string name = "wave-zombie-" + std::to_string(++waves.number);
                     const auto request = registry.create();
                     registry.emplace<runtime::SpawnRequest>(request, runtime::SpawnRequest{name, "zombie", "zombie-spawn",
                         {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base"}, 6.f}); // 6 Leben
-                    waves.nextSpawn += interval;
+                    waves.nextSpawn = waves.time + interval;
                 }
                 *registry.get<Waves>(state) = waves;
             }};

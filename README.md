@@ -12,10 +12,11 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | --- | --- |
 | Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
-| Zombies laufen zur Basis; Türme bauen und schießen | Wellen erst nachts |
+| Zombies laufen zur Basis; Türme bauen und schießen | Sieg nach 3 Nächten |
+| Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
 | 3 Bauplätze per Maus wählbar, 3 Kisten (Platzhalter) | |
-| Testwelle: alle 4 s ein Zombie | Echte Wellen |
+| Je Nacht eine Welle (8, 12, 16 Zombies) | Weitere Gegnertypen |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 
 ![Aktueller Stand im Player](docs/images/stand-m1.png)
