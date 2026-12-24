@@ -68,6 +68,9 @@ Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
 ### Der Held
 
+**Tower Defense trifft Diablo:** am Tag Action-Rollenspiel mit Horden, Beute und Fähigkeiten, in der Nacht Verteidigung. Beides stärkt sich gegenseitig
+und trägt das Spiel über viele Stunden.
+
 Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Eigene
 Skills bringen sie weiter und schneller ins Land und zu mehr Beute: [Held](concepts/held.md).
 

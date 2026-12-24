@@ -5,6 +5,9 @@
 Der Held ist die Figur des Spielers. Er befehligt die Verteidigung, zieht am Tag los und bringt die Beute heim. Langfristig
 erkundet er das [ganze Vogtland](offene-welt.md).
 
+**Leitidee:** Tower Defense trifft Action-Rollenspiel im Stil von Diablo. Am Tag kämpft sich der Held durch Horden und Dungeons und wird
+stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über viele Stunden etwas zu erreichen, nicht nur drei Nächte.
+
 ## Tag
 
 - **Steuerung:** aus der Strategiekamera. Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
@@ -30,10 +33,23 @@ trägt mehr heim.
 
 Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
+## Was lange motiviert
+
+| Baustein | Idee |
+| --- | --- |
+| **Aktive Fähigkeiten** | Rundumschlag, Sprung, Schildstoß, Kriegsruf; auf Tasten mit Abklingzeit |
+| **Zufällige Beute** | Seltenheiten von gewöhnlich bis einzigartig, jedes Stück mit eigenen Werten |
+| **Stufen** | Erfahrung hebt die Stufe des Helden, jede Stufe gibt einen Skillpunkt |
+| **Gegnerhorden** | auch am Tag Gruppen mit Anführern, die besondere Eigenschaften und bessere Beute haben |
+| **Beide Seiten hängen zusammen** | Funde verbessern Türme und Mauern, gehaltene Orte bringen Händler, Schmied und Vorräte |
+| **Schwierigkeitsgrade** | gehaltene Orte lassen sich mit stärkeren Horden und besserer Beute erneut spielen |
+
+Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nicht getrennte Spiele werden.
+
 ## Schritte
 
 | Schritt | Inhalt | Stand |
 | --- | --- | --- |
 | 5.1 | läuft, kämpft, plündert | in Arbeit |
 | 5.2 | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | geplant |
-| 5.4 | Skillbaum und Ausrüstung | geplant |
+| 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | geplant |
