@@ -20,8 +20,6 @@ jobs:
         run: python3 tests/test_fetch_geo.py
       - name: Uhrzeit und Wetterplan testen
         run: g++ -std=c++17 -Wall -Werror tests/sky_test.cpp -o /tmp/sky_test && /tmp/sky_test
-      - name: Kosten der Bauabschnitte testen
-        run: g++ -std=c++17 -Wall -Werror tests/sections_test.cpp -o /tmp/sections_test && /tmp/sections_test && g++ -std=c++17 -Wall -Werror tests/towers_test.cpp -o /tmp/towers_test && /tmp/towers_test
 
   engine-smoke:
     runs-on: ubuntu-latest
@@ -38,7 +36,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test && build/models_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test && build/models_test && build/towers_test && build/sections_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -97,7 +95,7 @@ jobs:
           run --pick $F,wall-5,wall-5,key:n --ticks 7000 | tee through.log
           grep -q "Spawned 8, removed 8" through.log
           # Palisaden und zwei Türme halten Nacht 1; am Tag wird repariert (Projektkopie mit mehr Material).
-          mkdir rich && cp -r project.json game.json levels prefabs assets rich/
+          mkdir rich && cp -r project.json game.json balance.json levels prefabs assets rich/
           python3 -c "import json; g = json.load(open('game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
           P=$(for i in 1 2 3 4 5; do printf "wall-$i,wall-$i,wall-$i,"; done)
           timeout 150 build/fuh_tower_defense rich --quality standard --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
@@ -121,6 +119,13 @@ jobs:
           grep -q "Native HUD: Besiegt: 3" traps.log
           run --pick key:n,barrel-1 | tee notrap.log
           grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
+          # Spielwerte ohne neuen Build ändern: eine Kiste gibt 77 statt 30 Gold. Ein Tippfehler stoppt den Start und nennt die Stelle.
+          sed -i 's/"chest": {"gold": 30/"chest": {"gold": 77/' rich/balance.json
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick chest-1 2>&1 | tee values.log
+          grep -q "Native HUD: Kiste: +77 Gold" values.log
+          sed -i 's/"gold": 77/"gould": 77/' rich/balance.json
+          if build/fuh_tower_defense rich --ticks 1 > broken.log 2>&1; then exit 1; fi
+          grep -q "chest.gould: unbekannt" broken.log
           # Ohne Türme verloren; zwei Türme ohne Ausbau fallen den Werfern und dem König zum Opfer.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "outcome lost" lost.log

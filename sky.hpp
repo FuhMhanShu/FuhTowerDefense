@@ -5,7 +5,7 @@
 
 namespace towerdefense {
 
-constexpr double daySeconds = 90.0, duskSeconds = 10.0;
+inline double daySeconds = 90.0, duskSeconds = 10.0; // im Spiel gelten die Werte aus balance.json
 
 enum class Phase { Day, Dusk, Night };
 

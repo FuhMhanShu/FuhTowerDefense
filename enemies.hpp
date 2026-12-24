@@ -2,47 +2,44 @@
 // die Modelle von Runner und Tank in project.json unter "meshes" (Editor: Reiter „Meshes“).
 #pragma once
 
+#include <array>
 #include <string>
+#include <vector>
 
 namespace towerdefense {
 
 struct EnemyType {
     const char* id;       ///< Prefab und Modell, dazu die Modelle "<id>-death" und "<id>-attack"
-    float health;
-    int lives;            ///< so viele Leben kostet ein Durchbruch
-    double gold;          ///< Belohnung fürs Besiegen
-    float arriveDistance; ///< so weit vor der Basis schlägt er zu (Meter)
-    float strength;       ///< Schaden je Sekunde an Mauern
+    float health = 1.f;
+    int lives = 1;        ///< so viele Leben kostet ein Durchbruch
+    double gold = 0.0;    ///< Belohnung fürs Besiegen
+    float arriveDistance = 0.f; ///< so weit vor der Basis schlägt er zu (Meter)
+    float strength = 0.f; ///< Schaden je Sekunde an Mauern
     float throwRange = 0.f, throwDamage = 0.f, throwInterval = 0.f; ///< wirft auf Türme (Meter, Schaden, Sekunden)
     int points = 0;       ///< Skillpunkte fürs Besiegen
 };
 
-constexpr EnemyType zombieType{"zombie", 6.f, 1, 10.0, 2.9f, 1.f};
-constexpr EnemyType runnerType{"runner", 3.f, 1, 8.0, 2.9f, .7f};  // schnell, wenig Leben
-constexpr EnemyType tankType{"tank", 24.f, 3, 30.0, 3.2f, 8.f, 0.f, 0.f, 0.f, 1};    // langsam, viel Leben
-
-constexpr EnemyType throwerType{"thrower", 8.f, 1, 15.0, 2.9f, .7f, 13.f, 5.f, 2.4f, 1}; // bleibt stehen und bewirft Türme
-constexpr EnemyType kingType{"king", 90.f, 10, 150.0, 3.8f, 20.f, 0.f, 0.f, 0.f, 2}; // Boss, kommt als Letzter
+// Zahlen und Mischung je Nacht lädt loadBalance() aus balance.json.
+inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
+    throwerType{"thrower"}, // bleibt stehen und bewirft Türme
+    kingType{"king"};       // Boss, höchstens einer je Nacht
+inline const std::array<EnemyType*, 5> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &kingType};
 
 // Der König ruft bei zwei und bei einem Drittel seines Lebens Zombies; danach wird er schnell und stark.
-constexpr int kingHelpers = 3;
-constexpr float kingRagePace = 1.6f, kingRageStrength = 35.f;
-constexpr int kingPhase(float health) {
+inline int kingHelpers = 0;
+inline float kingRagePace = 1.f, kingRageStrength = 0.f;
+inline int kingPhase(float health) {
     return health <= kingType.health / 3.f ? 2 : health <= kingType.health * 2.f / 3.f ? 1 : 0;
 }
 
-constexpr int waveSize(int day) { return 8 + 4 * (day - 1); }
+constexpr int lastDay = 3; // die Regel "win" in game.json zählt genauso weit
+inline std::array<std::vector<const EnemyType*>, lastDay> nights; // Gegner in der Reihenfolge, in der sie kommen
+inline double spawnSeconds = 1.0;                                 // Abstand zwischen zweien
 
-// Der `index`-te Gegner (ab 0) der Nacht `day`. Nacht 1: nur Zombies. Ab Nacht 2 ist jeder dritte
-// ein Runner, ab Nacht 3 kommt an jeder fünften Stelle ein Tank. Ab Nacht 2
-// sind zwei Werfer dabei, in Nacht 3 schließt der König ab.
-constexpr const EnemyType& enemyAt(int day, int index) {
-    if (day >= 3 && index == waveSize(day) - 1) return kingType;
-    if (day >= 2 && index % 6 == 4) return throwerType;
-    if (day >= 3 && index % 5 == 1) return tankType;
-    if (day >= 2 && index % 3 == 2) return runnerType;
-    return zombieType;
-}
+inline int waveSize(int day) { return int(nights[std::size_t(day - 1)].size()); }
+
+// Der `index`-te Gegner (ab 0) der Nacht `day`.
+inline const EnemyType& enemyAt(int day, int index) { return *nights[std::size_t(day - 1)][std::size_t(index)]; }
 
 inline std::string enemyName(const EnemyType& type, int number) {
     return std::string("wave-") + type.id + "-" + std::to_string(number);
@@ -50,7 +47,7 @@ inline std::string enemyName(const EnemyType& type, int number) {
 
 // Typ zum Namen aus enemyName(); die Engine meldet Treffer und Ankunft nur mit dem Namen.
 inline const EnemyType& enemyByName(const std::string& name) {
-    for (const EnemyType* type : {&runnerType, &tankType, &throwerType, &kingType})
+    for (const EnemyType* type : enemyTypes)
         if (name.rfind(std::string("wave-") + type->id + "-", 0) == 0) return *type;
     return zombieType;
 }

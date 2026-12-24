@@ -55,12 +55,13 @@ Erster Klick wählt einen Bauplatz, zweiter Klick baut (100 Gold). Ein Turm: 14 
 
 ## Looten (M1.7)
 
-Am Tag gibt ein Klick auf eine Kiste 30 Gold. Mit jedem neuen Tag sind die Kisten wieder voll (`loot.hpp`).
+Am Tag gibt ein Klick auf eine Kiste 30 Gold. Mit jedem neuen Tag sind die Kisten wieder voll (`loot.hpp`, Inhalt in `balance.json`).
 
 ## Tag und Nacht (M1.8)
 
 90 s Tag, 10 s Dämmerung, dann Nacht bis die Welle vorbei ist (`daycycle.hpp`). Taste N
-startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Gegner, alle 3 s einer; die Mischung steht in `enemies.hpp`.
+startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Gegner, alle 3 s einer; Mischung und Abstand stehen in
+[`balance.json`](concepts/balance.md).
 
 ## Sieg und Niederlage (M1.9)
 

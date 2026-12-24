@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "time": {"daySeconds": 90, "duskSeconds": 10, "spawnSeconds": 3},
+  "towers": {
+    "health": [40, 65, 100],
+    "archer": {
+      "minRange": 0,
+      "speed": 45,
+      "arc": 0,
+      "muzzle": 1.5,
+      "levels": [
+        {"cost": 100, "damage": 1, "interval": 1, "range": 18, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 80, "damage": 1.5, "interval": 0.85, "range": 19, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 120, "damage": 2.2, "interval": 0.7, "range": 21, "splash": 0, "slow": 0, "slowSeconds": 0}
+      ]
+    },
+    "catapult": {
+      "minRange": 7,
+      "speed": 16,
+      "arc": 0.28,
+      "muzzle": 1.9,
+      "levels": [
+        {"cost": 140, "damage": 3, "interval": 3.5, "range": 26, "splash": 2.6, "slow": 0, "slowSeconds": 0},
+        {"cost": 110, "damage": 5, "interval": 3.3, "range": 28, "splash": 2.9, "slow": 0, "slowSeconds": 0},
+        {"cost": 160, "damage": 8, "interval": 3, "range": 30, "splash": 3.3, "slow": 0, "slowSeconds": 0}
+      ]
+    },
+    "frost": {
+      "minRange": 0,
+      "speed": 26,
+      "arc": 0,
+      "muzzle": 1.3,
+      "levels": [
+        {"cost": 90, "damage": 0.4, "interval": 1.6, "range": 15, "splash": 1.8, "slow": 0.4, "slowSeconds": 2.5},
+        {"cost": 80, "damage": 0.7, "interval": 1.5, "range": 16, "splash": 2.2, "slow": 0.5, "slowSeconds": 2.8},
+        {"cost": 120, "damage": 1.2, "interval": 1.4, "range": 18, "splash": 2.7, "slow": 0.6, "slowSeconds": 3.2}
+      ]
+    }
+  },
+  "skills": {
+    "cost": [1, 1, 2],
+    "nightPoints": 1,
+    "damage": [0.2, 0.4, 0.6],
+    "range": [0.08, 0.16, 0.25],
+    "reload": [0.08, 0.16, 0.25],
+    "splash": [0.25, 0.5, 0.8],
+    "slow": [0.05, 0.1, 0.15]
+  },
+  "enemies": {
+    "zombie": {"health": 6, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 1},
+    "runner": {"health": 3, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 0.7},
+    "tank": {"health": 24, "lives": 3, "gold": 30, "points": 1, "arriveDistance": 3.2, "strength": 8},
+    "thrower": {
+      "health": 8,
+      "lives": 1,
+      "gold": 15,
+      "points": 1,
+      "arriveDistance": 2.9,
+      "strength": 0.7,
+      "throwRange": 13,
+      "throwDamage": 5,
+      "throwInterval": 2.4
+    },
+    "king": {
+      "health": 90,
+      "lives": 10,
+      "gold": 150,
+      "points": 2,
+      "arriveDistance": 3.8,
+      "strength": 20,
+      "helpers": 3,
+      "ragePace": 1.6,
+      "rageStrength": 35
+    }
+  },
+  "nights": [
+    ["zombie", "zombie", "zombie", "zombie", "zombie", "zombie", "zombie", "zombie"],
+    ["zombie", "zombie", "runner", "zombie", "thrower", "runner", "zombie", "zombie", "runner", "zombie", "thrower", "runner"],
+    [
+      "zombie", "tank", "runner", "zombie", "thrower", "runner", "tank", "zombie",
+      "runner", "zombie", "thrower", "tank", "zombie", "zombie", "runner", "king"
+    ]
+  ],
+  "walls": {
+    "acceptedDetour": 60,
+    "fence": {"wood": 5, "stone": 0, "iron": 0, "health": 30},
+    "palisade": {"wood": 12, "stone": 0, "iron": 0, "health": 120},
+    "stone-wall": {"wood": 0, "stone": 10, "iron": 2, "health": 500},
+    "gate": {"wood": 6, "stone": 0, "iron": 1, "health": 80},
+    "iron-gate": {"wood": 0, "stone": 6, "iron": 3, "health": 350},
+    "ditch": {"wood": 8, "stone": 0, "iron": 0}
+  },
+  "traps": {
+    "fuseSeconds": 0.35,
+    "boulderSpeed": 11,
+    "boulder": {"wood": 4, "stone": 8, "iron": 0, "damage": 20, "radius": 1.1},
+    "barrel": {"wood": 3, "stone": 0, "iron": 1, "damage": 12, "radius": 4.5}
+  },
+  "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1}
+}

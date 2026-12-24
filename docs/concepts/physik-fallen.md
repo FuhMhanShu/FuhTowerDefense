@@ -20,7 +20,7 @@ zweite. Jede Falle wirkt einmal und kann am nächsten Tag neu gebaut werden.
 - **Kettenreaktion:** Ein Fass geht auch hoch, wenn ein Stein es trifft oder ein anderes Fass in der Nähe explodiert.
   `barrel-1` und `barrel-2` liegen an der Bahn von `boulder-1`.
 
-**Werte ändern:** `trapkinds.hpp`. Ablauf in `traps.hpp`, Modelle in `trapmodels.hpp`, Richtung des Steins über die Drehung
+**Werte ändern:** [`balance.json`](balance.md). Ablauf in `traps.hpp`, Modelle in `trapmodels.hpp`, Richtung des Steins über die Drehung
 der Platzierung im Level.
 
 ## Geplant

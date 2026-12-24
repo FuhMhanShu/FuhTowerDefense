@@ -1,11 +1,11 @@
-#include "../enemies.hpp"
-#include "../skillkinds.hpp"
-#include "../towers.hpp"
+#include "../balance.hpp"
 
 #include <iostream>
 
 int main() {
     using namespace towerdefense;
+    std::string error;
+    if (!loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
     int failures = 0;
     const auto check = [&](bool ok, const char* what) { if (!ok) { std::cerr << "FEHLER: " << what << '\n'; ++failures; } };
     for (const auto& type : towerTypes)
@@ -46,6 +46,28 @@ int main() {
     for (const int cost : skillCost) price += skillBranches * cost;
     check(points < price && points >= price / skillBranches, "Punkte für mindestens einen Zweig, nicht für alle");
     std::cout << "Skillpunkte: " << points << " zu holen, " << price << " für alles\n";
+    // Fehler in der Datei fallen auf und nennen die Stelle.
+    std::ifstream file("balance.json", std::ios::binary);
+    const std::string text{std::istreambuf_iterator<char>(file), {}};
+    const auto rejects = [&](const std::string& old, const std::string& changed, const std::string& where) {
+        auto broken = text;
+        const auto at = broken.find(old);
+        check(at != std::string::npos, "Stelle zum Verändern gefunden");
+        if (at == std::string::npos) return;
+        broken.replace(at, old.size(), changed);
+        fuhglgraphics::io::Json root;
+        std::string problem;
+        const bool read = fuhglgraphics::io::parseJson(broken, root, &problem) && readBalance(root, problem);
+        if (read || problem.find(where) == std::string::npos) { std::cerr << "  erwartet \"" << where << "\", gemeldet \"" << problem << "\"\n"; check(false, "Fehler in balance.json erkannt"); }
+    };
+    rejects("\"damage\": 1.5", "\"damage\": -1", "towers.archer.levels[1].damage");
+    rejects("\"damage\": 1.5", "\"dmg\": 1.5", "towers.archer.levels[1].dmg");
+    rejects("\"cost\": 100, ", "", "towers.archer.levels[0].cost");
+    rejects("\"cost\": 100", "\"cost\": 99.5", "ganze Zahl");
+    rejects("\"runner\", \"king\"", "\"king\", \"king\"", "nights[2]");
+    rejects("[\"zombie\", \"zombie\", \"runner\"", "[\"zombi\", \"zombie\", \"runner\"", "nights[1]");
+    rejects("\"health\": 120", "\"health\": 0", "walls.palisade.health");
+    check(loadBalance("balance.json", error), "danach wieder die richtigen Werte");
     if (failures == 0) std::cout << "Türme: ok\n";
     return failures == 0 ? 0 : 1;
 }

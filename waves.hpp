@@ -16,8 +16,6 @@
 
 namespace towerdefense {
 
-constexpr int lastDay = 3;
-
 // Bis zum Platz fester Weg, danach suchen sich die Zombies selbst die Lücke zur Basis (M3.2).
 namespace horde {
 constexpr const char* start = "zombie-spawn";
@@ -45,10 +43,10 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number)
     return request;
 }
 
-inline fuhgame::project::NativeSystem waveSystem(double interval) {
+inline fuhgame::project::NativeSystem waveSystem() {
     using namespace fuhgame;
     return {{"tower-defense.waves", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Waves>(), entity::ComponentAccess::write<Clock>()}},
-            [interval](entity::Registry& registry, const entity::SystemStep& step) {
+            [](entity::Registry& registry, const entity::SystemStep& step) {
                 // Der Zustand liegt in der Registry, ein Neustart beginnt also leer.
                 entity::Entity state{};
                 bool found = false;
@@ -149,7 +147,7 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     --waves.left;
                     if (&type == &kingType) waves.king = type.health, waves.kingPhase = 0, waves.kingNumber = waves.number;
                     registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(type, waves.number));
-                    waves.nextSpawn = waves.time + interval;
+                    waves.nextSpawn = waves.time + spawnSeconds;
                 }
                 *registry.get<Waves>(state) = waves;
             }};

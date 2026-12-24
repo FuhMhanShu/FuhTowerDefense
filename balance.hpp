@@ -1,0 +1,210 @@
+// M4: Lädt alle Spielwerte aus balance.json, einmal beim Start. Streng: Fehlt ein Wert, ist einer unbekannt oder
+// unsinnig, startet das Spiel nicht und nennt die Stelle, z. B. "towers.archer.levels[1].damage".
+#pragma once
+
+#include "enemies.hpp"
+#include "sky.hpp"
+#include "skillkinds.hpp"
+#include "towers.hpp"
+#include "trapkinds.hpp"
+
+#include <fuhglgraphics/io/json.hpp>
+
+#include <cmath>
+#include <fstream>
+#include <initializer_list>
+#include <iterator>
+#include <set>
+#include <sstream>
+#include <string>
+
+namespace towerdefense {
+
+class BalanceReader {
+public:
+    using Json = fuhglgraphics::io::Json;
+
+    bool ok() const { return error.empty(); }
+    void fail(const std::string& where, const std::string& what) {
+        if (ok()) error = where + ": " + what;
+    }
+
+    /// Ein Objekt mit genau diesen Schlüsseln.
+    const Json& object(const Json& parent, const std::string& path, const std::string& key, const std::set<std::string>& keys) {
+        const std::string here = path.empty() ? key : key.empty() ? path : path + "." + key;
+        const Json& json = key.empty() ? parent : parent.at(key);
+        if (!json.isObject()) { fail(here, "fehlt oder ist kein Objekt"); return json; }
+        for (const auto& [name, value] : json.obj)
+            if (!keys.count(name)) fail(here + "." + name, "unbekannt (Tippfehler?)");
+        return json;
+    }
+    const Json& list(const Json& parent, const std::string& path, const std::string& key, std::size_t count) {
+        const Json& json = parent.at(key);
+        if (!json.isArray() || json.arr.size() != count) fail(join(path, key), "braucht genau " + std::to_string(count) + " Einträge");
+        return json;
+    }
+    template <class T>
+    void number(const Json& parent, const std::string& path, const std::string& key, T& value, double min, double max) {
+        value = T(check(parent.at(key), join(path, key), min, max, std::is_integral_v<T>, double(value)));
+    }
+    template <class T>
+    void numbers(const Json& parent, const std::string& path, const std::string& key, T* values, std::size_t count, double min, double max) {
+        const Json& json = list(parent, path, key, count);
+        for (std::size_t i = 0; ok() && i < count; ++i)
+            values[i] = T(check(json[i], join(path, key) + "[" + std::to_string(i) + "]", min, max, std::is_integral_v<T>, double(values[i])));
+    }
+
+    std::string error;
+
+private:
+    static std::string join(const std::string& path, const std::string& key) { return path.empty() ? key : path + "." + key; }
+    static std::string text(double value) {
+        std::ostringstream out;
+        out << value;
+        return out.str();
+    }
+    double check(const Json& json, const std::string& where, double min, double max, bool whole, double old) {
+        if (!json.isNumber()) { fail(where, "fehlt oder ist keine Zahl"); return old; }
+        if (!(json.number >= min && json.number <= max)) { fail(where, text(json.number) + " liegt nicht zwischen " + text(min) + " und " + text(max)); return old; }
+        if (whole && json.number != std::floor(json.number)) { fail(where, "muss eine ganze Zahl sein"); return old; }
+        return json.number;
+    }
+};
+
+inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
+    BalanceReader in;
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest"});
+    int version = 0;
+    in.number(root, "", "formatVersion", version, 1, 1);
+
+    const auto& time = in.object(root, "", "time", {"daySeconds", "duskSeconds", "spawnSeconds"});
+    in.number(time, "time", "daySeconds", daySeconds, 5, 3600);
+    in.number(time, "time", "duskSeconds", duskSeconds, 1, 600);
+    in.number(time, "time", "spawnSeconds", spawnSeconds, .1, 60);
+
+    const auto& towers = in.object(root, "", "towers", {"health", "archer", "catapult", "frost"});
+    in.numbers(towers, "towers", "health", towerHealth.data(), towerHealth.size(), 1, 1e5);
+    for (auto& type : towerTypes) {
+        const std::string path = std::string("towers.") + type.id;
+        const auto& json = in.object(towers, "towers", type.id, {"minRange", "speed", "arc", "muzzle", "levels"});
+        in.number(json, path, "minRange", type.minRange, 0, 100);
+        in.number(json, path, "speed", type.speed, 1, 200);
+        in.number(json, path, "arc", type.arc, 0, 2);
+        in.number(json, path, "muzzle", type.muzzle, 0, 10);
+        const auto& levels = in.list(json, path, "levels", type.levels.size());
+        for (std::size_t i = 0; in.ok() && i < type.levels.size(); ++i) {
+            auto& level = type.levels[i];
+            const std::string here = path + ".levels[" + std::to_string(i) + "]";
+            const auto& row = in.object(levels[i], here, "", {"cost", "damage", "interval", "range", "splash", "slow", "slowSeconds"});
+            in.number(row, here, "cost", level.cost, 0, 99999);
+            in.number(row, here, "damage", level.damage, 0, 1e5);
+            in.number(row, here, "interval", level.interval, .05, 60);
+            in.number(row, here, "range", level.range, 1, 200);
+            in.number(row, here, "splash", level.splash, 0, 50);
+            in.number(row, here, "slow", level.slow, 0, .8);
+            in.number(row, here, "slowSeconds", level.slowSeconds, 0, 60);
+            if (level.range <= type.minRange) in.fail(here + ".range", "muss größer als minRange sein");
+        }
+    }
+
+    const auto& skills = in.object(root, "", "skills", {"cost", "nightPoints", "damage", "range", "reload", "splash", "slow"});
+    in.numbers(skills, "skills", "cost", skillCost.data(), skillCost.size(), 0, 99);
+    in.number(skills, "skills", "nightPoints", nightPoints, 0, 99);
+    const auto bonus = [&](const char* key, SkillBonus& values, double max) { in.numbers(skills, "skills", key, values.data() + 1, skillLevels, 0, max); };
+    bonus("damage", damageBonus, 10);
+    bonus("range", rangeBonus, 5);
+    bonus("reload", reloadBonus, .9);
+    bonus("splash", splashBonus, 5);
+    bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
+
+    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "king"});
+    for (auto* type : enemyTypes) {
+        const std::string path = std::string("enemies.") + type->id;
+        std::set<std::string> keys{"health", "lives", "gold", "points", "arriveDistance", "strength"};
+        if (type == &throwerType) keys.insert({"throwRange", "throwDamage", "throwInterval"});
+        if (type == &kingType) keys.insert({"helpers", "ragePace", "rageStrength"});
+        const auto& json = in.object(enemies, "enemies", type->id, keys);
+        in.number(json, path, "health", type->health, .1, 1e6);
+        in.number(json, path, "lives", type->lives, 0, 99);
+        in.number(json, path, "gold", type->gold, 0, 99999);
+        in.number(json, path, "points", type->points, 0, 99);
+        in.number(json, path, "arriveDistance", type->arriveDistance, .5, 20);
+        in.number(json, path, "strength", type->strength, .01, 1e5); // 0 bliebe ewig vor einer Mauer stehen
+        if (type == &throwerType) {
+            in.number(json, path, "throwRange", type->throwRange, 1, 100);
+            in.number(json, path, "throwDamage", type->throwDamage, .1, 1e5); // 0 bliebe ewig vor einem Turm stehen
+            in.number(json, path, "throwInterval", type->throwInterval, .2, 60);
+        }
+        if (type == &kingType) {
+            in.number(json, path, "helpers", kingHelpers, 0, 20);
+            in.number(json, path, "ragePace", kingRagePace, .1, 5);
+            in.number(json, path, "rageStrength", kingRageStrength, .01, 1e5);
+        }
+    }
+
+    const auto& waves = in.list(root, "", "nights", nights.size());
+    for (std::size_t day = 0; in.ok() && day < nights.size(); ++day) {
+        const std::string here = "nights[" + std::to_string(day) + "]";
+        nights[day].clear();
+        if (!waves[day].isArray() || waves[day].arr.empty() || waves[day].arr.size() > 200) { in.fail(here, "braucht 1 bis 200 Gegner"); break; }
+        int kings = 0;
+        for (const auto& name : waves[day].arr) {
+            const EnemyType* found = nullptr;
+            for (const auto* type : enemyTypes)
+                if (name.asString() == type->id) found = type;
+            if (!found) { in.fail(here, "unbekannter Gegner \"" + name.asString() + "\""); break; }
+            kings += found == &kingType;
+            nights[day].push_back(found);
+        }
+        if (kings > 1) in.fail(here, "höchstens ein König je Nacht");
+    }
+
+    const auto materials = [&](const fuhglgraphics::io::Json& json, const std::string& path, Materials& cost) {
+        in.number(json, path, "wood", cost.wood, 0, 999);
+        in.number(json, path, "stone", cost.stone, 0, 999);
+        in.number(json, path, "iron", cost.iron, 0, 999);
+    };
+    const auto& walls = in.object(root, "", "walls", {"acceptedDetour", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch"});
+    in.number(walls, "walls", "acceptedDetour", acceptedDetour, 1, 1000);
+    const auto stage = [&](WallStage& target, bool breakable) {
+        const std::string path = std::string("walls.") + target.model;
+        std::set<std::string> keys{"wood", "stone", "iron"};
+        if (breakable) keys.insert("health");
+        const auto& json = in.object(walls, "walls", target.model, keys);
+        materials(json, path, target.cost);
+        if (breakable) in.number(json, path, "health", target.health, 1, 1e6); // unzerstörbar ist nur der Graben
+    };
+    for (std::size_t i = 1; i < wallStages.size(); ++i) stage(wallStages[i], true);
+    for (std::size_t i = 1; i < gateStages.size(); ++i) stage(gateStages[i], true);
+    stage(ditchStages[1], false);
+
+    const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "boulder", "barrel"});
+    in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);
+    in.number(traps, "traps", "boulderSpeed", boulderSpeed, 1, 40);
+    for (auto& kind : trapKinds) {
+        const std::string path = std::string("traps.") + kind.id;
+        const auto& json = in.object(traps, "traps", kind.id, {"wood", "stone", "iron", "damage", "radius"});
+        materials(json, path, kind.cost);
+        in.number(json, path, "damage", kind.damage, 0, 1e5);
+        in.number(json, path, "radius", kind.radius, .3, std::string(kind.id) == "boulder" ? 2 : 20); // der Stein muss durch die Straße passen
+    }
+
+    const auto& chest = in.object(root, "", "chest", {"gold", "wood", "stone", "iron"});
+    in.number(chest, "chest", "gold", chestGold, 0, 99999);
+    materials(chest, "chest", chestMaterials);
+
+    error = in.error;
+    return in.ok();
+}
+
+inline bool loadBalance(const std::string& path, std::string& error) {
+    std::ifstream file(path, std::ios::binary);
+    if (!file) { error = path + " fehlt oder ist nicht lesbar"; return false; }
+    const std::string text{std::istreambuf_iterator<char>(file), {}};
+    fuhglgraphics::io::Json root;
+    if (!fuhglgraphics::io::parseJson(text, root, &error)) { error = path + ": " + error; return false; }
+    if (!readBalance(root, error)) { error = path + ": " + error; return false; }
+    return true;
+}
+
+} // namespace towerdefense

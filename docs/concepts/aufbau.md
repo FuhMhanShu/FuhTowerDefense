@@ -7,7 +7,7 @@
 
 **So geht es:** Tagsüber einen Abschnitt anklicken, nochmal klicken baut die nächste Stufe. Zwei Reihen mit je fünf
 Abschnitten (7 m) sperren den Markt: `wall-1` bis `wall-5` vor dem Markt, `wall-6` bis `wall-10` vor der Basis. Material liegt in den Kisten (je 8 Holz, 5 Stein, 1 Eisen). Es reicht nie für alles.
-Kosten und Stufen stehen in `sections.hpp`.
+Kosten und Leben stehen in [`balance.json`](balance.md), die Regeln in `sections.hpp`.
 
 **Tore:** `wall-3` und `wall-8` in der Mitte jeder Reihe sind Tore. **T** öffnet und schließt sie, auch nachts: das gewählte
 Tor, sonst alle. Offen ist es eine Lücke, zu ist es ein Abschnitt wie die anderen.

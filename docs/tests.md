@@ -9,7 +9,10 @@
 
 - Hohe und Standard-Qualität rendern, Zeitmessung läuft (llvmpipe, keine echten FPS-Werte)
 
-Spiellogik, Pi 5 und andere Plattformen werden noch nicht getestet.
+- Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, drei Taktiken bis zum Sieg, eine bis zur Niederlage
+- Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`)
+
+Pi 5 und andere Plattformen werden noch nicht getestet.
 
 ## Zielplattformen
 

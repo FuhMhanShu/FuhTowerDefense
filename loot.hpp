@@ -15,7 +15,6 @@
 
 namespace towerdefense {
 
-constexpr int chestGold = 30;
 struct Loot {
     int day = 1;                 // Tag der letzten Füllung
     std::set<std::string> empty; // geplünderte Kisten

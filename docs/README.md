@@ -18,6 +18,7 @@
 - [Türme & Skill-System](concepts/tuerme-skills.md)
 - [Wellen](concepts/wellen-system.md)
 - [Physik-Fallen](concepts/physik-fallen.md)
+- [Spielwerte in balance.json](concepts/balance.md) (im Spiel)
 - [Epochen / Zeitreise](concepts/epochen.md)
 - [Tag, Nacht und Wetter](concepts/tag-nacht.md)
 
