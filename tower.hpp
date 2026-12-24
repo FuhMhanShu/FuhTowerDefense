@@ -1,6 +1,7 @@
 // Turm und Armbrustschütze aus fuhgl::render::sculpt; der Schütze dreht zum Ziel und schießt.
 #pragma once
 
+#include "kit.hpp"
 #include "lighten.hpp"
 
 #include <fuhgl/render/sculpt.hpp>
@@ -26,44 +27,52 @@ const Vec3 stone{.86f, .83f, .78f}, dark{.30f, .29f, .30f}, wood{.30f, .18f, .09
 
 // Die Mauerfugen macht die Engine mit einer Relieftextur, siehe splitMasonry().
 // Stufe 1 ist der schlichte Turm, Stufe 2 bekommt Eisenbänder und Banner, Stufe 3 Strebepfeiler und Gold.
-inline Masonry mesh(int level = 0, float voxel = .06f) {
-    sc::Sculpt t;
-    t.add(sc::ball({0, .25f, 0}, {1.75f, .45f, 1.75f}), dark);
-    t.add(sc::capsule({0, .4f, 0}, {0, 4.4f, 0}, 1.3f, 1.05f), stone, 0, .08f);
-    t.add(sc::ball({0, 4.75f, 0}, {1.75f, .6f, 1.75f}), dark, 0, .15f);
-    t.cut(sc::box({0, modelPlatform + .6f, 0}, {5, 1.2f, 5}), wood);
-    for (int i = 0; i < 8; ++i) { // Zinnen
-        const float a = i * .7853982f + .3926991f;
-        t.add(sc::box({1.42f * std::cos(a), modelPlatform + .24f, 1.42f * std::sin(a)}, {.46f, .56f, .46f}, .08f), stone);
+inline Masonry mesh(int level = 0) {
+    fuhglgraphics::procedural::MeshBuilder wall, rest; // Maße in Metern
+    constexpr float top = platform;
+    wall.cylinder({0, -.2f, 0}, {0, .55f, 0}, 2.25f, 1.9f, 20, stone * .8f);
+    wall.cylinder({0, .5f, 0}, {0, 5.75f, 0}, 1.7f, 1.38f, 20, stone);
+    wall.cylinder({0, 5.7f, 0}, {0, 6.15f, 0}, 1.38f, 2.12f, 20, stone); // Auskragung
+    wall.cylinder({0, 6.15f, 0}, {0, top, 0}, 2.12f, 2.12f, 20, stone);
+    rest.cylinder({0, top - .05f, 0}, {0, top + .02f, 0}, 1.78f, 1.78f, 20, wood);
+    for (int i = 0; i < 8; ++i) { // Zinnen: Klötze auf dem Rand
+        const float mid = .7853982f * (float(i) + .5f);
+        fuhgl::math::Vec3 c[8];
+        for (int k = 0; k < 8; ++k) {
+            const float turn = mid + (k % 4 == 0 || k % 4 == 3 ? -.21f : .21f), r = k % 4 < 2 ? 1.74f : 2.12f;
+            c[k] = {r * std::cos(turn), top + (k > 3 ? .72f : -.02f), r * std::sin(turn)};
+        }
+        wall.hexa(c, stone);
     }
-    t.add(sc::box({0, .95f, -1.22f}, {.72f, 1.4f, .24f}, .1f), wood); // Tür
-    t.add(sc::ball({.2f, .9f, -1.35f}, .07f), iron);
-    for (const float a : {0.f, 1.5707963f, 3.1415927f}) // Schießscharten
-        t.cut(sc::box({1.18f * std::cos(a), 2.9f, 1.18f * std::sin(a)}, {.22f, .65f, .22f}, .05f), black);
+    // Tür nach -Z mit Gewände, Schießscharten zu den anderen Seiten
+    rest.box({0, 1.12f, -1.66f}, {.46f, 1.03f, .12f}, wood);
+    for (const float y : {.6f, 1.6f}) rest.box({0, y, -1.79f}, {.44f, .06f, .015f}, iron);
+    for (const float x : {-1.f, 1.f}) wall.box({x * .56f, 1.1f, -1.68f}, {.12f, 1.1f, .17f}, stone);
+    wall.box({0, 2.28f, -1.64f}, {.72f, .14f, .2f}, stone);
+    for (const float a : {0.f, 1.5707963f, 3.1415927f}) {
+        const float x = std::cos(a), z = std::sin(a);
+        rest.box({1.5f * x, 3.75f, 1.5f * z}, {.09f + .02f * std::fabs(x), .42f, .09f + .02f * std::fabs(z)}, black);
+    }
     if (level > 0) {
-        for (const float y : {1.75f, 3.75f}) {
-            const float r = 1.36f - .0625f * y; // der Schaft wird nach oben schmaler
-            t.add(sc::ball({0, y, 0}, {r + .13f, .16f, r + .13f}), level > 1 ? brass : iron);
+        for (const float y : {2.3f, 4.85f}) {
+            const float r = 1.78f - .061f * y;
+            rest.cylinder({0, y, 0}, {0, y + .2f, 0}, r + .06f, r + .05f, 20, level > 1 ? brass : iron);
         }
         for (const float s : {-1.f, 1.f}) { // Banner links und rechts
-            t.add(sc::box({s * 1.36f, 3.3f, 0}, {.1f, 1.7f, .72f}, .03f), cloth);
-            t.add(sc::box({s * 1.41f, 3.4f, 0}, {.06f, .5f, .3f}, .03f), level > 1 ? brass : skin);
-            t.add(sc::capsule({s * 1.36f, 4.18f, -.46f}, {s * 1.36f, 4.18f, .46f}, .06f, .06f), wood);
+            rest.box({s * 1.76f, 4.3f, 0}, {.03f, 1.1f, .47f}, cloth);
+            rest.box({s * 1.8f, 4.45f, 0}, {.02f, .33f, .2f}, level > 1 ? brass : skin);
+            rest.cylinder({s * 1.76f, 5.42f, -.6f}, {s * 1.76f, 5.42f, .6f}, .06f, .06f, 5, wood);
         }
     }
     if (level > 1)
-        for (int i = 0; i < 4; ++i) {
-            const float a = i * 1.5707963f + .7853982f;
-            t.add(sc::capsule({1.75f * std::cos(a), .1f, 1.75f * std::sin(a)}, {1.15f * std::cos(a), 3.1f, 1.15f * std::sin(a)}, .3f, .17f), dark);
-            t.add(sc::ball({1.72f * std::cos(a), modelPlatform + .02f, 1.72f * std::sin(a)}, .17f), brass);
+        for (int i = 0; i < 4; ++i) { // Strebepfeiler, goldene Knäufe
+            const float a = i * 1.5707963f + .7853982f, x = std::cos(a), z = std::sin(a);
+            wall.cylinder({2.3f * x, -.1f, 2.3f * z}, {1.45f * x, 4.1f, 1.45f * z}, .42f, .2f, 6, stone * .85f);
+            Kit knob;
+            knob.add(kit::ball({2.f * x, top + .84f, 2.f * z}, .17f), brass);
+            rest.append(knob.build().mesh);
         }
-    t.cut(sc::box({0, -.5f, 0}, {5, 1, 5}), dark); // nichts unter dem Boden
-    // Umfang ist ein Vielfaches der Texturbreite, sonst hätte die Mauer hinten eine Naht.
-    auto whole = lighten(t.build(voxel)).mesh;
-    constexpr std::size_t stride = fuhgl::render::MeshData::kFloatsPerVertex;
-    for (std::size_t i = 0; i + 2 < whole.vertices.size(); i += stride)
-        for (std::size_t k = 0; k < 3; ++k) whole.vertices[i + k] *= scale;
-    return splitMasonry(whole, stone, masonryRadius);
+    return {std::move(rest.data), std::move(wall.data)};
 }
 
 enum Joint { Hips, Spine, Head, ArmL, ForeL, ArmR, ForeR, LegL, LegR };

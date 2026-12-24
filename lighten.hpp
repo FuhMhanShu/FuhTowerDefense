@@ -14,7 +14,7 @@ namespace towerdefense {
 // Einmal vor dem Posieren, nicht je Bild: So haben alle Animationsbilder dieselben Dreiecke und
 // nichts flimmert. reduceMesh behält nur vorhandene Eckpunkte, darüber finden wir ihre Gelenke wieder.
 // Nicht für Flächen, die sich erst später wellen (Fahne): Flaches wird grob.
-inline fuhgl::render::sculpt::Model lighten(const fuhgl::render::sculpt::Model& model, float tolerance = .0005f) {
+inline fuhgl::render::sculpt::Model lighten(const fuhgl::render::sculpt::Model& model, float tolerance = .0005f, bool exact = false) {
     using fuhgl::render::MeshData;
     using Vertex = std::array<float, MeshData::kFloatsPerVertex>;
     const auto vertex = [](const MeshData& mesh, std::size_t v) {
@@ -23,7 +23,7 @@ inline fuhgl::render::sculpt::Model lighten(const fuhgl::render::sculpt::Model& 
         return out;
     };
     fuhgl::render::ReduceOptions options;
-    options.tolerance = tolerance;
+    options.tolerance = exact ? tolerance : std::max(tolerance, .002f) * 1.5f; // Maserung, Fugen und Dellen kommen aus Texturen, siehe materials.hpp
     fuhgl::render::sculpt::Model result;
     result.mesh = fuhgl::render::reduceMesh(model.mesh, options);
     std::map<Vertex, std::size_t> source;

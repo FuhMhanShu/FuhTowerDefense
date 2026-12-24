@@ -1,0 +1,42 @@
+// Relief statt Dreiecke: Jede Farbe der Modelle steht für ein Material. Die Engine legt darüber im Bild „high“
+// Texturen mit Parallax und Normal Map (ModelMesh::materials). Neue Modelle nehmen am besten diese Farben;
+// Maserung, Fugen, Halme und Dellen gehören nicht ins Mesh.
+#pragma once
+
+#include <fuhgame/project/model_mesh.hpp>
+
+#include <string>
+#include <vector>
+
+namespace towerdefense {
+
+inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string& model) {
+    // Was leuchtet, fliegt oder zerplatzt, bleibt glatt.
+    for (const char* part : {"-shot", "-hit", "-blast"})
+        if (model.find(part) != std::string::npos && model != "catapult-shot") return {};
+    const auto is = [&](std::initializer_list<const char*> names) {
+        for (const char* name : names)
+            if (model.compare(0, std::string(name).size(), name) == 0) return true;
+        return false;
+    };
+    const fuhgame::project::ModelMaterial flame{{1.f, .78f, .15f}, "plain"}, gem{{.95f, .06f, .04f}, "plain"}, lime{{.96f, .91f, .78f}, "plain"};
+    if (is({"zombie", "thrower", "runner", "tank", "king", "archer"}))
+        return {{{.43f, .55f, .32f}, "skin"}, {{.26f, .33f, .18f}, "skin"}, {{.78f, .58f, .44f}, "skin"}, {{.36f, .21f, .12f}, "cloth"}, {{.13f, .16f, .23f}, "cloth"},
+                {{.50f, .40f, .24f}, "cloth"}, {{.27f, .06f, .12f}, "cloth"}, {{.36f, .10f, .13f}, "iron"}, {{.72f, .74f, .78f}, "iron"}, {{.24f, .25f, .28f}, "iron"}, gem, flame};
+    if (is({"cow", "sheep"})) return {{{.96f, .93f, .84f}, "cloth"}, {{.40f, .22f, .12f}, "cloth"}, {{.20f, .15f, .12f}, "cloth"}};
+    if (is({"chickens"})) return {};
+    if (is({"hedge", "apple-tree", "blossom-tree"}))
+        return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.96f, .78f, .84f}, "leaves"}, {{.98f, .94f, .92f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}, {{.45f, .42f, .38f}, "rock"}, {{.82f, .16f, .10f}, "plain"}};
+    std::vector<fuhgame::project::ModelMaterial> result{
+        {{.33f, .21f, .11f}, "bark"}, {{.36f, .21f, .09f}, "planks"}, {{.45f, .30f, .16f}, "planks"}, {{.66f, .45f, .27f}, "planks"}, {{.30f, .17f, .10f}, "timber"},
+        {{.72f, .54f, .32f}, "timber"}, {{.66f, .54f, .33f}, "thatch"}, {{.48f, .37f, .21f}, "thatch"}, {{.88f, .72f, .34f}, "hay"}, {{.62f, .52f, .33f}, "cloth"},
+        {{.24f, .25f, .28f}, "iron"}, {{.46f, .44f, .41f}, "rock"}, {{.64f, .61f, .56f}, "rock"}, {{.24f, .30f, .16f}, "leaves"}, {{.36f, .62f, .16f}, "leaves"},
+        {{.25f, .17f, .10f}, "soil"}, {{.44f, .15f, .09f}, "masonry"}, {{.18f, .40f, .72f}, "planks"}, {{.22f, .52f, .26f}, "planks"}, {{.62f, .07f, .06f}, "thatch"}, flame, gem, lime};
+    if (is({"build-site", "boulder", "stone-wall", "catapult-shot", "wall-site"})) result[11].material = "masonry";
+    if (is({"boulder-stone", "catapult-shot"})) result[11].material = "rock";
+    if (is({"barrel", "chest", "gate", "iron-gate"})) result[4].material = "planks";
+    if (is({"palisade", "beam", "fence"})) result[2].material = result[1].material = "bark";
+    return result;
+}
+
+} // namespace towerdefense
