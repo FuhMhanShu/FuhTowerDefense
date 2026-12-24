@@ -19,11 +19,11 @@ Zombie-Horden auf.
 
 | Phase | Was passiert |
 | --- | --- |
-| **Tag** | Im Action-RPG-Stil die Umgebung erkunden und looten, dann bauen |
+| **Tag** | Mit dem [Helden](concepts/held.md) die Umgebung und [Dungeons](concepts/dungeons.md) erkunden, kämpfen und looten, dann bauen |
 | **Dämmerung** | Warnung, Rückweg ins Dorf, letzte Vorbereitungen |
 | **Nacht** | Horden greifen an, Verteidigung mit Türmen und Fallen |
 
-- Weiter draußen gibt es bessere Beute, aber der Rückweg kostet Zeit.
+- Weiter draußen gibt es bessere Beute und stärkere Gegner, und der Rückweg kostet Zeit.
 - Die Nächte werden von Tag zu Tag härter.
 - „Nacht jetzt starten“ verhindert Leerlauf.
 
@@ -45,6 +45,7 @@ Zombie-Horden auf.
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
 | **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | Finale: Brückenverteidigung |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
+| **Syrau** | Drachenhöhle mit Tropfsteinen und Seen | [Dungeon](concepts/dungeons.md#drachenhöhle-syrau) mit Drachen |
 
 - Import via `geo_import` (Overpass API + Terrain Tiles)
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant
@@ -61,6 +62,14 @@ Zombie-Horden auf.
 ### 3. Gegner: Die Untoten
 
 Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
+
+### Der Held
+
+Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Eigene
+Skills bringen sie weiter und schneller ins Land und zu mehr Beute: [Held](concepts/held.md).
+
+**Dungeons:** Unter dem Land liegen echte und erfundene Höhlen, Grüfte und Stollen, allen voran die Drachenhöhle Syrau:
+[Dungeons](concepts/dungeons.md).
 
 ### 4. Zeitreise durch die Epochen
 
@@ -91,7 +100,7 @@ Türme mit drei Ausbauzweigen: [Türme & Skills](handbuch/tuerme.md).
 
 Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern ([Handbuch](handbuch/README.md)).
 
-Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, Ausrüstung für die Spielfigur.
+Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, bewachte Kisten, Dungeons und Ausrüstung für den Helden.
 
 ### 7. Physik & Umgebung als Waffe
 

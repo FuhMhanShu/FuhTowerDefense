@@ -20,6 +20,7 @@
 | Spielmechanik | [Gegner](concepts/gegner.md), [Türme und Skills](concepts/tuerme-skills.md), [Mauern](concepts/aufbau.md), [Fallen](concepts/physik-fallen.md), [Tag, Nacht, Wetter und Wellen](concepts/tag-nacht.md) |
 | Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md) |
 | Karten | [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md) |
+| Held und Dungeons (M5) | [Held](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Geplant | [Story](concepts/story.md), [Epochen](concepts/epochen.md) |
 
 ## Projekt
