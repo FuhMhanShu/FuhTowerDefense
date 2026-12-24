@@ -13,7 +13,7 @@ Ein neuer Build ist nicht nötig.
 | `enemies` | Leben, verlorene Leben beim Durchbruch, Gold, Skillpunkte, Stärke gegen Mauern; Extras für Werfer und König |
 | `nights` | die Gegner jeder Nacht in ihrer Reihenfolge |
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
-| `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins |
+| `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |
 | `chest` | Inhalt einer Kiste |
 
 **Nicht hier:** Startvorräte und Leben stehen in `game.json`, Tempo und Größe der Gegner in `prefabs/enemies/`.

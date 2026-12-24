@@ -1,4 +1,4 @@
-// M4: Rollstein auf seiner Rampe, Pulverfass und Explosion aus fuhgl::render::sculpt.
+// M4: Rollstein auf seiner Rampe, Pulverfass, Explosion und Balkenfalle aus fuhgl::render::sculpt.
 #pragma once
 
 #include "weapons.hpp"
@@ -72,6 +72,57 @@ inline fuhgl::render::MeshData barrelArmed() {
     m.add(sc::capsule({.1f, 1.15f, 0}, {.2f, 1.42f, .05f}, .03f, .02f), rope); // Lunte
     m.add(sc::ball({.2f, 1.45f, .05f}, .05f), fire);
     return lighten(m.build(.04f), .002f).mesh;
+}
+
+/// Pfosten der Balkenfalle mit Streben; der Balken dreht sich in Höhe `beamHub` darum.
+inline void beamStand(sc::Sculpt& m) {
+    m.add(sc::capsule({0, -.4f, 0}, {0, beamHub + .75f, 0}, .19f, .15f), wood);
+    for (int i = 0; i < 4; ++i) {
+        const float a = 1.5708f * float(i) + .785f, c = std::cos(a), s = std::sin(a);
+        m.add(sc::capsule({.85f * c, -.1f, .85f * s}, {.12f * c, beamHub - .4f, .12f * s}, .09f, .08f), beam);
+        m.add(sc::capsule({.85f * c, .04f, .85f * s}, {-.85f * c, .04f, -.85f * s}, .08f, .08f), beam);
+    }
+    m.add(sc::ball({0, beamHub + .78f, 0}, {.21f, .1f, .21f}), hoop);
+    m.add(sc::ball({0, beamHub - .28f, 0}, {.26f, .07f, .26f}), hoop); // Lager
+}
+/// Der Balken selbst, um seine Nabe: nach -Z der Schlagarm mit Eisen und Dornen, hinten das Gegengewicht.
+inline void beamArm(sc::Sculpt& m, float length, float y) {
+    m.add(sc::capsule({0, y, 1.f}, {0, y, -length + .2f}, .17f, .2f), stave);
+    m.add(sc::box({0, y, 1.05f}, {.62f, .56f, .5f}, .08f), rock);
+    m.add(sc::ball({0, y, 0}, {.3f, .24f, .3f}), hoop);
+    for (int i = 0; i < 4; ++i) m.add(sc::ball({0, y, -length + .25f + .72f * float(i)}, {.25f, .25f, .07f}), hoop);
+    for (int i = 0; i < 6; ++i) { // Dornen auf beiden Seiten
+        const float z = -length + .55f + .36f * float(i);
+        for (const float s : {-1.f, 1.f}) m.add(sc::capsule({.1f * s, y, z}, {.46f * s, y + .03f * vary(i, 1.9f), z}, .06f, .012f), chalk);
+    }
+    m.add(sc::capsule({0, y - .1f, -length + .1f}, {0, y + .1f, -length + .1f}, .2f, .2f), hoop);
+}
+inline fuhgl::render::MeshData beamSite(float length) { // Baustelle: Balken liegt neben dem Loch
+    sc::Sculpt m;
+    for (int i = 0; i < 10; ++i) {
+        const float a = .6283f * float(i);
+        m.add(sc::ball({.55f * std::cos(a), .03f, .55f * std::sin(a)}, {.13f, .08f + .02f * vary(i, 1.7f), .13f}), i % 3 ? dust : rock);
+    }
+    m.add(sc::capsule({.9f, .14f, .8f}, {.75f, .14f, .8f - .7f * length}, .15f, .15f), stave);
+    m.add(sc::capsule({-.8f, .1f, .7f}, {-.95f, .1f, -1.2f}, .1f, .1f), wood);
+    return lighten(m.build(.05f), .002f).mesh;
+}
+inline fuhgl::render::MeshData beamPost() {
+    sc::Sculpt m;
+    beamStand(m);
+    return lighten(m.build(.045f), .002f).mesh;
+}
+inline fuhgl::render::MeshData beamArmed(float length) {
+    sc::Sculpt m;
+    beamStand(m);
+    beamArm(m, length, beamHub);
+    m.add(sc::capsule({0, beamHub + .7f, 0}, {0, beamHub + .15f, -.75f * length}, .03f, .03f), rope); // Spannseil
+    return lighten(m.build(.045f), .0015f).mesh;
+}
+inline fuhgl::render::MeshData beamLog(float length) {
+    sc::Sculpt m;
+    beamArm(m, length, 0.f);
+    return lighten(m.build(.045f), .0015f).mesh;
 }
 
 /// Feuerball, dann Rauch; Splitter fliegen. `size` ist der Umkreis in Metern.

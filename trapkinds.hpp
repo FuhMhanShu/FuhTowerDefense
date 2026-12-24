@@ -14,12 +14,16 @@ struct TrapKind {
     const char* name;
     int places;
     Materials cost{};
-    float damage = 0.f, radius = 1.f; ///< Stein: Radius der Kugel; Fass: Umkreis der Explosion
+    float damage = 0.f, radius = 1.f; ///< Stein: Radius der Kugel; Fass: Umkreis der Explosion; Balken: Länge
 };
 
-inline std::array<TrapKind, 2> trapKinds{{{"boulder", "Rollstein", 2}, {"barrel", "Pulverfass", 4}}}; // Zahlen: balance.json
+inline std::array<TrapKind, 3> trapKinds{{{"boulder", "Rollstein", 2}, {"barrel", "Pulverfass", 4}, {"beam", "Balkenfalle", 2}}}; // Zahlen: balance.json
 inline float fuseSeconds = 0.f;  // so lange zischt ein Fass, das von etwas anderem gezündet wird
 inline float boulderSpeed = 0.f; // Meter je Sekunde beim Loslassen
+inline float beamSpeed = 0.f;    // Radiant je Sekunde
+inline float beamTurns = 0.f;    // Umdrehungen je Auslösung
+inline float beamReload = 0.f;   // Sekunden bis zur nächsten Auslösung in derselben Nacht
+constexpr float beamHub = 1.15f; // Höhe des Balkens über dem Boden
 
 inline const TrapKind* trapKind(const std::string& id) {
     for (const auto& kind : trapKinds)

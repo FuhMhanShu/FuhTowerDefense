@@ -1,5 +1,6 @@
 // M4: Physik-Fallen. Am Tag bauen, jederzeit mit einem Klick auslösen: Der Stein rollt über die echte
-// Kollision durch die Straße, Fässer zünden sich gegenseitig. Jede Falle wirkt einmal.
+// Kollision durch die Straße, Fässer zünden sich gegenseitig, der Balken
+// fegt im Kreis. Stein und Fass wirken einmal, der Balken eine ganze Nacht lang mit Pausen zum Aufziehen.
 #pragma once
 
 #include "daycycle.hpp"
@@ -10,6 +11,8 @@
 #include <fuhgame/runtime/spawn.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
 
+#include <cmath>
+#include <iterator>
 #include <map>
 #include <set>
 #include <string>
@@ -20,6 +23,8 @@ namespace towerdefense {
 struct Traps {
     std::set<std::string> armed;
     std::map<std::string, float> fuses; // gezündete Fässer, Sekunden bis zum Knall
+    std::map<std::string, float> winding; // ausgelöste Balken, Sekunden bis zur nächsten Runde
+    std::set<std::string> worn;           // Balken, die schon geschlagen haben: am Morgen verbraucht
     std::string selected, pending, message;
     int fired = 0;
 };
@@ -60,6 +65,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     traps.message.clear();
                     if (!kind) continue;
                     if (traps.fuses.count(id)) continue;
+                    if (traps.winding.count(id)) continue; // wird noch aufgezogen, steht in der Anzeige
                     if (traps.armed.count(id)) { // nachts sofort, am Tag erst beim zweiten Klick
                         if (!day || again) release.push_back(id);
                         else traps.message = "scharf, nochmal klicken löst aus";
@@ -81,6 +87,23 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     traps.message = "ausgelöst";
                     if (std::string(trapKind(id)->id) == "barrel") { traps.fuses[id] = 0.f; continue; }
                     const auto& kind = *trapKind(id);
+                    if (std::string(kind.id) == "beam") {
+                        runtime::Swing beam;
+                        beam.at = id;
+                        beam.offset = {0.f, beamHub, 0.f};
+                        beam.length = kind.radius;
+                        beam.speed = beamSpeed;
+                        beam.turns = beamTurns;
+                        beam.brake = .12f; // jeder Treffer kostet Schwung
+                        beam.damage = kind.damage;
+                        beam.model = "beam-log";
+                        beam.impact = "archer-hit";
+                        registry.emplace<runtime::Swing>(registry.create(), std::move(beam));
+                        traps.winding[id] = beamReload;
+                        traps.worn.insert(id);
+                        ++traps.fired;
+                        continue; // bleibt scharf
+                    }
                     runtime::Body stone;
                     stone.at = id;
                     stone.offset = {0.f, kind.radius + .55f, 0.f}; // liegt oben auf der Rampe
@@ -107,6 +130,22 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     fuse = traps.fuses.erase(fuse);
                 }
                 registry.each<runtime::Body>([&](entity::Entity entity, runtime::Body& body) { if (body.done) spent.push_back(entity); });
+                std::set<std::string> turning; // Pfosten ohne Balken zeigen, solange er kreist
+                registry.each<runtime::Swing>([&](entity::Entity entity, runtime::Swing& swing) {
+                    if (swing.done) spent.push_back(entity);
+                    else turning.insert(swing.at);
+                });
+                for (auto beam = traps.winding.begin(); beam != traps.winding.end();) {
+                    beam->second -= float(step.seconds);
+                    beam = beam->second <= 0.f ? traps.winding.erase(beam) : std::next(beam);
+                }
+                for (auto id = traps.worn.begin(); day && id != traps.worn.end();) {
+                    if (turning.count(*id)) { ++id; continue; } // erst ausschwingen lassen
+                    if (*id == traps.selected) traps.message.clear();
+                    traps.winding.erase(*id);
+                    traps.armed.erase(*id);
+                    id = traps.worn.erase(id);
+                }
                 for (const auto entity : spent) registry.destroy(entity);
                 std::set<std::string> watched;
                 registry.each<runtime::Sensor>([&](entity::Entity, runtime::Sensor& sensor) { watched.insert(sensor.at); });
@@ -114,7 +153,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     if (std::string(trapKind(id)->id) == "barrel" && !watched.count(id))
                         registry.emplace<runtime::Sensor>(registry.create(), runtime::Sensor{id, .6f});
                 registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
-                    if (const auto* kind = trapKind(prop.at)) prop.model = std::string(kind->id) + (traps.armed.count(prop.at) ? "-armed" : "-site");
+                    if (const auto* kind = trapKind(prop.at)) prop.model = std::string(kind->id) + (turning.count(prop.at) ? "-post" : traps.armed.count(prop.at) ? "-armed" : "-site");
                 });
                 *registry.get<Traps>(state) = std::move(traps);
             }};
@@ -125,6 +164,8 @@ inline std::string trapText(const fuhgame::entity::Registry& registry) {
     Traps traps;
     registry.each<Traps>([&](fuhgame::entity::Entity, const Traps& value) { traps = value; });
     if (traps.selected.empty()) return {};
+    if (const auto beam = traps.winding.find(traps.selected); beam != traps.winding.end())
+        traps.message = "wird aufgezogen, noch " + std::to_string(int(std::ceil(beam->second))) + " s";
     return trapName(traps.selected) + ": " + (traps.message.empty() ? "leer" : traps.message) + ", Fallen scharf: " + std::to_string(traps.armed.size());
 }
 

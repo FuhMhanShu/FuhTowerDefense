@@ -186,9 +186,12 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     for (std::size_t i = 1; i < gateStages.size(); ++i) stage(gateStages[i], true);
     stage(ditchStages[1], false);
 
-    const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "boulder", "barrel"});
+    const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "boulder", "barrel", "beam"});
     in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);
     in.number(traps, "traps", "boulderSpeed", boulderSpeed, 1, 40);
+    in.number(traps, "traps", "beamSpeed", beamSpeed, 1, 20);
+    in.number(traps, "traps", "beamTurns", beamTurns, .25, 10);
+    in.number(traps, "traps", "beamReload", beamReload, 1, 120);
     for (auto& kind : trapKinds) {
         const std::string path = std::string("traps.") + kind.id;
         const auto& json = in.object(traps, "traps", kind.id, {"wood", "stone", "iron", "damage", "radius"});

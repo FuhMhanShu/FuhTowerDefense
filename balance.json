@@ -107,8 +107,12 @@
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,
+    "beamSpeed": 6,
+    "beamTurns": 3,
+    "beamReload": 8,
     "boulder": {"wood": 4, "stone": 8, "iron": 0, "damage": 20, "radius": 1.1},
-    "barrel": {"wood": 3, "stone": 0, "iron": 1, "damage": 12, "radius": 4.5}
+    "barrel": {"wood": 3, "stone": 0, "iron": 1, "damage": 12, "radius": 4.5},
+    "beam": {"wood": 8, "stone": 0, "iron": 2, "damage": 6, "radius": 3.8}
   },
   "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1}
 }

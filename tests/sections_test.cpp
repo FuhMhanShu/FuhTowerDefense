@@ -43,12 +43,14 @@ int main() {
     Materials all;
     for (const auto& id : trapIds()) {
         const auto* kind = trapKind(id);
-        check(kind && kind->damage >= zombieType.health && !isSection(id), "Falle mit genug Schaden");
+        const float hits = kind && std::string(kind->id) == "beam" ? beamTurns : 1.f; // der Balken trifft je Umdrehung
+        check(kind && hits * kind->damage >= zombieType.health && !isSection(id), "Falle mit genug Schaden");
         if (!kind) continue;
         all.wood += kind->cost.wood; all.stone += kind->cost.stone; all.iron += kind->cost.iron;
     }
-    check(trapIds().size() == 6 && !trapKind("wall-1") && !trapKind("chest-1"), "sechs Fallenplätze");
+    check(trapIds().size() == 8 && !trapKind("wall-1") && !trapKind("chest-1"), "acht Fallenplätze");
     check(all.stone > chests * chestMaterials.stone || all.iron > chests * chestMaterials.iron, "nicht alle Fallen an Tag 1");
+    check(beamReload > beamTurns * 6.2831853f / beamSpeed + 2.f, "der Balken steht, bevor er wieder bereit ist");
     check(trapKinds[1].radius + .6f > 4.6f, "ein Fass zündet das nächste");
     if (failures == 0) std::cout << "Bauabschnitte: ok\n";
     return failures == 0 ? 0 : 1;
