@@ -1,0 +1,55 @@
+// M4: Skillbaum, drei Zweige mit je drei Stufen für alle Türme. Ohne Engine, geprüft in tests/towers_test.cpp.
+#pragma once
+
+#include "towers.hpp"
+
+#include <array>
+#include <string>
+
+namespace towerdefense {
+
+constexpr int skillLevels = 3;
+enum SkillBranch { DamageSkill, RangeSkill, SpecialSkill, skillBranches };
+
+using Skills = std::array<int, skillBranches>; // gelernte Stufen, 0 bis 3
+
+constexpr std::array<const char*, skillBranches> skillNames{"Schaden", "Reichweite", "Spezial"};
+constexpr std::array<int, skillLevels> skillCost{1, 1, 2}; // Skillpunkte je Stufe
+constexpr int nightPoints = 1; // je überstandener Nacht; Gegner: EnemyType::points
+
+// Anteil je Stufe; Stufe 0 ist ungelernt.
+constexpr std::array<float, skillLevels + 1> damageBonus{0.f, .15f, .30f, .50f}, rangeBonus{0.f, .08f, .16f, .25f},
+    reloadBonus{0.f, .08f, .16f, .25f}, // Spezial der Armbrust: lädt schneller
+    splashBonus{0.f, .12f, .24f, .40f}, // Spezial des Katapults: größerer Einschlag
+    slowBonus{0.f, .05f, .10f, .15f};   // Spezial des Frostturms: bremst stärker (Punkte, nicht Anteil)
+
+/// Werte einer Turmstufe mit den gelernten Skills.
+constexpr TowerLevel withSkills(int type, TowerLevel level, const Skills& skills) {
+    level.damage *= 1.f + damageBonus[std::size_t(skills[DamageSkill])];
+    level.range *= 1.f + rangeBonus[std::size_t(skills[RangeSkill])];
+    const auto special = std::size_t(skills[SpecialSkill]);
+    if (type == 0) level.interval *= 1.f - reloadBonus[special];
+    if (type == 1) level.splash *= 1.f + splashBonus[special];
+    if (type == 2) level.slow += slowBonus[special];
+    return level;
+}
+
+inline std::string percent(float share) { return std::to_string(int(share * 100.f + .5f)) + " %"; }
+
+/// Was eine Stufe insgesamt bringt, für die Anzeige.
+inline std::string skillEffect(int branch, int level) {
+    const auto at = std::size_t(level);
+    if (branch == DamageSkill) return "+" + percent(damageBonus[at]) + " Schaden";
+    if (branch == RangeSkill) return "+" + percent(rangeBonus[at]) + " Reichweite";
+    return "Ladezeit -" + percent(reloadBonus[at]) + ", Umkreis +" + percent(splashBonus[at]) + ", Bremse +" + percent(slowBonus[at]);
+}
+
+/// Anzeige des geöffneten Zweigs; die Engine erlaubt höchstens 120 Byte je Zeile.
+inline std::string skillLine(const Skills& learned, int branch, const std::string& message) {
+    const int level = learned[std::size_t(branch)];
+    const std::string head = message + skillNames[std::size_t(branch)] + " " + std::to_string(level) + "/" + std::to_string(skillLevels);
+    if (level >= skillLevels) return head + ": " + skillEffect(branch, level) + ", K: weiter";
+    return head + ", L lernt: " + skillEffect(branch, level + 1) + " (" + std::to_string(skillCost[std::size_t(level)]) + " P), K: weiter";
+}
+
+} // namespace towerdefense

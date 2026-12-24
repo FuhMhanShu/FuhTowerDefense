@@ -3,6 +3,7 @@
 #include "daycycle.hpp"
 #include "loot.hpp"
 #include "models.hpp"
+#include "skills.hpp"
 #include "slots.hpp"
 #include "traps.hpp"
 #include "walls.hpp"
@@ -26,14 +27,16 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(towerdefense::wallSystem()); // ebenso
     module.systems.push_back(towerdefense::trapSystem()); // ebenso
+    module.systems.push_back(towerdefense::skillSystem()); // ebenso
     module.systems.push_back(towerdefense::slotSystem());
     module.models = towerdefense::gameModels;
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
         for (auto& line : towerdefense::selectionText(registry)) lines.push_back(std::move(line));
-        const auto trap = towerdefense::trapText(registry); // teilt sich die Zeile mit den Mauern
-        lines.push_back(trap.empty() ? towerdefense::wallText(registry) : trap);
+        // Skillbaum, gewählte Falle und Mauern teilen sich eine Zeile.
+        const auto skill = towerdefense::skillText(registry), trap = towerdefense::trapText(registry);
+        lines.push_back(!skill.empty() ? skill : !trap.empty() ? trap : towerdefense::wallText(registry));
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
         return lines;

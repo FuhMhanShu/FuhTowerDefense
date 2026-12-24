@@ -84,7 +84,7 @@ Konzept: [Aufbau](concepts/aufbau.md).
 - Gegner: Runner ✅, Tank ✅, Werfer ✅, Boss (König) ✅ ([Gegner](concepts/gegner.md))
 - Türme: Katapult ✅, Frost ✅, Ausbaustufen ✅, Magie ([Türme](concepts/tuerme-skills.md))
 - [Physik-Fallen](concepts/physik-fallen.md): Rollstein ✅, Pulverfass ✅, Balken-Falle
-- Skillbaum
+- [Skillbaum](concepts/tuerme-skills.md#skillbaum) ✅
 - Balancing-Werte in Datendateien, automatischer Test spielt Nächte headless durch
 
 **Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level.

@@ -43,6 +43,14 @@
       "label": "Leben"
     },
     {
+      "id": "skillpoints",
+      "initial": 0,
+      "min": 0,
+      "max": 99,
+      "hud": true,
+      "label": "Skillpunkte"
+    },
+    {
       "id": "wave",
       "initial": 0,
       "min": 0,

@@ -14,14 +14,15 @@ struct EnemyType {
     float arriveDistance; ///< so weit vor der Basis schlägt er zu (Meter)
     float strength;       ///< Schaden je Sekunde an Mauern
     float throwRange = 0.f, throwDamage = 0.f, throwInterval = 0.f; ///< wirft auf Türme (Meter, Schaden, Sekunden)
+    int points = 0;       ///< Skillpunkte fürs Besiegen
 };
 
 constexpr EnemyType zombieType{"zombie", 6.f, 1, 10.0, 2.9f, 1.f};
 constexpr EnemyType runnerType{"runner", 3.f, 1, 8.0, 2.9f, .7f};  // schnell, wenig Leben
-constexpr EnemyType tankType{"tank", 24.f, 3, 30.0, 3.2f, 8.f};    // langsam, viel Leben
+constexpr EnemyType tankType{"tank", 24.f, 3, 30.0, 3.2f, 8.f, 0.f, 0.f, 0.f, 1};    // langsam, viel Leben
 
-constexpr EnemyType throwerType{"thrower", 8.f, 1, 15.0, 2.9f, .7f, 13.f, 5.f, 2.4f}; // bleibt stehen und bewirft Türme
-constexpr EnemyType kingType{"king", 90.f, 10, 150.0, 3.8f, 20.f}; // Boss, kommt als Letzter
+constexpr EnemyType throwerType{"thrower", 8.f, 1, 15.0, 2.9f, .7f, 13.f, 5.f, 2.4f, 1}; // bleibt stehen und bewirft Türme
+constexpr EnemyType kingType{"king", 90.f, 10, 150.0, 3.8f, 20.f, 0.f, 0.f, 0.f, 2}; // Boss, kommt als Letzter
 
 // Der König ruft bei zwei und bei einem Drittel seines Lebens Zombies; danach wird er schnell und stark.
 constexpr int kingHelpers = 3;
