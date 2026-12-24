@@ -40,6 +40,7 @@ Zombie-Horden auf.
 | Ort | Besonderheit | Level-Idee |
 | --- | --- | --- |
 | **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | Tutorial-Level: Mittelalter |
+| **Weida** | Osterburg, Stammsitz der Vögte | [Burg-Level](concepts/osterburg.md): Mittelalter, spielbar |
 | **Reichenbach** | Oberes Vogtland, Talsperre in der Nähe | Staudamm-Level |
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
 | **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | Finale: Brückenverteidigung |

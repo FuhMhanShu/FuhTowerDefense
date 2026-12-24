@@ -3,6 +3,7 @@
 
 #include "barriers.hpp"
 #include "horde.hpp"
+#include "osterburg.hpp"
 #include "props.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
@@ -24,6 +25,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
     const auto keep = tower::mesh(), keep2 = tower::mesh(1, .07f), keep3 = tower::mesh(2, .08f);
     const auto castle = props::baseParts();
+    const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
+    const auto oldPalace = osterburg::oldPalace(), newPalace = osterburg::newPalace();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
@@ -75,7 +78,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"ditch", {barriers::ditch()}, 0.f},
             Model{"fence-damaged", {barriers::fence(true)}, 0.f},
             Model{"palisade-damaged", {barriers::palisade(true)}, 0.f},
-            Model{"stone-wall-damaged", {ruin.rest}, 0.f, ruin.surface, "stone"}};
+            Model{"stone-wall-damaged", {ruin.rest}, 0.f, ruin.surface, "stone"},
+            Model{"castle-keep", {bergfried.rest}, 0.f, bergfried.surface, "stone"},
+            Model{"castle-wall", {ring.rest}, 0.f, ring.surface, "stone"},
+            Model{"castle-tower", {turret.rest}, 0.f, turret.surface, "stone"},
+            Model{"castle-old-palace", {oldPalace.rest}, 0.f, oldPalace.surface, "plaster"},
+            Model{"castle-new-palace", {newPalace.rest}, 0.f, newPalace.surface, "plaster"}};
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).
@@ -91,7 +99,7 @@ inline fuhgame::project::NativeSystem decoSystem() {
                     registry.get<runtime::Prop>(entity)->frame = std::size_t(loop.time * loop.rate) % std::size_t(loop.frames);
                 });
                 if (found) return;
-                const auto add = [&](const char* at, const char* model, int frames, double rate, double start, float light = 0.f) {
+                const auto add = [&](const std::string& at, const char* model, int frames, double rate, double start, float light = 0.f) {
                     const auto entity = registry.create();
                     registry.emplace<Loop>(entity, Loop{start, frames, rate});
                     registry.emplace<runtime::Prop>(entity, runtime::Prop{at, model});
@@ -104,7 +112,14 @@ inline fuhgame::project::NativeSystem decoSystem() {
                         registry.emplace<runtime::Lamp>(entity, lamp);
                     }
                 };
-                add("base", "base", props::flagSteps, 10.0, 0.0, 16.f); // Feuerschein der Burg
+                // Jedes Level hat nur einen Teil dieser Orte; was fehlt, lässt die Engine weg.
+                add("burg", "base", props::flagSteps, 10.0, 0.0, 16.f); // Adorf: kleine Burg mit Feuerschein
+                add("bergfried", "castle-keep", 1, 0.0, 0.0);           // Osterburg
+                add("altes-schloss", "castle-old-palace", 1, 0.0, 0.0);
+                add("neues-schloss", "castle-new-palace", 1, 0.0, 0.0);
+                for (int i = 1; i <= osterburg::wallPieces; ++i) add("ringmauer-" + std::to_string(i), "castle-wall", 1, 0.0, 0.0);
+                for (int i = 1; i <= osterburg::wallTowers; ++i) add("mauerturm-" + std::to_string(i), "castle-tower", 1, 0.0, 0.0);
+                for (const char* at : {"fackel-1", "fackel-2"}) add(at, "lantern", props::lanternSteps, 8.0, 0.0, 14.f);
                 int n = 0; // versetzt, damit die Laternen nicht im Takt flackern
                 for (const char* at : {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4"})
                     add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n, 12.f);

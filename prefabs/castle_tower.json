@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "id": "castle_tower",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              3.2,
+              8,
+              3.2
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "corner",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "rotation-degrees": [
+              0,
+              45,
+              0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              3.2,
+              8,
+              3.2
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    }
+  ]
+}

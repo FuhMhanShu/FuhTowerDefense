@@ -23,7 +23,7 @@ jobs:
 
   engine-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -155,6 +155,15 @@ jobs:
           run --pick $M,$K | tee mana.log
           grep -q "Native HUD: Türme: 1, Mana 100/100" mana.log
           for log in won tactic walls magic; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Zweites Level Osterburg: ohne Türme brechen acht durch, der Rollstein trifft auf der Auffahrt, eine Taktik gewinnt.
+          run --level osterburg --pick key:n --ticks 7000 | tee weida.log
+          grep -q "Spawned 8, removed 8" weida.log
+          grep -q "Variable game.lives = 12" weida.log
+          run --level osterburg --pick chest-1,chest-2,boulder-1,boulder-1,key:n,wait:1400,boulder-1,wait:420 | tee weidastone.log
+          grep -Eq "Native HUD: Besiegt: [2-9]" weidastone.log
+          run --level osterburg --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
+          grep -q "outcome won" weidawon.log
+          for log in weida weidawon; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Skillbaum: Die erste Nacht gibt genau einen Punkt.
           run --pick $S,key:n,wait:7000,key:k,key:l | tee skill.log
           grep -q "Native HUD: Gelernt. Schaden 1/3" skill.log

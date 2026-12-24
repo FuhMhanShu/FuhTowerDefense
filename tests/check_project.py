@@ -14,14 +14,17 @@ for i, p in assets.items():
     if p.startswith("prefabs/"):
         assert load(p)["id"] == i, f"Prefab-ID passt nicht: {p}"
 
-level = load(project["startLevel"])
-half = level["world"]["worldSize"] / 2  # Welt ist um den Ursprung zentriert
-ids = [o["id"] for o in level["authored"]]
-assert len(ids) == len(set(ids)), "Objekt-IDs doppelt"
-for o in level["authored"]:
-    assert o["prefabAsset"] in assets, f"{o['id']}: unbekanntes Prefab"
-    x, _, z = o["transform"]["translation"]
-    assert abs(x) <= 0.9 * half and abs(z) <= 0.9 * half, f"{o['id']}: außerhalb der Welt"
+levels = {}
+for path in [project["startLevel"], *project["levels"]]:
+    level = load(path)
+    half = level["world"]["worldSize"] / 2  # Welt ist um den Ursprung zentriert
+    ids = [o["id"] for o in level["authored"]]
+    assert len(ids) == len(set(ids)), f"{path}: Objekt-IDs doppelt"
+    for o in level["authored"]:
+        assert o["prefabAsset"] in assets, f"{path}: {o['id']}: unbekanntes Prefab"
+        x, _, z = o["transform"]["translation"]
+        assert abs(x) <= 0.9 * half and abs(z) <= 0.9 * half, f"{path}: {o['id']}: außerhalb der Welt"
+    levels[path] = (level, ids)
 
 assert "native.tower-defense" in project["modules"], "Spielmodul fehlt"
 
@@ -42,21 +45,31 @@ balance = load("balance.json")
 for i in balance["enemies"]:
     assert i in assets, f"Prefab zu {i} aus balance.json fehlt"
 
-# Was M1 braucht
-for i in ["spawn", "zombie-spawn", "base", "waypoint-1", "chest-1", "chest-2", "chest-3"] + [f"wall-{n}" for n in range(1, 11)] + ["boulder-1", "boulder-2"] + [f"barrel-{n}" for n in range(1, 5)] + [f"tower-slot-{n}" for n in range(1, 6)] + [f"ditch-{n}" for n in range(1, 11) if n % 5 != 3]:
-    assert i in ids, f"{i} fehlt im Level"
+# Orte, die das Spielmodul in jedem Level sucht
+needed = (["spawn", "zombie-spawn", "base", "kamera", "boulder-1", "boulder-2"] + [f"waypoint-{n}" for n in range(1, 5)] +
+          [f"chest-{n}" for n in range(1, 4)] + [f"wall-{n}" for n in range(1, 11)] + [f"barrel-{n}" for n in range(1, 5)] +
+          [f"tower-slot-{n}" for n in range(1, 6)] + [f"ditch-{n}" for n in range(1, 11) if n % 5 != 3])
+for path, (level, ids) in levels.items():
+    for i in needed:
+        assert i in ids, f"{path}: {i} fehlt"
+    ends = {a["do"] for r in level["logic"]["rules"] for a in r["then"]}
+    assert {"win", "lose"} <= ends, f"{path}: Regeln für Sieg und Niederlage fehlen"
 variables = {v["id"] for v in load(project["game"])["variables"]}
 assert {"gold", "skillpoints", "lives", "wave", "day", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
 # Geodaten brauchen Quellenangaben, auch im Spiel
 credits = (root / "CREDITS.md").read_text(encoding="utf-8")
-messages = " ".join(a.get("text", "") for r in level["logic"]["rules"] for a in r["then"])
-heightmap = assets[level["world"]["heightmapAsset"]]
-assert load(Path(heightmap).with_suffix(".json"))["attribution"], "Quellenangabe der Höhenkarte fehlt"
 for path in assets.values():
     if path.startswith("assets/geo/"):
         assert path in credits, f"{path} fehlt in CREDITS.md"
-assert "Höhendaten:" in messages, "Quelle der Höhendaten fehlt im Level"
-if level["world"]["featuresAsset"]:
-    assert "OpenStreetMap" in messages, "OSM-Quellenangabe fehlt im Level"
+for path, (level, ids) in levels.items():
+    messages = " ".join(a.get("text", "") for r in level["logic"]["rules"] for a in r["then"])
+    source = load(Path(assets[level["world"]["heightmapAsset"]]).with_suffix(".json"))
+    assert source["attribution"], f"{path}: Quellenangabe der Höhenkarte fehlt"
+    if source["source"] == "handmade":  # eigenes Gelände: ehrlich sagen, dass es keine Vermessung ist
+        assert "frei nachgebaut" in messages, f"{path}: Hinweis auf das nachgebaute Gelände fehlt"
+        continue
+    assert "Höhendaten:" in messages, f"{path}: Quelle der Höhendaten fehlt im Level"
+    if level["world"]["featuresAsset"]:
+        assert "OpenStreetMap" in messages, f"{path}: OSM-Quellenangabe fehlt im Level"
 
-print(f"OK: {len(assets)} Assets, {len(ids)} Objekte")
+print(f"OK: {len(assets)} Assets, {len(levels)} Level, {sum(len(ids) for _, ids in levels.values())} Objekte")

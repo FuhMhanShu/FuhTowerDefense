@@ -14,6 +14,13 @@ Die Hölle kann in großen Abständen durch ein besonderes Ereignis untote Horde
 
 Später können neben den Untoten auch Dämonen auftreten.
 
+## Osterburg in Weida
+
+> Vorschlag, noch nicht entschieden. Das [Level](osterburg.md) ist spielbar, aber noch nicht mit der Kampagne verbunden.
+
+Zweites Kapitel von Akt II, nach Adorf: Die Osterburg ist der Stammsitz der Vögte von Weida, nach denen das Vogtland heißt.
+Die Überlebenden aus Adorf suchen dort Schutz, die Horde folgt ihnen. Wer die Burg hält, bekommt ein Teil der geweihten Glocke.
+
 ## Superwaffen
 
 Jede Epoche hat ein langfristiges Ziel: Aus gelooteten Teilen entsteht eine Superwaffe,

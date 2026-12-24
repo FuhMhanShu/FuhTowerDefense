@@ -77,51 +77,5 @@
   ],
   "timers": [],
   "items": [],
-  "rules": [
-    {
-      "id": "game-over",
-      "when": {
-        "event": "variable",
-        "source": "game.lives"
-      },
-      "if": [
-        {
-          "variable": "game.lives",
-          "compare": "<=",
-          "value": 0
-        }
-      ],
-      "then": [
-        {
-          "do": "lose",
-          "text": "Adorf ist gefallen! Die Zombies haben gewonnen."
-        }
-      ]
-    },
-    {
-      "id": "win",
-      "when": {
-        "event": "variable",
-        "source": "game.nights"
-      },
-      "if": [
-        {
-          "variable": "game.nights",
-          "compare": ">=",
-          "value": 3
-        },
-        {
-          "variable": "game.lives",
-          "compare": ">",
-          "value": 0
-        }
-      ],
-      "then": [
-        {
-          "do": "win",
-          "text": "Drei Nächte überstanden. Adorf ist gerettet!"
-        }
-      ]
-    }
-  ]
+  "rules": []
 }
