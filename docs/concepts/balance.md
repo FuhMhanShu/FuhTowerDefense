@@ -1,0 +1,38 @@
+# Spielwerte in `balance.json`
+
+> Status: **im Spiel**.
+
+Kosten, Schaden, Leben, Wellen und Skills stehen in `balance.json` im Projektordner. Datei ändern, Spiel neu starten, fertig.
+Ein neuer Build ist nicht nötig.
+
+| Abschnitt | Inhalt |
+| --- | --- |
+| `time` | Länge von Tag und Dämmerung, Abstand zwischen zwei Gegnern (Sekunden) |
+| `towers` | je Turm und Stufe Kosten, Schaden, Abstand der Schüsse, Reichweite, Umkreis, Bremse; `health`: Leben je Stufe |
+| `skills` | Preis je Stufe, Punkte je Nacht, Bonus je Zweig (0.2 = 20 %) |
+| `enemies` | Leben, verlorene Leben beim Durchbruch, Gold, Skillpunkte, Stärke gegen Mauern; Extras für Werfer und König |
+| `nights` | die Gegner jeder Nacht in ihrer Reihenfolge |
+| `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
+| `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins |
+| `chest` | Inhalt einer Kiste |
+
+**Nicht hier:** Startvorräte und Leben stehen in `game.json`, Tempo und Größe der Gegner in `prefabs/enemies/`.
+
+**Fehler:** Das Spiel prüft die Datei beim Start. Fehlt ein Wert oder ist einer falsch geschrieben oder unsinnig, startet es
+nicht und nennt die Stelle, zum Beispiel:
+
+```text
+Spielwerte ungültig: ./balance.json: towers.archer.levels[1].damage: -1 liegt nicht zwischen 0 und 100000
+```
+
+**Balance prüfen:** Im Projektordner
+
+```sh
+cmake --build build --target towers_test sections_test
+build/towers_test && build/sections_test
+```
+
+Die Tests lesen dieselbe Datei und prüfen die Spielidee: Jede Stufe ist besser als die davor, jeder Turm behält seine Rolle, die
+Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI drei Taktiken bis zum Sieg durch.
+
+**Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.

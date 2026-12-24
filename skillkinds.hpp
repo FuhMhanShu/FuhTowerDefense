@@ -1,4 +1,4 @@
-// M4: Skillbaum, drei Zweige mit je drei Stufen für alle Türme. Ohne Engine, geprüft in tests/towers_test.cpp.
+// M4: Skillbaum, drei Zweige mit je drei Stufen für alle Türme. Geprüft in tests/towers_test.cpp.
 #pragma once
 
 #include "towers.hpp"
@@ -14,17 +14,18 @@ enum SkillBranch { DamageSkill, RangeSkill, SpecialSkill, skillBranches };
 using Skills = std::array<int, skillBranches>; // gelernte Stufen, 0 bis 3
 
 constexpr std::array<const char*, skillBranches> skillNames{"Schaden", "Reichweite", "Spezial"};
-constexpr std::array<int, skillLevels> skillCost{1, 1, 2}; // Skillpunkte je Stufe
-constexpr int nightPoints = 1; // je überstandener Nacht; Gegner: EnemyType::points
+inline std::array<int, skillLevels> skillCost{}; // Skillpunkte je Stufe
+inline int nightPoints = 0; // je überstandener Nacht; Gegner: EnemyType::points
 
-// Anteil je Stufe; Stufe 0 ist ungelernt.
-constexpr std::array<float, skillLevels + 1> damageBonus{0.f, .15f, .30f, .50f}, rangeBonus{0.f, .08f, .16f, .25f},
-    reloadBonus{0.f, .08f, .16f, .25f}, // Spezial der Armbrust: lädt schneller
-    splashBonus{0.f, .12f, .24f, .40f}, // Spezial des Katapults: größerer Einschlag
-    slowBonus{0.f, .05f, .10f, .15f};   // Spezial des Frostturms: bremst stärker (Punkte, nicht Anteil)
+// Anteil je Stufe aus balance.json; Stufe 0 ist ungelernt.
+using SkillBonus = std::array<float, skillLevels + 1>;
+inline SkillBonus damageBonus{}, rangeBonus{},
+    reloadBonus{}, // Spezial der Armbrust: lädt schneller
+    splashBonus{}, // Spezial des Katapults: größerer Einschlag
+    slowBonus{};   // Spezial des Frostturms: bremst stärker (Punkte, nicht Anteil)
 
 /// Werte einer Turmstufe mit den gelernten Skills.
-constexpr TowerLevel withSkills(int type, TowerLevel level, const Skills& skills) {
+inline TowerLevel withSkills(int type, TowerLevel level, const Skills& skills) {
     level.damage *= 1.f + damageBonus[std::size_t(skills[DamageSkill])];
     level.range *= 1.f + rangeBonus[std::size_t(skills[RangeSkill])];
     const auto special = std::size_t(skills[SpecialSkill]);

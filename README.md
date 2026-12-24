@@ -20,6 +20,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Fallen: Rollstein und Pulverfässer mit Kettenreaktion | Balken-Falle |
 | 5 Bauplätze; Armbrust, Katapult und Frost mit je drei Stufen | Magie |
 | Skillbaum: Schaden, Reichweite, Spezial | |
+| [Spielwerte](docs/concepts/balance.md) in `balance.json`, ohne neuen Build änderbar | |
 | 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
 | Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner und Werfer ab Nacht 2, Tank und König in Nacht 3 | Zauberer, Zombie-Tiere |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |

@@ -1,5 +1,6 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
+#include "balance.hpp"
 #include "daycycle.hpp"
 #include "loot.hpp"
 #include "models.hpp"
@@ -11,6 +12,7 @@
 
 #include <fuhgame/host/desktop.hpp>
 
+#include <filesystem>
 #include <iostream>
 #include <string>
 #include <string_view>
@@ -18,10 +20,20 @@
 
 int main(int argc, char** argv) {
     using namespace fuhgame;
+    std::string error;
+    // Die Spielwerte liegen im Projektordner; wie die Engine ihn findet: das erste Argument, das einer ist, sonst hier.
+    std::filesystem::path folder = ".";
+    for (int i = 1; i < argc; ++i)
+        if (argv[i][0] != '-' && std::filesystem::exists(std::filesystem::path(argv[i]) / "project.json")) { folder = argv[i]; break; }
+    if (!towerdefense::loadBalance((folder / "balance.json").string(), error)) {
+        std::cerr << "Spielwerte ungültig: " << error << '\n';
+        return 1;
+    }
+
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
-    module.systems.push_back(towerdefense::waveSystem(3.0)); // in der Welle alle 3 s ein Gegner
+    module.systems.push_back(towerdefense::waveSystem());
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::decoSystem());
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
@@ -41,7 +53,6 @@ int main(int argc, char** argv) {
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
         return lines;
     };
-    std::string error;
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';
         return 1;

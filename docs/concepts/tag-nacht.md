@@ -10,5 +10,5 @@
 | 2 | wolkig, dann bedeckt | Regen |
 | 3 | sonnig, dann bedeckt | Gewitter |
 
-Plan und Uhr stehen in `sky.hpp`. **V** schaltet das Wetter zum Ansehen durch.
+Plan und Uhr stehen in `sky.hpp`, die Länge von Tag und Dämmerung in [`balance.json`](balance.md). **V** schaltet das Wetter zum Ansehen durch.
 

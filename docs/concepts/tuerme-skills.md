@@ -27,7 +27,7 @@ Es gibt fünf Bauplätze. Zombies gehen um einen Turm herum.
 | Vier Armbrüste, zwei ausgebaut, ohne Mauern | gewonnen, 10 |
 | Zwei Armbrüste ohne Ausbau | verloren |
 
-**Werte ändern:** `towers.hpp`. Modelle: `weapons.hpp` (Katapult, Kristall, Geschosse, Einschläge) und `tower.hpp`.
+**Werte ändern:** [`balance.json`](balance.md). Modelle: `weapons.hpp` (Katapult, Kristall, Geschosse, Einschläge) und `tower.hpp`.
 
 ## Geplante Türme
 
@@ -46,10 +46,10 @@ Klick in die Welt schließt die Anzeige.
 
 | Zweig | Stufe 1 / 2 / 3 |
 | --- | --- |
-| Schaden | +15 / 30 / 50 % |
+| Schaden | +20 / 40 / 60 % |
 | Reichweite | +8 / 16 / 25 % |
 | Spezial, Armbrust | lädt 8 / 16 / 25 % schneller |
-| Spezial, Katapult | Umkreis +12 / 24 / 40 % |
+| Spezial, Katapult | Umkreis +25 / 50 / 80 % |
 | Spezial, Frost | bremst +5 / 10 / 15 Prozentpunkte |
 
 - **Preis:** 1, 1 und 2 Skillpunkte je Stufe, 12 für alles.
@@ -59,7 +59,6 @@ Klick in die Welt schließt die Anzeige.
 | Taktik im automatischen Spiel | ohne Skills | mit Skills |
 | --- | --- | --- |
 | Vier Armbrüste, zwei ausgebaut, Zweig Schaden | 10 von 20 Leben | 16 |
-| Katapult und Frost, Reichweite oder Spezial | 14 | 15 |
-| Katapult und Frost, Schaden | 14 | 14 |
+| Katapult und Frost, Zweig Schaden oder Spezial | 14 | 16 |
 
-**Werte ändern:** `skillkinds.hpp`. Punkte je Gegner stehen in `enemies.hpp`.
+**Werte ändern:** [`balance.json`](balance.md), auch die Punkte je Gegner.

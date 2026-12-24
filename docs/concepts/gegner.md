@@ -24,12 +24,12 @@ Alle folgen einem festen Wegpunkt-Pfad zur Basis. Sie kommen ab der Dämmerung; 
 
 Zwei Armbrüste ohne Ausbau reichen seitdem nicht mehr: Die Werfer zerstören sie.
 
-**Werte ändern:** Leben, Gold, Durchbruch und Mischung in `enemies.hpp`, Tempo und Größe in
+**Werte ändern:** Leben, Gold, Durchbruch und Mischung in [`balance.json`](balance.md), Tempo und Größe in
 `prefabs/enemies/`, Aussehen in `project.json` unter `meshes` (Editor: Reiter „Meshes“).
 
 **Neuer Gegner:** Prefab mit `npc.agent` und eigenem Tempo oder eigener Größe anlegen (die Engine
 verwendet Figuren mit gleichen Werten wieder), drei Meshes `name`, `name-attack` und `name-death`
-eintragen (oder wie Werfer und König in `horde.hpp` aus CSG bauen), dann einen `EnemyType` in `enemies.hpp` ergänzen, auch in `enemyByName()`.
+eintragen (oder wie Werfer und König in `horde.hpp` aus CSG bauen), dann in `enemies.hpp` einen `EnemyType` und seinen Eintrag in `enemyTypes` ergänzen, dazu die Zahlen in `balance.json` und den Namen in `balance.hpp`.
 
 ## Geplant
 

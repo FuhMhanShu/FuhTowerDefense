@@ -1,5 +1,5 @@
 // Modelle: vorhanden, animiert und innerhalb des Dreiecksbudgets.
-#include "../enemies.hpp"
+#include "../balance.hpp"
 #include "../models.hpp"
 
 #include <algorithm>
@@ -16,6 +16,8 @@ bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames,
 } // namespace
 
 int main() {
+    std::string error;
+    if (!towerdefense::loadBalance("balance.json", error)) { std::cerr << error << '\n'; return 1; }
     bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 9000);
     ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
     ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
