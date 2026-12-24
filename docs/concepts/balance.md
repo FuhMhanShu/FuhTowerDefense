@@ -15,6 +15,7 @@ Ein neuer Build ist nicht nötig.
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |
 | `chest` | Inhalt einer Kiste |
+| `hero` | Leben, Schaden und Tempo des Helden, Erholung am Tag, `guard`: Umkreis in Metern, den er bewacht |
 
 **Nicht hier:** Startvorräte und Leben stehen in `game.json`, Tempo und Größe der Gegner in `prefabs/enemies/`.
 

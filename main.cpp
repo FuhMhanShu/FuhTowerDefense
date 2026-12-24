@@ -2,6 +2,7 @@
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
 #include "balance.hpp"
 #include "daycycle.hpp"
+#include "held.hpp"
 #include "loot.hpp"
 #include "models.hpp"
 #include "skills.hpp"
@@ -9,6 +10,10 @@
 #include "traps.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
+
+#ifdef TD_KONZEPT
+#include "tools/konzept_modelle.hpp"
+#endif
 
 #include <fuhgame/host/desktop.hpp>
 
@@ -36,12 +41,17 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::waveSystem());
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::decoSystem());
+    module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(towerdefense::wallSystem()); // ebenso
     module.systems.push_back(towerdefense::trapSystem()); // ebenso
     module.systems.push_back(towerdefense::skillSystem()); // ebenso
     module.systems.push_back(towerdefense::slotSystem());
+#ifdef TD_KONZEPT
+    module.models = towerdefense::konzept::models; // nur für Konzeptgrafiken
+#else
     module.models = towerdefense::gameModels;
+#endif
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
@@ -50,7 +60,9 @@ int main(int argc, char** argv) {
         const auto skill = towerdefense::skillText(registry), trap = towerdefense::trapText(registry);
         lines.push_back(!skill.empty() ? skill : !trap.empty() ? trap : towerdefense::wallText(registry));
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
+        lines.push_back(towerdefense::heroText(registry));
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
+        if (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
         return lines;
     };
     if (!catalog.add(std::move(module), error)) {

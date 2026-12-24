@@ -18,6 +18,10 @@ Weitere echte und erfundene Orte können folgen.
 
 ## Drachenhöhle Syrau
 
+![Der Held kämpft in der Drachenhöhle gegen einen Drachen](../images/vision/konzept-drachenhoehle.jpg)
+
+*Konzeptgrafik, keine Spielszene.*
+
 Die Tropfsteinhöhle liegt bei Plauen. Sie wurde am 14. März 1928 bei Arbeiten im Steinbruch entdeckt, ist rund 550 m lang, etwa 15 m tief und hat
 mehrere verbundene Höhlenseen. Der Name geht auf eine Sage zurück: Ein Drache soll in Syrau sein Unwesen getrieben haben.
 

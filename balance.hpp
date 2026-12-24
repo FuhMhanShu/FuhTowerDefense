@@ -3,6 +3,7 @@
 #pragma once
 
 #include "enemies.hpp"
+#include "held.hpp"
 #include "sky.hpp"
 #include "skillkinds.hpp"
 #include "towers.hpp"
@@ -73,7 +74,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest", "hero"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -208,6 +209,14 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     const auto& chest = in.object(root, "", "chest", {"gold", "wood", "stone", "iron"});
     in.number(chest, "chest", "gold", chestGold, 0, 99999);
     materials(chest, "chest", chestMaterials);
+
+    const auto& hero = in.object(root, "", "hero", {"health", "damage", "interval", "speed", "restPerSecond", "guard"});
+    in.number(hero, "hero", "health", heroHealth, 1, 1e5);
+    in.number(hero, "hero", "damage", heroDamage, 0, 1e5);
+    in.number(hero, "hero", "interval", heroInterval, .1, 60);
+    in.number(hero, "hero", "speed", heroSpeed, .5, 20);
+    in.number(hero, "hero", "restPerSecond", heroRest, 0, 1e4);
+    in.number(hero, "hero", "guard", heroGuard, 0, 50);
 
     error = in.error;
     return in.ok();

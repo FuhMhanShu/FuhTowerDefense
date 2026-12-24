@@ -126,5 +126,6 @@
     "barrel": {"wood": 3, "stone": 0, "iron": 1, "damage": 12, "radius": 4.5},
     "beam": {"wood": 8, "stone": 0, "iron": 2, "damage": 6, "radius": 3.8}
   },
-  "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1}
+  "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1},
+  "hero": {"health": 40, "damage": 3, "interval": 0.7, "speed": 5.5, "restPerSecond": 2, "guard": 6}
 }

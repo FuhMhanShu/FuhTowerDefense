@@ -2,7 +2,7 @@
 
 ## Die erste Nacht
 
-1. Alle drei Kisten plündern: Mit dem Startgold sind das 290 Gold.
+1. Alle drei Kisten nacheinander anklicken. Der Held holt sie, mit dem Startgold sind das 290 Gold.
 2. Zwei Armbrüste bauen, am besten am ersten Bauplatz und am Markt.
 3. Eine davon ausbauen.
 4. **N** drücken. In Nacht 1 kommen nur acht einfache Zombies.
@@ -18,7 +18,7 @@ Der automatische Test spielt jede Taktik auf jeder Karte über drei Nächte. So 
 | Katapult und Frost hinter einer Reihe Zäune | 18 | 17 | 16 |
 | Ausgebaute Magie mit Armbrust, keine Mauern | 14 | 14 | 15 |
 
-Die Testläufe lernen keine Skills und stellen keine Fallen auf, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren: Die Werfer
+Die Testläufe lernen keine Skills, stellen keine Fallen auf und lassen den Helden nur plündern, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren: Die Werfer
 zerstören sie.
 
 ## Tipps

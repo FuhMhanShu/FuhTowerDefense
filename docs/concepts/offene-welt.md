@@ -5,6 +5,10 @@
 Das ganze Vogtland ist ein großer Sandkasten, den der [Held](held.md) frei erkundet. An vielen festen Orten wird verteidigt, und
 am Ende der Reise steht **Plauen**.
 
+![Reisekarte des Vogtlands](../images/vision/konzept-reisekarte.jpg)
+
+*Konzeptgrafik. Die Lage der Orte ist ungefähr, die Reiseroute ein Beispiel.*
+
 ## So spielt es sich
 
 - **Frei erkunden:** Der Spieler wählt selbst, wohin er zieht. Unterwegs warten Beute, Gräber, Höhlen und [Dungeons](dungeons.md).

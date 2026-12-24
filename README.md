@@ -10,7 +10,7 @@ mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
 | ![Die Horde an der Palisade](docs/images/angriff.jpg) | ![Der König vor der Mauer](docs/images/koenig.jpg) |
 | ![Der Rollstein ist unterwegs](docs/images/rollstein.jpg) | ![Osterburg am Tag und bei Nacht](docs/images/osterburg.jpg) |
 
-*Alle Bilder aus dem Spiel.*
+*Diese Bilder stammen aus dem Spiel.*
 
 **[Zum Spielhandbuch](docs/handbuch/README.md)**: Gegner, Waffen, Mauern, Fallen, Gebäude und Taktik mit Bildern und Werten.
 
@@ -28,7 +28,7 @@ build/fuh_tower_defense . --benchmark 300        # Bildzeit messen
 build/fuh_tower_defense . --editor               # Editor
 ```
 
-Die wichtigsten Tasten: **Linksklick** wählt und baut, **B** wechselt die Turmart, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
+Die wichtigsten Tasten: **Linksklick** wählt, baut und schickt den Helden, **B** wechselt die Turmart, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
 die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
 ## Stand heute
@@ -38,6 +38,7 @@ Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagn
 | Im Spiel | Fehlt noch |
 | --- | --- |
 | Adorf mit echten Kartendaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
+| Held als Spielfigur: läuft auf Klick, kämpft, plündert | Skills, Ausrüstung, Gegner am Tag, Dungeons |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |
@@ -45,6 +46,10 @@ Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagn
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
 | Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffe, Inventar, Spielstand |
+
+**Das Ziel:** Tower Defense trifft Action-Rollenspiel, im ganzen Vogtland frei erkundbar, mit Dungeons und dem Finale in Plauen.
+
+![Konzeptgrafik: Kreislauf aus Abenteuer und Verteidigung](docs/images/vision/konzept-spielkreislauf.jpg)
 
 Wie es weitergeht: [Roadmap](docs/roadmap.md). Wohin es soll: [Vision](docs/VISION.md).
 

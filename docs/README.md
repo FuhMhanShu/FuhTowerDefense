@@ -2,7 +2,7 @@
 
 ## Spielen
 
-- **[Spielhandbuch](handbuch/README.md):** [Gegner](handbuch/gegner.md), [Türme und Skills](handbuch/tuerme.md),
+- **[Spielhandbuch](handbuch/README.md):** [Held](handbuch/held.md), [Gegner](handbuch/gegner.md), [Türme und Skills](handbuch/tuerme.md),
   [Mauern, Tore, Gräben](handbuch/mauern.md), [Fallen](handbuch/fallen.md), [Orte und Gebäude](handbuch/orte.md), [Taktik](handbuch/taktik.md)
 
 ## Tutorials

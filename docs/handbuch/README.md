@@ -6,6 +6,7 @@ Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der O
 
 | Kapitel | Inhalt |
 | --- | --- |
+| [Held](held.md) | deine Figur: laufen, plündern, kämpfen |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
@@ -40,7 +41,7 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 
 | Taste | Wirkung |
 | --- | --- |
-| **Linksklick** | wählen, bauen, plündern, Falle auslösen |
+| **Linksklick** | wählen, bauen, Falle auslösen, [Held](held.md) schicken |
 | **B** | Turmart wechseln: Armbrust, Katapult, Frost, Magie |
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
 | **K**, **L** | Skillbaum durchblättern, gezeigte Stufe lernen |
@@ -49,7 +50,7 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 | **W A S D**, **Q E** | Kamera verschieben, drehen |
 | **Mausrad**, **C** | Zoom, Übersicht von oben |
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera drehen und neigen |
-| **Tab** | Spielfigur steuern und zurück |
+| **Tab** | Kamera folgt dem Helden, nochmal: frei |
 | **R**, **Esc** | Neustart, Pausenmenü |
 
 ## Anzeige
@@ -58,6 +59,7 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 | --- | --- |
 | Gold, Holz, Stein, Eisen | Vorräte |
 | Leben, Skillpunkte, Welle, Tag | Stand der Partie |
+| Held | sein Leben und was er gerade tut |
 | Bauplatz, Abschnitt | was gewählt ist und was der nächste Klick kostet |
 | Türme, Mana | gebaute Türme; Mana erscheint mit dem ersten Magie-Turm |
 | beworfen, ZERSTÖRT | ein Werfer greift diesen Turm an |

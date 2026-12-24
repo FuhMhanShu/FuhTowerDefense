@@ -19,6 +19,7 @@ Systemen, je Thema eine Datei:
 | Thema | Dateien |
 | --- | --- |
 | Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
+| Held | `held.hpp`, `heromodel.hpp` |
 | Tag, Wetter, Wellen | `daycycle.hpp`, `sky.hpp`, `waves.hpp`, `enemies.hpp` |
 | Türme und Skills | `slots.hpp`, `towers.hpp`, `skills.hpp`, `skillkinds.hpp` |
 | Mauern, Fallen, Kisten | `walls.hpp`, `sections.hpp`, `traps.hpp`, `trapkinds.hpp`, `loot.hpp` |
@@ -36,7 +37,8 @@ build/fuh_tower_defense . --level adorf --pick chest-1,tower-slot-1,tower-slot-1
 ```
 
 `--pick` klickt der Reihe nach: Orte aus dem Level, `key:n` drückt eine Taste, `wait:60` wartet eine Sekunde, `look:ID:METER` und
-`view:NEIGUNG/DREHUNG/WINKEL` richten die Kamera. `--no-hud` lässt die Anzeige weg. Ohne Bildschirm hilft `FUHGL_BACKEND=surfaceless`.
+`view:NEIGUNG/DREHUNG/WINKEL` richten die Kamera. `--no-hud` lässt die Anzeige weg. `go:X/Z` schickt den Helden dorthin, `go:foe` gegen den nächsten Gegner, `until:TEXT:TICKS` wartet, bis die Anzeige den Text zeigt (`_` = Leerzeichen).
+Ohne Bildschirm hilft `FUHGL_BACKEND=surfaceless`.
 
 ## Bilder der Doku
 
@@ -47,6 +49,9 @@ python3 tools/make_images.py kampf      # nur Bilder, deren Name so beginnt
 
 Was gezeigt wird, steht in `tools/image_list.py`. Alle Bilder kommen aus dem echten Spiel. Porträts entstehen auf einer leeren Wiese, die das
 Werkzeug in einem temporären Ordner anlegt. Ausnahme: `images/vision/` (Konzeptbilder).
+
+**Konzeptgrafiken** zu Held, Dungeons und Reisekarte: `cmake --build build --target fuh_konzept`, dann `python3 tools/make_konzept_held.py`. Entwürfe
+wie der Drache stehen in `tools/konzept_modelle.hpp` und sind nicht im Spiel.
 
 ## Nach einer Änderung
 

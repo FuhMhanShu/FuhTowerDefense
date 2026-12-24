@@ -136,6 +136,28 @@
       }
     },
     {
+      "id": "held",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          49,
+          37.0,
+          4
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "waypoint-4",
       "prefabAsset": "waypoint",
       "variantAsset": null,

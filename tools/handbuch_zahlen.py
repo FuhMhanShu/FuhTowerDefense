@@ -81,6 +81,9 @@ def tabellen():
         [n, material(w), zahl(w["health"]) if "health" in w else "unzerstörbar"] for i, n in MAUERN.items() for w in [b["walls"][i]]])
     out["fallen"] = tabelle(["Falle", "Kosten", "Schaden", "Umkreis"], [
         [n, material(t), zahl(t["damage"]), f"{zahl(t['radius'])} m"] for i, n in FALLEN.items() for t in [b["traps"][i]]])
+    h = b["hero"]
+    out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
+        [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])
     start = {v["id"]: v["initial"] for v in load("game.json")["variables"]}
     out["vorrat"] = tabelle(["", "Gold", "Holz", "Stein", "Eisen"], [
         ["Zu Beginn", *[str(start[k]) for k in ("gold", "wood", "stone", "iron")]], ["Je Kiste", *[str(b["chest"].get(k, 0)) for k in ("gold", "wood", "stone", "iron")]]])

@@ -20,7 +20,7 @@ Regeln, Gegner und Preise sind überall gleich.
 | ![Basis](../images/handbuch/basis.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
 
 - **Basis:** Hier darf niemand ankommen. In Adorf ist es eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
-- **Kisten:** drei je Karte, jeden Morgen wieder voll. Plündern geht nur am Tag, ein Klick genügt.
+- **Kisten:** drei je Karte, jeden Morgen wieder voll. Ein Klick schickt den [Helden](held.md) hin, nur am Tag.
 
 <!-- zahlen:vorrat -->
 |  | Gold | Holz | Stein | Eisen |

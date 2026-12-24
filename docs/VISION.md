@@ -5,16 +5,28 @@
 
 > Dieses Dokument beschreibt das **Ziel**. Den Stand zeigt die [README](../README.md#stand-heute).
 
+## Die Idee in fünf Sätzen
+
+1. Am **Tag** zieht der **Held** los, schlägt Untote und sammelt Beute, im Stil von Diablo.
+2. In der **Nacht** verteidigt er einen Ort mit Türmen, Mauern und Fallen gegen die Horde.
+3. Beides stärkt sich gegenseitig: Beute verbessert die Verteidigung, gehaltene Orte bringen den Helden weiter.
+4. Schauplatz ist das **ganze Vogtland**, frei erkundbar, mit echten Orten und echten wie erfundenen **Dungeons**.
+5. Die Reise endet in **Plauen**.
+
+![Kreislauf aus Abenteuer, Beute, Verteidigung und neuen Orten](images/vision/konzept-spielkreislauf.jpg)
+
+| Baustein | Konzept | Stand |
+| --- | --- | --- |
+| Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
+| Held | [Held](concepts/held.md) | erster Schritt im Spiel |
+| Dungeons | [Dungeons](concepts/dungeons.md) | geplant |
+| Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
+| Epochen und Superwaffen | [Story](concepts/story.md) | geplant |
+
 ## Das Kernversprechen
 
-FuhTowerDefense ist ein Tower Defense, das **nicht an Fantasie-Orten**, sondern an
-**echten Dörfern und Städten des Vogtlands** in Sachsen spielt. Die Karten werden
-über OpenStreetMap und Höhendaten importiert – Gebäude, Straßen, Flüsse und Gelände
-entsprechen der Realität. Darauf baut ein strategisches Wellen-System gegen
-Zombie-Horden auf.
-
-Langfristig ist das **ganze Vogtland frei erkundbar**: ein großer Sandkasten mit vielen festen Orten, die man verteidigt. Die Reise
-endet in Plauen. Details: [Offenes Vogtland](concepts/offene-welt.md).
+FuhTowerDefense spielt **nicht an Fantasie-Orten**, sondern an **echten Dörfern und Städten des Vogtlands**. Karten entstehen aus OpenStreetMap
+und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirklichkeit. Wo Daten fehlen, wird frei nachgebaut und so gekennzeichnet.
 
 ## Der Tageskreislauf
 
@@ -35,6 +47,28 @@ endet in Plauen. Details: [Offenes Vogtland](concepts/offene-welt.md).
 ![Konzept: Angriff in der Nacht](images/vision/konzept-nachtangriff.png)
 
 *Konzeptbilder, keine Spielszenen.*
+
+## Der Held
+
+Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
+und zufällige Beute sorgen dafür, dass es über viele Stunden etwas zu erreichen gibt.
+
+![Held mitten in einer Horde](images/vision/konzept-held-abenteuer.jpg)
+![Ausrüstung, Fund und Skillbaum](images/vision/konzept-held-ausruestung.jpg)
+
+## Dungeons
+
+Unter dem Land liegen Höhlen, Grüfte und Stollen, allen voran die Drachenhöhle Syrau. Dort gibt es die beste Beute, aber oben läuft die Uhr weiter.
+
+![Der Held kämpft in der Drachenhöhle gegen einen Drachen](images/vision/konzept-drachenhoehle.jpg)
+
+## Das ganze Vogtland
+
+Der Held wählt seinen Weg selbst. Viele feste Orte lassen sich verteidigen und werden zu Stützpunkten. Am Ende steht Plauen.
+
+![Reisekarte des Vogtlands mit Orten, Dungeon und Ziel Plauen](images/vision/konzept-reisekarte.jpg)
+
+*Konzeptgrafiken, keine Spielszenen. Die Lage der Orte auf der Karte ist ungefähr.*
 
 ## Die Säulen der Vision
 
@@ -65,17 +99,6 @@ endet in Plauen. Details: [Offenes Vogtland](concepts/offene-welt.md).
 ### 3. Gegner: Die Untoten
 
 Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
-
-### Der Held
-
-**Tower Defense trifft Diablo:** am Tag Action-Rollenspiel mit Horden, Beute und Fähigkeiten, in der Nacht Verteidigung. Beides stärkt sich gegenseitig
-und trägt das Spiel über viele Stunden.
-
-Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Eigene
-Skills bringen sie weiter und schneller ins Land und zu mehr Beute: [Held](concepts/held.md).
-
-**Dungeons:** Unter dem Land liegen echte und erfundene Höhlen, Grüfte und Stollen, allen voran die Drachenhöhle Syrau:
-[Dungeons](concepts/dungeons.md).
 
 ### 4. Zeitreise durch die Epochen
 

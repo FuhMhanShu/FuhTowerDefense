@@ -2,7 +2,7 @@
 from make_images import figure, model, scene, spot, thing
 
 SQUARE, WIDE = 1.0, 16 / 9
-CHESTS = "chest-1,chest-2,chest-3"
+CHESTS = "chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600"
 
 
 def twice(*names, times=2):
@@ -20,6 +20,7 @@ def pictures():
              "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5}
     for name, high in looks.items():
         add(f"handbuch/{name}", figure(name, high, middle=.3 if name == "crawler" else .5), crop=.8, size=(400, 500))
+    add("handbuch/held", figure("hero-idle", 2.3), crop=.8, size=(400, 500))
     # ---- Handbuch: Türme, je Stufe 1 bis 3 ----
     for i, name in enumerate(("armbrust", "katapult", "frost", "magie")):
         build = "key:b," * i + twice("tower-slot-1") + "," + twice("tower-slot-2", times=3) + "," + twice("tower-slot-3", times=4) + ",beam-2,"
@@ -65,7 +66,7 @@ def pictures():
         scene("elsterberg", "wait:1500", "look:-65/-18:50", "view:20/60/22"), scene("adorf", "wait:1500", "look:-296/283:60", "view:18/20/14"), columns=2, size=(1400, 800))
     # ---- Spielzüge ----
     walls = twice(*[f"wall-{n}" for n in range(1, 6)], times=3)
-    add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:1200", "look:-14/-5:34", "view:28/70/45", hud=True))
+    add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:5", "look:-14/-5:34", "view:28/70/45", hud=True))
     add("weg", scene("adorf", "wait:1200", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True))
     add("tor-graben", scene("adorf", "wait:1200", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "look:-28/6:40", "view:34/250/45", full=True),
         scene("adorf", "wait:1200", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "wall-3,key:t", "look:-28/6:40", "view:34/250/45", full=True),
@@ -80,5 +81,6 @@ def pictures():
     add("explosion", scene("adorf", twice("boulder-1", "barrel-1", "barrel-2"), "key:n", "wait:1950", "boulder-1", "wait:95", "look:-66/-16:26", "view:34/5/45", full=True))
     add("balkenfalle", scene("adorf", twice("beam-1"), "key:n", "wait:2300", "beam-1", "wait:25", "look:-41/1:16", "view:40/60/45", full=True))
     add("gegner", *[thing(-196.1, 60 * row, 5.2, 10, tilt=14, away=60, middle=.4) for row in range(2)], columns=1, trim=.25)
+    add("held", scene("adorf", "wait:300", "go:-40/7", "key:n", "wait:2250", "go:foe", "wait:200", "look:-40/2:17", "view:36/60/40"))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "wait:7000", "key:k", "wait:20", hud=True))
     return p

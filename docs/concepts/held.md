@@ -8,6 +8,10 @@ erkundet er das [ganze Vogtland](offene-welt.md).
 **Leitidee:** Tower Defense trifft Action-Rollenspiel im Stil von Diablo. Am Tag kämpft sich der Held durch Horden und Dungeons und wird
 stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über viele Stunden etwas zu erreichen, nicht nur drei Nächte.
 
+![Held mitten in einer Horde](../images/vision/konzept-held-abenteuer.jpg)
+
+*Konzeptgrafik, keine Spielszene.*
+
 ## Tag
 
 - **Steuerung:** aus der Strategiekamera. Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
@@ -33,6 +37,10 @@ trägt mehr heim.
 
 Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
+![Ausrüstung, Fund und Skillbaum](../images/vision/konzept-held-ausruestung.jpg)
+
+*Konzeptgrafik, keine Spielszene.*
+
 ## Was lange motiviert
 
 | Baustein | Idee |
@@ -46,10 +54,17 @@ Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
 Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nicht getrennte Spiele werden.
 
+## Technik
+
+- `held.hpp`: Befehle, Rundgang zu den Kisten, Erholung und Rückkehr am Morgen. `heromodel.hpp`: Modell und Bewegungen.
+- Laufen, Zuschlagen und Schaden kommen aus der Engine (`runtime::Hero`). Er nutzt dieselbe Wegsuche wie die Horde, kommt aber durchs eigene
+  geschlossene Tor (`Obstacle::friendGap`).
+- Startplatz ist `held` im Level, Werte stehen unter `hero` in [`balance.json`](balance.md).
+
 ## Schritte
 
 | Schritt | Inhalt | Stand |
 | --- | --- | --- |
-| 5.1 | läuft, kämpft, plündert | in Arbeit |
+| 5.1 | läuft, kämpft, plündert ([Handbuch](../handbuch/held.md)) | im Spiel |
 | 5.2 | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | geplant |
 | 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | geplant |

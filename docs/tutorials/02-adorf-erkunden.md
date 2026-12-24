@@ -15,6 +15,7 @@ Die Objekte stehen in `levels/adorf.json`. Die Karte ist 800 m breit, X und Z re
 | `chest-1` bis `chest-3` | -16/13, 44/-21, -94/19 |
 | `wall-1` bis `wall-10`, `ditch-…` | zwei Reihen vor dem Markt und vor der Basis |
 | `boulder-…`, `barrel-…`, `beam-…` | Fallen |
+| `held` | hier steht der Held am Anfang |
 | `kamera` | Startansicht, die Drehung ist die Blickrichtung |
 
 Diese Namen sucht das Spielmodul in jeder Karte. `tests/check_project.py` meldet, wenn einer fehlt.
