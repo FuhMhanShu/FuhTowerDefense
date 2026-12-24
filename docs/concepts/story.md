@@ -21,6 +21,13 @@ Später können neben den Untoten auch Dämonen auftreten.
 Zweites Kapitel von Akt II, nach Adorf: Die Osterburg ist der Stammsitz der Vögte von Weida, nach denen das Vogtland heißt.
 Die Überlebenden aus Adorf suchen dort Schutz, die Horde folgt ihnen. Wer die Burg hält, bekommt ein Teil der geweihten Glocke.
 
+## Burgruine Elsterberg
+
+> Vorschlag, noch nicht entschieden. Das [Level](elsterberg.md) ist spielbar, aber noch nicht mit der Kampagne verbunden.
+
+Drittes Kapitel von Akt II: Die Lobdeburger bauen ihre zerstörte Burg wieder auf, als die Horde aus der Stadt kommt. Zwischen
+Trümmern liegt ein weiteres Teil der geweihten Glocke, zum Beispiel in der Burgkapelle.
+
 ## Superwaffen
 
 Jede Epoche hat ein langfristiges Ziel: Aus gelooteten Teilen entsteht eine Superwaffe,

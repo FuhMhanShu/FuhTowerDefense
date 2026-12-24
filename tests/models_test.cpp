@@ -90,7 +90,11 @@ int main() {
     using towerdefense::Masonry;
     const std::pair<const char*, Masonry> castle[] = {{"bergfried", towerdefense::osterburg::bergfried()}, {"ringmauer", towerdefense::osterburg::ringWall()},
                                                       {"mauerturm", towerdefense::osterburg::wallTower()}, {"altes schloss", towerdefense::osterburg::oldPalace()},
-                                                      {"neues schloss", towerdefense::osterburg::newPalace()}};
+                                                      {"neues schloss", towerdefense::osterburg::newPalace()},
+                                                      {"ruinenmauer", towerdefense::elsterberg::ruinWall(false)}, {"bresche", towerdefense::elsterberg::ruinWall(true)},
+                                                      {"ruinenturm", towerdefense::elsterberg::ruinTower(9.5f, 3.f, 1)}, {"turm im bau", towerdefense::elsterberg::ruinTower(7.f, 1.4f, 2, true)},
+                                                      {"hungerturm", towerdefense::elsterberg::hungerTower()}, {"palas", towerdefense::elsterberg::palas()},
+                                                      {"kapelle", towerdefense::elsterberg::chapel()}, {"brunnen", towerdefense::elsterberg::well()}};
     for (const auto& [name, part] : castle) {
         const auto triangles = (part.rest.indices.size() + part.surface.indices.size()) / 3;
         std::cout << name << ": " << triangles << " Dreiecke, " << height(part.rest) << " m hoch\n";

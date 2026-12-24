@@ -1,0 +1,1796 @@
+{
+  "formatVersion": 2,
+  "id": "elsterberg",
+  "mode": "authored",
+  "authored": [
+    {
+      "id": "spawn",
+      "prefabAsset": "spawn_point",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          6,
+          24.8,
+          6
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zombie-spawn",
+      "prefabAsset": "spawn_point",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          62,
+          10.8,
+          104
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          38,
+          15.8,
+          78
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          0,
+          21.8,
+          62
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -7,
+          24.03,
+          50
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-4",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          8,
+          24.8,
+          -14
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "kamera",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -26,
+          24.8,
+          0
+        ],
+        "rotation-degrees": [
+          0,
+          38,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lichtung-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -34,
+          23.68,
+          22
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lichtung-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          32,
+          24.06,
+          48
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "base",
+      "prefabAsset": "base",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -58.3,
+          24.8,
+          -18
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-1",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -9,
+          23.0,
+          55
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-2",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -8,
+          24.8,
+          8
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-3",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          10,
+          24.8,
+          26
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-4",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -28,
+          24.8,
+          -9
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-5",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -45,
+          24.8,
+          -27
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "boulder-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          5,
+          21.04,
+          63.5
+        ],
+        "rotation-degrees": [
+          0,
+          247,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "boulder-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          0,
+          24.8,
+          10
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          22,
+          18.36,
+          70.6
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          17.8,
+          19.02,
+          69
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -7,
+          24.8,
+          30
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-4",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -5.6,
+          24.8,
+          34.6
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "beam-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          0.8,
+          23.75,
+          51.5
+        ],
+        "rotation-degrees": [
+          0,
+          270,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "beam-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -42,
+          24.8,
+          -14.6
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest-1",
+      "prefabAsset": "loot_chest",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          13,
+          24.8,
+          14
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest-2",
+      "prefabAsset": "loot_chest",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -50,
+          24.8,
+          -5
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest-3",
+      "prefabAsset": "loot_chest",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -32,
+          17.26,
+          64
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-1",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -14,
+          24.8,
+          40
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-6",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20,
+          24.8,
+          -31.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-1",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -14,
+          24.62,
+          46
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-6",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -14,
+          24.8,
+          -31.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-2",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -7,
+          24.8,
+          40
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-7",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20,
+          24.8,
+          -24.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-2",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -7,
+          24.5,
+          46
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-7",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -14,
+          24.8,
+          -24.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-3",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          0,
+          24.8,
+          40
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-8",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20,
+          24.8,
+          -17.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-4",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          7,
+          24.8,
+          40
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-9",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20,
+          24.8,
+          -10.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-4",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          7,
+          24.5,
+          46
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-9",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -14,
+          24.8,
+          -10.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-5",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          14,
+          24.8,
+          40
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-10",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20,
+          24.8,
+          -3.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-5",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          14,
+          24.62,
+          46
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-10",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -14,
+          24.8,
+          -3.75
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-1",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          33
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-2",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          19
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-3",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          5
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-4",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          -9
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-5",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          -23
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-6",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          -30
+        ],
+        "rotation-degrees": [
+          0,
+          -90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-7",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          12,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-8",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -2,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-9",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -16,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-10",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -30,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-11",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -44,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-12",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -58,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-13",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -65,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-14",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -72,
+          24.8,
+          -30
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-15",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -72,
+          24.8,
+          -18
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-16",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -72,
+          24.8,
+          -6
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-17",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -65,
+          24.8,
+          0.9
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-18",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -51,
+          24.8,
+          0.9
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-19",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -37,
+          24.8,
+          0.9
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-20",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -27,
+          24.8,
+          0.9
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-21",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -18.7,
+          24.8,
+          33
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-22",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -18.7,
+          24.8,
+          19
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenmauer-23",
+      "prefabAsset": "ruin_wall",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -18.7,
+          24.8,
+          8
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenturm-1",
+      "prefabAsset": "ruin_tower",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          20.6,
+          24.8,
+          41
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenturm-2",
+      "prefabAsset": "ruin_tower",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20.6,
+          24.8,
+          41
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenturm-3",
+      "prefabAsset": "ruin_tower",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -72,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ruinenturm-4",
+      "prefabAsset": "ruin_tower",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -72,
+          24.8,
+          0.9
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "hungerturm",
+      "prefabAsset": "castle_tower",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.7,
+          24.8,
+          -36.4
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "palas",
+      "prefabAsset": "ruin_palas",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -65,
+          24.8,
+          -18
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "kapelle",
+      "prefabAsset": "ruin_chapel",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          10,
+          24.8,
+          -29
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "brunnen",
+      "prefabAsset": "ruin_well",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -34,
+          24.8,
+          -29
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fackel-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -55,
+          24.8,
+          -25
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fackel-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -55,
+          24.8,
+          -11
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "geo",
+    "heightmapAsset": "elsterberg-heightmap",
+    "featuresAsset": "elsterberg-features",
+    "seed": 1354,
+    "grid": 401,
+    "worldSize": 600,
+    "landscape": {
+      "era": "medieval",
+      "trees": 4500,
+      "bushes": 4500,
+      "treeSpacing": 4,
+      "treeSize": 2,
+      "variants": 3,
+      "grass": 150000,
+      "clearRadius": 9,
+      "wind": 5,
+      "windDirection": 200,
+      "life": true
+    }
+  },
+  "logic": {
+    "variables": [],
+    "timers": [],
+    "rules": [
+      {
+        "id": "level-start",
+        "when": {
+          "event": "start"
+        },
+        "then": [
+          {
+            "do": "message",
+            "text": "Burgruine Elsterberg: Halte den Palas!"
+          },
+          {
+            "do": "message",
+            "text": "Gelände und Stadt: frei nachgebaut, keine Kartendaten"
+          }
+        ]
+      },
+      {
+        "id": "game-over",
+        "when": {
+          "event": "variable",
+          "source": "game.lives"
+        },
+        "if": [
+          {
+            "variable": "game.lives",
+            "compare": "<=",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "lose",
+            "text": "Der Palas ist gefallen! Die Zombies haben Elsterberg."
+          }
+        ]
+      },
+      {
+        "id": "win",
+        "when": {
+          "event": "variable",
+          "source": "game.nights"
+        },
+        "if": [
+          {
+            "variable": "game.nights",
+            "compare": ">=",
+            "value": 3
+          },
+          {
+            "variable": "game.lives",
+            "compare": ">",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "win",
+            "text": "Drei Nächte überstanden. Elsterberg steht wieder auf!"
+          }
+        ]
+      }
+    ]
+  },
+  "ambience": {
+    "weather": "clear",
+    "timeOfDay": 14,
+    "wind": 0.3
+  }
+}

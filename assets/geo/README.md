@@ -24,3 +24,7 @@ Diese Daten stehen nicht unter der Lizenz des Spiels, siehe [CREDITS.md](../../C
 
 `osterburg.png`, `osterburg.json` und `osterburg_features.json`: 600 × 600 m, 1 Pixel = 1 m, frei nachgebaut mit
 `python3 tools/make_osterburg.py`. Keine Kartendaten, siehe [Level Osterburg](../../docs/concepts/osterburg.md).
+
+# Elsterberg
+
+`elsterberg.png`, `elsterberg.json` und `elsterberg_features.json`: wie bei der Osterburg, erzeugt mit `python3 tools/make_elsterberg.py`.

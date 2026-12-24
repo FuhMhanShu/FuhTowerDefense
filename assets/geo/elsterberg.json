@@ -1,0 +1,11 @@
+{
+  "encoding": "gray16",
+  "projection": "local",
+  "source": "handmade",
+  "attribution": "Gelände und Stadtplan der Burgruine Elsterberg: frei nachgebaut für FuhTowerDefense, keine Vermessungsdaten",
+  "minMeters": 2.200065059398193,
+  "maxMeters": 45.32772215029259,
+  "metersPerPixel": 1.0,
+  "width": 601,
+  "height": 601
+}

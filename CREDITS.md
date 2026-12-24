@@ -27,8 +27,8 @@ Gewässer, Landnutzung) sind aus OpenStreetMap abgeleitet: © OpenStreetMap cont
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
 siehe [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). Stand: 22.12.2026.
 
-`assets/geo/osterburg.png`, `osterburg.json` und `assets/geo/osterburg_features.json` (Level Osterburg, Weida) sind eigene Arbeit aus
-`tools/make_osterburg.py`: frei nachgebaut, ohne Karten- oder Vermessungsdaten. Dafür gilt die Spiel-Lizenz.
+`assets/geo/osterburg.png`, `osterburg.json` und `assets/geo/osterburg_features.json` (Level Osterburg, Weida) sowie `assets/geo/elsterberg.png`, `elsterberg.json` und
+`assets/geo/elsterberg_features.json` (Burgruine Elsterberg) sind eigene Arbeit aus `tools/make_osterburg.py` und `tools/make_elsterberg.py`: frei nachgebaut, ohne Karten- oder Vermessungsdaten. Dafür gilt die Spiel-Lizenz.
 
 ## Vorgesehene Daten (noch nicht im Repo)
 

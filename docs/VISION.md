@@ -44,7 +44,7 @@ Zombie-Horden auf.
 | **Reichenbach** | Oberes Vogtland, Talsperre in der Nähe | Staudamm-Level |
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
 | **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | Finale: Brückenverteidigung |
-| **Elsterberg** | Rosenstadt, hügelige Landschaft | Rosen-Garten-Level |
+| **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
 
 - Import via `geo_import` (Overpass API + Terrain Tiles)
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant
