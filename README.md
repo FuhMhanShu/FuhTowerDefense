@@ -12,7 +12,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | --- | --- |
 | Zombie, Turm, Armbrustschütze, Kisten und Basis als CSG-Modelle mit Animation | Animationen der übrigen Modelle |
 | Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
-| Zweites Level: [Osterburg in Weida](docs/concepts/osterburg.md) (`--level osterburg`), Gelände frei nachgebaut | echte Kartendaten, Platz in der Kampagne |
+| Weitere Level: [Osterburg in Weida](docs/concepts/osterburg.md) (`--level osterburg`) und [Burgruine Elsterberg](docs/concepts/elsterberg.md) (`--level elsterberg`), Gelände frei nachgebaut | echte Kartendaten, Platz in der Kampagne |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
 | Zombies laufen zur Basis; Türme bauen und schießen | Tests mit fünf Spielern (Tor zu M2) |
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
@@ -47,6 +47,7 @@ tools/build.sh
 # Spielen (hohe Grafik ab OpenGL 3.3, darunter automatisch Standard, auch Pi 5)
 build/fuh_tower_defense .
 build/fuh_tower_defense . --level osterburg
+build/fuh_tower_defense . --level elsterberg
 
 # schwächere Hardware, Messung, Editor
 build/fuh_tower_defense . --quality standard
@@ -79,7 +80,7 @@ build/fuh_tower_defense . --editor
 FuhTowerDefense/
 ├── project.json          # Projektmanifest
 ├── game.json             # Spielregeln (Gold, Leben, Wellen, Items)
-├── levels/               # Level (adorf.json, osterburg.json)
+├── levels/               # Level (adorf, osterburg, elsterberg)
 ├── prefabs/
 │   ├── enemies/          # Zombie-Typen
 │   ├── towers/           # Turm-Typen

@@ -2,6 +2,7 @@
 #pragma once
 
 #include "barriers.hpp"
+#include "elsterberg.hpp"
 #include "horde.hpp"
 #include "osterburg.hpp"
 #include "props.hpp"
@@ -27,6 +28,9 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto castle = props::baseParts();
     const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
     const auto oldPalace = osterburg::oldPalace(), newPalace = osterburg::newPalace();
+    const auto ruinHigh = elsterberg::ruinWall(false), ruinLow = elsterberg::ruinWall(true), hunger = elsterberg::hungerTower();
+    const auto tall = elsterberg::ruinTower(9.5f, 3.f, 1), stump = elsterberg::ruinTower(5.6f, 2.8f, 4), rebuilt = elsterberg::ruinTower(7.f, 1.4f, 2, true);
+    const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
@@ -87,7 +91,16 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"castle-wall", {ring.rest}, 0.f, ring.surface, "stone"},
             Model{"castle-tower", {turret.rest}, 0.f, turret.surface, "stone"},
             Model{"castle-old-palace", {oldPalace.rest}, 0.f, oldPalace.surface, "plaster"},
-            Model{"castle-new-palace", {newPalace.rest}, 0.f, newPalace.surface, "plaster"}};
+            Model{"castle-new-palace", {newPalace.rest}, 0.f, newPalace.surface, "plaster"},
+            Model{"ruin-wall", {ruinHigh.rest}, 0.f, ruinHigh.surface, "stone"},
+            Model{"ruin-wall-low", {ruinLow.rest}, 0.f, ruinLow.surface, "stone"},
+            Model{"ruin-tower", {tall.rest}, 0.f, tall.surface, "stone"},
+            Model{"ruin-tower-low", {stump.rest}, 0.f, stump.surface, "stone"},
+            Model{"ruin-tower-rebuilt", {rebuilt.rest}, 0.f, rebuilt.surface, "stone"},
+            Model{"hunger-tower", {hunger.rest}, 0.f, hunger.surface, "stone"},
+            Model{"ruin-palas", {palas.rest}, 0.f, palas.surface, "stone"},
+            Model{"ruin-chapel", {chapel.rest}, 0.f, chapel.surface, "stone"},
+            Model{"ruin-well", {well.rest}, 0.f, well.surface, "stone"}};
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).
@@ -123,6 +136,14 @@ inline fuhgame::project::NativeSystem decoSystem() {
                 add("neues-schloss", "castle-new-palace", 1, 0.0, 0.0);
                 for (int i = 1; i <= osterburg::wallPieces; ++i) add("ringmauer-" + std::to_string(i), "castle-wall", 1, 0.0, 0.0);
                 for (int i = 1; i <= osterburg::wallTowers; ++i) add("mauerturm-" + std::to_string(i), "castle-tower", 1, 0.0, 0.0);
+                for (int i = 1; i <= elsterberg::ruinWalls; ++i) // Burgruine Elsterberg, jede dritte Mauer weit ausgebrochen
+                    add("ruinenmauer-" + std::to_string(i), i % 3 == 0 ? "ruin-wall-low" : "ruin-wall", 1, 0.0, 0.0);
+                const char* towers[elsterberg::ruinTowers] = {"ruin-tower", "ruin-tower-rebuilt", "ruin-tower", "ruin-tower-low"};
+                for (int i = 0; i < elsterberg::ruinTowers; ++i) add("ruinenturm-" + std::to_string(i + 1), towers[i], 1, 0.0, 0.0);
+                add("hungerturm", "hunger-tower", 1, 0.0, 0.0);
+                add("palas", "ruin-palas", 1, 0.0, 0.0);
+                add("kapelle", "ruin-chapel", 1, 0.0, 0.0);
+                add("brunnen", "ruin-well", 1, 0.0, 0.0);
                 for (const char* at : {"fackel-1", "fackel-2"}) add(at, "lantern", props::lanternSteps, 8.0, 0.0, 14.f);
                 int n = 0; // versetzt, damit die Laternen nicht im Takt flackern
                 for (const char* at : {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4"})

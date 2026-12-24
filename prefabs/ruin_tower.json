@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "id": "ruin_tower",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              4.4,
+              2.4,
+              4.4
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "corner",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "rotation-degrees": [
+              0,
+              45,
+              0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              4.4,
+              2.4,
+              4.4
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    }
+  ]
+}

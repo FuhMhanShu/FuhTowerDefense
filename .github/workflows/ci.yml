@@ -23,7 +23,7 @@ jobs:
 
   engine-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -171,6 +171,14 @@ jobs:
           run --level osterburg --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
           grep -q "outcome won" weidawon.log
           for log in weida weidawon; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Drittes Level Elsterberg: der Weg knickt im Hof ab, Zäune mit Katapult und Frost gewinnen.
+          run --level elsterberg --pick key:n --ticks 7000 | tee elster.log
+          grep -q "Spawned 8, removed 8" elster.log
+          run --level elsterberg --pick chest-1,chest-2,boulder-1,boulder-1,key:n,wait:1300,boulder-1,wait:300 | tee elsterstone.log
+          grep -Eq "Native HUD: Besiegt: [2-9]" elsterstone.log
+          run --level elsterberg --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee elsterwon.log
+          grep -q "outcome won" elsterwon.log
+          for log in elster elsterwon; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Skillbaum: Die erste Nacht gibt genau einen Punkt.
           run --pick $S,key:n,wait:7000,key:k,key:l | tee skill.log
           grep -q "Native HUD: Gelernt. Schaden 1/3" skill.log

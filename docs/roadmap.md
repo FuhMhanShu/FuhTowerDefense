@@ -89,7 +89,7 @@ Konzept: [Aufbau](concepts/aufbau.md).
 
 **Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level.
 
-Dazu gekommen (24.12.2026): zweites Level [Osterburg in Weida](concepts/osterburg.md), einzeln startbar. Der Platz in der
+Dazu gekommen (24.12.2026): zweites Level [Osterburg in Weida](concepts/osterburg.md), einzeln startbar, ebenso die [Burgruine Elsterberg](concepts/elsterberg.md). Der Platz in der
 Kampagne folgt mit der Story in M5 und M6.
 
 ## M5 · Looten, Superwaffe, Spielstand

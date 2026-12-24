@@ -5,7 +5,8 @@
   "engineVersion": "0.1.0",
   "startLevel": "levels/adorf.json",
   "levels": [
-    "levels/osterburg.json"
+    "levels/osterburg.json",
+    "levels/elsterberg.json"
   ],
   "game": "game.json",
   "modules": [
@@ -95,6 +96,34 @@
     {
       "id": "osterburg-features",
       "path": "assets/geo/osterburg_features.json"
+    },
+    {
+      "id": "ruin_wall",
+      "path": "prefabs/ruin_wall.json"
+    },
+    {
+      "id": "ruin_tower",
+      "path": "prefabs/ruin_tower.json"
+    },
+    {
+      "id": "ruin_palas",
+      "path": "prefabs/ruin_palas.json"
+    },
+    {
+      "id": "ruin_chapel",
+      "path": "prefabs/ruin_chapel.json"
+    },
+    {
+      "id": "ruin_well",
+      "path": "prefabs/ruin_well.json"
+    },
+    {
+      "id": "elsterberg-heightmap",
+      "path": "assets/geo/elsterberg.png"
+    },
+    {
+      "id": "elsterberg-features",
+      "path": "assets/geo/elsterberg_features.json"
     }
   ],
   "meshes": [

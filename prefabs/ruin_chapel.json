@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "id": "ruin_chapel",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "id": "front",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "translation": [
+              0,
+              0,
+              3.0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              9.6,
+              2.6,
+              0.7
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "translation": [
+              0,
+              0,
+              -3.0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              9.6,
+              2.6,
+              0.7
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "translation": [
+              -4.5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              0.7,
+              2.6,
+              6
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "translation": [
+              4.5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              0.7,
+              2.6,
+              6
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    }
+  ]
+}
