@@ -133,12 +133,12 @@ inline std::vector<fuhgl::render::MeshData> lanternFrames(int count = lanternSte
 // Bauplatz: gepflastertes Fundament mit Pflöcken und Seil.
 inline fuhgl::render::MeshData buildSite() {
     sc::Sculpt m;
-    m.add(sc::box({0, .03f, 0}, {3.6f, .14f, 3.6f}, .06f), stone);
-    for (const float x : {-1.7f, 1.7f})
-        for (const float z : {-1.7f, 1.7f}) m.add(sc::capsule({x, 0, z}, {x, .75f, z}, .1f, .07f), oak);
-    for (const float s : {-1.7f, 1.7f}) {
-        m.add(sc::capsule({s, .6f, -1.7f}, {s, .6f, 1.7f}, .03f, .03f), brass);
-        m.add(sc::capsule({-1.7f, .6f, s}, {1.7f, .6f, s}, .03f, .03f), brass);
+    m.add(sc::box({0, .03f, 0}, {4.7f, .14f, 4.7f}, .06f), stone);
+    for (const float x : {-2.2f, 2.2f})
+        for (const float z : {-2.2f, 2.2f}) m.add(sc::capsule({x, 0, z}, {x, .75f, z}, .1f, .07f), oak);
+    for (const float s : {-2.2f, 2.2f}) {
+        m.add(sc::capsule({s, .6f, -2.2f}, {s, .6f, 2.2f}, .03f, .03f), brass);
+        m.add(sc::capsule({-2.2f, .6f, s}, {2.2f, .6f, s}, .03f, .03f), brass);
     }
     return lighten(m.build(.05f, [](const Vec3& p, const Vec3& c) {
         if (c.x != stone.x) return c;

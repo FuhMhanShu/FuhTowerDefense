@@ -208,13 +208,13 @@ inline Frames magicOrb() {
     Frames frames;
     for (int k = 0; k < 4; ++k) {
         sc::Sculpt m;
-        m.add(sc::ball({0, 0, 0}, .33f + .04f * float(k % 2)), lilac);
-        m.add(sc::capsule({0, 0, .05f}, {0, 0, 1.5f + .2f * float(k % 2)}, .28f, .03f), violet);
+        m.add(sc::ball({0, 0, 0}, .17f + .02f * float(k % 2)), lilac);
+        m.add(sc::capsule({0, 0, .03f}, {0, 0, .8f + .1f * float(k % 2)}, .145f, .02f), violet);
         for (int i = 0; i < 5; ++i) {
             const float a = 1.2566f * (float(i) + .5f * float(k));
-            m.add(sc::capsule({.18f * std::cos(a), .18f * std::sin(a), 0}, {.6f * std::cos(a), .6f * std::sin(a), .45f}, .1f, .02f), i % 2 ? lilac : violet);
+            m.add(sc::capsule({.09f * std::cos(a), .09f * std::sin(a), 0}, {.31f * std::cos(a), .31f * std::sin(a), .24f}, .055f, .015f), i % 2 ? lilac : violet);
         }
-        frames.push_back(lighten(m.build(.05f), .002f).mesh);
+        frames.push_back(lighten(m.build(.03f), .002f).mesh);
     }
     return frames;
 }

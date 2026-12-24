@@ -12,6 +12,16 @@
 - **Farben:** flächig und gedeckt, keine Fototexturen; Leuchtfarbe nur für Wichtiges (Augen, Riss)
 - **Formen:** lesbar auf Entfernung, leicht überzeichnet (Kopf, Hände, Wunden)
 - **Proportionen:** menschlich, rund 1,85 m, keine Blockfiguren
+- **Maßstab:** 1 Einheit = 1 m, Bezug ist der Zombie mit 1,86 m (geprüft in `tests/models_test.cpp`)
+
+| Bauteil | Maß |
+|---|---|
+| Turm | Tür 2,1 m, Plattform 6,5 m |
+| Palisade | Stämme 26 cm dick, 3 m hoch |
+| Steinmauer | Wehrgang 2,9 m, Zinnen 4 m |
+| Magie-Geschoss | Kugel 35 cm |
+
+![Links Palisade, Tor und Steinmauer, rechts der Magie-Turm](../images/m4-massstab.png)
 
 ## Technik
 
