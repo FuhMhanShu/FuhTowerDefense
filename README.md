@@ -1,103 +1,71 @@
 # FuhTowerDefense – Zombies im Vogtland
 
-Ein Tower Defense Spiel, das in **echten Orten des Vogtlands** (Sachsen, Deutschland) spielt.
-Die Karten basieren auf echtem Gelände, dazu Gebäude, Straßen und Gewässer aus OpenStreetMap. Verteidige mittelalterliche
-Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen durch die Epochen.
+Ein Tower Defense, das an **echten Orten des Vogtlands** spielt. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
+mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
 
-> ⚠️ **Früher Prototyp: M1 ist mit Platzhaltern spielbar.** Alles unter „Vision“ ist geplant.
+![Adorf am Vormittag](docs/images/adorf.jpg)
 
-## Stand heute
-
-| Vorhanden | Fehlt noch (M1) |
+| | |
 | --- | --- |
-| Zombie, Turm, Armbrustschütze, Kisten und Basis als CSG-Modelle mit Animation | Animationen der übrigen Modelle |
-| Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
-| Weitere Level: [Osterburg in Weida](docs/concepts/osterburg.md) (`--level osterburg`) und [Burgruine Elsterberg](docs/concepts/elsterberg.md) (`--level elsterberg`), Gelände frei nachgebaut | echte Kartendaten, Platz in der Kampagne |
-| Felder, Bauernhöfe, Vieh, Obstwiesen und Windmühlen in allen Leveln ([Landschaft](docs/concepts/landschaft.md#felder-und-höfe)) | |
-| Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
-| Zombies laufen zur Basis; Türme bauen und schießen | Tests mit fünf Spielern (Tor zu M2) |
-| Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
-| 3 Kisten am Tag plündern | |
-| Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
-| Fallen: Rollstein, Pulverfässer mit Kettenreaktion, Balkenfalle | |
-| 5 Bauplätze; Armbrust, Katapult, Frost und Magie mit je drei Stufen | |
-| Skillbaum: Schaden, Reichweite, Spezial | |
-| [Spielwerte](docs/concepts/balance.md) in `balance.json`, ohne neuen Build änderbar | |
-| 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
-| Je Nacht eine Welle (8, 12, 16 Gegner): Zombie in fünf Kleidern; ab Nacht 2 Runner, Werfer, Kriecher und Seuchenträger; in Nacht 3 Ritter, Tank und König | Zauberer, Zombie-Tiere |
-| HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
-| Alle Modelle im Editor ansehen, ändern, durch animierte GLB ersetzen | |
+| ![Die Horde an der Palisade](docs/images/angriff.jpg) | ![Der König vor der Mauer](docs/images/koenig.jpg) |
+| ![Der Rollstein ist unterwegs](docs/images/rollstein.jpg) | ![Osterburg am Tag und bei Nacht](docs/images/osterburg.jpg) |
 
-![Aktueller Stand im Player: Morgen, Mittag, Nacht, Gewitter](docs/images/himmel-wetter.png)
+*Alle Bilder aus dem Spiel.*
 
-## Vision (geplant)
-
-Zombie-Wellen, Türme mit Skillbaum, Physik-Fallen, Tag und Nacht, Zeitreise durch die Epochen –
-an echten Orten des Vogtlands. Details: [docs/VISION.md](docs/VISION.md).
-
-![Konzeptbild, keine Spielszene](docs/images/vision/konzept-adorf-tag.png)
-
-*Konzeptbild, keine Spielszene.*
+**[Zum Spielhandbuch](docs/handbuch/README.md)**: Gegner, Waffen, Mauern, Fallen, Gebäude und Taktik mit Bildern und Werten.
 
 ## Schnellstart
 
 ```sh
-# Engine im festgepinnten Stand holen und das Spiel bauen
-tools/build.sh
+tools/build.sh                                   # holt die Engine im festgepinnten Stand und baut das Spiel
 
-# Spielen (hohe Grafik ab OpenGL 3.3, darunter automatisch Standard, auch Pi 5)
-build/fuh_tower_defense .
-build/fuh_tower_defense . --level osterburg
-build/fuh_tower_defense . --level elsterberg
+build/fuh_tower_defense .                        # Adorf
+build/fuh_tower_defense . --level osterburg      # Osterburg in Weida
+build/fuh_tower_defense . --level elsterberg     # Burgruine Elsterberg
 
-# schwächere Hardware, Messung, Editor
-build/fuh_tower_defense . --quality standard
-build/fuh_tower_defense . --benchmark 300
-build/fuh_tower_defense . --editor
+build/fuh_tower_defense . --quality standard     # schwächere Hardware
+build/fuh_tower_defense . --benchmark 300        # Bildzeit messen
+build/fuh_tower_defense . --editor               # Editor
 ```
 
-## Steuerung (Engine-Player)
+Die wichtigsten Tasten: **Linksklick** wählt und baut, **B** wechselt die Turmart, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
+die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
-| Taste | Aktion |
+## Stand heute
+
+Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagne, Speichern und ein fertiges Installationspaket.
+
+| Im Spiel | Fehlt noch |
 | --- | --- |
-| **W A S D** | Kamera verschieben |
-| **Mausrad** | Zoom |
-| **C** | Übersicht von oben und zurück |
-| **Rechte Maustaste**, **Bild auf/ab** | Kamera neigen (rechte Maustaste dreht auch) |
-| **Q / E** | Kamera drehen |
-| **N**, **V** | Nacht starten, Wetter durchschalten |
-| **B** | Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
-| **K**, **L** | Skillbaum durchblättern, Stufe lernen |
-| **T** | Tore öffnen oder schließen (das gewählte, sonst alle) |
-| **Tab** | Figur steuern (dort: E interagieren, Maus schaut) |
-| **1–9** | Gegenstand benutzen |
-| **R** | Neustart |
-| **F5 / F9** | Speichern / Laden |
-| **Esc** | Pausenmenü |
+| Adorf mit echten Kartendaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
+| Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
+| Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
+| Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |
+| Rollstein, Pulverfass, Balkenfalle | |
+| Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
+| Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
+| [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffe, Inventar, Spielstand |
+
+Wie es weitergeht: [Roadmap](docs/roadmap.md). Wohin es soll: [Vision](docs/VISION.md).
 
 ## Projektstruktur
 
 ```
 FuhTowerDefense/
+├── balance.json          # Spielwerte: Kosten, Schaden, Leben, Wellen
+├── game.json             # Vorräte und Anzeige
 ├── project.json          # Projektmanifest
-├── game.json             # Spielregeln (Gold, Leben, Wellen, Items)
-├── levels/               # Level (adorf, osterburg, elsterberg)
-├── prefabs/
-│   ├── enemies/          # Zombie-Typen
-│   ├── towers/           # Turm-Typen
-│   └── ...               # Wegpunkte, Basis, Bauplätze, Kisten
-├── assets/geo/           # Höhendaten + Modelle unter assets/models/
+├── levels/               # adorf, osterburg, elsterberg
+├── prefabs/              # Gegner, Basis, Bauplätze, Burgteile
+├── assets/               # Karten und GLB-Figuren
+├── *.hpp, main.cpp       # Spielmodul: Regeln und Modelle
+├── tools/                # Bauen, Karten, Handbuch-Tabellen, Bilder
+├── tests/                # Tests für Daten, Modelle, Werte und Doku
 ├── engine.commit         # festgepinnter Engine-Stand
-└── docs/                 # Dokumentation & Tutorials
+└── docs/                 # Handbuch, Tutorials, Technik
 ```
 
-## Dokumentation
-
-- [Übersicht](docs/README.md) – Tutorials, Konzepte, Entscheidungen
-- [Entwickler-Doku](docs/entwickler.md) – Engine erweitern, eigene Komponenten
-- [Plattform-Tests](docs/tests.md) – Pi 5, Desktop, WebGL
-- [Roadmap](docs/roadmap.md) – Meilensteine mit Abnahmekriterien
-- [Arbeitsweise](docs/arbeitsweise.md) – Definition of Done, Doku-Regeln
+Mehr dazu: [Dokumentation](docs/README.md) und [Entwickler-Doku](docs/entwickler.md).
 
 ## Lizenz
 

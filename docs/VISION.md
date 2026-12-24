@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: ec15021bdca0b72e135ca94efe57b285cd507bcf)successfully downloaded text file (SHA: 1349e2bbd86a3dfdb294803dc3ed0d1399025309)# Vision – FuhTowerDefense: Zombies im Vogtland
+# Vision – FuhTowerDefense: Zombies im Vogtland
 
 > *„Ein Tower Defense, das an echten Orten spielt – mit Comic-Look, Tag und Nacht,
 > und einer Zeitreise durch die Epochen."*
@@ -53,14 +53,14 @@ Zombie-Horden auf.
 ### 2. Grafik: stilisierter Comic-Look
 
 - **Stil**: Cel-Shading mit dunklen Konturen, siehe [Stilblatt](concepts/stil.md)
-- **Basis**: eigene Modelle mit flächigen Farben statt Fotorealismus
+- **Basis**: eigene Modelle mit flächigen Farben statt Fotorealismus, Struktur aus Relief-Texturen
 - **Tag-Nacht-Zyklus**: `WeatherSystem` mit `setTimeOfDay(0–24h)`, Sonnenstand/-farbe,
   Mond, Sterne, Wetter (Sonne → Wolken → Regen → Gewitter)
 - **Hardware-Skalierung**: Tier L (Pi 5, GL 3.1, 720p/30 FPS) bis Tier H (High-End, alle Effekte)
 
 ### 3. Gegner: Die Untoten
 
-Vom Grunt bis zum Zombie-König: [Gegner](concepts/gegner.md).
+Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
 ### 4. Zeitreise durch die Epochen
 
@@ -85,21 +85,17 @@ Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit**.
 
 ### 5. Türme & Skill-System
 
-Türme mit drei Ausbauzweigen: [Türme & Skills](concepts/tuerme-skills.md).
+Türme mit drei Ausbauzweigen: [Türme & Skills](handbuch/tuerme.md).
 
 ### 6. Ressourcen & Loot
 
-| Ressource | Quelle | Verwendung |
-| --- | --- | --- |
-| **Gold** | Jeder getötete Zombie | Türme bauen |
-| **Skillpunkte** | Elite-Gegner, Bosse | Turm-Upgrades |
-| **Holz** | Loot-Kisten, zerstörte Barrikaden | Holz-Türme, Fallen |
-| **Stein** | Felsbrocken, Steinbrüche in der Karte | Stein-Türme, Mauern |
-| **Eisen** | Elite-Zombies, Schmieden | Upgrade-Materialien |
+Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern ([Handbuch](handbuch/README.md)).
+
+Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, Ausrüstung für die Spielfigur.
 
 ### 7. Physik & Umgebung als Waffe
 
-Steine, Balken, Barrikaden: [Physik-Fallen](concepts/physik-fallen.md).
+Steine, Balken, Barrikaden: [Fallen](handbuch/fallen.md).
 
 ### 8. Plattformen
 

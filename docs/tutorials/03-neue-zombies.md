@@ -1,15 +1,20 @@
-# Tutorial 3: Zombie-Prefab anlegen
+# Tutorial 3: Eigenen Gegner anlegen
 
-1. `prefabs/enemies/zombie.json` kopieren, z. B. als `zombie_sprinter.json`.
-2. In der Kopie `id` ändern und bei `npc.agent` Werte anpassen (`speed`, `radius`, `height`).
-3. In `project.json` unter `assets` eintragen:
+## Ohne Programmieren: Werte und Mischung
 
-```json
-{"id": "zombie_sprinter", "path": "prefabs/enemies/zombie_sprinter.json"}
-```
+1. In `balance.json` unter `enemies` Leben, Gold oder Stärke ändern.
+2. Unter `nights` die Reihenfolge der Gegner ändern, zum Beispiel einen `"knight"` in die erste Nacht setzen.
+3. Spiel neu starten. Ein Tippfehler stoppt den Start und nennt die Stelle.
 
-4. Im Editor ins Level setzen und speichern.
+Tempo und Größe stehen in `prefabs/enemies/`, zum Beispiel `speed` in `runner.json`.
 
-Der Zombie patrouilliert nur. Pfad, Leben und Angriff fehlen noch, siehe [Gegner](../concepts/gegner.md).
+## Ohne Programmieren: anderes Aussehen
+
+Im Editor im Reiter **Meshes** `runner`, `runner-attack` und `runner-death` durch eine eigene GLB-Datei ersetzen
+([Modelle](../concepts/modelle.md#im-editor-ansehen-und-ändern)).
+
+## Neuer Typ
+
+Ein ganz neuer Typ braucht ein Prefab, drei Modelle und wenige Zeilen C++: [Neuer Gegner](../concepts/gegner.md#neuer-gegner).
 
 Weiter: [Vogtland-Ort importieren](04-geo-import.md)

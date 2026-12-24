@@ -1,6 +1,6 @@
 # Roadmap – FuhTowerDefense
 
-Stand: 23.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
+Stand: 24.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
 [Engine-Anforderungen](engine-anforderungen.md) (IDs `GE-`, `GL-`, `CO-`).
 
 Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
@@ -10,11 +10,11 @@ Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
 | Meilenstein | Ergebnis | Größe | Braucht vor allem |
 | --- | --- | --- | --- |
 | M0 ✅ | Gerüst: Projekt, Level Adorf, Prefabs | – | – |
-| **M1** | Mini-Level komplett spielbar (3 Tage) | L | TD-01 bis TD-06 |
-| M2 | Dieses Level auf Top-Niveau | XL | TD-07, TD-08, GL Grafik |
-| M3 | Aufbaustrategie: Adorf abriegeln | L | TD-04 Ausbaustufe |
-| M4 | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
-| M5 | Looten im Action-RPG-Stil, Superwaffe, Kampagnen-Spielstand | L | Engine M8, M9 |
+| M1 ✅ | Mini-Level komplett spielbar (3 Tage) | L | TD-01 bis TD-06 |
+| M2 ◐ | Dieses Level auf Top-Niveau | XL | TD-07, TD-08, GL Grafik |
+| M3 ✅ | Aufbaustrategie: Adorf abriegeln | L | TD-04 Ausbaustufe |
+| M4 ✅ | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
+| **M5** | Looten im Action-RPG-Stil, Superwaffe, Kampagnen-Spielstand | L | Engine M8, M9 |
 | M6 | **Demo:** Prolog + Mittelalter als exportiertes Spiel | L | Engine M10 |
 | M7 | Akt I: Antike | L | GL Epoche |
 | M8 | Akt III: Zukunft | XL | GL neue Epoche |
@@ -32,7 +32,7 @@ Am 22.12.2026 neu aufgesetzt.
 - [x] Engine-Stand festgepinnt ([ADR-004](adr/004-engine-version.md))
 - [x] CI prüft Projekt und lädt das Level
 
-## M1 · Mini-Level komplett spielbar (aktuell)
+## M1 · Mini-Level komplett spielbar ✅
 
 Mittelalter-Adorf: ein Pfad, ein Zombie-Typ, ein Turm-Typ, 3 Tage looten, bauen, nachts je
 eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
@@ -49,9 +49,9 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 | 1.8 ✅ | Tag → Dämmerung → Nacht, „Nacht jetzt starten“ | Spiel, GE-02 | Welle erst ab Dämmerung |
 | 1.9 ✅ | 3 Nächte, Sieg, Niederlage | Spiel | Beide Ausgänge per Test |
 
-**Tor zu M2:** Fünf Testspieler ohne Erklärung; macht der Wechsel aus Looten und Verteidigen Spaß?
+**Noch offen:** Fünf Testspieler ohne Erklärung; macht der Wechsel aus Looten und Verteidigen Spaß?
 
-## M2 · Dieses Level auf Top-Niveau
+## M2 · Dieses Level auf Top-Niveau (es fehlt die Messung)
 
 | Schritt | Aufgabe | Anforderung | Abnahme |
 | --- | --- | --- | --- |
@@ -64,11 +64,11 @@ eine Welle. Nur Sammeln – kein Inventar, keine Ausrüstung, kein Nahkampf.
 | 2.7 ◐ | Performance mit vielen Gegnern | TD-08, GE-03, GL-04 | Messwerte Pi 5, Ziel 30 FPS bei 720p |
 
 Dazu in M2 gekommen (23.12.2026): dichte Vegetation, Gras, Wind, Tiere und treibende Blätter
-([Landschaft](concepts/landschaft.md)). Für 2.7 sind die Modelle mit `reduceMesh` leichter
-(Zombie 26.380 → 6.048 Dreiecke); die Messung auf dem Pi 5 fehlt noch. Ebenfalls dazu: Fachwerkstadt mit
+([Landschaft](concepts/landschaft.md)). Für 2.7 kommt die Struktur
+aller Modelle aus Relief-Texturen statt aus Dreiecken ([Modelle](concepts/modelle.md)); die Messung auf dem Pi 5 fehlt noch. Ebenfalls dazu: Fachwerkstadt mit
 Natursteinpflaster und ein etwas kräftigerer Comic-Look.
 
-## M3 · Aufbaustrategie
+## M3 · Aufbaustrategie ✅
 
 Konzept: [Aufbau](concepts/aufbau.md).
 
@@ -79,20 +79,20 @@ Konzept: [Aufbau](concepts/aufbau.md).
 | 3.3 ✅ | Mauern angreifen, beschädigen, reparieren | TD-05, GE-05 | Ohne freien Weg fällt der schwächste Abschnitt |
 | 3.4 ✅ | Tore, Gräben, Flüsse als Sperre | GE-04 | Kein Zombie läuft durch Wasser oder Mauer |
 
-## M4 · Kampftiefe
+## M4 · Kampftiefe ✅
 
-- Gegner: Runner ✅, Tank ✅, Werfer ✅, Boss (König) ✅ ([Gegner](concepts/gegner.md))
-- Türme: Katapult ✅, Frost ✅, Ausbaustufen ✅, Magie ✅ ([Türme](concepts/tuerme-skills.md))
+- Gegner: Runner ✅, Tank ✅, Werfer ✅, Boss (König) ✅, Kriecher ✅, Seuchenträger ✅, Ritter ✅ ([Gegner](handbuch/gegner.md))
+- Türme: Katapult ✅, Frost ✅, Ausbaustufen ✅, Magie ✅ ([Türme](handbuch/tuerme.md))
 - [Physik-Fallen](concepts/physik-fallen.md): Rollstein ✅, Pulverfass ✅, Balkenfalle ✅
-- [Skillbaum](concepts/tuerme-skills.md#skillbaum) ✅
+- [Skillbaum](handbuch/tuerme.md#skillbaum) ✅
 - [Balancing-Werte in `balance.json`](concepts/balance.md) ✅, automatischer Test spielt Nächte headless durch ✅
 
-**Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level.
+**Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level. Erfüllt: Vier gewinnen auf allen drei Karten ([Taktik](handbuch/taktik.md)).
 
 Dazu gekommen (24.12.2026): zweites Level [Osterburg in Weida](concepts/osterburg.md), einzeln startbar, ebenso die [Burgruine Elsterberg](concepts/elsterberg.md). Der Platz in der
 Kampagne folgt mit der Story in M5 und M6.
 
-## M5 · Looten, Superwaffe, Spielstand
+## M5 · Looten, Superwaffe, Spielstand (als Nächstes)
 
 | Schritt | Aufgabe | Anforderung |
 | --- | --- | --- |

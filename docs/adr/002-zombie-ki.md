@@ -1,6 +1,6 @@
 # ADR-002: Zombie-KI mit Wegpunkt-Pfaden
 
-**Status:** Vorgeschlagen
+**Status:** Akzeptiert, in M3 erweitert: Ab `waypoint-2` suchen die Zombies den kürzesten freien Weg ([Mauern](../concepts/aufbau.md))
 **Datum:** 2026-12-22
 
 ## Entscheidung

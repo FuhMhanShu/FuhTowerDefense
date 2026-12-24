@@ -1,17 +1,17 @@
 # Stilblatt
 
-> Status: **entschieden** am 22.12.2026: stilisierter Comic-Look wie beim CSG-Zombie.
-> Am 23.12.2026 auf 40 Prozent abgeschwächt (`--comic 40`, Voreinstellung des Spiels; `--comic 100` ist der alte Look); warmes Gegenlicht an den Kanten zur Sonne ist seit 23.12.2026 dabei.
+> Entschieden am 22.12.2026: stilisierter Comic-Look. Seit dem 23.12.2026 dezent mit 40 Prozent Stärke (`--comic 40` ist voreingestellt).
 
-![Referenz](../images/vision/modell-zombie-csg.png)
+![Haus, Turm und Boden mit Relief](../images/relief.jpg)
 
 ## Merkmale
 
-- **Licht:** wenige klare Helligkeitsstufen (Cel-Shading), warmes Gegenlicht am Rand
-- **Kontur:** dunkle Linien an Silhouette und Überschneidungen
-- **Farben:** flächig und gedeckt, keine Fototexturen; Leuchtfarbe nur für Wichtiges (Augen, Riss)
-- **Formen:** lesbar auf Entfernung, leicht überzeichnet (Kopf, Hände, Wunden)
-- **Proportionen:** menschlich, rund 1,85 m, keine Blockfiguren
+- **Licht:** Helligkeitsstufen (Cel-Shading), warmes Gegenlicht an Kanten zur Sonne
+- **Kontur:** dunkle Linien am Umriss; in der Ferne verblassen Innenlinien
+- **Farben:** kräftig und flächig, keine Fototexturen. Leuchtfarbe nur für Wichtiges (Augen, Beulen, Kristalle, Feuer)
+- **Relief:** Fugen, Maserung, Stroh und Dellen kommen aus Texturen mit Parallax und Normal Map, nicht aus Dreiecken
+- **Figuren:** weniger Tusche als die Umgebung, nachts ein heller Rand, damit man sie erkennt
+- **Formen:** lesbar auf Entfernung, leicht überzeichnet
 - **Maßstab:** 1 Einheit = 1 m, Bezug ist der Zombie mit 1,86 m (geprüft in `tests/models_test.cpp`)
 
 | Bauteil | Maß |
@@ -19,17 +19,16 @@
 | Turm | Tür 2,1 m, Plattform 6,5 m |
 | Palisade | Stämme 26 cm dick, 3 m hoch |
 | Steinmauer | Wehrgang 2,9 m, Zinnen 4 m |
-| Magie-Geschoss | Kugel 35 cm |
-
-![Links Palisade, Tor und Steinmauer, rechts der Magie-Turm](../images/m4-massstab.png)
+| Bauernhaus, Scheune | 8 m, 9,6 m |
+| Kuh | 1,5 m |
 
 ## Technik
 
-Stärke seit 23.12.2026: 10 Farbstufen und kräftigere Linien. In der Ferne verblassen Innenlinien, sonst würden
-Fachwerkwände schwarz.
+Der Comic-Pass kommt aus FuhGlGraphics und läuft im Bild „high“ (ab OpenGL 3.3). Darunter, auch auf dem Raspberry Pi mit OpenGL 3.1, bleibt das
+Bild „standard“ ohne Comic-Look und Relief. Die Leistung auf echter Hardware ist noch nicht gemessen.
 
-Die Engine nutzt den Comic-Pass von FuhGlGraphics im Bild „high“ (OpenGL 3.3, GE-12). Darunter,
-auch auf dem Raspberry Pi mit Desktop-GL 3.1, bleibt das Bild „standard“ ohne Comic-Look. Die
-Leistung ist noch nicht gemessen.
+## Referenz vom Anfang
 
-![Aus der Engine](../images/comic-stil-engine.png)
+![Konzept: CSG-Zombie](../images/vision/modell-zombie-csg.png)
+
+*Konzeptbild, keine Spielszene.*

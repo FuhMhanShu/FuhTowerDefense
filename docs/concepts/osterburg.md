@@ -1,6 +1,6 @@
 # Level Osterburg (Weida)
 
-![Startansicht am Tag und in der Nacht, aus dem Spiel](../images/osterburg.png)
+![Startansicht am Tag und in der Nacht, aus dem Spiel](../images/osterburg.jpg)
 
 Starten: `build/fuh_tower_defense . --level osterburg`. Im Editor steht das Level in der Levelliste.
 In der Kampagne kommt es noch nicht vor, der Platz dafür steht als Vorschlag in der [Story](story.md#osterburg-in-weida).
@@ -18,14 +18,8 @@ Kernburg bis zum Bergfried. Auf den Seiten sperrt die Ringmauer, sie ist unzerst
 | Vor der Vorburg, im Kernburghof | je eine Balkenfalle |
 | Bergfried | Basis |
 
-Regeln, Gegner und Preise sind dieselben wie in Adorf. Testlauf mit den Taktiken der CI (20 Leben):
-
-| Taktik | Leben |
-| --- | --- |
-| Vier Armbrüste, zwei ausgebaut | 10 |
-| Katapult und Frost ohne Mauern | 16 |
-| Katapult und Frost hinter Zäunen | 17 |
-| Ausgebaute Magie mit Armbrust ohne Mauern | 14 |
+Regeln, Gegner und Preise sind dieselben wie in Adorf. Ergebnisse der Testläufe stehen bei
+[Taktik](../handbuch/taktik.md).
 
 ## Was echt ist und was nicht
 

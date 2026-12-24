@@ -1,6 +1,6 @@
 # ADR-004: Engine-Version festpinnen
 
-**Status:** Vorgeschlagen
+**Status:** Akzeptiert
 **Datum:** 2026-12-22
 
 ## Kontext

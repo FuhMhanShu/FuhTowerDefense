@@ -1,6 +1,6 @@
 # Level Burgruine Elsterberg
 
-![Startansicht am Tag, aus dem Spiel](../images/elsterberg.png)
+![Startansicht am Tag und in der Nacht](../images/elsterberg.jpg)
 
 Starten: `build/fuh_tower_defense . --level elsterberg`. In der Kampagne kommt es noch nicht vor, siehe Vorschlag in der
 [Story](story.md#burgruine-elsterberg).
@@ -18,14 +18,7 @@ Palas ab. Türme an der Innenecke erreichen beide Höfe.
 | Zwischen Vorhof und Haupthof | Bauabschnitte 6 bis 10, Gräben davor |
 | Palas | Basis |
 
-Testlauf mit den Taktiken der CI (20 Leben):
-
-| Taktik | Leben |
-| --- | --- |
-| Vier Armbrüste, zwei ausgebaut | 5 |
-| Katapult und Frost ohne Mauern | 14 |
-| Katapult und Frost hinter Zäunen | 16 |
-| Ausgebaute Magie mit Armbrust ohne Mauern | 15 |
+Ergebnisse der Testläufe stehen bei [Taktik](../handbuch/taktik.md).
 
 ## Was echt ist und was nicht
 

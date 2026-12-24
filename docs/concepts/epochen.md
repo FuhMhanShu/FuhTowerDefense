@@ -1,7 +1,6 @@
 # Epochen / Zeitreise
 
-> Status: **geplant**, noch nicht umgesetzt.
-
+> Status: Das Mittelalter ist **im Spiel**, die anderen Epochen sind geplant.
 
 Reihenfolge nach der [Story](story.md):
 
@@ -12,7 +11,5 @@ Reihenfolge nach der [Story](story.md):
 | II | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
 | III | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
 | Finale | Jetztzeit | `modern` | Der Riss öffnet sich erneut |
-
-M1 bleibt das Mittelalter-Level.
 
 Gleicher Ort, andere Zeit: Architektur, Props und Türme wechseln.

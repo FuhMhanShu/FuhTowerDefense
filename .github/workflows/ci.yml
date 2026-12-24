@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Projekt, Level und Prefabs prüfen
         run: python3 tests/check_project.py
+      - name: Handbuch, Verweise und Bilder prüfen
+        run: python3 tests/check_docs.py
       - name: Geodaten-Download testen
         run: python3 tests/test_fetch_geo.py
       - name: Uhrzeit und Wetterplan testen

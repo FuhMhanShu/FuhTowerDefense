@@ -1,8 +1,8 @@
-# Landschaft: Adorfer Markt
+# Landschaft
 
-![Tag und Nacht, aus dem Spiel](../images/stand-m2-markt.png)
+![Adorf am Vormittag](../images/adorf.jpg)
 
-- **Maßstab 1 : 1**, 800 m um den Markt ([ADR-005](../adr/005-kartenmassstab.md)), Häuser und Straßen
+- **Adorf:** Maßstab 1 : 1, 800 m um den Markt ([ADR-005](../adr/005-kartenmassstab.md)), Häuser und Straßen
   aus OpenStreetMap.
 - **Vegetation:** 6.000 Bäume, 7.000 Büsche, 44.000 Grasbüschel. Wo sie wachsen, bestimmen Landnutzung,
   Klima und Straßen. Um Basis, Bauplätze, Kisten und Wegpunkte bleiben 10 m frei.
@@ -12,7 +12,8 @@
 
 ## Felder und Höfe
 
-![Oben Felder bei Elsterberg, unten die Osterburg, aus dem Spiel](../images/felder.png)
+![Felder bei Elsterberg](../images/felder.jpg)
+![Hof bei Adorf](../images/hof.jpg)
 
 - **Felder:** Weizen, Roggen, Stoppeln mit Garben, Acker, Kohl, Flachs und Blumenwiesen, dazu schmale Streifen wie in der
   Dreifelderwirtschaft. Sie folgen dem Gelände, haben leicht geschwungene Furchen und Ränder, die in die Wiese übergehen.
@@ -29,22 +30,17 @@
 
 ## Mittelalterliche Stadt
 
-![Oben links vorher, oben rechts nachher, unten Überblick und Nacht](../images/m2-mittelalter.png)
-
 - **Häuser:** Die heutigen Umrisse bestimmen nur, wo Häuser stehen. Die Engine teilt sie in 7 bis 11 m breite
   Grundstücke und baut Fachwerkhäuser mit Steildach, Gauben und vorkragenden Stockwerken. Wände, Balken und
   Dächer sind bewusst krumm und schief, wie in den Konzeptbildern.
 - **Kirchen und Schuppen:** St. Michaelis und die anderen Kirchen sind mittelalterlich, Garagen sind Scheunen.
 - **Straßen:** helles Natursteinpflaster mit unregelmäßigem Rand.
 
-## Straßen, Wasser, Licht (M2.3)
-
-![Links vorher, rechts nachher](../images/m2-3-vorher-nachher.png)
+## Straßen, Wasser, Licht
 
 - **Straßen:** Pflaster mit Relief, Feldwege mit Schotter. Steine größer als echt, sonst flimmern sie aus der
   Strategieansicht.
-- **Brücken:** gepflasterte Fahrbahn, Mauerwerk, Fahrbahn auf Straßenhöhe. Der Fluss läuft mindestens 0,9 m darunter
-  ([Bild](../images/bruecke-weisse-elster.png)).
+- **Brücken:** gepflasterte Fahrbahn, Mauerwerk, Fahrbahn auf Straßenhöhe. Der Fluss läuft mindestens 0,9 m darunter.
 - **Weiße Elster:** fließt sichtbar von Süd nach Nord. OSM kennt sie hier nur als Fläche,
   `tools/crop_geo.py` macht daraus einen Flusslauf.
 - **Licht:** orange Abendsonne, bläulicher Mond, knapp ein Drittel der Fenster leuchtet, Laternen
@@ -55,7 +51,7 @@ Alle Werte stehen in `levels/adorf.json` unter `world.landscape` und `ambience`.
 
 ## Fackeln und Laternen
 
-![Fackeln und Laternen bei Nacht, aus dem Spiel](../images/nacht-lichter.png)
+![Fackeln und Laternen bei Nacht](../images/nacht-lichter.jpg)
 
 Fackeln stehen am Weg der Horde, Laternen an Straßen und auf den Höfen (`tools/farmland.py`). Das Licht gehört zum Modell
 (`ModelMesh::lamp`), eine neue Laterne in `scenery` leuchtet also von selbst. Es ist mit Absicht schwach: Es zeigt den Weg,

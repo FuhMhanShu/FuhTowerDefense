@@ -1,24 +1,27 @@
-# Tutorial 2: Level Adorf erkunden
+# Tutorial 2: Adorf im Editor erkunden
 
 ```sh
 build/fuh_tower_defense . --editor
 ```
 
-Die Objekte stehen in `levels/adorf.json`. Die Welt reicht in X und Z von -400 bis 400,
-die Mitte ist 0 / 0. Die Höhe Y muss zum Gelände passen.
+Die Objekte stehen in `levels/adorf.json`. Die Karte ist 800 m breit, X und Z reichen von -400 bis 400, 1 Einheit ist 1 m.
 
-| Objekt | Position X / Z |
+| Objekt | Ort X / Z |
 | --- | --- |
-| Spieler-Start | 0 / 0 |
-| Zombie | -60 / -60 |
-| Wegpunkte 1–4 | -40/-40 → -10/-35 → 10/-10 → 20/20 |
-| Basis | 40 / 40 |
-| Bauplätze 1–3 | -28/-46, 2/-30, 3/18 |
-| Kisten 1–3 | -5/5, 30/-15, -30/20 |
+| `zombie-spawn` | -83 / -73 (Freiberger Tor) |
+| `waypoint-1` bis `waypoint-4` | -74/-52, -61/2, -35/8, 15/-3 |
+| `base` | 60 / -13 |
+| `tower-slot-1` bis `tower-slot-5` | -68/10, -14/-5, 32/4, 0/11, 44/0 |
+| `chest-1` bis `chest-3` | -16/13, 44/-21, -94/19 |
+| `wall-1` bis `wall-10`, `ditch-…` | zwei Reihen vor dem Markt und vor der Basis |
+| `boulder-…`, `barrel-…`, `beam-…` | Fallen |
+| `kamera` | Startansicht, die Drehung ist die Blickrichtung |
 
-Gebäude, Straßen und Gewässer kommen aus OpenStreetMap. Die Karte ist noch etwa 1 : 3,6 gestaucht
-([ADR-005](../adr/005-kartenmassstab.md)), gerade Strecken zwischen Wegpunkten führen teils durch Häuser.
+Diese Namen sucht das Spielmodul in jeder Karte. `tests/check_project.py` meldet, wenn einer fehlt.
 
-Weg, Bauplätze und Kisten sind bisher nur Daten und Auslösezonen mit Platzhaltern.
+**Ausprobieren:** `tower-slot-2` verschieben, speichern, **Spielen** drücken. Die Höhe Y muss zum Gelände passen.
 
-Weiter: [Zombie-Prefab anlegen](03-neue-zombies.md)
+Gebäude, Straßen und Gewässer kommen aus OpenStreetMap und lassen sich hier nicht verschieben. Felder und Höfe stehen im Level unter
+`world.landscape` und sind nur im Spiel zu sehen.
+
+Weiter: [Eigenen Gegner anlegen](03-neue-zombies.md)
