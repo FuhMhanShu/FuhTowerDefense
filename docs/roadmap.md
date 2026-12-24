@@ -103,7 +103,8 @@ Konzepte: [Held](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.3 | Gruft unter Adorf als erster Dungeon, dazu der Spielstand | GE-01 | Gold, Mauern und Uhr überstehen den Wechsel |
 | 5.4 | Helden-Skillbaum und Ausrüstung | GE-07 | Mit Skills kommt er messbar weiter |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
-| 5.6 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
+| 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Held, Vorräte und Skills reisen mit |
+| 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 
 **Abnahme:** Spielstand laden ergibt dieselbe Nacht; die Glocke ist in einem Durchlauf erreichbar.
 
@@ -132,6 +133,11 @@ Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen (eigen
 
 Balancing, Tutorial im Spiel, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
 (GE-10), [Lizenz-Checkliste](../CREDITS.md#vor-einer-veröffentlichung) abarbeiten, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
+
+## Offenes Vogtland (langfristig)
+
+Das ganze Vogtland frei erkunden, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reisekarte kommt in M5,
+das Umland der Orte und die zusammenhängende Welt folgen nach der Demo (M6). **Abnahme je Stufe:** für sich spielbar.
 
 ## Optional
 

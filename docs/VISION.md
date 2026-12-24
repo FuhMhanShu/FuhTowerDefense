@@ -13,6 +13,9 @@ FuhTowerDefense ist ein Tower Defense, das **nicht an Fantasie-Orten**, sondern 
 entsprechen der Realität. Darauf baut ein strategisches Wellen-System gegen
 Zombie-Horden auf.
 
+Langfristig ist das **ganze Vogtland frei erkundbar**: ein großer Sandkasten mit vielen festen Orten, die man verteidigt. Die Reise
+endet in Plauen. Details: [Offenes Vogtland](concepts/offene-welt.md).
+
 ## Der Tageskreislauf
 
 **Tagsüber looten, ab der Dämmerung verteidigen.** Die Zombiehorden kommen immer mit der Dämmerung.

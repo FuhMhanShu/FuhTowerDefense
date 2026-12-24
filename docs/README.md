@@ -21,6 +21,7 @@
 | Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md) |
 | Karten | [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md) |
 | Held und Dungeons (M5) | [Held](concepts/held.md), [Dungeons](concepts/dungeons.md) |
+| Langfristig | [Offenes Vogtland](concepts/offene-welt.md) |
 | Geplant | [Story](concepts/story.md), [Epochen](concepts/epochen.md) |
 
 ## Projekt

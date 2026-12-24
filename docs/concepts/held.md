@@ -2,7 +2,8 @@
 
 > Status: **in Arbeit** (M5). Die Tabelle [Schritte](#schritte) zeigt, was schon im Spiel ist.
 
-Der Held ist die Figur des Spielers. Er befehligt die Verteidigung, zieht am Tag los und bringt die Beute heim.
+Der Held ist die Figur des Spielers. Er befehligt die Verteidigung, zieht am Tag los und bringt die Beute heim. Langfristig
+erkundet er das [ganze Vogtland](offene-welt.md).
 
 ## Tag
 
