@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "castle_old_palace",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              35.8,
+              11,
+              11.8
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    }
+  ]
+}

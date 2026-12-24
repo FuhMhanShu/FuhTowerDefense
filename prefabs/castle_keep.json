@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "id": "castle_keep",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              9.2,
+              20,
+              9.2
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "corner",
+      "parent": "base",
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {
+            "rotation-degrees": [
+              0,
+              45,
+              0
+            ]
+          }
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              9.2,
+              20,
+              9.2
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    }
+  ]
+}

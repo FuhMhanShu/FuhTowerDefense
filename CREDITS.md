@@ -8,7 +8,7 @@ Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)
 (`assets/models/`) und die Bilder (`docs/images/`). Modelle und Konzeptbilder entstehen aus den
 Skripten in `tools/`, der Screenshot aus dem Spiel.
 
-**Nicht** darunter fallen Geodaten (`assets/geo/`, `geo-raw/`). Dafür gelten die Lizenzen unten.
+**Nicht** darunter fallen die Geodaten von Adorf (`assets/geo/adorf*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
@@ -26,6 +26,9 @@ Die Kacheln fassen mehrere Quellen zusammen
 Gewässer, Landnutzung) sind aus OpenStreetMap abgeleitet: © OpenStreetMap contributors. Beide Dateien stehen unter der
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
 siehe [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). Stand: 22.12.2026.
+
+`assets/geo/osterburg.png`, `osterburg.json` und `assets/geo/osterburg_features.json` (Level Osterburg, Weida) sind eigene Arbeit aus
+`tools/make_osterburg.py`: frei nachgebaut, ohne Karten- oder Vermessungsdaten. Dafür gilt die Spiel-Lizenz.
 
 ## Vorgesehene Daten (noch nicht im Repo)
 

@@ -85,7 +85,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 if (!found) {
                     state = registry.create();
                     registry.emplace<BuildSelection>(state, BuildSelection{});
-                    registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"waypoint-3", 90.f, 18.f, 95.f, 60.f});
+                    registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"kamera", 90.f, 18.f, 0.f, 60.f});
                     for (int i = 1; i <= towerSlots; ++i) {
                         const std::string slot = "tower-slot-" + std::to_string(i);
                         const auto target = registry.create();

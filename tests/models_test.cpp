@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <utility>
 
 namespace {
 bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames, std::size_t budget) {
@@ -81,6 +82,17 @@ int main() {
         std::cout << "mauer: " << triangles << " Dreiecke, u bis " << u << " m\n";
         ok &= triangles > 100 && triangles < 9000 && u > 1.f;
     }
+    // Osterburg: Der Bergfried ist 54 m hoch, die Bauteile bleiben leicht, denn sie stehen oft im Bild.
+    using towerdefense::Masonry;
+    const std::pair<const char*, Masonry> castle[] = {{"bergfried", towerdefense::osterburg::bergfried()}, {"ringmauer", towerdefense::osterburg::ringWall()},
+                                                      {"mauerturm", towerdefense::osterburg::wallTower()}, {"altes schloss", towerdefense::osterburg::oldPalace()},
+                                                      {"neues schloss", towerdefense::osterburg::newPalace()}};
+    for (const auto& [name, part] : castle) {
+        const auto triangles = (part.rest.indices.size() + part.surface.indices.size()) / 3;
+        std::cout << name << ": " << triangles << " Dreiecke, " << height(part.rest) << " m hoch\n";
+        ok &= triangles > 100 && triangles < 5000 && !part.surface.indices.empty();
+    }
+    ok &= std::abs(height(castle[0].second.rest) - towerdefense::osterburg::bergfriedHeight) < .3f;
     // reduceMesh behält Gelenke: Der Zombie bewegt sich und ist leichter als der Rohling.
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
     const auto light = towerdefense::lighten(raw, .001f);

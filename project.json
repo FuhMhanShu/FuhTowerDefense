@@ -4,7 +4,9 @@
   "name": "FuhTowerDefense - Zombies im Vogtland",
   "engineVersion": "0.1.0",
   "startLevel": "levels/adorf.json",
-  "levels": [],
+  "levels": [
+    "levels/osterburg.json"
+  ],
   "game": "game.json",
   "modules": [
     "native.tower-defense"
@@ -65,6 +67,34 @@
     {
       "id": "adorf-markt-osm",
       "path": "assets/geo/adorf-markt_osm.json"
+    },
+    {
+      "id": "castle_wall",
+      "path": "prefabs/castle_wall.json"
+    },
+    {
+      "id": "castle_tower",
+      "path": "prefabs/castle_tower.json"
+    },
+    {
+      "id": "castle_keep",
+      "path": "prefabs/castle_keep.json"
+    },
+    {
+      "id": "castle_old_palace",
+      "path": "prefabs/castle_old_palace.json"
+    },
+    {
+      "id": "castle_new_palace",
+      "path": "prefabs/castle_new_palace.json"
+    },
+    {
+      "id": "osterburg-heightmap",
+      "path": "assets/geo/osterburg.png"
+    },
+    {
+      "id": "osterburg-features",
+      "path": "assets/geo/osterburg_features.json"
     }
   ],
   "meshes": [

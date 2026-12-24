@@ -17,6 +17,8 @@ prozedural generierter Welten. Jeder Level entspricht einem realen Ort im Vogtla
 
 ## Konsequenzen
 
+- Ausnahme seit 24.12.2026: Das Gelände der [Osterburg](../concepts/osterburg.md) ist vorläufig frei nachgebaut
+
 - Overpass API als externe Abhängigkeit beim Import
 - Datenquellen müssen im Spiel genannt werden, siehe [Lizenzen und Quellen](../../CREDITS.md)
 - Große Weltareas brauchen Streaming (bereits in Engine)

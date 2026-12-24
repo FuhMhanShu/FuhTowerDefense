@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "castle_new_palace",
+  "entities": [
+    {
+      "id": "base",
+      "parent": null,
+      "components": [
+        {
+          "type": "scene.transform",
+          "version": 1,
+          "fields": {}
+        },
+        {
+          "type": "physics.body",
+          "version": 1,
+          "fields": {
+            "shape": "box",
+            "size": [
+              21.8,
+              8.5,
+              10.8
+            ],
+            "stationary": true
+          }
+        }
+      ]
+    }
+  ]
+}

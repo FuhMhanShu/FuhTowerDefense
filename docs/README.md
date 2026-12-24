@@ -13,6 +13,7 @@
 - [Aufbaustrategie](concepts/aufbau.md)
 - [Eigene Modelle](concepts/modelle.md)
 - [Landschaft, Vegetation, Wind, Tiere](concepts/landschaft.md)
+- [Level Osterburg (Weida)](concepts/osterburg.md) (im Spiel)
 - [Stilblatt](concepts/stil.md)
 - [Gegner](concepts/gegner.md)
 - [Türme & Skill-System](concepts/tuerme-skills.md)

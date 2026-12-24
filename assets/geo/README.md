@@ -19,3 +19,8 @@ Copernicus data and information funded by the European Union - EU-DEM layers), S
 [Vollständige Liste](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
 
 Diese Daten stehen nicht unter der Lizenz des Spiels, siehe [CREDITS.md](../../CREDITS.md).
+
+# Osterburg (Weida)
+
+`osterburg.png`, `osterburg.json` und `osterburg_features.json`: 600 × 600 m, 1 Pixel = 1 m, frei nachgebaut mit
+`python3 tools/make_osterburg.py`. Keine Kartendaten, siehe [Level Osterburg](../../docs/concepts/osterburg.md).

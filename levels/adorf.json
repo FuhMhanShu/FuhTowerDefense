@@ -114,6 +114,28 @@
       }
     },
     {
+      "id": "kamera",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -35,
+          39.65,
+          8
+        ],
+        "rotation-degrees": [
+          0,
+          95,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "waypoint-4",
       "prefabAsset": "waypoint",
       "variantAsset": null,
@@ -138,6 +160,28 @@
     {
       "id": "base",
       "prefabAsset": "base",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          60,
+          35.98,
+          -13
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "burg",
+      "prefabAsset": "waypoint",
       "variantAsset": null,
       "transform": {
         "translation": [
@@ -910,6 +954,51 @@
           {
             "do": "message",
             "text": "USGS, NOAA. Details: CREDITS.md"
+          }
+        ]
+      },
+      {
+        "id": "game-over",
+        "when": {
+          "event": "variable",
+          "source": "game.lives"
+        },
+        "if": [
+          {
+            "variable": "game.lives",
+            "compare": "<=",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "lose",
+            "text": "Adorf ist gefallen! Die Zombies haben gewonnen."
+          }
+        ]
+      },
+      {
+        "id": "win",
+        "when": {
+          "event": "variable",
+          "source": "game.nights"
+        },
+        "if": [
+          {
+            "variable": "game.nights",
+            "compare": ">=",
+            "value": 3
+          },
+          {
+            "variable": "game.lives",
+            "compare": ">",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "win",
+            "text": "Drei Nächte überstanden. Adorf ist gerettet!"
           }
         ]
       }

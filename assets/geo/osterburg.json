@@ -1,0 +1,11 @@
+{
+  "encoding": "gray16",
+  "projection": "local",
+  "source": "handmade",
+  "attribution": "Gelände und Stadtplan der Osterburg: frei nachgebaut für FuhTowerDefense, keine Vermessungsdaten",
+  "minMeters": 1.7000047554048852,
+  "maxMeters": 40.29998922424588,
+  "metersPerPixel": 1.0,
+  "width": 601,
+  "height": 601
+}
