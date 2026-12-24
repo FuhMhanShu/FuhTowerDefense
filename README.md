@@ -18,7 +18,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | 3 Kisten am Tag plündern | |
 | Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
 | Fallen: Rollstein und Pulverfässer mit Kettenreaktion | Balken-Falle |
-| 5 Bauplätze; Armbrust, Katapult und Frost mit je drei Stufen | Magie |
+| 5 Bauplätze; Armbrust, Katapult, Frost und Magie mit je drei Stufen | |
 | Skillbaum: Schaden, Reichweite, Spezial | |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, ohne neuen Build änderbar | |
 | 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
@@ -62,7 +62,7 @@ build/fuh_tower_defense . --editor
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera neigen (rechte Maustaste dreht auch) |
 | **Q / E** | Kamera drehen |
 | **N**, **V** | Nacht starten, Wetter durchschalten |
-| **B** | Turmart wechseln (Armbrust, Katapult, Frost) |
+| **B** | Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
 | **K**, **L** | Skillbaum durchblättern, Stufe lernen |
 | **T** | Tore öffnen oder schließen (das gewählte, sonst alle) |
 | **Tab** | Figur steuern (dort: E interagieren, Maus schaut) |

@@ -82,9 +82,12 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(time, "time", "duskSeconds", duskSeconds, 1, 600);
     in.number(time, "time", "spawnSeconds", spawnSeconds, .1, 60);
 
-    const auto& towers = in.object(root, "", "towers", {"health", "archer", "catapult", "frost"});
+    const auto& towers = in.object(root, "", "towers", {"health", "manaMax", "manaPerSecond", "archer", "catapult", "frost", "magic"});
     in.numbers(towers, "towers", "health", towerHealth.data(), towerHealth.size(), 1, 1e5);
+    in.number(towers, "towers", "manaMax", manaMax, 1, 1e5);
+    in.number(towers, "towers", "manaPerSecond", manaPerSecond, .01, 1e4);
     for (auto& type : towerTypes) {
+        const bool magic = &type == &towerTypes[magicTower];
         const std::string path = std::string("towers.") + type.id;
         const auto& json = in.object(towers, "towers", type.id, {"minRange", "speed", "arc", "muzzle", "levels"});
         in.number(json, path, "minRange", type.minRange, 0, 100);
@@ -95,7 +98,11 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         for (std::size_t i = 0; in.ok() && i < type.levels.size(); ++i) {
             auto& level = type.levels[i];
             const std::string here = path + ".levels[" + std::to_string(i) + "]";
-            const auto& row = in.object(levels[i], here, "", {"cost", "damage", "interval", "range", "splash", "slow", "slowSeconds"});
+            std::set<std::string> keys{"cost", "damage", "interval", "range", "splash", "slow", "slowSeconds"};
+            if (magic) keys.insert("mana");
+            const auto& row = in.object(levels[i], here, "", keys);
+            if (magic) in.number(row, here, "mana", level.mana, 0, 1e5);
+            if (level.mana > manaMax) in.fail(here + ".mana", "ist größer als manaMax, der Turm könnte nie schießen");
             in.number(row, here, "cost", level.cost, 0, 99999);
             in.number(row, here, "damage", level.damage, 0, 1e5);
             in.number(row, here, "interval", level.interval, .05, 60);
@@ -107,7 +114,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         }
     }
 
-    const auto& skills = in.object(root, "", "skills", {"cost", "nightPoints", "damage", "range", "reload", "splash", "slow"});
+    const auto& skills = in.object(root, "", "skills", {"cost", "nightPoints", "damage", "range", "reload", "splash", "slow", "mana"});
     in.numbers(skills, "skills", "cost", skillCost.data(), skillCost.size(), 0, 99);
     in.number(skills, "skills", "nightPoints", nightPoints, 0, 99);
     const auto bonus = [&](const char* key, SkillBonus& values, double max) { in.numbers(skills, "skills", key, values.data() + 1, skillLevels, 0, max); };
@@ -115,6 +122,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     bonus("range", rangeBonus, 5);
     bonus("reload", reloadBonus, .9);
     bonus("splash", splashBonus, 5);
+    bonus("mana", manaBonus, .9);
     bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
 
     const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "king"});

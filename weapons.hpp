@@ -164,4 +164,76 @@ inline Frames boltHit(int count = 6) {
     return frames;
 }
 
+// Magie: Gold und Violett, damit man sie nicht mit dem Frostturm verwechselt.
+const Vec3 gilt{.82f, .60f, .18f}, violet{.48f, .16f, .86f}, lilac{.80f, .55f, 1.f}, robe{.20f, .10f, .34f};
+
+/// Goldener Stab mit Kristall in einer Fassung, zwei schwebende Ringe mit Runen. Beim Schuss hebt sich der Kristall und
+/// die Ringe drehen sich einmal weiter. Bild 0 ist Ruhe.
+inline Frames magicFrames(int count) {
+    Frames frames;
+    for (int k = 0; k < count; ++k) {
+        const float ph = float(k) / float(count), pulse = std::sin(3.1415927f * ph);
+        sc::Sculpt m;
+        m.add(sc::ball({0, .1f, 0}, {.7f, .16f, .7f}), robe); // Sockel mit Goldrand
+        for (int i = 0; i < 14; ++i) {
+            const float a = .4488f * float(i);
+            m.add(sc::ball({.62f * std::cos(a), .16f, .62f * std::sin(a)}, .08f), gilt);
+        }
+        m.add(sc::capsule({0, .1f, 0}, {0, 1.35f, 0}, .11f, .085f), gilt);
+        for (int i = 0; i < 9; ++i) { // Wicklung
+            const float a = 1.1f * float(i);
+            m.add(sc::ball({.1f * std::cos(a), .3f + .11f * float(i), .1f * std::sin(a)}, .055f), robe);
+        }
+        for (int i = 0; i < 4; ++i) { // Krallen der Fassung
+            const float a = 1.5708f * float(i) + .785f, c = std::cos(a), s = std::sin(a);
+            m.add(sc::capsule({0, 1.3f, 0}, {.3f * c, 1.55f, .3f * s}, .07f, .06f), gilt);
+            m.add(sc::capsule({.3f * c, 1.55f, .3f * s}, {.2f * c, 1.92f, .2f * s}, .06f, .02f), gilt);
+        }
+        const float y = 2.f + .25f * pulse, r = .25f + .07f * pulse; // Kristall: oben und unten spitz
+        m.add(sc::capsule({0, y - .5f, 0}, {0, y - .05f, 0}, .015f, r), violet);
+        m.add(sc::capsule({0, y - .05f, 0}, {0, y + .6f, 0}, r, .015f), lilac);
+        for (int ring = 0; ring < 2; ++ring)
+            for (int i = 0; i < 8; ++i) {
+                const float a = .7854f * (float(i) + ph * (ring ? -1.f : 1.f)), w = (ring ? .62f : .85f) + .12f * pulse;
+                const Vec3 p{w * std::cos(a), (ring ? 2.35f : 1.1f) + .1f * std::sin(2.f * a), w * std::sin(a)};
+                m.add(sc::box(p, i % 2 ? Vec3{.1f, .16f, .1f} : Vec3{.13f, .08f, .13f}, .02f), i % 2 ? lilac : gilt);
+            }
+        frames.push_back(lighten(m.build(.035f), .002f).mesh);
+    }
+    return frames;
+}
+
+/// Kugel mit Schweif; sie flackert im Flug.
+inline Frames magicOrb() {
+    Frames frames;
+    for (int k = 0; k < 4; ++k) {
+        sc::Sculpt m;
+        m.add(sc::ball({0, 0, 0}, .33f + .04f * float(k % 2)), lilac);
+        m.add(sc::capsule({0, 0, .05f}, {0, 0, 1.5f + .2f * float(k % 2)}, .28f, .03f), violet);
+        for (int i = 0; i < 5; ++i) {
+            const float a = 1.2566f * (float(i) + .5f * float(k));
+            m.add(sc::capsule({.18f * std::cos(a), .18f * std::sin(a), 0}, {.6f * std::cos(a), .6f * std::sin(a), .45f}, .1f, .02f), i % 2 ? lilac : violet);
+        }
+        frames.push_back(lighten(m.build(.05f), .002f).mesh);
+    }
+    return frames;
+}
+
+/// Sternförmiger Blitz, der nach oben zieht.
+inline Frames magicHit(int count = 8) {
+    Frames frames;
+    for (int k = 0; k < count; ++k) {
+        const float ph = (float(k) + .6f) / float(count), fade = 1.f - ph;
+        sc::Sculpt m;
+        m.add(sc::ball({0, .2f, 0}, .55f * fade + .05f), lilac);
+        for (int i = 0; i < 12; ++i) {
+            const float a = 2.4f * float(i), up = .9f * vary(i, 1.7f), w = std::sqrt(1.f - up * up), far = 1.9f * std::sqrt(ph);
+            const Vec3 out{w * std::cos(a), up + .4f * ph, w * std::sin(a)}, c{0, .2f, 0};
+            m.add(sc::capsule(c + out * (.35f * far), c + out * far, .24f * fade + .05f, .02f), i % 2 ? violet : lilac);
+        }
+        frames.push_back(lighten(m.build(.05f), .002f).mesh);
+    }
+    return frames;
+}
+
 } // namespace towerdefense::weapons

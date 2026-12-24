@@ -23,7 +23,7 @@ jobs:
 
   engine-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -147,7 +147,14 @@ jobs:
           grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
           run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
           grep -q "outcome won" walls.log
-          for log in won tactic walls; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Vierte Taktik: Magie mit Armbrust. Am Tag ist das Mana voll.
+          M=key:b,key:b,key:b
+          run --pick $C,$T1,$M,$K,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$T4,$K,key:n,wait:12000 | tee magic.log
+          grep -q "outcome won" magic.log
+          grep -q "Model magic-hit:" magic.log
+          run --pick $M,$K | tee mana.log
+          grep -q "Native HUD: Türme: 1, Mana 100/100" mana.log
+          for log in won tactic walls magic; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Skillbaum: Die erste Nacht gibt genau einen Punkt.
           run --pick $S,key:n,wait:7000,key:k,key:l | tee skill.log
           grep -q "Native HUD: Gelernt. Schaden 1/3" skill.log

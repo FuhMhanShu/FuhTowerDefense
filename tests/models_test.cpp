@@ -23,9 +23,10 @@ int main() {
     ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
     ok &= check("turm 3", {towerdefense::tower::mesh(2, .08f).rest}, 10000);
     ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 6000);
+    ok &= check("magie", towerdefense::weapons::magicFrames(3), 6000);
     ok &= check("frost", towerdefense::weapons::frostFrames(3), 6000);
     for (const auto& small : {towerdefense::weapons::bolt(), towerdefense::weapons::boulder(), towerdefense::weapons::iceShard(),
-                              towerdefense::weapons::boltHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
+                              towerdefense::weapons::boltHit(), towerdefense::weapons::magicOrb(), towerdefense::weapons::magicHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
                               std::vector{towerdefense::trapmodels::boulderStone(1.1f)}, towerdefense::trapmodels::blast(4.5f)}) {
         std::size_t most = 0;
         for (const auto& frame : small) most = std::max(most, frame.indices.size() / 3);

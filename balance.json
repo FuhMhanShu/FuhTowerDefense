@@ -3,6 +3,8 @@
   "time": {"daySeconds": 90, "duskSeconds": 10, "spawnSeconds": 3},
   "towers": {
     "health": [40, 65, 100],
+    "manaMax": 100,
+    "manaPerSecond": 3,
     "archer": {
       "minRange": 0,
       "speed": 45,
@@ -35,6 +37,17 @@
         {"cost": 80, "damage": 0.7, "interval": 1.5, "range": 16, "splash": 2.2, "slow": 0.5, "slowSeconds": 2.8},
         {"cost": 120, "damage": 1.2, "interval": 1.4, "range": 18, "splash": 2.7, "slow": 0.6, "slowSeconds": 3.2}
       ]
+    },
+    "magic": {
+      "minRange": 0,
+      "speed": 20,
+      "arc": 0.08,
+      "muzzle": 2.1,
+      "levels": [
+        {"cost": 160, "damage": 10, "interval": 2, "range": 20, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 20},
+        {"cost": 130, "damage": 17, "interval": 1.9, "range": 22, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 24},
+        {"cost": 180, "damage": 28, "interval": 1.8, "range": 24, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 28}
+      ]
     }
   },
   "skills": {
@@ -44,7 +57,8 @@
     "range": [0.08, 0.16, 0.25],
     "reload": [0.08, 0.16, 0.25],
     "splash": [0.25, 0.5, 0.8],
-    "slow": [0.05, 0.1, 0.15]
+    "slow": [0.05, 0.1, 0.15],
+    "mana": [0.15, 0.3, 0.45]
   },
   "enemies": {
     "zombie": {"health": 6, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 1},
