@@ -1,6 +1,6 @@
 # Türme & Skill-System
 
-> Status: Armbrust, Katapult und Frost mit je drei Stufen sind **im Spiel**. Magie, Skillbaum und die anderen Epochen
+> Status: Armbrust, Katapult und Frost mit je drei Stufen und der Skillbaum sind **im Spiel**. Magie und die anderen Epochen
 > sind geplant.
 
 ![Oben Katapult Stufe 3 und Frost Stufe 2, Stein im Flug; unten Einschlag und verlangsamte Zombies](../images/m4-tuerme.png)
@@ -39,4 +39,27 @@ Es gibt fünf Bauplätze. Zombies gehen um einen Turm herum.
 
 ## Skillbaum
 
-3 Zweige (Schaden, Reichweite, Spezial) mit je 3 Stufen. Skillpunkte geben Elite-Gegner und Bosse.
+**K** blättert durch drei Zweige, **L** lernt die gezeigte Stufe. Sie gilt sofort für alle Türme, auch für später gebaute. Ein
+Klick in die Welt schließt die Anzeige.
+
+![Nach der ersten Nacht: Schaden Stufe 1 gelernt](../images/m4-skillbaum.png)
+
+| Zweig | Stufe 1 / 2 / 3 |
+| --- | --- |
+| Schaden | +15 / 30 / 50 % |
+| Reichweite | +8 / 16 / 25 % |
+| Spezial, Armbrust | lädt 8 / 16 / 25 % schneller |
+| Spezial, Katapult | Umkreis +12 / 24 / 40 % |
+| Spezial, Frost | bremst +5 / 10 / 15 Prozentpunkte |
+
+- **Preis:** 1, 1 und 2 Skillpunkte je Stufe, 12 für alles.
+- **Punkte:** 1 je überstandener Nacht, 1 je Werfer und Tank, 2 für den König. Mehr als 11 gibt es nicht, du musst also wählen.
+  Durchgebrochene Gegner geben nichts.
+
+| Taktik im automatischen Spiel | ohne Skills | mit Skills |
+| --- | --- | --- |
+| Vier Armbrüste, zwei ausgebaut, Zweig Schaden | 10 von 20 Leben | 16 |
+| Katapult und Frost, Reichweite oder Spezial | 14 | 15 |
+| Katapult und Frost, Schaden | 14 | 14 |
+
+**Werte ändern:** `skillkinds.hpp`. Punkte je Gegner stehen in `enemies.hpp`.

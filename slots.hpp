@@ -2,6 +2,7 @@
 #pragma once
 
 #include "daycycle.hpp"
+#include "skills.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
 
@@ -24,6 +25,7 @@ struct BuildSelection {
     std::map<std::string, Tower> built; // Bauplätze mit Turm
     int type = 0;                       // Turmart für den nächsten Bau, B schaltet weiter
     int orders = 0;                     // schon ausgeführte Tastendrücke auf B
+    Skills skills{};                    // womit die Türme gerade rechnen
     std::string pending;                // Bauplatz, für den bezahlt wird
     Tower ordered;                      // was dafür entsteht
     std::string message;
@@ -46,9 +48,9 @@ inline std::string towerOffer(const BuildSelection& selection, const std::string
 }
 
 /// Werte des Turms für die Engine; beim Ausbau bleibt die Wartezeit bis zum nächsten Schuss.
-inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Tower& tower, float cooldown) {
+inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Tower& tower, float cooldown, const Skills& skills) {
     const auto& type = towerTypes[std::size_t(tower.type)];
-    const auto& level = type.levels[std::size_t(tower.level)];
+    const auto level = withSkills(tower.type, type.levels[std::size_t(tower.level)], skills);
     fuhgame::runtime::Attacker attacker;
     attacker.at = slot;
     attacker.range = level.range;
@@ -128,6 +130,15 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 });
                 for (const auto entity : ruins) registry.destroy(entity);
 
+                // Neuer Skill: gilt sofort für alle Türme.
+                if (const auto skills = currentSkills(registry); skills != selection.skills) {
+                    selection.skills = skills;
+                    registry.each<runtime::Attacker>([&](entity::Entity, runtime::Attacker& attacker) {
+                        const auto built = selection.built.find(attacker.at);
+                        if (built != selection.built.end()) attacker = attackerOf(attacker.at, built->second, attacker.cooldown, skills);
+                    });
+                }
+
                 for (const auto& slot : paid) {
                     const bool fresh = !selection.built.count(slot);
                     selection.built[slot] = selection.ordered;
@@ -137,7 +148,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     else registry.each<runtime::Attacker>([&](entity::Entity entity, runtime::Attacker& attacker) {
                         if (attacker.at == slot) tower = entity, cooldown = attacker.cooldown;
                     });
-                    auto attacker = attackerOf(slot, selection.ordered, cooldown);
+                    auto attacker = attackerOf(slot, selection.ordered, cooldown, selection.skills);
                     const float full = towerHealth[std::size_t(selection.ordered.level)]; // Ausbau macht auch heil
                     selection.built[slot].health = full;
                     if (fresh) {

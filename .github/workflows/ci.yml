@@ -143,6 +143,11 @@ jobs:
           run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
           grep -q "outcome won" walls.log
           for log in won tactic walls; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Skillbaum: Die erste Nacht gibt genau einen Punkt.
+          run --pick $S,key:n,wait:7000,key:k,key:l | tee skill.log
+          grep -q "Native HUD: Gelernt. Schaden 1/3" skill.log
+          run --pick $S,key:n,wait:7000,key:k,key:l,key:l | tee poor.log
+          grep -q "Native HUD: Zu wenig Punkte. Schaden 1/3" poor.log
           # Alle Gegner haben eigene Modelle, nicht die Standardfigur der Engine.
           grep -q "Model runner:" won.log
           grep -q "Model tank-death:" won.log

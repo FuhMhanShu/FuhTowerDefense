@@ -3,6 +3,7 @@
 
 #include "daycycle.hpp"
 #include "enemies.hpp"
+#include "skillkinds.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/combat.hpp>
@@ -108,6 +109,8 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
                     const auto reward = registry.create();
                     registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", enemyByName(name).gold});
+                    if (const int points = enemyByName(name).points; points > 0)
+                        registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(points)});
                     ++waves.defeated;
                 }
 
@@ -125,9 +128,16 @@ inline fuhgame::project::NativeSystem waveSystem(double interval) {
                     waves.number == waves.arrived + waves.defeated) {
                     // Nach der letzten Nacht bleibt der Tag stehen; die Regel "win" beendet das Spiel.
                     const int day = std::min(clock.day + 1, lastDay);
-                    registry.each<Clock>([&](entity::Entity, Clock& value) { value = {day, Phase::Day, 0.0, -1, 7.f, value.gateOrders, value.towerOrders}; });
+                    registry.each<Clock>([&](entity::Entity, Clock& value) {
+                        value.day = day; // die gezählten Tastendrücke bleiben
+                        value.phase = Phase::Day;
+                        value.time = 0.0;
+                        value.preview = -1;
+                        value.hour = 7.f;
+                    });
                     const auto survived = registry.create();
                     registry.emplace<runtime::VariableRequest>(survived, runtime::VariableRequest{"game.nights", 1.0});
+                    registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(nightPoints)});
                     if (day != clock.day) {
                         const auto next = registry.create();
                         registry.emplace<runtime::VariableRequest>(next, runtime::VariableRequest{"game.day", 1.0});
