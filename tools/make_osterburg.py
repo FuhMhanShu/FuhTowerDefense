@@ -71,6 +71,7 @@ def make_level(low):
     place("zombie-spawn", "spawn_point", -83, 73)
     for i, (x, z) in enumerate([(-74, 50), (-61, -2), (-35, -7), (15, 5)], 1):
         place(f"waypoint-{i}", "waypoint", x, z)
+    place("held", "waypoint", 50, -12, 90)  # hier steht der Held am Anfang
     place("kamera", "waypoint", 8, 2, -50)  # Startansicht: über den Hof, rechts der Bergfried
     place("base", "base", 64, 0)
     for i, (x, z) in enumerate([(-68, -10), (-14, 6), (33, 8), (0, -10), (46, -7)], 1):

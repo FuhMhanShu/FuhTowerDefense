@@ -145,7 +145,11 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     auto* obstacle = registry.get<runtime::Obstacle>(entity);
                     if (section->second > 0 && !obstacle) closing.emplace_back(entity, prop.at);
                     else if (section->second == 0 && obstacle) opening.emplace_back(entity, prop.at);
-                    else if (obstacle) obstacle->health = health, obstacle->gap = open ? gateGap : 0.f;
+                    else if (obstacle) {
+                        obstacle->health = health;
+                        obstacle->gap = open ? gateGap : 0.f;
+                        obstacle->friendGap = isGate(prop.at) ? gateGap : 0.f; // der Held schlüpft auch durchs geschlossene Tor
+                    }
                 });
                 for (const auto& [entity, at] : closing)
                     registry.emplace<runtime::Obstacle>(entity, runtime::Obstacle{at, 3.5f, isDitch(at) ? 1.4f : .5f, walls.health[at], acceptedDetour});
@@ -153,8 +157,13 @@ inline fuhgame::project::NativeSystem wallSystem() {
                 if (day) walls.attacked.clear();
                 // Tagsüber zeigen Pfeile am Boden, wo die Horde nachts langläuft.
                 const bool preview = registry.get<runtime::RoutePreview>(state) != nullptr;
-                if (day && !preview) registry.emplace<runtime::RoutePreview>(state, runtime::RoutePreview{horde::start, horde::route()});
-                else if (!day && preview) registry.remove<runtime::RoutePreview>(state);
+#ifdef TD_KONZEPT // Konzeptgrafiken ohne Pfeile
+                const bool shown = false;
+#else
+                const bool shown = day;
+#endif
+                if (shown && !preview) registry.emplace<runtime::RoutePreview>(state, runtime::RoutePreview{horde::start, horde::route()});
+                else if (!shown && preview) registry.remove<runtime::RoutePreview>(state);
                 *registry.get<Walls>(state) = std::move(walls);
             }};
 }

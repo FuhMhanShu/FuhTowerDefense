@@ -70,23 +70,40 @@ jobs:
           grep -q "Native HUD: Türme: 2" build.log
           grep -Eq "Native HUD: Besiegt: [1-9]" build.log
           # Kisten: einmal am Tag, nicht ab der Dämmerung, am nächsten Tag wieder voll.
-          run --pick chest-1,chest-1 | tee loot.log
+          run --pick chest-1,until:wartet_auf_Befehle:3600,chest-1,until:wartet_auf_Befehle:3600 | tee loot.log
           grep -q "Native HUD: Die Kiste ist leer" loot.log
-          run --pick chest-1,key:n,chest-2 | tee dusk.log
+          run --pick chest-1,until:wartet_auf_Befehle:3600,key:n,chest-2 | tee dusk.log
           grep -q "Native HUD: Looten geht nur am Tag" dusk.log
-          run --pick chest-1,key:n,wait:7000,chest-1 | tee day.log
+          run --pick chest-1,until:wartet_auf_Befehle:3600,key:n,until:Tag_2:9000,chest-1,until:wartet_auf_Befehle:3600 | tee day.log
           grep -q "Native HUD: Kiste: +30 Gold" day.log
           grep -q "Native HUD: Kisten voll: 2" day.log
+          # Held: erreicht jede Kiste auf jeder Karte, kämpft auf Befehl, fällt gegen die Übermacht und steht am Morgen wieder da.
+          for level in adorf osterburg elsterberg; do
+            run --level $level --pick chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600 | tee hero.log
+            grep -q "Native HUD: Kisten voll: 0" hero.log
+            if grep -q "found no way" hero.log; then exit 1; fi
+          done
+          run --pick go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
+          grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
+          sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json levels prefabs assets weak/ && mv weak.json weak/balance.json
+          timeout 150 build/fuh_tower_defense weak --quality standard --pick go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
+          if grep -q "Never shown" fallen.log; then exit 1; fi
+          timeout 150 build/fuh_tower_defense weak --quality standard --pick go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
+          grep -Eq "Native HUD: Held 2/2: wartet" risen.log
+          # Alle Abschnitte zu: Der Held kommt durch sein eigenes Tor hinaus zur Kiste und zurück.
+          run --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5,chest-3,until:wartet_auf_Befehle:3600 | tee owngate.log
+          grep -q "Native HUD: Kisten voll: 0" owngate.log
+          if grep -q "found no way" owngate.log; then exit 1; fi
           # Bauabschnitte: kosten Material, bleiben über Nacht stehen, Bauen nur am Tag.
           run --pick wall-1,wall-1,wall-2,wall-2,wall-2 | tee wall.log
           grep -q "Native HUD: Abschnitt 2: Zaun, Zu wenig Material" wall.log
           run --pick wall-1,wall-1,key:n,wall-1,wall-1 | tee wallnight.log
           grep -q "Native HUD: Abschnitt 1: Zaun, Bauen geht nur am Tag" wallnight.log
-          run --pick chest-1,chest-2,wall-2,wall-2,wall-2,key:n,wait:7000,wall-2 | tee wallday.log
+          run --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-2,wall-2,wall-2,key:n,wait:7000,wall-2 | tee wallday.log
           grep -q "Native HUD: Tag 2 " wallday.log
           grep -q "Native HUD: Abschnitt 2: Steinmauer, gebaut" wallday.log # auf der Palisade vom Vortag
           # Vier von fünf Abschnitten zu: Die Horde nimmt die Lücke und lässt die Zäune heil.
-          F=chest-1,chest-2,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4
+          F=chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4
           run --pick $F,key:n --ticks 7000 | tee gap.log
           grep -q "Native HUD: Abschnitt 4: Zaun$" gap.log || grep -q "Native HUD: Abschnitt 4: Zaun, gebaut" gap.log
           grep -q "Spawned 8, removed 8" gap.log
@@ -120,7 +137,7 @@ jobs:
           grep -q "Native HUD: Rollstein 1: ausgelöst, Fallen scharf: 3" traps.log
           grep -q "Native HUD: Besiegt: 3" traps.log
           # Balkenfalle: mehrmals in einer Nacht, erst nach dem Aufziehen; am nächsten Tag ist sie verbraucht.
-          B=chest-1,chest-2,beam-1,beam-1,key:n,wait:2300,beam-1,wait:60
+          B=chest-1,chest-2,until:wartet_auf_Befehle:3600,beam-1,beam-1,key:n,wait:2300,beam-1,wait:60
           run --pick $B,beam-1 | tee beam.log
           grep -Eq "Native HUD: Balkenfalle 1: wird aufgezogen, noch [1-9]" beam.log
           run --pick $B,wait:500,beam-1,wait:560,beam-1,wait:560,beam-1,wait:5000 | tee beams.log
@@ -130,7 +147,7 @@ jobs:
           grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
           # Spielwerte ohne neuen Build ändern: eine Kiste gibt 77 statt 30 Gold. Ein Tippfehler stoppt den Start und nennt die Stelle.
           sed -i 's/"chest": {"gold": 30/"chest": {"gold": 77/' rich/balance.json
-          timeout 150 build/fuh_tower_defense rich --quality standard --pick chest-1 2>&1 | tee values.log
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick chest-1,until:wartet_auf_Befehle:3600 2>&1 | tee values.log
           grep -q "Native HUD: Kiste: +77 Gold" values.log
           sed -i 's/"gold": 77/"gould": 77/' rich/balance.json
           if build/fuh_tower_defense rich --ticks 1 > broken.log 2>&1; then exit 1; fi
@@ -142,23 +159,23 @@ jobs:
           grep -q "outcome lost" thrown.log
           grep -q "Native HUD: Türme: 0" thrown.log
           # Drei Taktiken gewinnen: ausgebaute Armbrüste, Katapult mit Frost, dasselbe hinter Zäunen mit den meisten Leben.
-          C=chest-1,chest-2,chest-3
+          C=chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600
           T1=tower-slot-1,tower-slot-1
           K=tower-slot-2,tower-slot-2
           T3=tower-slot-3,tower-slot-3
           T4=tower-slot-4,tower-slot-4
           F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
-          run --pick $C,$T1,$K,key:n,wait:7000,$C,$K,$T3,key:n,wait:8000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
+          run --pick $C,$T1,$K,key:n,until:Tag_2:9000,$C,$K,$T3,key:n,until:Tag_3:9000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
           grep -q "outcome won" won.log
-          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
+          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
           grep -q "outcome won" tactic.log
           grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
           grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
-          run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
+          run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$F,$K,key:n,until:Tag_3:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
           grep -q "outcome won" walls.log
           # Vierte Taktik: Magie mit Armbrust. Am Tag ist das Mana voll.
           M=key:b,key:b,key:b
-          run --pick $C,$T1,$M,$K,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$T4,$K,key:n,wait:12000 | tee magic.log
+          run --pick $C,$T1,$M,$K,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$T4,$K,key:n,wait:12000 | tee magic.log
           grep -q "outcome won" magic.log
           grep -q "Model magic-hit:" magic.log
           run --pick $M,$K | tee mana.log
@@ -168,17 +185,17 @@ jobs:
           run --level osterburg --pick key:n --ticks 7000 | tee weida.log
           grep -q "Spawned 8, removed 8" weida.log
           grep -q "Variable game.lives = 12" weida.log
-          run --level osterburg --pick chest-1,chest-2,boulder-1,boulder-1,key:n,wait:1400,boulder-1,wait:420 | tee weidastone.log
+          run --level osterburg --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,boulder-1,boulder-1,key:n,wait:1400,boulder-1,wait:420 | tee weidastone.log
           grep -Eq "Native HUD: Besiegt: [2-9]" weidastone.log
-          run --level osterburg --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
+          run --level osterburg --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
           grep -q "outcome won" weidawon.log
           for log in weida weidawon; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Drittes Level Elsterberg: der Weg knickt im Hof ab, Zäune mit Katapult und Frost gewinnen.
           run --level elsterberg --pick key:n --ticks 7000 | tee elster.log
           grep -q "Spawned 8, removed 8" elster.log
-          run --level elsterberg --pick chest-1,chest-2,boulder-1,boulder-1,key:n,wait:1300,boulder-1,wait:300 | tee elsterstone.log
+          run --level elsterberg --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,boulder-1,boulder-1,key:n,wait:1300,boulder-1,wait:300 | tee elsterstone.log
           grep -Eq "Native HUD: Besiegt: [2-9]" elsterstone.log
-          run --level elsterberg --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee elsterwon.log
+          run --level elsterberg --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$F,$K,key:n,until:Tag_3:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee elsterwon.log
           grep -q "outcome won" elsterwon.log
           for log in elster elsterwon; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Skillbaum: Die erste Nacht gibt genau einen Punkt.

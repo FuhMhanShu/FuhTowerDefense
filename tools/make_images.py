@@ -29,6 +29,7 @@ MORNING = "wait:1500"  # gegen 10 Uhr: Sonne von der Seite
 
 # ---- Fotostudio ----
 FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king"]
+HELD = "hero-idle"
 HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
 SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens"]
@@ -38,6 +39,8 @@ def spot(name):
     """Platz eines Ausstellungsstücks im Studio."""
     if name in FIGURES:
         return -120 + 12 * FIGURES.index(name), 0
+    if name == HELD:
+        return -140, 0
     if name in HOUSES:
         i = list(HOUSES).index(name)
         return -240 + 80 * (i % 7), -110 - 90 * (i // 7)
@@ -70,6 +73,7 @@ def studio(folder):
     put("base", "base", 200, 250)
     put("burg", "waypoint", 200, 250)
     put("kamera", "waypoint", 0, 100)
+    put("held", "waypoint", 150, 0)
     for i in range(5):  # Türme: Stufe 1 bis 3 nebeneinander
         put(f"tower-slot-{i + 1}", "tower_slot", -60 + 8 * i, 110)
     for i in range(3):
@@ -85,7 +89,7 @@ def studio(folder):
         put(f"barrel-{n + 1}", "waypoint", -80 + 7 * n, 150)
     put("beam-1", "waypoint", -30, 150, 40)
     put("beam-2", "waypoint", -10, 150, 40)
-    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 200.0} for n in FIGURES + SMALL]
+    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 200.0} for n in [HELD, *FIGURES, *SMALL]]
     scenery += [{"model": n, "x": -200 + 1.55 * (i % 6), "z": 60.0 * (i // 6), "turn": 190.0} for i, n in enumerate(FIGURES)]  # Gruppenbild
     scenery += [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": float(turn)} for n, turn in HOUSES.items()]
     level = json.loads((ROOT / "levels/adorf.json").read_text(encoding="utf-8"))

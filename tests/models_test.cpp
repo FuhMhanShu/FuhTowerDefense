@@ -66,6 +66,7 @@ int main() {
     ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 3000);
     ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 3000);
     ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 5000);
+    for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 3500);
     // Kleider des Zombies und die drei Gegner aus undead.hpp: Gang, Sterben und Angriff, leicht und unterscheidbar.
     {
         const auto figures = towerdefense::undead::models();

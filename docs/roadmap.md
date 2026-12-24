@@ -14,7 +14,7 @@ Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
 | M2 ◐ | Dieses Level auf Top-Niveau | XL | TD-07, TD-08, GL Grafik |
 | M3 ✅ | Aufbaustrategie: Adorf abriegeln | L | TD-04 Ausbaustufe |
 | M4 ✅ | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
-| **M5** | Looten im Action-RPG-Stil, Superwaffe, Kampagnen-Spielstand | L | Engine M8, M9 |
+| **M5** | Held, Looten, Dungeons, Superwaffe, Spielstand | XL | Engine M8, M9 |
 | M6 | **Demo:** Prolog + Mittelalter als exportiertes Spiel | L | Engine M10 |
 | M7 | Akt I: Antike | L | GL Epoche |
 | M8 | Akt III: Zukunft | XL | GL neue Epoche |
@@ -92,14 +92,19 @@ Konzept: [Aufbau](concepts/aufbau.md).
 Dazu gekommen (24.12.2026): zweites Level [Osterburg in Weida](concepts/osterburg.md), einzeln startbar, ebenso die [Burgruine Elsterberg](concepts/elsterberg.md). Der Platz in der
 Kampagne folgt mit der Story in M5 und M6.
 
-## M5 · Looten, Superwaffe, Spielstand (als Nächstes)
+## M5 · Held, Looten, Dungeons, Superwaffe (in Arbeit)
 
-| Schritt | Aufgabe | Anforderung |
-| --- | --- | --- |
-| 5.1 | Spielfigur am Tag, einfacher Nahkampf | TD-03, GE-06 |
-| 5.2 | Inventar und Ausrüstung | GE-07 |
-| 5.3 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 |
-| 5.4 | Speichern über mehrere Tage inklusive Modulzustand | GE-01 |
+Konzepte: [Held](concepts/held.md), [Dungeons](concepts/dungeons.md).
+
+| Schritt | Aufgabe | Anforderung | Abnahme |
+| --- | --- | --- | --- |
+| 5.1 ✅ | Held läuft per Klick, kämpft und plündert | TD-03, GE-06 | Er erreicht jede Kiste auf jeder Karte |
+| 5.2 | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | GE-04 | Weiter draußen lohnt sich, ist aber riskant |
+| 5.3 | Gruft unter Adorf als erster Dungeon, dazu der Spielstand | GE-01 | Gold, Mauern und Uhr überstehen den Wechsel |
+| 5.4 | Stufen, Helden-Skillbaum, aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | GE-07 | Mit Skills kommt er messbar weiter |
+| 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
+| 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Held, Vorräte und Skills reisen mit |
+| 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 
 **Abnahme:** Spielstand laden ergibt dieselbe Nacht; die Glocke ist in einem Durchlauf erreichbar.
 
@@ -128,6 +133,11 @@ Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen (eigen
 
 Balancing, Tutorial im Spiel, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
 (GE-10), [Lizenz-Checkliste](../CREDITS.md#vor-einer-veröffentlichung) abarbeiten, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
+
+## Offenes Vogtland (langfristig)
+
+Das ganze Vogtland frei erkunden, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reisekarte kommt in M5,
+das Umland der Orte und die zusammenhängende Welt folgen nach der Demo (M6). **Abnahme je Stufe:** für sich spielbar.
 
 ## Optional
 

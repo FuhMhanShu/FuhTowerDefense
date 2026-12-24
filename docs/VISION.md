@@ -5,13 +5,28 @@
 
 > Dieses Dokument beschreibt das **Ziel**. Den Stand zeigt die [README](../README.md#stand-heute).
 
+## Die Idee in fünf Sätzen
+
+1. Am **Tag** zieht der **Held** los, schlägt Untote und sammelt Beute, im Stil von Diablo.
+2. In der **Nacht** verteidigt er einen Ort mit Türmen, Mauern und Fallen gegen die Horde.
+3. Beides stärkt sich gegenseitig: Beute verbessert die Verteidigung, gehaltene Orte bringen den Helden weiter.
+4. Schauplatz ist das **ganze Vogtland**, frei erkundbar, mit echten Orten und echten wie erfundenen **Dungeons**.
+5. Die Reise endet in **Plauen**.
+
+![Kreislauf aus Abenteuer, Beute, Verteidigung und neuen Orten](images/vision/konzept-spielkreislauf.jpg)
+
+| Baustein | Konzept | Stand |
+| --- | --- | --- |
+| Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
+| Held | [Held](concepts/held.md) | erster Schritt im Spiel |
+| Dungeons | [Dungeons](concepts/dungeons.md) | geplant |
+| Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
+| Epochen und Superwaffen | [Story](concepts/story.md) | geplant |
+
 ## Das Kernversprechen
 
-FuhTowerDefense ist ein Tower Defense, das **nicht an Fantasie-Orten**, sondern an
-**echten Dörfern und Städten des Vogtlands** in Sachsen spielt. Die Karten werden
-über OpenStreetMap und Höhendaten importiert – Gebäude, Straßen, Flüsse und Gelände
-entsprechen der Realität. Darauf baut ein strategisches Wellen-System gegen
-Zombie-Horden auf.
+FuhTowerDefense spielt **nicht an Fantasie-Orten**, sondern an **echten Dörfern und Städten des Vogtlands**. Karten entstehen aus OpenStreetMap
+und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirklichkeit. Wo Daten fehlen, wird frei nachgebaut und so gekennzeichnet.
 
 ## Der Tageskreislauf
 
@@ -19,11 +34,11 @@ Zombie-Horden auf.
 
 | Phase | Was passiert |
 | --- | --- |
-| **Tag** | Im Action-RPG-Stil die Umgebung erkunden und looten, dann bauen |
+| **Tag** | Mit dem [Helden](concepts/held.md) die Umgebung und [Dungeons](concepts/dungeons.md) erkunden, kämpfen und looten, dann bauen |
 | **Dämmerung** | Warnung, Rückweg ins Dorf, letzte Vorbereitungen |
 | **Nacht** | Horden greifen an, Verteidigung mit Türmen und Fallen |
 
-- Weiter draußen gibt es bessere Beute, aber der Rückweg kostet Zeit.
+- Weiter draußen gibt es bessere Beute und stärkere Gegner, und der Rückweg kostet Zeit.
 - Die Nächte werden von Tag zu Tag härter.
 - „Nacht jetzt starten“ verhindert Leerlauf.
 
@@ -32,6 +47,28 @@ Zombie-Horden auf.
 ![Konzept: Angriff in der Nacht](images/vision/konzept-nachtangriff.png)
 
 *Konzeptbilder, keine Spielszenen.*
+
+## Der Held
+
+Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
+und zufällige Beute sorgen dafür, dass es über viele Stunden etwas zu erreichen gibt.
+
+![Held mitten in einer Horde](images/vision/konzept-held-abenteuer.jpg)
+![Ausrüstung, Fund und Skillbaum](images/vision/konzept-held-ausruestung.jpg)
+
+## Dungeons
+
+Unter dem Land liegen Höhlen, Grüfte und Stollen, allen voran die Drachenhöhle Syrau. Dort gibt es die beste Beute, aber oben läuft die Uhr weiter.
+
+![Der Held kämpft in der Drachenhöhle gegen einen Drachen](images/vision/konzept-drachenhoehle.jpg)
+
+## Das ganze Vogtland
+
+Der Held wählt seinen Weg selbst. Viele feste Orte lassen sich verteidigen und werden zu Stützpunkten. Am Ende steht Plauen.
+
+![Reisekarte des Vogtlands mit Orten, Dungeon und Ziel Plauen](images/vision/konzept-reisekarte.jpg)
+
+*Konzeptgrafiken, keine Spielszenen. Die Lage der Orte auf der Karte ist ungefähr.*
 
 ## Die Säulen der Vision
 
@@ -45,6 +82,7 @@ Zombie-Horden auf.
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
 | **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | Finale: Brückenverteidigung |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
+| **Syrau** | Drachenhöhle mit Tropfsteinen und Seen | [Dungeon](concepts/dungeons.md#drachenhöhle-syrau) mit Drachen |
 
 - Import via `geo_import` (Overpass API + Terrain Tiles)
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant
@@ -91,7 +129,7 @@ Türme mit drei Ausbauzweigen: [Türme & Skills](handbuch/tuerme.md).
 
 Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern ([Handbuch](handbuch/README.md)).
 
-Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, Ausrüstung für die Spielfigur.
+Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, bewachte Kisten, Dungeons und Ausrüstung für den Helden.
 
 ### 7. Physik & Umgebung als Waffe
 

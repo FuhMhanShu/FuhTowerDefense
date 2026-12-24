@@ -1,7 +1,8 @@
-// M1.7: Tagsüber Kisten plündern; neu gefüllt werden sie nur, wenn ein neuer Tag beginnt.
+// M1.7, M5.1: Tagsüber plündert der Held Kisten (held.hpp); neu gefüllt werden sie nur, wenn ein neuer Tag beginnt.
 #pragma once
 
 #include "daycycle.hpp"
+#include "held.hpp"
 #include "props.hpp"
 #include "sections.hpp"
 
@@ -50,7 +51,14 @@ inline fuhgame::project::NativeSystem lootSystem() {
                 for (const auto& id : clicks) {
                     if (id.rfind("chest-", 0) != 0) continue;
                     if (clock.phase != Phase::Day) loot.message = "Looten geht nur am Tag";
-                    else if (!loot.empty.insert(id).second) loot.message = "Die Kiste ist leer";
+                    else loot.message.clear(); // der Held geht hin
+                }
+                std::vector<entity::Entity> reached;
+                std::vector<std::string> chests;
+                registry.each<HeroAtChest>([&](entity::Entity entity, HeroAtChest& at) { reached.push_back(entity); chests.push_back(at.chest); });
+                for (const auto entity : reached) registry.destroy(entity);
+                for (const auto& id : chests) {
+                    if (!loot.empty.insert(id).second) loot.message = "Die Kiste ist leer";
                     else {
                         loot.message = "Kiste: +" + std::to_string(chestGold) + " Gold, " + costText(chestMaterials);
                         for (const auto& [variable, amount] : {std::pair{"game.gold", chestGold}, {"game.wood", chestMaterials.wood},
