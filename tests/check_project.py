@@ -47,7 +47,7 @@ for i in balance["enemies"]:
 
 # Orte, die das Spielmodul in jedem Level sucht
 needed = (["spawn", "zombie-spawn", "base", "kamera", "boulder-1", "boulder-2"] + [f"waypoint-{n}" for n in range(1, 5)] +
-          [f"chest-{n}" for n in range(1, 4)] + [f"wall-{n}" for n in range(1, 11)] + [f"barrel-{n}" for n in range(1, 5)] +
+          [f"chest-{n}" for n in range(1, 4)] + [f"wall-{n}" for n in range(1, 11)] + [f"barrel-{n}" for n in range(1, 5)] + ["beam-1", "beam-2"] +
           [f"tower-slot-{n}" for n in range(1, 6)] + [f"ditch-{n}" for n in range(1, 11) if n % 5 != 3])
 for path, (level, ids) in levels.items():
     for i in needed:

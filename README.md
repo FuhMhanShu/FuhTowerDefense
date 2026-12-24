@@ -18,7 +18,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
 | Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
-| Fallen: Rollstein und Pulverfässer mit Kettenreaktion | Balken-Falle |
+| Fallen: Rollstein, Pulverfässer mit Kettenreaktion, Balkenfalle | |
 | 5 Bauplätze; Armbrust, Katapult, Frost und Magie mit je drei Stufen | |
 | Skillbaum: Schaden, Reichweite, Spezial | |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, ohne neuen Build änderbar | |

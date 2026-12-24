@@ -117,6 +117,13 @@ jobs:
           timeout 150 build/fuh_tower_defense rich --quality standard --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
           grep -q "Native HUD: Rollstein 1: ausgelöst, Fallen scharf: 3" traps.log
           grep -q "Native HUD: Besiegt: 3" traps.log
+          # Balkenfalle: mehrmals in einer Nacht, erst nach dem Aufziehen; am nächsten Tag ist sie verbraucht.
+          B=chest-1,chest-2,beam-1,beam-1,key:n,wait:2300,beam-1,wait:60
+          run --pick $B,beam-1 | tee beam.log
+          grep -Eq "Native HUD: Balkenfalle 1: wird aufgezogen, noch [1-9]" beam.log
+          run --pick $B,wait:500,beam-1,wait:560,beam-1,wait:560,beam-1,wait:5000 | tee beams.log
+          grep -Eq "Native HUD: Besiegt: [4-8]" beams.log
+          grep -q "Native HUD: Balkenfalle 1: leer, Fallen scharf: 0" beams.log
           run --pick key:n,barrel-1 | tee notrap.log
           grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
           # Spielwerte ohne neuen Build ändern: eine Kiste gibt 77 statt 30 Gold. Ein Tippfehler stoppt den Start und nennt die Stelle.

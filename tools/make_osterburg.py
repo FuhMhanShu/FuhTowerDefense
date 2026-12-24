@@ -181,6 +181,8 @@ def write_level(low):
     place("boulder-2", "waypoint", 17, 1.5, 90)
     for i, (x, z) in enumerate([(-65.4, 20), (-64.6, 15.5), (-50, -3), (-45.5, -2.3)], 1):
         place(f"barrel-{i}", "waypoint", x, z)
+    place("beam-1", "waypoint", -40, -3.4, 0)  # Balkenfallen: Ruhelage weg vom Weg
+    place("beam-2", "waypoint", 40, 3.4, 180)
     for i, (x, z) in enumerate([(-16, -13), (40, -14), (-88, -18)], 1):
         place(f"chest-{i}", "loot_chest", x, z)
     # Zwei Reihen quer über den Sporn: vor der Vorburg und vor der Kernburg, dazwischen je ein Tor.

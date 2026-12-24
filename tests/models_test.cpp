@@ -69,6 +69,10 @@ int main() {
     ok &= check("graben abgesteckt", {towerdefense::barriers::ditchSite()}, 3000);
     ok &= check("rampe", {towerdefense::trapmodels::boulderSite()}, 3000);
     ok &= check("rollstein", {towerdefense::trapmodels::boulderArmed(1.1f)}, 5000);
+    ok &= check("balkenfalle", {towerdefense::trapmodels::beamArmed(towerdefense::trapKinds[2].radius)}, 5000);
+    ok &= check("balken", {towerdefense::trapmodels::beamLog(towerdefense::trapKinds[2].radius)}, 4000);
+    ok &= check("pfosten", {towerdefense::trapmodels::beamPost()}, 3000);
+    ok &= check("balken-baustelle", {towerdefense::trapmodels::beamSite(towerdefense::trapKinds[2].radius)}, 3000);
     ok &= check("fass", {towerdefense::trapmodels::barrelArmed()}, 5000);
     ok &= check("fassplatz", {towerdefense::trapmodels::barrelSite()}, 3000);
     ok &= check("graben", {towerdefense::barriers::ditch()}, 6000);

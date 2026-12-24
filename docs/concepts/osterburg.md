@@ -15,6 +15,7 @@ Kernburg bis zum Bergfried. Auf den Seiten sperrt die Ringmauer, sie ist unzerst
 | Auffahrt | Rollstein 1 rollt bergab, zwei Pulverfässer |
 | Vorburg, Westseite | Bauabschnitte 1 bis 5, Tor in der Mitte, Gräben davor |
 | Kernburg, Westseite | Bauabschnitte 6 bis 10, Tor in der Mitte, Gräben davor |
+| Vor der Vorburg, im Kernburghof | je eine Balkenfalle |
 | Bergfried | Basis |
 
 Regeln, Gegner und Preise sind dieselben wie in Adorf. Testlauf mit den Taktiken der CI (20 Leben):
