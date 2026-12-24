@@ -21,7 +21,7 @@ jobs:
       - name: Uhrzeit und Wetterplan testen
         run: g++ -std=c++17 -Wall -Werror tests/sky_test.cpp -o /tmp/sky_test && /tmp/sky_test
       - name: Kosten der Bauabschnitte testen
-        run: g++ -std=c++17 -Wall -Werror tests/sections_test.cpp -o /tmp/sections_test && /tmp/sections_test
+        run: g++ -std=c++17 -Wall -Werror tests/sections_test.cpp -o /tmp/sections_test && /tmp/sections_test && g++ -std=c++17 -Wall -Werror tests/towers_test.cpp -o /tmp/towers_test && /tmp/towers_test
 
   engine-smoke:
     runs-on: ubuntu-latest
@@ -85,20 +85,69 @@ jobs:
           run --pick chest-1,chest-2,wall-2,wall-2,wall-2,key:n,wait:7000,wall-2 | tee wallday.log
           grep -q "Native HUD: Tag 2 " wallday.log
           grep -q "Native HUD: Abschnitt 2: Steinmauer, gebaut" wallday.log # auf der Palisade vom Vortag
-          # Vier von fünf Abschnitten zu: Die Horde nimmt die Lücke, die letzte lässt sich nicht schließen.
-          run --pick chest-1,chest-2,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,key:n --ticks 7000 | tee gap.log
-          grep -q "Native HUD: Abschnitt 5: leer, letzte Lücke der Reihe" gap.log
+          # Vier von fünf Abschnitten zu: Die Horde nimmt die Lücke und lässt die Zäune heil.
+          F=chest-1,chest-2,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4
+          run --pick $F,key:n --ticks 7000 | tee gap.log
+          grep -q "Native HUD: Abschnitt 4: Zaun$" gap.log || grep -q "Native HUD: Abschnitt 4: Zaun, gebaut" gap.log
           grep -q "Spawned 8, removed 8" gap.log
-          if grep -q "Route preview: no way" gap.log; then exit 1; fi
           test "$(grep "Route preview" gap.log | sort -u | wc -l)" -ge 2 # der Weg ändert sich mit dem Bau
-          # Beide Ausgänge: ohne Türme verloren, mit zwei Türmen nach drei Nächten gewonnen.
+          # Reihe geschlossen: Sie schlagen den Zaun ein und kommen durch.
+          run --pick $F,wall-5,wall-5,key:n,wait:3000 | tee breach.log
+          grep -Eq "Native HUD: (ANGRIFF auf|DURCHBRUCH bei) Abschnitt" breach.log
+          run --pick $F,wall-5,wall-5,key:n --ticks 7000 | tee through.log
+          grep -q "Spawned 8, removed 8" through.log
+          # Palisaden und zwei Türme halten Nacht 1; am Tag wird repariert (Projektkopie mit mehr Material).
+          mkdir rich && cp -r project.json game.json levels prefabs assets rich/
+          python3 -c "import json; g = json.load(open('game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
+          P=$(for i in 1 2 3 4 5; do printf "wall-$i,wall-$i,wall-$i,"; done)
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
+          grep -q "Variable game.lives = 20" repair.log
+          grep -q "Native HUD: Abschnitt 2: Palisade, repariert" repair.log
+          # Tor: zu hält es, mit T offen läuft die Horde hindurch und lässt die Mauern stehen.
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick ${P}wall-3,key:n,key:t --ticks 7000 2>&1 | tee gate.log
+          grep -q "Native HUD: Abschnitt 3: Eisentor offen" gate.log
+          grep -q "Spawned 8, removed 8" gate.log
+          grep -q "Variable game.lives = 12" gate.log
+          if grep -q "DURCHBRUCH" gate.log; then exit 1; fi
+          # Gräben vor der ganzen Reihe lenken zum Tor; niemand läuft durch Wasser, Graben oder Mauer.
+          G=$(for i in 1 2 4 5; do printf "ditch-$i,ditch-$i,"; done)
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
+          grep -q "Spawned 8, removed 8" ditch.log
+          for log in night gap through gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Fallen: Der Rollstein überrollt Zombies und zündet zwei Fässer, die Kette lässt drei von sechs Fallen übrig.
+          X=boulder-1,boulder-1,boulder-2,boulder-2,barrel-1,barrel-1,barrel-2,barrel-2,barrel-3,barrel-3,barrel-4,barrel-4
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
+          grep -q "Native HUD: Rollstein 1: ausgelöst, Fallen scharf: 3" traps.log
+          grep -q "Native HUD: Besiegt: 3" traps.log
+          run --pick key:n,barrel-1 | tee notrap.log
+          grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
+          # Ohne Türme verloren; zwei Türme ohne Ausbau fallen den Werfern und dem König zum Opfer.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "outcome lost" lost.log
-          run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:10000 | tee won.log
+          run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:12000 | tee thrown.log
+          grep -q "outcome lost" thrown.log
+          grep -q "Native HUD: Türme: 0" thrown.log
+          # Drei Taktiken gewinnen: ausgebaute Armbrüste, Katapult mit Frost, dasselbe hinter Zäunen mit den meisten Leben.
+          C=chest-1,chest-2,chest-3
+          T1=tower-slot-1,tower-slot-1
+          K=tower-slot-2,tower-slot-2
+          T3=tower-slot-3,tower-slot-3
+          T4=tower-slot-4,tower-slot-4
+          F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
+          run --pick $C,$T1,$K,key:n,wait:7000,$C,$K,$T3,key:n,wait:8000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
           grep -q "outcome won" won.log
-          # Runner und Tank haben eigene Modelle, nicht die Standardfigur der Engine.
+          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$K,key:n,wait:8000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
+          grep -q "outcome won" tactic.log
+          grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
+          grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
+          run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,wait:7000,$C,$F,$K,key:n,wait:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
+          grep -q "outcome won" walls.log
+          for log in won tactic walls; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Alle Gegner haben eigene Modelle, nicht die Standardfigur der Engine.
           grep -q "Model runner:" won.log
           grep -q "Model tank-death:" won.log
+          grep -q "Model king:" won.log
+          grep -q "Model thrower-attack:" won.log
           if grep -Eq "Unknown model|Cannot" won.log; then exit 1; fi
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 

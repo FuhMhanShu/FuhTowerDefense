@@ -224,6 +224,182 @@
       }
     },
     {
+      "id": "tower-slot-4",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          0,
+          38.78,
+          11
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-5",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          44,
+          37.36,
+          0
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "boulder-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -59.5,
+          40.45,
+          10
+        ],
+        "rotation-degrees": [
+          0,
+          13.2,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "boulder-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          17,
+          38.2,
+          -1
+        ],
+        "rotation-degrees": [
+          0,
+          97.8,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -65.4,
+          40.78,
+          -18
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -65,
+          40.76,
+          -13.5
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -50,
+          40.27,
+          3
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "barrel-4",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -45.5,
+          40.1,
+          2.3
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "chest-1",
       "prefabAsset": "loot_chest",
       "variantAsset": null,
@@ -496,6 +672,182 @@
           29.01,
           38.08,
           8.28
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-1",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -35.87,
+          39.66,
+          -6.19
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-2",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -34.36,
+          39.69,
+          0.65
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-4",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -31.36,
+          39.51,
+          14.33
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-5",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -29.85,
+          39.41,
+          21.17
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-6",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          17.13,
+          37.79,
+          -17.79
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-7",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          18.64,
+          37.91,
+          -10.95
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-9",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          21.64,
+          38.19,
+          2.73
+        ],
+        "rotation-degrees": [
+          0,
+          102.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ditch-10",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          23.15,
+          38.24,
+          9.57
         ],
         "rotation-degrees": [
           0,

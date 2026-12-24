@@ -17,9 +17,10 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
 | Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
-| 3 Bauplätze per Maus wählbar, 3 Kisten | |
-| 10 Bauabschnitte: Zaun, Palisade, Steinmauer; Zombies suchen sich die Lücke, Pfeile zeigen ihren Weg | Zombies greifen Mauern an (M3.3) |
-| Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner ab Nacht 2, Tank in Nacht 3 | Werfer, Boss |
+| Fallen: Rollstein und Pulverfässer mit Kettenreaktion | Balken-Falle |
+| 5 Bauplätze; Armbrust, Katapult und Frost mit je drei Stufen | Magie, Skillbaum |
+| 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
+| Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner und Werfer ab Nacht 2, Tank und König in Nacht 3 | Zauberer, Zombie-Tiere |
 | HUD mit Gold, Leben, Welle, Tag | Tag-Nacht, Sieg |
 | Alle Modelle im Editor ansehen, ändern, durch animierte GLB ersetzen | |
 
@@ -59,6 +60,8 @@ build/fuh_tower_defense . --editor
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera neigen (rechte Maustaste dreht auch) |
 | **Q / E** | Kamera drehen |
 | **N**, **V** | Nacht starten, Wetter durchschalten |
+| **B** | Turmart wechseln (Armbrust, Katapult, Frost) |
+| **T** | Tore öffnen oder schließen (das gewählte, sonst alle) |
 | **Tab** | Figur steuern (dort: E interagieren, Maus schaut) |
 | **1–9** | Gegenstand benutzen |
 | **R** | Neustart |
@@ -91,8 +94,9 @@ FuhTowerDefense/
 
 ## Lizenz
 
-Code, Level und eigene Modelle: [MIT](LICENSE). Geodaten und Engine haben eigene Lizenzen, siehe
-[Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
+Code, Level und eigene Modelle: [PolyForm Noncommercial 1.0.0](LICENSE), kostenlos für Privatleute, Schulen und andere
+nichtkommerzielle Nutzung. Wer damit Geld verdienen will, braucht eine kostenpflichtige Lizenz: [Wer darf was?](LICENSING.md)
+Für die Engine gilt dasselbe. Geodaten haben eigene Lizenzen, siehe [Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
 Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
 mit EU-DEM/Copernicus.
 

@@ -18,19 +18,48 @@ bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames,
 int main() {
     bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 9000);
     ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
+    ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
+    ok &= check("turm 3", {towerdefense::tower::mesh(2, .08f).rest}, 10000);
+    ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 6000);
+    ok &= check("frost", towerdefense::weapons::frostFrames(3), 6000);
+    for (const auto& small : {towerdefense::weapons::bolt(), towerdefense::weapons::boulder(), towerdefense::weapons::iceShard(),
+                              towerdefense::weapons::boltHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
+                              std::vector{towerdefense::trapmodels::boulderStone(1.1f)}, towerdefense::trapmodels::blast(4.5f)}) {
+        std::size_t most = 0;
+        for (const auto& frame : small) most = std::max(most, frame.indices.size() / 3);
+        std::cout << "geschoss/einschlag: " << most << " Dreiecke, " << small.size() << " Bilder\n";
+        ok &= most > 50 && most < 6000;
+    }
     ok &= check("schuetze", towerdefense::tower::shootFrames(4), 12000);
     ok &= check("kiste", towerdefense::props::chestFrames(), 9000);
     ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 16000);
     ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 9000);
     ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 9000);
+    ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 9000);
+    ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 9000);
+    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 9000);
     ok &= check("laterne", towerdefense::props::lanternFrames(3), 5000);
     ok &= check("bauplatz", {towerdefense::props::buildSite()}, 7000);
     ok &= check("graeber", {towerdefense::props::graves()}, 9000);
     ok &= check("abschnitt", {towerdefense::barriers::site()}, 3000);
     ok &= check("zaun", {towerdefense::barriers::fence()}, 4000);
     ok &= check("palisade", {towerdefense::barriers::palisade()}, 6000);
+    ok &= check("zaun kaputt", {towerdefense::barriers::fence(true)}, 4000);
+    ok &= check("palisade kaputt", {towerdefense::barriers::palisade(true)}, 6000);
+    for (const bool iron : {false, true}) {
+        ok &= check("tor", {towerdefense::barriers::gate(iron, false)}, 9000);
+        ok &= check("tor offen", {towerdefense::barriers::gate(iron, true)}, 9000);
+        ok &= check("tor kaputt", {towerdefense::barriers::gate(iron, false, true)}, 9000);
+    }
+    ok &= check("graben abgesteckt", {towerdefense::barriers::ditchSite()}, 3000);
+    ok &= check("rampe", {towerdefense::trapmodels::boulderSite()}, 3000);
+    ok &= check("rollstein", {towerdefense::trapmodels::boulderArmed(1.1f)}, 5000);
+    ok &= check("fass", {towerdefense::trapmodels::barrelArmed()}, 5000);
+    ok &= check("fassplatz", {towerdefense::trapmodels::barrelSite()}, 3000);
+    ok &= check("graben", {towerdefense::barriers::ditch()}, 6000);
     // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
-    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface}) {
+    for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface,
+                             towerdefense::barriers::stoneWall(true).surface}) {
         const auto triangles = wall.indices.size() / 3;
         float u = 0.f;
         for (std::size_t v = 0; v < wall.vertexCount(); ++v)
@@ -44,15 +73,21 @@ int main() {
     ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
     // Mischung je Nacht: erst Zombies, dann Runner, dann Tanks; der Name verrät den Typ.
     for (int day = 1; day <= 3; ++day) {
-        int runners = 0, tanks = 0;
+        int runners = 0, tanks = 0, throwers = 0, kings = 0;
         for (int i = 0; i < towerdefense::waveSize(day); ++i) {
             const auto& type = towerdefense::enemyAt(day, i);
             runners += &type == &towerdefense::runnerType;
             tanks += &type == &towerdefense::tankType;
+            throwers += &type == &towerdefense::throwerType;
+            kings += &type == &towerdefense::kingType;
             ok &= &towerdefense::enemyByName(towerdefense::enemyName(type, i + 1)) == &type;
         }
-        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks\n";
-        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3);
+        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << kings << " König\n";
+        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3) && (throwers > 0) == (day >= 2) && kings == (day == 3);
     }
+    // Der König wird nach und nach gefährlicher, seine Phasen kommen in Reihenfolge.
+    const float full = towerdefense::kingType.health;
+    ok &= towerdefense::kingPhase(full) == 0 && towerdefense::kingPhase(.6f * full) == 1 && towerdefense::kingPhase(.3f * full) == 2;
+    ok &= towerdefense::kingRagePace > 1.f && towerdefense::kingRageStrength > towerdefense::kingType.strength;
     return ok ? 0 : 1;
 }

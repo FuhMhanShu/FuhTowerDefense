@@ -2,8 +2,13 @@
 #pragma once
 
 #include "barriers.hpp"
+#include "horde.hpp"
 #include "props.hpp"
 #include "tower.hpp"
+#include "towers.hpp"
+#include "trapkinds.hpp"
+#include "trapmodels.hpp"
+#include "weapons.hpp"
 #include "zombie.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -17,23 +22,57 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     using fuhgame::runtime::Model;
     // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
-    const auto keep = tower::mesh();
+    const auto keep = tower::mesh(), keep2 = tower::mesh(1, .07f), keep3 = tower::mesh(2, .08f);
     const auto castle = props::baseParts();
-    const auto wall = barriers::stoneWall();
+    const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
             Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
+            Model{"thrower", horde_models::throwerWalk(), 1.1f},
+            Model{"thrower-death", horde_models::throwerDie(), 0.f},
+            Model{"thrower-attack", horde_models::throwerThrow(), 0.f},
+            Model{"king", horde_models::kingWalk(), 1.1f * horde_models::kingScale},
+            Model{"king-death", horde_models::kingDie(), 0.f},
+            Model{"king-attack", horde_models::kingAttack(), 0.f},
+            Model{"stone-hit", weapons::rockHit(1.1f), 0.f},
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
+            Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
+            Model{"tower-3", {keep3.rest}, 0.f, keep3.surface, "stone"},
             Model{"archer", tower::shootFrames(12), 0.f},
+            Model{"archer-shot", weapons::bolt(), 0.f},
+            Model{"archer-hit", weapons::boltHit(), 0.f},
+            Model{"catapult", weapons::catapultFrames(10), 0.f},
+            Model{"catapult-shot", weapons::boulder(), 0.f},
+            Model{"catapult-hit", weapons::rockHit(towerTypes[1].levels[0].splash), 0.f},
+            Model{"frost", weapons::frostFrames(10), 0.f},
+            Model{"frost-shot", weapons::iceShard(), 0.f},
+            Model{"frost-hit", weapons::iceHit(towerTypes[2].levels[0].splash), 0.f},
             Model{"chest", props::chestFrames(), 0.f},
             Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
             Model{"lantern", props::lanternFrames(), 0.f},
             Model{"build-site", {props::buildSite()}, 0.f},
             Model{"graves", {props::graves()}, 0.f},
+            Model{"boulder-site", {trapmodels::boulderSite()}, 0.f},
+            Model{"boulder-armed", {trapmodels::boulderArmed(trapKinds[0].radius)}, 0.f},
+            Model{"boulder-stone", {trapmodels::boulderStone(trapKinds[0].radius)}, 0.f},
+            Model{"barrel-site", {trapmodels::barrelSite()}, 0.f},
+            Model{"barrel-armed", {trapmodels::barrelArmed()}, 0.f},
+            Model{"barrel-blast", trapmodels::blast(trapKinds[1].radius), 0.f},
             Model{"wall-site", {barriers::site()}, 0.f},
             Model{"fence", {barriers::fence()}, 0.f},
             Model{"palisade", {barriers::palisade()}, 0.f},
-            Model{"stone-wall", {wall.rest}, 0.f, wall.surface, "stone"}};
+            Model{"stone-wall", {wall.rest}, 0.f, wall.surface, "stone"},
+            Model{"gate", {barriers::gate(false, false)}, 0.f},
+            Model{"gate-open", {barriers::gate(false, true)}, 0.f},
+            Model{"gate-damaged", {barriers::gate(false, false, true)}, 0.f},
+            Model{"iron-gate", {barriers::gate(true, false)}, 0.f},
+            Model{"iron-gate-open", {barriers::gate(true, true)}, 0.f},
+            Model{"iron-gate-damaged", {barriers::gate(true, false, true)}, 0.f},
+            Model{"ditch-site", {barriers::ditchSite()}, 0.f},
+            Model{"ditch", {barriers::ditch()}, 0.f},
+            Model{"fence-damaged", {barriers::fence(true)}, 0.f},
+            Model{"palisade-damaged", {barriers::palisade(true)}, 0.f},
+            Model{"stone-wall-damaged", {ruin.rest}, 0.f, ruin.surface, "stone"}};
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).
@@ -66,7 +105,7 @@ inline fuhgame::project::NativeSystem decoSystem() {
                 int n = 0; // versetzt, damit die Laternen nicht im Takt flackern
                 for (const char* at : {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4"})
                     add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n, 12.f);
-                for (const char* at : {"tower-slot-1", "tower-slot-2", "tower-slot-3"}) add(at, "build-site", 1, 0.0, 0.0);
+                for (const char* at : {"tower-slot-1", "tower-slot-2", "tower-slot-3", "tower-slot-4", "tower-slot-5"}) add(at, "build-site", 1, 0.0, 0.0);
                 add("zombie-spawn", "graves", 1, 0.0, 0.0);
                 // Das Tor glimmt giftig: Hier brechen die Zombies durch.
                 const auto gate = registry.create();
