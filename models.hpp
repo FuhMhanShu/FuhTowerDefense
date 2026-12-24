@@ -3,6 +3,7 @@
 
 #include "barriers.hpp"
 #include "elsterberg.hpp"
+#include "farm.hpp"
 #include "horde.hpp"
 #include "osterburg.hpp"
 #include "props.hpp"
@@ -31,6 +32,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto ruinHigh = elsterberg::ruinWall(false), ruinLow = elsterberg::ruinWall(true), hunger = elsterberg::hungerTower();
     const auto tall = elsterberg::ruinTower(9.5f, 3.f, 1), stump = elsterberg::ruinTower(5.6f, 2.8f, 4), rebuilt = elsterberg::ruinTower(7.f, 1.4f, 2, true);
     const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
+    const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
     return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
@@ -100,7 +102,27 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"hunger-tower", {hunger.rest}, 0.f, hunger.surface, "stone"},
             Model{"ruin-palas", {palas.rest}, 0.f, palas.surface, "stone"},
             Model{"ruin-chapel", {chapel.rest}, 0.f, chapel.surface, "stone"},
-            Model{"ruin-well", {well.rest}, 0.f, well.surface, "stone"}};
+            Model{"ruin-well", {well.rest}, 0.f, well.surface, "stone"},
+            Model{"farmhouse", {house.rest}, 0.f, house.surface, "plaster"}, // Kulisse, siehe farm.hpp
+            Model{"farmhouse-2", {house2.rest}, 0.f, house2.surface, "plaster"},
+            Model{"farmhouse-3", {house3.rest}, 0.f, house3.surface, "plaster"},
+            Model{"barn", {barn.rest}, 0.f, barn.surface, "wood"},
+            Model{"stable", {stable.rest}, 0.f, stable.surface, "wood"},
+            Model{"windmill", farm::millFrames(mill.rest), 0.f, mill.surface, "wood"},
+            Model{"haystack", {farm::haystack()}, 0.f},
+            Model{"hay-cart", {farm::cart()}, 0.f},
+            Model{"field-tools", {farm::tools()}, 0.f},
+            Model{"paddock", {farm::paddock()}, 0.f},
+            Model{"garden", {farm::garden()}, 0.f},
+            Model{"scarecrow", {farm::scarecrow()}, 0.f},
+            Model{"apple-tree", {farm::fruitTree(false)}, 0.f},
+            Model{"blossom-tree", {farm::fruitTree(true)}, 0.f},
+            Model{"hedge", {farm::hedge(0)}, 0.f},
+            Model{"hedge-2", {farm::hedge(1)}, 0.f},
+            Model{"cow", farm::cow(false), 0.f},
+            Model{"cow-brown", farm::cow(true), 0.f},
+            Model{"sheep", farm::sheep(), 0.f},
+            Model{"chickens", farm::chickens(), 0.f}};
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).

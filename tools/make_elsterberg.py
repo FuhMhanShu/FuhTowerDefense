@@ -34,7 +34,8 @@ def terrain(x, z):
     ground = 3 + 8 * smooth((water - 14) / 120) + 5 * smooth((z - 60) / 140) + .8 * np.sin(x / 29) * np.sin(z / 33)
     # Jenseits des Flusses steigen die Hänge an.
     beyond = np.maximum(np.maximum(-z - 168, -x - 222), np.where(z < 30, x - 215, -1))
-    ground = ground + 34 * smooth(beyond / 130)
+    ground = ground + 24 * smooth(beyond / 150)
+    ground = ground + 26 * smooth(1 - np.hypot(x - 270, z + 280) / 120)  # Waldkuppe in der Ecke; Bodenfarben richten sich nach dem höchsten Punkt
     inside = lambda x0, z0, x1, z1: np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(z0 - z, z - z1), 0))
     hill = np.minimum(inside(-27, -46, 28, 44), inside(-81, -46, 28, 10))
     ground = np.maximum(ground, ground + (TOP - ground) * smooth(1 - hill / 44))
@@ -48,8 +49,10 @@ def make_map():
     buildings = houses(terrain, STREETS, [BRIDGE], (ELSTER,), ROUTE[:3], CHURCH, 1354)  # Saat: Jahr der Zerstörung
     roads = ([road([p[:2] for p in ROUTE])] + [road(s) for s in STREETS] +
              [road(BRIDGE[:3]), road(BRIDGE[2:4], bridge=True), road(BRIDGE[3:])])
-    landuse = [{"kind": "built", "rings": box(-240, 118, 298, 298)}, {"kind": "forest", "rings": box(-298, -298, 298, -140)},
-               {"kind": "forest", "rings": box(-298, -140, -150, 60)}, {"kind": "forest", "rings": box(150, -140, 298, 20)},
+    landuse = [{"kind": "built", "rings": box(-240, 118, 298, 298)}, {"kind": "meadow", "rings": box(-298, -298, 298, -140)},
+               {"kind": "meadow", "rings": box(-298, -140, -150, 118)}, {"kind": "meadow", "rings": box(140, -140, 298, 60)},
+               {"kind": "forest", "rings": box(-298, -298, -230, -170)}, {"kind": "forest", "rings": box(-90, -298, 20, -246)},
+               {"kind": "forest", "rings": box(190, -298, 298, -200)}, {"kind": "forest", "rings": box(-298, -40, -248, 40)},
                {"kind": "scrub", "rings": box(-120, -100, 100, -48)}, {"kind": "meadow", "rings": box(-150, 40, -30, 118)},
                {"kind": "built", "rings": box(-84, -48, 60, 100)}]
     return write_map("elsterberg", SOURCE, terrain, [river("Weiße Elster", ELSTER, 16.0)], roads, buildings, landuse)
@@ -97,10 +100,10 @@ def make_level(low):
     place("brunnen", "ruin_well", -34, -29)
     place("fackel-1", "waypoint", -55, -25)
     place("fackel-2", "waypoint", -55, -11)
-    write_level("elsterberg", objects, 1354, {"wind": 5, "windDirection": 200},
+    write_level("elsterberg", objects, 1354, {"trees": 3000, "bushes": 4000, "wind": 5, "windDirection": 200},
                 ["Burgruine Elsterberg: Halte den Palas!", "Gelände und Stadt: frei nachgebaut, keine Kartendaten"],
                 "Der Palas ist gefallen! Die Zombies haben Elsterberg.", "Drei Nächte überstanden. Elsterberg steht wieder auf!",
-                {"weather": "clear", "timeOfDay": 14, "wind": 0.3})
+                {"weather": "clear", "timeOfDay": 14, "wind": 0.3}, look=(-120, -100))
 
 
 if __name__ == "__main__":

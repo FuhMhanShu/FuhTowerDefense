@@ -35,7 +35,8 @@ def terrain(x, z):
     x, z = np.asarray(x, dtype=float), np.asarray(z, dtype=float)
     river, _ = to_line(x, z, WEIDA)
     valley = 2.5 + 7 * smooth((river - 12) / 150)
-    hills = 30 * smooth((-z - 90) / 190) + 16 * smooth((z - 262) / 60)
+    hills = 22 * smooth((-z - 90) / 200) + 16 * smooth((z - 262) / 60)
+    hills = hills + 26 * smooth(1 - np.hypot(x - 280, z + 280) / 120)  # Waldkuppe in der Ecke; Bodenfarben richten sich nach dem höchsten Punkt
     ground = valley + hills + .8 * np.sin(x / 31) * np.sin(z / 27)
     # Der Sporn: im Osten breit mit der Burg, nach Westen ein schmaler Rücken.
     castle = np.maximum(np.maximum(-46 - x, x - 94), np.abs(z) - 35)
@@ -56,7 +57,9 @@ def make_map():
              [road(BRIDGE[:2]), road(BRIDGE[1:3], bridge=True), road(BRIDGE[2:])] + [road(s) for s in south] +
              [road([(-61, -2), (-140, -42), (-292, -108)], "track", 3.5)])
     landuse = [{"kind": "meadow", "rings": box(-298, 184, 298, 296)}, {"kind": "built", "rings": box(-298, 104, 298, 190)},
-               {"kind": "forest", "rings": box(-298, -298, 298, -70)}, {"kind": "forest", "rings": box(104, -72, 298, 70)},
+               {"kind": "meadow", "rings": box(-298, -298, 298, -60)}, {"kind": "meadow", "rings": box(104, -72, 298, 100)},
+               {"kind": "forest", "rings": box(-298, -298, -190, -120)}, {"kind": "forest", "rings": box(-60, -298, 40, -238)},
+               {"kind": "forest", "rings": box(210, -298, 298, -190)}, {"kind": "forest", "rings": box(236, -60, 298, 60)},
                {"kind": "forest", "rings": box(-298, -72, -150, 80)}, {"kind": "built", "rings": box(-58, -34, 97, 82)}]
     return write_map("osterburg", SOURCE, terrain, [river("Auma", AUMA, 7.0), river("Weida", WEIDA, 13.0)], roads, buildings, landuse)
 
@@ -87,7 +90,8 @@ def make_level(low):
             place(f"wall-{row * 5 + i + 1}", "wall_section", x, -14 + 7 * i, 90)
         for i in (0, 1, 3, 4):
             place(f"ditch-{row * 5 + i + 1}", "wall_section", x - 6, -14 + 7 * i, 90)
-    place("lichtung", "waypoint", -35, 42)  # um Platzierungen wächst kein Baum: freie Sicht für die Startkamera
+    place("lichtung-2", "waypoint", -46, 31)
+    place("lichtung", "waypoint", -32, 40)  # um Platzierungen wächst kein Baum: freie Sicht für die Startkamera
     # Die Burg: Ringmauer (Außenseite -Z, gedreht), Mauertürme, Schlösser, Bergfried.
     ring = [(-18, -19.4, 0), (-4, -19.4, 0), (10, -19.4, 0), (24, -19.4, 0), (74, -19.4, 0),
             (-18, 19.4, 180), (-4, 19.4, 180), (10, 19.4, 180), (24, 19.4, 180), (60, 19.4, 180), (74, 19.4, 180),
@@ -102,10 +106,10 @@ def make_level(low):
     place("fackel-1", "waypoint", 60, -6)
     place("fackel-2", "waypoint", 60, 6)
 
-    write_level("osterburg", objects, 1163, {},
+    write_level("osterburg", objects, 1163, {"trees": 3300},
                 ["Osterburg, Weida: Halte den Bergfried!", "Gelände und Stadt: frei nachgebaut, keine Kartendaten"],
                 "Der Bergfried ist gefallen! Die Zombies haben die Osterburg.", "Drei Nächte überstanden. Die Osterburg hält stand!",
-                {"weather": "clear", "timeOfDay": 14, "wind": 0.35})
+                {"weather": "clear", "timeOfDay": 14, "wind": 0.35}, look=(40, -120))
 
 
 if __name__ == "__main__":

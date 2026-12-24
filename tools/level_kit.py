@@ -126,7 +126,8 @@ class Objects(list):
                      "transform": {"translation": [x, round(y, 2), z], "rotation-degrees": [0, turn, 0], "scale": [1, 1, 1]}})
 
 
-def write_level(name, objects, seed, landscape, messages, lost, won, ambience):
+def write_level(name, objects, seed, landscape, messages, lost, won, ambience, look):
+    from farmland import farm  # braucht selbst ROOT und to_line von hier
     say = lambda text: {"do": "message", "text": text}
     level = {
         "formatVersion": 2, "id": name, "mode": "authored", "authored": objects, "generator": None, "overrides": [],
@@ -137,6 +138,7 @@ def write_level(name, objects, seed, landscape, messages, lost, won, ambience):
         "logic": {"variables": [], "timers": [], "rules": [
             {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome(lost, won)]},
         "ambience": ambience}
+    farm(level, seed, look)
     (ROOT / f"levels/{name}.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(objects), "Platzierungen")
 
