@@ -18,7 +18,7 @@ Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der O
 
 | Phase | Dauer | Was du tust |
 | --- | --- | --- |
-| **Tag** | 90 Sekunden | Kisten plündern, bauen, reparieren |
+| **Tag** | 150 Sekunden | Kisten, Gräber und die Höhle plündern, bauen, reparieren |
 | **Dämmerung** | 10 Sekunden | Der erste Gegner ist unterwegs. Mauern und Fallen lassen sich nicht mehr bauen |
 | **Nacht** | bis der letzte Gegner weg ist | Türme bauen und ausbauen geht weiter, dazu Tore öffnen und Fallen auslösen |
 

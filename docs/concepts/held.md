@@ -15,7 +15,7 @@ stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über 
 ## Tag
 
 - **Steuerung:** aus der Strategiekamera. Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
-- **Gegner am Tag:** Kleine Gruppen verlassen Gräber und Höhlen oder bewachen sie. Wer näher kommt, weckt sie.
+- **Gegner am Tag:** Kleine Gruppen bewachen Gräber und Höhlen. Wer näher kommt, weckt sie ([Handbuch](../handbuch/orte.md#gräber-und-höhle)).
 - **Je weiter draußen,** desto stärker die Gegner und desto besser die Beute: Höfe, Friedhof, Steinbruch, [Dungeons](dungeons.md).
 - **Rückweg:** Zur Dämmerung sollte er zurück sein.
 - **Fällt er,** verliert er die getragene Beute und steht am nächsten Morgen wieder an der Basis. Das Spiel geht weiter.
@@ -59,6 +59,8 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 - `held.hpp`: Befehle, Rundgang zu den Kisten, Erholung und Rückkehr am Morgen. `heromodel.hpp`: Modell und Bewegungen.
 - Laufen, Zuschlagen und Schaden kommen aus der Engine (`runtime::Hero`). Er nutzt dieselbe Wegsuche wie die Horde, kommt aber durchs eigene
   geschlossene Tor (`Obstacle::friendGap`).
+- `lairs.hpp`: Wächter wecken, Beute, Rückzug zur Dämmerung. Plätze sind `lair-1` bis `lair-3` (nah nach fern) und `lair-rock` für den Fels.
+  Dass Wächter ihm nachstellen und umkehren, macht die Engine (`SpawnRequest::hunt`).
 - Startplatz ist `held` im Level, Werte stehen unter `hero` in [`balance.json`](balance.md).
 
 ## Schritte
@@ -66,5 +68,5 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 | Schritt | Inhalt | Stand |
 | --- | --- | --- |
 | 5.1 | läuft, kämpft, plündert ([Handbuch](../handbuch/held.md)) | im Spiel |
-| 5.2 | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | geplant |
+| 5.2 | zwei Gräber und eine Höhle je Karte mit Wächtern, Beute nach Entfernung, Tag 150 s | im Spiel |
 | 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | geplant |

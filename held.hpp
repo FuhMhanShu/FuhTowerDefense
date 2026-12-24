@@ -15,7 +15,7 @@
 namespace towerdefense {
 
 // Aus balance.json
-inline float heroHealth = 40.f, heroDamage = 3.f, heroInterval = .7f, heroSpeed = 5.5f, heroRest = 2.f, heroGuard = 6.f; ///< heroRest: Leben je Sekunde am Tag
+inline float heroHealth = 40.f, heroDamage = 3.f, heroInterval = .7f, heroSpeed = 5.5f, heroRest = 2.f, heroGuard = 6.f, heroNotice = 14.f; ///< heroRest: Leben je Sekunde am Tag
 
 struct HeroOrders {
     int day = 1;
@@ -46,6 +46,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     hero.interval = heroInterval;
                     hero.speed = heroSpeed;
                     hero.guard = heroGuard;
+                    hero.notice = heroNotice;
                     registry.emplace<runtime::Hero>(state, hero);
                     return;
                 }
@@ -64,13 +65,14 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 std::vector<runtime::Picked> clicks;
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked); });
                 for (const auto& click : clicks) {
-                    const bool chest = click.id.rfind("chest-", 0) == 0;
-                    if (!chest && click.npc.empty() && !click.ground) continue;
+                    const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0;
+                    if (!chest && !lair && click.npc.empty() && !click.ground) continue;
                     if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht er wieder an der Basis"; continue; }
                     orders.message.clear();
                     if (!chest) {
                         orders.chests.clear();
-                        if (click.ground) runtime::sendTo(hero, click.at);
+                        if (lair) runtime::sendTo(hero, click.id, 2.5f);
+                        else if (click.ground) runtime::sendTo(hero, click.at);
                         else runtime::sendAgainst(hero, click.npc);
                     } else if (day && std::find(orders.chests.begin(), orders.chests.end(), click.id) == orders.chests.end()) {
                         orders.chests.push_back(click.id);

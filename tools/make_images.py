@@ -25,7 +25,7 @@ from level_kit import Objects, outcome
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("BILDER", ROOT / "docs/images"))
-MORNING = "wait:1500"  # gegen 10 Uhr: Sonne von der Seite
+MORNING = "wait:2500"  # gegen 10 Uhr: Sonne von der Seite
 
 # ---- Fotostudio ----
 FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king"]
@@ -74,6 +74,9 @@ def studio(folder):
     put("burg", "waypoint", 200, 250)
     put("kamera", "waypoint", 0, 100)
     put("held", "waypoint", 150, 0)
+    for i in range(3):
+        put(f"lair-{i + 1}", "waypoint", -120 + 40 * i, 200, 0)
+    put("lair-rock", "waypoint", -40, 203.4, 0)
     for i in range(5):  # Türme: Stufe 1 bis 3 nebeneinander
         put(f"tower-slot-{i + 1}", "tower_slot", -60 + 8 * i, 110)
     for i in range(3):

@@ -66,6 +66,8 @@ def make_level(low):
     for i, (x, z) in enumerate([(38, 78), (0, 62), (-7, 50), (8, -14)], 1):
         place(f"waypoint-{i}", "waypoint", x, z)
     place("held", "waypoint", -50, -29, -90)  # hier steht der Held am Anfang
+    for name, x, z, turn in (("lair-1", 40, 40, 53), ("lair-2", -60, 40, -8), ("lair-3", 30, -40, 98), ("lair-rock", 33.4, -40.5, 98)):
+        place(name, "waypoint", x, z, turn)  # zwei Gräber und eine Höhle, der Fels steht dahinter
     place("kamera", "waypoint", -26, 0, 38)  # Startansicht: vom Tor über beide Höfe zum Palas
     place("lichtung-1", "waypoint", -34, 22)  # um Platzierungen wächst kein Baum: freie Sicht
     place("lichtung-2", "waypoint", 32, 48)

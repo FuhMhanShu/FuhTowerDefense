@@ -37,6 +37,8 @@ def pictures():
     # ---- Handbuch: Orte und Gebäude ----
     add("handbuch/basis", thing(200, 250, 13, 25, tilt=20, away=110, middle=.33), crop=1.5, size=(480, 320))
     add("handbuch/kiste", thing(40, 110, 1.8, 25, tilt=24, middle=.3), crop=1.5, size=(480, 320))
+    add("handbuch/grab", thing(-120, 200, 3.8, 200, tilt=28, middle=.25), crop=1.5, size=(480, 320))
+    add("handbuch/hoehle", thing(-40, 202, 6, 200, tilt=20, middle=.35), crop=1.5, size=(480, 320))
     add("handbuch/bauplatz", thing(-28, 110, 4.5, 25, tilt=28, middle=.1), crop=1.5, size=(480, 320))
     for name, source, high, turn in (("laterne", "lantern", 3, 25), ("fackel", "torch", 2.8, 25), ("bauernhaus", "farmhouse", 13, 25), ("scheune", "barn", 15, 25),
                                      ("stall", "stable", 12, 25), ("windmuehle", "windmill", 20, 25), ("bergfried", "castle-keep", 88, 25),
@@ -48,28 +50,28 @@ def pictures():
         add(f"handbuch/{name}", model(source, high, turn, middle=.45 if high < 8 else .33, away=60 if high < 8 else 110 if high < 30 else 180), crop=1.5, size=(480, 320))
 
     # ---- Orte ----
-    add("adorf", scene("adorf", "wait:1500"))
-    add("osterburg", scene("osterburg", "wait:1500"), scene("osterburg", "key:n", "wait:1800"), columns=1, size=(1000, 1200))
-    add("elsterberg", scene("elsterberg", "wait:1500"), scene("elsterberg", "key:n", "wait:1800"), columns=1, size=(1000, 1200))
+    add("adorf", scene("adorf", "wait:2500"))
+    add("osterburg", scene("osterburg", "wait:2500"), scene("osterburg", "key:n", "wait:1800"), columns=1, size=(1000, 1200))
+    add("elsterberg", scene("elsterberg", "wait:2500"), scene("elsterberg", "key:n", "wait:1800"), columns=1, size=(1000, 1200))
     add("titel", scene("adorf", "wait:300", hud=True))
     add("startmenue", scene("adorf", "wait:300", hud=True, extra=("--menu", "title")))
-    add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:3000"), scene("adorf", "key:n", "wait:2000"),
+    add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),
         scene("adorf", *["key:v"] * 5, "wait:400"), columns=2, size=(1400, 800))
     add("editor-meshes", ("editor", ["--size", "1600", "900", "--click", "Meshes"]))
     # ---- Landschaft ----
-    add("felder", scene("elsterberg", "wait:1500", "look:-120/90:70", "view:24/40/50"), scene("elsterberg", "wait:1500", "look:-40/-250:70", "view:22/150/50"),
+    add("felder", scene("elsterberg", "wait:2500", "look:-120/90:70", "view:24/40/50"), scene("elsterberg", "wait:2500", "look:-40/-250:70", "view:22/150/50"),
         columns=1, size=(1000, 1200))
-    add("hof", scene("adorf", "wait:1500", "look:-296/283:46", "view:24/20/45"))
+    add("hof", scene("adorf", "wait:2500", "look:-296/283:46", "view:24/20/45"))
     add("nacht-lichter", scene("adorf", "key:n", "wait:2200", "look:-61/2:34", "view:30/20/50"), scene("osterburg", "key:n", "wait:2200", "look:50/0:60", "view:20/300/50"),
         columns=1, size=(1000, 1200))
-    add("relief", scene("adorf", "wait:1500", "look:-14/-5:26", "view:20/70/22"), scene("osterburg", "wait:1500", "look:70/0:60", "view:20/300/22"),
-        scene("elsterberg", "wait:1500", "look:-65/-18:50", "view:20/60/22"), scene("adorf", "wait:1500", "look:-296/283:60", "view:18/20/14"), columns=2, size=(1400, 800))
+    add("relief", scene("adorf", "wait:2500", "look:-14/-5:26", "view:20/70/22"), scene("osterburg", "wait:2500", "look:70/0:60", "view:20/300/22"),
+        scene("elsterberg", "wait:2500", "look:-65/-18:50", "view:20/60/22"), scene("adorf", "wait:2500", "look:-296/283:60", "view:18/20/14"), columns=2, size=(1400, 800))
     # ---- Spielzüge ----
     walls = twice(*[f"wall-{n}" for n in range(1, 6)], times=3)
     add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:5", "look:-14/-5:34", "view:28/70/45", hud=True))
-    add("weg", scene("adorf", "wait:1200", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True))
-    add("tor-graben", scene("adorf", "wait:1200", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "look:-28/6:40", "view:34/250/45", full=True),
-        scene("adorf", "wait:1200", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "wall-3,key:t", "look:-28/6:40", "view:34/250/45", full=True),
+    add("weg", scene("adorf", "wait:2000", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True))
+    add("tor-graben", scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "look:-28/6:40", "view:34/250/45", full=True),
+        scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "wall-3,key:t", "look:-28/6:40", "view:34/250/45", full=True),
         columns=1, size=(1000, 1200))
     guard = "tower-slot-2,tower-slot-2,tower-slot-2,key:b,tower-slot-4,tower-slot-4"
     stone = twice(*[f"wall-{n}" for n in range(1, 6)], times=4)
@@ -82,5 +84,7 @@ def pictures():
     add("balkenfalle", scene("adorf", twice("beam-1"), "key:n", "wait:2300", "beam-1", "wait:25", "look:-41/1:16", "view:40/60/45", full=True))
     add("gegner", *[thing(-196.1, 60 * row, 5.2, 10, tilt=14, away=60, middle=.4) for row in range(2)], columns=1, trim=.25)
     add("held", scene("adorf", "wait:300", "go:-40/7", "key:n", "wait:2250", "go:foe", "wait:200", "look:-40/2:17", "view:36/60/40"))
+    add("graeber", scene("adorf", "wait:300", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
+        scene("osterburg", "wait:300", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "wait:7000", "key:k", "wait:20", hud=True))
     return p

@@ -158,6 +158,94 @@
       }
     },
     {
+      "id": "lair-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          35,
+          33.96,
+          -55
+        ],
+        "rotation-degrees": [
+          0,
+          -167,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lair-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          10,
+          33.53,
+          -80
+        ],
+        "rotation-degrees": [
+          0,
+          -155,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lair-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -100,
+          41.95,
+          -40
+        ],
+        "rotation-degrees": [
+          0,
+          -106,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lair-rock",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -103.3,
+          41.95,
+          -40.9
+        ],
+        "rotation-degrees": [
+          0,
+          -106,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "waypoint-4",
       "prefabAsset": "waypoint",
       "variantAsset": null,

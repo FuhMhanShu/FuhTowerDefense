@@ -33,7 +33,7 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         {{.33f, .21f, .11f}, "bark"}, {{.36f, .21f, .09f}, "planks"}, {{.45f, .30f, .16f}, "planks"}, {{.66f, .45f, .27f}, "planks"}, {{.30f, .17f, .10f}, "timber"},
         {{.72f, .54f, .32f}, "timber"}, {{.66f, .54f, .33f}, "thatch"}, {{.48f, .37f, .21f}, "thatch"}, {{.88f, .72f, .34f}, "hay"}, {{.62f, .52f, .33f}, "cloth"},
         {{.24f, .25f, .28f}, "iron"}, {{.46f, .44f, .41f}, "rock"}, {{.64f, .61f, .56f}, "rock"}, {{.24f, .30f, .16f}, "leaves"}, {{.36f, .62f, .16f}, "leaves"},
-        {{.25f, .17f, .10f}, "soil"}, {{.44f, .15f, .09f}, "masonry"}, {{.18f, .40f, .72f}, "planks"}, {{.22f, .52f, .26f}, "planks"}, {{.62f, .07f, .06f}, "thatch"}, {{.75f, .58f, .18f}, "iron"}, flame, gem, lime};
+        {{.25f, .17f, .10f}, "soil"}, {{.44f, .15f, .09f}, "masonry"}, {{.18f, .40f, .72f}, "planks"}, {{.22f, .52f, .26f}, "planks"}, {{.62f, .07f, .06f}, "thatch"}, {{.75f, .58f, .18f}, "iron"}, {{.50f, 1.f, .20f}, "glow"}, flame, gem, lime};
     if (is({"build-site", "boulder", "stone-wall", "catapult-shot", "wall-site"})) result[11].material = "masonry";
     if (is({"boulder-stone", "catapult-shot"})) result[11].material = "rock";
     if (is({"barrel", "chest", "gate", "iron-gate"})) result[4].material = "planks";
