@@ -14,9 +14,11 @@ namespace towerdefense::tower {
 using fuhgl::math::Vec3;
 namespace sc = fuhgl::render::sculpt;
 
-constexpr float platform = 5.f; // Höhe, auf der der Schütze steht
+constexpr float scale = 1.3f;            // Modellmaß zu Metern: Tür 2,1 m, passend zum Zombie mit 1,86 m
+constexpr float modelPlatform = 5.f;     // Plattform im Modellmaß
+constexpr float platform = modelPlatform * scale; // Höhe in Metern, auf der der Schütze steht
 
-constexpr float masonryRadius = 3.f * 2.4f / 6.2831853f;
+constexpr float masonryRadius = 4.f * 2.4f / 6.2831853f;
 
 const Vec3 stone{.86f, .83f, .78f}, dark{.30f, .29f, .30f}, wood{.30f, .18f, .09f},
     iron{.22f, .23f, .26f}, green{.18f, .30f, .16f}, leather{.16f, .10f, .06f}, skin{.72f, .52f, .38f},
@@ -29,10 +31,10 @@ inline Masonry mesh(int level = 0, float voxel = .06f) {
     t.add(sc::ball({0, .25f, 0}, {1.75f, .45f, 1.75f}), dark);
     t.add(sc::capsule({0, .4f, 0}, {0, 4.4f, 0}, 1.3f, 1.05f), stone, 0, .08f);
     t.add(sc::ball({0, 4.75f, 0}, {1.75f, .6f, 1.75f}), dark, 0, .15f);
-    t.cut(sc::box({0, platform + .6f, 0}, {5, 1.2f, 5}), wood);
+    t.cut(sc::box({0, modelPlatform + .6f, 0}, {5, 1.2f, 5}), wood);
     for (int i = 0; i < 8; ++i) { // Zinnen
         const float a = i * .7853982f + .3926991f;
-        t.add(sc::box({1.42f * std::cos(a), platform + .24f, 1.42f * std::sin(a)}, {.46f, .56f, .46f}, .08f), stone);
+        t.add(sc::box({1.42f * std::cos(a), modelPlatform + .24f, 1.42f * std::sin(a)}, {.46f, .56f, .46f}, .08f), stone);
     }
     t.add(sc::box({0, .95f, -1.22f}, {.72f, 1.4f, .24f}, .1f), wood); // Tür
     t.add(sc::ball({.2f, .9f, -1.35f}, .07f), iron);
@@ -53,11 +55,15 @@ inline Masonry mesh(int level = 0, float voxel = .06f) {
         for (int i = 0; i < 4; ++i) {
             const float a = i * 1.5707963f + .7853982f;
             t.add(sc::capsule({1.75f * std::cos(a), .1f, 1.75f * std::sin(a)}, {1.15f * std::cos(a), 3.1f, 1.15f * std::sin(a)}, .3f, .17f), dark);
-            t.add(sc::ball({1.72f * std::cos(a), platform + .02f, 1.72f * std::sin(a)}, .17f), brass);
+            t.add(sc::ball({1.72f * std::cos(a), modelPlatform + .02f, 1.72f * std::sin(a)}, .17f), brass);
         }
     t.cut(sc::box({0, -.5f, 0}, {5, 1, 5}), dark); // nichts unter dem Boden
     // Umfang ist ein Vielfaches der Texturbreite, sonst hätte die Mauer hinten eine Naht.
-    return splitMasonry(lighten(t.build(voxel)).mesh, stone, masonryRadius);
+    auto whole = lighten(t.build(voxel)).mesh;
+    constexpr std::size_t stride = fuhgl::render::MeshData::kFloatsPerVertex;
+    for (std::size_t i = 0; i + 2 < whole.vertices.size(); i += stride)
+        for (std::size_t k = 0; k < 3; ++k) whole.vertices[i + k] *= scale;
+    return splitMasonry(whole, stone, masonryRadius);
 }
 
 enum Joint { Hips, Spine, Head, ArmL, ForeL, ArmR, ForeR, LegL, LegR };

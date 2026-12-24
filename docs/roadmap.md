@@ -82,7 +82,7 @@ Konzept: [Aufbau](concepts/aufbau.md).
 ## M4 · Kampftiefe
 
 - Gegner: Runner ✅, Tank ✅, Werfer ✅, Boss (König) ✅ ([Gegner](concepts/gegner.md))
-- Türme: Katapult ✅, Frost ✅, Ausbaustufen ✅, Magie ([Türme](concepts/tuerme-skills.md))
+- Türme: Katapult ✅, Frost ✅, Ausbaustufen ✅, Magie ✅ ([Türme](concepts/tuerme-skills.md))
 - [Physik-Fallen](concepts/physik-fallen.md): Rollstein ✅, Pulverfass ✅, Balken-Falle
 - [Skillbaum](concepts/tuerme-skills.md#skillbaum) ✅
 - [Balancing-Werte in `balance.json`](concepts/balance.md) ✅, automatischer Test spielt Nächte headless durch ✅

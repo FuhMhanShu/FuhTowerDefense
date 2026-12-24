@@ -31,35 +31,35 @@ inline fuhgl::render::MeshData fence(bool damaged = false) {
     for (int i = 0; i < 6; ++i) {
         if (damaged && i == 3) continue;
         const float x = -3.35f + 1.34f * float(i), lean = .05f * vary(i, 1.7f);
-        m.add(sc::box({x + lean, .45f, 0}, {.17f, 1.9f + .1f * vary(i, 2.9f), .17f}, .03f), bark);
+        m.add(sc::box({x + lean, .45f, 0}, {.13f, 1.9f + .1f * vary(i, 2.9f), .13f}, .03f), bark);
     }
     for (const float y : {.5f, 1.02f})
         for (int i = 0; i < 3; ++i) { // drei Bretter je Reihe, etwas schief
             const float x = -2.34f + 2.34f * float(i);
             float dy = .05f * vary(i, 3.1f + y);
             if (damaged && i == 1) { // Bretter hängen herunter, eines liegt am Boden
-                if (y > 1.f) { m.add(sc::capsule({x - 1.f, .08f, .5f}, {x + 1.1f, .1f, .9f}, .085f, .08f), plank); continue; }
+                if (y > 1.f) { m.add(sc::capsule({x - 1.f, .08f, .5f}, {x + 1.1f, .1f, .9f}, .058f, .052f), plank); continue; }
                 dy = .38f;
             }
-            m.add(sc::capsule({x - 1.2f, y + dy, -.12f}, {x + 1.2f, y - dy, -.12f}, .085f, .08f), plank);
+            m.add(sc::capsule({x - 1.2f, y + dy, -.12f}, {x + 1.2f, y - dy, -.1f}, .058f, .052f), plank);
         }
     return lighten(m.build(.035f)).mesh;
 }
 
 inline fuhgl::render::MeshData palisade(bool damaged = false) {
     sc::Sculpt m;
-    for (int i = 0; i < 17; ++i) {
-        const float x = -3.34f + .4175f * float(i), r = .205f + .015f * vary(i, 4.1f);
+    for (int i = 0; i < 26; ++i) {
+        const float x = -3.375f + .27f * float(i), r = .128f + .006f * vary(i, 4.1f);
         const float lean = .03f * vary(i, 1.9f);
         float h = 2.55f + .13f * vary(i, 2.3f);
-        if (damaged && i >= 6 && i <= 10) { // eingeschlagene Stämme, gesplittert
+        if (damaged && i >= 9 && i <= 16) { // eingeschlagene Stämme, gesplittert
             h = .9f + .35f * vary(i, 2.7f);
             m.add(sc::capsule({x, -.5f, 0}, {x + lean, h, 0}, r, r * .8f), bark);
             m.add(sc::capsule({x + lean, h, 0}, {x + lean + .06f * vary(i, 5.f), h + .3f, .05f}, r * .7f, .02f), cut);
             continue;
         }
         m.add(sc::capsule({x, -.5f, 0}, {x + lean, h, 0}, r, r), bark);
-        m.add(sc::capsule({x + lean, h + .1f, 0}, {x + lean, h + .58f, 0}, r * .92f, .03f), cut); // angespitzt
+        m.add(sc::capsule({x + lean, h + .1f, 0}, {x + lean, h + .42f, 0}, r * .92f, .025f), cut); // angespitzt
     }
     m.add(sc::capsule({-3.5f, .75f, .25f}, {3.5f, .8f, .25f}, .1f, .1f), plank);
     if (!damaged) m.add(sc::capsule({-3.5f, 1.9f, .25f}, {3.5f, 1.95f, .25f}, .1f, .1f), plank);
@@ -73,7 +73,7 @@ inline fuhgl::render::MeshData palisade(bool damaged = false) {
         m.add(sc::capsule({x, 1.9f, .3f}, {x, -.2f, 1.35f}, .1f, .11f), plank);
         m.add(sc::ball({x, 1.92f, .27f}, {.16f, .14f, .14f}), rope);
     }
-    return lighten(m.build(.065f), .002f).mesh;
+    return lighten(m.build(.04f), .001f).mesh;
 }
 
 /// Tor mit 3,8 m Durchfahrt: seitlich Stämme, darüber ein Balken mit Dach. `iron`: Beschläge und dickere Pfosten.
@@ -84,10 +84,10 @@ inline fuhgl::render::MeshData gate(bool iron, bool open, bool damaged = false) 
         const float x = 2.22f * side;
         m.add(sc::box({x, 1.55f, 0}, {2.f * post, 4.1f, 2.f * post}, .05f), bark);
         if (iron) for (const float y : {.5f, 1.7f, 2.9f}) m.add(sc::box({x, y, 0}, {2.f * post + .07f, .16f, 2.f * post + .07f}, .03f), props::iron);
-        for (int i = 0; i < 3; ++i) { // Stämme bis zum nächsten Abschnitt
-            const float at = side * (2.64f + .37f * float(i)), h = 2.6f + .12f * vary(i, 2.3f + side);
-            m.add(sc::capsule({at, -.5f, 0}, {at, h, 0}, .2f, .2f), bark);
-            m.add(sc::capsule({at, h + .1f, 0}, {at, h + .55f, 0}, .18f, .03f), cut);
+        for (int i = 0; i < 4; ++i) { // Stämme bis zum nächsten Abschnitt
+            const float at = side * (2.58f + .27f * float(i)), h = 2.6f + .12f * vary(i, 2.3f + side);
+            m.add(sc::capsule({at, -.5f, 0}, {at, h, 0}, .137f, .137f), bark);
+            m.add(sc::capsule({at, h + .1f, 0}, {at, h + .42f, 0}, .126f, .025f), cut);
         }
         m.add(sc::capsule({x, 2.4f, .3f}, {x, -.2f, 1.5f}, .1f, .11f), plank);
         m.add(sc::capsule({x, 2.75f, 0}, {x - side * .7f, 3.42f, 0}, .09f, .09f), plank);
@@ -114,7 +114,7 @@ inline fuhgl::render::MeshData gate(bool iron, bool open, bool damaged = false) 
             m.add(sc::capsule({x, 4.02f + dy, z * .12f}, {x, 3.68f + dy, z * 1.9f}, .19f, .17f), i % 3 ? plank : bark);
         }
     m.add(sc::capsule({-2.75f, 4.12f, 0}, {2.75f, 4.12f, 0}, .11f, .11f), bark);
-    return lighten(m.build(.06f), .002f).mesh;
+    return lighten(m.build(.05f), .0012f).mesh;
 }
 
 /// Abgesteckter Graben: nur Pflöcke und Seil.
@@ -156,7 +156,8 @@ inline Masonry stoneWall(bool damaged = false) {
     sc::Sculpt m;
     m.add(sc::box({0, .1f, 0}, {7.06f, 1.2f, 1.35f}, .08f), masonry);
     m.add(sc::box({0, 1.3f, 0}, {7.06f, 3.f, 1.05f}, .05f), masonry);
-    for (int i = 0; i < 5; ++i) m.add(sc::box({-2.8f + 1.4f * float(i), 3.1f, -.33f}, {.78f, .8f, .38f}, .05f), masonry);
+    for (int i = 0; i < 5; ++i) m.add(sc::box({-2.8f + 1.4f * float(i), 3.35f, -.33f}, {.78f, 1.3f, .38f}, .05f), masonry);
+    m.add(sc::box({0, 3.f, -.33f}, {7.06f, .8f, .38f}, .05f), masonry); // Brüstung zwischen den Zinnen
     m.add(sc::box({0, 2.82f, .2f}, {7.06f, .1f, .66f}, .02f), plank);
     for (const float x : {-2.6f, 0.f, 2.6f}) m.add(sc::box({x, 1.f, .62f}, {.5f, 2.6f, .5f}, .08f), masonry); // Pfeiler innen
     if (damaged) { // Bresche von oben, Schutt davor und dahinter

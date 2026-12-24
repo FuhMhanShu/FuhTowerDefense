@@ -30,13 +30,37 @@ int main() {
                     less[std::size_t(branch)] = i - 1;
                     more[std::size_t(branch)] = i;
                     const auto a = withSkills(type, plain, less), b = withSkills(type, plain, more);
-                    check(b.damage >= a.damage && b.range >= a.range && b.interval <= a.interval && b.splash >= a.splash && b.slow >= a.slow, "Skill schadet nicht");
-                    check(b.damage > a.damage || b.range > a.range || b.interval < a.interval || b.splash > a.splash || b.slow > a.slow, "jede Skillstufe bringt etwas");
+                    check(b.damage >= a.damage && b.range >= a.range && b.interval <= a.interval && b.splash >= a.splash && b.slow >= a.slow && b.mana <= a.mana, "Skill schadet nicht");
+                    check(b.damage > a.damage || b.range > a.range || b.interval < a.interval || b.splash > a.splash || b.slow > a.slow || b.mana < a.mana, "jede Skillstufe bringt etwas");
                     check(b.slow < .9f, "Frost hält nie ganz an");
                 }
     for (int branch = 0; branch < skillBranches; ++branch)
         for (int level = 0; level <= skillLevels; ++level)
             check(skillLine({level, level, level}, branch, "Zu wenig Punkte. ").size() <= 120, "passt in eine HUD-Zeile");
+    // Magie: im Dauerfeuer schwächer als ihr Gold wert ist, dafür schlägt sie hart zu.
+    for (const auto& level : towerTypes[magicTower].levels) {
+        check(level.mana / level.interval > manaPerSecond, "Dauerfeuer leert das Mana");
+        check(level.damage > zombieType.health && level.mana * 3.f <= manaMax, "ein Treffer tötet einen Zombie, volles Mana reicht für drei");
+    }
+    {
+        // Zwei Türme, Mana für drei Schüsse zu je 20: Der vierte wartet, bis genug nachgeladen ist.
+        float mana = 60.f;
+        std::vector<ManaUser> users{{0.f, 0.f, 20.f}, {0.f, 0.f, 20.f}};
+        const float dt = 1.f / 60.f;
+        int shots = 0;
+        const auto run = [&](float seconds) {
+            for (float t = 0.f; t < seconds; t += dt) {
+                stepMana(mana, users, dt);
+                for (auto& user : users) // wie runAttacks(): herunterzählen, bei 0 schießen
+                    if ((user.cooldown = std::max(0.f, user.cooldown - dt)) <= 0.f) user.cooldown = 1.f, ++shots;
+                check(mana >= 0.f, "Mana nie negativ");
+            }
+        };
+        run(3.f);
+        check(shots == 3, "drei Schüsse, dann leer");
+        run(20.f / manaPerSecond);
+        check(shots == 4, "nach dem Aufladen wieder einer");
+    }
     const auto same = withSkills(0, archer, Skills{});
     check(same.damage == archer.damage && same.range == archer.range && same.interval == archer.interval, "ungelernt ändert nichts");
     // Die Punkte reichen nicht für alles: Man muss sich entscheiden.

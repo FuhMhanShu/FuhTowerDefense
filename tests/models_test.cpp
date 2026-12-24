@@ -19,13 +19,25 @@ int main() {
     std::string error;
     if (!towerdefense::loadBalance("balance.json", error)) { std::cerr << error << '\n'; return 1; }
     bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 9000);
+    // Maßstab: Die Turmtür (Oberkante 1,65 im Modell) muss einen Zombie durchlassen, die Palisade ihn überragen.
+    const auto height = [](const fuhgl::render::MeshData& mesh) {
+        float top = 0.f;
+        for (std::size_t i = 1; i < mesh.vertices.size(); i += fuhgl::render::MeshData::kFloatsPerVertex) top = std::max(top, mesh.vertices[i]);
+        return top;
+    };
+    const float person = height(towerdefense::zombie::walkFrames(1, .03f).front());
+    if (1.65f * towerdefense::tower::scale < person || height(towerdefense::barriers::palisade()) < 1.4f * person) {
+        std::cerr << "Maßstab passt nicht zum Zombie\n";
+        ok = false;
+    }
     ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
     ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
     ok &= check("turm 3", {towerdefense::tower::mesh(2, .08f).rest}, 10000);
     ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 6000);
+    ok &= check("magie", towerdefense::weapons::magicFrames(3), 6000);
     ok &= check("frost", towerdefense::weapons::frostFrames(3), 6000);
     for (const auto& small : {towerdefense::weapons::bolt(), towerdefense::weapons::boulder(), towerdefense::weapons::iceShard(),
-                              towerdefense::weapons::boltHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
+                              towerdefense::weapons::boltHit(), towerdefense::weapons::magicOrb(), towerdefense::weapons::magicHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
                               std::vector{towerdefense::trapmodels::boulderStone(1.1f)}, towerdefense::trapmodels::blast(4.5f)}) {
         std::size_t most = 0;
         for (const auto& frame : small) most = std::max(most, frame.indices.size() / 3);

@@ -11,6 +11,7 @@
 #include <fuhgame/runtime/spawn.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <map>
 #include <string>
@@ -18,7 +19,7 @@
 
 namespace towerdefense {
 
-struct Tower { int type = 0, level = 0; float health = 0.f; };
+struct Tower { int type = 0, level = 0; float health = 0.f; float before = 0.f; /* siehe ManaUser */ };
 
 struct BuildSelection {
     std::string slot;                   // leer: nichts gewählt
@@ -26,6 +27,7 @@ struct BuildSelection {
     int type = 0;                       // Turmart für den nächsten Bau, B schaltet weiter
     int orders = 0;                     // schon ausgeführte Tastendrücke auf B
     Skills skills{};                    // womit die Türme gerade rechnen
+    float mana = manaMax;               // gemeinsam für alle Magie-Türme
     std::string pending;                // Bauplatz, für den bezahlt wird
     Tower ordered;                      // was dafür entsteht
     std::string message;
@@ -67,6 +69,7 @@ inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Towe
     attacker.splash = level.splash;
     attacker.slow = level.slow;
     attacker.slowSeconds = level.slowSeconds;
+    attacker.strongest = tower.type == magicTower;
     attacker.projectile = std::string(type.id) + "-shot";
     attacker.impact = std::string(type.id) + "-hit";
     return attacker;
@@ -75,7 +78,7 @@ inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Towe
 inline fuhgame::project::NativeSystem slotSystem() {
     using namespace fuhgame;
     return {{"tower-defense.slots", entity::Phase::Fixed, 1, {entity::ComponentAccess::write<BuildSelection>()}},
-            [](entity::Registry& registry, const entity::SystemStep&) {
+            [](entity::Registry& registry, const entity::SystemStep& step) {
                 entity::Entity state{};
                 bool found = false;
                 registry.each<BuildSelection>([&](entity::Entity entity, BuildSelection&) { state = entity; found = true; });
@@ -130,6 +133,19 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 });
                 for (const auto entity : ruins) registry.destroy(entity);
 
+                // Magie: Schüsse der letzten Runde bezahlen und Türme ohne Mana warten lassen.
+                std::vector<ManaUser> users;
+                std::vector<std::pair<runtime::Attacker*, Tower*>> mages;
+                registry.each<runtime::Attacker>([&](entity::Entity, runtime::Attacker& attacker) {
+                    const auto built = selection.built.find(attacker.at);
+                    if (built == selection.built.end() || built->second.type != magicTower) return;
+                    const auto& level = towerTypes[magicTower].levels[std::size_t(built->second.level)];
+                    users.push_back({attacker.cooldown, built->second.before, withSkills(magicTower, level, selection.skills).mana});
+                    mages.emplace_back(&attacker, &built->second);
+                });
+                stepMana(selection.mana, users, float(step.seconds));
+                for (std::size_t i = 0; i < users.size(); ++i) mages[i].first->cooldown = users[i].cooldown, mages[i].second->before = users[i].before;
+
                 // Neuer Skill: gilt sofort für alle Türme.
                 if (const auto skills = currentSkills(registry); skills != selection.skills) {
                     selection.skills = skills;
@@ -141,6 +157,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
 
                 for (const auto& slot : paid) {
                     const bool fresh = !selection.built.count(slot);
+                    selection.ordered.before = fresh ? 0.f : selection.built[slot].before;
                     selection.built[slot] = selection.ordered;
                     entity::Entity tower{};
                     float cooldown = 0.f;
@@ -206,6 +223,8 @@ inline std::vector<std::string> selectionText(const fuhgame::entity::Registry& r
     if (!state.attacked.empty())
         towers += (state.attackedHealth > 0.f ? ", beworfen: Turm " : ", ZERSTÖRT: Turm ") + state.attacked.substr(state.attacked.size() - 1) +
                   (state.attackedHealth > 0.f ? " " + std::to_string(int(std::ceil(100.f * state.attackedHealth))) + " %" : "");
+    if (std::any_of(state.built.begin(), state.built.end(), [](const auto& slot) { return slot.second.type == magicTower; }))
+        towers += ", Mana " + std::to_string(int(state.mana)) + "/" + std::to_string(int(manaMax));
     lines.push_back(towers);
     return lines;
 }
