@@ -32,14 +32,16 @@ struct Waves {
 
 inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number) {
     const std::string id = type.id;
-    fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health, id, id + "-death",
-                                           id + "-attack", type.arriveDistance, type.strength}; // greift vor der Burgmauer an
+    const std::string model = modelOf(type, number);
+    fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health, model, model + "-death",
+                                           model + "-attack", type.arriveDistance, type.strength}; // greift vor der Burgmauer an
     request.ranged.range = type.throwRange;
     request.ranged.damage = type.throwDamage;
     request.ranged.interval = type.throwInterval;
     request.ranged.projectile = "catapult-shot";
     request.ranged.impact = "stone-hit";
     request.reportHurt = &type == &kingType;
+    request.burst = {type.burstRadius, type.burstDamage, type.burstRadius > 0.f ? "plague-hit" : ""};
     return request;
 }
 

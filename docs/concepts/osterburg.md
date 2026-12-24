@@ -22,9 +22,9 @@ Regeln, Gegner und Preise sind dieselben wie in Adorf. Testlauf mit den Taktiken
 
 | Taktik | Leben |
 | --- | --- |
-| Vier Armbrüste, zwei ausgebaut | 5 |
+| Vier Armbrüste, zwei ausgebaut | 10 |
 | Katapult und Frost ohne Mauern | 16 |
-| Katapult und Frost hinter Zäunen | 14 |
+| Katapult und Frost hinter Zäunen | 17 |
 | Ausgebaute Magie mit Armbrust ohne Mauern | 14 |
 
 ## Was echt ist und was nicht

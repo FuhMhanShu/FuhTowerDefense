@@ -2,6 +2,7 @@
 #pragma once
 
 #include "materials.hpp"
+#include "undead.hpp"
 #include "barriers.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
@@ -125,6 +126,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"cow-brown", farm::cow(true), 0.f},
             Model{"sheep", farm::sheep(), 0.f},
             Model{"chickens", farm::chickens(), 0.f}};
+    for (auto& model : undead::models()) models.push_back(std::move(model));
     for (auto& model : models) model.materials = materials(model.name);
     return models;
 }

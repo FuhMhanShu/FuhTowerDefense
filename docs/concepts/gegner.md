@@ -1,19 +1,27 @@
 # Gegner
 
-> Status: Zombie, Runner, Tank, Werfer und König (Boss) sind **im Spiel**, der Rest ist geplant.
-
+> Status: acht Gegner sind **im Spiel**: Zombie (in fünf Kleidern), Kriecher, Runner, Werfer, Seuchenträger, Ritter, Tank und König.
 
 Alle folgen einem festen Wegpunkt-Pfad zur Basis. Sie kommen ab der Dämmerung; jede Nacht wird härter.
 
-![Zombie, Runner und Tank im Spiel](../images/gegner-typen.png)
+![Oben alle Figuren als Aufstellung, unten Wächter und Mönch bei Nacht](../images/gegner-typen.png)
 
-| Typ | Tempo (m/s) | Leben | Gold | Durchbruch kostet | Kommt |
+| Typ | Tempo (m/s) | Leben | Gold | Durchbruch kostet | Nacht 1 / 2 / 3 |
 | --- | --- | --- | --- | --- | --- |
-| Zombie (Grunt) | 3,0 | 6 | 10 | 1 Leben | ab Nacht 1 |
-| Runner | 4,5 | 3 | 8 | 1 Leben | ab Nacht 2, jeder dritte |
-| Tank | 1,8 | 24 | 30 | 3 Leben | in Nacht 3, dreimal |
-| Werfer | 2,2 | 8 | 15 | 1 Leben | ab Nacht 2, zweimal |
-| König (Boss) | 1,4 | 90 | 150 | 10 Leben | Nacht 3, als Letzter |
+| Zombie | 3,0 | 6 | 10 | 1 Leben | 8 / 3 / 2 |
+| Kriecher | 2,6 | 4 | 8 | 1 Leben | – / 2 / 1 |
+| Runner | 4,5 | 3 | 8 | 1 Leben | – / 4 / 4 |
+| Werfer | 2,2 | 8 | 15 | 1 Leben | – / 2 / 2 |
+| Seuchenträger | 2,3 | 9 | 14 | 1 Leben | – / 1 / 1 |
+| Ritter | 2,1 | 14 | 22 | 2 Leben | – / – / 2 |
+| Tank | 1,8 | 24 | 30 | 3 Leben | – / – / 3 |
+| König (Boss) | 1,4 | 90 | 150 | 10 Leben | – / – / 1, als Letzter |
+
+- **Zombie:** kommt als Bauer, Mönch, Magd, Wächter oder in Lumpen (`zombieLooks`). Die Werte sind gleich.
+- **Kriecher:** hat keine Beine mehr und zieht sich mit den Armen voran.
+- **Seuchenträger:** platzt, wenn er fällt: 5 Schaden im Umkreis von 3,2 m an anderen Untoten, aber auch an Mauern und Türmen.
+  Also früh und mitten in der Horde treffen. Kommt er durch, platzt er nicht.
+- **Ritter:** Schild und Platten halten viel aus, sein Schwert schlägt viermal so stark auf Mauern wie ein Zombie.
 
 ![Links der König, rechts Werfer und Tank unter Beschuss, der Stein fliegt schon](../images/m4-werfer-koenig.png)
 

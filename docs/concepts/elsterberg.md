@@ -22,9 +22,9 @@ Testlauf mit den Taktiken der CI (20 Leben):
 
 | Taktik | Leben |
 | --- | --- |
-| Vier Armbrüste, zwei ausgebaut | 10 |
+| Vier Armbrüste, zwei ausgebaut | 5 |
 | Katapult und Frost ohne Mauern | 14 |
-| Katapult und Frost hinter Zäunen | 17 |
+| Katapult und Frost hinter Zäunen | 16 |
 | Ausgebaute Magie mit Armbrust ohne Mauern | 15 |
 
 ## Was echt ist und was nicht

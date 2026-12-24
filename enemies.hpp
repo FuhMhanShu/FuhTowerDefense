@@ -17,13 +17,21 @@ struct EnemyType {
     float strength = 0.f; ///< Schaden je Sekunde an Mauern
     float throwRange = 0.f, throwDamage = 0.f, throwInterval = 0.f; ///< wirft auf Türme (Meter, Schaden, Sekunden)
     int points = 0;       ///< Skillpunkte fürs Besiegen
+    float burstRadius = 0.f, burstDamage = 0.f; ///< platzt, wenn er fällt: trifft Zombies, Mauern und Türme ringsum
 };
 
 // Zahlen und Mischung je Nacht lädt loadBalance() aus balance.json.
 inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
     throwerType{"thrower"}, // bleibt stehen und bewirft Türme
+    crawlerType{"crawler"}, plagueType{"plague"}, knightType{"knight"},
     kingType{"king"};       // Boss, höchstens einer je Nacht
-inline const std::array<EnemyType*, 5> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &kingType};
+inline const std::array<EnemyType*, 8> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &kingType};
+
+// Der einfache Zombie trägt fünf verschiedene Kleider; Werte und Tempo sind gleich.
+inline const std::array<const char*, 5> zombieLooks{"zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "zombie"};
+inline std::string modelOf(const EnemyType& type, int number) {
+    return &type == &zombieType ? zombieLooks[std::size_t(number * 2 + number / 5) % zombieLooks.size()] : type.id;
+}
 
 // Der König ruft bei zwei und bei einem Drittel seines Lebens Zombies; danach wird er schnell und stark.
 inline int kingHelpers = 0;

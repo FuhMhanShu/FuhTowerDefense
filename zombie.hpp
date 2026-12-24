@@ -84,8 +84,7 @@ inline sc::Sculpt sculpt() {
     cut(rot, ball(.128f, 1.735f, .05f, .022f));
     for (const float x : {-.047f, .047f}) {
         cut(rot, oval({x, 1.722f, .175f}, {.037f, .029f, .042f}));
-        add(eye, Head, ball(x, 1.718f, .146f, .022f));
-        add(pupil, Head, ball(x * .96f, 1.718f, .168f, .008f));
+        add(eye, Head, ball(x, 1.72f, .152f, .031f)); // größer als echt: nachts leuchten sie
     }
     add(skin, Head, cone({0, 1.725f, .172f}, {0, 1.685f, .198f}, .014f, .022f), .012f);
     cut(flesh, oval({.012f, 1.678f, .20f}, {.014f, .012f, .02f}));
@@ -239,15 +238,15 @@ inline std::vector<fuhgl::render::MeshData> posed(const sc::Model& model, int co
 }
 
 inline std::vector<fuhgl::render::MeshData> dieFrames(int count, float voxel) {
-    return posed(lighten(sculpt().build(voxel, paint), .001f), count, die, float(count - 1));
+    return posed(lighten(sculpt().build(voxel, paint), .0022f, true), count, die, float(count - 1));
 }
 
 inline std::vector<fuhgl::render::MeshData> walkFrames(int count, float voxel) {
-    return posed(lighten(sculpt().build(voxel, paint), .001f), count, walk, float(count));
+    return posed(lighten(sculpt().build(voxel, paint), .0022f, true), count, walk, float(count));
 }
 
 inline std::vector<fuhgl::render::MeshData> attackFrames(int count, float voxel) {
-    return posed(lighten(sculpt().build(voxel, paint), .001f), count, attack, float(count - 1));
+    return posed(lighten(sculpt().build(voxel, paint), .0022f, true), count, attack, float(count - 1));
 }
 
 } // namespace towerdefense::zombie

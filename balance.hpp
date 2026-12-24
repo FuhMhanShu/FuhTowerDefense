@@ -125,11 +125,12 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     bonus("mana", manaBonus, .9);
     bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
 
-    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "king"});
+    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "king"});
     for (auto* type : enemyTypes) {
         const std::string path = std::string("enemies.") + type->id;
         std::set<std::string> keys{"health", "lives", "gold", "points", "arriveDistance", "strength"};
         if (type == &throwerType) keys.insert({"throwRange", "throwDamage", "throwInterval"});
+        if (type == &plagueType) keys.insert({"burstRadius", "burstDamage"});
         if (type == &kingType) keys.insert({"helpers", "ragePace", "rageStrength"});
         const auto& json = in.object(enemies, "enemies", type->id, keys);
         in.number(json, path, "health", type->health, .1, 1e6);
@@ -142,6 +143,10 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             in.number(json, path, "throwRange", type->throwRange, 1, 100);
             in.number(json, path, "throwDamage", type->throwDamage, .1, 1e5); // 0 bliebe ewig vor einem Turm stehen
             in.number(json, path, "throwInterval", type->throwInterval, .2, 60);
+        }
+        if (type == &plagueType) {
+            in.number(json, path, "burstRadius", type->burstRadius, 0, 20);
+            in.number(json, path, "burstDamage", type->burstDamage, 0, 1e5);
         }
         if (type == &kingType) {
             in.number(json, path, "helpers", kingHelpers, 0, 20);

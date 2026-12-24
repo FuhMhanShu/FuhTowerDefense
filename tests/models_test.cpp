@@ -65,7 +65,31 @@ int main() {
     ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 3000);
     ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 3000);
     ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 3000);
-    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 4500);
+    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 5000);
+    // Kleider des Zombies und die drei Gegner aus undead.hpp: Gang, Sterben und Angriff, leicht und unterscheidbar.
+    {
+        const auto figures = towerdefense::undead::models();
+        std::set<std::string> names;
+        std::set<std::size_t> shapes;
+        for (const auto& figure : figures) {
+            names.insert(figure.name);
+            if (figure.name.find("-hit") != std::string::npos) continue;
+            ok &= check(figure.name.c_str(), figure.frames, 3500);
+            if (figure.name.find("-death") == std::string::npos && figure.name.find("-attack") == std::string::npos)
+                shapes.insert(figure.frames[0].indices.size());
+        }
+        ok &= shapes.size() == 7 && names.count("plague-hit") == 1;
+        for (const char* look : towerdefense::zombieLooks)
+            for (const char* part : {"", "-death", "-attack"})
+                if (std::string(look) != "zombie" && !names.count(std::string(look) + part)) {
+                    std::cerr << "Modell fehlt: " << look << part << '\n';
+                    ok = false;
+                }
+        std::set<std::string> worn; // schon in der ersten Nacht kommt jedes Kleid vor
+        for (int i = 1; i <= towerdefense::waveSize(1); ++i) worn.insert(towerdefense::modelOf(towerdefense::zombieType, i));
+        ok &= worn.size() == towerdefense::zombieLooks.size();
+        ok &= towerdefense::plagueType.burstRadius > 0.f && towerdefense::plagueType.burstDamage > 0.f;
+    }
     ok &= check("laterne", towerdefense::props::lanternFrames(3), 600);
     ok &= check("fackel", towerdefense::props::torchFrames(3), 400);
     ok &= check("bauplatz", {towerdefense::props::buildSite()}, 500);
@@ -139,19 +163,24 @@ int main() {
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
     const auto light = towerdefense::lighten(raw, .001f);
     ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
-    // Mischung je Nacht: erst Zombies, dann Runner, dann Tanks; der Name verrät den Typ.
+    // Mischung je Nacht: erst Zombies, ab Nacht 2 Runner, Werfer, Kriecher und Seuchenträger, in Nacht 3 Tanks, Ritter und der König; der Name verrät den Typ.
     for (int day = 1; day <= 3; ++day) {
-        int runners = 0, tanks = 0, throwers = 0, kings = 0;
+        int runners = 0, tanks = 0, throwers = 0, crawlers = 0, plagues = 0, knights = 0, kings = 0;
         for (int i = 0; i < towerdefense::waveSize(day); ++i) {
             const auto& type = towerdefense::enemyAt(day, i);
             runners += &type == &towerdefense::runnerType;
             tanks += &type == &towerdefense::tankType;
             throwers += &type == &towerdefense::throwerType;
+            crawlers += &type == &towerdefense::crawlerType;
+            plagues += &type == &towerdefense::plagueType;
+            knights += &type == &towerdefense::knightType;
             kings += &type == &towerdefense::kingType;
             ok &= &towerdefense::enemyByName(towerdefense::enemyName(type, i + 1)) == &type;
         }
-        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << kings << " König\n";
-        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3) && (throwers > 0) == (day >= 2) && kings == (day == 3);
+        std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << crawlers << " Kriecher, "
+                  << plagues << " Seuchenträger, " << knights << " Ritter, " << kings << " König\n";
+        ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3) && (throwers > 0) == (day >= 2) &&
+              (crawlers > 0) == (day >= 2) && (plagues > 0) == (day >= 2) && (knights > 0) == (day >= 3) && kings == (day == 3);
     }
     // Der König wird nach und nach gefährlicher, seine Phasen kommen in Reihenfolge.
     const float full = towerdefense::kingType.health;
