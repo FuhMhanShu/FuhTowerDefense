@@ -10,6 +10,18 @@
 - **Ambient Life:** Vögel, Insekten und treibende Blätter am Tag, Glühwürmchen nachts, dazu passende
   Geräusche (Vögel, Grillen, Regen, Wind).
 
+## Felder und Höfe
+
+![Oben Felder bei Elsterberg, unten die Osterburg, aus dem Spiel](../images/felder.png)
+
+- **Felder:** Weizen, Roggen, Stoppeln mit Garben, Acker, Kohl, Flachs und Blumenwiesen, dazu schmale Streifen wie in der
+  Dreifelderwirtschaft. Sie folgen dem Gelände, haben leicht geschwungene Furchen und Ränder, die in die Wiese übergehen.
+- **Höfe:** Bauernhäuser, Scheunen, Ställe, Bauerngärten mit Bienenkörben, Heuwagen, Pflug und Egge, Heuhaufen, eine Bockwindmühle.
+- **Vieh und Bäume:** Kühe, Schafe, Hühner, Weiden mit Tränke, Streuobst, Feldhecken, Vogelscheuchen. Mühle und Vieh bewegen sich.
+- `tools/farmland.py` verteilt alles auf freie, flache Stellen. Es hält Abstand zu Häusern, Straßen, Flüssen und zum Weg der Horde.
+  Die Teile sind nur Kulisse: keine Kollision, kein Einfluss auf die Wege.
+- Modelle in `farm.hpp`, Listen im Level unter `world.landscape.fields` und `scenery`, Farbstärke unter `colour`.
+
 ## Mittelalterliche Stadt
 
 ![Oben links vorher, oben rechts nachher, unten Überblick und Nacht](../images/m2-mittelalter.png)

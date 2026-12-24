@@ -4,7 +4,11 @@
 
 #include <algorithm>
 #include <cmath>
+#include <fstream>
 #include <iostream>
+#include <iterator>
+#include <set>
+#include <string>
 #include <utility>
 
 namespace {
@@ -101,6 +105,26 @@ int main() {
         ok &= triangles > 100 && triangles < 5000 && !part.surface.indices.empty();
     }
     ok &= std::abs(height(castle[0].second.rest) - towerdefense::osterburg::bergfriedHeight) < .3f;
+    // Höfe und Felder: Jedes Kulissenteil der Level ist ein Modell des Spiels, nichts ist zu schwer für hunderte Stück.
+    std::set<std::string> known;
+    for (const auto& model : towerdefense::gameModels()) known.insert(model.name);
+    for (const char* name : {"adorf", "osterburg", "elsterberg"}) {
+        std::ifstream file(std::string("levels/") + name + ".json", std::ios::binary);
+        fuhglgraphics::io::Json level;
+        ok &= fuhglgraphics::io::parseJson({std::istreambuf_iterator<char>(file), {}}, level);
+        const auto& landscape = level.at("world").at("landscape");
+        std::size_t houses = 0;
+        for (const auto& item : landscape.at("scenery").arr) {
+            const auto model = item.at("model").asString();
+            houses += model.rfind("farmhouse", 0) == 0;
+            if (!known.count(model)) { std::cerr << name << ": unbekanntes Modell " << model << '\n'; ok = false; }
+        }
+        std::cout << name << ": " << landscape.at("fields").size() << " Felder, " << houses << " Höfe\n";
+        ok &= landscape.at("fields").size() >= 8 && houses >= 3;
+    }
+    ok &= check("kuh", towerdefense::farm::cow(false), 2500);
+    ok &= check("schafe", towerdefense::farm::sheep(), 3200);
+    ok &= check("apfelbaum", {towerdefense::farm::fruitTree(false)}, 3000);
     // reduceMesh behält Gelenke: Der Zombie bewegt sich und ist leichter als der Rohling.
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
     const auto light = towerdefense::lighten(raw, .001f);

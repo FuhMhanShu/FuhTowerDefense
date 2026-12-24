@@ -13,6 +13,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Zombie, Turm, Armbrustschütze, Kisten und Basis als CSG-Modelle mit Animation | Animationen der übrigen Modelle |
 | Level Adorf mit Gelände, Gebäuden und Straßen (Maßstab noch gestaucht) | Maßstab 1 : 1, Dachformen, Gras |
 | Weitere Level: [Osterburg in Weida](docs/concepts/osterburg.md) (`--level osterburg`) und [Burgruine Elsterberg](docs/concepts/elsterberg.md) (`--level elsterberg`), Gelände frei nachgebaut | echte Kartendaten, Platz in der Kampagne |
+| Felder, Bauernhöfe, Vieh, Obstwiesen und Windmühlen in allen Leveln ([Landschaft](docs/concepts/landschaft.md#felder-und-höfe)) | |
 | Eigenes Spielmodul, hohe Grafikqualität, Zeitmessung | Spiellogik im Modul |
 | Zombies laufen zur Basis; Türme bauen und schießen | Tests mit fünf Spielern (Tor zu M2) |
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
