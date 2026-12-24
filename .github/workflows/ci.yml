@@ -114,6 +114,13 @@ jobs:
           timeout 150 build/fuh_tower_defense rich --quality standard --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
           grep -q "Spawned 8, removed 8" ditch.log
           for log in night gap through gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
+          # Fallen: Der Rollstein überrollt Zombies und zündet zwei Fässer, die Kette lässt drei von sechs Fallen übrig.
+          X=boulder-1,boulder-1,boulder-2,boulder-2,barrel-1,barrel-1,barrel-2,barrel-2,barrel-3,barrel-3,barrel-4,barrel-4
+          timeout 150 build/fuh_tower_defense rich --quality standard --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
+          grep -q "Native HUD: Rollstein 1: ausgelöst, Fallen scharf: 3" traps.log
+          grep -q "Native HUD: Besiegt: 3" traps.log
+          run --pick key:n,barrel-1 | tee notrap.log
+          grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
           # Ohne Türme verloren; zwei Türme ohne Ausbau fallen den Werfern und dem König zum Opfer.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "outcome lost" lost.log

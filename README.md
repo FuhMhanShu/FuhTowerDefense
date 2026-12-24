@@ -17,6 +17,7 @@ Dörfer gegen Wellen von Untoten – mit Türmen, Physik-Fallen und Zeitreisen d
 | Tag, Dämmerung, Nacht; Welle ab Dämmerung („N“ startet sie) | |
 | 3 Kisten am Tag plündern | |
 | Himmel mit Sonne, Mond, Wolken, Regen und Gewitter; flache Kamera mit Horizont | |
+| Fallen: Rollstein und Pulverfässer mit Kettenreaktion | Balken-Falle |
 | 5 Bauplätze; Armbrust, Katapult und Frost mit je drei Stufen | Magie, Skillbaum |
 | 18 Bauabschnitte: Zaun, Palisade, Steinmauer, Tore, Gräben; Zombies suchen die Lücke oder schlagen Mauern ein, am Tag wird repariert | |
 | Je Nacht eine Welle (8, 12, 16 Gegner): Zombie, Runner und Werfer ab Nacht 2, Tank und König in Nacht 3 | Zauberer, Zombie-Tiere |

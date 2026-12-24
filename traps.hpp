@@ -1,0 +1,131 @@
+// M4: Physik-Fallen. Am Tag bauen, jederzeit mit einem Klick auslösen: Der Stein rollt über die echte
+// Kollision durch die Straße, Fässer zünden sich gegenseitig. Jede Falle wirkt einmal.
+#pragma once
+
+#include "daycycle.hpp"
+#include "trapkinds.hpp"
+
+#include <fuhgame/project/native_modules.hpp>
+#include <fuhgame/runtime/module_bodies.hpp>
+#include <fuhgame/runtime/spawn.hpp>
+#include <fuhgame/runtime/strategy_view.hpp>
+
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+
+namespace towerdefense {
+
+struct Traps {
+    std::set<std::string> armed;
+    std::map<std::string, float> fuses; // gezündete Fässer, Sekunden bis zum Knall
+    std::string selected, pending, message;
+    int fired = 0;
+};
+
+inline std::string trapName(const std::string& id) { return std::string(trapKind(id)->name) + " " + id.substr(id.find('-') + 1); }
+
+inline fuhgame::project::NativeSystem trapSystem() {
+    using namespace fuhgame;
+    // Vor dem Bauplatz-System: Das entfernt Klicks und Zahlungen, hier werden sie nur gelesen.
+    return {{"tower-defense.traps", entity::Phase::Fixed, -1, {entity::ComponentAccess::write<Traps>()}},
+            [](entity::Registry& registry, const entity::SystemStep& step) {
+                entity::Entity state{};
+                bool found = false;
+                registry.each<Traps>([&](entity::Entity entity, Traps&) { state = entity; found = true; });
+                if (!found) {
+                    state = registry.create();
+                    registry.emplace<Traps>(state, Traps{});
+                    for (const auto& id : trapIds()) {
+                        const auto target = registry.create();
+                        registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{id, 1.8f, false});
+                        registry.emplace<runtime::Prop>(target, runtime::Prop{id, std::string(trapKind(id)->id) + "-site"});
+                    }
+                }
+                Traps traps = *registry.get<Traps>(state);
+                const bool day = currentClock(registry).phase == Phase::Day;
+                std::vector<std::string> clicks, release;
+                registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked.id); });
+                registry.each<runtime::Spent>([&](entity::Entity, runtime::Spent& spent) {
+                    if (!trapKind(spent.id)) return;
+                    traps.pending.clear();
+                    if (spent.paid) traps.armed.insert(spent.id);
+                    traps.message = spent.paid ? "scharf, nachts anklicken löst aus" : "Zu wenig Material";
+                });
+                for (const auto& id : clicks) {
+                    const auto* kind = trapKind(id);
+                    const bool again = kind && id == traps.selected;
+                    traps.selected = kind ? id : std::string();
+                    traps.message.clear();
+                    if (!kind) continue;
+                    if (traps.fuses.count(id)) continue;
+                    if (traps.armed.count(id)) { // nachts sofort, am Tag erst beim zweiten Klick
+                        if (!day || again) release.push_back(id);
+                        else traps.message = "scharf, nochmal klicken löst aus";
+                    } else if (!day) traps.message = "Bauen geht nur am Tag";
+                    else if (!again) traps.message = "nochmal klicken: bauen (" + costText(kind->cost) + ")";
+                    else if (traps.pending.empty()) {
+                        traps.pending = id;
+                        registry.emplace<runtime::SpendRequest>(registry.create(), runtime::SpendRequest{id, "game.wood", double(kind->cost.wood),
+                            {{"game.stone", double(kind->cost.stone)}, {"game.iron", double(kind->cost.iron)}}});
+                    }
+                }
+                // Fässer, die ein Stein oder eine andere Explosion erreicht hat.
+                std::vector<entity::Entity> spent;
+                registry.each<runtime::Sensor>([&](entity::Entity entity, runtime::Sensor& sensor) {
+                    if (!traps.armed.count(sensor.at)) { spent.push_back(entity); return; }
+                    if (sensor.hit) traps.fuses.emplace(sensor.at, fuseSeconds);
+                });
+                for (const auto& id : release) {
+                    traps.message = "ausgelöst";
+                    if (std::string(trapKind(id)->id) == "barrel") { traps.fuses[id] = 0.f; continue; }
+                    const auto& kind = *trapKind(id);
+                    runtime::Body stone;
+                    stone.at = id;
+                    stone.offset = {0.f, kind.radius + .55f, 0.f}; // liegt oben auf der Rampe
+                    stone.velocity = {0.f, 0.f, -boulderSpeed};
+                    stone.settings.shape = physics::BodyShape::Ball;
+                    stone.settings.halfExtents = {kind.radius, kind.radius, kind.radius};
+                    stone.settings.mass = 900.f;
+                    stone.settings.bounce = .25f;
+                    stone.settings.friction = 1.f;
+                    stone.damage = kind.damage;
+                    stone.model = "boulder-stone";
+                    stone.impact = "catapult-hit";
+                    registry.emplace<runtime::Body>(registry.create(), std::move(stone));
+                    traps.armed.erase(id);
+                    ++traps.fired;
+                }
+                for (auto fuse = traps.fuses.begin(); fuse != traps.fuses.end();) {
+                    fuse->second -= float(step.seconds);
+                    if (fuse->second > 0.f) { ++fuse; continue; }
+                    const auto& kind = *trapKind(fuse->first);
+                    registry.emplace<runtime::Blast>(registry.create(), runtime::Blast{fuse->first, kind.radius, kind.damage, "barrel-blast"});
+                    traps.armed.erase(fuse->first);
+                    ++traps.fired;
+                    fuse = traps.fuses.erase(fuse);
+                }
+                registry.each<runtime::Body>([&](entity::Entity entity, runtime::Body& body) { if (body.done) spent.push_back(entity); });
+                for (const auto entity : spent) registry.destroy(entity);
+                std::set<std::string> watched;
+                registry.each<runtime::Sensor>([&](entity::Entity, runtime::Sensor& sensor) { watched.insert(sensor.at); });
+                for (const auto& id : traps.armed)
+                    if (std::string(trapKind(id)->id) == "barrel" && !watched.count(id))
+                        registry.emplace<runtime::Sensor>(registry.create(), runtime::Sensor{id, .6f});
+                registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
+                    if (const auto* kind = trapKind(prop.at)) prop.model = std::string(kind->id) + (traps.armed.count(prop.at) ? "-armed" : "-site");
+                });
+                *registry.get<Traps>(state) = std::move(traps);
+            }};
+}
+
+/// Leer, solange keine Falle gewählt ist.
+inline std::string trapText(const fuhgame::entity::Registry& registry) {
+    Traps traps;
+    registry.each<Traps>([&](fuhgame::entity::Entity, const Traps& value) { traps = value; });
+    if (traps.selected.empty()) return {};
+    return trapName(traps.selected) + ": " + (traps.message.empty() ? "leer" : traps.message) + ", Fallen scharf: " + std::to_string(traps.armed.size());
+}
+
+} // namespace towerdefense

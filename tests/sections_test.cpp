@@ -1,4 +1,5 @@
 #include "../sections.hpp"
+#include "../trapkinds.hpp"
 
 #include <iostream>
 
@@ -30,6 +31,17 @@ int main() {
     check(gateStages[1].health > wallStages[1].health && gateStages[2].health < wallStages[3].health, "Tor zwischen Zaun und Mauer");
     check(startMaterials.wood + 2 * chestMaterials.wood >= 4 * wallStages[1].cost.wood + gateStages[1].cost.wood &&
           2 * chestMaterials.iron >= gateStages[1].cost.iron, "eine Reihe mit zwei Kisten");
+    // Fallen: Namen passen zu den Plätzen, sie töten einfache Zombies, und alle zusammen sind an Tag 1 zu teuer.
+    Materials all;
+    for (const auto& id : trapIds()) {
+        const auto* kind = trapKind(id);
+        check(kind && kind->damage >= 6.f && !isSection(id), "Falle mit genug Schaden");
+        if (!kind) continue;
+        all.wood += kind->cost.wood; all.stone += kind->cost.stone; all.iron += kind->cost.iron;
+    }
+    check(trapIds().size() == 6 && !trapKind("wall-1") && !trapKind("chest-1"), "sechs Fallenplätze");
+    check(all.stone > chests * chestMaterials.stone || all.iron > chests * chestMaterials.iron, "nicht alle Fallen an Tag 1");
+    check(trapKinds[1].radius > 4.6f - .6f, "ein Fass zündet das nächste");
     if (failures == 0) std::cout << "Bauabschnitte: ok\n";
     return failures == 0 ? 0 : 1;
 }
