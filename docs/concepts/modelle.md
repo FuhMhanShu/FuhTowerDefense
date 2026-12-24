@@ -62,6 +62,10 @@ Offen: Menschen, weitere Gegner.
 ein Modell lässt sich durch eine GLB-Datei ersetzen. Änderungen stehen in `project.json` unter `meshes`
 und gelten im Spiel. Der C++-Code bleibt das Original.
 
+In der **3D-Ansicht** stehen Burg, Kisten, Bauplätze, Laternen und Mauern als echte Modelle an ihren Platzierungen und
+lassen sich anklicken und verschieben. **Spielen** startet den Spieltest in der Strategiekamera: Klicks wählen und bauen,
+**N** startet die Nacht, **C** wechselt zur Figur. Tageszeit, Wetter, Lampenlicht und Relief zeigt nur das Spiel selbst.
+
 Ein Gegner besteht aus `zombie` (Laufen), `zombie-attack` und `zombie-death`. Zum Ersetzen dieselbe GLB-Datei
 allen dreien zuordnen, der Editor sucht die passende Animation am Namen aus. Zum Ausprobieren liegen
 `runner.glb` (Rennen), `tank.glb` (Gehen) und `verteidiger.glb` (Angriff) in `assets/models/`. Der
