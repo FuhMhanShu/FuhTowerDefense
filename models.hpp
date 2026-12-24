@@ -1,6 +1,7 @@
 // Eigene Modelle aus CSG (M2, GE-03): Zombie, Turm und Schütze. Ursprung am Boden, Blick nach -Z.
 #pragma once
 
+#include "materials.hpp"
 #include "barriers.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
@@ -25,7 +26,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     using fuhgame::runtime::Model;
     // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
-    const auto keep = tower::mesh(), keep2 = tower::mesh(1, .07f), keep3 = tower::mesh(2, .08f);
+    const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
     const auto castle = props::baseParts();
     const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
     const auto oldPalace = osterburg::oldPalace(), newPalace = osterburg::newPalace();
@@ -34,7 +35,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
     const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
-    return {Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
+    std::vector<Model> models{Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
             Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
             Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
             Model{"thrower", horde_models::throwerWalk(), 1.1f},
@@ -124,6 +125,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"cow-brown", farm::cow(true), 0.f},
             Model{"sheep", farm::sheep(), 0.f},
             Model{"chickens", farm::chickens(), 0.f}};
+    for (auto& model : models) model.materials = materials(model.name);
+    return models;
 }
 
 // Kulisse an den Platzierungen des Levels; Fahne und Laternen bewegen sich (Bilder je Sekunde).

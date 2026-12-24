@@ -28,8 +28,8 @@ Stehen. Runner und Tank haben Laufen, Angriff und Sterben und sind im Spiel.
 ## Stand im Spiel: CSG-Modelle mit Skelett und LOD
 
 Der Zombie (`zombie.hpp`) übernimmt Formen, Skelett und Schlurfgang aus dem GIF-Generator und
-entsteht beim Start mit `fuhgl::render::sculpt`: 6.000 Dreiecke, 16 Animationsbilder, je drei
-Detailstufen. Turm (6.300) und Armbrustschütze (9.700, 12 Bilder je Schuss) kommen aus
+entsteht beim Start mit `fuhgl::render::sculpt`: 1.900 Dreiecke, 16 Animationsbilder.
+Turm (600) und Armbrustschütze (1.600, 12 Bilder je Schuss) kommen aus
 `tower.hpp`; der Schütze dreht sich zum Ziel. Kisten (klappen beim Plündern auf) und
 Basis (wehende Fahne) stehen in `props.hpp`. `tests/models_test.cpp` prüft alle. Kein glTF: Die Modelle stehen als Code im Spielmodul.
 
@@ -41,11 +41,25 @@ Basis (wehende Fahne) stehen in `props.hpp`. `tests/models_test.cpp` prüft alle
 - `lighten()` in `lighten.hpp` ruft `reduceMesh` **einmal in der Ruhepose** auf und ordnet die Gelenke
   wieder zu. Einzeln reduzierte Animationsbilder würden flimmern. Nicht für Flächen, die sich erst
   später wellen (Fahne).
-- Mauerfugen von Turm und Burg sind keine Dreiecke mehr, sondern eine Steintextur mit Relief
-  (Parallax Mapping der Engine, nur Bild „high“): `splitMasonry()` trennt das Mauerwerk ab.
-- Regel für neue Modelle: Zuerst prüfen, ob ein Render-Feature der Engine das Detail liefern kann.
+- **Struktur kommt aus Texturen:** `materials.hpp` ordnet den Farben der Modelle ein Material zu (Holz, Rinde, Stroh, Heu,
+  Stein, Eisen, Stoff, Haut, Laub, Erde). Die Engine legt im Bild „high“ Parallax und Normal Map darüber. Neue Modelle nehmen
+  diese Farben, dann bekommen sie ihr Relief von selbst.
+- **Einfache Körper zuerst:** `kit.hpp` hat dieselben Aufrufe wie `sculpt`, baut aber Kästen, Stangen und Kugeln statt eines
+  Voxelnetzes. `sculpt` nur für Figuren, Laub, Vieh und Breschen.
+- Mauerwerk mit eigenen Koordinaten (Turm, Burg, Mauer) hat die Steintextur der Engine (`Masonry`).
 
-![Turm mit Relieftextur, aus dem Spiel](../images/turm-parallax.png)
+![Turm, Burg und Höfe mit Relief, aus dem Spiel](../images/relief.png)
+
+| Modell | vorher | jetzt |
+| --- | --- | --- |
+| Turm Stufe 1 | 6.292 | 604 |
+| Kiste | 7.128 | 556 |
+| Burg | 14.292 | 1.080 |
+| Tor | 7.024 | 2.356 |
+| Laterne | 3.496 | 322 |
+| Zombie | 6.048 | 1.896 |
+
+Ein Bild je Modell, Mauerwerk mitgezählt. `tests/models_test.cpp` hält die Obergrenzen fest.
 
 Runner und Tank kommen dagegen als GLB ins Spiel: Einträge unter `meshes` in `project.json` nennen Datei,
 Animation und Polygonanteil. Quelle ist die `_lod1`-Datei, das lädt schneller (6.000 und 7.300 Dreiecke).

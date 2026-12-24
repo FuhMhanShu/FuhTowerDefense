@@ -153,7 +153,7 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
     """`look`: Mitte der Blickrichtung der Startkamera, dort liegt am meisten."""
     wide = spread
     land, rng = Map(level), np.random.default_rng(seed)
-    out_fields, scenery, yards, gates, lamps, tracks = [], [], [], [], [], []
+    out_fields, scenery, yards, gates, lamps, tracks, drives = [], [], [], [], [], [], []
     solid = land.taken.copy()  # für die Feldwege: Häuser und Flüsse, ohne die Straßen selbst
     solid &= land.road >= 5
     put = lambda model, x, z, turn=0.0: scenery.append({"model": model, "x": round(float(x), 1), "z": round(float(z), 1), "turn": round(float(turn) % 360, 1)})
@@ -183,8 +183,8 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
         yards.append(tuple(spot_of(0, 17)))
         lamps.append(tuple(spot_of(3.4, 15)))
         # Im Hof: von der Haustür zur Einfahrt, dazu je ein Abzweig zu Scheune und Stall.
-        tracks += [{"width": 2.6, "points": [spot_of(0, -1), spot_of(0, 5), spot_of(0, 11), spot_of(0, 18)]},
-                   {"width": 2.6, "points": [spot_of(-10, 1), spot_of(-5, 3), spot_of(-1, 8), spot_of(0, 12)]},
+        drives.append([spot_of(0, -1), spot_of(0, 5), spot_of(0, 11)])
+        tracks += [{"width": 2.6, "points": [spot_of(-10, 1), spot_of(-5, 3), spot_of(-1, 8), spot_of(0, 12)]},
                    {"width": 2.2, "points": [spot_of(10.5, -1), spot_of(5, 3), spot_of(1, 8), spot_of(0, 12)]}]
         house = ["farmhouse", "farmhouse-2", "farmhouse-3"][placed % 3]
         group(x, z, turn, [(house, 0, -6, 0), ("barn", -15, 1, 90), ("stable", 14, -1, -90), ("garden", 1, -14.5, 180), ("chickens", 2, 5, 0),
@@ -267,13 +267,14 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
     for start in yards + sorted(gates, key=lambda g: min((math.dist(g, y) for y in yards), default=0)):
         line = land.way(start, reached, solid)
         if line and len(line) > 1:
-            paths.append({"width": 2.8 if start in yards else 2.2, "points": [list(p) for p in line]})
+            drive = drives[yards.index(start)] if start in yards else []  # in einem Zug von der Haustür zur Straße
+            paths.append({"width": 2.8 if drive else 2.2, "points": drive + [list(p) for p in line]})
             reached += line
             reached += [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(line, line[1:])]
     lights = land.lights(lamps)
     for model, x, z, turn in lights:
         put(model, x, z, turn)
-    level["world"]["landscape"].update(colour=1.14, fields=out_fields, paths=paths, scenery=scenery)
+    level["world"]["landscape"].update(colour=1.14, mood=1, fields=out_fields, paths=paths, scenery=scenery)
     print(f"{len(out_fields)} Felder, {count} Höfe, {grazing} Weiden, {trees} Obstwiesen, {'eine' if best else 'keine'} Mühle, {len(paths)} Feldwege, {len(lights)} Lichter, {len(scenery)} Teile")
 
 

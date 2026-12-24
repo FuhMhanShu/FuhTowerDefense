@@ -17,14 +17,14 @@ bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames,
     const auto triangles = frames[0].indices.size() / 3;
     std::cout << name << ": " << triangles << " Dreiecke, " << frames.size() << " Bilder\n";
     const bool moving = frames.size() == 1 || frames[0].vertices != frames[1].vertices;
-    return triangles > 500 && triangles <= budget && moving;
+    return triangles > 100 && triangles <= budget && moving;
 }
 } // namespace
 
 int main() {
     std::string error;
     if (!towerdefense::loadBalance("balance.json", error)) { std::cerr << error << '\n'; return 1; }
-    bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 9000);
+    bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 3000);
     // Maßstab: Die Turmtür (Oberkante 1,65 im Modell) muss einen Zombie durchlassen, die Palisade ihn überragen.
     const auto height = [](const fuhgl::render::MeshData& mesh) {
         float top = 0.f;
@@ -44,12 +44,12 @@ int main() {
                 std::cerr << "Maßstab passt nicht: " << name << '\n';
                 ok = false;
             }
-    ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
-    ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
-    ok &= check("turm 3", {towerdefense::tower::mesh(2, .08f).rest}, 10000);
-    ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 6000);
-    ok &= check("magie", towerdefense::weapons::magicFrames(3), 6000);
-    ok &= check("frost", towerdefense::weapons::frostFrames(3), 6000);
+    ok &= check("turm", {towerdefense::tower::mesh().rest}, 1500);
+    ok &= check("turm 2", {towerdefense::tower::mesh(1).rest}, 1500);
+    ok &= check("turm 3", {towerdefense::tower::mesh(2).rest}, 1500);
+    ok &= check("katapult", towerdefense::weapons::catapultFrames(3), 1200);
+    ok &= check("magie", towerdefense::weapons::magicFrames(3), 2000);
+    ok &= check("frost", towerdefense::weapons::frostFrames(3), 1500);
     for (const auto& small : {towerdefense::weapons::bolt(), towerdefense::weapons::boulder(), towerdefense::weapons::iceShard(),
                               towerdefense::weapons::boltHit(), towerdefense::weapons::magicOrb(), towerdefense::weapons::magicHit(), towerdefense::weapons::rockHit(2.6f), towerdefense::weapons::iceHit(1.8f),
                               std::vector{towerdefense::trapmodels::boulderStone(1.1f)}, towerdefense::trapmodels::blast(4.5f)}) {
@@ -58,38 +58,38 @@ int main() {
         std::cout << "geschoss/einschlag: " << most << " Dreiecke, " << small.size() << " Bilder\n";
         ok &= most > 50 && most < 6000;
     }
-    ok &= check("schuetze", towerdefense::tower::shootFrames(4), 12000);
-    ok &= check("kiste", towerdefense::props::chestFrames(), 9000);
-    ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 16000);
-    ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 9000);
-    ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 9000);
-    ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 9000);
-    ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 9000);
-    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 9000);
-    ok &= check("laterne", towerdefense::props::lanternFrames(3), 5000);
-    ok &= check("fackel", towerdefense::props::torchFrames(3), 5000);
-    ok &= check("bauplatz", {towerdefense::props::buildSite()}, 7000);
-    ok &= check("graeber", {towerdefense::props::graves()}, 9000);
-    ok &= check("abschnitt", {towerdefense::barriers::site()}, 3000);
-    ok &= check("zaun", {towerdefense::barriers::fence()}, 4000);
-    ok &= check("palisade", {towerdefense::barriers::palisade()}, 6000);
-    ok &= check("zaun kaputt", {towerdefense::barriers::fence(true)}, 4000);
-    ok &= check("palisade kaputt", {towerdefense::barriers::palisade(true)}, 6000);
+    ok &= check("schuetze", towerdefense::tower::shootFrames(4), 3000);
+    ok &= check("kiste", towerdefense::props::chestFrames(), 900);
+    ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 1200);
+    ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 3000);
+    ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 3000);
+    ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 3000);
+    ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 3000);
+    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 4500);
+    ok &= check("laterne", towerdefense::props::lanternFrames(3), 600);
+    ok &= check("fackel", towerdefense::props::torchFrames(3), 400);
+    ok &= check("bauplatz", {towerdefense::props::buildSite()}, 500);
+    ok &= check("graeber", {towerdefense::props::graves()}, 2000);
+    ok &= check("abschnitt", {towerdefense::barriers::site()}, 500);
+    ok &= check("zaun", {towerdefense::barriers::fence()}, 500);
+    ok &= check("palisade", {towerdefense::barriers::palisade()}, 2500);
+    ok &= check("zaun kaputt", {towerdefense::barriers::fence(true)}, 500);
+    ok &= check("palisade kaputt", {towerdefense::barriers::palisade(true)}, 2500);
     for (const bool iron : {false, true}) {
-        ok &= check("tor", {towerdefense::barriers::gate(iron, false)}, 9000);
-        ok &= check("tor offen", {towerdefense::barriers::gate(iron, true)}, 9000);
-        ok &= check("tor kaputt", {towerdefense::barriers::gate(iron, false, true)}, 9000);
+        ok &= check("tor", {towerdefense::barriers::gate(iron, false)}, 3000);
+        ok &= check("tor offen", {towerdefense::barriers::gate(iron, true)}, 3000);
+        ok &= check("tor kaputt", {towerdefense::barriers::gate(iron, false, true)}, 3000);
     }
-    ok &= check("graben abgesteckt", {towerdefense::barriers::ditchSite()}, 3000);
-    ok &= check("rampe", {towerdefense::trapmodels::boulderSite()}, 3000);
-    ok &= check("rollstein", {towerdefense::trapmodels::boulderArmed(1.1f)}, 5000);
-    ok &= check("balkenfalle", {towerdefense::trapmodels::beamArmed(towerdefense::trapKinds[2].radius)}, 5000);
-    ok &= check("balken", {towerdefense::trapmodels::beamLog(towerdefense::trapKinds[2].radius)}, 4000);
-    ok &= check("pfosten", {towerdefense::trapmodels::beamPost()}, 3000);
-    ok &= check("balken-baustelle", {towerdefense::trapmodels::beamSite(towerdefense::trapKinds[2].radius)}, 3000);
-    ok &= check("fass", {towerdefense::trapmodels::barrelArmed()}, 5000);
-    ok &= check("fassplatz", {towerdefense::trapmodels::barrelSite()}, 3000);
-    ok &= check("graben", {towerdefense::barriers::ditch()}, 6000);
+    ok &= check("graben abgesteckt", {towerdefense::barriers::ditchSite()}, 800);
+    ok &= check("rampe", {towerdefense::trapmodels::boulderSite()}, 800);
+    ok &= check("rollstein", {towerdefense::trapmodels::boulderArmed(1.1f)}, 2000);
+    ok &= check("balkenfalle", {towerdefense::trapmodels::beamArmed(towerdefense::trapKinds[2].radius)}, 2000);
+    ok &= check("balken", {towerdefense::trapmodels::beamLog(towerdefense::trapKinds[2].radius)}, 1500);
+    ok &= check("pfosten", {towerdefense::trapmodels::beamPost()}, 900);
+    ok &= check("balken-baustelle", {towerdefense::trapmodels::beamSite(towerdefense::trapKinds[2].radius)}, 1200);
+    ok &= check("fass", {towerdefense::trapmodels::barrelArmed()}, 800);
+    ok &= check("fassplatz", {towerdefense::trapmodels::barrelSite()}, 1500);
+    ok &= check("graben", {towerdefense::barriers::ditch()}, 2500);
     // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
     for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface,
                              towerdefense::barriers::stoneWall(true).surface}) {
@@ -98,7 +98,7 @@ int main() {
         for (std::size_t v = 0; v < wall.vertexCount(); ++v)
             u = std::max(u, std::abs(wall.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + 9]));
         std::cout << "mauer: " << triangles << " Dreiecke, u bis " << u << " m\n";
-        ok &= triangles > 100 && triangles < 9000 && u > 1.f;
+        ok &= triangles > 50 && triangles < 4000 && u > 1.f;
     }
     // Osterburg: Der Bergfried ist 54 m hoch, die Bauteile bleiben leicht, denn sie stehen oft im Bild.
     using towerdefense::Masonry;

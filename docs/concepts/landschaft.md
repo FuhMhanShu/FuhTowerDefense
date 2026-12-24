@@ -17,6 +17,7 @@
 - **Felder:** Weizen, Roggen, Stoppeln mit Garben, Acker, Kohl, Flachs und Blumenwiesen, dazu schmale Streifen wie in der
   Dreifelderwirtschaft. Sie folgen dem Gelände, haben leicht geschwungene Furchen und Ränder, die in die Wiese übergehen.
 - **Höfe:** Bauernhäuser, Scheunen, Ställe, Bauerngärten mit Bienenkörben, Heuwagen, Pflug und Egge, Heuhaufen, eine Bockwindmühle.
+- **Relief:** Boden, Äcker, Feldwege und Fachwerkbalken sind Texturen mit Parallax und Normal Map, keine Dreiecke.
 - **Feldwege:** Von jedem Hof führt ein Weg mit Radspuren zur Straße, von Feldern, Weiden und Mühle zum nächsten Weg. Im
   Hof verbinden sie Haus, Scheune und Stall.
 - **Maßstab:** Alles ist in Metern gebaut und an einem Zombie (1,86 m) gemessen: Haustür 2,1 m, Kuh 1,5 m, Bauernhaus 8 m,
@@ -59,6 +60,11 @@ Alle Werte stehen in `levels/adorf.json` unter `world.landscape` und `ambience`.
 Fackeln stehen am Weg der Horde, Laternen an Straßen und auf den Höfen (`tools/farmland.py`). Das Licht gehört zum Modell
 (`ModelMesh::lamp`), eine neue Laterne in `scenery` leuchtet also von selbst. Es ist mit Absicht schwach: Es zeigt den Weg,
 der Mond bleibt das Hauptlicht.
+
+## Stimmung
+
+`world.landscape.mood` schaltet einen eigenen Nachbearbeitungsschritt der Engine ein: Nebel in Senken am Abend und in der
+Nacht, warme Lichter und kühle Schatten nach Sonnenstand, etwas Schärfe für das Relief, dezent dunklere Ecken.
 
 ## Grenzen
 
