@@ -9,6 +9,7 @@
 #include <iterator>
 #include <set>
 #include <string>
+#include <tuple>
 #include <utility>
 
 namespace {
@@ -35,6 +36,14 @@ int main() {
         std::cerr << "Maßstab passt nicht zum Zombie\n";
         ok = false;
     }
+    // Hof: Haus, Scheune und Stall überragen einen Menschen deutlich, bleiben aber kleiner als ein Stadthaus; die Kuh ist kleiner als er.
+    for (const auto& [name, low, high] : {std::tuple{"farmhouse", 3.5f, 5.f}, std::tuple{"barn", 4.f, 6.f}, std::tuple{"stable", 2.5f, 4.f},
+                                          std::tuple{"cow", .6f, .95f}, std::tuple{"torch", .9f, 1.4f}, std::tuple{"lantern", 1.f, 1.4f}})
+        for (const auto& model : towerdefense::gameModels())
+            if (model.name == name && (height(model.frames[0]) < low * person || height(model.frames[0]) > high * person)) {
+                std::cerr << "Maßstab passt nicht: " << name << '\n';
+                ok = false;
+            }
     ok &= check("turm", {towerdefense::tower::mesh().rest}, 10000);
     ok &= check("turm 2", {towerdefense::tower::mesh(1, .07f).rest}, 10000);
     ok &= check("turm 3", {towerdefense::tower::mesh(2, .08f).rest}, 10000);
@@ -58,6 +67,7 @@ int main() {
     ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 9000);
     ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 9000);
     ok &= check("laterne", towerdefense::props::lanternFrames(3), 5000);
+    ok &= check("fackel", towerdefense::props::torchFrames(3), 5000);
     ok &= check("bauplatz", {towerdefense::props::buildSite()}, 7000);
     ok &= check("graeber", {towerdefense::props::graves()}, 9000);
     ok &= check("abschnitt", {towerdefense::barriers::site()}, 3000);

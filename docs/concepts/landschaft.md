@@ -17,6 +17,10 @@
 - **Felder:** Weizen, Roggen, Stoppeln mit Garben, Acker, Kohl, Flachs und Blumenwiesen, dazu schmale Streifen wie in der
   Dreifelderwirtschaft. Sie folgen dem Gelände, haben leicht geschwungene Furchen und Ränder, die in die Wiese übergehen.
 - **Höfe:** Bauernhäuser, Scheunen, Ställe, Bauerngärten mit Bienenkörben, Heuwagen, Pflug und Egge, Heuhaufen, eine Bockwindmühle.
+- **Feldwege:** Von jedem Hof führt ein Weg mit Radspuren zur Straße, von Feldern, Weiden und Mühle zum nächsten Weg. Im
+  Hof verbinden sie Haus, Scheune und Stall.
+- **Maßstab:** Alles ist in Metern gebaut und an einem Zombie (1,86 m) gemessen: Haustür 2,1 m, Kuh 1,5 m, Bauernhaus 8 m,
+  Scheune 9,6 m. Stadthäuser haben Giebel von etwa 6 bis 12 m Breite.
 - **Vieh und Bäume:** Kühe, Schafe, Hühner, Weiden mit Tränke, Streuobst, Feldhecken, Vogelscheuchen. Mühle und Vieh bewegen sich.
 - `tools/farmland.py` verteilt alles auf freie, flache Stellen. Es hält Abstand zu Häusern, Straßen, Flüssen und zum Weg der Horde.
   Die Teile sind nur Kulisse: keine Kollision, kein Einfluss auf die Wege.
@@ -48,9 +52,17 @@
 Alle Werte stehen in `levels/adorf.json` unter `world.landscape` und `ambience`. Bedeutung der Felder:
 [Engine-Doku](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/levels.md).
 
+## Fackeln und Laternen
+
+![Fackeln und Laternen bei Nacht, aus dem Spiel](../images/nacht-lichter.png)
+
+Fackeln stehen am Weg der Horde, Laternen an Straßen und auf den Höfen (`tools/farmland.py`). Das Licht gehört zum Modell
+(`ModelMesh::lamp`), eine neue Laterne in `scenery` leuchtet also von selbst. Es ist mit Absicht schwach: Es zeigt den Weg,
+der Mond bleibt das Hauptlicht.
+
 ## Grenzen
 
 - Wind, Gras und Wandrelief gibt es nur im Bild „high“. „standard“ (Raspberry Pi) zeigt einfachere Pflanzen.
 - Bäume halten niemanden auf, Zombies laufen hindurch.
-- Laternen werfen keine Schatten.
+- Schatten werfen nur die sechs Lampen nahe der Kamera und nur im Bild „high“.
 - Bildrate auf echter Hardware ist nicht gemessen.

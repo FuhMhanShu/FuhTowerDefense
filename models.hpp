@@ -58,7 +58,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"frost-hit", weapons::iceHit(towerTypes[2].levels[0].splash), 0.f},
             Model{"chest", props::chestFrames(), 0.f},
             Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
-            Model{"lantern", props::lanternFrames(), 0.f},
+            Model{"lantern", props::lanternFrames(), 0.f, {}, {}, 0.f, props::flame(1.15f, 1.75f, 5.f, 16.f)},
+            Model{"torch", props::torchFrames(), 0.f, {}, {}, 0.f, props::flame(.05f, 2.1f, 6.f, 18.f)},
             Model{"build-site", {props::buildSite()}, 0.f},
             Model{"graves", {props::graves()}, 0.f},
             Model{"magic", weapons::magicFrames(12), 0.f},
@@ -146,7 +147,7 @@ inline fuhgame::project::NativeSystem decoSystem() {
                         runtime::Lamp lamp;
                         lamp.at = at;
                         lamp.intensity = light;
-                        lamp.height = light > 14.f ? 7.f : 4.5f; // höher als der Docht: weicher, größerer Lichtkegel
+                        lamp.height = 7.f;
                         lamp.radius = 26.f;
                         registry.emplace<runtime::Lamp>(entity, lamp);
                     }
@@ -166,10 +167,10 @@ inline fuhgame::project::NativeSystem decoSystem() {
                 add("palas", "ruin-palas", 1, 0.0, 0.0);
                 add("kapelle", "ruin-chapel", 1, 0.0, 0.0);
                 add("brunnen", "ruin-well", 1, 0.0, 0.0);
-                for (const char* at : {"fackel-1", "fackel-2"}) add(at, "lantern", props::lanternSteps, 8.0, 0.0, 14.f);
+                for (const char* at : {"fackel-1", "fackel-2"}) add(at, "torch", props::lanternSteps, 8.0, 0.0);
                 int n = 0; // versetzt, damit die Laternen nicht im Takt flackern
                 for (const char* at : {"waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4"})
-                    add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n, 12.f);
+                    add(at, "lantern", props::lanternSteps, 8.0, .2 * ++n);
                 for (const char* at : {"tower-slot-1", "tower-slot-2", "tower-slot-3", "tower-slot-4", "tower-slot-5"}) add(at, "build-site", 1, 0.0, 0.0);
                 add("zombie-spawn", "graves", 1, 0.0, 0.0);
                 // Das Tor glimmt giftig: Hier brechen die Zombies durch.

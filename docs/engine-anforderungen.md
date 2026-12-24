@@ -34,7 +34,7 @@ von Hand im Level (betrifft TD-02).
 | ID | Bedarf | Heute | Ab |
 | --- | --- | --- | --- |
 | GL-01 | Bessere Wege, Straßen, Brücken | Erledigt: Pflaster mit Relief, Brücken passen an die Ufer | M2 |
-| GL-02 | Besseres Licht, vor allem Dämmerung und Nacht | Erledigt: Abendsonne, Mond, Fensterlicht, Laternen; Lampen werfen keine Schatten | M2 |
+| GL-02 | Besseres Licht, vor allem Dämmerung und Nacht | Erledigt: Abendsonne, Mond, Fensterlicht, Laternen und Fackeln, die sechs nächsten werfen Schatten | M2 |
 | GL-03 | Skelett-Animation aus glTF prüfen (eigene Modelle) | glTF-Lader mit Skinning vorhanden | M2 |
 | GL-04 | Skinning-Ersatz ohne SSBO (Pi 5) | GPU-Skinning braucht SSBO, sonst keine Verformung | M2 |
 | GL-05 | Antike: germanische Siedlung, passende Props | Antike-Props, Siedlung prüfen | M7 |

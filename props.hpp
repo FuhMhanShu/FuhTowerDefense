@@ -3,6 +3,7 @@
 
 #include "lighten.hpp"
 
+#include <fuhgame/project/model_mesh.hpp>
 #include <fuhgl/render/sculpt.hpp>
 
 #include <algorithm>
@@ -129,6 +130,31 @@ inline std::vector<fuhgl::render::MeshData> lanternFrames(int count = lanternSte
     }
     return frames;
 }
+
+// Fackel: Eisenkorb auf einem Holzpfahl, die Flamme steht frei.
+inline std::vector<fuhgl::render::MeshData> torchFrames(int count = lanternSteps) {
+    sc::Sculpt m;
+    m.add(sc::capsule({0, -.4f, 0}, {.05f, 1.55f, 0}, .065f, .05f), pole);
+    m.add(sc::capsule({.05f, 1.5f, 0}, {.05f, 1.66f, 0}, .07f, .13f), iron);
+    for (int i = 0; i < 5; ++i) {
+        const float a = 6.2831853f * float(i) / 5;
+        m.add(sc::capsule({.05f + .1f * std::cos(a), 1.6f, .1f * std::sin(a)}, {.05f + .16f * std::cos(a), 1.84f, .16f * std::sin(a)}, .02f, .015f), iron);
+    }
+    const auto post = lighten(m.build(.03f));
+    std::vector<fuhgl::render::MeshData> frames;
+    for (int k = 0; k < count; ++k) {
+        const float ph = 6.2831853f * float(k) / count;
+        sc::Sculpt fire;
+        fire.add(sc::capsule({.05f, 1.72f, 0}, {.05f + .06f * std::sin(ph), 2.02f + .07f * std::sin(2 * ph), .04f * std::cos(ph)}, .12f, .025f), gold);
+        auto frame = post.mesh;
+        sc::append(frame, fire.build(.025f).mesh);
+        frames.push_back(std::move(frame));
+    }
+    return frames;
+}
+
+// Warmes, kleines Licht: Es soll den Weg zeigen, nicht den Tag ersetzen.
+inline fuhgame::project::ModelLamp flame(float x, float y, float intensity, float radius) { return {{x, y, 0.f}, {1.f, .56f, .30f}, intensity, radius}; }
 
 // Bauplatz: gepflastertes Fundament mit Pflöcken und Seil.
 inline fuhgl::render::MeshData buildSite() {
