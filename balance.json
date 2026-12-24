@@ -75,6 +75,18 @@
       "throwDamage": 5,
       "throwInterval": 2.4
     },
+    "crawler": {"health": 4, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 1.2},
+    "plague": {
+      "health": 9,
+      "lives": 1,
+      "gold": 14,
+      "points": 0,
+      "arriveDistance": 2.9,
+      "strength": 1,
+      "burstRadius": 3.2,
+      "burstDamage": 5
+    },
+    "knight": {"health": 14, "lives": 2, "gold": 22, "points": 0, "arriveDistance": 3, "strength": 4},
     "king": {
       "health": 90,
       "lives": 10,
@@ -89,10 +101,10 @@
   },
   "nights": [
     ["zombie", "zombie", "zombie", "zombie", "zombie", "zombie", "zombie", "zombie"],
-    ["zombie", "zombie", "runner", "zombie", "thrower", "runner", "zombie", "zombie", "runner", "zombie", "thrower", "runner"],
+    ["zombie", "crawler", "runner", "zombie", "thrower", "runner", "plague", "zombie", "runner", "crawler", "thrower", "runner"],
     [
-      "zombie", "tank", "runner", "zombie", "thrower", "runner", "tank", "zombie",
-      "runner", "zombie", "thrower", "tank", "zombie", "zombie", "runner", "king"
+      "zombie", "tank", "runner", "knight", "thrower", "runner", "tank", "plague",
+      "runner", "crawler", "thrower", "tank", "zombie", "knight", "runner", "king"
     ]
   ],
   "walls": {

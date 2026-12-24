@@ -54,6 +54,18 @@
       "path": "prefabs/enemies/tank.json"
     },
     {
+      "id": "crawler",
+      "path": "prefabs/enemies/crawler.json"
+    },
+    {
+      "id": "plague",
+      "path": "prefabs/enemies/plague.json"
+    },
+    {
+      "id": "knight",
+      "path": "prefabs/enemies/knight.json"
+    },
+    {
       "id": "thrower",
       "path": "prefabs/enemies/thrower.json"
     },

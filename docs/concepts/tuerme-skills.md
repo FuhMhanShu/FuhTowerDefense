@@ -27,10 +27,10 @@ Es gibt fünf Bauplätze. Zombies gehen um einen Turm herum.
 
 | Taktik | Ergebnis |
 | --- | --- |
-| Katapult und Frost hinter Zäunen | gewonnen, 19 von 20 Leben |
+| Katapult und Frost hinter Zäunen | gewonnen, 18 von 20 Leben |
 | Katapult und Frost ohne Mauern | gewonnen, 14 |
 | Ausgebaute Magie mit Armbrust ohne Mauern | gewonnen, 14 |
-| Vier Armbrüste, zwei ausgebaut, ohne Mauern | gewonnen, 10 |
+| Vier Armbrüste, zwei ausgebaut, ohne Mauern | gewonnen, 6 |
 | Zwei Armbrüste ohne Ausbau | verloren |
 
 **Werte ändern:** [`balance.json`](balance.md). Modelle: `weapons.hpp` (Katapult, Kristall, Geschosse, Einschläge) und `tower.hpp`.

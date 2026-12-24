@@ -120,7 +120,7 @@ inline Vec3 kingPaint(const Vec3& p, const Vec3& colour) {
 // ---- Bilder ----
 
 inline Frames frames(const sc::Sculpt& body, Vec3 (*paint)(const Vec3&, const Vec3&), Poses at, int count, float last, float scale = 1.f) {
-    auto out = zombie::posed(lighten(body.build(.018f, paint), .0015f), count, at, last);
+    auto out = zombie::posed(lighten(body.build(.018f, paint), .0022f, true), count, at, last);
     for (auto& mesh : out)
         for (std::size_t v = 0; v < mesh.vertexCount(); ++v)
             for (int k = 0; k < 3; ++k) mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + std::size_t(k)] *= scale;

@@ -89,7 +89,7 @@ int main() {
     rejects("\"cost\": 100, ", "", "towers.archer.levels[0].cost");
     rejects("\"cost\": 100", "\"cost\": 99.5", "ganze Zahl");
     rejects("\"runner\", \"king\"", "\"king\", \"king\"", "nights[2]");
-    rejects("[\"zombie\", \"zombie\", \"runner\"", "[\"zombi\", \"zombie\", \"runner\"", "nights[1]");
+    rejects("[\"zombie\", \"crawler\", \"runner\"", "[\"zombi\", \"crawler\", \"runner\"", "nights[1]");
     rejects("\"health\": 120", "\"health\": 0", "walls.palisade.health");
     check(loadBalance("balance.json", error), "danach wieder die richtigen Werte");
     if (failures == 0) std::cout << "Türme: ok\n";
