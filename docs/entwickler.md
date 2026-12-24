@@ -1,69 +1,55 @@
 # Entwickler-Doku
 
-## Heutiger Stand
-
-`main.cpp` ist der eigene Host mit dem Modul `native.tower-defense` (noch ohne Spiellogik).
-Der Engine-Stand steht in `engine.commit`; ein Update ist ein eigener PR. Der Standard-Player
-der Engine lehnt das Projekt ab. Speichern, Laden und Export gehen mit Modulen noch nicht.
-
-## Detailstufen (LOD)
-
-Fernes Gelände zeichnet die Engine automatisch gröber, das Spiel braucht dafür keinen Code.
-`--object-lod 2` oder `3` vereinfacht auch Gebäude und Pflanzen (experimentell: Löcher in
-Dächern, mehr Ladezeit und Speicher). Für eigene Meshes gibt es `makeLodMesh`. Einzelheiten:
-[LOD in der Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/lod.md).
-
-## Natives Modul
-
-API und Beispiel stehen in der Engine, hier wird nichts dupliziert:
-
-- [Externe native Gameplay-Module](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/native-modules.md)
-- Grafischer Host: `FuhGameEngine::fuhgame_hosts`, `fuhgame::host::runPlayer`
-
-Einschränkung laut Engine-Doku: Speichern/Laden und Export gehen mit Modulen noch nicht.
-
-## Wohin gehört Code?
-
-| Spiel-Repo | Engine-Repo |
-| --- | --- |
-| Wellen, Türme, Kosten, Level, Balancing, Assets | Wiederverwendbare Mechaniken (TD-02 ff.) |
-
-## Build und Test
+## Bauen und testen
 
 ```sh
-python3 tests/check_project.py   # ohne Engine
-tools/build.sh                   # Spiel samt Engine
+tools/build.sh                              # Engine im festgepinnten Stand (engine.commit) und Spiel
+python3 tests/check_project.py              # ohne Engine
+cmake --build build --target models_test towers_test sections_test
+build/models_test && build/towers_test && build/sections_test
 ```
 
-Weitere Tests: [Plattform-Tests](tests.md).
+Weitere Tests: [Tests](tests.md).
 
-## Testwelle (M1.2, M1.4)
+## Aufbau
 
-Alle 4 s erscheint ein Zombie am Zombie-Spawn und läuft über die Wegpunkte zur Basis
-(`waves.hpp`). Jede Ankunft entfernt ihn und kostet ein Leben; bei 0 ist das Spiel
-verloren. Die CI simuliert mit `--ticks 4500` und prüft, dass Leben sinken.
+`main.cpp` ist der eigene Host. Er startet Player oder Editor der Engine mit dem Modul `native.tower-defense`. Die Spiellogik besteht aus kleinen
+Systemen, je Thema eine Datei:
 
-## Kamera und Bauplätze (M1.3)
+| Thema | Dateien |
+| --- | --- |
+| Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
+| Tag, Wetter, Wellen | `daycycle.hpp`, `sky.hpp`, `waves.hpp`, `enemies.hpp` |
+| Türme und Skills | `slots.hpp`, `towers.hpp`, `skills.hpp`, `skillkinds.hpp` |
+| Mauern, Fallen, Kisten | `walls.hpp`, `sections.hpp`, `traps.hpp`, `trapkinds.hpp`, `loot.hpp` |
+| Figuren | `zombie.hpp`, `undead.hpp`, `horde.hpp` |
+| Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp` |
+| Werkzeug für Modelle | `kit.hpp`, `lighten.hpp`, `materials.hpp`, Liste aller Modelle in `models.hpp` |
 
-WASD verschiebt die Kamera, Q/E dreht, Mausrad zoomt, Linksklick wählt einen Bauplatz
-(`slots.hpp`). Tab wechselt zur Spielfigur und zurück.
+**Wohin gehört Code?** Spielregeln, Level, Zahlen und Modelle ins Spiel, Wiederverwendbares in die
+[Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/entwickler.md). Speichern, Laden und Export gehen mit nativen Modulen noch nicht.
 
-## Türme bauen (M1.5, M1.6)
+## Szene ohne Maus nachstellen
 
-Erster Klick wählt einen Bauplatz, zweiter Klick baut (100 Gold). Ein Turm: 14 m Reichweite,
-1 Schaden je Sekunde. Zombies haben 6 Leben, jeder besiegte bringt 10 Gold.
+```sh
+build/fuh_tower_defense . --level adorf --pick chest-1,tower-slot-1,tower-slot-1,key:n,wait:3000 --screenshot bild.ppm
+```
 
-## Looten (M1.7)
+`--pick` klickt der Reihe nach: Orte aus dem Level, `key:n` drückt eine Taste, `wait:60` wartet eine Sekunde, `look:ID:METER` und
+`view:NEIGUNG/DREHUNG/WINKEL` richten die Kamera. `--no-hud` lässt die Anzeige weg. Ohne Bildschirm hilft `FUHGL_BACKEND=surfaceless`.
 
-Am Tag gibt ein Klick auf eine Kiste 30 Gold. Mit jedem neuen Tag sind die Kisten wieder voll (`loot.hpp`, Inhalt in `balance.json`).
+## Bilder der Doku
 
-## Tag und Nacht (M1.8)
+```sh
+python3 tools/make_images.py            # alle Bilder neu
+python3 tools/make_images.py kampf      # nur Bilder, deren Name so beginnt
+```
 
-90 s Tag, 10 s Dämmerung, dann Nacht bis die Welle vorbei ist (`daycycle.hpp`). Taste N
-startet die Dämmerung sofort. Welle n hat 8 + 4·(n−1) Gegner, alle 3 s einer; Mischung und Abstand stehen in
-[`balance.json`](concepts/balance.md).
+Was gezeigt wird, steht in `tools/image_list.py`. Alle Bilder kommen aus dem echten Spiel. Porträts entstehen auf einer leeren Wiese, die das
+Werkzeug in einem temporären Ordner anlegt. Ausnahme: `images/vision/` (Konzeptbilder).
 
-## Sieg und Niederlage (M1.9)
+## Nach einer Änderung
 
-Nach drei überstandenen Nächten gewinnt Adorf, bei 0 Leben ist es gefallen (Regeln in
-`game.json`). Die CI spielt beide Ausgänge durch.
+- Zahlen geändert: `python3 tools/handbuch_zahlen.py` ausführen.
+- Aussehen geändert: betroffene Bilder neu rendern.
+- Neue Engine: `engine.commit` anheben, eigener PR.

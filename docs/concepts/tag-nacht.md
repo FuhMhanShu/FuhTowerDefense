@@ -1,8 +1,6 @@
-# Tag, Nacht und Wetter
+# Tag, Nacht, Wetter und Wellen
 
-> Status: **umgesetzt** für Uhrzeit, Wetterplan und Himmel (Bild „high“); Einfluss auf das Spiel ist geplant.
-
-![Morgen, Mittag, Nacht, Gewitter](../images/himmel-wetter.png)
+![Morgen, Mittag, Nacht, Gewitter](../images/himmel-wetter.jpg)
 
 | Tag | Tagsüber | Nacht |
 | --- | --- | --- |
@@ -10,5 +8,8 @@
 | 2 | wolkig, dann bedeckt | Regen |
 | 3 | sonnig, dann bedeckt | Gewitter |
 
-Plan und Uhr stehen in `sky.hpp`, die Länge von Tag und Dämmerung in [`balance.json`](balance.md). **V** schaltet das Wetter zum Ansehen durch.
-
+- **Phasen:** Tag, Dämmerung, Nacht (`daycycle.hpp`). Längen stehen unter `time` in [`balance.json`](balance.md).
+- **Welle:** eine je Nacht, sie beginnt mit der Dämmerung. Reihenfolge und Mischung stehen unter `nights`, der Ablauf in `waves.hpp`.
+- **Morgen:** Ist der letzte Gegner weg, beginnt der nächste Tag. Kisten sind voll, Türme heil, es gibt einen Skillpunkt.
+- **Uhr und Wetterplan:** `sky.hpp`, geprüft in `tests/sky_test.cpp`. **V** schaltet das Wetter zum Ansehen durch.
+- **Himmel und Wetter** zeigt nur das Bild „high“. Einfluss auf das Spiel ist geplant.

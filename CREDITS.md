@@ -1,12 +1,12 @@
 # Lizenzen und Quellen
 
-Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 23.12.2026.
+Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 24.12.2026.
 
 ## Was die Spiel-Lizenz abdeckt
 
 Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
-(`assets/models/`) und die Bilder (`docs/images/`). Modelle und Konzeptbilder entstehen aus den
-Skripten in `tools/`, der Screenshot aus dem Spiel.
+(`assets/models/`) und die Bilder (`docs/images/`). Die Bilder im Handbuch
+und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
 **Nicht** darunter fallen die Geodaten von Adorf (`assets/geo/adorf*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 

@@ -1,47 +1,41 @@
-# Dokumentation – FuhTowerDefense
+# Dokumentation
 
-## Tutorials (funktionieren mit dem heutigen Stand)
+## Spielen
+
+- **[Spielhandbuch](handbuch/README.md):** [Gegner](handbuch/gegner.md), [Türme und Skills](handbuch/tuerme.md),
+  [Mauern, Tore, Gräben](handbuch/mauern.md), [Fallen](handbuch/fallen.md), [Orte und Gebäude](handbuch/orte.md), [Taktik](handbuch/taktik.md)
+
+## Tutorials
 
 1. [Spiel starten](tutorials/01-starten.md)
-2. [Level Adorf erkunden](tutorials/02-adorf-erkunden.md)
-3. [Zombie-Prefab anlegen](tutorials/03-neue-zombies.md)
+2. [Adorf im Editor erkunden](tutorials/02-adorf-erkunden.md)
+3. [Eigenen Gegner anlegen](tutorials/03-neue-zombies.md)
 4. [Vogtland-Ort importieren](tutorials/04-geo-import.md)
 
-## Konzepte (geplant, noch nicht umgesetzt)
+## Technik und Inhalte
 
-- [Story](concepts/story.md)
-- [Aufbaustrategie](concepts/aufbau.md)
-- [Eigene Modelle](concepts/modelle.md)
-- [Landschaft, Vegetation, Wind, Tiere](concepts/landschaft.md)
-- [Level Osterburg (Weida)](concepts/osterburg.md) (im Spiel)
-- [Level Burgruine Elsterberg](concepts/elsterberg.md) (im Spiel)
-- [Stilblatt](concepts/stil.md)
-- [Gegner](concepts/gegner.md)
-- [Türme & Skill-System](concepts/tuerme-skills.md)
-- [Wellen](concepts/wellen-system.md)
-- [Physik-Fallen](concepts/physik-fallen.md)
-- [Spielwerte in balance.json](concepts/balance.md) (im Spiel)
-- [Epochen / Zeitreise](concepts/epochen.md)
-- [Tag, Nacht und Wetter](concepts/tag-nacht.md)
+| Thema | Seite |
+| --- | --- |
+| Zahlen ändern | [balance.json](concepts/balance.md) |
+| Spielmechanik | [Gegner](concepts/gegner.md), [Türme und Skills](concepts/tuerme-skills.md), [Mauern](concepts/aufbau.md), [Fallen](concepts/physik-fallen.md), [Tag, Nacht, Wetter und Wellen](concepts/tag-nacht.md) |
+| Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md) |
+| Karten | [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md) |
+| Geplant | [Story](concepts/story.md), [Epochen](concepts/epochen.md) |
 
-## Projekt und Technik
+## Projekt
 
-- [Vision](VISION.md)
-- [Lizenzen und Quellen](../CREDITS.md)
-- [Wer darf was? (Lizenz-Kurzfassung)](../LICENSING.md)
-- [Roadmap](roadmap.md)
+- [Vision](VISION.md) und [Roadmap](roadmap.md)
+- [Entwickler-Doku](entwickler.md), [Tests](tests.md), [Arbeitsweise](arbeitsweise.md)
 - [Engine-Anforderungen](engine-anforderungen.md)
-- [Arbeitsweise](arbeitsweise.md)
-- [Entwickler-Doku](entwickler.md)
-- [Plattform-Tests](tests.md)
+- [Lizenzen und Quellen](../CREDITS.md), [Wer darf was?](../LICENSING.md)
 
 ## Entscheidungen (ADR)
 
 | Nr. | Thema | Status |
 | --- | --- | --- |
 | [001](adr/001-geo-welt.md) | Geo-Welt statt prozeduraler Welt | Akzeptiert |
-| [002](adr/002-zombie-ki.md) | Feste Wegpunkt-Pfade | Vorgeschlagen |
-| [003](adr/003-natives-modul.md) | Spiellogik als natives Modul | Vorgeschlagen |
-| [004](adr/004-engine-version.md) | Engine-Version festpinnen | Vorgeschlagen |
-| [005](adr/005-kartenmassstab.md) | Kartenmaßstab | Vorgeschlagen |
+| [002](adr/002-zombie-ki.md) | Wegpunkte, danach freie Wegsuche | Akzeptiert, erweitert |
+| [003](adr/003-natives-modul.md) | Spiellogik als natives Modul | Akzeptiert |
+| [004](adr/004-engine-version.md) | Engine-Version festpinnen | Akzeptiert |
+| [005](adr/005-kartenmassstab.md) | Kartenmaßstab 1 : 1 | Akzeptiert |
 | [006](adr/006-lizenz.md) | Lizenz: nichtkommerziell frei | Akzeptiert |

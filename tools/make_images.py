@@ -1,0 +1,232 @@
+"""Rendert alle Spielbilder der Doku neu, mit dem echten Spiel und ohne Nachbearbeitung.
+
+    python3 tools/make_images.py                 # alle Bilder nach docs/images
+    python3 tools/make_images.py ritter level    # nur Bilder, deren Name so beginnt
+    python3 tools/make_images.py --liste         # Namen zeigen
+
+Szenen kommen aus den echten Levels. Porträts entstehen in einem Fotostudio: einer Kopie des Projekts mit einer flachen
+Wiese, auf der Figuren, Türme und Gebäude nebeneinander stehen. Die Kopie liegt in einem temporären Ordner.
+Ohne Bildschirm: FUHGL_BACKEND=surfaceless davor setzen.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from level_kit import Objects, outcome
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = Path(os.environ.get("BILDER", ROOT / "docs/images"))
+MORNING = "wait:1500"  # gegen 10 Uhr: Sonne von der Seite
+
+# ---- Fotostudio ----
+FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king"]
+HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
+          "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
+SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens"]
+
+
+def spot(name):
+    """Platz eines Ausstellungsstücks im Studio."""
+    if name in FIGURES:
+        return -120 + 12 * FIGURES.index(name), 0
+    if name in HOUSES:
+        i = list(HOUSES).index(name)
+        return -240 + 80 * (i % 7), -110 - 90 * (i // 7)
+    return -90 + 16 * SMALL.index(name), 60
+
+
+def studio(folder):
+    """Kopie des Projekts, in der Adorf durch die flache Wiese ersetzt ist."""
+    shutil.copytree(ROOT / "assets", folder / "assets", ignore=shutil.ignore_patterns("*_osm*", "adorf.png"))
+    shutil.copytree(ROOT / "prefabs", folder / "prefabs")
+    for name in ("balance.json", "project.json"):
+        shutil.copy(ROOT / name, folder / name)
+    (folder / "levels").mkdir()
+    size = 640
+    height = np.zeros((size + 1, size + 1), np.uint16)
+    height[0, 0] = 65535  # die Karte braucht zwei verschiedene Höhen, eine Ecke stört nicht
+    Image.fromarray(height).save(folder / "assets/geo/studio.png")
+    info = {"encoding": "gray16", "projection": "local", "source": "handmade", "attribution": "Fotostudio", "minMeters": 0.0, "maxMeters": 1.0,
+            "metersPerPixel": 1.0, "width": size + 1, "height": size + 1}
+    (folder / "assets/geo/studio.json").write_text(json.dumps(info))
+    (folder / "assets/geo/studio_features.json").write_text(json.dumps({
+        "format": "fuhgl-geo-features", "version": 1, "coordinates": "heightmap-pixels", "heightmapWidth": size + 1, "heightmapHeight": size + 1,
+        "attribution": "Fotostudio", "rivers": [], "lakes": [], "roads": [], "buildings": [], "landuse": []}))
+    things = Objects(lambda x, z: 0.0, 0.0)
+    put = things.place
+    put("spawn", "spawn_point", 0, 200)
+    put("zombie-spawn", "spawn_point", -200, 250)
+    for i, x in enumerate((-150, -100, 100, 150)):
+        put(f"waypoint-{i + 1}", "waypoint", x, 250)
+    put("base", "base", 200, 250)
+    put("burg", "waypoint", 200, 250)
+    put("kamera", "waypoint", 0, 100)
+    for i in range(5):  # Türme: Stufe 1 bis 3 nebeneinander
+        put(f"tower-slot-{i + 1}", "tower_slot", -60 + 8 * i, 110)
+    for i in range(3):
+        put(f"chest-{i + 1}", "loot_chest", 40 + 4 * i, 110)
+    for n in range(1, 11):  # zwei Mauerreihen, davor die Gräben
+        x, z = 60 + 7 * ((n - 1) % 5), 150 + 30 * ((n - 1) // 5)
+        put(f"wall-{n}", "wall_section", x, z)
+        if n % 5 != 3:
+            put(f"ditch-{n}", "wall_section", x, z + 3.5)
+    put("boulder-1", "waypoint", -120, 150, 150)
+    put("boulder-2", "waypoint", -100, 150, 150)
+    for n in range(4):
+        put(f"barrel-{n + 1}", "waypoint", -80 + 7 * n, 150)
+    put("beam-1", "waypoint", -30, 150, 40)
+    put("beam-2", "waypoint", -10, 150, 40)
+    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 200.0} for n in FIGURES + SMALL]
+    scenery += [{"model": n, "x": -200 + 1.55 * (i % 6), "z": 60.0 * (i // 6), "turn": 190.0} for i, n in enumerate(FIGURES)]  # Gruppenbild
+    scenery += [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": float(turn)} for n, turn in HOUSES.items()]
+    level = json.loads((ROOT / "levels/adorf.json").read_text(encoding="utf-8"))
+    level["authored"] = list(things)
+    look = level["world"]["landscape"]
+    level["world"].update(heightmapAsset="studio-map", featuresAsset="studio-features", worldSize=size, grid=161)
+    look.update(trees=0, bushes=0, grass=0, life=False, fields=[], paths=[], scenery=scenery)
+    level["logic"]["rules"] = outcome("", "")
+    (folder / "levels/adorf.json").write_text(json.dumps(level))
+    project = json.loads((folder / "project.json").read_text(encoding="utf-8"))
+    project["levels"] = [l for l in project["levels"] if "adorf" in json.dumps(l)]
+    gone = [a for a in project["assets"] if not (folder / a["path"]).exists()]
+    project["assets"] = [a for a in project["assets"] if a not in gone] + [
+        {"id": "studio-map", "path": "assets/geo/studio.png"}, {"id": "studio-features", "path": "assets/geo/studio_features.json"}]
+    (folder / "project.json").write_text(json.dumps(project))
+    fill(ROOT / "game.json", folder / "game.json")
+
+
+def rich(folder):
+    """Kopie des Projekts mit vollen Vorräten, damit eine Szene schnell aufgebaut ist."""
+    for name in ("assets", "prefabs", "levels"):
+        shutil.copytree(ROOT / name, folder / name)
+    shutil.copy(ROOT / "balance.json", folder)
+    shutil.copy(ROOT / "project.json", folder)
+    fill(ROOT / "game.json", folder / "game.json")
+
+
+def boss(folder):
+    """Volle Vorräte, und schon in der ersten Nacht kommen alle Gegnertypen."""
+    rich(folder)
+    balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
+    balance["nights"][0] = ["king", "tank", "knight", "thrower", "plague", "zombie", "zombie", "crawler", "zombie", "zombie", "thrower", "runner", "runner"]
+    (folder / "balance.json").write_text(json.dumps(balance))
+
+
+def fill(source, target):
+    game = json.loads(source.read_text(encoding="utf-8"))
+    for v in game["variables"]:
+        if v["id"] in ("gold", "wood", "stone", "iron"):
+            v["initial"] = 999
+    target.write_text(json.dumps(game))
+
+
+def tele(x, z, high, turn, tilt, away=60, middle=.5):
+    """Kamera weit weg mit engem Bildwinkel, `high` Meter passen ins Bild. Gezielt wird auf die Mitte der Höhe: Der Blick
+    auf einen Punkt über dem Boden trifft den Boden ein Stück dahinter."""
+    tilt = max(tilt, np.degrees(np.arcsin(14.01 / away)))
+    behind = high * middle / np.tan(np.radians(tilt))
+    x, z = x - np.sin(np.radians(turn)) * behind, z - np.cos(np.radians(turn)) * behind
+    fov = 2 * np.degrees(np.arctan(high * 1.15 / 2 / away))
+    return f"look:{x:.2f}/{z:.2f}:{away},view:{tilt:.1f}/{turn}/{max(fov, 2):.2f}"
+
+
+def figure(name, high=2.1, turn=15, middle=.5):
+    return "studio", ["--no-hud", "--pick", f"{MORNING},{tele(*spot(name), high, turn, 14, middle=middle)}"]
+
+
+def thing(x, z, high, turn=25, clicks="", tilt=18, away=90, middle=.45):
+    return "studio", ["--no-hud", "--pick", f"{clicks}{MORNING},{tele(x, z, high, turn, tilt, away, middle)}"]
+
+
+def model(name, high, turn=25, **more):
+    return thing(*spot(name), high, turn, **more)
+
+
+def scene(level, *steps, hud=False, full=False, everyone=False, extra=()):
+    """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
+    return ("!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("namen", nargs="*")
+    parser.add_argument("--liste", action="store_true")
+    parser.add_argument("--spiel", default=ROOT / "build/fuh_tower_defense", type=Path)
+    parser.add_argument("--parallel", type=int, default=2)
+    args = parser.parse_args()
+    from image_list import pictures  # die Liste der Bilder, getrennt von der Technik
+    chosen = {n: p for n, p in pictures().items() if not args.namen or any(n.startswith(w) for w in args.namen)}
+    if args.liste:
+        print("\n".join(chosen))
+        return 0
+    with tempfile.TemporaryDirectory() as temporary:
+        folder = Path(temporary)
+        (folder / "studio").mkdir()
+        studio(folder / "studio")
+        (folder / "rich").mkdir()
+        rich(folder / "rich")
+        (folder / "boss").mkdir()
+        boss(folder / "boss")
+
+        def render(job):
+            number, (place, options) = job
+            shot = folder / f"{number}.ppm"
+            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss"}[place[0]] if place[0] in "+!" else ROOT
+            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!")]
+            run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
+                                 env={**os.environ})
+            if run.returncode or not shot.exists():
+                print(f"FEHLER {place} {options}\n{run.stdout[-600:]}{run.stderr[-600:]}", file=sys.stderr)
+                return None
+            return Image.open(shot).convert("RGB")
+
+        jobs = [shot for p in chosen.values() for shot in p["shots"]]
+        with ThreadPoolExecutor(args.parallel) as pool:
+            shots = iter(pool.map(render, enumerate(jobs)))
+            failed = 0
+            for name, p in chosen.items():
+                parts = [next(shots) for _ in p["shots"]]
+                if None in parts:
+                    failed += 1
+                    continue
+                if p.get("crop"):  # mittiger Ausschnitt, Breite zu Höhe
+                    parts = [centre(i, p["crop"]) for i in parts]
+                if p.get("trim"):  # Himmel oder Wiese oben abschneiden
+                    parts = [i.crop((0, round(i.height * p["trim"]), i.width, i.height)) for i in parts]
+                sheet = grid(parts, p.get("columns", 1))
+                if p.get("size"):
+                    sheet.thumbnail(p["size"], Image.LANCZOS)
+                target = OUT / f"{name}.jpg"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                sheet.save(target, quality=88)
+                print(target, sheet.size, flush=True)
+    return 1 if failed else 0
+
+
+def centre(image, ratio):
+    width, height = image.size
+    w = min(width, round(height * ratio))
+    return image.crop(((width - w) // 2, 0, (width - w) // 2 + w, height))
+
+
+def grid(parts, columns):
+    width, height, gap = *parts[0].size, 6
+    rows = -(-len(parts) // columns)
+    sheet = Image.new("RGB", (columns * width + (columns - 1) * gap, rows * height + (rows - 1) * gap), "white")
+    for i, part in enumerate(parts):
+        sheet.paste(part, (i % columns * (width + gap), i // columns * (height + gap)))
+    return sheet
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).parent))
+    raise SystemExit(main())

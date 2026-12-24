@@ -3,13 +3,18 @@
 Im Ordner dieses Repositorys:
 
 ```sh
-tools/build.sh                    # einmalig
+tools/build.sh                    # einmalig, holt und baut auch die Engine
 build/fuh_tower_defense .
 ```
 
-![Level Adorf im Player](../images/tutorial/titel.png)
+![Startmenü](../images/startmenue.jpg)
 
-Du siehst Gelände, Gebäude und Straßen von Adorf, die HUD-Werte und die Begrüßung. Gespielt werden kann noch nicht.
-Die Tasten stehen in der [README](../../README.md#steuerung-engine-player).
+**Spielen** startet Adorf:
 
-Weiter: [Level erkunden](02-adorf-erkunden.md)
+![Adorf am Morgen mit Anzeige](../images/titel.jpg)
+
+Die anderen Karten startest du mit `--level osterburg` oder `--level elsterberg`. Läuft das Bild zu langsam, hilft `--quality standard`.
+
+Wie gespielt wird, steht im [Handbuch](../handbuch/README.md).
+
+Weiter: [Adorf im Editor erkunden](02-adorf-erkunden.md)

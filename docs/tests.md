@@ -1,17 +1,17 @@
-# Plattform-Tests – FuhTowerDefense
+# Tests
 
 ## Heute automatisiert (`.github/workflows/ci.yml`)
 
 - Projekt, Level und Prefabs passen zusammen (`tests/check_project.py`)
 - Geodaten haben Quellenangaben, auch im Spiel (`tests/check_project.py`)
 - Geodaten-Download gegen einen lokalen Testserver (`tests/test_fetch_geo.py`)
-- Linux x64: Player lädt Adorf, Zombie hat begehbares Gelände (GL 3.1, surfaceless)
-
+- Linux x64: Player lädt Adorf, die Horde hat begehbares Gelände (surfaceless)
 - Hohe und Standard-Qualität rendern, Zeitmessung läuft (llvmpipe, keine echten FPS-Werte)
-
-- Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, drei Taktiken bis zum Sieg, eine bis zur Niederlage
+- Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, vier Taktiken bis zum Sieg, zwei bis zur Niederlage
 - Level Osterburg und Elsterberg: Nacht ohne Türme, Rollstein, eine Taktik bis zum Sieg
-- Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`)
+- Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`)
+- Uhr und Wetterplan (`tests/sky_test.cpp`)
+- Tabellen im Handbuch passen zu `balance.json`, Verweise und Bilder der Doku sind vorhanden (`tests/check_docs.py`)
 
 Pi 5 und andere Plattformen werden noch nicht getestet.
 

@@ -32,7 +32,9 @@ cmake --build build --target towers_test sections_test
 build/towers_test && build/sections_test
 ```
 
+**Handbuch:** `python3 tools/handbuch_zahlen.py` schreibt die Tabellen im [Handbuch](../handbuch/README.md) neu. Die CI meldet veraltete Tabellen.
+
 Die Tests lesen dieselbe Datei und prüfen die Spielidee: Jede Stufe ist besser als die davor, jeder Turm behält seine Rolle, die
-Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI drei Taktiken bis zum Sieg durch.
+Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI vier Taktiken bis zum Sieg durch.
 
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.

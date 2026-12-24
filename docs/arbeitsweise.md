@@ -17,6 +17,8 @@
 ## Doku-Regeln
 
 - Jedes Thema hat **eine** Quelle, alles andere verlinkt dorthin.
+- `handbuch/` für Spielende: Werte kommen aus `balance.json`, Tabellen nie von Hand ändern.
 - `tutorials/` nur für Dinge, die heute funktionieren.
-- `concepts/` für Geplantes.
+- `concepts/` für Technik, Inhalte und Geplantes. Geplantes ist als solches gekennzeichnet.
+- Spielbilder nur mit `tools/make_images.py` ([Anleitung](entwickler.md#bilder-der-doku)).
 - Konzeptbilder immer als solche kennzeichnen.

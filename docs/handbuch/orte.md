@@ -1,0 +1,86 @@
+# Orte und Gebäude
+
+## Die Karten
+
+| Karte | Start | Besonderheit |
+| --- | --- | --- |
+| **Adorf** | `build/fuh_tower_defense .` | Straßen und Häuser aus echten Kartendaten, enge Gassen, langer Markt |
+| **Osterburg (Weida)** | `--level osterburg` | Bergsporn mit Ringmauer. Die Horde kommt die Auffahrt herauf |
+| **Burgruine Elsterberg** | `--level elsterberg` | Der Weg knickt im Hof ab, Türme an der Ecke erreichen beide Höfe |
+
+Regeln, Gegner und Preise sind überall gleich.
+
+![Osterburg am Tag und bei Nacht](../images/osterburg.jpg)
+![Burgruine Elsterberg am Tag und bei Nacht](../images/elsterberg.jpg)
+
+## Wichtig fürs Spiel
+
+| Basis | Kiste | Bauplatz |
+| --- | --- | --- |
+| ![Basis](../images/handbuch/basis.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
+
+- **Basis:** Hier darf niemand ankommen. In Adorf ist es eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
+- **Kisten:** drei je Karte, jeden Morgen wieder voll. Plündern geht nur am Tag, ein Klick genügt.
+
+<!-- zahlen:vorrat -->
+|  | Gold | Holz | Stein | Eisen |
+| --- | --- | --- | --- | --- |
+| Zu Beginn | 200 | 10 | 0 | 0 |
+| Je Kiste | 30 | 8 | 5 | 1 |
+<!-- /zahlen -->
+
+Gold bringen auch besiegte Gegner. Holz, Stein und Eisen gibt es nur in Kisten.
+
+## Licht
+
+| Laterne | Fackel |
+| --- | --- |
+| ![Laterne](../images/handbuch/laterne.jpg) | ![Fackel](../images/handbuch/fackel.jpg) |
+
+Fackeln säumen den Weg der Horde, Laternen die Straßen und Höfe. Sie werfen Schatten und zeigen nachts, wer kommt.
+
+![Kreuzung in Adorf und Hof der Osterburg bei Nacht](../images/nacht-lichter.jpg)
+
+## Bauernhöfe
+
+| Bauernhaus | Scheune | Stall |
+| --- | --- | --- |
+| ![Bauernhaus](../images/handbuch/bauernhaus.jpg) | ![Scheune](../images/handbuch/scheune.jpg) | ![Stall](../images/handbuch/stall.jpg) |
+
+| Bockwindmühle | Heuwagen | Vogelscheuche |
+| --- | --- | --- |
+| ![Bockwindmühle](../images/handbuch/windmuehle.jpg) | ![Heuwagen](../images/handbuch/heuwagen.jpg) | ![Vogelscheuche](../images/handbuch/vogelscheuche.jpg) |
+
+| Kuh | Schafe | Hühner |
+| --- | --- | --- |
+| ![Kuh](../images/handbuch/kuh.jpg) | ![Schafe](../images/handbuch/schafe.jpg) | ![Hühner](../images/handbuch/huehner.jpg) |
+
+Höfe, Felder und Vieh liegen rund um jeden Ort. Sie sind Kulisse: Die Horde beachtet sie nicht, und bauen kann man dort nicht.
+
+![Hof bei Adorf](../images/hof.jpg)
+![Felder bei Elsterberg](../images/felder.jpg)
+
+## Osterburg
+
+| Bergfried, 54 m | Altes Schloss | Neues Schloss |
+| --- | --- | --- |
+| ![Bergfried, 54 m](../images/handbuch/bergfried.jpg) | ![Altes Schloss](../images/handbuch/altes-schloss.jpg) | ![Neues Schloss](../images/handbuch/neues-schloss.jpg) |
+
+| Mauerturm |
+| --- |
+| ![Mauerturm](../images/handbuch/mauerturm.jpg) |
+
+Ringmauer und Mauertürme sind unzerstörbar und sperren die Seiten.
+
+## Burgruine Elsterberg
+
+| Palas | Kapelle | Hungerturm |
+| --- | --- | --- |
+| ![Palas](../images/handbuch/palas.jpg) | ![Kapelle](../images/handbuch/kapelle.jpg) | ![Hungerturm](../images/handbuch/hungerturm.jpg) |
+
+| Turmruine | Turm im Wiederaufbau | Brunnen |
+| --- | --- | --- |
+| ![Turmruine](../images/handbuch/ruinenturm.jpg) | ![Turm im Wiederaufbau](../images/handbuch/turm-im-bau.jpg) | ![Brunnen](../images/handbuch/brunnen.jpg) |
+
+Was an beiden Burgen belegt und was erfunden ist, steht bei [Osterburg](../concepts/osterburg.md) und
+[Elsterberg](../concepts/elsterberg.md).

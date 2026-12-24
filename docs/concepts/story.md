@@ -1,6 +1,6 @@
 # Story
 
-> Status: **Idee**, noch nicht umgesetzt.
+> Status: **Idee**. Spielbar sind bisher drei Orte aus Akt II, noch ohne Erzählung.
 
 Die Hölle kann in großen Abständen durch ein besonderes Ereignis untote Horden ausspucken.
 
