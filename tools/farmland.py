@@ -5,6 +5,7 @@ Aufruf im Projektordner: python3 tools/farmland.py adorf    (die nachgebauten Le
 Schreibt world.landscape.fields und world.landscape.scenery in die Leveldatei; gleiche Saat, gleiches Ergebnis.
 Abstand halten: Häuser, Straßen, Flüsse, alles Bespielbare. Bäume räumt die Engine selbst weg.
 """
+import heapq
 import json
 import math
 import sys
@@ -35,23 +36,63 @@ class Map:
         self.road = np.full(self.x.shape, 1e9)
         for r in features["roads"]:
             self.road = np.minimum(self.road, to_line(self.x, self.z, real(r["points"]))[0])
+        self.streets = [real(r["points"]) for r in features["roads"]]
         self.taken |= self.road < 5
+        self.walls = np.zeros(self.x.shape, dtype=bool)  # Häuser und Wasser, knapp: hier steht keine Laterne
         for r in features["rivers"]:
             if not r["tunnel"]:
-                self.taken |= to_line(self.x, self.z, real(r["points"]))[0] < max(r["width"], 4) / 2 + 6
+                water = to_line(self.x, self.z, real(r["points"]))[0]
+                self.taken |= water < max(r["width"], 4) / 2 + 6
+                self.walls |= water < max(r["width"], 4) / 2 + 2
         for ring in [real(b["ring"]) for b in features["buildings"]] + [real(r) for l in features["lakes"] for r in l["rings"]]:
             xs, zs = [p[0] for p in ring], [p[1] for p in ring]
             near = (self.x > min(xs) - 6) & (self.x < max(xs) + 6) & (self.z > min(zs) - 6) & (self.z < max(zs) + 6)
             self.taken |= near
+            self.walls |= (self.x > min(xs) - 1.5) & (self.x < max(xs) + 1.5) & (self.z > min(zs) - 1.5) & (self.z < max(zs) + 1.5)
         spots = [o["transform"]["translation"] for o in level["authored"]]
         for x, _, z in spots:
             self.taken |= np.hypot(self.x - x, self.z - z) < 17
         way = [next(o for o in level["authored"] if o["id"] == i)["transform"]["translation"] for i in ("zombie-spawn", "waypoint-1", "waypoint-2", "base")]
+        places = {o["id"]: o["transform"]["translation"] for o in level["authored"]}
+        self.route = [(places[i][0], places[i][2]) for i in ("zombie-spawn", *(f"waypoint-{n}" for n in range(1, 5)), "base") if i in places]
+        self.spots = [(p[0], p[2]) for p in spots]
         self.taken |= to_line(self.x, self.z, [(p[0], p[2]) for p in way])[0] < 24
         gz, gx = np.gradient(self.height, self.size / self.n)
         pick = np.clip(((side + self.size / 2) / self.size * self.n).round().astype(int), 0, self.n)
         self.slope = np.hypot(gx, gz)[np.ix_(pick, pick)]
         self.level = self.height[np.ix_(pick, pick)]
+
+    def lights(self, yards):
+        """Fackeln am Weg der Horde, Laternen an Straßen und Höfen rund um das Spielfeld: [(Modell, x, z, Drehung)]."""
+        found = []
+
+        def stand(model, x, z, turn, apart):
+            if abs(x) > self.size / 2 - 12 or abs(z) > self.size / 2 - 12:
+                return
+            i, k = int(round((z + self.size / 2) / self.cell)), int(round((x + self.size / 2) / self.cell))
+            if self.walls[i, k] or any(math.dist((x, z), s) < 5.5 for s in self.spots) or any(math.dist((x, z), f[1:3]) < apart for f in found):
+                return
+            found.append((model, x, z, turn))
+
+        def along(line, every, aside, model, apart, reach):
+            at, side = every / 2, 1
+            for a, b in zip(line, line[1:]):
+                metres = math.dist(a, b)
+                while at < metres and metres > 0:
+                    ux, uz = (b[0] - a[0]) / metres, (b[1] - a[1]) / metres
+                    x, z = a[0] + ux * at - uz * side * aside, a[1] + uz * at + ux * side * aside
+                    if float(to_line(np.array([x]), np.array([z]), self.route)[0][0]) < reach:
+                        # Der Arm der Laterne (+X im Modell ist der Pfahl) zeigt zur Straße.
+                        stand(model, x, z, math.degrees(math.atan2(-ux * side, -uz * side)), apart)
+                    at, side = at + every, -side
+                at -= metres
+
+        for x, z in yards:
+            stand("lantern", x, z, 0, 10)
+        along(self.route, 12, 4.2, "torch", 9, 400)
+        for line in self.streets:
+            along(line, 24, 3.4, "lantern", 17, 125)
+        return found
 
     def inside(self, x, z, width, length, turn, margin=0.0):
         c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
@@ -68,6 +109,38 @@ class Map:
     def take(self, x, z, width, length, turn, margin):
         self.taken |= self.inside(x, z, width, length, turn, margin)
 
+    def way(self, start, goals, blocked):
+        """Weg vom Hof zu einem der Ziele (Dijkstra im 4-m-Raster): um Häuser, Felder und Bäche herum, möglichst flach."""
+        step = 2
+        cost = (1 + 14 * self.slope)[::step, ::step]
+        closed = blocked[::step, ::step]
+        at = lambda p: (int(np.clip(round((p[1] + self.size / 2) / self.cell / step), 0, cost.shape[0] - 1)),
+                        int(np.clip(round((p[0] + self.size / 2) / self.cell / step), 0, cost.shape[1] - 1)))
+        ends, first = {at(g) for g in goals}, at(start)
+        best, before, queue = {first: 0.0}, {}, [(0.0, first)]
+        while queue:
+            far, here = heapq.heappop(queue)
+            if here in ends and here != first:
+                line = [here]
+                while line[-1] in before:
+                    line.append(before[line[-1]])
+                real = [(round(k * step * self.cell - self.size / 2, 1), round(i * step * self.cell - self.size / 2, 1)) for i, k in reversed(line)]
+                # Nur jeden dritten Punkt: Die Engine rundet die Kurven, so entsteht kein Treppenmuster.
+                return [real[0], *real[3:-2:3], real[-1]]
+            if far > best[here]:
+                continue
+            for di, dk in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                there = (here[0] + di, here[1] + dk)
+                if not (0 <= there[0] < cost.shape[0] and 0 <= there[1] < cost.shape[1]):
+                    continue
+                if closed[there] and there not in ends and math.dist(there, first) > 5:
+                    continue
+                total = far + math.hypot(di, dk) * cost[there]
+                if total < best.get(there, 1e9) and total < 170:
+                    best[there], before[there] = total, here
+                    heapq.heappush(queue, (total, there))
+        return None
+
     def road_turn(self, x, z):
         """Drehung, bei der +Z zur nächsten Straße zeigt, und deren Abstand."""
         i, j = int(round((z + self.size / 2) / self.cell)), int(round((x + self.size / 2) / self.cell))
@@ -80,7 +153,9 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
     """`look`: Mitte der Blickrichtung der Startkamera, dort liegt am meisten."""
     wide = spread
     land, rng = Map(level), np.random.default_rng(seed)
-    out_fields, scenery = [], []
+    out_fields, scenery, yards, gates, lamps, tracks = [], [], [], [], [], []
+    solid = land.taken.copy()  # für die Feldwege: Häuser und Flüsse, ohne die Straßen selbst
+    solid &= land.road >= 5
     put = lambda model, x, z, turn=0.0: scenery.append({"model": model, "x": round(float(x), 1), "z": round(float(z), 1), "turn": round(float(turn) % 360, 1)})
 
     def spot(spread):
@@ -102,6 +177,15 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
         if not 14 < road < 60 or not land.fits(x, z, 44, 36, turn, .22):
             continue
         land.take(x, z, 44, 36, turn, 3)
+        solid |= land.inside(x, z, 40, 26, turn)
+        front = math.radians(turn)
+        spot_of = lambda dx, dz: [round(x + math.cos(front) * dx + math.sin(front) * dz, 1), round(z + math.cos(front) * dz - math.sin(front) * dx, 1)]
+        yards.append(tuple(spot_of(0, 17)))
+        lamps.append(tuple(spot_of(3.4, 15)))
+        # Im Hof: von der Haustür zur Einfahrt, dazu je ein Abzweig zu Scheune und Stall.
+        tracks += [{"width": 2.6, "points": [spot_of(0, -1), spot_of(0, 5), spot_of(0, 11), spot_of(0, 18)]},
+                   {"width": 2.6, "points": [spot_of(-10, 1), spot_of(-5, 3), spot_of(-1, 8), spot_of(0, 12)]},
+                   {"width": 2.2, "points": [spot_of(10.5, -1), spot_of(5, 3), spot_of(1, 8), spot_of(0, 12)]}]
         house = ["farmhouse", "farmhouse-2", "farmhouse-3"][placed % 3]
         group(x, z, turn, [(house, 0, -6, 0), ("barn", -15, 1, 90), ("stable", 14, -1, -90), ("garden", 1, -14.5, 180), ("chickens", 2, 5, 0),
                            ("hay-cart", -6, 10, 35), ("field-tools", 7, 11, 200), ("haystack", 16, 11, 0), ("cow" if placed % 2 else "cow-brown", 9, 3, 150),
@@ -123,6 +207,8 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
         if not land.fits(x, z, width, length, turn, .36):
             continue
         land.take(x, z, width, length, turn, 7)
+        solid |= land.inside(x, z, width, length, turn, 1)
+        gates.append((x + (width / 2 + 4) * math.cos(math.radians(turn)), z - (width / 2 + 4) * math.sin(math.radians(turn))))
         out_fields.append({"crop": crop, "x": round(x, 1), "z": round(z, 1), "width": round(width, 1), "length": round(length, 1),
                            "turn": round(turn % 360, 1), "seed": int(rng.integers(1, 9999))})
         # Hecken an ein oder zwei Seiten, mit Lücken: So wächst der Acker in die Landschaft.
@@ -145,6 +231,8 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
             continue
         turn = float(rng.uniform(0, 360))
         land.take(x, z, 20, 20, 0, 2)
+        solid |= land.inside(x, z, 16, 16, 0)
+        gates.append((x, z + 12))
         cows = grazing % 2 == 0
         herd = [("cow", -3, 1, 40), ("cow-brown", 2.5, -2, 200), ("cow", 3.5, 2.5, 300)] if cows else [("sheep", -3, .5, 0), ("sheep", 2.8, -.8, 140)]
         group(x, z, turn, [("paddock", 0, 0, 0), *herd, ("haystack", 10.5, -4, 0)])
@@ -171,9 +259,22 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
         if best is None or rank > best[0]:
             best = (rank, x, z)
     if best:
+        gates.append((best[1], best[2] + 6))
         put("windmill", best[1], best[2], math.degrees(math.atan2(look[0] - best[1], look[1] - best[2])) + 25)
-    level["world"]["landscape"].update(colour=1.14, fields=out_fields, scenery=scenery)
-    print(f"{len(out_fields)} Felder, {count} Höfe, {grazing} Weiden, {trees} Obstwiesen, {'eine' if best else 'keine'} Mühle, {len(scenery)} Teile")
+    # Feldwege: von jedem Hof zur Straße, von jedem Feld, jeder Weide und der Mühle zum nächsten Weg.
+    street = [(float(a), float(b)) for a, b in zip(land.x[(land.road < 1.6)], land.z[(land.road < 1.6)])]
+    paths, reached = tracks, list(street)
+    for start in yards + sorted(gates, key=lambda g: min((math.dist(g, y) for y in yards), default=0)):
+        line = land.way(start, reached, solid)
+        if line and len(line) > 1:
+            paths.append({"width": 2.8 if start in yards else 2.2, "points": [list(p) for p in line]})
+            reached += line
+            reached += [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(line, line[1:])]
+    lights = land.lights(lamps)
+    for model, x, z, turn in lights:
+        put(model, x, z, turn)
+    level["world"]["landscape"].update(colour=1.14, fields=out_fields, paths=paths, scenery=scenery)
+    print(f"{len(out_fields)} Felder, {count} Höfe, {grazing} Weiden, {trees} Obstwiesen, {'eine' if best else 'keine'} Mühle, {len(paths)} Feldwege, {len(lights)} Lichter, {len(scenery)} Teile")
 
 
 if __name__ == "__main__":

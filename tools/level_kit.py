@@ -44,7 +44,7 @@ def houses(terrain, streets, others, rivers, route, church, seed):
             for side in (-1, 1):
                 at = 9.0
                 while at < length - 9:
-                    width, depth = rng.uniform(9, 19), rng.uniform(9, 12)
+                    width, depth = rng.uniform(7, 16), rng.uniform(7.5, 10)  # Bürgerhäuser: ein bis zwei Giebel, nicht größer als ein Hof
                     if rng.random() < .05:
                         at += rng.uniform(6, 14)
                         continue
@@ -133,7 +133,7 @@ def write_level(name, objects, seed, landscape, messages, lost, won, ambience, l
         "formatVersion": 2, "id": name, "mode": "authored", "authored": objects, "generator": None, "overrides": [],
         "world": {"kind": "geo", "heightmapAsset": f"{name}-heightmap", "featuresAsset": f"{name}-features", "seed": seed, "grid": 401,
                   "worldSize": SIZE,
-                  "landscape": {"era": "medieval", "trees": 4500, "bushes": 4500, "treeSpacing": 4, "treeSize": 2, "variants": 3,
+                  "landscape": {"era": "medieval", "trees": 4500, "bushes": 4500, "treeSpacing": 4, "treeSize": 1.5, "variants": 3,
                                 "grass": 150000, "clearRadius": 9, "wind": 6, "windDirection": 60, "life": True, **landscape}},
         "logic": {"variables": [], "timers": [], "rules": [
             {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome(lost, won)]},
