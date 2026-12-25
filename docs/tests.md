@@ -28,7 +28,10 @@ Pi 5 und andere Plattformen werden noch nicht getestet.
 ## Manuell (Pi 5)
 
 ```sh
-FUHGL_BACKEND=surfaceless build/fuh_tower_defense . --benchmark 100 --screenshot pi5.ppm
+FUHGL_BACKEND=surfaceless build/fuh_tower_defense . --benchmark-stages all --size 1280x720 \
+  --pick tower-slot-1,tower-slot-1,key:n,wait:600 --report pi5.json
 ```
 
-Ein Einzelbild belegt keine FPS. Messungen folgen mit TD-08.
+Das misst Adorf bei Nacht mit anrückender Horde in sechs Grafikstufen und nennt am Ende die höchste flüssige. Auf dem Pi 5 laufen wegen OpenGL 3.1
+nur `minimal` und `standard`. Bedeutung der Stufen und des Berichts:
+[Benchmark der Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/benchmark.md). Im Browser geht das erst mit dem Web-Player.

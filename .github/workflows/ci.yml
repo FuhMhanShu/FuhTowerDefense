@@ -98,6 +98,10 @@ jobs:
           grep -Eq "Native HUD: Held .*, Stufe [4-9]" growth.log
           run --pick key:h,hud:whirl,hud:learn-0 | tee novice.log
           grep -q "HUD button whirl: disabled" novice.log # erst ab Stufe 2
+          # Benchmark: zwei Stufen nacheinander, mit Bericht (Zahlen von llvmpipe sagen nichts über echte Geräte).
+          run --size 320x180 --pick key:n,wait:200 --benchmark 3 --benchmark-stages minimal,standard --report bench.json | tee bench.log
+          grep -Eq "^minimal +240x135" bench.log
+          grep -q '"heaviestFluentStage"' bench.json
           # Held: erreicht jede Kiste auf jeder Karte, kämpft auf Befehl, fällt gegen die Übermacht und steht am Morgen wieder da.
           for level in adorf osterburg elsterberg; do
             run --level $level --pick chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600 | tee hero.log
