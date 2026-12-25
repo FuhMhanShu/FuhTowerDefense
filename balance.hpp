@@ -160,7 +160,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
 
     const auto readNight = [&](const Json& wave, const std::string& here, std::vector<const EnemyType*>& night) {
         night.clear();
-        if (!wave.isArray() || wave.arr.empty() || wave.arr.size() > 200) { in.fail(here, "braucht 1 bis 200 Gegner"); return; }
+        if (!wave.isArray() || wave.arr.empty() || wave.arr.size() > 500) { in.fail(here, "braucht 1 bis 500 Gegner"); return; }
         int kings = 0;
         for (const auto& name : wave.arr) {
             const EnemyType* found = nullptr;

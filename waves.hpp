@@ -59,6 +59,7 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number)
     request.ranged.impact = "stone-hit";
     request.reportHurt = &type == &kingType;
     request.burst = {type.burstRadius, type.burstDamage, type.burstRadius > 0.f ? "plague-hit" : ""};
+    request.space = &type == &kingType ? 3.f : &type == &tankType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
     return request;
 }
 
