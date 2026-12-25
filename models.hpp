@@ -2,6 +2,7 @@
 #pragma once
 
 #include "materials.hpp"
+#include "folk.hpp"
 #include "heromodel.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
@@ -46,7 +47,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames11 = job([] { return weapons::frostFrames(10); });
     auto frames12 = job([] { return weapons::magicFrames(12); });
     auto frames13 = job([] { return props::chestFrames(); });
-    auto figures = job(undead::models), heroes = job(held::models);
+    auto figures = job(undead::models), heroes = job(held::models), folk = job(folk::models);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
     const auto castle = props::baseParts();
     const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
@@ -154,6 +155,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"chickens", farm::chickens(), 0.f}};
     for (auto& model : figures.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
+    for (auto& model : folk.get()) models.push_back(std::move(model));
     for (auto& model : models) model.materials = materials(model.name);
     return models;
 }

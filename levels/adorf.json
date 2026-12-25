@@ -1249,7 +1249,10 @@
           "model": "cow-brown",
           "x": -290.0,
           "z": 294.4,
-          "turn": 135.0
+          "turn": 135.0,
+          "roam": 3.0,
+          "speed": 0.55,
+          "walk": "cow-brown-walk"
         },
         {
           "model": "apple-tree",
@@ -1321,7 +1324,10 @@
           "model": "cow",
           "x": -237.2,
           "z": -240.6,
-          "turn": 345.0
+          "turn": 345.0,
+          "roam": 3.0,
+          "speed": 0.55,
+          "walk": "cow-walk"
         },
         {
           "model": "apple-tree",
@@ -1393,7 +1399,10 @@
           "model": "cow-brown",
           "x": -343.4,
           "z": -201.1,
-          "turn": 345.0
+          "turn": 345.0,
+          "roam": 3.0,
+          "speed": 0.55,
+          "walk": "cow-brown-walk"
         },
         {
           "model": "apple-tree",
@@ -1465,7 +1474,10 @@
           "model": "cow",
           "x": 128.1,
           "z": -147.4,
-          "turn": 135.0
+          "turn": 135.0,
+          "roam": 3.0,
+          "speed": 0.55,
+          "walk": "cow-walk"
         },
         {
           "model": "apple-tree",
@@ -1537,7 +1549,10 @@
           "model": "cow-brown",
           "x": -35.1,
           "z": -225.2,
-          "turn": 45.0
+          "turn": 45.0,
+          "roam": 3.0,
+          "speed": 0.55,
+          "walk": "cow-brown-walk"
         },
         {
           "model": "apple-tree",
@@ -2305,19 +2320,28 @@
           "model": "cow",
           "x": -231.4,
           "z": 280.6,
-          "turn": 188.1
+          "turn": 188.1,
+          "roam": 1.4,
+          "speed": 0.55,
+          "walk": "cow-walk"
         },
         {
           "model": "cow-brown",
           "x": -237.6,
           "z": 280.2,
-          "turn": 348.1
+          "turn": 348.1,
+          "roam": 1.4,
+          "speed": 0.55,
+          "walk": "cow-brown-walk"
         },
         {
           "model": "cow",
           "x": -236.1,
           "z": 275.8,
-          "turn": 88.1
+          "turn": 88.1,
+          "roam": 1.4,
+          "speed": 0.55,
+          "walk": "cow-walk"
         },
         {
           "model": "haystack",
@@ -2359,19 +2383,28 @@
           "model": "cow",
           "x": -321.2,
           "z": -51.8,
-          "turn": 179.4
+          "turn": 179.4,
+          "roam": 1.4,
+          "speed": 0.55,
+          "walk": "cow-walk"
         },
         {
           "model": "cow-brown",
           "x": -327.4,
           "z": -53.1,
-          "turn": 339.4
+          "turn": 339.4,
+          "roam": 1.4,
+          "speed": 0.55,
+          "walk": "cow-brown-walk"
         },
         {
           "model": "cow",
           "x": -325.2,
           "z": -57.2,
-          "turn": 79.4
+          "turn": 79.4,
+          "roam": 1.4,
+          "speed": 0.55,
+          "walk": "cow-walk"
         },
         {
           "model": "haystack",
@@ -3020,6 +3053,372 @@
           "x": -146.3,
           "z": 34.0,
           "turn": 287.2
+        },
+        {
+          "model": "villager-woman",
+          "x": -7.7,
+          "z": -65.9,
+          "turn": 45.5,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-woman-walk",
+          "day": true
+        },
+        {
+          "model": "dog",
+          "x": -6.2,
+          "z": -64.9,
+          "turn": 204.7,
+          "roam": 11,
+          "speed": 1.7,
+          "walk": "dog-walk",
+          "day": true
+        },
+        {
+          "model": "villager",
+          "x": 17.7,
+          "z": 5.8,
+          "turn": 105.0,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-walk",
+          "day": true
+        },
+        {
+          "model": "villager-woman",
+          "x": -7.9,
+          "z": 14.8,
+          "turn": 32.9,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-woman-walk",
+          "day": true
+        },
+        {
+          "model": "villager",
+          "x": -0.2,
+          "z": -13.0,
+          "turn": 254.2,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-walk",
+          "day": true
+        },
+        {
+          "model": "villager-woman",
+          "x": -44.6,
+          "z": -57.7,
+          "turn": 205.6,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-woman-walk",
+          "day": true
+        },
+        {
+          "model": "dog",
+          "x": -43.1,
+          "z": -56.7,
+          "turn": 250.4,
+          "roam": 11,
+          "speed": 1.7,
+          "walk": "dog-walk",
+          "day": true
+        },
+        {
+          "model": "villager",
+          "x": -50.6,
+          "z": -2.8,
+          "turn": 34.4,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-walk",
+          "day": true
+        },
+        {
+          "model": "villager-woman",
+          "x": -78.7,
+          "z": 8.3,
+          "turn": 218.9,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-woman-walk",
+          "day": true
+        },
+        {
+          "model": "villager",
+          "x": 51.7,
+          "z": -0.4,
+          "turn": 106.2,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-walk",
+          "day": true
+        },
+        {
+          "model": "villager-woman",
+          "x": -22.5,
+          "z": -3.3,
+          "turn": 54.9,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-woman-walk",
+          "day": true
+        },
+        {
+          "model": "dog",
+          "x": -21.0,
+          "z": -2.3,
+          "turn": 21.8,
+          "roam": 11,
+          "speed": 1.7,
+          "walk": "dog-walk",
+          "day": true
+        },
+        {
+          "model": "villager",
+          "x": 33.4,
+          "z": -15.7,
+          "turn": 338.8,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-walk",
+          "day": true
+        },
+        {
+          "model": "villager-woman",
+          "x": -45.8,
+          "z": 18.4,
+          "turn": 262.9,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-woman-walk",
+          "day": true
+        },
+        {
+          "model": "villager",
+          "x": -41.5,
+          "z": 46.9,
+          "turn": 329.2,
+          "roam": 13,
+          "speed": 1.0,
+          "walk": "villager-walk",
+          "day": true
+        },
+        {
+          "model": "sheep-one",
+          "x": 36.4,
+          "z": -98.8,
+          "turn": 347.9,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 34.9,
+          "z": -96.7,
+          "turn": 67.9,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 32.4,
+          "z": -97.5,
+          "turn": 125.6,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 32.4,
+          "z": -100.1,
+          "turn": 231.3,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 34.9,
+          "z": -100.8,
+          "turn": 11.5,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": -23.8,
+          "z": -135.4,
+          "turn": 40.6,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": -25.3,
+          "z": -133.3,
+          "turn": 325.8,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": -27.8,
+          "z": -134.1,
+          "turn": 14.7,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": -27.8,
+          "z": -136.7,
+          "turn": 185.9,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": -25.3,
+          "z": -137.5,
+          "turn": 212.2,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 83.4,
+          "z": 29.3,
+          "turn": 357.3,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 81.9,
+          "z": 31.4,
+          "turn": 79.2,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 79.5,
+          "z": 30.6,
+          "turn": 256.6,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 79.5,
+          "z": 28.0,
+          "turn": 227.8,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "sheep-one",
+          "x": 82.0,
+          "z": 27.2,
+          "turn": 320.7,
+          "roam": 6,
+          "speed": 0.5,
+          "walk": "sheep-one-walk"
+        },
+        {
+          "model": "stag",
+          "x": -147.8,
+          "z": 7.8,
+          "turn": 277.1,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "stag-walk"
+        },
+        {
+          "model": "deer",
+          "x": -152.3,
+          "z": 10.4,
+          "turn": 245.5,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "deer-walk"
+        },
+        {
+          "model": "deer",
+          "x": -152.2,
+          "z": 5.2,
+          "turn": 321.5,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "deer-walk"
+        },
+        {
+          "model": "stag",
+          "x": 35.6,
+          "z": -146.5,
+          "turn": 8.8,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "stag-walk"
+        },
+        {
+          "model": "deer",
+          "x": 31.0,
+          "z": -143.9,
+          "turn": 250.7,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "deer-walk"
+        },
+        {
+          "model": "deer",
+          "x": 31.1,
+          "z": -149.1,
+          "turn": 315.2,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "deer-walk"
+        },
+        {
+          "model": "stag",
+          "x": -28.5,
+          "z": -135.8,
+          "turn": 195.7,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "stag-walk"
+        },
+        {
+          "model": "deer",
+          "x": -33.0,
+          "z": -133.2,
+          "turn": 97.9,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "deer-walk"
+        },
+        {
+          "model": "deer",
+          "x": -33.0,
+          "z": -138.4,
+          "turn": 350.8,
+          "roam": 12,
+          "speed": 0.9,
+          "walk": "deer-walk"
         }
       ],
       "paths": [

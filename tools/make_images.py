@@ -32,7 +32,8 @@ FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guar
 HELD = "hero-idle"
 HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
-SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens"]
+SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens",
+         "villager", "villager-woman", "stag-walk", "deer", "dog-walk"]
 
 
 def spot(name):
@@ -93,7 +94,7 @@ def studio(folder):
         put(f"barrel-{n + 1}", "waypoint", -80 + 7 * n, 150)
     put("beam-1", "waypoint", -30, 150, 40)
     put("beam-2", "waypoint", -10, 150, 40)
-    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 200.0} for n in [HELD, *FIGURES, *SMALL]]
+    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 20.0 if n.startswith("villager") else 200.0} for n in [HELD, *FIGURES, *SMALL]]
     scenery += [{"model": n, "x": -200 + 1.55 * (i % 6), "z": 60.0 * (i // 6), "turn": 190.0} for i, n in enumerate(FIGURES)]  # Gruppenbild
     scenery += [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": float(turn)} for n, turn in HOUSES.items()]
     level = json.loads((ROOT / "levels/adorf.json").read_text(encoding="utf-8"))

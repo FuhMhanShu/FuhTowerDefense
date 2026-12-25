@@ -20,13 +20,13 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         return false;
     };
     const fuhgame::project::ModelMaterial flame{{1.f, .78f, .15f}, "glow"}, gem{{.95f, .06f, .04f}, "glow"}, lime{{.96f, .91f, .78f}, "plain"};
-    if (is({"zombie", "thrower", "runner", "tank", "king", "archer", "crawler", "plague", "knight", "hero"}))
+    if (is({"zombie", "thrower", "runner", "tank", "king", "archer", "crawler", "plague", "knight", "hero", "villager"}))
         return {{{.43f, .55f, .32f}, "skin"}, {{.26f, .33f, .18f}, "skin"}, {{.78f, .58f, .44f}, "skin"}, {{.36f, .21f, .12f}, "cloth"}, {{.13f, .16f, .23f}, "cloth"},
                 {{.50f, .40f, .24f}, "cloth"}, {{.27f, .06f, .12f}, "cloth"}, {{.36f, .10f, .13f}, "iron"}, {{.72f, .74f, .78f}, "iron"}, {{.24f, .25f, .28f}, "iron"}, {{.62f, .65f, .70f}, "iron"}, {{.86f, .70f, .34f}, "thatch"},
                 {{.40f, .27f, .17f}, "cloth"}, {{.80f, .74f, .56f}, "cloth"}, {{.24f, .38f, .58f}, "cloth"}, {{.90f, .87f, .78f}, "cloth"}, {{.72f, .16f, .12f}, "cloth"},
                 {{.88f, .68f, .20f}, "cloth"}, {{.18f, .40f, .72f}, "cloth"}, {{.30f, .17f, .10f}, "timber"}, {{.66f, .68f, .34f}, "skin"}, {{.56f, .62f, .52f}, "skin"}, {{1.f, .62f, .08f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, gem};
     if (is({"cow", "sheep"})) return {{{.96f, .93f, .84f}, "cloth"}, {{.40f, .22f, .12f}, "cloth"}, {{.20f, .15f, .12f}, "cloth"}};
-    if (is({"chickens"})) return {};
+    if (is({"chickens", "deer", "stag", "dog"})) return {};
     if (is({"hedge", "apple-tree", "blossom-tree"}))
         return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.96f, .78f, .84f}, "leaves"}, {{.98f, .94f, .92f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}, {{.45f, .42f, .38f}, "rock"}, {{.82f, .16f, .10f}, "plain"}};
     std::vector<fuhgame::project::ModelMaterial> result{

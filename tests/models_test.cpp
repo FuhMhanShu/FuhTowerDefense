@@ -38,7 +38,8 @@ int main() {
     }
     // Hof: Haus, Scheune und Stall überragen einen Menschen deutlich, bleiben aber kleiner als ein Stadthaus; die Kuh ist kleiner als er.
     for (const auto& [name, low, high] : {std::tuple{"farmhouse", 3.5f, 5.f}, std::tuple{"barn", 4.f, 6.f}, std::tuple{"stable", 2.5f, 4.f},
-                                          std::tuple{"cow", .6f, .95f}, std::tuple{"torch", .9f, 1.4f}, std::tuple{"lantern", 1.f, 1.4f}})
+                                          std::tuple{"cow", .6f, .95f}, std::tuple{"villager", .85f, 1.15f}, std::tuple{"villager-woman", .85f, 1.1f},
+                                          std::tuple{"sheep-one", .4f, .7f}, std::tuple{"deer", .5f, .9f}, std::tuple{"dog", .3f, .6f}, std::tuple{"torch", .9f, 1.4f}, std::tuple{"lantern", 1.f, 1.4f}})
         for (const auto& model : towerdefense::gameModels())
             if (model.name == name && (height(model.frames[0]) < low * person || height(model.frames[0]) > high * person)) {
                 std::cerr << "Maßstab passt nicht: " << name << '\n';
@@ -148,17 +149,22 @@ int main() {
         fuhglgraphics::io::Json level;
         ok &= fuhglgraphics::io::parseJson({std::istreambuf_iterator<char>(file), {}}, level);
         const auto& landscape = level.at("world").at("landscape");
-        std::size_t houses = 0;
+        std::size_t houses = 0, strolling = 0;
         for (const auto& item : landscape.at("scenery").arr) {
             const auto model = item.at("model").asString();
             houses += model.rfind("farmhouse", 0) == 0;
-            if (!known.count(model)) { std::cerr << name << ": unbekanntes Modell " << model << '\n'; ok = false; }
+            const auto walk = item.contains("walk") ? item.at("walk").asString() : model;
+            strolling += item.contains("roam");
+            if (!known.count(model) || !known.count(walk)) { std::cerr << name << ": unbekanntes Modell " << model << '\n'; ok = false; }
         }
         std::cout << name << ": " << landscape.at("fields").size() << " Felder, " << houses << " Höfe\n";
-        ok &= landscape.at("fields").size() >= 8 && houses >= 3;
+        ok &= landscape.at("fields").size() >= 8 && houses >= 3 && strolling >= 30 && strolling <= 90;
     }
     ok &= check("kuh", towerdefense::farm::cow(false), 2500);
     ok &= check("schafe", towerdefense::farm::sheep(), 3200);
+    for (const auto& model : towerdefense::gameModels())
+        for (const char* name : {"villager", "villager-woman", "cow", "cow-brown", "sheep-one", "deer", "stag", "dog"})
+            if (model.name == std::string(name) + "-walk") ok &= check(model.name.c_str(), model.frames, 2800) && model.stride > 0.f;
     ok &= check("apfelbaum", {towerdefense::farm::fruitTree(false)}, 3000);
     // reduceMesh behält Gelenke: Der Zombie bewegt sich und ist leichter als der Rohling.
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);

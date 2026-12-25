@@ -110,6 +110,18 @@ Fackeln säumen den Weg der Horde, Laternen die Straßen und Höfe. Sie werfen S
 | --- | --- | --- |
 | ![Kuh](../images/handbuch/kuh.jpg) | ![Schafe](../images/handbuch/schafe.jpg) | ![Hühner](../images/handbuch/huehner.jpg) |
 
+| Hirsch | Reh | Hund |
+| --- | --- | --- |
+| ![Hirsch](../images/handbuch/hirsch.jpg) | ![Reh](../images/handbuch/reh.jpg) | ![Hund](../images/handbuch/hund.jpg) |
+
+| Bauer | Bäuerin |
+| --- | --- |
+| ![Bauer](../images/handbuch/bauer.jpg) | ![Bäuerin](../images/handbuch/baeuerin.jpg) |
+
+Tagsüber sind die Dorfbewohner auf der Straße. Gehen sie heim, bleibt nicht mehr viel Zeit bis zur Nacht.
+
+![Dorfbewohner in Adorf](../images/leben-dorf.jpg)
+
 Höfe, Felder und Vieh liegen rund um jeden Ort. Sie sind Kulisse: Die Horde beachtet sie nicht, und bauen kann man dort nicht.
 
 ![Hof bei Adorf](../images/hof.jpg)
