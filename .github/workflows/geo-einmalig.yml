@@ -1,0 +1,23 @@
+# Einmalig: lädt die Geodaten für das Level Milmesgrund und legt sie auf diesem Branch ab. Danach entfernen.
+name: geo-einmalig
+on:
+  push:
+    branches: [geo/milmesgrund]
+permissions:
+  contents: write
+jobs:
+  laden:
+    if: "!contains(github.event.head_commit.message, 'Geodaten:')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow pyproj rasterio lxml
+      - run: python3 tools/fetch_street_geo.py "Am Milmesgrund" Plauen milmesgrund 350
+      - run: |
+          ls -la geo-raw/milmesgrund
+          git config user.name geo-einmalig
+          git config user.email geo-einmalig@users.noreply.github.com
+          git add -f geo-raw/milmesgrund
+          git commit -m "Geodaten: Am Milmesgrund"
+          git push
