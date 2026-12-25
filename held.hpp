@@ -103,7 +103,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked); });
                 for (const auto& click : clicks) {
                     const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe";
-                    if (!chest && !lair && !door && click.npc.empty() && !click.ground) continue;
+                    if (!chest && !lair && !door && (heroMode(registry) ? click.npc.empty() && !click.ground : true)) continue; // Boden und Gegner nur in der Betriebsart Held
                     if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht er wieder an der Basis"; continue; }
                     orders.message = door && !day ? "Die Gruft bleibt nachts zu" : "";
                     if (!chest) {
@@ -116,6 +116,13 @@ inline fuhgame::project::NativeSystem heroSystem() {
                         orders.chests.push_back(click.id);
                         if (orders.chests.size() == 1) runtime::sendTo(hero, click.id, 2.2f);
                     }
+                }
+                if (hero.health > 0.f && (clock.pushed("home") || clock.pushed("halt"))) {
+                    orders.chests.clear();
+                    orders.door.clear();
+                    orders.message.clear();
+                    if (clock.pushed("home")) runtime::sendTo(hero, "held", 1.5f);
+                    else runtime::sendTo(hero, hero.feet);
                 }
                 if (hero.health <= 0.f || !day) { // nachts plündert er nicht; den angefangenen Weg geht er zu Ende
                     orders.chests.clear();

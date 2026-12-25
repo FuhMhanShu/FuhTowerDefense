@@ -61,12 +61,16 @@ inline fuhgame::project::NativeSystem skillSystem() {
                     tree.message = spent.paid ? "Gelernt. " : "Zu wenig Punkte. ";
                 });
                 const Clock clock = currentClock(registry);
+                bool learn = false; // Karten der Anzeige: ein Klick auf einen Zweig lernt seine nächste Stufe
+                if (clock.pushed("skills")) tree.shown = tree.shown < 0 ? 0 : -1, tree.message.clear();
+                for (int branch = 0; branch < skillBranches; ++branch)
+                    if (clock.pushed("skill-" + std::to_string(branch))) tree.shown = branch, tree.message.clear(), learn = true;
                 if (clock.skillOrders != tree.browse) {
                     tree.shown = (tree.shown + clock.skillOrders - tree.browse) % skillBranches;
                     tree.message.clear();
                 }
                 tree.browse = clock.skillOrders;
-                if (clock.learnOrders != tree.learn && tree.shown >= 0 && !tree.pending) {
+                if ((learn || clock.learnOrders != tree.learn) && tree.shown >= 0 && !tree.pending) {
                     const int next = tree.learned[std::size_t(tree.shown)];
                     if (next < skillLevels) {
                         tree.pending = true;

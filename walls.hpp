@@ -121,6 +121,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     walls.message = std::string(walls.repairing ? "repariert, " : "gebaut, ") + offer(walls, spent.id);
                 });
 
+                if (!walls.selected.empty() && currentClock(registry).pushed("section")) clicks.push_back(walls.selected); // Karte der Anzeige
                 // Erster Klick wählt, zweiter Klick auf denselben Abschnitt baut die nächste Stufe.
                 const bool day = currentClock(registry).phase == Phase::Day;
                 for (const auto& id : clicks) {

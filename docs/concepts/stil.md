@@ -22,6 +22,13 @@
 | Bauernhaus, Scheune | 8 m, 9,6 m |
 | Kuh | 1,5 m |
 
+## Anzeige
+
+![Anzeige beim Bauen und beim Helden](../images/anzeige.jpg)
+
+Papier, dicke Tusche, harter Schatten, Druckpunkte in der Ecke. Kleine Bilder statt Wörter: Vorräte als Stämmchen, Münzen, Steine und Barren.
+Orange heißt Bauen, Blau heißt Held, Rot heißt Gefahr. Bilder in `hudart.hpp` (im Code gezeichnet), Inhalt in `hud.hpp`, Schrift Comic Relief aus der Engine.
+
 ## Technik
 
 Der Comic-Pass kommt aus FuhGlGraphics und läuft im Bild „high“ (ab OpenGL 3.3). Darunter, auch auf dem Raspberry Pi mit OpenGL 3.1, bleibt das

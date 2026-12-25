@@ -30,10 +30,19 @@ Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der O
 
 Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter ändert nur das Bild, keine Werte.
 
-## Bauen mit zwei Klicks
+## Zwei Betriebsarten
 
-1. **Erster Klick** wählt einen Platz. Die Anzeige unten nennt Preis und nächste Stufe.
-2. **Zweiter Klick** baut. Weitere Klicks bauen aus oder reparieren.
+![Oben: Bauen mit gewähltem Bauplatz. Unten: Held](../images/anzeige.jpg)
+
+| Betriebsart | Klicks in der Landschaft | Karten unten |
+| --- | --- | --- |
+| **Bauen** (B) | Bauplätze, Mauern, Tore, Gräben und Fallen wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
+| **Held** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), Zur Basis, Halt, Kamera folgt |
+
+Umgeschaltet wird mit den Reitern unten links. Ein Klick auf eine Kiste, ein Grab oder die Gruft wechselt von selbst zum Helden.
+
+**Bauen:** Platz anklicken, dann auf eine Karte. Sie baut sofort, rote Zahlen heißen: Das reicht noch nicht. Ein zweiter Klick auf den
+Platz baut auch, nämlich die zuletzt gewählte Turmart.
 
 ![Ein Turm ist gebaut, rote Pfeile zeigen den Weg der Horde](../images/bauen.jpg)
 
@@ -42,7 +51,8 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 | Taste | Wirkung |
 | --- | --- |
 | **Linksklick** | wählen, bauen, Falle auslösen, [Held](held.md) schicken |
-| **B** | Turmart wechseln: Armbrust, Katapult, Frost, Magie |
+| **B** | Betriebsart Bauen, nochmal: Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
+| **H** | Betriebsart Held |
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
 | **K**, **L** | Skillbaum durchblättern, gezeigte Stufe lernen |
 | **N** | Nacht starten |
@@ -56,13 +66,12 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 
 ## Anzeige
 
-| Eintrag | Bedeutung |
+| Wo | Bedeutung |
 | --- | --- |
-| Gold, Holz, Stein, Eisen | Vorräte |
-| Leben, Skillpunkte, Welle, Tag | Stand der Partie |
-| Held | sein Leben und was er gerade tut |
-| Bauplatz, Abschnitt | was gewählt ist und was der nächste Klick kostet |
-| Türme, Mana | gebaute Türme; Mana erscheint mit dem ersten Magie-Turm |
-| beworfen, ZERSTÖRT | ein Werfer greift diesen Turm an |
-| ANGRIFF auf, DURCHBRUCH bei | die Horde schlägt auf diesen Abschnitt ein |
-| KÖNIG | restliches Leben des Bosses |
+| Oben links | Gold, Holz, Stein, Eisen. Je mehr da ist, desto größer der Haufen |
+| Oben Mitte | Tag oder Nacht, Uhrzeit, Wetter. Der Balken zeigt am Tag die Zeit bis zur Dämmerung, nachts, wie viel von der Horde geschafft ist |
+| Oben rechts | Stern: Skillpunkte, Herz: Leben. Dazu beim Bauen Türme und Bauabschnitte, beim Helden volle Kisten und offene Gräber |
+| Violetter Kristall | Mana, nachts, sobald ein Magie-Turm steht |
+| Rotes Schild | Angriff auf eine Mauer, beworfener Turm, Leben des Königs, Wächter am Grab |
+| Unten links | was gewählt ist, oder der Held mit seinem Leben |
+| Sprechblasen | Beute und Meldungen, verschwinden nach einigen Sekunden |

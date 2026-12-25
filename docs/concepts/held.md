@@ -14,7 +14,7 @@ stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über 
 
 ## Tag
 
-- **Steuerung:** aus der Strategiekamera. Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
+- **Steuerung:** aus der Strategiekamera, in der Betriebsart „Held“ ([Anzeige](../handbuch/README.md#zwei-betriebsarten)). Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
 - **Gegner am Tag:** Kleine Gruppen bewachen Gräber und Höhlen. Wer näher kommt, weckt sie ([Handbuch](../handbuch/orte.md#gräber-und-höhle)).
 - **Je weiter draußen,** desto stärker die Gegner und desto besser die Beute: Höfe, Friedhof, Steinbruch, [Dungeons](dungeons.md).
 - **Rückweg:** Zur Dämmerung sollte er zurück sein.

@@ -4,6 +4,7 @@
 #include "crypt.hpp"
 #include "daycycle.hpp"
 #include "held.hpp"
+#include "hud.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
 #include "models.hpp"
@@ -92,6 +93,8 @@ int main(int argc, char** argv) {
         if (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
         return lines;
     };
+    module.hud = towerdefense::gameHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
+    module.hudPictures = towerdefense::hudart::pictures;
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';
         return 1;

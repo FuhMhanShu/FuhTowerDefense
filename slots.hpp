@@ -224,6 +224,15 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     else selection.message = towerOffer(selection, selection.slot);
                 }
                 selection.orders = orders;
+                // Karten der Anzeige: Turmart wählen; ist ein leerer Platz gewählt, gleich bauen.
+                const Clock clock = currentClock(registry);
+                for (int type = 0; type < int(towerTypes.size()); ++type) {
+                    if (!clock.pushed("tower-" + std::to_string(type))) continue;
+                    selection.type = type;
+                    if (selection.slot.empty()) selection.message = std::string("Nächster Turm: ") + towerTypes[std::size_t(type)].name;
+                    else if (!selection.built.count(selection.slot)) clicks.push_back(selection.slot);
+                }
+                if (clock.pushed("upgrade") && selection.built.count(selection.slot)) clicks.push_back(selection.slot);
                 // Erster Klick wählt, zweiter Klick auf denselben Platz baut oder baut aus.
                 for (const auto& slot : clicks) {
                     const bool again = !slot.empty() && slot == selection.slot;

@@ -38,7 +38,7 @@ Systemen, je Thema eine Datei:
 build/fuh_tower_defense . --level adorf --pick chest-1,tower-slot-1,tower-slot-1,key:n,wait:3000 --screenshot bild.ppm
 ```
 
-`--pick` klickt der Reihe nach: Orte aus dem Level, `key:n` drückt eine Taste, `wait:60` wartet eine Sekunde, `look:ID:METER` und
+`--pick` klickt der Reihe nach: Orte aus dem Level, `key:n` drückt eine Taste, `hud:ID` einen Knopf der Anzeige (IDs in `hud.hpp`), `wait:60` wartet eine Sekunde, `look:ID:METER` und
 `view:NEIGUNG/DREHUNG/WINKEL` richten die Kamera. `--no-hud` lässt die Anzeige weg. `go:X/Z` schickt den Helden dorthin, `go:foe` gegen den nächsten Gegner, `until:TEXT:TICKS` wartet, bis die Anzeige den Text zeigt (`_` = Leerzeichen).
 Ohne Bildschirm hilft `FUHGL_BACKEND=surfaceless`.
 
