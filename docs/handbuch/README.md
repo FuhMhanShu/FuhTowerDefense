@@ -64,7 +64,7 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera drehen und neigen |
 | **Tab** | Kamera folgt dem Helden, nochmal: frei |
 | **F5**, **F9** | speichern (nur am Tag), laden |
-| **R**, **Esc** | Neustart, Pausenmenü |
+| **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
 ## Anzeige
 

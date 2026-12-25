@@ -1,0 +1,389 @@
+"""Die Geräusche. Jede Funktion bekommt die Nummer der Variante und liefert Mono-Samples."""
+import numpy as np
+from synth import (RATE, band, bell, brass, creak, curve, drive, drum, fade, flute, hertz, knock, level, metal, mono, noise,
+                   note, place, pluck, reverb, rng, rubble, seconds, voice, whoosh, wood)
+
+EFFECTS = {}
+
+
+def effect(name, count=1, peak=.9):
+    def keep(make):
+        EFFECTS[name] = (make, count, peak)
+        return make
+    return keep
+
+
+def mix(length, *parts):
+    """(Klang, Zeitpunkt, Stärke) übereinander."""
+    out = np.zeros(int(length * RATE))
+    for sound, at, gain in parts: place(out, sound, at, gain)
+    return fade(out, 0, .03)
+
+
+def boom(f, length, seed, dirt=900, life=.25):
+    t = seconds(length)
+    body = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.8 * np.exp(-t / .04))) / RATE) * np.exp(-t / life)
+    return drive(body + .8 * noise(length, seed, 40, dirt) * np.exp(-t / (life * .8)), 2.)
+
+
+def coins(count, length, seed):
+    r = rng(seed)
+    out = np.zeros(int((length + .4) * RATE))
+    for i in range(count):
+        place(out, metal(r.uniform(2300, 4300), .35, int(r.integers(1 << 30)), .07), length * r.random(), r.uniform(.3, 1))
+    return out
+
+
+def flesh(seed, size=1.):
+    t = seconds(.22)
+    wet = noise(.22, seed, 250 / size, 1500 / size) * np.exp(-t / .035) * (1 + .8 * np.sin(2 * np.pi * 47 * t))
+    return mix(.24, (wet, 0, .7), (drum(105 / size, .2, 1.8, .1, seed, .05), 0, .9))
+
+
+# ---- Türme ----
+@effect('armbrust-schuss', 3)
+def _(i):
+    t = seconds(.3)
+    twang = np.sin(2 * np.pi * (150 + 12 * i) * t * (1 - .12 * t)) * np.exp(-t / .05) + .5 * np.sin(2 * np.pi * (410 + 20 * i) * t) * np.exp(-t / .025)
+    return mix(.42, (twang, 0, .8), (wood(.8, .15, i), 0, .7), (whoosh(.32, 1200, 4200, i, .2), .015, .7))
+
+
+@effect('armbrust-treffer', 3)
+def _(i):
+    return mix(.28, (flesh(20 + i, .8), 0, .8), (wood(.55, .12, 30 + i), 0, .5))
+
+
+@effect('katapult-schuss', 3)
+def _(i):
+    return mix(.95, (creak(.16, 60, 110, i), 0, .35), (wood(1.9, .5, 40 + i), .15, 1.), (drum(75, .4, 1.6, .2, i, .1), .15, .8), (whoosh(.7, 250, 1500, 50 + i, .25), .17, .8))
+
+
+@effect('katapult-treffer', 3)
+def _(i):
+    return mix(1.4, (boom(52, .8, i, 1200, .2), 0, 1.), (rubble(.9, 60, i, 1.2), .02, .7))
+
+
+@effect('stein-treffer', 2)
+def _(i):
+    return mix(.8, (boom(80, .4, 60 + i, 1600, .1), 0, .8), (rubble(.5, 26, 70 + i, .8), .01, .7))
+
+
+@effect('frost-schuss', 3)
+def _(i):
+    r = rng(i + 80)
+    ice = [(metal(r.uniform(2200, 4200), .5, int(k + 9 * i), .1), .03 * k, .35) for k in range(6)]
+    return mix(.75, (whoosh(.55, 2000, 9000, i + 3, .3), 0, .8), *ice)
+
+
+@effect('frost-treffer', 3)
+def _(i):
+    r = rng(i + 90)
+    shards = [(metal(r.uniform(2600, 6500), .3, int(k + 19 * i), .045), .25 * r.random() ** 2, r.uniform(.2, .6)) for k in range(16)]
+    return mix(.6, (noise(.12, i, 2500, 9000) * np.exp(-seconds(.12) / .02), 0, .7), *shards)
+
+
+@effect('magie-schuss', 3)
+def _(i):
+    t = seconds(.6)
+    f = 320 * 2 ** (1.3 * t / .6) * (1 + .03 * np.sin(2 * np.pi * 31 * t))
+    p = 2 * np.pi * np.cumsum(f * (1 + .03 * i)) / RATE
+    zap = np.sin(p + 2.2 * np.exp(-t / .2) * np.sin(p * 1.503)) * np.exp(-t / .17) * np.minimum(1, t / .008)
+    return mono(reverb(mix(.6, (zap, 0, .8), (whoosh(.45, 900, 5000, i + 7, .2), 0, .35)), .35, size=.7, dark=6000))
+
+
+@effect('magie-treffer', 3)
+def _(i):
+    t = seconds(.5)
+    p = 2 * np.pi * np.cumsum(900 * np.exp(-t / .16) + 110) / RATE
+    burst = np.sin(p + 3 * np.sin(p * .71) * np.exp(-t / .1)) * np.exp(-t / .12)
+    return mono(reverb(mix(.6, (burst, 0, .8), (noise(.3, i, 800, 7000) * np.exp(-seconds(.3) / .05), 0, .4), (metal(1500, .5, i, .14), .02, .3)), .35, size=.8, dark=6000))
+
+
+@effect('turm-gebaut')
+def _(i):
+    hits = [(wood(1.1, .3, 100 + k), .17 * k, .6 + .1 * (k % 2)) for k in range(4)]
+    return mix(1.4, *hits, (boom(70, .5, 3, 700, .12), .78, 1.), (rubble(.35, 14, 5, .9), .8, .4), (metal(1250, .5, 4, .16), .78, .25))
+
+
+# ---- Mauern, Tore, Fallen ----
+@effect('holz-gebaut', 2)
+def _(i):
+    return mix(1., *[(wood(1. + .1 * i, .3, 110 + k + 9 * i), .19 * k, .75 + .1 * (k == 3)) for k in range(4)], (creak(.25, 30, 70, i), .7, .2))
+
+
+@effect('stein-gebaut', 2)
+def _(i):
+    t = seconds(.5)
+    grind = noise(.5, i + 3, 200, 1400) * (.6 + .4 * np.abs(np.sin(2 * np.pi * 9 * t))) * np.sin(np.pi * t / .5)
+    return mix(1.2, (grind, 0, .5), (boom(75, .4, 8 + i, 900, .09), .48, 1.), (rubble(.3, 12, 9 + i), .5, .4), (metal(1900, .25, i, .05), .8, .3), (metal(1850, .25, i, .05), .98, .3))
+
+
+@effect('holz-schlag', 4)
+def _(i):
+    return mix(.4, (wood(1.15 + .12 * i, .38, 120 + i), 0, 1.), (drum(85, .25, 1.4, .2, i, .06), 0, .6))
+
+
+@effect('stein-schlag', 3)
+def _(i):
+    return mix(.45, (drum(95, .25, 1.4, .35, i, .05), 0, .9), (rubble(.25, 14, 130 + i, .7), 0, .7))
+
+
+@effect('eisen-schlag', 3)
+def _(i):
+    return mix(.8, (metal(300 + 25 * i, .8, i, .22), 0, .7), (drum(80, .25, 1.4, .3, i, .06), 0, .8))
+
+
+@effect('holz-bruch')
+def _(i):
+    r = rng(140)
+    cracks = [(wood(r.uniform(.6, 1.6), .3, 141 + k), .55 * r.random() ** 1.6, r.uniform(.4, 1)) for k in range(14)]
+    return mix(1.5, (boom(60, .7, 4, 900, .16), .02, .8), (creak(.3, 90, 40, 6), 0, .5), *cracks)
+
+
+@effect('stein-bruch')
+def _(i):
+    return mix(2.3, (boom(42, 1.4, 6, 700, .4), .03, 1.), (rubble(1.8, 170, 7, 1.3), 0, .8), (rubble(1., 40, 8, 2.2, 1500), .1, .7))
+
+
+@effect('tor-auf')
+def _(i):
+    return mix(1.5, (creak(1.15, 24, 60, 11), 0, .9), (wood(1.7, .4, 12), 1.05, .8), (metal(700, .3, 13, .07), 0, .3))
+
+
+@effect('tor-zu')
+def _(i):
+    return mix(1.4, (creak(.7, 55, 28, 14), 0, .8), (wood(2., .5, 15), .68, 1.), (boom(65, .4, 16, 600, .1), .68, .7), (metal(620, .4, 17, .1), .8, .4))
+
+
+@effect('falle-gespannt')
+def _(i):
+    clicks = [(metal(1500 + 40 * k, .1, k, .02), .075 * k * (1 + .02 * k), .5) for k in range(8)]
+    return mix(1., *clicks, (creak(.6, 40, 80, 18), 0, .35), (wood(.9, .2, 19), .72, .9))
+
+
+@effect('fass-knall', 2, .97)
+def _(i):
+    return mono(reverb(mix(2.2, (boom(38, 1.6, 20 + i, 2600, .42), 0, 1.), (noise(.09, 21 + i, 500, 9000) * np.exp(-seconds(.09) / .02), 0, .9), (rubble(1.4, 60, 22 + i, .8), .12, .4)), .3, size=1.5, dark=2500))
+
+
+def loop(x, cross=.25):
+    n = int(cross * RATE)
+    ramp = np.sqrt(np.linspace(0, 1, n))
+    out = x[n:].copy()
+    out[-n:] = out[-n:] * ramp[::-1] + x[:n] * ramp
+    return out
+
+
+@effect('rollstein')
+def _(i):
+    t = seconds(2.45)
+    rumble = noise(2.45, 24, 35, 260) * (.7 + .3 * np.sin(2 * np.pi * 2.727 * t)) + .5 * mono(noise(2.45, 25, 300, 1100))
+    return loop(mix(2.45, (level(rumble, .8), 0, 1.), (rubble(2.2, 90, 26, 1.1), .05, .35)))
+
+
+@effect('balken-kreist')
+def _(i):
+    t = seconds(1.25)
+    turn = .5 - .5 * np.cos(2 * np.pi * t * 1.0)
+    return loop(level(noise(1.25, 27, 150, 900) * (.25 + turn ** 2) + .3 * np.pad(creak(1.2, 18, 18, 28), (0, len(t)))[:len(t)], .9), .25)
+
+
+# ---- Untote ----
+GROANS = ((62, 88, 58, 'uo'), (74, 104, 70, 'oau'), (55, 70, 50, 'uou'), (84, 120, 76, 'aoo'), (66, 60, 48, 'ou'), (92, 78, 60, 'eao'))
+
+
+@effect('zombie-stoehnen', 6, .85)
+def _(i):
+    a, b, c, vowels = GROANS[i]
+    length = 1.25 + .22 * (i % 4)
+    return fade(voice(length, ((0, a), (length * .35, b), (length, c)), list(vowels), 30 + i, .7, .3, .93 + .03 * (i % 3)), .02, .15)
+
+
+@effect('laeufer-fauchen', 4, .85)
+def _(i):
+    length = .7 + .1 * i
+    return fade(voice(length, ((0, 130), (length * .3, 210 + 15 * i), (length, 120)), ['ae', 'a', 'e'], 40 + i, 1., .75, 1.12), .01, .1)
+
+
+@effect('koloss-knurren', 3)
+def _(i):
+    return fade(voice(1.9, ((0, 40), (.6, 52 + 4 * i), (1.9, 34)), ['u', 'o', 'u'], 50 + i, .9, .35, .74), .03, .25)
+
+
+@effect('ritter-knurren', 2, .85)
+def _(i):
+    groan = voice(1.4, ((0, 58), (.5, 74), (1.4, 50)), ['o', 'u'], 56 + i, .8, .3, .85)
+    return mix(1.6, (band(groan, 180, 1700), 0, 1.), (metal(850, .3, i, .07), .3, .2), (metal(980, .3, i + 5, .07), .75, .16))
+
+
+@effect('koenig-bruellen', 2, .95)
+def _(i):
+    parts = [(voice(2.4, ((0, 45 * d), (.5, 82 * d + 6 * i), (1.5, 74 * d), (2.4, 38 * d)), ['o', 'a', 'a', 'o'], 60 + i + k, 1., .5, .78 * s), .01 * k, .6) for k, (d, s) in enumerate(((1, 1), (.5, .9), (1.02, 1.08)))]
+    return mono(reverb(mix(2.5, *parts), .35, size=2.2, dark=2600))
+
+
+@effect('zombie-verletzt', 3, .8)
+def _(i):
+    return mix(.5, (flesh(70 + i), 0, .8), (voice(.4, ((0, 120 + 10 * i), (.4, 80)), ['a', 'o'], 72 + i, .8, .4), .02, .45))
+
+
+@effect('ritter-verletzt', 3, .8)
+def _(i):
+    return mix(.5, (metal(1050 + 130 * i, .45, 75 + i, .1), 0, .8), (flesh(78 + i, 1.1), 0, .5))
+
+
+@effect('zombie-tod', 5, .85)
+def _(i):
+    length = .95 + .1 * (i % 3)
+    cry = voice(length, ((0, 118 + 9 * i), (.2, 135), (length, 48)), ['a', 'o', 'u'], 80 + i, .8, .4, .95)
+    return mix(length + .45, (flesh(86 + i), 0, .7), (cry, .03, .8), (drum(62, .35, 1.5, .25, i, .08), length * .85, .7), (flesh(88 + i, 1.4), length * .85, .4))
+
+
+@effect('koloss-tod', 2)
+def _(i):
+    return mix(2.6, (voice(1.9, ((0, 66), (.3, 74), (1.9, 28)), ['a', 'o', 'u'], 92 + i, 1., .4, .74), 0, .9), (boom(40, .9, i, 500, .22), 1.6, 1.), (rubble(.4, 10, i), 1.62, .2))
+
+
+@effect('seuche-platzt', 2)
+def _(i):
+    t = seconds(.7)
+    splash = noise(.7, 96 + i, 250, 2400) * np.exp(-t / .12) * (1 + .7 * np.sin(2 * np.pi * 33 * t))
+    r = rng(97 + i)
+    drops = [(flesh(int(98 + k + 20 * i), .6), .15 + .6 * r.random(), .2) for k in range(7)]
+    return mix(1.1, (splash, 0, .8), (boom(70, .4, 97 + i, 900, .1), 0, .9), *drops)
+
+
+@effect('hieb', 3, .8)
+def _(i):
+    return mix(.4, (whoosh(.22, 500, 2400, 100 + i, .5), 0, .6), (flesh(104 + i, 1.1), .1, .7))
+
+
+# ---- Held ----
+@effect('schwert', 4, .85)
+def _(i):
+    return mix(.6, (whoosh(.24, 900, 5200, 110 + i, .55), 0, .8), (metal(1700 + 160 * i, .5, 114 + i, .13), .13, .4), (flesh(118 + i), .13, .5))
+
+
+@effect('schritt', 5, .6)
+def _(i):
+    grit = rubble(.09, 16, 120 + i, .35, 6000)
+    return mix(.2, (grit, 0, .5), (drum(85, .1, 1.3, .15, i, .025), 0, .7))
+
+
+@effect('held-verletzt', 3, .85)
+def _(i):
+    return mix(.45, (voice(.36, ((0, 150 + 10 * i), (.08, 175), (.36, 110)), ['a', 'e' if i == 1 else 'o'], 130 + i, .25, .3, 1.), .02, .8), (flesh(133 + i), 0, .5))
+
+
+@effect('held-faellt')
+def _(i):
+    return mix(1.8, (voice(1., ((0, 180), (.2, 190), (1., 82)), ['a', 'a', 'o'], 136, .3, .35), 0, .8), (drum(60, .4, 1.4, .2, 1, .1), 1., .8), (metal(700, .7, 137, .15), 1.03, .4), (metal(930, .5, 138, .1), 1.2, .25))
+
+
+@effect('rundumschlag')
+def _(i):
+    return mix(1., (whoosh(.45, 300, 4200, 140, .45), 0, 1.), (whoosh(.4, 500, 5200, 141, .5), .28, .9), (metal(1500, .7, 142, .22), .3, .35))
+
+
+@effect('kriegsruf')
+def _(i):
+    shout = [(voice(1.25, ((0, 150 * d), (.18, 215 * d), (.9, 225 * d), (1.25, 150 * d)), ['a', 'a', 'o'], 150 + k, .3, .3, s, ((0, 0), (.06, 1), (.9, .95), (1.25, 0))), .012 * k, .5)
+             for k, (d, s) in enumerate(((1, 1), (.5, .95), (1.01, 1.06), (.75, .98)))]
+    return mono(reverb(mix(1.5, *shout, (drum(55, .9, 1.6, .2, 3), 0, .7)), .4, size=1.6, dark=3500))
+
+
+@effect('aufstieg')
+def _(i):
+    out = np.zeros(int(2.6 * RATE))
+    for k, n in enumerate(('d4', 'f#4', 'a4', 'd5')):
+        place(out, brass(hertz(note(n)), .16 if k < 3 else 1.3, k), .13 * k, .42)
+        place(out, bell(hertz(note(n) + 12), 1.6, k), .13 * k, .2)
+    place(out, brass(hertz(note('a4')), 1.3, 7), .39, .25)
+    return mono(reverb(out, .3, size=1.6, dark=5000))
+
+
+# ---- Beute ----
+@effect('kiste')
+def _(i):
+    return mix(1.7, (metal(1300, .2, 160, .03), 0, .4), (creak(.5, 30, 75, 161), .08, .7), (wood(1.4, .3, 162), .6, .7), (coins(16, .55, 163), .68, .6))
+
+
+@effect('muenzen', 3, .7)
+def _(i):
+    return mix(.7, (coins(6, .22, 165 + i), 0, .9))
+
+
+@effect('fund')
+def _(i):
+    out = np.zeros(int(2. * RATE))
+    for k, n in enumerate(('a4', 'd5', 'e5', 'a5', 'd6')): place(out, pluck(hertz(note(n)), 1.2, .6, .995, k, False), .07 * k, .5)
+    place(out, metal(2100, .9, 170, .3), .02, .18)
+    return mono(reverb(out, .35, size=1.4, dark=6500))
+
+
+@effect('gruft-auf')
+def _(i):
+    t = seconds(1.5)
+    grind = band(noise(1.5, 172), 90, 700) * (.55 + .45 * np.abs(np.sin(2 * np.pi * 7 * t))) * np.sin(np.pi * np.clip(t / 1.5, 0, 1)) ** .5
+    return mono(reverb(mix(2.2, (level(grind, .8), 0, .8), (boom(50, .6, 173, 500, .15), 1.45, 1.), (rubble(.5, 14, 174), 1.5, .3)), .35, size=2., dark=2200))
+
+
+@effect('ausruesten')
+def _(i):
+    return mix(.5, (noise(.16, 176, 900, 5000) * np.sin(np.pi * seconds(.16) / .16), 0, .25), (metal(1250, .4, 177, .09), .12, .6), (wood(.7, .15, 178), .12, .3))
+
+
+@effect('gelernt')
+def _(i):
+    out = np.zeros(int(1.4 * RATE))
+    for k, n in enumerate(('d5', 'a5', 'f#5')): place(out, bell(hertz(note(n)), 1.1, k), .09 * k, .4)
+    return mono(reverb(out, .3, size=1.2, dark=6000))
+
+
+# ---- Lage ----
+@effect('horn')
+def _(i):
+    out = np.zeros(int(4.4 * RATE))
+    for n, at, length in (('d3', 0, 1.3), ('a3', 1.25, 2.6)):
+        for k, d in enumerate((0, .06, -.05)): place(out, brass(hertz(note(n) + d), length, k, .9), at + .02 * k, .4)
+    return mono(reverb(out, .45, size=3., dark=2400))
+
+
+@effect('morgen')
+def _(i):
+    crow = voice(1.5, ((0, 520), (.16, 640), (.22, 560), (.42, 700), (.5, 620), (.75, 860), (1.05, 800), (1.5, 430)), ['ae', 'e', 'o'], 180, .35, .35, 1.55,
+                 ((0, 0), (.04, 1), (.17, .8), (.2, .1), (.25, 1), (.43, .8), (.47, .1), (.55, 1), (1.1, .9), (1.5, 0)))
+    out = np.zeros(int(4.5 * RATE))
+    place(out, crow, 0, .35)
+    for k in range(3): place(out, bell(hertz(note('g3')), 3., k), .9 + 1.05 * k, .4)
+    return mono(reverb(out, .4, size=2.4, dark=3800))
+
+
+@effect('basis-getroffen', 2, .95)
+def _(i):
+    return mix(1.6, (boom(45, .9, 184 + i, 1000, .25), 0, 1.), (wood(2.2, .5, 186 + i), .01, .7), (bell(233, 1.5, i, 1.6), .02, .35), (rubble(.5, 18, 188 + i), .03, .4))
+
+
+@effect('koenig-kommt')
+def _(i):
+    out = np.zeros(int(4.5 * RATE))
+    place(out, metal(110, 4.2, 190, 1.9), 0, .6)
+    place(out, boom(36, 1.6, 191, 400, .5), 0, .8)
+    for k, n in enumerate(('d2', 'd3', 'eb3')): place(out, brass(hertz(note(n)), 2.2, k), .25, .3)
+    return mono(reverb(out, .4, size=3., dark=2200))
+
+
+# ---- Anzeige ----
+@effect('klick', 2, .5)
+def _(i):
+    return mix(.09, (wood(.42 + .03 * i, .08, 200 + i), 0, 1.))
+
+
+@effect('nein', 1, .55)
+def _(i):
+    return mix(.32, (wood(1.6, .14, 203), 0, .8), (wood(1.8, .16, 204), .11, .9))
+
+
+@effect('modus', 1, .5)
+def _(i):
+    return mix(.5, (noise(.2, 205, 1200, 5000) * np.sin(np.pi * seconds(.2) / .2) ** 2, 0, .3), (pluck(hertz(62), .4, .5, .99, 6), .05, .7))

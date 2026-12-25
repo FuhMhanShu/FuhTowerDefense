@@ -10,6 +10,7 @@
     "levels/gruft.json"
   ],
   "game": "game.json",
+  "audio": "audio.json",
   "modules": [
     "native.tower-defense"
   ],

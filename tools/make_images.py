@@ -52,7 +52,7 @@ def studio(folder):
     """Kopie des Projekts, in der Adorf durch die flache Wiese ersetzt ist."""
     shutil.copytree(ROOT / "assets", folder / "assets", ignore=shutil.ignore_patterns("*_osm*", "adorf.png"))
     shutil.copytree(ROOT / "prefabs", folder / "prefabs")
-    for name in ("balance.json", "project.json"):
+    for name in ("balance.json", "project.json", "audio.json"):
         shutil.copy(ROOT / name, folder / name)
     (folder / "levels").mkdir()
     size = 640
@@ -119,6 +119,7 @@ def rich(folder):
         shutil.copytree(ROOT / name, folder / name)
     shutil.copy(ROOT / "balance.json", folder)
     shutil.copy(ROOT / "project.json", folder)
+    shutil.copy(ROOT / "audio.json", folder)
     fill(ROOT / "game.json", folder / "game.json")
 
 

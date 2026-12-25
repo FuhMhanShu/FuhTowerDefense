@@ -60,6 +60,8 @@ jobs:
           # Nacht mit N starten, ohne Türme: 8 Zombies brechen durch, danach Tag 2.
           run --pick key:n --ticks 7000 | tee night.log
           grep -q "Spawned 8, removed 8" night.log
+          grep -Eq "^Cues:.* base.hit=[1-9].* time.dusk=1 time.morning=1" night.log # Klänge: docs/concepts/audio.md
+          if grep -q "^No sound" night.log; then exit 1; fi
           grep -q "Variable game.lives = 12" night.log
           grep -q "Native HUD: Tag 2 " night.log
           if grep -Eq "Cannot (spawn|remove)|Unknown variable" night.log; then exit 1; fi
@@ -69,6 +71,7 @@ jobs:
           grep -q "Native HUD: Zu wenig Gold" build.log
           grep -q "Native HUD: Türme: 2" build.log
           grep -Eq "Native HUD: Besiegt: [1-9]" build.log
+          grep -Eq "^Cues:.* built.tower=2 .*death=[1-9].* shot.archer-shot=[1-9].* ui.denied=1" build.log
           # Kisten: einmal am Tag, nicht ab der Dämmerung, am nächsten Tag wieder voll.
           run --pick chest-1,until:wartet_auf_Befehle:3600,chest-1,until:wartet_auf_Befehle:3600 | tee loot.log
           grep -q "Native HUD: Die Kiste ist leer" loot.log
@@ -88,7 +91,7 @@ jobs:
           run --pick hud:mode-hero,hud:chests,until:Kisten_voll:_0:6000 | tee hudhero.log
           grep -q "Native HUD: Kisten voll: 0" hudhero.log
           # Können und Ausrüstung: Erfahrung für besiegte Wächter, Fund mit Werten, beides überlebt Speichern und Laden.
-          mkdir strong && cp -r project.json game.json levels prefabs assets strong/
+          mkdir strong && cp -r project.json game.json audio.json levels prefabs assets strong/
           sed 's/"levels": \[20, 60, 120, 190/"levels": [1, 2, 3, 4/' balance.json > strong/balance.json
           timeout 240 build/fuh_tower_defense strong --quality standard --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:learn-2,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
           test "$(grep -c "HUD button .*: pressed" growth.log)" = 4
@@ -136,7 +139,7 @@ jobs:
           run --pick key:n,wait:300,save | grep -q "Not saved: Speichern geht nur am Tag"
           run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
-          sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json levels prefabs assets weak/ && mv weak.json weak/balance.json
+          sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json audio.json levels prefabs assets weak/ && mv weak.json weak/balance.json
           timeout 150 build/fuh_tower_defense weak --quality standard --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
           if grep -q "Never shown" fallen.log; then exit 1; fi
           timeout 150 build/fuh_tower_defense weak --quality standard --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
@@ -165,7 +168,7 @@ jobs:
           run --pick $F,wall-5,wall-5,key:n --ticks 7000 | tee through.log
           grep -q "Spawned 8, removed 8" through.log
           # Palisaden und zwei Türme halten Nacht 1; am Tag wird repariert (Projektkopie mit mehr Material).
-          mkdir rich && cp -r project.json game.json balance.json levels prefabs assets rich/
+          mkdir rich && cp -r project.json game.json audio.json balance.json levels prefabs assets rich/
           python3 -c "import json; g = json.load(open('game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
           P=$(for i in 1 2 3 4 5; do printf "wall-$i,wall-$i,wall-$i,"; done)
           timeout 150 build/fuh_tower_defense rich --quality standard --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
