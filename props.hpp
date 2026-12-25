@@ -210,4 +210,55 @@ inline fuhgl::render::MeshData graves() {
     return m.build().mesh;
 }
 
+// Fundorte des Helden (lairs.hpp): aufgebrochenes Grab und Höhle. Solange Beute da ist, liegt sie golden davor.
+const Vec3 lairEarth{.25f, .17f, .10f}, lairRock{.46f, .44f, .41f}, lairGold{.88f, .68f, .20f}, lairGlow{.50f, 1.f, .20f}, lairBlack{.02f, .02f, .025f};
+inline void treasure(Kit& m, float x, float z) {
+    m.add(kit::box({x, .28f, z}, {.9f, .56f, .6f}), {.36f, .21f, .09f});
+    m.add(kit::ball({x, .56f, z}, {.42f, .2f, .27f}), lairGold);
+    for (const float s : {-.36f, .36f}) m.add(kit::box({x + s, .29f, z}, {.08f, .6f, .64f}), {.24f, .25f, .28f});
+}
+inline fuhgl::render::MeshData lairGrave(bool looted) {
+    Kit m;
+    m.add(kit::box({0, .05f, 0}, {1.3f, .1f, 2.4f}), lairBlack); // die offene Grube
+    for (const float s : {-1.f, 1.f}) {
+        m.add(kit::capsule({s * .95f, .08f, -1.2f}, {s * 1.05f, .1f, 1.2f}, .38f, .32f), lairEarth);
+        m.add(kit::capsule({s * .7f, .06f, s * 1.45f}, {s * -.6f, .1f, s * 1.5f}, .3f, .26f), lairEarth);
+    }
+    m.add(kit::box({-1.5f, .16f, .5f}, {.9f, .14f, 2.1f}), stone); // weggeschobene Platte
+    m.add(kit::box({0, .85f, 1.75f}, {1.0f, 1.5f, .24f}), stone);
+    m.add(kit::ball({0, 1.6f, 1.75f}, {.5f, .4f, .12f}), stone);
+    for (const float s : {-.14f, .14f}) {
+        m.add(kit::box({0, 1.15f, 1.75f + s}, {.12f, .8f, .03f}), dark);
+        m.add(kit::box({0, 1.3f, 1.75f + s}, {.48f, .12f, .03f}), dark);
+    }
+    for (const float x : {-2.6f, 2.5f}) { // zwei schiefe Kreuze
+        m.add(kit::capsule({x, 0, 1.2f}, {x + .12f, 1.3f, 1.25f}, .06f, .06f), {.36f, .21f, .09f});
+        m.add(kit::capsule({x - .3f, .92f, 1.22f}, {x + .45f, .86f, 1.24f}, .05f, .05f), {.36f, .21f, .09f});
+    }
+    if (looted) return m.build().mesh;
+    for (int i = 0; i < 5; ++i) m.add(kit::ball({-.4f + .2f * float(i), .13f, -.8f + .4f * float((i * 2) % 5)}, .09f), lairGlow);
+    treasure(m, 1.9f, -1.2f);
+    return m.build().mesh;
+}
+inline fuhgl::render::MeshData lairTreasure(bool looted) {
+    Kit m;
+    for (int i = 0; i < 6; ++i) { // Knochen vor dem Eingang
+        const float x = std::sin(2.4f * float(i)) * 1.9f, z = std::cos(2.4f * float(i)) * 1.3f;
+        m.add(kit::capsule({x, .05f, z}, {x + .35f, .06f, z + .18f}, .045f, .045f), {.96f, .91f, .78f});
+    }
+    if (!looted) treasure(m, 2.4f, .3f);
+    return m.build().mesh;
+}
+inline fuhgl::render::MeshData lairCave(bool looted) {
+    Kit m;
+    const float lumps[][6] = {{-2.1f, .9f, .6f, 1.5f, 1.7f, 1.5f}, {2.2f, .8f, .5f, 1.5f, 1.6f, 1.4f}, {0, 2.6f, 1.0f, 2.1f, 1.1f, 1.6f}, {-1.4f, 1.7f, 2.0f, 2.0f, 1.9f, 1.7f},
+                              {1.5f, 1.6f, 2.2f, 2.0f, 1.8f, 1.7f}, {0, 1.4f, 3.2f, 2.6f, 1.8f, 1.6f}, {-3.3f, .3f, -.3f, .8f, .7f, .8f}, {3.4f, .3f, -.5f, .7f, .6f, .7f}};
+    for (const auto& l : lumps) m.add(kit::ball({l[0], l[1], l[2] - 1.2f}, {l[3], l[4], l[5]}), lairRock);
+    m.add(kit::ball({0, .75f, -.95f}, {1.05f, 1.25f, .75f}), lairBlack); // der Eingang
+    for (const float x : {-.75f, -.3f, .25f, .7f}) m.add(kit::capsule({x, 1.95f, -1.55f}, {x * .95f, 1.45f - .2f * std::fabs(x), -1.6f}, .12f, .015f), lairRock);
+    if (looted) return m.build().mesh;
+    for (const float x : {-.35f, .35f}) m.add(kit::ball({x, 1.05f, -1.72f}, .08f), lairGlow); // Augen im Dunkeln
+    return m.build().mesh;
+}
+
 } // namespace towerdefense::props

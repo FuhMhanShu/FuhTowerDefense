@@ -100,7 +100,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 // Besiegte Gegner: entfernen und Gold geben.
                 std::vector<std::pair<entity::Entity, std::string>> defeated;
                 registry.each<runtime::Defeated>([&](entity::Entity entity, runtime::Defeated& event) {
-                    defeated.emplace_back(entity, event.id);
+                    if (event.id.rfind("wave-", 0) == 0) defeated.emplace_back(entity, event.id); // Wächter: lairs.hpp
                 });
                 for (const auto& [entity, name] : defeated) {
                     registry.destroy(entity);

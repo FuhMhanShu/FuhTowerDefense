@@ -29,7 +29,36 @@ Regeln, Gegner und Preise sind überall gleich.
 | Je Kiste | 30 | 8 | 5 | 1 |
 <!-- /zahlen -->
 
-Gold bringen auch besiegte Gegner. Holz, Stein und Eisen gibt es nur in Kisten.
+Gold bringen auch besiegte Gegner. Holz, Stein und Eisen gibt es nur in Kisten und an Fundorten.
+
+## Gräber und Höhle
+
+| Grab | Höhle |
+| --- | --- |
+| ![Grab](../images/handbuch/grab.jpg) | ![Höhle](../images/handbuch/hoehle.jpg) |
+
+Auf jeder Karte liegen zwei Gräber und eine Höhle abseits des Weges. Untote bewachen sie. Je weiter draußen, desto stärker die Wächter und
+desto besser die Beute:
+
+<!-- zahlen:fundorte -->
+| Fundort | Wächter | Beute | Skillpunkt |
+| --- | --- | --- | --- |
+| Grab 1 | 2 Zombie, 1 Kriecher | 40 Gold, 12 Holz, 8 Stein, 2 Eisen | – |
+| Grab 2 | 3 Zombie, 2 Runner, 2 Seuchenträger | 70 Gold, 20 Holz, 15 Stein, 4 Eisen | – |
+| Höhle | 1 Kriecher, 2 Ritter | 110 Gold, 30 Holz, 25 Stein, 8 Eisen | 1 |
+<!-- /zahlen -->
+
+| Karte | Grab 1 | Grab 2 | Höhle |
+| --- | --- | --- | --- |
+| Adorf | nördlich des Marktes | noch weiter nördlich | ganz im Westen |
+| Osterburg | südwestlich unter dem Berg | südöstlich vor der Burg | weit im Südwesten an der Straße |
+| Elsterberg | südöstlich unter der Burg | südwestlich im Tal | im Osten |
+
+- **Wecken:** Kommt der [Held](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihm nach und er entkommt, kehren sie um.
+- **Beute:** Sie gehört ihm, sobald alle Wächter liegen und er in der Nähe steht. Der goldene Schatz verschwindet dann.
+- **Dämmerung:** Die Wächter kriechen zurück. Am nächsten Morgen sind alle Fundorte wieder voll und bewacht.
+
+![Wächter am Grab und Ritter vor der Höhle](../images/graeber.jpg)
 
 ## Licht
 

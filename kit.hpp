@@ -47,8 +47,11 @@ public:
                         return Vec3{std::sin(up) * std::cos(turn), std::cos(up), std::sin(up) * std::sin(turn)};
                     };
                     const unsigned first = unsigned(to_.data.vertexCount());
-                    for (const Vec3& d : {at(i, k), at(i, k + 1), at(i + 1, k + 1), at(i + 1, k)})
-                        to_.vertex(s.a + Vec3{d.x * s.b.x, d.y * s.b.y, d.z * s.b.z}, fuhgl::math::normalize(Vec3{d.x / s.b.x, d.y / s.b.y, d.z / s.b.z}), colour, 0.f, 0.f);
+                    for (const auto& [ring, side] : {std::pair{i, k}, {i, k + 1}, {i + 1, k + 1}, {i + 1, k}}) {
+                        const Vec3 d = at(ring, side); // ohne UV bliebe die Normal Map ohne Richtung und die Fläche schwarz
+                        to_.vertex(s.a + Vec3{d.x * s.b.x, d.y * s.b.y, d.z * s.b.z}, fuhgl::math::normalize(Vec3{d.x / s.b.x, d.y / s.b.y, d.z / s.b.z}), colour,
+                                   -6.2831853f * most * float(side) / float(around), 3.1415927f * s.b.y * float(ring) / float(rings));
+                    }
                     if (i > 0) to_.data.indices.insert(to_.data.indices.end(), {first, first + 1, first + 2});
                     if (i + 1 < rings) to_.data.indices.insert(to_.data.indices.end(), {first, first + 2, first + 3});
                 }

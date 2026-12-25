@@ -84,6 +84,10 @@ def tabellen():
     h = b["hero"]
     out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
         [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])
+    zahlwort = lambda g, i: f"{g.count(i)} {GEGNER[i]}"
+    out["fundorte"] = tabelle(["Fundort", "Wächter", "Beute", "Skillpunkt"], [
+        [n, ", ".join(zahlwort(p["guards"], i) for i in GEGNER if i in p["guards"]), material(p), str(p["points"] or "–")]
+        for n, p in zip(("Grab 1", "Grab 2", "Höhle"), b["lairs"])])
     start = {v["id"]: v["initial"] for v in load("game.json")["variables"]}
     out["vorrat"] = tabelle(["", "Gold", "Holz", "Stein", "Eisen"], [
         ["Zu Beginn", *[str(start[k]) for k in ("gold", "wood", "stone", "iron")]], ["Je Kiste", *[str(b["chest"].get(k, 0)) for k in ("gold", "wood", "stone", "iron")]]])

@@ -3,6 +3,7 @@
 #include "balance.hpp"
 #include "daycycle.hpp"
 #include "held.hpp"
+#include "lairs.hpp"
 #include "loot.hpp"
 #include "models.hpp"
 #include "skills.hpp"
@@ -42,6 +43,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::decoSystem());
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
+    module.systems.push_back(towerdefense::lairSystem());
     module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(towerdefense::wallSystem()); // ebenso
     module.systems.push_back(towerdefense::trapSystem()); // ebenso
@@ -60,6 +62,7 @@ int main(int argc, char** argv) {
         const auto skill = towerdefense::skillText(registry), trap = towerdefense::trapText(registry);
         lines.push_back(!skill.empty() ? skill : !trap.empty() ? trap : towerdefense::wallText(registry));
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
+        lines.back() += ", " + towerdefense::lairText(registry);
         lines.push_back(towerdefense::heroText(registry));
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
         if (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis

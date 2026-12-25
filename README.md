@@ -38,7 +38,7 @@ Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagn
 | Im Spiel | Fehlt noch |
 | --- | --- |
 | Adorf mit echten Kartendaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
-| Held als Spielfigur: läuft auf Klick, kämpft, plündert | Skills, Ausrüstung, Gegner am Tag, Dungeons |
+| Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen | Skills, Ausrüstung, Dungeons |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |

@@ -83,6 +83,14 @@ jobs:
             grep -q "Native HUD: Kisten voll: 0" hero.log
             if grep -q "found no way" hero.log; then exit 1; fi
           done
+          # Fundorte: Der Held besiegt die Wächter der Höhle auf jeder Karte und bekommt die Beute; zur Dämmerung sind Wächter weg.
+          for level in adorf osterburg elsterberg; do
+            run --level $level --pick look:lair-3:40,lair-3,until:Höhle:_+:5400 | tee cave.log
+            grep -q "Native HUD: .*Höhle: +110 Gold.*offen: 2" cave.log
+          done
+          run --pick look:lair-1:40,lair-1,until:Grab_1:_noch:4000,key:n,wait:5 | tee lairdusk.log
+          if grep -q "Never shown" lairdusk.log; then exit 1; fi
+          grep -q "removed 3, NPCs present 1" lairdusk.log
           run --pick go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
           sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json levels prefabs assets weak/ && mv weak.json weak/balance.json

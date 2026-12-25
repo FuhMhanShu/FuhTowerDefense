@@ -99,7 +99,7 @@ Konzepte: [Held](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | Schritt | Aufgabe | Anforderung | Abnahme |
 | --- | --- | --- | --- |
 | 5.1 ✅ | Held läuft per Klick, kämpft und plündert | TD-03, GE-06 | Er erreicht jede Kiste auf jeder Karte |
-| 5.2 | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | GE-04 | Weiter draußen lohnt sich, ist aber riskant |
+| 5.2 ✅ | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | GE-04 | Weiter draußen lohnt sich, ist aber riskant: Nach der Höhle bleiben dem Helden etwa 8 bis 10 von 40 Leben |
 | 5.3 | Gruft unter Adorf als erster Dungeon, dazu der Spielstand | GE-01 | Gold, Mauern und Uhr überstehen den Wechsel |
 | 5.4 | Stufen, Helden-Skillbaum, aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | GE-07 | Mit Skills kommt er messbar weiter |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
