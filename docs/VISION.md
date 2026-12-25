@@ -18,10 +18,10 @@
 | Baustein | Konzept | Stand |
 | --- | --- | --- |
 | Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
-| Held | [Held](concepts/held.md) | erster Schritt im Spiel |
-| Dungeons | [Dungeons](concepts/dungeons.md) | geplant |
+| Held | [Held](concepts/held.md) | im Spiel: Kampf, Stufen, Können, Ausrüstung |
+| Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |
 | Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
-| Epochen und Superwaffen | [Story](concepts/story.md) | geplant |
+| Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
 
 ## Das Kernversprechen
 
@@ -50,7 +50,7 @@ und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirkli
 
 ## Der Held
 
-Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
+Der Spieler hat eine eigene Figur, [Wilma](concepts/story.md#figuren): Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
 und zufällige Beute sorgen dafür, dass es über viele Stunden etwas zu erreichen gibt.
 
 ![Held mitten in einer Horde](images/vision/konzept-held-abenteuer.jpg)
@@ -76,11 +76,11 @@ Der Held wählt seinen Weg selbst. Viele feste Orte lassen sich verteidigen und 
 
 | Ort | Besonderheit | Level-Idee |
 | --- | --- | --- |
-| **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | Tutorial-Level: Mittelalter |
+| **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | [Marktstadt](concepts/landschaft.md): Mittelalter, spielbar |
 | **Weida** | Osterburg, Stammsitz der Vögte | [Burg-Level](concepts/osterburg.md): Mittelalter, spielbar |
 | **Reichenbach** | Oberes Vogtland, Talsperre in der Nähe | Staudamm-Level |
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
-| **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | Finale: Brückenverteidigung |
+| **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | [Am Milmesgrund](concepts/milmesgrund.md): Tutorial, spielbar. Finale: Altstadt und Brücke |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
 | **Syrau** | Drachenhöhle mit Tropfsteinen und Seen | [Dungeon](concepts/dungeons.md#drachenhöhle-syrau) mit Drachen |
 
@@ -102,14 +102,13 @@ Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
 ### 4. Zeitreise durch die Epochen
 
-Prolog in der Jetztzeit: Man entdeckt Spuren früherer Horden.
+Prolog in der Jetztzeit: In Plauen geht ein Riss auf, und **Wilma** gerät hinein.
 
-Die Hölle öffnet sich in großen Abständen: zuerst in der Antike, dann im Mittelalter, dann in
-der Zukunft. Später folgen Dämonen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
+Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Dämonen sind erst Vorboten für einen zweiten Teil. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
 
 ![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 
-Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit**.
+Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit** mit zwei Enden.
 
 **Superwaffen:** Jede Epoche hat eine, auf die man durch Looten hinarbeitet
 ([Story](concepts/story.md#superwaffen)).
@@ -127,9 +126,9 @@ Türme mit drei Ausbauzweigen: [Türme & Skills](handbuch/tuerme.md).
 
 ### 6. Ressourcen & Loot
 
-Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern ([Handbuch](handbuch/README.md)).
+Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern, bewachte Gräber, eine Gruft, Ausrüstung mit zufälligen Werten ([Handbuch](handbuch/README.md)).
 
-Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, bewachte Kisten, Dungeons und Ausrüstung für den Helden.
+Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, weitere Dungeons und Einzelstücke.
 
 ### 7. Physik & Umgebung als Waffe
 

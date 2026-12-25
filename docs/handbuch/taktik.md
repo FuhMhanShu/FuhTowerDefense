@@ -10,7 +10,7 @@
 
 ## Vier Wege zum Sieg
 
-Der automatische Test spielt jede Taktik auf jeder Karte über drei Nächte. So viele der 20 Leben bleiben übrig:
+Der automatische Test spielt jede Taktik auf drei Karten über drei Nächte. So viele der 20 Leben bleiben übrig:
 
 | Taktik | Adorf | Osterburg | Elsterberg |
 | --- | --- | --- | --- |

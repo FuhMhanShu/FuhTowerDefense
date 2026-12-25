@@ -1,6 +1,6 @@
 # Offenes Vogtland
 
-> Status: **Vision**, noch nicht im Spiel. Heute sind drei Karten einzeln startbar.
+> Status: **Vision**, noch nicht im Spiel. Heute führt das Tutorial nach Adorf, zwei weitere Karten sind einzeln startbar.
 
 Das ganze Vogtland ist ein großer Sandkasten, den der [Held](held.md) frei erkundet. An vielen festen Orten wird verteidigt, und
 am Ende der Reise steht **Plauen**.
@@ -22,6 +22,7 @@ am Ende der Reise steht **Plauen**.
 
 | Ort | Als Level | Stand |
 | --- | --- | --- |
+| Am Milmesgrund, Plauen | Straße von heute, [Tutorial](milmesgrund.md) | spielbar |
 | Adorf | Marktstadt | spielbar |
 | Osterburg in Weida | Burg | spielbar |
 | Burgruine Elsterberg | Ruine | spielbar |
@@ -39,7 +40,7 @@ Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vor
 | 2 | **Umland:** Rund um jeden Ort liegt mehr Gelände zum Erkunden, mit Gräbern, Höhlen und Höfen |
 | 3 | **Zusammenhängende Welt:** Gelände wird beim Laufen nachgeladen, Orte und Dungeons liegen darin |
 
-Stufe 1 braucht den Spielstand aus M5. Jede Stufe ist für sich spielbar.
+Den Spielstand für Stufe 1 gibt es. Jede Stufe ist für sich spielbar.
 
 ## Technik
 
@@ -53,4 +54,4 @@ Stufe 1 braucht den Spielstand aus M5. Jede Stufe ist für sich spielbar.
 
 - **Maßstab:** Orte bleiben 1 : 1 ([ADR-005](../adr/005-kartenmassstab.md)). Die Strecken dazwischen müssen kürzer sein als in echt, sonst dauert
   jede Reise Stunden.
-- **Epochen:** Vorschlag: In jeder [Epoche](epochen.md) dieselbe Karte mit anderem Aussehen, das Finale in Plauen spielt in der Jetztzeit.
+- **Epochen:** Entschieden: Mittelalter, Bronzezeit, Zukunft, dann die Gegenwart ([Story](story.md#ablauf)). Vorschlag: In jeder [Epoche](epochen.md) dieselbe Karte mit anderem Aussehen, das Finale in Plauen spielt in der Jetztzeit.

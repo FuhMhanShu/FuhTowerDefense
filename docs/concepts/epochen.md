@@ -1,15 +1,15 @@
 # Epochen / Zeitreise
 
-> Status: Das Mittelalter ist **im Spiel**, die anderen Epochen sind geplant.
+> Status: Prolog und Mittelalter sind **im Spiel**, die anderen Epochen sind geplant.
 
 Reihenfolge nach der [Story](story.md):
 
 | Akt | Epoche | `era` | Besonderheiten |
 | --- | --- | --- | --- |
-| Prolog | Jetztzeit | `modern` | Entdeckung alter Spuren |
-| I | Antike | `antique` | Erste Horden, Streitwagen |
-| II | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
+| Prolog | Jetztzeit | `modern` | [Am Milmesgrund](milmesgrund.md), spielbar |
+| I | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
+| II | Bronzezeit | fehlt in der Engine (`antique` zeigt Säulentempel) | Siedlung, Stollen, erster Riss, Streitwagen |
 | III | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
-| Finale | Jetztzeit | `modern` | Der Riss öffnet sich erneut |
+| Finale | Jetztzeit | `modern` | Milmesgrund, Altstadt, Elstertalbrücke, zwei Enden |
 
 Gleicher Ort, andere Zeit: Architektur, Props und Türme wechseln.

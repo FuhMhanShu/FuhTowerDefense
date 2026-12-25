@@ -2,11 +2,11 @@
 
 ![Adorf am Vormittag](../images/adorf.jpg)
 
-Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der Ort gerettet.
+Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der Ort gerettet.
 
 | Kapitel | Inhalt |
 | --- | --- |
-| [Held](held.md) | deine Figur: laufen, plündern, kämpfen |
+| [Held](held.md) | deine Figur: laufen, plündern, kämpfen, Stufen und Ausrüstung |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |

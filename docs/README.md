@@ -16,14 +16,14 @@
 
 | Thema | Seite |
 | --- | --- |
+| Handlung und Figuren | [Story](concepts/story.md), [Epochen](concepts/epochen.md) |
 | Zahlen ändern | [balance.json](concepts/balance.md) |
 | Spielmechanik | [Gegner](concepts/gegner.md), [Türme und Skills](concepts/tuerme-skills.md), [Mauern](concepts/aufbau.md), [Fallen](concepts/physik-fallen.md), [Tag, Nacht, Wetter und Wellen](concepts/tag-nacht.md) |
 | Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md) |
 | Karten | [Am Milmesgrund (Tutorial)](concepts/milmesgrund.md), [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md) |
 | Klänge und Musik | [Klänge und Musik](concepts/audio.md) |
-| Held und Dungeons (M5) | [Held](concepts/held.md), [Dungeons](concepts/dungeons.md) |
+| Heldin und Dungeons (M5) | [Held](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Langfristig | [Offenes Vogtland](concepts/offene-welt.md) |
-| Geplant | [Story](concepts/story.md), [Epochen](concepts/epochen.md) |
 
 ## Projekt
 

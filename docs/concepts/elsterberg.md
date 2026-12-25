@@ -2,8 +2,8 @@
 
 ![Startansicht am Tag und in der Nacht](../images/elsterberg.jpg)
 
-Starten: `build/fuh_tower_defense . --level elsterberg`. In der Kampagne kommt es noch nicht vor, siehe Vorschlag in der
-[Story](story.md#burgruine-elsterberg).
+Starten: `build/fuh_tower_defense . --level elsterberg`. In der [Story](story.md#burgruine-elsterberg) ist es
+Kapitel 2c von Akt I, im Spiel noch nicht damit verbunden.
 
 ## Ablauf
 

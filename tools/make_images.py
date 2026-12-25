@@ -33,7 +33,7 @@ HELD = "hero-idle"
 HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
 SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens",
-         "villager", "villager-woman", "stag-walk", "deer", "dog-walk"]
+         "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil"]
 
 
 def spot(name):
@@ -105,7 +105,7 @@ def studio(folder):
     level["logic"]["rules"] = outcome("", "")
     (folder / "levels/adorf.json").write_text(json.dumps(level))
     project = json.loads((folder / "project.json").read_text(encoding="utf-8"))
-    project["levels"] = [l for l in project["levels"] if "adorf" in json.dumps(l)]
+    project["startLevel"], project["levels"] = "levels/adorf.json", []
     gone = [a for a in project["assets"] if not (folder / a["path"]).exists()]
     project["assets"] = [a for a in project["assets"] if a not in gone] + [
         {"id": "studio-map", "path": "assets/geo/studio.png"}, {"id": "studio-features", "path": "assets/geo/studio_features.json"}]

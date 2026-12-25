@@ -15,7 +15,10 @@
 - Uhr und Wetterplan (`tests/sky_test.cpp`)
 - Tabellen im Handbuch passen zu `balance.json`, Verweise und Bilder der Doku sind vorhanden (`tests/check_docs.py`)
 
-Pi 5 und andere Plattformen werden noch nicht getestet.
+- Benchmark: zwei Grafikstufen nacheinander mit Bericht
+- Gruft, Spielstand, Stufen, Fähigkeiten und Ausrüstung
+
+Das Spiel selbst prüft die CI nur unter Linux x64. Die Engine baut und testet sie zusätzlich unter Linux ARM64, Windows und macOS.
 
 ## Zielplattformen
 
@@ -23,15 +26,18 @@ Pi 5 und andere Plattformen werden noch nicht getestet.
 | --- | --- | --- | --- | --- |
 | Raspberry Pi 5 | L | GL/GLES 3.1 | Ziel, ungetestet | siehe unten |
 | Linux x64 | M/H | GL 3.3+ | CI-Smoke | CI |
-| Linux ARM64, macOS, Windows | L–H | GL 3.1+ | geplant | – |
+| macOS | M | GL 3.3+ | von Hand gestartet (MacBook Pro 2018, 25.12.2026): läuft, nachts ruckelte es. Danach verbessert, neue Messung fehlt | siehe unten |
+| Windows, Linux ARM64 | L–H | GL 3.1+ | Spiel ungetestet | – |
 | Browser (WebGL 2) | L/M | WASM | geplant (Engine W2) | – |
 
-## Manuell (Pi 5)
+## Manuell (Pi 5, Mac, PC)
 
 ```sh
-FUHGL_BACKEND=surfaceless build/fuh_tower_defense . --benchmark-stages all --size 1280x720 \
-  --pick tower-slot-1,tower-slot-1,key:n,wait:600 --report pi5.json
+build/fuh_tower_defense . --level adorf --benchmark-stages all --size 1280x720 \
+  --pick tower-slot-1,tower-slot-1,key:n,wait:600 --report messung.json
 ```
+
+Auf dem Pi ohne Bildschirm `FUHGL_BACKEND=surfaceless` davorsetzen.
 
 Das misst Adorf bei Nacht mit anrückender Horde in sechs Grafikstufen und nennt am Ende die höchste flüssige. Auf dem Pi 5 laufen wegen OpenGL 3.1
 nur `minimal` und `standard`. Bedeutung der Stufen und des Berichts:

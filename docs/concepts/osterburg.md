@@ -3,7 +3,7 @@
 ![Startansicht am Tag und in der Nacht, aus dem Spiel](../images/osterburg.jpg)
 
 Starten: `build/fuh_tower_defense . --level osterburg`. Im Editor steht das Level in der Levelliste.
-In der Kampagne kommt es noch nicht vor, der Platz dafür steht als Vorschlag in der [Story](story.md#osterburg-in-weida).
+In der [Story](story.md#osterburg-in-weida) ist es Kapitel 2b von Akt I, im Spiel noch nicht damit verbunden.
 
 ## Ablauf
 

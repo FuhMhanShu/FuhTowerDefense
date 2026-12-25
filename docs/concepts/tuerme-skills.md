@@ -14,5 +14,5 @@
 
 | Turm | Epoche | Effekt |
 | --- | --- | --- |
-| Streitwagen | Antike | Beweglich |
+| Streitwagen | Bronzezeit | Beweglich |
 | Laser | Zukunft | Durchschlagend |

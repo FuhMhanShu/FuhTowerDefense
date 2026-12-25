@@ -2,6 +2,9 @@
 
 > Status: **in Arbeit** (M5). Die Tabelle [Schritte](#schritte) zeigt, was schon im Spiel ist.
 
+> Die Spielfigur heißt laut [Story](story.md#figuren) **Wilma**. Im Spiel ist noch der alte Held zu sehen; Figur, Stimme und Texte folgen in
+> Schritt 5.4d der [Roadmap](../roadmap.md). Bis dahin heißt sie hier und im Handbuch „der Held“, so wie auf dem Bildschirm.
+
 Der Held ist die Figur des Spielers. Er befehligt die Verteidigung, zieht am Tag los und bringt die Beute heim. Langfristig
 erkundet er das [ganze Vogtland](offene-welt.md).
 

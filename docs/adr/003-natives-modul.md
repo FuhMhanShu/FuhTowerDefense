@@ -18,4 +18,4 @@ Nur JSON-Regeln: reicht nicht für Spawnen, Pfade und Kampf.
 ## Konsequenzen
 
 - Der Standard-Player lehnt das Projekt dann ab; CI muss den eigenen Host bauen.
-- Speichern und Export fehlen bis zu späteren TD-01-Stufen.
+- Speichern geht seit dem 25.12.2026 (GE-01), der Export fehlt noch (GE-09).

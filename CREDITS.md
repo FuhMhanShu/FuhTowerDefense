@@ -1,6 +1,6 @@
 # Lizenzen und Quellen
 
-Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 24.12.2026.
+Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 25.12.2026.
 
 ## Was die Spiel-Lizenz abdeckt
 
@@ -39,7 +39,7 @@ Das Luftbild selbst liegt nicht im Repo. Hausnummern und Namen fehlen; Wände, F
 `assets/geo/osterburg.png`, `osterburg.json` und `assets/geo/osterburg_features.json` (Level Osterburg, Weida) sowie `assets/geo/elsterberg.png`, `elsterberg.json` und
 `assets/geo/elsterberg_features.json` (Burgruine Elsterberg) sind eigene Arbeit aus `tools/make_osterburg.py` und `tools/make_elsterberg.py`: frei nachgebaut, ohne Karten- oder Vermessungsdaten. Dafür gilt die Spiel-Lizenz.
 
-## Vorgesehene Daten (noch nicht im Repo)
+## Vorgesehene Daten für Adorf (noch nicht im Repo)
 
 `tools/fetch_adorf_geo.py` lädt sie (und die OSM-Rohdaten) nach `geo-raw/`; der Ordner wird nicht eingecheckt.
 

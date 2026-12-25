@@ -18,9 +18,9 @@ Regeln, Gegner und Preise sind überall gleich, nur das Tutorial hat eine eigene
 
 ## Wichtig fürs Spiel
 
-| Basis | Kiste | Bauplatz |
-| --- | --- | --- |
-| ![Basis](../images/handbuch/basis.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
+| Basis in Adorf | Basis im Tutorial | Kiste | Bauplatz |
+| --- | --- | --- | --- |
+| ![Basis](../images/handbuch/basis.jpg) | ![Wohnmobil](../images/handbuch/wohnmobil.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
 
 - **Basis:** Hier darf niemand ankommen. Im Tutorial ist es das Wohnmobil, in Adorf eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
 - **Kisten:** drei je Karte, jeden Morgen wieder voll. Ein Klick schickt den [Helden](held.md) hin, nur am Tag.
