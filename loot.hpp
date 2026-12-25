@@ -16,7 +16,7 @@
 
 namespace towerdefense {
 
-/// Der Plünderer trägt mehr heim.
+/// Der Zweig „Beute“ bringt mehr heim.
 inline int withLoot(int amount, float more) { return int(std::lround(float(amount) * more)); }
 inline Materials withLoot(const Materials& all, float more) { return {withLoot(all.wood, more), withLoot(all.stone, more), withLoot(all.iron, more)}; }
 

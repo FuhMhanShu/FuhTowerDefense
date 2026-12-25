@@ -67,7 +67,13 @@ int main() {
     ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 3000);
     ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 3000);
     ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 5000);
-    for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 3500);
+    for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 32000); // Wilma darf mehr: Es gibt sie nur einmal
+    for (const float end : {-1.f, 1.f}) { // Schläuche (Haar, Ärmel, Riemen) zeigen nach außen, egal wie herum die Linie läuft
+        towerdefense::wilma::Weaver w;
+        w.tube(12, 4, [&](float t) { return fuhgl::math::Vec3{0, end * t, 0}; }, [](float) { return std::pair{.1f, .1f}; }, towerdefense::wilma::one({1, 1, 1}), towerdefense::wilma::rigid(0));
+        const auto& v = w.model.mesh.vertices;
+        for (std::size_t i = 0; i < v.size(); i += 11) ok &= v[i] * v[i + 3] + v[i + 2] * v[i + 5] >= -1e-4f;
+    }
     // Kleider des Zombies und die drei Gegner aus undead.hpp: Gang, Sterben und Angriff, leicht und unterscheidbar.
     {
         const auto figures = towerdefense::undead::models();

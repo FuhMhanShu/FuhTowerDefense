@@ -2,9 +2,9 @@
 
 > Status: **in Arbeit** (M5). Im Spiel ist die [Gruft unter Adorf](../handbuch/orte.md#gruft-unter-adorf).
 
-Unter dem Vogtland liegen Höhlen, Grüfte und Stollen. Der [Held](held.md) findet ihre Eingänge am Tag auf der Karte und geht hinein.
+Unter dem Vogtland liegen Höhlen, Grüfte und Stollen. [Wilma](held.md) findet ihre Eingänge am Tag auf der Karte und geht hinein.
 
-- **Die Uhr läuft oben weiter.** Tiefer gibt es bessere Beute, aber zur Dämmerung sollte er zurück sein.
+- **Die Uhr läuft oben weiter.** Tiefer gibt es bessere Beute, aber zur Dämmerung sollte sie zurück sein.
 - **Am Ende** wartet ein Boss mit einem Einzelstück: Ausrüstung oder ein Teil der [Superwaffe](story.md#superwaffen).
 
 | Dungeon | Art | Besonderheit |
@@ -26,20 +26,20 @@ Weitere echte und erfundene Orte können folgen.
 2. Platzierungen setzen: `kamera`, `treppe`, `ankunft` und `lair-1` bis `lair-3`.
 3. Wächter und Beute stehen in [`balance.json`](balance.md) unter `crypt`.
 
-`crypt.hpp` führt den Helden hinein und hinaus. `state.hpp` sammelt vorher den Zustand aller Systeme, `kept.hpp` gibt ihn im nächsten Level
+`crypt.hpp` führt Wilma hinein und hinaus. `state.hpp` sammelt vorher den Zustand aller Systeme, `kept.hpp` gibt ihn im nächsten Level
 zurück. Derselbe Zustand steht im Spielstand (F5, F9). Gespeichert wird nur am Tag: Dann ist keine Welle unterwegs, und ein geladener
 Spielstand führt zur selben Nacht.
 
 ## Drachenhöhle Syrau
 
-![Der Held kämpft in der Drachenhöhle gegen einen Drachen](../images/vision/konzept-drachenhoehle.jpg)
+![Wilma kämpft in der Drachenhöhle gegen einen Drachen](../images/vision/konzept-drachenhoehle.jpg)
 
 *Konzeptgrafik, keine Spielszene.*
 
 Die Tropfsteinhöhle liegt bei Plauen. Sie wurde am 14. März 1928 bei Arbeiten im Steinbruch entdeckt, ist rund 550 m lang, etwa 15 m tief und hat
 mehrere verbundene Höhlenseen. Der Name geht auf eine Sage zurück: Ein Drache soll in Syrau sein Unwesen getrieben haben.
 
-**Im Spiel** kennt sie im Mittelalter noch niemand, der Held entdeckt sie zuerst. Grundriss, Eingang und Drache sind erfunden und werden so
+**Im Spiel** kennt sie im Mittelalter noch niemand, Wilma entdeckt sie zuerst. Grundriss, Eingang und Drache sind erfunden und werden so
 gekennzeichnet.
 
 Quellen: [Freizeitmonster](https://freizeitmonster.de/aktivitaeten/orte/drachenhoehle-syrau-186781),

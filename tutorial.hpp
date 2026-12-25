@@ -33,13 +33,13 @@ struct Tutorial {
 struct TutorialText { const char *picture, *title, *text, *target; };
 inline const TutorialText& tutorialText(int step) {
     static const std::array<TutorialText, Tutorial::Count> texts{{
-        {"hero", "Zurück vom Mittelaltermarkt", "Klicke auf die Straße, dann läuft dein Held dorthin. Kamera: W A S D schieben, Mausrad zoomen.", "zeiger-1"},
-        {"chest", "Die Marktkiste", "Neben dem Wohnmobil steht noch die Kiste vom Markt. Klicke sie an, dein Held holt Gold und Holz heraus.", "zeiger-2"},
+        {"hero", "Zurück vom Mittelaltermarkt", "Klicke auf die Straße, dann läuft Wilma dorthin. Kamera: W A S D schieben, Mausrad zoomen.", "zeiger-1"},
+        {"chest", "Die Marktkiste", "Neben dem Wohnmobil steht noch die Kiste vom Markt. Klicke sie an, Wilma holt Gold und Holz heraus.", "zeiger-2"},
         {"archer", "Ein Riss in der Luft!", "Unten in der Straße leuchtet es giftgrün, und etwas stöhnt. Klicke auf den Bauplatz und baue die Armbrust.", "zeiger-3"},
         {"palisade", "Straße sperren", "Klicke auf die Absperrung und baue einen Zaun. Untote schlagen ihn ein oder suchen einen Umweg, beides kostet sie Zeit.", "zeiger-4"},
         {"moon", "Bereit?", "Hier hast du alle Zeit der Welt. Starte die Nacht mit N oder dem Knopf oben rechts.", ""},
-        {"sword", "Sie kommen!", "Dein Turm schießt von allein. Schalte mit H auf den Held um und klicke einen Untoten an, dann hilft er mit.", ""},
-        {"star", "Straße gerettet!", "Der Riss steht noch offen, dahinter liegt ein Vogtland aus alter Zeit. Klicke auf den Riss und schicke deinen Helden hindurch.", "zeiger-5"},
+        {"sword", "Sie kommen!", "Dein Turm schießt von allein. Schalte mit H auf Wilma um und klicke einen Untoten an, dann hilft sie mit.", ""},
+        {"star", "Straße gerettet!", "Der Riss steht noch offen, dahinter liegt ein Vogtland aus alter Zeit. Klicke auf den Riss und schicke Wilma hindurch.", "zeiger-5"},
     }};
     return texts[std::size_t(std::clamp(step, 0, int(Tutorial::Count) - 1))];
 }

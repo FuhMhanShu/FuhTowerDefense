@@ -6,20 +6,20 @@ Hier beginnt das Spiel. Einzeln starten: `build/fuh_tower_defense . --level milm
 
 ## Ablauf
 
-Plauen, heute. Der Held kommt vom Mittelaltermarkt zurück, das Wohnmobil steht noch auf der Straße. Dann reißt am Ende der Straße die
+Plauen, heute. Wilma kommt vom Mittelaltermarkt zurück, das Wohnmobil steht noch auf der Straße. Dann reißt am Ende der Straße die
 Luft auf. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Ziel.
 
 | Schritt | Aufgabe | Erledigt, wenn |
 | --- | --- | --- |
-| 1 | auf die Straße klicken | der Held 5 m gelaufen ist |
+| 1 | auf die Straße klicken | Wilma 5 m gelaufen ist |
 | 2 | Marktkiste öffnen | eine Kiste leer ist |
 | 3 | Armbrust bauen, der Riss geht auf | ein Turm steht |
 | 4 | Zaun bauen | ein Abschnitt steht |
 | 5 | Nacht starten | die Dämmerung beginnt; bis dahin wartet die Uhr |
 | 6 | sechs Untote abwehren | der Morgen kommt |
-| 7 | den Helden in den Riss schicken | Reise nach Adorf |
+| 7 | Wilma in den Riss schicken | Reise nach Adorf |
 
-- **Danach frisch:** Gold, Leben, Tag und Bauten beginnen in Adorf neu, nur die Erfahrung des Helden kommt mit.
+- **Danach frisch:** Gold, Leben, Tag und Bauten beginnen in Adorf neu, nur die Erfahrung von Wilma kommt mit.
 - **Überspringen:** Knopf oben rechts.
 - **Code:** `tutorial.hpp`. Die Schritte ergeben sich aus dem Spielstand, darum stimmen sie auch nach dem Laden. Die Gegner stehen in
   `balance.json` unter `tutorialNight`.

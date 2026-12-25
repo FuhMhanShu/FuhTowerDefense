@@ -13,7 +13,7 @@ namespace towerdefense {
 
 constexpr int heroSkillLevels = 3, heroTopLevel = 10, bagSize = 5;
 enum HeroBranch { FighterSkill, ScoutSkill, LooterSkill, heroBranches };
-constexpr std::array<const char*, heroBranches> heroBranchNames{"Kämpfer", "Kundschafter", "Plünderer"};
+constexpr std::array<const char*, heroBranches> heroBranchNames{"Kampf", "Erkundung", "Beute"};
 
 enum GearSlot { WeaponGear, ArmourGear, BagGear, gearSlots };
 enum GearStat { DamageStat, HealthStat, ArmourStat, SpeedStat, LootStat, gearStats }; ///< Leben in Punkten, alles andere als Anteil

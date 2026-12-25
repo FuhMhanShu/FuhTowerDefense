@@ -15,6 +15,8 @@ kommen als GLB-Datei. Bilder aller Modelle zeigt das [Handbuch](../handbuch/READ
   leuchtend). Die Engine legt im Bild „high“ Parallax und Normal Map darüber. Neue Modelle nehmen diese Farben.
 - **Einfache Körper zuerst:** `kit.hpp` baut Kästen, Stangen und Kugeln. `sculpt` (CSG) nur für Figuren, Laub, Vieh und Breschen.
 - **Figuren:** `lighten()` vereinfacht einmal in der Ruhepose und behält die Gelenke. Hüte und Waffen sind starre Kit-Teile am Gelenk.
+- **Wilma** ist die Ausnahme: Es gibt sie nur einmal, sie ist oft nah im Bild, und in der Ferne zeichnet die Engine die leichten Stufen. `wilma.hpp` webt
+  Kleidung, Haar und Schmuck als eigene Flächen (`Weaver`); Gesicht, Riemen und Runen werden feiner vereinfacht als der Rest.
 - **Mauerwerk** mit eigenen Koordinaten (Turm, Burg, Mauer) hat die Steintextur der Engine (`Masonry`).
 - **Detailstufen** wählt die Engine nach Abstand.
 
@@ -29,6 +31,7 @@ kommen als GLB-Datei. Bilder aller Modelle zeigt das [Handbuch](../handbuch/READ
 | Hausgruppe am Milmesgrund | 26 bis 7.259, ein Modell je Feld |
 | Kriecher, Seuchenträger | 3.100, 2.544 |
 | König | 4.708 |
+| Wilma | etwa 30.000 |
 
 `tests/models_test.cpp` hält die Obergrenzen fest.
 

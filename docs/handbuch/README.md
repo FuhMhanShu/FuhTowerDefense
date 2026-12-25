@@ -6,7 +6,7 @@ Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story
 
 | Kapitel | Inhalt |
 | --- | --- |
-| [Held](held.md) | deine Figur: laufen, plündern, kämpfen, Stufen und Ausrüstung |
+| [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, Stufen und Ausrüstung |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
@@ -39,14 +39,14 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 
 ## Zwei Betriebsarten
 
-![Oben: Bauen mit gewähltem Bauplatz. Unten: Held](../images/anzeige.jpg)
+![Oben: Bauen mit gewähltem Bauplatz. Unten: Wilma](../images/anzeige.jpg)
 
 | Betriebsart | Klicks in der Landschaft | Karten unten |
 | --- | --- | --- |
 | **Bauen** (B) | Bauplätze, Mauern, Tore, Gräben und Fallen wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
-| **Held** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), Zur Basis, Halt, Kamera folgt |
+| **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), Zur Basis, Halt, Kamera folgt |
 
-Umgeschaltet wird mit den Reitern unten links. Ein Klick auf eine Kiste, ein Grab oder die Gruft wechselt von selbst zum Helden.
+Umgeschaltet wird mit den Reitern unten links. Ein Klick auf eine Kiste, ein Grab oder die Gruft wechselt von selbst zu Wilma.
 
 **Bauen:** Platz anklicken, dann auf eine Karte. Sie baut sofort, rote Zahlen heißen: Das reicht noch nicht. Ein zweiter Klick auf den
 Platz baut auch, nämlich die zuletzt gewählte Turmart.
@@ -57,19 +57,19 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 
 | Taste | Wirkung |
 | --- | --- |
-| **Linksklick** | wählen, bauen, Falle auslösen, [Held](held.md) schicken |
+| **Linksklick** | wählen, bauen, Falle auslösen, [Wilma](held.md) schicken |
 | **B** | Betriebsart Bauen, nochmal: Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
-| **H** | Betriebsart Held |
+| **H** | Betriebsart Wilma |
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
-| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Beim Helden öffnet **K** sein Können |
-| **I** | [Ausrüstung](held.md#ausrüstung) des Helden |
+| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihr Können |
+| **I** | [Ausrüstung](held.md#ausrüstung) von Wilma |
 | **F**, **G** | [Rundumschlag, Kriegsruf](held.md#fähigkeiten) |
 | **N** | Nacht starten |
 | **V** | Wetter durchschalten (nur zum Ansehen) |
 | **W A S D**, **Q E** | Kamera verschieben, drehen |
 | **Mausrad**, **C** | Zoom, Übersicht von oben |
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera drehen und neigen |
-| **Tab** | Kamera folgt dem Helden, nochmal: frei |
+| **Tab** | Kamera folgt Wilma, nochmal: frei |
 | **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
@@ -79,11 +79,11 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | --- | --- |
 | Oben links | Gold, Holz, Stein, Eisen. Je mehr da ist, desto größer der Haufen |
 | Oben Mitte | Tag oder Nacht, Uhrzeit, Wetter. Der Balken zeigt am Tag die Zeit bis zur Dämmerung, nachts, wie viel von der Horde geschafft ist |
-| Oben rechts | Herz: Leben. Dazu beim Bauen Skillpunkte, Türme und Bauabschnitte, beim Helden volle Kisten und offene Gräber |
+| Oben rechts | Herz: Leben. Dazu beim Bauen Skillpunkte, Türme und Bauabschnitte, bei Wilma volle Kisten und offene Gräber |
 | Violetter Kristall | Mana, nachts, sobald ein Magie-Turm steht |
 | Rotes Schild | Angriff auf eine Mauer, beworfener Turm, Leben des Königs, Wächter am Grab |
-| Unten links | was gewählt ist, oder der Held mit seinem Leben |
+| Unten links | was gewählt ist, oder Wilma mit ihrem Leben |
 | Sprechblasen | Beute und Meldungen, verschwinden nach einigen Sekunden |
-| Zahlen über Figuren | Schaden: gelb bei Gegnern, rot beim Helden, an Türmen und Mauern |
+| Zahlen über Figuren | Schaden: gelb bei Gegnern, rot bei Wilma, an Türmen und Mauern |
 
-![Der Held kämpft, über den Getroffenen steht der Schaden](../images/schadenszahlen.jpg)
+![Wilma kämpft, über den Getroffenen steht der Schaden](../images/schadenszahlen.jpg)

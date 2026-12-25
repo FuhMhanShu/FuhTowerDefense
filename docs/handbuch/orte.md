@@ -23,7 +23,7 @@ Regeln, Gegner und Preise sind überall gleich, nur das Tutorial hat eine eigene
 | ![Basis](../images/handbuch/basis.jpg) | ![Wohnmobil](../images/handbuch/wohnmobil.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
 
 - **Basis:** Hier darf niemand ankommen. Im Tutorial ist es das Wohnmobil, in Adorf eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
-- **Kisten:** drei je Karte, jeden Morgen wieder voll. Ein Klick schickt den [Helden](held.md) hin, nur am Tag.
+- **Kisten:** drei je Karte, jeden Morgen wieder voll. Ein Klick schickt [Wilma](held.md) hin, nur am Tag.
 
 <!-- zahlen:vorrat -->
 |  | Gold | Holz | Stein | Eisen |
@@ -57,8 +57,8 @@ desto besser die Beute:
 | Osterburg | südwestlich unter dem Berg | südöstlich vor der Burg | weit im Südwesten an der Straße |
 | Elsterberg | südöstlich unter der Burg | südwestlich im Tal | im Osten |
 
-- **Wecken:** Kommt der [Held](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihm nach und er entkommt, kehren sie um.
-- **Beute:** Sie gehört ihm, sobald alle Wächter liegen und er in der Nähe steht. Der goldene Schatz verschwindet dann.
+- **Wecken:** Kommt [Wilma](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihr nach und sie entkommt, kehren sie um.
+- **Beute:** Sie gehört Wilma, sobald alle Wächter liegen und sie in der Nähe steht. Der goldene Schatz verschwindet dann.
 - **Dämmerung:** Die Wächter kriechen zurück. Am nächsten Morgen sind alle Fundorte wieder voll und bewacht.
 
 ![Wächter am Grab und Ritter vor der Höhle](../images/graeber.jpg)
@@ -69,7 +69,7 @@ desto besser die Beute:
 | --- | --- | --- |
 | ![Eingang](../images/handbuch/gruft-eingang.jpg) | ![Sarkophag](../images/handbuch/sarkophag.jpg) | ![Gruftherr](../images/handbuch/gruftherr.jpg) |
 
-Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Der Held geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
+Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Wilma geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
 
 <!-- zahlen:gruft -->
 | Fundort | Wächter | Beute | Skillpunkte |
@@ -79,11 +79,11 @@ Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Der Held geht hin 
 | Altar | Gruftherr (28 Leben), 1 Kriecher | 150 Gold, 30 Stein, 15 Eisen | 2 |
 <!-- /zahlen -->
 
-- **Die Uhr läuft weiter.** Oben steht, wie viele Sekunden bis zur Dämmerung bleiben. Dann ruft die Glocke ihn hinaus.
+- **Die Uhr läuft weiter.** Oben steht, wie viele Sekunden bis zur Dämmerung bleiben. Dann ruft die Glocke sie hinaus.
 - **Alles bleibt:** Türme, Mauern, Fallen und Vorräte warten oben unverändert.
 - **Jeden Tag neu** sind die beiden Sarkophage. Den **Gruftherrn** gibt es nur einmal. Er bewacht den Klöppel der geweihten Glocke, der
   später für die [Superwaffe](../concepts/story.md#superwaffen) gebraucht wird.
-- **Fällt der Held,** wird er hinausgetragen und steht am nächsten Morgen wieder an der Basis.
+- **Fällt Wilma,** wird sie hinausgetragen und steht am nächsten Morgen wieder an der Basis.
 
 Die Gruft ist erfunden.
 

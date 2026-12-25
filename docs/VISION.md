@@ -7,9 +7,9 @@
 
 ## Die Idee in fünf Sätzen
 
-1. Am **Tag** zieht der **Held** los, schlägt Untote und sammelt Beute, im Stil von Diablo.
-2. In der **Nacht** verteidigt er einen Ort mit Türmen, Mauern und Fallen gegen die Horde.
-3. Beides stärkt sich gegenseitig: Beute verbessert die Verteidigung, gehaltene Orte bringen den Helden weiter.
+1. Am **Tag** zieht **Wilma** los, schlägt Untote und sammelt Beute, im Stil von Diablo.
+2. In der **Nacht** verteidigt sie einen Ort mit Türmen, Mauern und Fallen gegen die Horde.
+3. Beides stärkt sich gegenseitig: Beute verbessert die Verteidigung, gehaltene Orte bringen Wilma weiter.
 4. Schauplatz ist das **ganze Vogtland**, frei erkundbar, mit echten Orten und echten wie erfundenen **Dungeons**.
 5. Die Reise endet in **Plauen**.
 
@@ -18,7 +18,7 @@
 | Baustein | Konzept | Stand |
 | --- | --- | --- |
 | Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
-| Held | [Held](concepts/held.md) | im Spiel: Kampf, Stufen, Können, Ausrüstung |
+| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, Stufen, Können, Ausrüstung |
 | Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |
 | Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
 | Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
@@ -34,7 +34,7 @@ und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirkli
 
 | Phase | Was passiert |
 | --- | --- |
-| **Tag** | Mit dem [Helden](concepts/held.md) die Umgebung und [Dungeons](concepts/dungeons.md) erkunden, kämpfen und looten, dann bauen |
+| **Tag** | Mit [Wilma](concepts/held.md) die Umgebung und [Dungeons](concepts/dungeons.md) erkunden, kämpfen und looten, dann bauen |
 | **Dämmerung** | Warnung, Rückweg ins Dorf, letzte Vorbereitungen |
 | **Nacht** | Horden greifen an, Verteidigung mit Türmen und Fallen |
 
@@ -48,23 +48,23 @@ und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirkli
 
 *Konzeptbilder, keine Spielszenen.*
 
-## Der Held
+## Wilma, die Heldin
 
 Der Spieler hat eine eigene Figur, [Wilma](concepts/story.md#figuren): Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
 und zufällige Beute sorgen dafür, dass es über viele Stunden etwas zu erreichen gibt.
 
-![Held mitten in einer Horde](images/vision/konzept-held-abenteuer.jpg)
+![Wilma mitten in einer Horde](images/vision/konzept-held-abenteuer.jpg)
 ![Ausrüstung, Fund und Skillbaum](images/vision/konzept-held-ausruestung.jpg)
 
 ## Dungeons
 
 Unter dem Land liegen Höhlen, Grüfte und Stollen, allen voran die Drachenhöhle Syrau. Dort gibt es die beste Beute, aber oben läuft die Uhr weiter.
 
-![Der Held kämpft in der Drachenhöhle gegen einen Drachen](images/vision/konzept-drachenhoehle.jpg)
+![Wilma kämpft in der Drachenhöhle gegen einen Drachen](images/vision/konzept-drachenhoehle.jpg)
 
 ## Das ganze Vogtland
 
-Der Held wählt seinen Weg selbst. Viele feste Orte lassen sich verteidigen und werden zu Stützpunkten. Am Ende steht Plauen.
+Wilma wählt ihren Weg selbst. Viele feste Orte lassen sich verteidigen und werden zu Stützpunkten. Am Ende steht Plauen.
 
 ![Reisekarte des Vogtlands mit Orten, Dungeon und Ziel Plauen](images/vision/konzept-reisekarte.jpg)
 

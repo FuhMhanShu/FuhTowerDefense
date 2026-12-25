@@ -2,7 +2,7 @@
 
 > Status: **Vision**, noch nicht im Spiel. Heute führt das Tutorial nach Adorf, zwei weitere Karten sind einzeln startbar.
 
-Das ganze Vogtland ist ein großer Sandkasten, den der [Held](held.md) frei erkundet. An vielen festen Orten wird verteidigt, und
+Das ganze Vogtland ist ein großer Sandkasten, den [Wilma](held.md) frei erkundet. An vielen festen Orten wird verteidigt, und
 am Ende der Reise steht **Plauen**.
 
 ![Reisekarte des Vogtlands](../images/vision/konzept-reisekarte.jpg)
@@ -14,8 +14,8 @@ am Ende der Reise steht **Plauen**.
 - **Frei erkunden:** Der Spieler wählt selbst, wohin er zieht. Unterwegs warten Beute, Gräber, Höhlen und [Dungeons](dungeons.md).
 - **Feste Anlaufstellen:** Dörfer, Burgen, Mühlen und Brücken sind Orte für den Tower-Defense-Teil. So viele Orte wie möglich sind
   als Level spielbar.
-- **Tag und Nacht gelten überall:** Zur Dämmerung sollte der Held an einem Ort sein, den er verteidigen kann.
-- **Gehaltene Orte bleiben sein:** Sie dienen als Lager, Händler und Startpunkt für weitere Wege.
+- **Tag und Nacht gelten überall:** Zur Dämmerung sollte Wilma an einem Ort sein, den sie verteidigen kann.
+- **Gehaltene Orte bleiben ihre:** Sie dienen als Lager, Händler und Startpunkt für weitere Wege.
 - **Ziel Plauen:** Die größte Stadt mit Altstadt und Elstertalbrücke ist das Finale. Wer mehr Orte gehalten hat, kommt stärker an.
 
 ## Anlaufstellen
@@ -36,7 +36,7 @@ Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vor
 
 | Stufe | Inhalt |
 | --- | --- |
-| 1 | **Reisekarte:** Karte des Vogtlands mit Anlaufstellen, die nach und nach aufgehen. Held, Vorräte und Skills reisen mit |
+| 1 | **Reisekarte:** Karte des Vogtlands mit Anlaufstellen, die nach und nach aufgehen. Wilma, Vorräte und Skills reisen mit |
 | 2 | **Umland:** Rund um jeden Ort liegt mehr Gelände zum Erkunden, mit Gräbern, Höhlen und Höfen |
 | 3 | **Zusammenhängende Welt:** Gelände wird beim Laufen nachgeladen, Orte und Dungeons liegen darin |
 

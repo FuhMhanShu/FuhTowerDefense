@@ -1,31 +1,44 @@
-# Der Held
+# Wilma, die Heldin
 
 > Status: **in Arbeit** (M5). Die Tabelle [Schritte](#schritte) zeigt, was schon im Spiel ist.
 
-> Die Spielfigur heißt laut [Story](story.md#figuren) **Wilma**. Im Spiel ist noch der alte Held zu sehen; Figur, Stimme und Texte folgen in
-> Schritt 5.4d der [Roadmap](../roadmap.md). Bis dahin heißt sie hier und im Handbuch „der Held“, so wie auf dem Bildschirm.
+![Wilma von vorn, von hinten und aus der Nähe](../images/wilma.jpg)
 
-Der Held ist die Figur des Spielers. Er befehligt die Verteidigung, zieht am Tag los und bringt die Beute heim. Langfristig
-erkundet er das [ganze Vogtland](offene-welt.md).
+Wilma ist die Figur des Spielers ([Story](story.md#figuren)). Sie befehligt die Verteidigung, zieht am Tag los und bringt die Beute heim. Langfristig
+erkundet sie das [ganze Vogtland](offene-welt.md).
 
-**Leitidee:** Tower Defense trifft Action-Rollenspiel im Stil von Diablo. Am Tag kämpft sich der Held durch Horden und Dungeons und wird
+**Leitidee:** Tower Defense trifft Action-Rollenspiel im Stil von Diablo. Am Tag kämpft sie sich durch Horden und Dungeons und wird
 stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über viele Stunden etwas zu erreichen, nicht nur drei Nächte.
 
 ![Held mitten in einer Horde](../images/vision/konzept-held-abenteuer.jpg)
 
 *Konzeptgrafik, keine Spielszene.*
 
+## Aussehen
+
+Vorbild sind die **Walküren und Schildmaiden** der nordischen Sagen, etwa Brünhild. Wilma trägt das als Kostüm vom Mittelaltermarkt, und man sieht
+beide Welten:
+
+| Sage | Plauen 2026 |
+| --- | --- |
+| Reif mit Flügeln und blauem Stein | aus dem Kostümverleih, aus Blech |
+| Schwert mit leuchtenden Runen: W I L M A | Armbanduhr am linken Handgelenk |
+| roter Umhang mit Pelz und goldenem Flechtband | Bandmaß und Hammer am Gürtel |
+| Schulterplatte, Armschienen, zwei blaue Striche auf der Wange | Kragen und Rocksaum aus Plauener Spitze |
+
+Von oben erkennt man sie an Umhang, kupferrotem Haar und Flügeln.
+
 ## Tag
 
-- **Steuerung:** aus der Strategiekamera, in der Betriebsart „Held“ ([Anzeige](../handbuch/README.md#zwei-betriebsarten)). Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
+- **Steuerung:** aus der Strategiekamera, in der Betriebsart „Wilma“ ([Anzeige](../handbuch/README.md#zwei-betriebsarten)). Boden anklicken heißt laufen, Gegner anklicken heißt angreifen, Kiste anklicken heißt plündern.
 - **Gegner am Tag:** Kleine Gruppen bewachen Gräber und Höhlen. Wer näher kommt, weckt sie ([Handbuch](../handbuch/orte.md#gräber-und-höhle)).
 - **Je weiter draußen,** desto stärker die Gegner und desto besser die Beute: Höfe, Friedhof, Steinbruch, [Dungeons](dungeons.md).
-- **Rückweg:** Zur Dämmerung sollte er zurück sein.
-- **Fällt er,** verliert er die getragene Beute und steht am nächsten Morgen wieder an der Basis. Das Spiel geht weiter.
+- **Rückweg:** Zur Dämmerung sollte sie zurück sein.
+- **Fällt sie,** verliert sie die getragene Beute und steht am nächsten Morgen wieder an der Basis. Das Spiel geht weiter.
 
 ## Nacht
 
-Er befehligt wie bisher Türme, Tore und Fallen, kann selbst mitkämpfen und stärkt Türme in seiner Nähe leicht.
+Sie befehligt wie bisher Türme, Tore und Fallen, kann selbst mitkämpfen und stärkt Türme in ihrer Nähe leicht.
 
 ## Skills und Ausrüstung
 
@@ -34,9 +47,9 @@ trägt mehr heim.
 
 | Zweig | Wirkung |
 | --- | --- |
-| Kämpfer | mehr Schaden und Leben |
-| Kundschafter | schneller, erholt sich schneller |
-| Plünderer | bringt mehr heim |
+| Kampf | mehr Schaden und Leben |
+| Erkundung | schneller, erholt sich schneller |
+| Beute | bringt mehr heim |
 
 Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
@@ -50,7 +63,7 @@ Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 | --- | --- |
 | **Aktive Fähigkeiten** | Rundumschlag, Sprung, Schildstoß, Kriegsruf; auf Tasten mit Abklingzeit |
 | **Zufällige Beute** | Seltenheiten von gewöhnlich bis einzigartig, jedes Stück mit eigenen Werten |
-| **Stufen** | Erfahrung hebt die Stufe des Helden, jede Stufe gibt einen Skillpunkt |
+| **Stufen** | Erfahrung hebt ihre Stufe, jede Stufe gibt einen Skillpunkt |
 | **Gegnerhorden** | auch am Tag Gruppen mit Anführern, die besondere Eigenschaften und bessere Beute haben |
 | **Beide Seiten hängen zusammen** | Funde verbessern Türme und Mauern, gehaltene Orte bringen Händler, Schmied und Vorräte |
 | **Schwierigkeitsgrade** | gehaltene Orte lassen sich mit stärkeren Horden und besserer Beute erneut spielen |
@@ -59,11 +72,12 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 
 ## Technik
 
-- `held.hpp`: Befehle, Rundgang zu den Kisten, Erholung und Rückkehr am Morgen. `heromodel.hpp`: Modell und Bewegungen.
-- Laufen, Zuschlagen und Schaden kommen aus der Engine (`runtime::Hero`). Er nutzt dieselbe Wegsuche wie die Horde, kommt aber durchs eigene
+- `held.hpp`: Befehle, Rundgang zu den Kisten, Erholung und Rückkehr am Morgen. `wilma.hpp`: Figur, Stück für Stück als Netz gewebt.
+  `heromodel.hpp`: Bewegungen und Fähigkeiten im Bild.
+- Laufen, Zuschlagen und Schaden kommen aus der Engine (`runtime::Hero`). Sie nutzt dieselbe Wegsuche wie die Horde, kommt aber durchs eigene
   geschlossene Tor (`Obstacle::friendGap`).
 - `lairs.hpp`: Wächter wecken, Beute, Rückzug zur Dämmerung. Plätze sind `lair-1` bis `lair-3` (nah nach fern) und `lair-rock` für den Fels.
-  Dass Wächter ihm nachstellen und umkehren, macht die Engine (`SpawnRequest::hunt`).
+  Dass Wächter ihr nachstellen und umkehren, macht die Engine (`SpawnRequest::hunt`).
 - `gear.hpp`: Regeln für Stufen, Können und Funde, ohne Engine rechenbar. `growth.hpp`: Erfahrung, Fähigkeiten und Knöpfe im Spiel.
   Zufall kommt aus einer Saat im Spielstand: Neu laden ändert einen Fund nicht.
 - `crypt.hpp`: Eingang, Treppe und Rückruf zur Dämmerung.
