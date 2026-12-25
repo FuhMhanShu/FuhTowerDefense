@@ -16,7 +16,7 @@ Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
 | M4 ✅ | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
 | **M5** | Held, Looten, Dungeons, Superwaffe, Spielstand | XL | Engine M8, M9 |
 | M6 | **Demo:** Prolog + Mittelalter als exportiertes Spiel | L | Engine M10 |
-| M7 | Akt I: Antike | L | GL Epoche |
+| M7 | Akt II: Bronzezeit | L | GL Epoche |
 | M8 | Akt III: Zukunft | XL | GL neue Epoche |
 | M9 | Finale in der Jetztzeit, Dämonen | L | GL Dämonen |
 | M10 | Release 1.0 | L | Engine M10 |
@@ -104,7 +104,9 @@ Konzepte: [Held](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4 ✅ | Stufen, Helden-Skillbaum, aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | GE-07 | Mit Skills kommt er messbar weiter |
 | 5.4a ✅ | [Klänge und Musik](concepts/audio.md) (vorgezogen, 25.12.2026) | GE-14 | Jedes Ereignis im Spiel ist zu hören, Lautstärke im Menü |
 | 5.4c ✅ | [Tutorial „Am Milmesgrund“](concepts/milmesgrund.md): Straße in Plauen aus offenen Geodaten, sieben Schritte, Prolog (25.12.2026) | GE-15 | Wer das Spiel nicht kennt, baut, kämpft und reist ohne Handbuch |
-| 5.4b | Story überarbeiten: durchgehende Handlung vom Prolog bis Plauen, vor den weiteren Orten ([Story](concepts/story.md)) | GE-08 | Handlung, Figuren und Texte stehen fest |
+| 5.4b ✅ | Story überarbeitet: Handlung vom Prolog bis zu zwei Enden, Figuren, Ausblick auf Teil 2 ([Story](concepts/story.md)) | – | Handlung und Figuren stehen fest |
+| 5.4d | Aus dem Helden wird Wilma: Figur, Porträt, Stimme, Texte | – | Im Spiel und im Handbuch ist überall Wilma zu sehen, zu hören und zu lesen |
+| 5.4e | Prolog und Adorf erzählen: Sprechblasen, eine Bildtafel, überspringbar | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
 | 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Held, Vorräte und Skills reisen mit |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
@@ -113,15 +115,15 @@ Konzepte: [Held](concepts/held.md), [Dungeons](concepts/dungeons.md).
 
 ## M6 · Demo (Prolog + Mittelalter)
 
-- Prolog in der Jetztzeit: Schwarmbeben, Spuren finden, Zeitsprung
+- Prolog in der Jetztzeit und ganzer Akt I mit der Nacht der Glocke
 - Hauptmenü, Einstellungen, Zwischensequenzen als Bildtafeln (GE-08)
 - Export als fertiges Spiel für Windows und Linux (GE-09)
 
 **Abnahme:** Fremde Person installiert und spielt durch, ohne Hilfe. Erst danach weitere Epochen.
 
-## M7 · Antike (Akt I)
+## M7 · Bronzezeit (Akt II)
 
-Germanische Siedlung am selben Ort, eigene Gegner und Türme (eigene Modelle), Streitwagen, Donnerstein.
+Siedlung und Stollen über der Elster, eigene Gegner und Türme (eigene Modelle), Streitwagen, Donnerstein.
 Braucht GL-05. **Abnahme:** Neuer Akt entsteht ohne Änderung an der Spiellogik aus M1–M5.
 
 ## M8 · Zukunft (Akt III)
@@ -130,7 +132,7 @@ Laser, Drohnen, Riss-Kollapsor. Die Epoche `future` gibt es noch nicht (GL-06).
 
 ## M9 · Finale in der Jetztzeit
 
-Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, Dämonen (eigene Modelle), Boss mit Phasen (GL-07).
+Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, erste Dämonen (eigene Modelle), Aru als Boss mit Phasen (GL-07), zwei Enden und Ausblick auf Teil 2.
 
 ## M10 · Release 1.0
 

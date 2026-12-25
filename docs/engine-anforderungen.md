@@ -37,7 +37,7 @@ Der Player setzt Objekte nicht auf das Gelände: Die Höhe steht im Level (`tool
 | GL-02 | Besseres Licht, vor allem Dämmerung und Nacht | Erledigt: Abendsonne, Mond, Fensterlicht, Laternen und Fackeln, die sechs nächsten werfen Schatten | M2 |
 | GL-03 | Skelett-Animation aus glTF prüfen (eigene Modelle) | glTF-Lader mit Skinning vorhanden | M2 |
 | GL-04 | Skinning-Ersatz ohne SSBO (Pi 5) | GPU-Skinning braucht SSBO, sonst keine Verformung | M2 |
-| GL-05 | Antike: germanische Siedlung, passende Props | Antike-Props, Siedlung prüfen | M7 |
+| GL-05 | Bronzezeit: Siedlung, Stollen, passende Props | nur Antike-Props mit Säulen | M7 |
 | GL-06 | Epoche `future` | Fehlt | M8 |
 | GL-07 | Riss-Effekt | Riss-Effekt offen; Dämonenmodelle kommen aus dem Spiel | M9 |
 

@@ -50,7 +50,7 @@ und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirkli
 
 ## Der Held
 
-Der Spieler hat eine eigene Figur: Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
+Der Spieler hat eine eigene Figur, [Wilma](concepts/story.md#figuren): Sie befehligt alles, plündert am Tag und erledigt Untote, die ihre Gräber und Höhlen verlassen. Stufen, Fähigkeiten
 und zufällige Beute sorgen dafür, dass es über viele Stunden etwas zu erreichen gibt.
 
 ![Held mitten in einer Horde](images/vision/konzept-held-abenteuer.jpg)
@@ -102,14 +102,13 @@ Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
 ### 4. Zeitreise durch die Epochen
 
-Prolog in der Jetztzeit: Man entdeckt Spuren früherer Horden.
+Prolog in der Jetztzeit: In Plauen geht ein Riss auf, und **Wilma** gerät hinein.
 
-Die Hölle öffnet sich in großen Abständen: zuerst in der Antike, dann im Mittelalter, dann in
-der Zukunft. Später folgen Dämonen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
+Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Dämonen sind erst Vorboten für einen zweiten Teil. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
 
 ![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 
-Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit**.
+Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit** mit zwei Enden.
 
 **Superwaffen:** Jede Epoche hat eine, auf die man durch Looten hinarbeitet
 ([Story](concepts/story.md#superwaffen)).
