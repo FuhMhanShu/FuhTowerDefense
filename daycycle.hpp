@@ -1,6 +1,7 @@
 // M1.8: Tag -> Dämmerung -> Nacht. Die Nacht endet, wenn die Welle vorbei ist.
 #pragma once
 
+#include "enemies.hpp"
 #include "kept.hpp"
 #include "sky.hpp"
 
@@ -62,7 +63,7 @@ inline bool startsWith(const std::string& id, std::initializer_list<const char*>
     return std::any_of(parts.begin(), parts.end(), [&](const char* part) { return id.rfind(part, 0) == 0; });
 }
 inline bool isBuildPlace(const std::string& id) { return startsWith(id, {"tower-slot-", "wall-", "ditch-", "boulder-", "barrel-", "beam-"}); }
-inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe"}); }
+inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe", "riss"}); }
 
 inline WeatherKind currentWeather(const Clock& clock) {
     return clock.preview >= 0 ? WeatherKind(clock.preview) : plannedWeather(clock.day, clock.phase, clock.time);
@@ -116,6 +117,12 @@ inline fuhgame::project::NativeSystem daySystem() {
                 });
                 registry.each<runtime::PickTarget>([&](entity::Entity, runtime::PickTarget& target) { target.active = clock.build || !isBuildPlace(target.id); });
 
+                tutorialNights = onTutorial(registry);
+                if (tutorialNights) { // schönes Wetter; der Tag wartet, bis der Spieler so weit ist
+                    clock.preview = int(WeatherKind::Sunny);
+                    if (clock.phase == Phase::Day) clock.time = std::min(clock.time, daySeconds * .35);
+                    startNow = startNow && clock.day == 1; // eine Nacht genügt
+                }
                 if (clock.phase == Phase::Day && (startNow || clock.time >= daySeconds))
                     clock.phase = Phase::Dusk, clock.time = 0.0;
                 else if (clock.phase == Phase::Dusk && clock.time >= duskSeconds)

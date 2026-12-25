@@ -27,6 +27,14 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.88f, .68f, .20f}, "cloth"}, {{.18f, .40f, .72f}, "cloth"}, {{.30f, .17f, .10f}, "timber"}, {{.66f, .68f, .34f}, "skin"}, {{.56f, .62f, .52f}, "skin"}, {{1.f, .62f, .08f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, gem};
     if (is({"cow", "sheep"})) return {{{.96f, .93f, .84f}, "cloth"}, {{.40f, .22f, .12f}, "cloth"}, {{.20f, .15f, .12f}, "cloth"}};
     if (is({"chickens", "deer", "stag", "dog"})) return {};
+    if (is({"siedlung-"})) // Kleinteile an den Häusern; Putz und Ziegel sind eigene Texturen
+        return {{{.44f, .15f, .09f}, "masonry"}, {{.46f, .44f, .41f}, "rock"}, {{.66f, .45f, .27f}, "planks"}, {{.36f, .21f, .09f}, "planks"}, {{.36f, .62f, .16f}, "leaves"}, {{1.f, .78f, .15f}, "glow"},
+                {{.30f, .30f, .30f}, "plain"}, {{.40f, .40f, .40f}, "plain"}, {{.50f, .50f, .50f}, "plain"}, {{.20f, .21f, .24f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};
+    if (is({"riss", "zeiger"})) return {{{.50f, 1.f, .20f}, "glow"}, {{1.f, .78f, .15f}, "glow"}, {{.34f, .10f, .48f}, "glow"}};
+    if (is({"auto-", "wohnmobil", "pool", "trampolin", "tonnen", "briefkasten", "waescheleine", "strassenlaterne"})) // Lack und Kunststoff bleiben glatt
+        return {{{1.f, .78f, .15f}, "glow"}, {{.66f, .45f, .27f}, "planks"}, {{.62f, .52f, .10f}, "plain"}};
+    if (is({"hecke", "fichte", "laubbaum"}))
+        return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.13f, .27f, .13f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}};
     if (is({"hedge", "apple-tree", "blossom-tree"}))
         return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.96f, .78f, .84f}, "leaves"}, {{.98f, .94f, .92f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}, {{.45f, .42f, .38f}, "rock"}, {{.82f, .16f, .10f}, "plain"}};
     std::vector<fuhgame::project::ModelMaterial> result{

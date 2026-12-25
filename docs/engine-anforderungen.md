@@ -25,6 +25,7 @@ decken Spawnen, Kamera, Wege, Kampf, Bauen und Effekte ab; der genaue Stand steh
 | GE-12 | Comic-Look (Cel-Stufen, Konturen) in Spiel und Player | Erledigt für „high“ (`--style comic`); ohne OpenGL 3.3 kein Comic-Look | Probe in M1, M2 |
 | GE-13 | Eigene Quellenangaben des Spiels in den Credits des Startmenüs | Startmenü nennt nur Engine und Grafik; Spiel zeigt die Quelle als Meldung beim Levelstart | M2 |
 | GE-14 | Klänge und Musik eines Spiels als Projektdatei, abgespielt zum Geschehen, Lautstärke im Menü | Erledigt: `audio.json`, `runtime::PlaySound`, `runtime::Music`; der Ton war vorher auf jedem Rechner stumm | M5 |
+| GE-15 | Bausteine für das Tutorial: Anleitungsfeld, Neubeginn beim Reisen, Dachtexturen, einzelne Bäume, mitteleuropäisches Klima | Erledigt: `GameHud::guide`, `TravelRequest::fresh`, `surfaceMaterial`, `landscape.plants`, `landscape.climate` | M5 |
 
 Der Player setzt Objekte nicht auf das Gelände: Die Höhe steht im Level (`tools/level_kit.py` rechnet sie aus).
 

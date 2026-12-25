@@ -4,11 +4,14 @@
 
 | Karte | Start | Besonderheit |
 | --- | --- | --- |
-| **Adorf** | `build/fuh_tower_defense .` | Straßen und Häuser aus echten Kartendaten, enge Gassen, langer Markt |
+| **Am Milmesgrund (Plauen)** | `build/fuh_tower_defense .` | [Tutorial](../concepts/milmesgrund.md) in einer Straße von heute, eine kurze Nacht, dann geht es nach Adorf |
+| **Adorf** | `--level adorf` | Straßen und Häuser aus echten Kartendaten, enge Gassen, langer Markt |
 | **Osterburg (Weida)** | `--level osterburg` | Bergsporn mit Ringmauer. Die Horde kommt die Auffahrt herauf |
 | **Burgruine Elsterberg** | `--level elsterberg` | Der Weg knickt im Hof ab, Türme an der Ecke erreichen beide Höfe |
 
-Regeln, Gegner und Preise sind überall gleich.
+Regeln, Gegner und Preise sind überall gleich, nur das Tutorial hat eine eigene kleine Nacht.
+
+![Am Milmesgrund](../images/milmesgrund.jpg)
 
 ![Osterburg am Tag und bei Nacht](../images/osterburg.jpg)
 ![Burgruine Elsterberg am Tag und bei Nacht](../images/elsterberg.jpg)
@@ -19,7 +22,7 @@ Regeln, Gegner und Preise sind überall gleich.
 | --- | --- | --- |
 | ![Basis](../images/handbuch/basis.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
 
-- **Basis:** Hier darf niemand ankommen. In Adorf ist es eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
+- **Basis:** Hier darf niemand ankommen. Im Tutorial ist es das Wohnmobil, in Adorf eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
 - **Kisten:** drei je Karte, jeden Morgen wieder voll. Ein Klick schickt den [Helden](held.md) hin, nur am Tag.
 
 <!-- zahlen:vorrat -->

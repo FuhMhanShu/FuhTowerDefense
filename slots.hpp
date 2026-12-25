@@ -128,7 +128,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     registry.emplace<BuildSelection>(state, kept<BuildSelection>(registry, "towers"));
                     const auto standing = registry.get<BuildSelection>(state)->built;
                     for (const auto& [slot, tower] : standing) raiseTower(registry, slot, tower, {});
-                    registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"kamera", 90.f, 18.f, 0.f, 60.f});
+                    registry.emplace<runtime::StrategyView>(state, onTutorial(registry) ? runtime::StrategyView{"kamera", 62.f, 17.f, 0.f, 60.f} : runtime::StrategyView{"kamera", 90.f, 18.f, 0.f, 60.f});
                     for (int i = 1; i <= towerSlots; ++i) {
                         const std::string slot = "tower-slot-" + std::to_string(i);
                         const auto target = registry.create();

@@ -11,6 +11,7 @@ Ein neuer Build ist nicht nötig.
 | `towers` | je Turm und Stufe Kosten, Schaden, Abstand der Schüsse, Reichweite, Umkreis, Bremse; `health`: Leben je Stufe; `manaMax`, `manaPerSecond` und `mana` für die Magie |
 | `skills` | Preis je Stufe, Punkte je Nacht, Bonus je Zweig (0.2 = 20 %) |
 | `enemies` | Leben, verlorene Leben beim Durchbruch, Gold, Skillpunkte, Stärke gegen Mauern; Extras für Werfer, Seuchenträger und König |
+| `tutorialNight` | dasselbe für die eine Nacht im [Tutorial](milmesgrund.md) |
 | `nights` | die Gegner jeder Nacht in ihrer Reihenfolge |
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |

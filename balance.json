@@ -107,6 +107,7 @@
       "runner", "crawler", "thrower", "tank", "zombie", "knight", "runner", "king"
     ]
   ],
+  "tutorialNight": ["zombie", "zombie", "zombie", "zombie", "zombie", "runner"],
   "walls": {
     "acceptedDetour": 60,
     "fence": {"wood": 5, "stone": 0, "iron": 0, "health": 30},

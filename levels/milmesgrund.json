@@ -1,0 +1,8648 @@
+{
+  "formatVersion": 2,
+  "id": "milmesgrund",
+  "mode": "authored",
+  "authored": [
+    {
+      "id": "spawn",
+      "prefabAsset": "spawn_point",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          52.5,
+          22.9,
+          -2.4
+        ],
+        "rotation-degrees": [
+          0,
+          149.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zombie-spawn",
+      "prefabAsset": "spawn_point",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -53.0,
+          23.42,
+          100.2
+        ],
+        "rotation-degrees": [
+          0,
+          134.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "riss",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -54.4,
+          23.41,
+          101.6
+        ],
+        "rotation-degrees": [
+          0,
+          134.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -37.3,
+          23.37,
+          84.8
+        ],
+        "rotation-degrees": [
+          0,
+          134.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20.8,
+          23.31,
+          70.2
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -4.8,
+          23.2,
+          56.7
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "waypoint-4",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          10.5,
+          23.11,
+          43.8
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "base",
+      "prefabAsset": "base",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          55.6,
+          22.87,
+          -7.6
+        ],
+        "rotation-degrees": [
+          0,
+          239.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "held",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          48.4,
+          22.88,
+          2.1
+        ],
+        "rotation-degrees": [
+          0,
+          149.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ziel",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          41.9,
+          23.02,
+          15.9
+        ],
+        "rotation-degrees": [
+          0,
+          138.3,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "kamera",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          31.1,
+          23.06,
+          26.4
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest-1",
+      "prefabAsset": "loot_chest",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          55.4,
+          23.15,
+          1.7
+        ],
+        "rotation-degrees": [
+          0,
+          239.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest-2",
+      "prefabAsset": "loot_chest",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          30.1,
+          22.47,
+          16.1
+        ],
+        "rotation-degrees": [
+          0,
+          228.3,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest-3",
+      "prefabAsset": "loot_chest",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          4.7,
+          24.23,
+          58.6
+        ],
+        "rotation-degrees": [
+          0,
+          220.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-1",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          15.7,
+          22.3,
+          29.8
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tower-slot-2",
+      "prefabAsset": "tower_slot",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          13.7,
+          24.18,
+          50.7
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-1",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          1.3,
+          23.82,
+          60.7
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-2",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -3.3,
+          23.2,
+          55.4
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wall-4",
+      "prefabAsset": "wall_section",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -7.8,
+          22.83,
+          50.0
+        ],
+        "rotation-degrees": [
+          0,
+          130.1,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zeiger-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          41.9,
+          23.62,
+          15.9
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zeiger-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          55.4,
+          24.95,
+          1.7
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zeiger-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          15.7,
+          23.7,
+          29.8
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zeiger-4",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -3.3,
+          25.6,
+          55.4
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zeiger-5",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -54.4,
+          31.61,
+          101.6
+        ],
+        "rotation-degrees": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "geo",
+    "heightmapAsset": "milmesgrund-heightmap",
+    "featuresAsset": "milmesgrund-features",
+    "seed": 1902,
+    "grid": 401,
+    "worldSize": 600,
+    "landscape": {
+      "era": "modern",
+      "climate": "temperate",
+      "trees": 5200,
+      "bushes": 3800,
+      "treeSpacing": 4,
+      "treeSize": 1.5,
+      "variants": 3,
+      "grass": 170000,
+      "clearRadius": 5,
+      "wind": 3.5,
+      "windDirection": 70,
+      "life": true,
+      "mood": 1,
+      "colour": 1.12,
+      "scenery": [
+        {
+          "model": "pflaster-1",
+          "x": -78.0,
+          "z": 122.0,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-2",
+          "x": -97.9,
+          "z": 146.6,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-3",
+          "x": -27.0,
+          "z": 69.6,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-4",
+          "x": -52.3,
+          "z": 100.6,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-5",
+          "x": -72.3,
+          "z": 127.3,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-6",
+          "x": 1.8,
+          "z": 50.5,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-7",
+          "x": -20.3,
+          "z": 76.0,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-8",
+          "x": 69.8,
+          "z": -36.1,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-9",
+          "x": 51.6,
+          "z": 1.9,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-10",
+          "x": 36.3,
+          "z": 34.9,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-11",
+          "x": 106.2,
+          "z": -93.3,
+          "turn": 0
+        },
+        {
+          "model": "pflaster-12",
+          "x": 88.2,
+          "z": -63.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-1",
+          "x": -144.9,
+          "z": 141.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-2",
+          "x": -152.5,
+          "z": 174.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-3",
+          "x": -102.9,
+          "z": 79.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-3-dach",
+          "x": -102.9,
+          "z": 79.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-4",
+          "x": -111.6,
+          "z": 138.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-4-dach",
+          "x": -111.6,
+          "z": 138.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-5",
+          "x": -117.5,
+          "z": 168.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-6",
+          "x": -112.2,
+          "z": 207.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-6-dach",
+          "x": -112.2,
+          "z": 207.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-7",
+          "x": -50.1,
+          "z": 34.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-7-dach",
+          "x": -50.1,
+          "z": 34.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-8",
+          "x": -60.2,
+          "z": 78.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-8-dach",
+          "x": -60.2,
+          "z": 78.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-9",
+          "x": -76.3,
+          "z": 114.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-9-dach",
+          "x": -76.3,
+          "z": 114.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-10",
+          "x": -75.7,
+          "z": 167.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-10-dach",
+          "x": -75.7,
+          "z": 167.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-11",
+          "x": -88.0,
+          "z": 218.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-12",
+          "x": -13.5,
+          "z": -3.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-13",
+          "x": -13.0,
+          "z": 34.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-13-dach",
+          "x": -13.0,
+          "z": 34.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-14",
+          "x": -22.2,
+          "z": 72.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-14-dach",
+          "x": -22.2,
+          "z": 72.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-15",
+          "x": -28.7,
+          "z": 113.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-15-dach",
+          "x": -28.7,
+          "z": 113.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-16",
+          "x": -42.1,
+          "z": 165.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-17",
+          "x": 34.3,
+          "z": -76.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-17-dach",
+          "x": 34.3,
+          "z": -76.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-18",
+          "x": 32.3,
+          "z": -16.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-18-dach",
+          "x": 32.3,
+          "z": -16.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-19",
+          "x": 22.3,
+          "z": 20.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-19-dach",
+          "x": 22.3,
+          "z": 20.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-20",
+          "x": 25.2,
+          "z": 61.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-20-dach",
+          "x": 25.2,
+          "z": 61.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-21",
+          "x": 18.1,
+          "z": 103.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-22",
+          "x": 79.8,
+          "z": -109.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-22-dach",
+          "x": 79.8,
+          "z": -109.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-23",
+          "x": 79.5,
+          "z": -79.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-23-dach",
+          "x": 79.5,
+          "z": -79.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-24",
+          "x": 75.7,
+          "z": -30.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-24-dach",
+          "x": 75.7,
+          "z": -30.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-25",
+          "x": 68.9,
+          "z": 22.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-25-dach",
+          "x": 68.9,
+          "z": 22.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-26",
+          "x": 59.7,
+          "z": 75.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-27",
+          "x": 126.5,
+          "z": -154.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-27-dach",
+          "x": 126.5,
+          "z": -154.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-28",
+          "x": 116.2,
+          "z": -125.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-28-dach",
+          "x": 116.2,
+          "z": -125.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-29",
+          "x": 117.4,
+          "z": -74.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-29-dach",
+          "x": 117.4,
+          "z": -74.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-30",
+          "x": 106.8,
+          "z": -25.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-31",
+          "x": 152.3,
+          "z": -123.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-32",
+          "x": 153.7,
+          "z": -88.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-33",
+          "x": -276.1,
+          "z": -216.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-34",
+          "x": -272.8,
+          "z": -110.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-35",
+          "x": -275.3,
+          "z": -49.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-35-dach",
+          "x": -275.3,
+          "z": -49.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-36",
+          "x": -282.7,
+          "z": 257.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-37",
+          "x": -291.7,
+          "z": 284.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-38",
+          "x": -217.2,
+          "z": -280.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-38-dach",
+          "x": -217.2,
+          "z": -280.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-39",
+          "x": -205.5,
+          "z": -215.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-40",
+          "x": -212.5,
+          "z": -133.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-40-dach",
+          "x": -212.5,
+          "z": -133.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-41",
+          "x": -201.0,
+          "z": 159.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-42",
+          "x": -223.5,
+          "z": 232.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-42-dach",
+          "x": -223.5,
+          "z": 232.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-43",
+          "x": -201.9,
+          "z": 283.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-43-dach",
+          "x": -201.9,
+          "z": 283.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-44",
+          "x": -133.1,
+          "z": -286.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-44-dach",
+          "x": -133.1,
+          "z": -286.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-45",
+          "x": -131.5,
+          "z": -241.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-45-dach",
+          "x": -131.5,
+          "z": -241.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-46",
+          "x": -112.4,
+          "z": -163.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-47",
+          "x": -172.4,
+          "z": 131.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-48",
+          "x": -143.7,
+          "z": 249.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-49",
+          "x": -110.3,
+          "z": 283.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-49-dach",
+          "x": -110.3,
+          "z": 283.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-50",
+          "x": -64.2,
+          "z": -284.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-51",
+          "x": -66.9,
+          "z": -239.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-52",
+          "x": -66.4,
+          "z": -175.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-53",
+          "x": -9.5,
+          "z": -78.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-54",
+          "x": -3.5,
+          "z": 154.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-55",
+          "x": -51.4,
+          "z": 248.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-55-dach",
+          "x": -51.4,
+          "z": 248.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-56",
+          "x": 78.5,
+          "z": -192.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-57",
+          "x": 57.6,
+          "z": -143.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-58",
+          "x": 1.0,
+          "z": -88.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-59",
+          "x": 57.4,
+          "z": 137.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-59-dach",
+          "x": 57.4,
+          "z": 137.8,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-60",
+          "x": 47.9,
+          "z": 232.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-60-dach",
+          "x": 47.9,
+          "z": 232.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-61",
+          "x": 165.1,
+          "z": -282.7,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-62",
+          "x": 134.5,
+          "z": -215.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-62-dach",
+          "x": 134.5,
+          "z": -215.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-63",
+          "x": 142.5,
+          "z": -168.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-63-dach",
+          "x": 142.5,
+          "z": -168.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-64",
+          "x": 160.6,
+          "z": -27.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-64-dach",
+          "x": 160.6,
+          "z": -27.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-65",
+          "x": 113.3,
+          "z": 150.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-65-dach",
+          "x": 113.3,
+          "z": 150.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-66",
+          "x": 131.4,
+          "z": 225.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-66-dach",
+          "x": 131.4,
+          "z": 225.5,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-67",
+          "x": 137.6,
+          "z": 278.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-67-dach",
+          "x": 137.6,
+          "z": 278.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-68",
+          "x": 225.8,
+          "z": -281.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-68-dach",
+          "x": 225.8,
+          "z": -281.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-69",
+          "x": 227.0,
+          "z": -234.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-69-dach",
+          "x": 227.0,
+          "z": -234.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-70",
+          "x": 225.5,
+          "z": -132.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-70-dach",
+          "x": 225.5,
+          "z": -132.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-71",
+          "x": 221.2,
+          "z": -45.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-71-dach",
+          "x": 221.2,
+          "z": -45.2,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-72",
+          "x": 246.8,
+          "z": 31.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-72-dach",
+          "x": 246.8,
+          "z": 31.4,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-73",
+          "x": 233.7,
+          "z": 127.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-73-dach",
+          "x": 233.7,
+          "z": 127.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-74",
+          "x": 226.4,
+          "z": 223.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-74-dach",
+          "x": 226.4,
+          "z": 223.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-75",
+          "x": 232.4,
+          "z": 285.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-75-dach",
+          "x": 232.4,
+          "z": 285.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-76",
+          "x": 284.9,
+          "z": -226.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-76-dach",
+          "x": 284.9,
+          "z": -226.0,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-77",
+          "x": 277.9,
+          "z": -140.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-77-dach",
+          "x": 277.9,
+          "z": -140.1,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-78",
+          "x": 276.1,
+          "z": 82.6,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-79",
+          "x": 280.1,
+          "z": 140.9,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-80",
+          "x": 283.0,
+          "z": 252.3,
+          "turn": 0
+        },
+        {
+          "model": "siedlung-80-dach",
+          "x": 283.0,
+          "z": 252.3,
+          "turn": 0
+        },
+        {
+          "model": "blossom-tree",
+          "x": 69.5,
+          "z": -38.5,
+          "turn": 321.8,
+          "size": 1.13
+        },
+        {
+          "model": "apple-tree",
+          "x": -80.5,
+          "z": 125.5,
+          "turn": 184.0,
+          "size": 1.06
+        },
+        {
+          "model": "blossom-tree",
+          "x": 52.5,
+          "z": -10.5,
+          "turn": 118.3,
+          "size": 0.75
+        },
+        {
+          "model": "apple-tree",
+          "x": 64.5,
+          "z": -30.5,
+          "turn": 336.4,
+          "size": 0.87
+        },
+        {
+          "model": "fichte",
+          "x": -98.5,
+          "z": 154.5,
+          "turn": 78.1,
+          "size": 0.35
+        },
+        {
+          "model": "blossom-tree",
+          "x": 38.5,
+          "z": 11.5,
+          "turn": 174.3,
+          "size": 0.95
+        },
+        {
+          "model": "apple-tree",
+          "x": 45.5,
+          "z": 0.5,
+          "turn": 331.2,
+          "size": 0.91
+        },
+        {
+          "model": "blossom-tree",
+          "x": 102.5,
+          "z": -95.5,
+          "turn": 201.7,
+          "size": 0.93
+        },
+        {
+          "model": "fichte",
+          "x": -83.5,
+          "z": 141.5,
+          "turn": 98.7,
+          "size": 0.35
+        },
+        {
+          "model": "blossom-tree",
+          "x": -107.5,
+          "z": 149.5,
+          "turn": 59.5,
+          "size": 0.75
+        },
+        {
+          "model": "blossom-tree",
+          "x": 91.5,
+          "z": -78.5,
+          "turn": 285.7,
+          "size": 0.89
+        },
+        {
+          "model": "apple-tree",
+          "x": 93.5,
+          "z": -82.5,
+          "turn": 13.6,
+          "size": 1.02
+        },
+        {
+          "model": "blossom-tree",
+          "x": -122.5,
+          "z": 165.5,
+          "turn": 71.3,
+          "size": 1.0
+        },
+        {
+          "model": "blossom-tree",
+          "x": -100.5,
+          "z": 160.5,
+          "turn": 204.3,
+          "size": 0.78
+        },
+        {
+          "model": "blossom-tree",
+          "x": 103.5,
+          "z": -102.5,
+          "turn": 259.9,
+          "size": 1.01
+        },
+        {
+          "model": "fichte",
+          "x": -20.5,
+          "z": 80.5,
+          "turn": 115.8,
+          "size": 0.79
+        },
+        {
+          "model": "blossom-tree",
+          "x": -115.5,
+          "z": 153.5,
+          "turn": 197.6,
+          "size": 0.98
+        },
+        {
+          "model": "fichte",
+          "x": 99.5,
+          "z": -59.5,
+          "turn": 314.2,
+          "size": 0.35
+        },
+        {
+          "model": "blossom-tree",
+          "x": 114.5,
+          "z": -119.5,
+          "turn": 47.8,
+          "size": 0.8
+        },
+        {
+          "model": "blossom-tree",
+          "x": 125.5,
+          "z": -116.5,
+          "turn": 84.9,
+          "size": 0.83
+        },
+        {
+          "model": "apple-tree",
+          "x": 128.5,
+          "z": -114.5,
+          "turn": 334.7,
+          "size": 1.06
+        },
+        {
+          "model": "blossom-tree",
+          "x": -66.5,
+          "z": 145.5,
+          "turn": 47.6,
+          "size": 0.78
+        },
+        {
+          "model": "apple-tree",
+          "x": 131.5,
+          "z": -94.5,
+          "turn": 220.9,
+          "size": 0.83
+        },
+        {
+          "model": "blossom-tree",
+          "x": 65.5,
+          "z": -63.5,
+          "turn": 232.8,
+          "size": 0.85
+        },
+        {
+          "model": "fichte",
+          "x": -130.5,
+          "z": 148.5,
+          "turn": 311.5,
+          "size": 0.36
+        },
+        {
+          "model": "fichte",
+          "x": 47.5,
+          "z": -37.5,
+          "turn": 337.1,
+          "size": 0.35
+        },
+        {
+          "model": "fichte",
+          "x": -133.5,
+          "z": 149.5,
+          "turn": 318.5,
+          "size": 0.54
+        },
+        {
+          "model": "fichte",
+          "x": 47.5,
+          "z": -40.5,
+          "turn": 178.8,
+          "size": 0.5
+        },
+        {
+          "model": "apple-tree",
+          "x": -50.5,
+          "z": 134.5,
+          "turn": 68.0,
+          "size": 0.79
+        },
+        {
+          "model": "apple-tree",
+          "x": -126.5,
+          "z": 187.5,
+          "turn": 83.6,
+          "size": 0.92
+        },
+        {
+          "model": "fichte",
+          "x": 13.5,
+          "z": 8.5,
+          "turn": 66.3,
+          "size": 0.43
+        },
+        {
+          "model": "apple-tree",
+          "x": 59.5,
+          "z": -63.5,
+          "turn": 170.1,
+          "size": 0.82
+        },
+        {
+          "model": "fichte",
+          "x": 73.5,
+          "z": -87.5,
+          "turn": 264.6,
+          "size": 0.51
+        },
+        {
+          "model": "blossom-tree",
+          "x": 35.5,
+          "z": -24.5,
+          "turn": 78.4,
+          "size": 0.96
+        },
+        {
+          "model": "blossom-tree",
+          "x": -27.5,
+          "z": 41.5,
+          "turn": 62.5,
+          "size": 0.77
+        },
+        {
+          "model": "blossom-tree",
+          "x": 79.5,
+          "z": -98.5,
+          "turn": 166.6,
+          "size": 0.8
+        },
+        {
+          "model": "apple-tree",
+          "x": -106.5,
+          "z": 119.5,
+          "turn": 0.0,
+          "size": 1.13
+        },
+        {
+          "model": "blossom-tree",
+          "x": 76.5,
+          "z": -94.5,
+          "turn": 172.1,
+          "size": 0.88
+        },
+        {
+          "model": "blossom-tree",
+          "x": -140.5,
+          "z": 152.5,
+          "turn": 56.3,
+          "size": 0.77
+        },
+        {
+          "model": "fichte",
+          "x": -124.5,
+          "z": 134.5,
+          "turn": 116.3,
+          "size": 0.35
+        },
+        {
+          "model": "fichte",
+          "x": -138.5,
+          "z": 148.5,
+          "turn": 211.8,
+          "size": 0.48
+        },
+        {
+          "model": "fichte",
+          "x": -59.5,
+          "z": 150.5,
+          "turn": 4.2,
+          "size": 0.38
+        },
+        {
+          "model": "blossom-tree",
+          "x": -106.5,
+          "z": 116.5,
+          "turn": 301.9,
+          "size": 0.97
+        },
+        {
+          "model": "fichte",
+          "x": -135.5,
+          "z": 144.5,
+          "turn": 323.1,
+          "size": 0.52
+        },
+        {
+          "model": "apple-tree",
+          "x": -35.5,
+          "z": 44.5,
+          "turn": 81.8,
+          "size": 0.93
+        },
+        {
+          "model": "apple-tree",
+          "x": -77.5,
+          "z": 82.5,
+          "turn": 91.1,
+          "size": 1.05
+        },
+        {
+          "model": "blossom-tree",
+          "x": 121.5,
+          "z": -58.5,
+          "turn": 118.2,
+          "size": 0.93
+        },
+        {
+          "model": "apple-tree",
+          "x": 56.5,
+          "z": -69.5,
+          "turn": 312.3,
+          "size": 1.09
+        },
+        {
+          "model": "apple-tree",
+          "x": -136.5,
+          "z": 141.5,
+          "turn": 177.1,
+          "size": 0.78
+        },
+        {
+          "model": "blossom-tree",
+          "x": -39.5,
+          "z": 132.5,
+          "turn": 289.1,
+          "size": 1.1
+        },
+        {
+          "model": "apple-tree",
+          "x": -146.5,
+          "z": 155.5,
+          "turn": 271.2,
+          "size": 0.95
+        },
+        {
+          "model": "blossom-tree",
+          "x": -145.5,
+          "z": 152.5,
+          "turn": 98.9,
+          "size": 1.12
+        },
+        {
+          "model": "fichte",
+          "x": -133.5,
+          "z": 192.5,
+          "turn": 107.2,
+          "size": 0.35
+        },
+        {
+          "model": "fichte",
+          "x": -64.5,
+          "z": 65.5,
+          "turn": 132.1,
+          "size": 0.62
+        },
+        {
+          "model": "blossom-tree",
+          "x": 65.5,
+          "z": 37.5,
+          "turn": 295.9,
+          "size": 0.74
+        },
+        {
+          "model": "blossom-tree",
+          "x": -40.5,
+          "z": 136.5,
+          "turn": 192.3,
+          "size": 0.79
+        },
+        {
+          "model": "apple-tree",
+          "x": -36.5,
+          "z": 132.5,
+          "turn": 300.7,
+          "size": 0.84
+        },
+        {
+          "model": "apple-tree",
+          "x": -93.5,
+          "z": 94.5,
+          "turn": 152.1,
+          "size": 0.87
+        },
+        {
+          "model": "apple-tree",
+          "x": -82.5,
+          "z": 80.5,
+          "turn": 115.8,
+          "size": 0.86
+        },
+        {
+          "model": "fichte",
+          "x": -67.5,
+          "z": 65.5,
+          "turn": 120.3,
+          "size": 0.39
+        },
+        {
+          "model": "apple-tree",
+          "x": -109.5,
+          "z": 110.5,
+          "turn": 31.2,
+          "size": 0.88
+        },
+        {
+          "model": "blossom-tree",
+          "x": 70.5,
+          "z": -100.5,
+          "turn": 318.9,
+          "size": 0.78
+        },
+        {
+          "model": "apple-tree",
+          "x": -127.5,
+          "z": 198.5,
+          "turn": 52.3,
+          "size": 1.1
+        },
+        {
+          "model": "blossom-tree",
+          "x": -137.5,
+          "z": 193.5,
+          "turn": 161.2,
+          "size": 0.79
+        },
+        {
+          "model": "fichte",
+          "x": -29.5,
+          "z": 127.5,
+          "turn": 169.2
+        },
+        {
+          "model": "blossom-tree",
+          "x": 126.5,
+          "z": -55.5,
+          "turn": 92.0,
+          "size": 0.82
+        },
+        {
+          "model": "blossom-tree",
+          "x": 8.5,
+          "z": -2.5,
+          "turn": 204.2,
+          "size": 1.13
+        },
+        {
+          "model": "apple-tree",
+          "x": -152.5,
+          "z": 167.5,
+          "turn": 202.0,
+          "size": 1.13
+        },
+        {
+          "model": "blossom-tree",
+          "x": -108.5,
+          "z": 201.5,
+          "turn": 305.8,
+          "size": 0.87
+        },
+        {
+          "model": "blossom-tree",
+          "x": 27.5,
+          "z": -33.5,
+          "turn": 58.3,
+          "size": 0.74
+        },
+        {
+          "model": "apple-tree",
+          "x": -136.5,
+          "z": 196.5,
+          "turn": 6.3,
+          "size": 0.82
+        },
+        {
+          "model": "apple-tree",
+          "x": 67.5,
+          "z": -101.5,
+          "turn": 278.9,
+          "size": 0.8
+        },
+        {
+          "model": "blossom-tree",
+          "x": -81.5,
+          "z": 74.5,
+          "turn": 115.9,
+          "size": 1.02
+        },
+        {
+          "model": "blossom-tree",
+          "x": 106.5,
+          "z": -17.5,
+          "turn": 267.3,
+          "size": 1.02
+        },
+        {
+          "model": "blossom-tree",
+          "x": -29.5,
+          "z": 132.5,
+          "turn": 132.7,
+          "size": 0.8
+        },
+        {
+          "model": "fichte",
+          "x": -109.5,
+          "z": 104.5,
+          "turn": 127.3,
+          "size": 0.35
+        },
+        {
+          "model": "blossom-tree",
+          "x": -90.5,
+          "z": 195.5,
+          "turn": 97.9,
+          "size": 0.8
+        },
+        {
+          "model": "apple-tree",
+          "x": 49.5,
+          "z": -74.5,
+          "turn": 205.8,
+          "size": 0.91
+        },
+        {
+          "model": "blossom-tree",
+          "x": 35.5,
+          "z": -52.5,
+          "turn": 218.6,
+          "size": 0.84
+        },
+        {
+          "model": "apple-tree",
+          "x": -33.5,
+          "z": 139.5,
+          "turn": 65.5,
+          "size": 0.8
+        },
+        {
+          "model": "blossom-tree",
+          "x": -60.5,
+          "z": 50.5,
+          "turn": 134.8,
+          "size": 0.94
+        },
+        {
+          "model": "blossom-tree",
+          "x": 107.5,
+          "z": -14.5,
+          "turn": 83.8,
+          "size": 0.75
+        },
+        {
+          "model": "blossom-tree",
+          "x": -139.5,
+          "z": 198.5,
+          "turn": 40.8,
+          "size": 0.89
+        },
+        {
+          "model": "fichte",
+          "x": -70.5,
+          "z": 178.5,
+          "turn": 27.0,
+          "size": 0.39
+        },
+        {
+          "model": "blossom-tree",
+          "x": 109.5,
+          "z": -17.5,
+          "turn": 106.2,
+          "size": 1.03
+        },
+        {
+          "model": "apple-tree",
+          "x": -136.5,
+          "z": 127.5,
+          "turn": 181.4,
+          "size": 1.09
+        },
+        {
+          "model": "apple-tree",
+          "x": -133.5,
+          "z": 203.5,
+          "turn": 309.9,
+          "size": 0.93
+        },
+        {
+          "model": "blossom-tree",
+          "x": 35.5,
+          "z": -56.5,
+          "turn": 106.7,
+          "size": 0.76
+        },
+        {
+          "model": "apple-tree",
+          "x": 23.5,
+          "z": 88.5,
+          "turn": 57.5,
+          "size": 0.82
+        },
+        {
+          "model": "fichte",
+          "x": 46.5,
+          "z": 70.5,
+          "turn": 211.6,
+          "size": 0.37
+        },
+        {
+          "model": "fichte",
+          "x": -142.5,
+          "z": 201.5,
+          "turn": 145.6,
+          "size": 0.35
+        },
+        {
+          "model": "fichte",
+          "x": 51.5,
+          "z": 68.5,
+          "turn": 214.1,
+          "size": 0.59
+        },
+        {
+          "model": "apple-tree",
+          "x": -153.5,
+          "z": 139.5,
+          "turn": 182.9,
+          "size": 0.84
+        },
+        {
+          "model": "fichte",
+          "x": 100.5,
+          "z": 7.5,
+          "turn": 80.5,
+          "size": 0.36
+        },
+        {
+          "model": "apple-tree",
+          "x": -138.5,
+          "z": 205.5,
+          "turn": 354.7,
+          "size": 0.91
+        },
+        {
+          "model": "blossom-tree",
+          "x": 85.5,
+          "z": 33.5,
+          "turn": 273.1,
+          "size": 1.04
+        },
+        {
+          "model": "apple-tree",
+          "x": 55.5,
+          "z": -98.5,
+          "turn": 353.0,
+          "size": 1.03
+        },
+        {
+          "model": "blossom-tree",
+          "x": 41.5,
+          "z": -75.5,
+          "turn": 257.7,
+          "size": 0.75
+        },
+        {
+          "model": "fichte",
+          "x": 51.5,
+          "z": 71.5,
+          "turn": 292.6,
+          "size": 0.63
+        },
+        {
+          "model": "fichte",
+          "x": 42.5,
+          "z": -78.5,
+          "turn": 25.4,
+          "size": 0.37
+        },
+        {
+          "model": "apple-tree",
+          "x": 16.5,
+          "z": -35.5,
+          "turn": 299.6,
+          "size": 0.88
+        },
+        {
+          "model": "fichte",
+          "x": -68.5,
+          "z": 47.5,
+          "turn": 233.2,
+          "size": 0.42
+        },
+        {
+          "model": "fichte",
+          "x": 49.5,
+          "z": 74.5,
+          "turn": 160.2,
+          "size": 0.82
+        },
+        {
+          "model": "apple-tree",
+          "x": 54.5,
+          "z": 70.5,
+          "turn": 300.0,
+          "size": 1.08
+        },
+        {
+          "model": "apple-tree",
+          "x": 136.5,
+          "z": -47.5,
+          "turn": 271.3,
+          "size": 1.11
+        },
+        {
+          "model": "blossom-tree",
+          "x": 88.5,
+          "z": 32.5,
+          "turn": 160.4,
+          "size": 1.09
+        },
+        {
+          "model": "fichte",
+          "x": 45.5,
+          "z": 78.5,
+          "turn": 278.6,
+          "size": 0.62
+        },
+        {
+          "model": "apple-tree",
+          "x": 56.5,
+          "z": -104.5,
+          "turn": 45.4,
+          "size": 0.84
+        },
+        {
+          "model": "blossom-tree",
+          "x": -144.5,
+          "z": 124.5,
+          "turn": 45.3,
+          "size": 1.07
+        },
+        {
+          "model": "blossom-tree",
+          "x": 7.5,
+          "z": -25.5,
+          "turn": 355.0,
+          "size": 0.91
+        },
+        {
+          "model": "blossom-tree",
+          "x": 88.5,
+          "z": 35.5,
+          "turn": 153.7,
+          "size": 0.87
+        },
+        {
+          "model": "apple-tree",
+          "x": -41.5,
+          "z": 21.5,
+          "turn": 199.1,
+          "size": 0.74
+        },
+        {
+          "model": "blossom-tree",
+          "x": 49.5,
+          "z": 77.5,
+          "turn": 73.2,
+          "size": 0.99
+        },
+        {
+          "model": "blossom-tree",
+          "x": -67.5,
+          "z": 189.5,
+          "turn": 171.2,
+          "size": 0.92
+        },
+        {
+          "model": "blossom-tree",
+          "x": 106.5,
+          "z": 7.5,
+          "turn": 83.3,
+          "size": 0.9
+        },
+        {
+          "model": "blossom-tree",
+          "x": 103.5,
+          "z": 12.5,
+          "turn": 145.4,
+          "size": 0.75
+        },
+        {
+          "model": "blossom-tree",
+          "x": -143.5,
+          "z": 208.5,
+          "turn": 19.5,
+          "size": 0.95
+        },
+        {
+          "model": "blossom-tree",
+          "x": -138.5,
+          "z": 115.5,
+          "turn": 12.4,
+          "size": 0.9
+        },
+        {
+          "model": "apple-tree",
+          "x": -129.5,
+          "z": 106.5,
+          "turn": 168.2,
+          "size": 0.82
+        },
+        {
+          "model": "apple-tree",
+          "x": 135.5,
+          "z": -39.5,
+          "turn": 19.5,
+          "size": 1.03
+        },
+        {
+          "model": "apple-tree",
+          "x": 132.5,
+          "z": -33.5,
+          "turn": 336.2,
+          "size": 0.85
+        },
+        {
+          "model": "fichte",
+          "x": 4.5,
+          "z": -25.5,
+          "turn": 350.2,
+          "size": 0.67
+        },
+        {
+          "model": "fichte",
+          "x": -168.5,
+          "z": 160.5,
+          "turn": 50.3,
+          "size": 0.35
+        },
+        {
+          "model": "blossom-tree",
+          "x": -95.5,
+          "z": 66.5,
+          "turn": 109.3,
+          "size": 0.85
+        },
+        {
+          "model": "apple-tree",
+          "x": -113.5,
+          "z": 219.5,
+          "turn": 234.2,
+          "size": 0.86
+        },
+        {
+          "model": "fichte",
+          "x": 15.5,
+          "z": -46.5,
+          "turn": 221.4,
+          "size": 0.74
+        },
+        {
+          "model": "blossom-tree",
+          "x": -146.5,
+          "z": 210.5,
+          "turn": 49.7,
+          "size": 0.89
+        },
+        {
+          "model": "apple-tree",
+          "x": 61.5,
+          "z": -124.5,
+          "turn": 217.2,
+          "size": 0.77
+        },
+        {
+          "model": "apple-tree",
+          "x": 169.5,
+          "z": -95.5,
+          "turn": 0.4,
+          "size": 0.91
+        },
+        {
+          "model": "apple-tree",
+          "x": -58.5,
+          "z": 187.5,
+          "turn": 343.2,
+          "size": 0.98
+        },
+        {
+          "model": "fichte",
+          "x": -107.5,
+          "z": 77.5,
+          "turn": 265.2,
+          "size": 1.5
+        },
+        {
+          "model": "fichte",
+          "x": 3.5,
+          "z": -29.5,
+          "turn": 264.3,
+          "size": 0.47
+        },
+        {
+          "model": "blossom-tree",
+          "x": 123.5,
+          "z": -11.5,
+          "turn": 15.0,
+          "size": 0.96
+        },
+        {
+          "model": "fichte",
+          "x": -56.5,
+          "z": 26.5,
+          "turn": 313.6,
+          "size": 0.75
+        },
+        {
+          "model": "fichte",
+          "x": -171.5,
+          "z": 156.5,
+          "turn": 210.6,
+          "size": 0.84
+        },
+        {
+          "model": "blossom-tree",
+          "x": -35.5,
+          "z": 8.5,
+          "turn": 308.9,
+          "size": 1.03
+        },
+        {
+          "model": "apple-tree",
+          "x": -170.5,
+          "z": 179.5,
+          "turn": 350.4,
+          "size": 0.87
+        },
+        {
+          "model": "apple-tree",
+          "x": 163.5,
+          "z": -76.5,
+          "turn": 194.2,
+          "size": 0.77
+        },
+        {
+          "model": "blossom-tree",
+          "x": -73.5,
+          "z": 40.5,
+          "turn": 276.0,
+          "size": 0.75
+        },
+        {
+          "model": "fichte",
+          "x": -25.5,
+          "z": -0.5,
+          "turn": 259.3,
+          "size": 0.54
+        },
+        {
+          "model": "fichte",
+          "x": -42.5,
+          "z": 13.5,
+          "turn": 314.9,
+          "size": 0.89
+        },
+        {
+          "model": "blossom-tree",
+          "x": -149.5,
+          "z": 212.5,
+          "turn": 285.4,
+          "size": 1.1
+        },
+        {
+          "model": "blossom-tree",
+          "x": -34.5,
+          "z": 5.5,
+          "turn": 93.9,
+          "size": 0.93
+        },
+        {
+          "model": "apple-tree",
+          "x": 45.5,
+          "z": -104.5,
+          "turn": 72.2,
+          "size": 0.95
+        },
+        {
+          "model": "apple-tree",
+          "x": 34.5,
+          "z": -87.5,
+          "turn": 66.0,
+          "size": 0.92
+        },
+        {
+          "model": "apple-tree",
+          "x": -66.5,
+          "z": 200.5,
+          "turn": 98.9,
+          "size": 0.92
+        },
+        {
+          "model": "apple-tree",
+          "x": 46.5,
+          "z": -108.5,
+          "turn": 137.2,
+          "size": 0.77
+        },
+        {
+          "model": "fichte",
+          "x": -30.5,
+          "z": -0.5,
+          "turn": 249.1,
+          "size": 0.41
+        },
+        {
+          "model": "fichte",
+          "x": -175.5,
+          "z": 155.5,
+          "turn": 279.8,
+          "size": 0.62
+        },
+        {
+          "model": "fichte",
+          "x": 50.5,
+          "z": -118.5,
+          "turn": 72.3,
+          "size": 0.66
+        },
+        {
+          "model": "blossom-tree",
+          "x": 117.5,
+          "z": 10.5,
+          "turn": 10.2,
+          "size": 1.05
+        },
+        {
+          "model": "blossom-tree",
+          "x": -136.5,
+          "z": 224.5,
+          "turn": 260.3,
+          "size": 0.74
+        },
+        {
+          "model": "fichte",
+          "x": -2.5,
+          "z": -33.5,
+          "turn": 345.6,
+          "size": 0.47
+        },
+        {
+          "model": "fichte",
+          "x": 33.5,
+          "z": -93.5,
+          "turn": 305.9,
+          "size": 1.42
+        },
+        {
+          "model": "apple-tree",
+          "x": 139.5,
+          "z": -165.5,
+          "turn": 34.1,
+          "size": 0.81
+        },
+        {
+          "model": "fichte",
+          "x": 18.5,
+          "z": -69.5,
+          "turn": 203.4,
+          "size": 0.42
+        },
+        {
+          "model": "blossom-tree",
+          "x": 8.5,
+          "z": 129.5,
+          "turn": 127.3,
+          "size": 0.82
+        },
+        {
+          "model": "fichte",
+          "x": 178.5,
+          "z": -117.5,
+          "turn": 231.5,
+          "size": 0.35
+        },
+        {
+          "model": "blossom-tree",
+          "x": -140.5,
+          "z": 224.5,
+          "turn": 285.0,
+          "size": 0.78
+        },
+        {
+          "model": "blossom-tree",
+          "x": 102.5,
+          "z": 39.5,
+          "turn": 184.2,
+          "size": 1.04
+        },
+        {
+          "model": "fichte",
+          "x": 43.5,
+          "z": -113.5,
+          "turn": 264.1,
+          "size": 0.42
+        },
+        {
+          "model": "blossom-tree",
+          "x": 152.5,
+          "z": -160.5,
+          "turn": 206.1,
+          "size": 0.85
+        },
+        {
+          "model": "blossom-tree",
+          "x": -111.5,
+          "z": 230.5,
+          "turn": 24.8,
+          "size": 0.74
+        },
+        {
+          "model": "fichte",
+          "x": -31.5,
+          "z": -6.5,
+          "turn": 59.7,
+          "size": 0.74
+        },
+        {
+          "model": "blossom-tree",
+          "x": 119.5,
+          "z": 13.5,
+          "turn": 142.9,
+          "size": 0.95
+        },
+        {
+          "model": "apple-tree",
+          "x": 20.5,
+          "z": 121.5,
+          "turn": 25.2,
+          "size": 1.0
+        },
+        {
+          "model": "fichte",
+          "x": -110.5,
+          "z": 65.5,
+          "turn": 331.7,
+          "size": 0.57
+        },
+        {
+          "model": "fichte",
+          "x": -59.5,
+          "z": 16.5,
+          "turn": 86.8,
+          "size": 0.66
+        },
+        {
+          "model": "apple-tree",
+          "x": 23.5,
+          "z": 119.5,
+          "turn": 184.0,
+          "size": 1.01
+        },
+        {
+          "model": "apple-tree",
+          "x": -64.5,
+          "z": 208.5,
+          "turn": 148.7,
+          "size": 1.05
+        },
+        {
+          "model": "fichte",
+          "x": -135.5,
+          "z": 91.5,
+          "turn": 215.6,
+          "size": 1.7
+        },
+        {
+          "model": "blossom-tree",
+          "x": 180.5,
+          "z": -123.5,
+          "turn": 17.3,
+          "size": 0.88
+        },
+        {
+          "model": "fichte",
+          "x": -6.5,
+          "z": -35.5,
+          "turn": 268.9,
+          "size": 0.46
+        },
+        {
+          "model": "apple-tree",
+          "x": 62.5,
+          "z": -149.5,
+          "turn": 19.5,
+          "size": 0.88
+        },
+        {
+          "model": "fichte",
+          "x": -116.5,
+          "z": 69.5,
+          "turn": 91.2,
+          "size": 0.4
+        },
+        {
+          "model": "fichte",
+          "x": -9.5,
+          "z": -31.5,
+          "turn": 322.3,
+          "size": 0.58
+        },
+        {
+          "model": "fichte",
+          "x": -59.5,
+          "z": 13.5,
+          "turn": 245.1,
+          "size": 0.63
+        },
+        {
+          "model": "blossom-tree",
+          "x": -51.5,
+          "z": 6.5,
+          "turn": 100.3,
+          "size": 1.02
+        },
+        {
+          "model": "fichte",
+          "x": -31.5,
+          "z": -10.5,
+          "turn": 340.8,
+          "size": 0.36
+        },
+        {
+          "model": "apple-tree",
+          "x": -101.5,
+          "z": 51.5,
+          "turn": 146.0,
+          "size": 0.89
+        },
+        {
+          "model": "fichte",
+          "x": -184.5,
+          "z": 166.5,
+          "turn": 235.7,
+          "size": 0.82
+        },
+        {
+          "model": "apple-tree",
+          "x": -32.5,
+          "z": 180.5,
+          "turn": 304.5,
+          "size": 0.75
+        },
+        {
+          "model": "blossom-tree",
+          "x": -82.5,
+          "z": 32.5,
+          "turn": 147.6,
+          "size": 0.75
+        },
+        {
+          "model": "apple-tree",
+          "x": 183.5,
+          "z": -120.5,
+          "turn": 121.4,
+          "size": 1.05
+        },
+        {
+          "model": "blossom-tree",
+          "x": -63.5,
+          "z": 211.5,
+          "turn": 239.1,
+          "size": 0.79
+        },
+        {
+          "model": "fichte",
+          "x": -34.5,
+          "z": -9.5,
+          "turn": 285.4,
+          "size": 0.66
+        },
+        {
+          "model": "apple-tree",
+          "x": 75.5,
+          "z": 80.5,
+          "turn": 344.1,
+          "size": 1.11
+        },
+        {
+          "model": "apple-tree",
+          "x": -49.5,
+          "z": 2.5,
+          "turn": 313.1,
+          "size": 1.09
+        },
+        {
+          "model": "blossom-tree",
+          "x": 72.5,
+          "z": 83.5,
+          "turn": 259.3,
+          "size": 0.88
+        },
+        {
+          "model": "blossom-tree",
+          "x": 165.5,
+          "z": -156.5,
+          "turn": 327.6,
+          "size": 1.01
+        },
+        {
+          "model": "fichte",
+          "x": -167.5,
+          "z": 116.5,
+          "turn": 3.0,
+          "size": 0.35
+        },
+        {
+          "model": "fichte",
+          "x": -160.5,
+          "z": 220.5,
+          "turn": 264.8,
+          "size": 0.61
+        },
+        {
+          "model": "blossom-tree",
+          "x": 163.5,
+          "z": -159.5,
+          "turn": 318.6,
+          "size": 0.76
+        },
+        {
+          "model": "apple-tree",
+          "x": 183.5,
+          "z": -85.5,
+          "turn": 153.2,
+          "size": 0.87
+        },
+        {
+          "model": "apple-tree",
+          "x": 102.5,
+          "z": 52.5,
+          "turn": 286.3,
+          "size": 1.07
+        },
+        {
+          "model": "fichte",
+          "x": -135.5,
+          "z": 84.5,
+          "turn": 111.9,
+          "size": 0.44
+        },
+        {
+          "model": "blossom-tree",
+          "x": -53.5,
+          "z": 3.5,
+          "turn": 324.8,
+          "size": 1.0
+        },
+        {
+          "model": "blossom-tree",
+          "x": 111.5,
+          "z": 39.5,
+          "turn": 111.3,
+          "size": 1.06
+        },
+        {
+          "model": "apple-tree",
+          "x": 123.5,
+          "z": 20.5,
+          "turn": 197.1,
+          "size": 0.99
+        },
+        {
+          "model": "blossom-tree",
+          "x": 169.5,
+          "z": -155.5,
+          "turn": 143.8,
+          "size": 1.1
+        },
+        {
+          "model": "blossom-tree",
+          "x": 131.5,
+          "z": 7.5,
+          "turn": 147.3,
+          "size": 1.03
+        },
+        {
+          "model": "fichte",
+          "x": -188.5,
+          "z": 163.5,
+          "turn": 188.8,
+          "size": 0.76
+        },
+        {
+          "model": "fichte",
+          "x": -188.5,
+          "z": 168.5,
+          "turn": 148.6,
+          "size": 0.67
+        },
+        {
+          "model": "apple-tree",
+          "x": -101.5,
+          "z": 45.5,
+          "turn": 46.4,
+          "size": 1.11
+        },
+        {
+          "model": "fichte",
+          "x": -188.5,
+          "z": 172.5,
+          "turn": 98.1,
+          "size": 0.97
+        },
+        {
+          "model": "fichte",
+          "x": 154.5,
+          "z": -29.5,
+          "turn": 229.7,
+          "size": 0.35
+        },
+        {
+          "model": "fichte",
+          "x": 188.5,
+          "z": -117.5,
+          "turn": 148.7,
+          "size": 0.45
+        },
+        {
+          "model": "apple-tree",
+          "x": -151.5,
+          "z": 96.5,
+          "turn": 307.9,
+          "size": 0.83
+        },
+        {
+          "model": "fichte",
+          "x": -47.5,
+          "z": -4.5,
+          "turn": 231.2,
+          "size": 0.77
+        },
+        {
+          "model": "blossom-tree",
+          "x": -90.5,
+          "z": 32.5,
+          "turn": 322.6,
+          "size": 0.9
+        },
+        {
+          "model": "blossom-tree",
+          "x": 81.5,
+          "z": -174.5,
+          "turn": 150.2,
+          "size": 0.84
+        },
+        {
+          "model": "fichte",
+          "x": -5.5,
+          "z": 160.5,
+          "turn": 274.6,
+          "size": 0.42
+        },
+        {
+          "model": "fichte",
+          "x": -191.5,
+          "z": 168.5,
+          "turn": 90.3,
+          "size": 0.4
+        },
+        {
+          "model": "blossom-tree",
+          "x": -161.5,
+          "z": 103.5,
+          "turn": 217.6,
+          "size": 0.91
+        },
+        {
+          "model": "blossom-tree",
+          "x": -191.5,
+          "z": 176.5,
+          "turn": 269.5,
+          "size": 0.83
+        },
+        {
+          "model": "fichte",
+          "x": -9.5,
+          "z": -48.5,
+          "turn": 61.4,
+          "size": 0.4
+        },
+        {
+          "model": "blossom-tree",
+          "x": 191.5,
+          "z": -117.5,
+          "turn": 280.8,
+          "size": 1.08
+        },
+        {
+          "model": "fichte",
+          "x": -192.5,
+          "z": 172.5,
+          "turn": 267.0,
+          "size": 0.62
+        },
+        {
+          "model": "blossom-tree",
+          "x": 162.5,
+          "z": -168.5,
+          "turn": 20.8,
+          "size": 1.03
+        },
+        {
+          "model": "blossom-tree",
+          "x": 192.5,
+          "z": -114.5,
+          "turn": 115.5,
+          "size": 0.8
+        },
+        {
+          "model": "blossom-tree",
+          "x": -157.5,
+          "z": 230.5,
+          "turn": 264.6,
+          "size": 1.08
+        },
+        {
+          "model": "fichte",
+          "x": -30.5,
+          "z": -23.5,
+          "turn": 33.7,
+          "size": 1.7
+        },
+        {
+          "model": "blossom-tree",
+          "x": -17.5,
+          "z": 178.5,
+          "turn": 116.8,
+          "size": 0.99
+        },
+        {
+          "model": "blossom-tree",
+          "x": 171.5,
+          "z": -161.5,
+          "turn": 159.3,
+          "size": 0.76
+        },
+        {
+          "model": "blossom-tree",
+          "x": 164.5,
+          "z": -36.5,
+          "turn": 273.0,
+          "size": 0.95
+        },
+        {
+          "model": "blossom-tree",
+          "x": -2.5,
+          "z": 161.5,
+          "turn": 206.3,
+          "size": 0.81
+        },
+        {
+          "model": "apple-tree",
+          "x": -165.5,
+          "z": 226.5,
+          "turn": 91.4,
+          "size": 0.75
+        },
+        {
+          "model": "fichte",
+          "x": -43.5,
+          "z": -14.5,
+          "turn": 55.2,
+          "size": 0.94
+        },
+        {
+          "model": "apple-tree",
+          "x": -120.5,
+          "z": 244.5,
+          "turn": 199.1,
+          "size": 0.75
+        },
+        {
+          "model": "fichte",
+          "x": -9.5,
+          "z": -53.5,
+          "turn": 89.9,
+          "size": 0.77
+        },
+        {
+          "model": "apple-tree",
+          "x": -140.5,
+          "z": 241.5,
+          "turn": 300.9,
+          "size": 0.88
+        },
+        {
+          "model": "hecke",
+          "x": 19.5,
+          "z": 41.5,
+          "turn": 276.0,
+          "size": 1.29
+        },
+        {
+          "model": "hecke",
+          "x": 41.5,
+          "z": 7.5,
+          "turn": 233.6,
+          "size": 1.35
+        },
+        {
+          "model": "hecke",
+          "x": 97.5,
+          "z": -85.5,
+          "turn": 233.3,
+          "size": 1.11
+        },
+        {
+          "model": "hecke",
+          "x": -96.5,
+          "z": 152.5,
+          "turn": 217.0,
+          "size": 1.25
+        },
+        {
+          "model": "hecke",
+          "x": -99.5,
+          "z": 155.5,
+          "turn": 229.2,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -102.5,
+          "z": 158.5,
+          "turn": 229.8,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 95.5,
+          "z": -82.5,
+          "turn": 241.1,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 105.5,
+          "z": -99.5,
+          "turn": 250.7,
+          "size": 0.73
+        },
+        {
+          "model": "hecke",
+          "x": 70.5,
+          "z": -23.5,
+          "turn": 286.5,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 84.5,
+          "z": -46.5,
+          "turn": 220.0,
+          "size": 1.05
+        },
+        {
+          "model": "hecke",
+          "x": 81.5,
+          "z": -41.5,
+          "turn": 293.2,
+          "size": 0.73
+        },
+        {
+          "model": "hecke",
+          "x": 38.5,
+          "z": 10.5,
+          "turn": 216.4,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 108.5,
+          "z": -105.5,
+          "turn": 236.6,
+          "size": 1.04
+        },
+        {
+          "model": "hecke",
+          "x": -41.5,
+          "z": 96.5,
+          "turn": 271.9,
+          "size": 0.97
+        },
+        {
+          "model": "hecke",
+          "x": -23.5,
+          "z": 79.5,
+          "turn": 212.8,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 83.5,
+          "z": -43.5,
+          "turn": 241.1,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -75.5,
+          "z": 117.5,
+          "turn": 299.2,
+          "size": 0.95
+        },
+        {
+          "model": "hecke",
+          "x": 106.5,
+          "z": -103.5,
+          "turn": 230.3,
+          "size": 0.75
+        },
+        {
+          "model": "hecke",
+          "x": 77.5,
+          "z": -55.5,
+          "turn": 308.9,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 78.5,
+          "z": -57.5,
+          "turn": 285.9,
+          "size": 1.37
+        },
+        {
+          "model": "hecke",
+          "x": 94.5,
+          "z": -84.5,
+          "turn": 208.6,
+          "size": 1.11
+        },
+        {
+          "model": "hecke",
+          "x": 19.5,
+          "z": 44.5,
+          "turn": 295.7,
+          "size": 0.73
+        },
+        {
+          "model": "hecke",
+          "x": -25.5,
+          "z": 82.5,
+          "turn": 290.7,
+          "size": 1.35
+        },
+        {
+          "model": "hecke",
+          "x": 119.5,
+          "z": -101.5,
+          "turn": 0.0,
+          "size": 0.95
+        },
+        {
+          "model": "hecke",
+          "x": 48.5,
+          "z": -8.5,
+          "turn": 137.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 37.5,
+          "z": 8.5,
+          "turn": 234.6,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 39.5,
+          "z": 27.5,
+          "turn": 218.1,
+          "size": 0.79
+        },
+        {
+          "model": "hecke",
+          "x": 86.5,
+          "z": -45.5,
+          "turn": 229.0,
+          "size": 1.01
+        },
+        {
+          "model": "hecke",
+          "x": 71.5,
+          "z": -20.5,
+          "turn": 218.5,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -93.5,
+          "z": 153.5,
+          "turn": 274.8,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -97.5,
+          "z": 157.5,
+          "turn": 164.3,
+          "size": 0.74
+        },
+        {
+          "model": "hecke",
+          "x": 41.5,
+          "z": 25.5,
+          "turn": 206.1,
+          "size": 0.93
+        },
+        {
+          "model": "hecke",
+          "x": 90.5,
+          "z": -79.5,
+          "turn": 135.0,
+          "size": 1.07
+        },
+        {
+          "model": "hecke",
+          "x": -37.5,
+          "z": 95.5,
+          "turn": 280.3,
+          "size": 0.83
+        },
+        {
+          "model": "hecke",
+          "x": 83.5,
+          "z": -39.5,
+          "turn": 310.6,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -23.5,
+          "z": 82.5,
+          "turn": 309.4,
+          "size": 0.98
+        },
+        {
+          "model": "hecke",
+          "x": -98.5,
+          "z": 159.5,
+          "turn": 175.6,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 122.5,
+          "z": -111.5,
+          "turn": 310.8,
+          "size": 0.71
+        },
+        {
+          "model": "hecke",
+          "x": 92.5,
+          "z": -85.5,
+          "turn": 188.3,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 75.5,
+          "z": -57.5,
+          "turn": 307.6,
+          "size": 0.86
+        },
+        {
+          "model": "hecke",
+          "x": -74.5,
+          "z": 137.5,
+          "turn": 229.0,
+          "size": 1.36
+        },
+        {
+          "model": "hecke",
+          "x": 120.5,
+          "z": -98.5,
+          "turn": 171.0,
+          "size": 1.04
+        },
+        {
+          "model": "hecke",
+          "x": 76.5,
+          "z": -59.5,
+          "turn": 170.6,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 74.5,
+          "z": -21.5,
+          "turn": 217.8,
+          "size": 1.15
+        },
+        {
+          "model": "hecke",
+          "x": -93.5,
+          "z": 156.5,
+          "turn": 259.9,
+          "size": 1.05
+        },
+        {
+          "model": "hecke",
+          "x": -76.5,
+          "z": 140.5,
+          "turn": 226.6,
+          "size": 1.29
+        },
+        {
+          "model": "hecke",
+          "x": 61.5,
+          "z": 1.5,
+          "turn": 244.1,
+          "size": 1.01
+        },
+        {
+          "model": "hecke",
+          "x": -19.5,
+          "z": 82.5,
+          "turn": 272.2,
+          "size": 1.21
+        },
+        {
+          "model": "hecke",
+          "x": 122.5,
+          "z": -114.5,
+          "turn": 288.4,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 101.5,
+          "z": -104.5,
+          "turn": 256.9,
+          "size": 0.82
+        },
+        {
+          "model": "hecke",
+          "x": -22.5,
+          "z": 85.5,
+          "turn": 175.4,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 124.5,
+          "z": -112.5,
+          "turn": 156.7,
+          "size": 0.79
+        },
+        {
+          "model": "hecke",
+          "x": -73.5,
+          "z": 139.5,
+          "turn": 211.1,
+          "size": 0.89
+        },
+        {
+          "model": "hecke",
+          "x": 22.5,
+          "z": 48.5,
+          "turn": 193.3,
+          "size": 1.39
+        },
+        {
+          "model": "hecke",
+          "x": 123.5,
+          "z": -98.5,
+          "turn": 165.0,
+          "size": 0.73
+        },
+        {
+          "model": "hecke",
+          "x": 64.5,
+          "z": 0.5,
+          "turn": 197.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -93.5,
+          "z": 160.5,
+          "turn": 275.3,
+          "size": 0.72
+        },
+        {
+          "model": "hecke",
+          "x": 63.5,
+          "z": 3.5,
+          "turn": 206.4,
+          "size": 0.79
+        },
+        {
+          "model": "hecke",
+          "x": -69.5,
+          "z": 138.5,
+          "turn": 183.8,
+          "size": 0.93
+        },
+        {
+          "model": "hecke",
+          "x": 123.5,
+          "z": -117.5,
+          "turn": 230.9,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 127.5,
+          "z": -113.5,
+          "turn": 240.0,
+          "size": 0.98
+        },
+        {
+          "model": "hecke",
+          "x": 109.5,
+          "z": -70.5,
+          "turn": 296.8,
+          "size": 1.19
+        },
+        {
+          "model": "hecke",
+          "x": -66.5,
+          "z": 137.5,
+          "turn": 196.2,
+          "size": 1.08
+        },
+        {
+          "model": "hecke",
+          "x": 67.5,
+          "z": 0.5,
+          "turn": 199.6,
+          "size": 1.05
+        },
+        {
+          "model": "hecke",
+          "x": -69.5,
+          "z": 140.5,
+          "turn": 183.8,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -127.5,
+          "z": 156.5,
+          "turn": 150.5,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 127.5,
+          "z": -116.5,
+          "turn": 270.0,
+          "size": 1.33
+        },
+        {
+          "model": "hecke",
+          "x": 110.5,
+          "z": -67.5,
+          "turn": 314.8,
+          "size": 1.04
+        },
+        {
+          "model": "hecke",
+          "x": 49.5,
+          "z": 30.5,
+          "turn": 146.9,
+          "size": 0.85
+        },
+        {
+          "model": "hecke",
+          "x": 123.5,
+          "z": -121.5,
+          "turn": 279.5,
+          "size": 0.93
+        },
+        {
+          "model": "hecke",
+          "x": 126.5,
+          "z": -119.5,
+          "turn": 289.8,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -63.5,
+          "z": 138.5,
+          "turn": 146.6,
+          "size": 0.83
+        },
+        {
+          "model": "hecke",
+          "x": 73.5,
+          "z": -3.5,
+          "turn": 175.5,
+          "size": 0.77
+        },
+        {
+          "model": "hecke",
+          "x": 71.5,
+          "z": 1.5,
+          "turn": 182.8,
+          "size": 1.28
+        },
+        {
+          "model": "hecke",
+          "x": 132.5,
+          "z": -100.5,
+          "turn": 195.0,
+          "size": 0.84
+        },
+        {
+          "model": "hecke",
+          "x": 125.5,
+          "z": -122.5,
+          "turn": 280.1,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 113.5,
+          "z": -67.5,
+          "turn": 143.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -88.5,
+          "z": 165.5,
+          "turn": 163.6,
+          "size": 0.76
+        },
+        {
+          "model": "hecke",
+          "x": 109.5,
+          "z": -59.5,
+          "turn": 262.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -0.5,
+          "z": 27.5,
+          "turn": 260.9,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -3.5,
+          "z": 29.5,
+          "turn": 172.0,
+          "size": 1.29
+        },
+        {
+          "model": "hecke",
+          "x": -61.5,
+          "z": 140.5,
+          "turn": 138.5,
+          "size": 0.79
+        },
+        {
+          "model": "hecke",
+          "x": -12.5,
+          "z": 89.5,
+          "turn": 161.5,
+          "size": 1.31
+        },
+        {
+          "model": "hecke",
+          "x": 76.5,
+          "z": -2.5,
+          "turn": 188.9,
+          "size": 1.23
+        },
+        {
+          "model": "hecke",
+          "x": 124.5,
+          "z": -125.5,
+          "turn": 255.5,
+          "size": 1.17
+        },
+        {
+          "model": "hecke",
+          "x": 35.5,
+          "z": -14.5,
+          "turn": 150.3,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 74.5,
+          "z": 1.5,
+          "turn": 189.5,
+          "size": 0.74
+        },
+        {
+          "model": "hecke",
+          "x": 111.5,
+          "z": -59.5,
+          "turn": 262.0,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -85.5,
+          "z": 165.5,
+          "turn": 305.6,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 115.5,
+          "z": -65.5,
+          "turn": 148.5,
+          "size": 1.15
+        },
+        {
+          "model": "hecke",
+          "x": 126.5,
+          "z": -125.5,
+          "turn": 255.5,
+          "size": 1.01
+        },
+        {
+          "model": "hecke",
+          "x": 134.5,
+          "z": -96.5,
+          "turn": 276.3,
+          "size": 1.36
+        },
+        {
+          "model": "hecke",
+          "x": 6.5,
+          "z": 18.5,
+          "turn": 185.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -12.5,
+          "z": 34.5,
+          "turn": 230.0,
+          "size": 0.78
+        },
+        {
+          "model": "hecke",
+          "x": -86.5,
+          "z": 167.5,
+          "turn": 314.1,
+          "size": 0.76
+        },
+        {
+          "model": "hecke",
+          "x": 13.5,
+          "z": 12.5,
+          "turn": 154.6,
+          "size": 1.3
+        },
+        {
+          "model": "hecke",
+          "x": -68.5,
+          "z": 84.5,
+          "turn": 301.0,
+          "size": 1.01
+        },
+        {
+          "model": "hecke",
+          "x": -124.5,
+          "z": 185.5,
+          "turn": 147.8,
+          "size": 1.35
+        },
+        {
+          "model": "hecke",
+          "x": -22.5,
+          "z": 42.5,
+          "turn": 232.2,
+          "size": 0.93
+        },
+        {
+          "model": "hecke",
+          "x": 115.5,
+          "z": -63.5,
+          "turn": 163.8,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 79.5,
+          "z": -3.5,
+          "turn": 186.2,
+          "size": 1.11
+        },
+        {
+          "model": "hecke",
+          "x": -14.5,
+          "z": 94.5,
+          "turn": 256.0,
+          "size": 0.72
+        },
+        {
+          "model": "hecke",
+          "x": 111.5,
+          "z": -56.5,
+          "turn": 271.7,
+          "size": 0.85
+        },
+        {
+          "model": "hecke",
+          "x": 79.5,
+          "z": -91.5,
+          "turn": 246.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -9.5,
+          "z": 90.5,
+          "turn": 141.0,
+          "size": 0.88
+        },
+        {
+          "model": "hecke",
+          "x": -59.5,
+          "z": 142.5,
+          "turn": 143.2,
+          "size": 0.87
+        },
+        {
+          "model": "hecke",
+          "x": 8.5,
+          "z": 15.5,
+          "turn": 257.1,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -96.5,
+          "z": 114.5,
+          "turn": 303.3,
+          "size": 1.06
+        },
+        {
+          "model": "hecke",
+          "x": -2.5,
+          "z": 24.5,
+          "turn": 309.5,
+          "size": 1.08
+        },
+        {
+          "model": "hecke",
+          "x": -27.5,
+          "z": 45.5,
+          "turn": 171.7,
+          "size": 0.81
+        },
+        {
+          "model": "hecke",
+          "x": -20.5,
+          "z": 39.5,
+          "turn": 234.9,
+          "size": 0.81
+        },
+        {
+          "model": "hecke",
+          "x": 32.5,
+          "z": -14.5,
+          "turn": 157.2,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 77.5,
+          "z": 1.5,
+          "turn": 186.8,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -18.5,
+          "z": 37.5,
+          "turn": 223.7,
+          "size": 0.97
+        },
+        {
+          "model": "hecke",
+          "x": 15.5,
+          "z": 8.5,
+          "turn": 243.9,
+          "size": 0.89
+        },
+        {
+          "model": "hecke",
+          "x": -10.5,
+          "z": 30.5,
+          "turn": 220.5,
+          "size": 0.71
+        },
+        {
+          "model": "hecke",
+          "x": -57.5,
+          "z": 141.5,
+          "turn": 186.9,
+          "size": 0.89
+        },
+        {
+          "model": "hecke",
+          "x": 61.5,
+          "z": -63.5,
+          "turn": 312.0,
+          "size": 0.89
+        },
+        {
+          "model": "hecke",
+          "x": -16.5,
+          "z": 35.5,
+          "turn": 219.6,
+          "size": 1.17
+        },
+        {
+          "model": "hecke",
+          "x": 21.5,
+          "z": 1.5,
+          "turn": 282.8,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 3.5,
+          "z": 18.5,
+          "turn": 175.7,
+          "size": 0.89
+        },
+        {
+          "model": "hecke",
+          "x": 41.5,
+          "z": -30.5,
+          "turn": 258.1,
+          "size": 0.73
+        },
+        {
+          "model": "hecke",
+          "x": -137.5,
+          "z": 155.5,
+          "turn": 166.7,
+          "size": 1.21
+        },
+        {
+          "model": "hecke",
+          "x": -8.5,
+          "z": 28.5,
+          "turn": 218.7,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -14.5,
+          "z": 33.5,
+          "turn": 218.2,
+          "size": 1.23
+        },
+        {
+          "model": "hecke",
+          "x": 85.5,
+          "z": -10.5,
+          "turn": 266.5,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 79.5,
+          "z": -0.5,
+          "turn": 145.2,
+          "size": 1.17
+        },
+        {
+          "model": "hecke",
+          "x": 79.5,
+          "z": -94.5,
+          "turn": 273.8,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -122.5,
+          "z": 188.5,
+          "turn": 285.2,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -46.5,
+          "z": 129.5,
+          "turn": 138.8,
+          "size": 0.79
+        },
+        {
+          "model": "hecke",
+          "x": 26.5,
+          "z": -6.5,
+          "turn": 148.0,
+          "size": 1.27
+        },
+        {
+          "model": "hecke",
+          "x": 32.5,
+          "z": -16.5,
+          "turn": 143.3,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 119.5,
+          "z": -66.5,
+          "turn": 192.2,
+          "size": 1.32
+        },
+        {
+          "model": "hecke",
+          "x": 9.5,
+          "z": 12.5,
+          "turn": 221.7,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -84.5,
+          "z": 169.5,
+          "turn": 299.3,
+          "size": 1.11
+        },
+        {
+          "model": "hecke",
+          "x": -53.5,
+          "z": 138.5,
+          "turn": 233.3,
+          "size": 1.23
+        },
+        {
+          "model": "hecke",
+          "x": -124.5,
+          "z": 188.5,
+          "turn": 136.0,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 62.5,
+          "z": -67.5,
+          "turn": 248.9,
+          "size": 1.21
+        },
+        {
+          "model": "hecke",
+          "x": -86.5,
+          "z": 100.5,
+          "turn": 264.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -60.5,
+          "z": 146.5,
+          "turn": 258.1,
+          "size": 0.87
+        },
+        {
+          "model": "hecke",
+          "x": 76.5,
+          "z": -91.5,
+          "turn": 221.3,
+          "size": 1.33
+        },
+        {
+          "model": "hecke",
+          "x": 1.5,
+          "z": 84.5,
+          "turn": 162.1,
+          "size": 1.01
+        },
+        {
+          "model": "hecke",
+          "x": 87.5,
+          "z": -11.5,
+          "turn": 163.0,
+          "size": 1.03
+        },
+        {
+          "model": "hecke",
+          "x": -28.5,
+          "z": 43.5,
+          "turn": 222.3,
+          "size": 1.21
+        },
+        {
+          "model": "hecke",
+          "x": 140.5,
+          "z": -110.5,
+          "turn": 155.9,
+          "size": 0.89
+        },
+        {
+          "model": "hecke",
+          "x": 38.5,
+          "z": -28.5,
+          "turn": 185.7,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -119.5,
+          "z": 133.5,
+          "turn": 137.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -12.5,
+          "z": 96.5,
+          "turn": 253.6,
+          "size": 0.73
+        },
+        {
+          "model": "hecke",
+          "x": 33.5,
+          "z": -20.5,
+          "turn": 239.5,
+          "size": 0.75
+        },
+        {
+          "model": "hecke",
+          "x": -72.5,
+          "z": 83.5,
+          "turn": 217.7,
+          "size": 0.74
+        },
+        {
+          "model": "hecke",
+          "x": 63.5,
+          "z": -70.5,
+          "turn": 206.5,
+          "size": 0.88
+        },
+        {
+          "model": "hecke",
+          "x": -14.5,
+          "z": 98.5,
+          "turn": 290.3,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -128.5,
+          "z": 187.5,
+          "turn": 220.6,
+          "size": 0.87
+        },
+        {
+          "model": "hecke",
+          "x": 10.5,
+          "z": 77.5,
+          "turn": 160.0,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 79.5,
+          "z": -97.5,
+          "turn": 274.5,
+          "size": 0.99
+        },
+        {
+          "model": "hecke",
+          "x": -98.5,
+          "z": 112.5,
+          "turn": 300.8,
+          "size": 1.03
+        },
+        {
+          "model": "hecke",
+          "x": -4.5,
+          "z": 22.5,
+          "turn": 309.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -54.5,
+          "z": 141.5,
+          "turn": 223.3,
+          "size": 1.07
+        },
+        {
+          "model": "hecke",
+          "x": 22.5,
+          "z": -3.5,
+          "turn": 233.4,
+          "size": 0.87
+        },
+        {
+          "model": "hecke",
+          "x": 85.5,
+          "z": -6.5,
+          "turn": 275.1,
+          "size": 0.97
+        },
+        {
+          "model": "hecke",
+          "x": -89.5,
+          "z": 176.5,
+          "turn": 176.3,
+          "size": 1.16
+        },
+        {
+          "model": "hecke",
+          "x": -111.5,
+          "z": 124.5,
+          "turn": 215.5,
+          "size": 1.18
+        },
+        {
+          "model": "hecke",
+          "x": 68.5,
+          "z": -80.5,
+          "turn": 145.7,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -139.5,
+          "z": 153.5,
+          "turn": 175.1,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 42.5,
+          "z": -37.5,
+          "turn": 236.9,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 81.5,
+          "z": 1.5,
+          "turn": 136.9,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -141.5,
+          "z": 157.5,
+          "turn": 194.8,
+          "size": 0.92
+        },
+        {
+          "model": "hecke",
+          "x": 6.5,
+          "z": 82.5,
+          "turn": 233.3,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 14.5,
+          "z": 4.5,
+          "turn": 218.6,
+          "size": 0.83
+        },
+        {
+          "model": "hecke",
+          "x": -109.5,
+          "z": 121.5,
+          "turn": 262.3,
+          "size": 0.97
+        },
+        {
+          "model": "hecke",
+          "x": 11.5,
+          "z": 7.5,
+          "turn": 234.5,
+          "size": 1.29
+        },
+        {
+          "model": "hecke",
+          "x": -44.5,
+          "z": 131.5,
+          "turn": 137.2,
+          "size": 1.29
+        },
+        {
+          "model": "hecke",
+          "x": 30.5,
+          "z": -18.5,
+          "turn": 304.5,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 57.5,
+          "z": -63.5,
+          "turn": 197.2,
+          "size": 1.09
+        },
+        {
+          "model": "hecke",
+          "x": 6.5,
+          "z": 11.5,
+          "turn": 212.7,
+          "size": 1.02
+        },
+        {
+          "model": "hecke",
+          "x": -18.5,
+          "z": 32.5,
+          "turn": 284.0,
+          "size": 0.81
+        },
+        {
+          "model": "hecke",
+          "x": 120.5,
+          "z": -62.5,
+          "turn": 314.0,
+          "size": 1.19
+        },
+        {
+          "model": "hecke",
+          "x": 76.5,
+          "z": -95.5,
+          "turn": 136.8,
+          "size": 0.88
+        },
+        {
+          "model": "hecke",
+          "x": 79.5,
+          "z": -100.5,
+          "turn": 248.2,
+          "size": 0.79
+        },
+        {
+          "model": "hecke",
+          "x": 23.5,
+          "z": -7.5,
+          "turn": 158.2,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": 32.5,
+          "z": -22.5,
+          "turn": 200.3,
+          "size": 0.81
+        },
+        {
+          "model": "hecke",
+          "x": 8.5,
+          "z": 9.5,
+          "turn": 214.3,
+          "size": 0.77
+        },
+        {
+          "model": "hecke",
+          "x": 131.5,
+          "z": -80.5,
+          "turn": 155.8,
+          "size": 1.09
+        },
+        {
+          "model": "hecke",
+          "x": -80.5,
+          "z": 89.5,
+          "turn": 285.7,
+          "size": 0.9
+        },
+        {
+          "model": "hecke",
+          "x": -80.5,
+          "z": 169.5,
+          "turn": 179.4,
+          "size": 0.97
+        },
+        {
+          "model": "hecke",
+          "x": -83.5,
+          "z": 172.5,
+          "turn": 293.8,
+          "size": 0.78
+        },
+        {
+          "model": "hecke",
+          "x": -141.5,
+          "z": 155.5,
+          "turn": 194.6,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -76.5,
+          "z": 84.5,
+          "turn": 139.4,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -70.5,
+          "z": 78.5,
+          "turn": 296.9,
+          "size": 0.72
+        },
+        {
+          "model": "hecke",
+          "x": 43.5,
+          "z": -41.5,
+          "turn": 313.3,
+          "size": 0.7
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 114.2,
+          "z": -97.2,
+          "turn": 239.0
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 91.2,
+          "z": -74.8,
+          "turn": 59.0
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 82.3,
+          "z": -44.0,
+          "turn": 239.0
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 59.3,
+          "z": -21.7,
+          "turn": 59.0
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 50.2,
+          "z": 9.3,
+          "turn": 236.0
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 23.9,
+          "z": 27.1,
+          "turn": 40.1
+        },
+        {
+          "model": "strassenlaterne",
+          "x": 5.5,
+          "z": 53.4,
+          "turn": 220.1
+        },
+        {
+          "model": "strassenlaterne",
+          "x": -23.5,
+          "z": 67.1,
+          "turn": 40.1
+        },
+        {
+          "model": "strassenlaterne",
+          "x": -40.8,
+          "z": 94.1,
+          "turn": 224.4
+        },
+        {
+          "model": "strassenlaterne",
+          "x": -68.0,
+          "z": 111.0,
+          "turn": 49.5
+        },
+        {
+          "model": "strassenlaterne",
+          "x": -83.1,
+          "z": 139.4,
+          "turn": 224.1
+        },
+        {
+          "model": "strassenlaterne",
+          "x": -111.1,
+          "z": 155.1,
+          "turn": 44.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 108.0,
+          "z": -85.7,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 106.7,
+          "z": -83.6,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 105.5,
+          "z": -81.4,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 104.2,
+          "z": -79.3,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 102.9,
+          "z": -77.2,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 101.6,
+          "z": -75.0,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 100.3,
+          "z": -72.9,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 99.0,
+          "z": -70.7,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 97.7,
+          "z": -68.6,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 96.4,
+          "z": -66.4,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 95.2,
+          "z": -64.3,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 93.9,
+          "z": -62.2,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 92.6,
+          "z": -60.0,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 91.3,
+          "z": -57.9,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 87.4,
+          "z": -51.4,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 86.1,
+          "z": -49.3,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 84.9,
+          "z": -47.2,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 83.6,
+          "z": -45.0,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 82.3,
+          "z": -42.9,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 81.0,
+          "z": -40.7,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 79.7,
+          "z": -38.6,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 78.4,
+          "z": -36.4,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 77.1,
+          "z": -34.3,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 75.9,
+          "z": -32.2,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 74.6,
+          "z": -30.0,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 73.3,
+          "z": -27.9,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 72.0,
+          "z": -25.7,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 70.7,
+          "z": -23.6,
+          "turn": 239.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 69.4,
+          "z": -21.4,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 68.1,
+          "z": -19.3,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 64.3,
+          "z": -12.9,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 63.0,
+          "z": -10.7,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 61.7,
+          "z": -8.6,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 60.4,
+          "z": -6.4,
+          "turn": 239.0
+        },
+        {
+          "model": "hecke",
+          "x": 59.1,
+          "z": -4.3,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 57.8,
+          "z": -2.1,
+          "turn": 239.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 49.9,
+          "z": 10.9,
+          "turn": 236.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 48.5,
+          "z": 12.9,
+          "turn": 236.0
+        },
+        {
+          "model": "hecke",
+          "x": 43.7,
+          "z": 19.5,
+          "turn": 228.3
+        },
+        {
+          "model": "hecke",
+          "x": 42.0,
+          "z": 21.3,
+          "turn": 228.3
+        },
+        {
+          "model": "hecke",
+          "x": 40.3,
+          "z": 23.2,
+          "turn": 228.3
+        },
+        {
+          "model": "hecke",
+          "x": 38.7,
+          "z": 25.1,
+          "turn": 228.3
+        },
+        {
+          "model": "hecke",
+          "x": 33.0,
+          "z": 30.9,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 27.3,
+          "z": 35.8,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 25.4,
+          "z": 37.4,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 23.5,
+          "z": 39.0,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 21.6,
+          "z": 40.6,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 19.6,
+          "z": 42.2,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 17.7,
+          "z": 43.8,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 15.8,
+          "z": 45.5,
+          "turn": 220.1
+        },
+        {
+          "model": "hecke",
+          "x": 4.4,
+          "z": 55.1,
+          "turn": 220.1
+        },
+        {
+          "model": "hecke",
+          "x": 2.4,
+          "z": 56.7,
+          "turn": 220.1
+        },
+        {
+          "model": "hecke",
+          "x": -1.4,
+          "z": 60.0,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -3.3,
+          "z": 61.6,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -5.2,
+          "z": 63.2,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -9.0,
+          "z": 66.4,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -10.9,
+          "z": 68.0,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -12.8,
+          "z": 69.6,
+          "turn": 220.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -14.8,
+          "z": 71.2,
+          "turn": 220.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -20.5,
+          "z": 76.1,
+          "turn": 220.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -22.4,
+          "z": 77.7,
+          "turn": 220.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -24.3,
+          "z": 79.3,
+          "turn": 220.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -26.2,
+          "z": 80.9,
+          "turn": 220.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -28.1,
+          "z": 82.5,
+          "turn": 220.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -29.7,
+          "z": 84.0,
+          "turn": 224.4
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -31.5,
+          "z": 85.8,
+          "turn": 224.4
+        },
+        {
+          "model": "hecke",
+          "x": -36.8,
+          "z": 91.0,
+          "turn": 224.4
+        },
+        {
+          "model": "hecke",
+          "x": -38.6,
+          "z": 92.7,
+          "turn": 224.4
+        },
+        {
+          "model": "hecke",
+          "x": -40.4,
+          "z": 94.5,
+          "turn": 224.4
+        },
+        {
+          "model": "hecke",
+          "x": -42.2,
+          "z": 96.2,
+          "turn": 224.4
+        },
+        {
+          "model": "hecke",
+          "x": -44.0,
+          "z": 98.0,
+          "turn": 224.4
+        },
+        {
+          "model": "hecke",
+          "x": -51.1,
+          "z": 105.0,
+          "turn": 224.4
+        },
+        {
+          "model": "zaun-metall",
+          "x": -52.6,
+          "z": 106.5,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -54.2,
+          "z": 108.4,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -55.8,
+          "z": 110.3,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -60.7,
+          "z": 116.0,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -62.3,
+          "z": 117.9,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -67.2,
+          "z": 123.6,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -68.8,
+          "z": 125.5,
+          "turn": 229.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -75.9,
+          "z": 133.2,
+          "turn": 224.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -77.7,
+          "z": 134.9,
+          "turn": 224.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -79.5,
+          "z": 136.6,
+          "turn": 224.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -81.3,
+          "z": 138.4,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": -83.1,
+          "z": 140.1,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": -84.8,
+          "z": 141.9,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": -92.0,
+          "z": 148.8,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": -93.8,
+          "z": 150.6,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": -95.6,
+          "z": 152.3,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": -97.4,
+          "z": 154.1,
+          "turn": 224.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -99.2,
+          "z": 155.8,
+          "turn": 224.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -101.0,
+          "z": 157.5,
+          "turn": 224.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -102.8,
+          "z": 159.3,
+          "turn": 224.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -104.6,
+          "z": 161.0,
+          "turn": 224.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -106.4,
+          "z": 162.8,
+          "turn": 224.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": -108.2,
+          "z": 164.5,
+          "turn": 224.1
+        },
+        {
+          "model": "hecke",
+          "x": 105.1,
+          "z": -99.1,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 103.8,
+          "z": -97.0,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 102.5,
+          "z": -94.9,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 98.7,
+          "z": -88.4,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 97.4,
+          "z": -86.3,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 96.1,
+          "z": -84.1,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 94.8,
+          "z": -82.0,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 93.5,
+          "z": -79.9,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 92.2,
+          "z": -77.7,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 88.4,
+          "z": -71.3,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 87.1,
+          "z": -69.1,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 85.8,
+          "z": -67.0,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 84.5,
+          "z": -64.9,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 80.7,
+          "z": -58.4,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 79.4,
+          "z": -56.3,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 78.1,
+          "z": -54.1,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 76.8,
+          "z": -52.0,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 75.5,
+          "z": -49.9,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 70.4,
+          "z": -41.3,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 66.5,
+          "z": -34.8,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 65.2,
+          "z": -32.7,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 63.9,
+          "z": -30.6,
+          "turn": 59.0
+        },
+        {
+          "model": "hecke",
+          "x": 62.6,
+          "z": -28.4,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 61.4,
+          "z": -26.3,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 60.1,
+          "z": -24.1,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 58.8,
+          "z": -22.0,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 53.6,
+          "z": -13.4,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 52.3,
+          "z": -11.3,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 51.1,
+          "z": -9.1,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-metall",
+          "x": 49.8,
+          "z": -7.0,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 48.5,
+          "z": -4.8,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 47.2,
+          "z": -2.7,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 45.9,
+          "z": -0.6,
+          "turn": 59.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 42.1,
+          "z": 5.6,
+          "turn": 56.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 40.7,
+          "z": 7.7,
+          "turn": 56.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 39.3,
+          "z": 9.7,
+          "turn": 56.0
+        },
+        {
+          "model": "zaun-latten",
+          "x": 37.9,
+          "z": 11.8,
+          "turn": 56.0
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 33.3,
+          "z": 16.9,
+          "turn": 48.3
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 31.6,
+          "z": 18.8,
+          "turn": 48.3
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 30.0,
+          "z": 20.7,
+          "turn": 48.3
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 28.3,
+          "z": 22.5,
+          "turn": 48.3
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 27.0,
+          "z": 23.8,
+          "turn": 40.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 25.1,
+          "z": 25.4,
+          "turn": 40.1
+        },
+        {
+          "model": "mauer-niedrig",
+          "x": 23.1,
+          "z": 27.0,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": 0.2,
+          "z": 46.3,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -7.4,
+          "z": 52.8,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -9.3,
+          "z": 54.4,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -11.3,
+          "z": 56.0,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -13.2,
+          "z": 57.6,
+          "turn": 40.1
+        },
+        {
+          "model": "hecke",
+          "x": -15.1,
+          "z": 59.2,
+          "turn": 40.1
+        },
+        {
+          "model": "hecke",
+          "x": -17.0,
+          "z": 60.8,
+          "turn": 40.1
+        },
+        {
+          "model": "hecke",
+          "x": -22.7,
+          "z": 65.7,
+          "turn": 40.1
+        },
+        {
+          "model": "hecke",
+          "x": -28.5,
+          "z": 70.5,
+          "turn": 40.1
+        },
+        {
+          "model": "hecke",
+          "x": -30.4,
+          "z": 72.1,
+          "turn": 40.1
+        },
+        {
+          "model": "hecke",
+          "x": -32.3,
+          "z": 73.7,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -34.2,
+          "z": 75.3,
+          "turn": 40.1
+        },
+        {
+          "model": "zaun-latten",
+          "x": -36.3,
+          "z": 77.3,
+          "turn": 44.4
+        },
+        {
+          "model": "zaun-latten",
+          "x": -38.0,
+          "z": 79.0,
+          "turn": 44.4
+        },
+        {
+          "model": "zaun-latten",
+          "x": -39.8,
+          "z": 80.8,
+          "turn": 44.4
+        },
+        {
+          "model": "zaun-latten",
+          "x": -41.6,
+          "z": 82.5,
+          "turn": 44.4
+        },
+        {
+          "model": "zaun-latten",
+          "x": -48.8,
+          "z": 89.5,
+          "turn": 44.4
+        },
+        {
+          "model": "hecke",
+          "x": -50.6,
+          "z": 91.3,
+          "turn": 44.4
+        },
+        {
+          "model": "hecke",
+          "x": -52.3,
+          "z": 93.0,
+          "turn": 44.4
+        },
+        {
+          "model": "hecke",
+          "x": -61.4,
+          "z": 102.3,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -67.9,
+          "z": 109.9,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -69.5,
+          "z": 111.8,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -71.1,
+          "z": 113.7,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -72.7,
+          "z": 115.6,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -74.4,
+          "z": 117.5,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -76.0,
+          "z": 119.4,
+          "turn": 49.5
+        },
+        {
+          "model": "zaun-metall",
+          "x": -80.6,
+          "z": 124.7,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -82.4,
+          "z": 126.4,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -84.2,
+          "z": 128.2,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -86.0,
+          "z": 129.9,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -93.2,
+          "z": 136.9,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -95.0,
+          "z": 138.6,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -96.8,
+          "z": 140.3,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -98.6,
+          "z": 142.1,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -100.4,
+          "z": 143.8,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -105.7,
+          "z": 149.1,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -107.5,
+          "z": 150.8,
+          "turn": 44.1
+        },
+        {
+          "model": "zaun-metall",
+          "x": -109.3,
+          "z": 152.5,
+          "turn": 44.1
+        },
+        {
+          "model": "hecke",
+          "x": -114.7,
+          "z": 157.8,
+          "turn": 44.1
+        },
+        {
+          "model": "briefkasten",
+          "x": -65.9,
+          "z": 122.0,
+          "turn": 226.5
+        },
+        {
+          "model": "tonnen",
+          "x": -62.9,
+          "z": 120.6,
+          "turn": 226.5
+        },
+        {
+          "model": "briefkasten",
+          "x": 100.5,
+          "z": -91.4,
+          "turn": 56.0
+        },
+        {
+          "model": "briefkasten",
+          "x": 35.6,
+          "z": 14.9,
+          "turn": 50.4
+        },
+        {
+          "model": "tonnen",
+          "x": 36.8,
+          "z": 11.8,
+          "turn": 50.4
+        },
+        {
+          "model": "auto-weiss",
+          "x": 34.0,
+          "z": 11.9,
+          "turn": 50.4
+        },
+        {
+          "model": "briefkasten",
+          "x": 109.5,
+          "z": -88.1,
+          "turn": 236.1
+        },
+        {
+          "model": "tonnen",
+          "x": 112.9,
+          "z": -91.3,
+          "turn": 236.1
+        },
+        {
+          "model": "briefkasten",
+          "x": 88.7,
+          "z": -53.5,
+          "turn": 237.6
+        },
+        {
+          "model": "briefkasten",
+          "x": 55.8,
+          "z": -17.1,
+          "turn": 58.9
+        },
+        {
+          "model": "tonnen",
+          "x": 56.3,
+          "z": -20.4,
+          "turn": 58.9
+        },
+        {
+          "model": "briefkasten",
+          "x": 67.7,
+          "z": -36.9,
+          "turn": 57.8
+        },
+        {
+          "model": "tonnen",
+          "x": 68.2,
+          "z": -40.2,
+          "turn": 57.8
+        },
+        {
+          "model": "briefkasten",
+          "x": 6.4,
+          "z": 53.4,
+          "turn": 221.2
+        },
+        {
+          "model": "auto-rot",
+          "x": 10.2,
+          "z": 54.8,
+          "turn": 221.2
+        },
+        {
+          "model": "briefkasten",
+          "x": 28.9,
+          "z": 34.5,
+          "turn": 217.6
+        },
+        {
+          "model": "tonnen",
+          "x": 32.0,
+          "z": 33.5,
+          "turn": 217.6
+        },
+        {
+          "model": "briefkasten",
+          "x": -19.5,
+          "z": 75.2,
+          "turn": 217.2
+        },
+        {
+          "model": "tonnen",
+          "x": -15.3,
+          "z": 73.4,
+          "turn": 217.2
+        },
+        {
+          "model": "briefkasten",
+          "x": 34.9,
+          "z": 29.6,
+          "turn": 225.9
+        },
+        {
+          "model": "briefkasten",
+          "x": -27.3,
+          "z": 69.5,
+          "turn": 41.1
+        },
+        {
+          "model": "tonnen",
+          "x": -24.8,
+          "z": 65.7,
+          "turn": 41.1
+        },
+        {
+          "model": "briefkasten",
+          "x": -59.3,
+          "z": 114.3,
+          "turn": 230.9
+        },
+        {
+          "model": "tonnen",
+          "x": -55.4,
+          "z": 111.7,
+          "turn": 230.9
+        },
+        {
+          "model": "auto-grau",
+          "x": -55.3,
+          "z": 115.1,
+          "turn": 230.9
+        },
+        {
+          "model": "briefkasten",
+          "x": -104.3,
+          "z": 147.7,
+          "turn": 41.4
+        },
+        {
+          "model": "briefkasten",
+          "x": 53.3,
+          "z": 5.4,
+          "turn": 240.8
+        },
+        {
+          "model": "tonnen",
+          "x": 56.8,
+          "z": 2.2,
+          "turn": 240.8
+        },
+        {
+          "model": "briefkasten",
+          "x": -88.1,
+          "z": 145.0,
+          "turn": 226.9
+        },
+        {
+          "model": "tonnen",
+          "x": -84.9,
+          "z": 143.8,
+          "turn": 226.9
+        },
+        {
+          "model": "briefkasten",
+          "x": 89.4,
+          "z": -73.0,
+          "turn": 59.1
+        },
+        {
+          "model": "briefkasten",
+          "x": -79.3,
+          "z": 123.3,
+          "turn": 51.8
+        },
+        {
+          "model": "tonnen",
+          "x": -77.4,
+          "z": 119.0,
+          "turn": 51.8
+        },
+        {
+          "model": "auto-blau",
+          "x": -80.8,
+          "z": 119.6,
+          "turn": 51.8
+        },
+        {
+          "model": "briefkasten",
+          "x": 65.2,
+          "z": -14.4,
+          "turn": 239.6
+        },
+        {
+          "model": "tonnen",
+          "x": 67.9,
+          "z": -16.4,
+          "turn": 239.6
+        },
+        {
+          "model": "briefkasten",
+          "x": 43.2,
+          "z": 4.0,
+          "turn": 59.2
+        },
+        {
+          "model": "briefkasten",
+          "x": 71.7,
+          "z": -43.6,
+          "turn": 57.5
+        },
+        {
+          "model": "tonnen",
+          "x": 72.9,
+          "z": -48.1,
+          "turn": 57.5
+        },
+        {
+          "model": "briefkasten",
+          "x": 2.2,
+          "z": 44.7,
+          "turn": 40.1
+        },
+        {
+          "model": "tonnen",
+          "x": 4.8,
+          "z": 40.8,
+          "turn": 40.1
+        },
+        {
+          "model": "briefkasten",
+          "x": 112.3,
+          "z": -92.8,
+          "turn": 238.6
+        },
+        {
+          "model": "auto-weiss",
+          "x": 115.9,
+          "z": -92.0,
+          "turn": 238.6
+        },
+        {
+          "model": "briefkasten",
+          "x": -90.6,
+          "z": 147.5,
+          "turn": 226.4
+        },
+        {
+          "model": "tonnen",
+          "x": -87.5,
+          "z": 146.2,
+          "turn": 226.4
+        },
+        {
+          "model": "briefkasten",
+          "x": 100.2,
+          "z": -90.9,
+          "turn": 57.6
+        },
+        {
+          "model": "tonnen",
+          "x": 100.6,
+          "z": -94.2,
+          "turn": 57.6
+        },
+        {
+          "model": "briefkasten",
+          "x": 81.2,
+          "z": -59.4,
+          "turn": 58.1
+        },
+        {
+          "model": "briefkasten",
+          "x": -4.1,
+          "z": 50.0,
+          "turn": 42.3
+        },
+        {
+          "model": "tonnen",
+          "x": -1.5,
+          "z": 46.1,
+          "turn": 42.3
+        },
+        {
+          "model": "briefkasten",
+          "x": -66.3,
+          "z": 108.0,
+          "turn": 46.9
+        },
+        {
+          "model": "tonnen",
+          "x": -65.2,
+          "z": 104.7,
+          "turn": 46.9
+        },
+        {
+          "model": "auto-rot",
+          "x": -68.0,
+          "z": 104.6,
+          "turn": 46.9
+        },
+        {
+          "model": "briefkasten",
+          "x": 19.0,
+          "z": 30.5,
+          "turn": 39.4
+        },
+        {
+          "model": "briefkasten",
+          "x": -8.0,
+          "z": 65.5,
+          "turn": 221.3
+        },
+        {
+          "model": "tonnen",
+          "x": -4.8,
+          "z": 64.5,
+          "turn": 221.3
+        },
+        {
+          "model": "briefkasten",
+          "x": -21.3,
+          "z": 64.4,
+          "turn": 41.7
+        },
+        {
+          "model": "tonnen",
+          "x": -18.7,
+          "z": 60.5,
+          "turn": 41.7
+        },
+        {
+          "model": "briefkasten",
+          "x": 51.7,
+          "z": 8.3,
+          "turn": 237.8
+        },
+        {
+          "model": "briefkasten",
+          "x": -91.1,
+          "z": 134.9,
+          "turn": 46.4
+        },
+        {
+          "model": "tonnen",
+          "x": -88.9,
+          "z": 130.8,
+          "turn": 46.4
+        },
+        {
+          "model": "auto-grau",
+          "x": -92.3,
+          "z": 131.1,
+          "turn": 46.4
+        },
+        {
+          "model": "briefkasten",
+          "x": -112.3,
+          "z": 155.4,
+          "turn": 43.1
+        },
+        {
+          "model": "tonnen",
+          "x": -111.0,
+          "z": 152.3,
+          "turn": 43.1
+        },
+        {
+          "model": "briefkasten",
+          "x": -45.8,
+          "z": 86.6,
+          "turn": 42.4
+        },
+        {
+          "model": "briefkasten",
+          "x": -66.2,
+          "z": 107.9,
+          "turn": 49.8
+        },
+        {
+          "model": "tonnen",
+          "x": -64.3,
+          "z": 103.7,
+          "turn": 49.8
+        },
+        {
+          "model": "briefkasten",
+          "x": -47.5,
+          "z": 88.3,
+          "turn": 43.5
+        },
+        {
+          "model": "tonnen",
+          "x": -46.2,
+          "z": 85.1,
+          "turn": 43.5
+        },
+        {
+          "model": "briefkasten",
+          "x": -36.0,
+          "z": 90.1,
+          "turn": 226.6
+        },
+        {
+          "model": "auto-blau",
+          "x": -32.0,
+          "z": 91.2,
+          "turn": 226.6
+        },
+        {
+          "model": "briefkasten",
+          "x": 54.4,
+          "z": -14.7,
+          "turn": 60.1
+        },
+        {
+          "model": "tonnen",
+          "x": 55.6,
+          "z": -19.2,
+          "turn": 60.1
+        },
+        {
+          "model": "auto-grau",
+          "x": 38.5,
+          "z": 23.6,
+          "turn": 138.3
+        },
+        {
+          "model": "auto-grau",
+          "x": -69.3,
+          "z": 124.4,
+          "turn": 139.5
+        },
+        {
+          "model": "auto-rot",
+          "x": -95.7,
+          "z": 150.8,
+          "turn": 134.1
+        },
+        {
+          "model": "sandkasten",
+          "x": 29.0,
+          "z": 65.8,
+          "turn": 311.6
+        },
+        {
+          "model": "beet",
+          "x": 32.5,
+          "z": 69.8,
+          "turn": 316.2
+        },
+        {
+          "model": "pool",
+          "x": 22.0,
+          "z": -20.7,
+          "turn": 319.4
+        },
+        {
+          "model": "trampolin",
+          "x": 37.9,
+          "z": 65.4,
+          "turn": 320.6
+        },
+        {
+          "model": "gewaechshaus",
+          "x": -26.3,
+          "z": 116.1,
+          "turn": 325.1
+        },
+        {
+          "model": "schaukel",
+          "x": -17.8,
+          "z": 21.0,
+          "turn": 310.4
+        },
+        {
+          "model": "beet",
+          "x": -6.9,
+          "z": 99.2,
+          "turn": 315.9
+        },
+        {
+          "model": "beet",
+          "x": 101.9,
+          "z": -21.7,
+          "turn": 326.1
+        },
+        {
+          "model": "sitzgruppe",
+          "x": -33.9,
+          "z": 34.6,
+          "turn": 298.2
+        },
+        {
+          "model": "waescheleine",
+          "x": -89.4,
+          "z": 171.7,
+          "turn": 305.3
+        },
+        {
+          "model": "beet",
+          "x": 97.3,
+          "z": -32.7,
+          "turn": 338.4
+        },
+        {
+          "model": "sitzgruppe",
+          "x": -19.5,
+          "z": 113.0,
+          "turn": 325.8
+        },
+        {
+          "model": "garden",
+          "x": 75.8,
+          "z": 30.2,
+          "turn": 320.5
+        },
+        {
+          "model": "sandkasten",
+          "x": -7.0,
+          "z": 105.8,
+          "turn": 315.3
+        },
+        {
+          "model": "beet",
+          "x": 110.8,
+          "z": -49.1,
+          "turn": 320.5
+        },
+        {
+          "model": "pool",
+          "x": 103.4,
+          "z": -37.2,
+          "turn": 327.3
+        },
+        {
+          "model": "trampolin",
+          "x": -49.8,
+          "z": 48.3,
+          "turn": 305.9
+        },
+        {
+          "model": "gewaechshaus",
+          "x": 5.1,
+          "z": 4.8,
+          "turn": 316.3
+        },
+        {
+          "model": "schaukel",
+          "x": -15.1,
+          "z": 24.3,
+          "turn": 307.8
+        },
+        {
+          "model": "beet",
+          "x": 59.9,
+          "z": 19.4,
+          "turn": 322.1
+        },
+        {
+          "model": "beet",
+          "x": -73.8,
+          "z": 67.6,
+          "turn": 312.7
+        },
+        {
+          "model": "sitzgruppe",
+          "x": 48.2,
+          "z": -62.2,
+          "turn": 339.4
+        },
+        {
+          "model": "waescheleine",
+          "x": -10.2,
+          "z": 19.3,
+          "turn": 302.9
+        },
+        {
+          "model": "beet",
+          "x": -46.8,
+          "z": 141.0,
+          "turn": 323.8
+        },
+        {
+          "model": "sitzgruppe",
+          "x": 62.1,
+          "z": 33.9,
+          "turn": 319.7
+        },
+        {
+          "model": "garden",
+          "x": 124.0,
+          "z": -49.3,
+          "turn": 331.4
+        },
+        {
+          "model": "sandkasten",
+          "x": -33.1,
+          "z": 119.2,
+          "turn": 303.4
+        },
+        {
+          "model": "beet",
+          "x": -42.2,
+          "z": 46.4,
+          "turn": 316.7
+        },
+        {
+          "model": "pool",
+          "x": 22.6,
+          "z": 79.8,
+          "turn": 313.3
+        },
+        {
+          "model": "trampolin",
+          "x": -10.8,
+          "z": 111.9,
+          "turn": 304.7
+        },
+        {
+          "model": "gewaechshaus",
+          "x": -13.4,
+          "z": 15.5,
+          "turn": 305.6
+        },
+        {
+          "model": "schaukel",
+          "x": 63.9,
+          "z": 44.8,
+          "turn": 322.6
+        },
+        {
+          "model": "beet",
+          "x": 43.3,
+          "z": -48.8,
+          "turn": 320.3
+        },
+        {
+          "model": "beet",
+          "x": 98.3,
+          "z": -23.9,
+          "turn": 323.2
+        },
+        {
+          "model": "sitzgruppe",
+          "x": -63.8,
+          "z": 57.7,
+          "turn": 313.5
+        },
+        {
+          "model": "waescheleine",
+          "x": -76.7,
+          "z": 74.6,
+          "turn": 306.5
+        },
+        {
+          "model": "beet",
+          "x": -29.9,
+          "z": 28.4,
+          "turn": 313.1
+        },
+        {
+          "model": "sitzgruppe",
+          "x": -1.7,
+          "z": 94.5,
+          "turn": 306.5
+        },
+        {
+          "model": "garden",
+          "x": -38.8,
+          "z": 39.7,
+          "turn": 305.8
+        },
+        {
+          "model": "sandkasten",
+          "x": 94.4,
+          "z": -18.1,
+          "turn": 336.8
+        },
+        {
+          "model": "beet",
+          "x": -63.4,
+          "z": 158.3,
+          "turn": 308.5
+        },
+        {
+          "model": "pool",
+          "x": -67.0,
+          "z": 74.5,
+          "turn": 316.4
+        },
+        {
+          "model": "trampolin",
+          "x": 26.1,
+          "z": -18.3,
+          "turn": 336.6
+        },
+        {
+          "model": "gewaechshaus",
+          "x": 120.1,
+          "z": -51.6,
+          "turn": 339.5
+        }
+      ],
+      "plants": [
+        {
+          "x": 35.5,
+          "z": 15.5,
+          "height": 6.6
+        },
+        {
+          "x": 81.5,
+          "z": -58.5,
+          "height": 4.8
+        },
+        {
+          "x": 96.5,
+          "z": -83.5,
+          "height": 6.6
+        },
+        {
+          "x": -113.5,
+          "z": 157.5,
+          "height": 5.4
+        },
+        {
+          "x": 99.5,
+          "z": -88.5,
+          "height": 4.9
+        },
+        {
+          "x": -33.5,
+          "z": 75.5,
+          "height": 7.4
+        },
+        {
+          "x": 49.5,
+          "z": -5.5,
+          "height": 7.4
+        },
+        {
+          "x": -75.5,
+          "z": 119.5,
+          "height": 7.3
+        },
+        {
+          "x": 40.5,
+          "z": 8.5,
+          "height": 6.1
+        },
+        {
+          "x": -71.5,
+          "z": 114.5,
+          "height": 5.3
+        },
+        {
+          "x": -54.5,
+          "z": 108.5,
+          "height": 3.6
+        },
+        {
+          "x": 104.5,
+          "z": -99.5,
+          "height": 6.5
+        },
+        {
+          "x": -95.5,
+          "z": 154.5,
+          "height": 4.6
+        },
+        {
+          "x": 107.5,
+          "z": -106.5,
+          "height": 4.0
+        },
+        {
+          "x": 78.5,
+          "z": -58.5,
+          "height": 4.1
+        },
+        {
+          "x": 120.5,
+          "z": -101.5,
+          "height": 4.3
+        },
+        {
+          "x": 64.5,
+          "z": -37.5,
+          "height": 3.8
+        },
+        {
+          "x": 113.5,
+          "z": -116.5,
+          "height": 7.1
+        },
+        {
+          "x": 102.5,
+          "z": -105.5,
+          "height": 3.5
+        },
+        {
+          "x": -93.5,
+          "z": 162.5,
+          "height": 5.5
+        },
+        {
+          "x": 51.5,
+          "z": 26.5,
+          "height": 3.9
+        },
+        {
+          "x": -126.5,
+          "z": 153.5,
+          "height": 6.7
+        },
+        {
+          "x": -92.5,
+          "z": 165.5,
+          "height": 5.1
+        },
+        {
+          "x": 96.5,
+          "z": -108.5,
+          "height": 4.6
+        },
+        {
+          "x": -100.5,
+          "z": 174.5,
+          "height": 5.4
+        },
+        {
+          "x": 113.5,
+          "z": -125.5,
+          "height": 9.5
+        },
+        {
+          "x": 93.5,
+          "z": -108.5,
+          "height": 6.4
+        },
+        {
+          "x": -129.5,
+          "z": 151.5,
+          "height": 7.9
+        },
+        {
+          "x": 97.5,
+          "z": -116.5,
+          "height": 6.1
+        },
+        {
+          "x": 135.5,
+          "z": -110.5,
+          "height": 5.7
+        },
+        {
+          "x": 93.5,
+          "z": -111.5,
+          "height": 7.3
+        },
+        {
+          "x": -95.5,
+          "z": 175.5,
+          "height": 14.8
+        },
+        {
+          "x": 66.5,
+          "z": -69.5,
+          "height": 3.9
+        },
+        {
+          "x": -134.5,
+          "z": 152.5,
+          "height": 8.8
+        },
+        {
+          "x": -53.5,
+          "z": 135.5,
+          "height": 8.2
+        },
+        {
+          "x": 33.5,
+          "z": -15.5,
+          "height": 3.5
+        },
+        {
+          "x": 115.5,
+          "z": -62.5,
+          "height": 5.4
+        },
+        {
+          "x": 90.5,
+          "z": -110.5,
+          "height": 7.2
+        },
+        {
+          "x": -103.5,
+          "z": 120.5,
+          "height": 4.0
+        },
+        {
+          "x": 122.5,
+          "z": -72.5,
+          "height": 5.4
+        },
+        {
+          "x": 25.5,
+          "z": -4.5,
+          "height": 9.6
+        },
+        {
+          "x": 39.5,
+          "z": -28.5,
+          "height": 5.2
+        },
+        {
+          "x": -137.5,
+          "z": 152.5,
+          "height": 5.9
+        },
+        {
+          "x": -105.5,
+          "z": 188.5,
+          "height": 7.0
+        },
+        {
+          "x": -103.5,
+          "z": 117.5,
+          "height": 3.5
+        },
+        {
+          "x": -34.5,
+          "z": 47.5,
+          "height": 4.9
+        },
+        {
+          "x": 86.5,
+          "z": -6.5,
+          "height": 3.6
+        },
+        {
+          "x": -32.5,
+          "z": 44.5,
+          "height": 4.4
+        },
+        {
+          "x": -55.5,
+          "z": 144.5,
+          "height": 3.5
+        },
+        {
+          "x": -101.5,
+          "z": 188.5,
+          "height": 10.8
+        },
+        {
+          "x": 82.5,
+          "z": -105.5,
+          "height": 7.4
+        },
+        {
+          "x": 80.5,
+          "z": -102.5,
+          "height": 5.8
+        },
+        {
+          "x": 6.5,
+          "z": 83.5,
+          "height": 4.6
+        },
+        {
+          "x": -128.5,
+          "z": 138.5,
+          "height": 3.7
+        },
+        {
+          "x": 90.5,
+          "z": -120.5,
+          "height": 8.4
+        },
+        {
+          "x": -80.5,
+          "z": 171.5,
+          "height": 7.3
+        },
+        {
+          "x": -52.5,
+          "z": 145.5,
+          "height": 5.5
+        },
+        {
+          "x": 24.5,
+          "z": 71.5,
+          "height": 6.0
+        },
+        {
+          "x": -141.5,
+          "z": 149.5,
+          "height": 7.5
+        },
+        {
+          "x": -84.5,
+          "z": 89.5,
+          "height": 5.3
+        },
+        {
+          "x": -29.5,
+          "z": 37.5,
+          "height": 7.6
+        },
+        {
+          "x": -64.5,
+          "z": 68.5,
+          "height": 4.4
+        },
+        {
+          "x": -34.5,
+          "z": 41.5,
+          "height": 6.6
+        },
+        {
+          "x": 64.5,
+          "z": -82.5,
+          "height": 5.4
+        },
+        {
+          "x": -104.5,
+          "z": 110.5,
+          "height": 12.8
+        },
+        {
+          "x": -131.5,
+          "z": 136.5,
+          "height": 6.1
+        },
+        {
+          "x": 35.5,
+          "z": -36.5,
+          "height": 5.9
+        },
+        {
+          "x": 27.5,
+          "z": 71.5,
+          "height": 5.5
+        },
+        {
+          "x": 147.5,
+          "z": -112.5,
+          "height": 6.5
+        },
+        {
+          "x": -51.5,
+          "z": 148.5,
+          "height": 3.6
+        },
+        {
+          "x": -144.5,
+          "z": 149.5,
+          "height": 8.2
+        },
+        {
+          "x": -99.5,
+          "z": 103.5,
+          "height": 9.0
+        },
+        {
+          "x": 25.5,
+          "z": 74.5,
+          "height": 4.7
+        },
+        {
+          "x": 55.5,
+          "z": -72.5,
+          "height": 6.6
+        },
+        {
+          "x": 32.5,
+          "z": -34.5,
+          "height": 5.6
+        },
+        {
+          "x": 148.5,
+          "z": -117.5,
+          "height": 5.7
+        },
+        {
+          "x": -150.5,
+          "z": 163.5,
+          "height": 8.4
+        },
+        {
+          "x": 34.5,
+          "z": -40.5,
+          "height": 5.9
+        },
+        {
+          "x": 32.5,
+          "z": -37.5,
+          "height": 7.7
+        },
+        {
+          "x": -101.5,
+          "z": 197.5,
+          "height": 7.0
+        },
+        {
+          "x": -150.5,
+          "z": 159.5,
+          "height": 10.1
+        },
+        {
+          "x": -52.5,
+          "z": 153.5,
+          "height": 12.6
+        },
+        {
+          "x": 150.5,
+          "z": -113.5,
+          "height": 6.2
+        },
+        {
+          "x": 86.5,
+          "z": -128.5,
+          "height": 4.2
+        },
+        {
+          "x": -100.5,
+          "z": 99.5,
+          "height": 10.5
+        },
+        {
+          "x": 15.5,
+          "z": -11.5,
+          "height": 3.6
+        },
+        {
+          "x": -14.5,
+          "z": 113.5,
+          "height": 5.6
+        },
+        {
+          "x": -150.5,
+          "z": 153.5,
+          "height": 9.3
+        },
+        {
+          "x": -113.5,
+          "z": 111.5,
+          "height": 3.6
+        },
+        {
+          "x": 87.5,
+          "z": -131.5,
+          "height": 4.3
+        },
+        {
+          "x": -98.5,
+          "z": 198.5,
+          "height": 6.8
+        },
+        {
+          "x": -119.5,
+          "z": 202.5,
+          "height": 6.8
+        },
+        {
+          "x": -102.5,
+          "z": 200.5,
+          "height": 6.7
+        },
+        {
+          "x": 151.5,
+          "z": -117.5,
+          "height": 6.6
+        },
+        {
+          "x": -105.5,
+          "z": 201.5,
+          "height": 5.4
+        },
+        {
+          "x": -153.5,
+          "z": 164.5,
+          "height": 8.8
+        },
+        {
+          "x": 43.5,
+          "z": -61.5,
+          "height": 3.6
+        },
+        {
+          "x": -130.5,
+          "z": 200.5,
+          "height": 3.9
+        },
+        {
+          "x": 23.5,
+          "z": -28.5,
+          "height": 14.1
+        },
+        {
+          "x": 30.5,
+          "z": -40.5,
+          "height": 6.3
+        },
+        {
+          "x": -54.5,
+          "z": 159.5,
+          "height": 18.0
+        },
+        {
+          "x": -40.5,
+          "z": 144.5,
+          "height": 9.8
+        },
+        {
+          "x": -21.5,
+          "z": 123.5,
+          "height": 4.2
+        },
+        {
+          "x": 90.5,
+          "z": 9.5,
+          "height": 7.4
+        },
+        {
+          "x": -130.5,
+          "z": 125.5,
+          "height": 3.6
+        },
+        {
+          "x": -46.5,
+          "z": 152.5,
+          "height": 9.2
+        },
+        {
+          "x": 109.5,
+          "z": -20.5,
+          "height": 5.2
+        },
+        {
+          "x": 90.5,
+          "z": 12.5,
+          "height": 3.5
+        },
+        {
+          "x": 87.5,
+          "z": 17.5,
+          "height": 5.0
+        },
+        {
+          "x": -155.5,
+          "z": 159.5,
+          "height": 14.3
+        },
+        {
+          "x": 20.5,
+          "z": 88.5,
+          "height": 5.4
+        },
+        {
+          "x": 84.5,
+          "z": -133.5,
+          "height": 3.6
+        },
+        {
+          "x": 23.5,
+          "z": -33.5,
+          "height": 9.9
+        },
+        {
+          "x": -153.5,
+          "z": 149.5,
+          "height": 5.9
+        },
+        {
+          "x": 9.5,
+          "z": 98.5,
+          "height": 4.1
+        },
+        {
+          "x": 1.5,
+          "z": -2.5,
+          "height": 10.9
+        },
+        {
+          "x": 39.5,
+          "z": 73.5,
+          "height": 5.4
+        },
+        {
+          "x": -102.5,
+          "z": 204.5,
+          "height": 7.1
+        },
+        {
+          "x": -66.5,
+          "z": 175.5,
+          "height": 11.2
+        },
+        {
+          "x": -42.5,
+          "z": 151.5,
+          "height": 10.9
+        },
+        {
+          "x": -133.5,
+          "z": 124.5,
+          "height": 4.9
+        },
+        {
+          "x": -30.5,
+          "z": 137.5,
+          "height": 3.8
+        },
+        {
+          "x": 93.5,
+          "z": 10.5,
+          "height": 5.8
+        },
+        {
+          "x": -78.5,
+          "z": 66.5,
+          "height": 12.7
+        },
+        {
+          "x": 131.5,
+          "z": -51.5,
+          "height": 5.0
+        },
+        {
+          "x": 18.5,
+          "z": -28.5,
+          "height": 14.3
+        },
+        {
+          "x": 97.5,
+          "z": 5.5,
+          "height": 3.5
+        },
+        {
+          "x": 52.5,
+          "z": 64.5,
+          "height": 3.8
+        },
+        {
+          "x": 112.5,
+          "z": -17.5,
+          "height": 4.0
+        },
+        {
+          "x": 28.5,
+          "z": -47.5,
+          "height": 15.1
+        },
+        {
+          "x": 105.5,
+          "z": -5.5,
+          "height": 3.8
+        },
+        {
+          "x": -159.5,
+          "z": 164.5,
+          "height": 15.0
+        },
+        {
+          "x": 32.5,
+          "z": -54.5,
+          "height": 7.7
+        },
+        {
+          "x": 41.5,
+          "z": -69.5,
+          "height": 3.6
+        },
+        {
+          "x": 42.5,
+          "z": 74.5,
+          "height": 6.0
+        },
+        {
+          "x": -106.5,
+          "z": 93.5,
+          "height": 6.2
+        },
+        {
+          "x": 19.5,
+          "z": -34.5,
+          "height": 7.0
+        },
+        {
+          "x": -137.5,
+          "z": 123.5,
+          "height": 9.9
+        },
+        {
+          "x": -27.5,
+          "z": 139.5,
+          "height": 7.2
+        },
+        {
+          "x": 85.5,
+          "z": 30.5,
+          "height": 5.7
+        },
+        {
+          "x": 45.5,
+          "z": 73.5,
+          "height": 8.8
+        },
+        {
+          "x": 99.5,
+          "z": -149.5,
+          "height": 4.5
+        },
+        {
+          "x": 55.5,
+          "z": -95.5,
+          "height": 7.9
+        },
+        {
+          "x": 32.5,
+          "z": -57.5,
+          "height": 6.2
+        },
+        {
+          "x": -67.5,
+          "z": 50.5,
+          "height": 5.4
+        },
+        {
+          "x": -135.5,
+          "z": 119.5,
+          "height": 5.8
+        },
+        {
+          "x": 67.5,
+          "z": 56.5,
+          "height": 7.6
+        },
+        {
+          "x": -162.5,
+          "z": 171.5,
+          "height": 12.1
+        },
+        {
+          "x": 88.5,
+          "z": 29.5,
+          "height": 3.7
+        },
+        {
+          "x": -102.5,
+          "z": 84.5,
+          "height": 8.1
+        },
+        {
+          "x": -84.5,
+          "z": 64.5,
+          "height": 4.7
+        },
+        {
+          "x": -151.5,
+          "z": 133.5,
+          "height": 3.7
+        },
+        {
+          "x": 27.5,
+          "z": -54.5,
+          "height": 12.4
+        },
+        {
+          "x": 7.5,
+          "z": 109.5,
+          "height": 16.2
+        },
+        {
+          "x": -119.5,
+          "z": 101.5,
+          "height": 3.6
+        },
+        {
+          "x": 52.5,
+          "z": -96.5,
+          "height": 5.3
+        },
+        {
+          "x": -141.5,
+          "z": 122.5,
+          "height": 4.8
+        },
+        {
+          "x": -138.5,
+          "z": 119.5,
+          "height": 8.2
+        },
+        {
+          "x": 160.5,
+          "z": -88.5,
+          "height": 3.6
+        },
+        {
+          "x": -164.5,
+          "z": 165.5,
+          "height": 6.3
+        },
+        {
+          "x": -131.5,
+          "z": 112.5,
+          "height": 3.5
+        },
+        {
+          "x": -163.5,
+          "z": 175.5,
+          "height": 10.4
+        },
+        {
+          "x": 87.5,
+          "z": -147.5,
+          "height": 15.5
+        },
+        {
+          "x": 12.5,
+          "z": -31.5,
+          "height": 4.3
+        },
+        {
+          "x": -164.5,
+          "z": 158.5,
+          "height": 7.4
+        },
+        {
+          "x": -105.5,
+          "z": 84.5,
+          "height": 6.8
+        },
+        {
+          "x": 161.5,
+          "z": -127.5,
+          "height": 3.7
+        },
+        {
+          "x": 52.5,
+          "z": 74.5,
+          "height": 3.7
+        },
+        {
+          "x": 97.5,
+          "z": 21.5,
+          "height": 4.7
+        },
+        {
+          "x": -144.5,
+          "z": 121.5,
+          "height": 5.8
+        },
+        {
+          "x": 9.5,
+          "z": -31.5,
+          "height": 5.4
+        },
+        {
+          "x": 133.5,
+          "z": -36.5,
+          "height": 6.8
+        },
+        {
+          "x": -123.5,
+          "z": 100.5,
+          "height": 4.7
+        },
+        {
+          "x": -148.5,
+          "z": 205.5,
+          "height": 6.7
+        },
+        {
+          "x": 96.5,
+          "z": -155.5,
+          "height": 6.0
+        },
+        {
+          "x": 86.5,
+          "z": 41.5,
+          "height": 4.0
+        },
+        {
+          "x": -2.5,
+          "z": -14.5,
+          "height": 8.0
+        },
+        {
+          "x": 139.5,
+          "z": -45.5,
+          "height": 4.5
+        },
+        {
+          "x": 100.5,
+          "z": 19.5,
+          "height": 4.0
+        },
+        {
+          "x": -167.5,
+          "z": 157.5,
+          "height": 6.5
+        },
+        {
+          "x": 36.5,
+          "z": 90.5,
+          "height": 5.5
+        },
+        {
+          "x": -126.5,
+          "z": 102.5,
+          "height": 3.9
+        },
+        {
+          "x": 166.5,
+          "z": -94.5,
+          "height": 3.9
+        },
+        {
+          "x": 162.5,
+          "z": -130.5,
+          "height": 3.7
+        },
+        {
+          "x": 14.5,
+          "z": -41.5,
+          "height": 10.2
+        },
+        {
+          "x": -75.5,
+          "z": 48.5,
+          "height": 3.9
+        },
+        {
+          "x": 33.5,
+          "z": 93.5,
+          "height": 7.0
+        },
+        {
+          "x": -167.5,
+          "z": 153.5,
+          "height": 5.3
+        },
+        {
+          "x": -24.5,
+          "z": 3.5,
+          "height": 4.5
+        },
+        {
+          "x": 6.5,
+          "z": -29.5,
+          "height": 5.9
+        },
+        {
+          "x": -109.5,
+          "z": 83.5,
+          "height": 8.7
+        },
+        {
+          "x": -168.5,
+          "z": 173.5,
+          "height": 12.6
+        },
+        {
+          "x": 142.5,
+          "z": -47.5,
+          "height": 5.4
+        },
+        {
+          "x": -169.5,
+          "z": 168.5,
+          "height": 13.1
+        },
+        {
+          "x": 100.5,
+          "z": 22.5,
+          "height": 4.7
+        },
+        {
+          "x": 136.5,
+          "z": -36.5,
+          "height": 7.8
+        },
+        {
+          "x": -64.5,
+          "z": 191.5,
+          "height": 5.0
+        },
+        {
+          "x": -151.5,
+          "z": 206.5,
+          "height": 5.2
+        },
+        {
+          "x": 36.5,
+          "z": 93.5,
+          "height": 4.4
+        },
+        {
+          "x": 163.5,
+          "z": -80.5,
+          "height": 4.3
+        },
+        {
+          "x": 135.5,
+          "z": -33.5,
+          "height": 5.2
+        },
+        {
+          "x": 20.5,
+          "z": -56.5,
+          "height": 5.7
+        },
+        {
+          "x": 10.5,
+          "z": -40.5,
+          "height": 6.1
+        },
+        {
+          "x": -4.5,
+          "z": -17.5,
+          "height": 7.0
+        },
+        {
+          "x": 81.5,
+          "z": -151.5,
+          "height": 10.9
+        },
+        {
+          "x": 7.5,
+          "z": -36.5,
+          "height": 3.8
+        },
+        {
+          "x": -170.5,
+          "z": 152.5,
+          "height": 4.4
+        },
+        {
+          "x": 167.5,
+          "z": -128.5,
+          "height": 4.9
+        },
+        {
+          "x": -77.5,
+          "z": 44.5,
+          "height": 6.0
+        },
+        {
+          "x": 24.5,
+          "z": -66.5,
+          "height": 6.4
+        },
+        {
+          "x": -172.5,
+          "z": 160.5,
+          "height": 6.8
+        },
+        {
+          "x": 10.5,
+          "z": -43.5,
+          "height": 5.7
+        },
+        {
+          "x": 158.5,
+          "z": -144.5,
+          "height": 7.6
+        },
+        {
+          "x": 50.5,
+          "z": -110.5,
+          "height": 4.2
+        },
+        {
+          "x": 126.5,
+          "z": -13.5,
+          "height": 4.8
+        },
+        {
+          "x": -170.5,
+          "z": 184.5,
+          "height": 12.9
+        },
+        {
+          "x": 7.5,
+          "z": -40.5,
+          "height": 3.5
+        },
+        {
+          "x": 19.5,
+          "z": -60.5,
+          "height": 11.1
+        },
+        {
+          "x": -0.5,
+          "z": -27.5,
+          "height": 11.1
+        },
+        {
+          "x": 69.5,
+          "z": 70.5,
+          "height": 5.5
+        },
+        {
+          "x": 84.5,
+          "z": 54.5,
+          "height": 6.2
+        },
+        {
+          "x": 24.5,
+          "z": -69.5,
+          "height": 3.7
+        },
+        {
+          "x": -173.5,
+          "z": 174.5,
+          "height": 7.3
+        },
+        {
+          "x": 71.5,
+          "z": -146.5,
+          "height": 4.8
+        },
+        {
+          "x": 39.5,
+          "z": -95.5,
+          "height": 17.3
+        },
+        {
+          "x": 1.5,
+          "z": -32.5,
+          "height": 6.6
+        },
+        {
+          "x": -173.5,
+          "z": 152.5,
+          "height": 7.0
+        },
+        {
+          "x": 126.5,
+          "z": -10.5,
+          "height": 5.2
+        },
+        {
+          "x": -132.5,
+          "z": 98.5,
+          "height": 3.7
+        },
+        {
+          "x": -60.5,
+          "z": 25.5,
+          "height": 5.7
+        },
+        {
+          "x": -77.5,
+          "z": 40.5,
+          "height": 10.7
+        },
+        {
+          "x": 88.5,
+          "z": -160.5,
+          "height": 5.4
+        },
+        {
+          "x": -114.5,
+          "z": 79.5,
+          "height": 12.6
+        },
+        {
+          "x": -33.5,
+          "z": 2.5,
+          "height": 3.9
+        },
+        {
+          "x": 53.5,
+          "z": -120.5,
+          "height": 3.7
+        },
+        {
+          "x": -175.5,
+          "z": 168.5,
+          "height": 15.5
+        },
+        {
+          "x": -69.5,
+          "z": 32.5,
+          "height": 9.9
+        },
+        {
+          "x": 19.5,
+          "z": -64.5,
+          "height": 11.1
+        },
+        {
+          "x": 168.5,
+          "z": -135.5,
+          "height": 4.9
+        },
+        {
+          "x": 47.5,
+          "z": -111.5,
+          "height": 5.8
+        },
+        {
+          "x": -81.5,
+          "z": 43.5,
+          "height": 6.5
+        },
+        {
+          "x": 167.5,
+          "z": -138.5,
+          "height": 7.1
+        },
+        {
+          "x": -156.5,
+          "z": 210.5,
+          "height": 6.9
+        },
+        {
+          "x": 59.5,
+          "z": 82.5,
+          "height": 11.9
+        },
+        {
+          "x": 111.5,
+          "z": 18.5,
+          "height": 4.6
+        },
+        {
+          "x": -135.5,
+          "z": 98.5,
+          "height": 7.1
+        },
+        {
+          "x": -151.5,
+          "z": 215.5,
+          "height": 5.3
+        },
+        {
+          "x": -172.5,
+          "z": 189.5,
+          "height": 12.5
+        },
+        {
+          "x": -76.5,
+          "z": 36.5,
+          "height": 6.5
+        },
+        {
+          "x": -110.5,
+          "z": 71.5,
+          "height": 16.2
+        },
+        {
+          "x": -28.5,
+          "z": -4.5,
+          "height": 7.4
+        },
+        {
+          "x": 66.5,
+          "z": -145.5,
+          "height": 5.6
+        },
+        {
+          "x": 177.5,
+          "z": -110.5,
+          "height": 5.1
+        },
+        {
+          "x": -58.5,
+          "z": 20.5,
+          "height": 10.5
+        },
+        {
+          "x": -102.5,
+          "z": 61.5,
+          "height": 18.0
+        },
+        {
+          "x": -73.5,
+          "z": 32.5,
+          "height": 10.2
+        },
+        {
+          "x": 7.5,
+          "z": -49.5,
+          "height": 15.0
+        },
+        {
+          "x": 55.5,
+          "z": -129.5,
+          "height": 10.1
+        },
+        {
+          "x": -40.5,
+          "z": 4.5,
+          "height": 6.2
+        },
+        {
+          "x": -81.5,
+          "z": 39.5,
+          "height": 10.3
+        },
+        {
+          "x": -123.5,
+          "z": 84.5,
+          "height": 4.4
+        },
+        {
+          "x": 172.5,
+          "z": -134.5,
+          "height": 7.7
+        },
+        {
+          "x": 99.5,
+          "z": 42.5,
+          "height": 4.6
+        },
+        {
+          "x": -75.5,
+          "z": 214.5,
+          "height": 4.3
+        },
+        {
+          "x": -11.5,
+          "z": -21.5,
+          "height": 5.3
+        },
+        {
+          "x": 63.5,
+          "z": 82.5,
+          "height": 10.5
+        },
+        {
+          "x": 28.5,
+          "z": -86.5,
+          "height": 9.8
+        },
+        {
+          "x": 171.5,
+          "z": -137.5,
+          "height": 8.6
+        },
+        {
+          "x": -172.5,
+          "z": 194.5,
+          "height": 10.7
+        },
+        {
+          "x": -63.5,
+          "z": 22.5,
+          "height": 6.8
+        },
+        {
+          "x": -154.5,
+          "z": 216.5,
+          "height": 5.7
+        },
+        {
+          "x": 98.5,
+          "z": 45.5,
+          "height": 4.2
+        },
+        {
+          "x": 46.5,
+          "z": -117.5,
+          "height": 6.6
+        },
+        {
+          "x": -159.5,
+          "z": 212.5,
+          "height": 5.6
+        },
+        {
+          "x": 170.5,
+          "z": -140.5,
+          "height": 6.4
+        },
+        {
+          "x": -143.5,
+          "z": 223.5,
+          "height": 4.1
+        },
+        {
+          "x": -5.5,
+          "z": -31.5,
+          "height": 8.8
+        },
+        {
+          "x": -79.5,
+          "z": 35.5,
+          "height": 6.2
+        },
+        {
+          "x": 1.5,
+          "z": -43.5,
+          "height": 4.6
+        },
+        {
+          "x": -54.5,
+          "z": 13.5,
+          "height": 12.3
+        },
+        {
+          "x": 50.5,
+          "z": -125.5,
+          "height": 12.9
+        },
+        {
+          "x": 180.5,
+          "z": -114.5,
+          "height": 3.5
+        },
+        {
+          "x": -95.5,
+          "z": 49.5,
+          "height": 5.0
+        },
+        {
+          "x": -70.5,
+          "z": 25.5,
+          "height": 18.0
+        },
+        {
+          "x": 19.5,
+          "z": -76.5,
+          "height": 9.5
+        },
+        {
+          "x": -59.5,
+          "z": 203.5,
+          "height": 4.9
+        },
+        {
+          "x": -14.5,
+          "z": -22.5,
+          "height": 7.5
+        },
+        {
+          "x": -108.5,
+          "z": 231.5,
+          "height": 4.5
+        },
+        {
+          "x": 18.5,
+          "z": 124.5,
+          "height": 5.3
+        },
+        {
+          "x": -82.5,
+          "z": 35.5,
+          "height": 7.3
+        },
+        {
+          "x": -173.5,
+          "z": 131.5,
+          "height": 6.7
+        },
+        {
+          "x": -77.5,
+          "z": 30.5,
+          "height": 10.4
+        },
+        {
+          "x": 181.5,
+          "z": -117.5,
+          "height": 5.9
+        },
+        {
+          "x": 32.5,
+          "z": -99.5,
+          "height": 15.7
+        },
+        {
+          "x": 45.5,
+          "z": -121.5,
+          "height": 11.4
+        },
+        {
+          "x": -178.5,
+          "z": 189.5,
+          "height": 5.2
+        },
+        {
+          "x": 11.5,
+          "z": 131.5,
+          "height": 4.2
+        },
+        {
+          "x": -182.5,
+          "z": 155.5,
+          "height": 5.8
+        },
+        {
+          "x": -64.5,
+          "z": 18.5,
+          "height": 9.9
+        },
+        {
+          "x": -12.5,
+          "z": -26.5,
+          "height": 10.2
+        },
+        {
+          "x": -177.5,
+          "z": 193.5,
+          "height": 9.1
+        },
+        {
+          "x": -60.5,
+          "z": 206.5,
+          "height": 3.6
+        },
+        {
+          "x": 21.5,
+          "z": -83.5,
+          "height": 18.0
+        },
+        {
+          "x": -110.5,
+          "z": 61.5,
+          "height": 6.5
+        },
+        {
+          "x": 23.5,
+          "z": 122.5,
+          "height": 6.0
+        },
+        {
+          "x": 0.5,
+          "z": -49.5,
+          "height": 5.0
+        },
+        {
+          "x": -4.5,
+          "z": -41.5,
+          "height": 15.7
+        },
+        {
+          "x": -184.5,
+          "z": 171.5,
+          "height": 5.4
+        },
+        {
+          "x": -45.5,
+          "z": 0.5,
+          "height": 4.5
+        },
+        {
+          "x": -174.5,
+          "z": 128.5,
+          "height": 8.5
+        },
+        {
+          "x": 62.5,
+          "z": -152.5,
+          "height": 6.6
+        },
+        {
+          "x": -140.5,
+          "z": 230.5,
+          "height": 3.9
+        },
+        {
+          "x": 184.5,
+          "z": -117.5,
+          "height": 3.5
+        },
+        {
+          "x": 86.5,
+          "z": 69.5,
+          "height": 11.5
+        },
+        {
+          "x": -157.5,
+          "z": 221.5,
+          "height": 7.3
+        },
+        {
+          "x": -9.5,
+          "z": -35.5,
+          "height": 6.8
+        },
+        {
+          "x": 47.5,
+          "z": 104.5,
+          "height": 3.6
+        },
+        {
+          "x": 21.5,
+          "z": 126.5,
+          "height": 3.8
+        },
+        {
+          "x": 82.5,
+          "z": 74.5,
+          "height": 14.5
+        },
+        {
+          "x": -180.5,
+          "z": 192.5,
+          "height": 4.4
+        },
+        {
+          "x": -115.5,
+          "z": 64.5,
+          "height": 5.6
+        },
+        {
+          "x": -163.5,
+          "z": 217.5,
+          "height": 6.6
+        },
+        {
+          "x": -101.5,
+          "z": 48.5,
+          "height": 6.4
+        },
+        {
+          "x": -69.5,
+          "z": 18.5,
+          "height": 13.1
+        },
+        {
+          "x": -125.5,
+          "z": 235.5,
+          "height": 3.6
+        },
+        {
+          "x": -62.5,
+          "z": 12.5,
+          "height": 8.0
+        },
+        {
+          "x": 179.5,
+          "z": -137.5,
+          "height": 9.4
+        },
+        {
+          "x": 34.5,
+          "z": -110.5,
+          "height": 15.4
+        },
+        {
+          "x": -178.5,
+          "z": 198.5,
+          "height": 12.0
+        },
+        {
+          "x": -0.5,
+          "z": -52.5,
+          "height": 7.5
+        },
+        {
+          "x": -111.5,
+          "z": 58.5,
+          "height": 8.3
+        },
+        {
+          "x": 70.5,
+          "z": 86.5,
+          "height": 6.3
+        },
+        {
+          "x": -2.5,
+          "z": -49.5,
+          "height": 6.3
+        },
+        {
+          "x": -155.5,
+          "z": 224.5,
+          "height": 7.9
+        },
+        {
+          "x": -16.5,
+          "z": -27.5,
+          "height": 10.7
+        },
+        {
+          "x": -77.5,
+          "z": 24.5,
+          "height": 15.8
+        },
+        {
+          "x": -119.5,
+          "z": 67.5,
+          "height": 5.2
+        },
+        {
+          "x": 186.5,
+          "z": -114.5,
+          "height": 5.3
+        },
+        {
+          "x": -174.5,
+          "z": 124.5,
+          "height": 7.2
+        },
+        {
+          "x": 97.5,
+          "z": 59.5,
+          "height": 5.3
+        },
+        {
+          "x": 100.5,
+          "z": 55.5,
+          "height": 5.8
+        },
+        {
+          "x": -173.5,
+          "z": 207.5,
+          "height": 4.1
+        },
+        {
+          "x": 79.5,
+          "z": 79.5,
+          "height": 10.7
+        },
+        {
+          "x": 109.5,
+          "z": 42.5,
+          "height": 3.9
+        },
+        {
+          "x": -59.5,
+          "z": 8.5,
+          "height": 9.9
+        },
+        {
+          "x": 106.5,
+          "z": 47.5,
+          "height": 5.4
+        },
+        {
+          "x": -186.5,
+          "z": 151.5,
+          "height": 6.7
+        },
+        {
+          "x": 75.5,
+          "z": 83.5,
+          "height": 5.6
+        },
+        {
+          "x": 92.5,
+          "z": 66.5,
+          "height": 4.8
+        },
+        {
+          "x": 115.5,
+          "z": 33.5,
+          "height": 5.7
+        },
+        {
+          "x": -30.5,
+          "z": -16.5,
+          "height": 11.1
+        },
+        {
+          "x": 28.5,
+          "z": 123.5,
+          "height": 6.2
+        },
+        {
+          "x": -13.5,
+          "z": -33.5,
+          "height": 9.1
+        },
+        {
+          "x": -158.5,
+          "z": 105.5,
+          "height": 7.4
+        },
+        {
+          "x": 20.5,
+          "z": -90.5,
+          "height": 18.0
+        },
+        {
+          "x": 38.5,
+          "z": -120.5,
+          "height": 18.0
+        },
+        {
+          "x": 140.5,
+          "z": -7.5,
+          "height": 5.1
+        },
+        {
+          "x": 119.5,
+          "z": 27.5,
+          "height": 5.3
+        },
+        {
+          "x": 90.5,
+          "z": 69.5,
+          "height": 3.9
+        },
+        {
+          "x": 142.5,
+          "z": -10.5,
+          "height": 5.8
+        },
+        {
+          "x": 37.5,
+          "z": 116.5,
+          "height": 5.7
+        },
+        {
+          "x": -105.5,
+          "z": 49.5,
+          "height": 3.8
+        },
+        {
+          "x": 127.5,
+          "z": 14.5,
+          "height": 5.6
+        },
+        {
+          "x": 62.5,
+          "z": -157.5,
+          "height": 12.8
+        },
+        {
+          "x": -158.5,
+          "z": 224.5,
+          "height": 8.5
+        },
+        {
+          "x": 166.5,
+          "z": -159.5,
+          "height": 5.5
+        },
+        {
+          "x": -121.5,
+          "z": 238.5,
+          "height": 6.5
+        },
+        {
+          "x": -66.5,
+          "z": 12.5,
+          "height": 9.4
+        },
+        {
+          "x": -129.5,
+          "z": 237.5,
+          "height": 8.0
+        },
+        {
+          "x": 31.5,
+          "z": 122.5,
+          "height": 8.2
+        },
+        {
+          "x": -3.5,
+          "z": -52.5,
+          "height": 5.2
+        },
+        {
+          "x": -96.5,
+          "z": 39.5,
+          "height": 3.4
+        },
+        {
+          "x": -111.5,
+          "z": 54.5,
+          "height": 5.9
+        },
+        {
+          "x": 74.5,
+          "z": 86.5,
+          "height": 4.7
+        },
+        {
+          "x": -174.5,
+          "z": 120.5,
+          "height": 10.9
+        },
+        {
+          "x": -5.5,
+          "z": -49.5,
+          "height": 7.6
+        },
+        {
+          "x": -171.5,
+          "z": 116.5,
+          "height": 11.8
+        },
+        {
+          "x": -1.5,
+          "z": -56.5,
+          "height": 4.7
+        },
+        {
+          "x": 189.5,
+          "z": -111.5,
+          "height": 5.0
+        },
+        {
+          "x": -108.5,
+          "z": 50.5,
+          "height": 5.7
+        },
+        {
+          "x": -4.5,
+          "z": 157.5,
+          "height": 5.4
+        },
+        {
+          "x": -104.5,
+          "z": 46.5,
+          "height": 4.2
+        },
+        {
+          "x": -20.5,
+          "z": -27.5,
+          "height": 5.4
+        },
+        {
+          "x": -52.5,
+          "z": -0.5,
+          "height": 8.9
+        },
+        {
+          "x": 189.5,
+          "z": -114.5,
+          "height": 7.0
+        },
+        {
+          "x": -10.5,
+          "z": -42.5,
+          "height": 5.9
+        },
+        {
+          "x": 54.5,
+          "z": 104.5,
+          "height": 5.2
+        },
+        {
+          "x": 165.5,
+          "z": -162.5,
+          "height": 4.8
+        },
+        {
+          "x": -114.5,
+          "z": 56.5,
+          "height": 6.5
+        },
+        {
+          "x": -158.5,
+          "z": 102.5,
+          "height": 5.2
+        },
+        {
+          "x": -106.5,
+          "z": 239.5,
+          "height": 4.1
+        },
+        {
+          "x": -125.5,
+          "z": 239.5,
+          "height": 11.3
+        },
+        {
+          "x": -161.5,
+          "z": 224.5,
+          "height": 6.3
+        },
+        {
+          "x": -149.5,
+          "z": 93.5,
+          "height": 5.0
+        },
+        {
+          "x": 183.5,
+          "z": -138.5,
+          "height": 7.7
+        },
+        {
+          "x": 10.5,
+          "z": -78.5,
+          "height": 5.1
+        },
+        {
+          "x": 25.5,
+          "z": -103.5,
+          "height": 18.0
+        },
+        {
+          "x": 37.5,
+          "z": 119.5,
+          "height": 5.6
+        },
+        {
+          "x": 87.5,
+          "z": 76.5,
+          "height": 12.1
+        },
+        {
+          "x": -1.5,
+          "z": 155.5,
+          "height": 6.3
+        },
+        {
+          "x": 170.5,
+          "z": -158.5,
+          "height": 4.2
+        },
+        {
+          "x": -83.5,
+          "z": 24.5,
+          "height": 5.4
+        },
+        {
+          "x": -158.5,
+          "z": 227.5,
+          "height": 6.5
+        },
+        {
+          "x": -178.5,
+          "z": 122.5,
+          "height": 8.1
+        },
+        {
+          "x": 31.5,
+          "z": 125.5,
+          "height": 5.9
+        },
+        {
+          "x": -184.5,
+          "z": 197.5,
+          "height": 4.4
+        },
+        {
+          "x": -164.5,
+          "z": 223.5,
+          "height": 4.5
+        },
+        {
+          "x": -77.5,
+          "z": 18.5,
+          "height": 6.4
+        },
+        {
+          "x": -10.5,
+          "z": -45.5,
+          "height": 7.7
+        },
+        {
+          "x": -4.5,
+          "z": -55.5,
+          "height": 7.3
+        },
+        {
+          "x": 13.5,
+          "z": -85.5,
+          "height": 10.1
+        },
+        {
+          "x": -43.5,
+          "z": -10.5,
+          "height": 7.4
+        },
+        {
+          "x": -6.5,
+          "z": -52.5,
+          "height": 7.8
+        },
+        {
+          "x": 183.5,
+          "z": -141.5,
+          "height": 8.7
+        },
+        {
+          "x": 34.5,
+          "z": 123.5,
+          "height": 8.1
+        },
+        {
+          "x": -74.5,
+          "z": 15.5,
+          "height": 4.3
+        },
+        {
+          "x": -120.5,
+          "z": 241.5,
+          "height": 7.8
+        },
+        {
+          "x": -118.5,
+          "z": 58.5,
+          "height": 6.9
+        },
+        {
+          "x": -104.5,
+          "z": 43.5,
+          "height": 5.0
+        },
+        {
+          "x": -13.5,
+          "z": -41.5,
+          "height": 4.3
+        },
+        {
+          "x": -71.5,
+          "z": 12.5,
+          "height": 8.7
+        },
+        {
+          "x": 168.5,
+          "z": -162.5,
+          "height": 5.2
+        },
+        {
+          "x": -51.5,
+          "z": -4.5,
+          "height": 10.7
+        },
+        {
+          "x": 190.5,
+          "z": -90.5,
+          "height": 3.7
+        },
+        {
+          "x": -20.5,
+          "z": -31.5,
+          "height": 4.9
+        },
+        {
+          "x": -149.5,
+          "z": 90.5,
+          "height": 7.1
+        },
+        {
+          "x": -111.5,
+          "z": 49.5,
+          "height": 4.4
+        },
+        {
+          "x": -115.5,
+          "z": 53.5,
+          "height": 7.7
+        },
+        {
+          "x": -64.5,
+          "z": 5.5,
+          "height": 13.1
+        },
+        {
+          "x": -96.5,
+          "z": 240.5,
+          "height": 5.1
+        },
+        {
+          "x": 173.5,
+          "z": -158.5,
+          "height": 3.7
+        },
+        {
+          "x": 183.5,
+          "z": -144.5,
+          "height": 7.2
+        },
+        {
+          "x": -154.5,
+          "z": 94.5,
+          "height": 5.8
+        },
+        {
+          "x": -108.5,
+          "z": 45.5,
+          "height": 10.3
+        },
+        {
+          "x": -80.5,
+          "z": 18.5,
+          "height": 5.9
+        },
+        {
+          "x": 37.5,
+          "z": 123.5,
+          "height": 6.2
+        },
+        {
+          "x": -84.5,
+          "z": 21.5,
+          "height": 8.7
+        },
+        {
+          "x": -77.5,
+          "z": 15.5,
+          "height": 5.8
+        },
+        {
+          "x": -158.5,
+          "z": 97.5,
+          "height": 4.9
+        },
+        {
+          "x": -118.5,
+          "z": 55.5,
+          "height": 6.7
+        },
+        {
+          "x": -152.5,
+          "z": 91.5,
+          "height": 8.0
+        },
+        {
+          "x": -76.5,
+          "z": 233.5,
+          "height": 5.1
+        },
+        {
+          "x": 187.5,
+          "z": -138.5,
+          "height": 6.2
+        },
+        {
+          "x": -114.5,
+          "z": 50.5,
+          "height": 9.0
+        },
+        {
+          "x": -124.5,
+          "z": 243.5,
+          "height": 10.6
+        },
+        {
+          "x": -161.5,
+          "z": 229.5,
+          "height": 3.8
+        },
+        {
+          "x": -180.5,
+          "z": 210.5,
+          "height": 7.1
+        },
+        {
+          "x": -5.5,
+          "z": -59.5,
+          "height": 6.6
+        },
+        {
+          "x": 166.5,
+          "z": -167.5,
+          "height": 5.2
+        },
+        {
+          "x": 183.5,
+          "z": -147.5,
+          "height": 3.9
+        },
+        {
+          "x": -69.5,
+          "z": 7.5,
+          "height": 12.2
+        },
+        {
+          "x": -170.5,
+          "z": 222.5,
+          "height": 5.8
+        },
+        {
+          "x": -128.5,
+          "z": 243.5,
+          "height": 9.1
+        },
+        {
+          "x": -20.5,
+          "z": -35.5,
+          "height": 7.3
+        },
+        {
+          "x": -17.5,
+          "z": -40.5,
+          "height": 9.5
+        },
+        {
+          "x": 84.5,
+          "z": -180.5,
+          "height": 4.3
+        },
+        {
+          "x": -59.5,
+          "z": -1.5,
+          "height": 16.6
+        },
+        {
+          "x": -162.5,
+          "z": 99.5,
+          "height": 10.0
+        },
+        {
+          "x": 13.5,
+          "z": -92.5,
+          "height": 18.0
+        },
+        {
+          "x": -176.5,
+          "z": 113.5,
+          "height": 13.1
+        },
+        {
+          "x": -180.5,
+          "z": 118.5,
+          "height": 7.6
+        },
+        {
+          "x": -83.5,
+          "z": 18.5,
+          "height": 6.7
+        },
+        {
+          "x": 186.5,
+          "z": -143.5,
+          "height": 6.8
+        },
+        {
+          "x": -76.5,
+          "z": 12.5,
+          "height": 6.5
+        },
+        {
+          "x": -149.5,
+          "z": 86.5,
+          "height": 6.6
+        },
+        {
+          "x": -49.5,
+          "z": -10.5,
+          "height": 15.9
+        },
+        {
+          "x": -117.5,
+          "z": 245.5,
+          "height": 4.1
+        },
+        {
+          "x": -15.5,
+          "z": -45.5,
+          "height": 6.6
+        },
+        {
+          "x": -0.5,
+          "z": -70.5,
+          "height": 6.2
+        }
+      ],
+      "flocks": [
+        {
+          "x": -60,
+          "z": -40,
+          "height": 26,
+          "radius": 40,
+          "count": 14,
+          "size": 1.6
+        },
+        {
+          "x": 90,
+          "z": 60,
+          "height": 30,
+          "radius": 34,
+          "count": 10,
+          "size": 1.6
+        }
+      ]
+    }
+  },
+  "logic": {
+    "variables": [],
+    "timers": [],
+    "rules": [
+      {
+        "id": "level-start",
+        "when": {
+          "event": "start"
+        },
+        "then": [
+          {
+            "do": "message",
+            "text": "Plauen, Am Milmesgrund, heute"
+          }
+        ]
+      },
+      {
+        "id": "game-over",
+        "when": {
+          "event": "variable",
+          "source": "game.lives"
+        },
+        "if": [
+          {
+            "variable": "game.lives",
+            "compare": "<=",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "lose",
+            "text": "Die Straße ist verloren! Versuch es noch einmal."
+          }
+        ]
+      },
+      {
+        "id": "win",
+        "when": {
+          "event": "variable",
+          "source": "game.nights"
+        },
+        "if": [
+          {
+            "variable": "game.nights",
+            "compare": ">=",
+            "value": 3
+          },
+          {
+            "variable": "game.lives",
+            "compare": ">",
+            "value": 0
+          }
+        ],
+        "then": [
+          {
+            "do": "win",
+            "text": "Geschafft!"
+          }
+        ]
+      }
+    ]
+  },
+  "ambience": {
+    "weather": "clear",
+    "timeOfDay": 17,
+    "wind": 0.2
+  }
+}
