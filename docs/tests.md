@@ -9,7 +9,7 @@
 - Hohe und Standard-Qualität rendern, Zeitmessung läuft (llvmpipe, keine echten FPS-Werte)
 - Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, vier Taktiken bis zum Sieg, zwei bis zur Niederlage
 - Level Osterburg und Elsterberg: Nacht ohne Türme, Rollstein, eine Taktik bis zum Sieg
-- Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`)
+- Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`), Stufen und Ausrüstung des Helden (`tests/growth_test.cpp`)
 - Uhr und Wetterplan (`tests/sky_test.cpp`)
 - Tabellen im Handbuch passen zu `balance.json`, Verweise und Bilder der Doku sind vorhanden (`tests/check_docs.py`)
 

@@ -2,6 +2,7 @@
 #pragma once
 
 #include "daycycle.hpp"
+#include "growth.hpp"
 #include "enemies.hpp"
 #include "skillkinds.hpp"
 
@@ -123,6 +124,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     if (&enemyByName(name) == &kingType) waves.king = -1.f;
                     const auto despawn = registry.create();
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
+                    if (struckByHero(registry, name)) giveExperience(registry, xpPerGold * float(enemyByName(name).gold));
                     const auto reward = registry.create();
                     registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", enemyByName(name).gold});
                     if (const int points = enemyByName(name).points; points > 0)

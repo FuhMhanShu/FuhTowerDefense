@@ -38,7 +38,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test && build/models_test && build/towers_test && build/sections_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test && build/models_test && build/towers_test && build/sections_test && build/growth_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -87,6 +87,14 @@ jobs:
           grep -q "HUD button halt: not there" hudbuild.log
           run --pick hud:mode-hero,hud:chests,until:Kisten_voll:_0:6000 | tee hudhero.log
           grep -q "Native HUD: Kisten voll: 0" hudhero.log
+          # Können und Ausrüstung: Erfahrung für besiegte Wächter, Fund mit Werten, beides überlebt Speichern und Laden.
+          mkdir strong && cp -r project.json game.json levels prefabs assets strong/
+          sed 's/"levels": \[20, 60, 120, 190/"levels": [1, 2, 3, 4/' balance.json > strong/balance.json
+          timeout 240 build/fuh_tower_defense strong --quality standard --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:learn-2,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
+          test "$(grep -c "HUD button .*: pressed" growth.log)" = 4
+          grep -Eq "Native HUD: Held .*, Stufe [4-9]" growth.log
+          run --pick key:h,hud:whirl,hud:learn-0 | tee novice.log
+          grep -q "HUD button whirl: disabled" novice.log # erst ab Stufe 2
           # Held: erreicht jede Kiste auf jeder Karte, kämpft auf Befehl, fällt gegen die Übermacht und steht am Morgen wieder da.
           for level in adorf osterburg elsterberg; do
             run --level $level --pick chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600 | tee hero.log

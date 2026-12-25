@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <initializer_list>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace towerdefense {
@@ -97,7 +98,11 @@ inline fuhgame::project::NativeSystem daySystem() {
                     if (is("key.b", "hud.mode-build") && !clock.build) clock.build = true; // sonst nächste Turmart
                     else clock.towerOrders += command.name == "key.b";
                     if (is("key.h", "hud.mode-hero")) clock.build = false;
-                    clock.skillOrders += command.name == "key.k";
+                    clock.skillOrders += command.name == "key.k" && clock.build && !currentLevel(registry).dungeon; // beim Helden: sein Können, growth.hpp
+                    if (command.name == "key.k" && (!clock.build || currentLevel(registry).dungeon)) clock.pressed.push_back("hero-skills");
+                    for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.g", "cry"}})
+                        if (command.name == key) clock.pressed.push_back(button);
+                    if (command.name == "key.i") clock.build = false;
                     if (command.name.rfind("hud.", 0) == 0) clock.pressed.push_back(command.name.substr(4));
                     clock.learnOrders += command.name == "key.l";
                     if (command.name == "key.v") clock.preview = clock.preview + 1 < weatherCount ? clock.preview + 1 : -1;

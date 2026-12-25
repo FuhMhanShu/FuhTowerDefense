@@ -2,7 +2,7 @@
 // erledigt die Engine (runtime::Hero), hier stehen Befehle, Rundgang zu den Kisten und Rückkehr am Morgen.
 #pragma once
 
-#include "daycycle.hpp"
+#include "growth.hpp"
 
 #include <fuhgame/runtime/hero.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
@@ -16,6 +16,11 @@ namespace towerdefense {
 
 // Aus balance.json
 inline float heroHealth = 40.f, heroDamage = 3.f, heroInterval = .7f, heroSpeed = 5.5f, heroRest = 2.f, heroGuard = 6.f, heroNotice = 14.f; ///< heroRest: Leben je Sekunde am Tag
+
+/// Werte des Helden mit Können, Ausrüstung und Kriegsruf.
+inline HeroStats currentStats(const Growth& growth) {
+    return heroStats({heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f}, growth);
+}
 
 struct HeroOrders {
     int day = 1;
@@ -50,17 +55,19 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.idleModel = "hero-idle";
     hero.attackModel = "hero-attack";
     hero.deathModel = "hero-death";
-    hero.health = heroHealth;
-    hero.damage = heroDamage;
-    hero.interval = heroInterval;
-    hero.speed = heroSpeed;
+    const HeroStats stats = currentStats(currentGrowth(registry));
+    hero.health = stats.health;
+    hero.damage = stats.damage;
+    hero.interval = stats.interval;
+    hero.speed = stats.speed;
+    hero.armour = stats.armour;
     hero.guard = heroGuard;
     hero.notice = level.dungeon ? cryptNotice : heroNotice;
     registry.each<Kept>([&](fuhgame::entity::Entity, const Kept& from) {
         if (!from.all.contains("hero")) return;
         const auto& before = from.all.at("hero");
         readNumber(before, "health", hero.health);
-        hero.health = std::clamp(hero.health, 0.f, heroHealth);
+        hero.health = std::clamp(hero.health, 0.f, currentStats(currentGrowth(registry)).health);
         if (!level.at.empty()) return;
         readNumber(before, "x", hero.feet.x); // geladener Spielstand: genau dort, wo er stand
         readNumber(before, "y", hero.feet.y);
@@ -90,13 +97,19 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 HeroOrders orders = *registry.get<HeroOrders>(state);
                 runtime::Hero hero = *registry.get<runtime::Hero>(state);
                 const Clock clock = currentClock(registry);
+                const HeroStats stats = currentStats(currentGrowth(registry));
+                hero.damage = stats.damage;
+                hero.interval = stats.interval;
+                hero.speed = stats.speed;
+                hero.armour = stats.armour;
+                hero.health = std::min(hero.health, stats.health); // etwa nach dem Ablegen einer Rüstung
                 const bool day = clock.phase == Phase::Day;
                 if (clock.day != orders.day) { // ein neuer Morgen: ausgeruht, und wer fiel, steht wieder am Start
                     orders.day = clock.day;
                     orders.message.clear();
                     if (hero.health <= 0.f) hero.placed = false, hero.at = "held";
-                    hero.health = heroHealth;
-                } else if (day && hero.health > 0.f) hero.health = std::min(heroHealth, hero.health + heroRest * float(step.seconds));
+                    hero.health = stats.health;
+                } else if (day && hero.health > 0.f) hero.health = std::min(stats.health, hero.health + stats.rest * float(step.seconds));
 
                 // Klicks nur lesen; das Bauplatz-System entfernt sie danach.
                 std::vector<runtime::Picked> clicks;
@@ -145,16 +158,21 @@ inline fuhgame::project::NativeSystem heroSystem() {
             }};
 }
 
+/// Was er gerade tut.
+inline std::string heroDoing(const fuhgame::runtime::Hero& hero, const HeroOrders& orders) {
+    if (!orders.message.empty()) return orders.message;
+    return !hero.striking.empty() ? "kämpft" : !orders.chests.empty() ? "geht plündern" : hero.order == fuhgame::runtime::Hero::Order::Fight ? "greift an"
+         : !hero.done || hero.walking ? "ist unterwegs" : "wartet auf Befehle";
+}
+
 inline std::string heroText(const fuhgame::entity::Registry& registry) {
+    HeroOrders orders;
+    registry.each<HeroOrders>([&](fuhgame::entity::Entity, const HeroOrders& value) { orders = value; });
+    const Growth growth = currentGrowth(registry);
     std::string text = "Held";
-    bool touring = false;
-    registry.each<HeroOrders>([&](fuhgame::entity::Entity, const HeroOrders& orders) { text = orders.message; touring = !orders.chests.empty(); });
     registry.each<fuhgame::runtime::Hero>([&](fuhgame::entity::Entity, const fuhgame::runtime::Hero& hero) {
-        std::string doing = text;
-        if (doing.empty())
-            doing = !hero.striking.empty() ? "kämpft" : touring ? "geht plündern" : hero.order == fuhgame::runtime::Hero::Order::Fight ? "greift an"
-                  : !hero.done || hero.walking ? "ist unterwegs" : "wartet auf Befehle";
-        text = "Held " + std::to_string(int(std::ceil(hero.health))) + "/" + std::to_string(int(heroHealth)) + ": " + doing;
+        text = "Held " + std::to_string(int(std::ceil(hero.health))) + "/" + std::to_string(int(currentStats(growth).health)) + ": " + heroDoing(hero, orders) +
+               (growth.level() > 1 ? ", Stufe " + std::to_string(growth.level()) : "") + (growth.message.empty() ? "" : ". " + growth.message);
     });
     return text;
 }

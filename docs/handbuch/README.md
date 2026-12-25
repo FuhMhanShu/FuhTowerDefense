@@ -54,7 +54,9 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **B** | Betriebsart Bauen, nochmal: Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
 | **H** | Betriebsart Held |
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
-| **K**, **L** | Skillbaum durchblättern, gezeigte Stufe lernen |
+| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Beim Helden öffnet **K** sein Können |
+| **I** | [Ausrüstung](held.md#ausrüstung) des Helden |
+| **F**, **G** | [Rundumschlag, Kriegsruf](held.md#fähigkeiten) |
 | **N** | Nacht starten |
 | **V** | Wetter durchschalten (nur zum Ansehen) |
 | **W A S D**, **Q E** | Kamera verschieben, drehen |
@@ -70,7 +72,7 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | --- | --- |
 | Oben links | Gold, Holz, Stein, Eisen. Je mehr da ist, desto größer der Haufen |
 | Oben Mitte | Tag oder Nacht, Uhrzeit, Wetter. Der Balken zeigt am Tag die Zeit bis zur Dämmerung, nachts, wie viel von der Horde geschafft ist |
-| Oben rechts | Stern: Skillpunkte, Herz: Leben. Dazu beim Bauen Türme und Bauabschnitte, beim Helden volle Kisten und offene Gräber |
+| Oben rechts | Herz: Leben. Dazu beim Bauen Skillpunkte, Türme und Bauabschnitte, beim Helden volle Kisten und offene Gräber |
 | Violetter Kristall | Mana, nachts, sobald ein Magie-Turm steht |
 | Rotes Schild | Angriff auf eine Mauer, beworfener Turm, Leben des Königs, Wächter am Grab |
 | Unten links | was gewählt ist, oder der Held mit seinem Leben |

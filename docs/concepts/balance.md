@@ -15,6 +15,8 @@ Ein neuer Build ist nicht nötig.
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |
 | `chest` | Inhalt einer Kiste |
+| `growth` | Held: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Wirkung der drei Zweige, `whirl` und `cry` |
+| `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
 | `hero` | Leben, Schaden und Tempo des Helden, Erholung am Tag, `guard`: Umkreis in Metern, den er bewacht; `notice`: so nah weckt er Wächter |
 | `lairs`, `crypt` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
@@ -30,8 +32,8 @@ Spielwerte ungültig: ./balance.json: towers.archer.levels[1].damage: -1 liegt n
 **Balance prüfen:** Im Projektordner
 
 ```sh
-cmake --build build --target towers_test sections_test
-build/towers_test && build/sections_test
+cmake --build build --target towers_test sections_test growth_test
+build/towers_test && build/sections_test && build/growth_test
 ```
 
 **Handbuch:** `python3 tools/handbuch_zahlen.py` schreibt die Tabellen im [Handbuch](../handbuch/README.md) neu. Die CI meldet veraltete Tabellen.

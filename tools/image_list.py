@@ -65,6 +65,12 @@ def pictures():
     add("titel", scene("adorf", "wait:900", hud=True, extra=("--size", "1280x720")))
     add("anzeige", scene("adorf", "wait:900", "tower-slot-2", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")),
         scene("adorf", "wait:900", "key:h", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")), columns=1, size=(1280, 1450))
+    big = ("--size", "1280x720")
+    first = "chest-1,until:Kiste:_+:3000"
+    add("held-koennen", scene("adorf", first, "key:k,hud:learn-0,wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, trained=True, extra=big))
+    add("held-rundumschlag", scene("adorf", first, "lair-1,until:Grab_1:_noch:4000,wait:110,look:lair-1:15,view:38/20/45,hud:whirl,wait:4", hud=True, trained=True, extra=(*big, "--ticks", "1")))
+    add("held-ausruestung", scene("adorf", "lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,key:n,until:Tag_2:9000,lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,lair-3,until:Höhle:_+:9000",
+                                  "key:i,wait:5", hud=True, trained=True, extra=big))
     add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:2250,go:foe,wait:190,look:-42/3:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
     add("startmenue", scene("adorf", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
     add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),

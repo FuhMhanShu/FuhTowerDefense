@@ -130,6 +130,14 @@ def boss(folder):
     (folder / "balance.json").write_text(json.dumps(balance))
 
 
+def veteran(folder):
+    """Volle Vorräte und ein Held, der schnell aufsteigt."""
+    rich(folder)
+    balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
+    balance["growth"]["levels"][:4] = [1, 2, 3, 4]
+    (folder / "balance.json").write_text(json.dumps(balance))
+
+
 def fill(source, target):
     game = json.loads(source.read_text(encoding="utf-8"))
     for v in game["variables"]:
@@ -160,9 +168,9 @@ def model(name, high, turn=25, **more):
     return thing(*spot(name), high, turn, **more)
 
 
-def scene(level, *steps, hud=False, full=False, everyone=False, extra=()):
+def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, extra=()):
     """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
-    return ("!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
+    return ("*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
 
 
 def main():
@@ -185,12 +193,14 @@ def main():
         rich(folder / "rich")
         (folder / "boss").mkdir()
         boss(folder / "boss")
+        (folder / "veteran").mkdir()
+        veteran(folder / "veteran")
 
         def render(job):
             number, (place, options) = job
             shot = folder / f"{number}.ppm"
-            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss"}[place[0]] if place[0] in "+!" else ROOT
-            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!")]
+            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran"}[place[0]] if place[0] in "+!*" else ROOT
+            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*")]
             run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
                                  env={**os.environ})
             if run.returncode or not shot.exists():

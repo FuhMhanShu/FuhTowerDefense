@@ -84,6 +84,20 @@ def tabellen():
     h = b["hero"]
     out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
         [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])
+    g, a = b["growth"], b["gear"]
+    p = lambda werte, plus="+": plus + " / ".join(zahl(round(100 * x, 1)) for x in werte) + " %"
+    punkte = lambda werte: "+" + " / ".join(zahl(x) for x in werte)
+    out["held-stufen"] = tabelle(["Stufe", *[str(i + 2) for i in range(len(g["levels"]))]], [["Erfahrung", *[zahl(x) for x in g["levels"]]]])
+    out["held-koennen"] = tabelle(["Zweig", "Wirkung Stufe 1 / 2 / 3"], [
+        ["Kämpfer", p(g["damage"]) + " Schaden, " + punkte(g["health"]) + " Leben"], ["Kundschafter", p(g["speed"]) + " Tempo, " + p(g["rest"]) + " Erholung"],
+        ["Plünderer", p(g["loot"]) + " Beute aus Kisten und Gräbern"]])
+    w, c = g["whirl"], g["cry"]
+    out["held-faehigkeiten"] = tabelle(["Fähigkeit", "Taste", "Ab Stufe", "Wirkung", "Wartezeit"], [
+        ["Rundumschlag", "F", str(w["level"]), f"{zahl(w['damage'])}-facher Schaden an allen im Umkreis von {zahl(w['radius'])} m", f"{zahl(w['wait'])} s"],
+        ["Kriegsruf", "G", str(c["level"]), f"{zahl(c['seconds'])} s lang schlägt er {zahl(c['pace'])}-mal so schnell und nimmt {zahl(100 * c['armour'])} % weniger Schaden", f"{zahl(c['wait'])} s"]])
+    out["ausruestung"] = tabelle(["Eigenschaft", "Gewöhnlich", "Selten", "Episch", "Einzigartig"], [
+        [n, *[("+" + (zahl(x) if k == "health" else zahl(round(100 * x, 1)) + " %")) for x in a[k]]] for k, n in
+        (("damage", "Schaden (Waffe)"), ("health", "Leben (Rüstung)"), ("armour", "Schutz (Rüstung)"), ("loot", "Beute (Tasche)"), ("speed", "Tempo"))])
     zahlwort = lambda g, i: f"{g.count(i)} {GEGNER[i]}"
     def orte(namen, liste):
         def waechter(p):
