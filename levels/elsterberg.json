@@ -5037,10 +5037,6 @@
           {
             "do": "message",
             "text": "Burgruine Elsterberg: Halte den Palas!"
-          },
-          {
-            "do": "message",
-            "text": "Gelände und Stadt: frei nachgebaut, keine Kartendaten"
           }
         ]
       },

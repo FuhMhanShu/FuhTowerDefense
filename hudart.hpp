@@ -82,7 +82,7 @@ inline void stake(HudPainter& p, float x, float top, float bottom, float w, Vec3
 
 inline std::vector<fuhgame::hud::HudPicture> pictures() {
     std::vector<fuhgame::hud::HudPicture> all;
-    const auto add = [&](const char* name, const auto& paint) { HudPainter p; paint(p); all.push_back(p.picture(name)); };
+    const auto add = [&](const char* name, const auto& paint) { HudPainter p(128, .024f); paint(p); all.push_back(p.picture(name)); };
 
     // Vorräte: Der Haufen wächst mit der Menge.
     add("wood-1", [](auto& p) { log(p, .20f, .60f, .15f, .54f); });

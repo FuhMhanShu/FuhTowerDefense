@@ -75,3 +75,6 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | Rotes Schild | Angriff auf eine Mauer, beworfener Turm, Leben des Königs, Wächter am Grab |
 | Unten links | was gewählt ist, oder der Held mit seinem Leben |
 | Sprechblasen | Beute und Meldungen, verschwinden nach einigen Sekunden |
+| Zahlen über Figuren | Schaden: gelb bei Gegnern, rot beim Helden, an Türmen und Mauern |
+
+![Der Held kämpft, über den Getroffenen steht der Schaden](../images/schadenszahlen.jpg)

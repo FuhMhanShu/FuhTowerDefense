@@ -210,7 +210,7 @@ jobs:
           F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
           run --pick $C,$T1,$K,key:n,until:Tag_2:9000,$C,$K,$T3,key:n,until:Tag_3:9000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
           grep -q "outcome won" won.log
-          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
+          run --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
           grep -q "outcome won" tactic.log
           grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
           grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
@@ -230,7 +230,7 @@ jobs:
           grep -q "Variable game.lives = 12" weida.log
           run --level osterburg --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,boulder-1,boulder-1,key:n,wait:1400,boulder-1,wait:420 | tee weidastone.log
           grep -Eq "Native HUD: Besiegt: [2-9]" weidastone.log
-          run --level osterburg --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
+          run --level osterburg --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
           grep -q "outcome won" weidawon.log
           for log in weida weidawon; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Drittes Level Elsterberg: der Weg knickt im Hof ab, Zäune mit Katapult und Frost gewinnen.

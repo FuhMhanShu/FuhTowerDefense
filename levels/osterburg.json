@@ -5027,10 +5027,6 @@
           {
             "do": "message",
             "text": "Osterburg, Weida: Halte den Bergfried!"
-          },
-          {
-            "do": "message",
-            "text": "Gelände und Stadt: frei nachgebaut, keine Kartendaten"
           }
         ]
       },

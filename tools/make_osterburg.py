@@ -110,7 +110,7 @@ def make_level(low):
     place("fackel-2", "waypoint", 60, 6)
 
     write_level("osterburg", objects, 1163, {"trees": 3300},
-                ["Osterburg, Weida: Halte den Bergfried!", "Gelände und Stadt: frei nachgebaut, keine Kartendaten"],
+                ["Osterburg, Weida: Halte den Bergfried!"],
                 "Der Bergfried ist gefallen! Die Zombies haben die Osterburg.", "Drei Nächte überstanden. Die Osterburg hält stand!",
                 {"weather": "clear", "timeOfDay": 14, "wind": 0.35}, look=(40, -120))
 

@@ -65,6 +65,7 @@ def pictures():
     add("titel", scene("adorf", "wait:900", hud=True, extra=("--size", "1280x720")))
     add("anzeige", scene("adorf", "wait:900", "tower-slot-2", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")),
         scene("adorf", "wait:900", "key:h", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")), columns=1, size=(1280, 1450))
+    add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:2250,go:foe,wait:190,look:-42/3:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
     add("startmenue", scene("adorf", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
     add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),
         scene("adorf", *["key:v"] * 5, "wait:400"), columns=2, size=(1400, 800))
