@@ -11,6 +11,7 @@ Quellen: © OpenStreetMap contributors (ODbL); GeoSN, dl-de/by-2-0, Daten verän
 import io
 import json
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -22,7 +23,6 @@ import rasterio
 from lxml import etree
 from PIL import Image
 from pyproj import Transformer
-from rasterio.io import MemoryFile
 from rasterio.merge import merge
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -75,12 +75,14 @@ def main():
     tiles = sorted({(int(x // 2000) * 2, int(y // 2000) * 2) for x in (west, east) for y in (south, north)})
     print("Kacheln:", tiles, flush=True)
 
+    folder = tempfile.mkdtemp()
+
     def raster(product, count):
         opened = []
         for te, tn in tiles:
             archive = zipfile.ZipFile(io.BytesIO(get(f"{GEOSN}/{PRODUCTS[product].format(e=te, n=tn)}")))
             for file in archive.namelist():
-                if file.lower().endswith((".tif", ".tiff")): opened.append(MemoryFile(archive.read(file)).open())
+                if file.lower().endswith((".tif", ".tiff")): opened.append(rasterio.open(archive.extract(file, folder)))
         data, transform = merge(opened, bounds=(west, south, east, north), indexes=list(range(1, count + 1)))
         print(product, data.shape, transform, flush=True)
         return data
