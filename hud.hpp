@@ -53,6 +53,26 @@ inline std::string towerValues(int type, int level, const Skills& skills) {
     return text;
 }
 
+/// Papier, Tusche, Druckpunkte: das Aussehen gehört dem Spiel, die Engine kennt nur Farben und Maße (Stilblatt: docs/concepts/stil.md).
+inline fuhgame::hud::HudStyle comicStyle() {
+    fuhgame::hud::HudStyle style;
+    style.panel = {.99f, .94f, .82f, 1.f};
+    style.text = style.edge = style.outline = {.11f, .08f, .09f, 1.f};
+    style.disabled = {.72f, .69f, .64f, 1.f};
+    style.disabledText = {.45f, .42f, .40f, 1.f};
+    style.highlight = {1.f, .80f, .24f, 1.f};
+    style.danger = {.86f, .18f, .13f, 1.f};
+    style.good = {.36f, .70f, .25f, 1.f};
+    style.bubble = style.key = {1.f, 1.f, 1.f, 1.f};
+    style.title = {1.f, .88f, .36f, 1.f};
+    style.edgeWidth = 1.5f;
+    style.corners = 1.f;
+    style.opacity = .94f;
+    style.shadow = .28f;
+    style.dots = true;
+    return style;
+}
+
 inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const Clock clock = currentClock(registry);
     const bool day = clock.phase == Phase::Day;
@@ -175,6 +195,8 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
 
 inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     GameHud hud;
+    hud.style = comicStyle();
+    hud.damageNumbers = true;
     const Clock clock = currentClock(registry);
     const bool dungeon = currentLevel(registry).dungeon, building = clock.build && !dungeon;
     if (building) buildHud(registry, hud);

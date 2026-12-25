@@ -206,6 +206,9 @@ def alive(level, seed):
     place(3, 30, 130, meadow, flock)
     place(3, 70, 170, meadow, deer)
     landscape["scenery"] = scenery
+    # Drei Vogelschwärme über dem Ort, größer als in Wirklichkeit, weil die Kamera weit weg steht.
+    landscape["flocks"] = [{"x": round(middle[0] + dx, 1), "z": round(middle[1] + dz, 1), "height": high, "radius": 26, "count": 13, "size": 1.8}
+                           for dx, dz, high in ((-22, -14, 22), (30, 24, 27), (6, -52, 32))]
     print("Leben:", ", ".join(f"{n}x {m}" for m, n in count.items()), f"und {sum(s['model'] in ('cow', 'cow-brown') for s in scenery)} Kühe")
 
 

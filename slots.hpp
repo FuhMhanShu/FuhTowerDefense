@@ -112,6 +112,7 @@ inline void raiseTower(fuhgame::entity::Registry& registry, const std::string& s
     registry.emplace<runtime::Attacker>(entity, attackerOf(slot, tower, 0.f, skills));
     runtime::Obstacle obstacle{slot, 1.4f, 1.4f, towerHealth[std::size_t(tower.level)]};
     obstacle.target = true;
+    obstacle.top = 7.f; // Schaden steht über der Plattform
     registry.emplace<runtime::Obstacle>(entity, std::move(obstacle));
 }
 

@@ -172,6 +172,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     else if (section->second == 0 && obstacle) opening.emplace_back(entity, prop.at);
                     else if (obstacle) {
                         obstacle->health = health;
+                        obstacle->top = 3.2f;
                         obstacle->gap = open ? gateGap : 0.f;
                         obstacle->friendGap = isGate(prop.at) ? gateGap : 0.f; // der Held schlüpft auch durchs geschlossene Tor
                     }

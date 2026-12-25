@@ -1,6 +1,7 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
 #include "balance.hpp"
+#include "comicfont.hpp"
 #include "crypt.hpp"
 #include "daycycle.hpp"
 #include "held.hpp"
@@ -95,6 +96,7 @@ int main(int argc, char** argv) {
     };
     module.hud = towerdefense::gameHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
     module.hudPictures = towerdefense::hudart::pictures;
+    module.hudFont = towerdefense::comicfont::font;
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';
         return 1;

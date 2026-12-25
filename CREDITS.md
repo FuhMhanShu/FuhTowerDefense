@@ -53,7 +53,8 @@ Regeln, sobald daraus Spieldaten werden:
 
 Alle drei stehen wie das Spiel unter PolyForm Noncommercial 1.0.0 (Quelltext einsehbar, nicht Open Source).
 Kommerzielle Nutzung braucht eine kostenpflichtige Lizenz des Rechteinhabers.
-Schrift der Anzeige: [Comic Relief](https://github.com/loudifier/Comic-Relief), SIL Open Font License 1.1.
+Schrift der Anzeige: [Comic Relief](https://github.com/loudifier/Comic-Relief), SIL Open Font License 1.1
+([Lizenztext](licenses/ComicRelief-OFL.txt)), als Bilddaten in `comicfont.hpp`.
 Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Lizenztexten in deren
 [THIRD_PARTY.md](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/THIRD_PARTY.md).
 
