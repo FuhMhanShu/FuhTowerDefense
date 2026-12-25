@@ -4,6 +4,7 @@
 
 #include "enemies.hpp"
 #include "held.hpp"
+#include "gear.hpp"
 #include "lairs.hpp"
 #include "sky.hpp"
 #include "skillkinds.hpp"
@@ -75,7 +76,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest", "hero", "lairs", "crypt"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -243,6 +244,37 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     };
     places("lairs", lairKinds);
     places("crypt", cryptKinds);
+
+    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "damage", "health", "speed", "rest", "loot", "whirl", "cry"});
+    in.numbers(growth, "growth", "levels", levelXp.data(), levelXp.size(), 1, 1e6);
+    for (std::size_t i = 1; in.ok() && i < levelXp.size(); ++i)
+        if (levelXp[i] <= levelXp[i - 1]) in.fail("growth.levels", "muss aufsteigen");
+    in.number(growth, "growth", "xpPerGold", xpPerGold, 0, 100);
+    in.number(growth, "growth", "chestXp", chestXp, 0, 1e4);
+    in.number(growth, "growth", "findXp", findXp, 0, 1e4);
+    const auto steps = [&](const char* key, HeroSteps& to, double most) { to[0] = 0.f; in.numbers(growth, "growth", key, to.data() + 1, heroSkillLevels, 0, most); };
+    steps("damage", skillDamage, 10);
+    steps("health", skillHealth, 1e4);
+    steps("speed", skillSpeed, 2);
+    steps("rest", skillRest, 20);
+    steps("loot", skillLoot, 10);
+    const auto& whirl = in.object(growth, "growth", "whirl", {"level", "damage", "radius", "wait"});
+    in.number(whirl, "growth.whirl", "level", whirlLevel, 1, heroTopLevel);
+    in.number(whirl, "growth.whirl", "damage", whirlDamage, 0, 100);
+    in.number(whirl, "growth.whirl", "radius", whirlRadius, .5, 20);
+    in.number(whirl, "growth.whirl", "wait", whirlWait, .5, 600);
+    const auto& cry = in.object(growth, "growth", "cry", {"level", "seconds", "pace", "armour", "wait"});
+    in.number(cry, "growth.cry", "level", cryLevel, 1, heroTopLevel);
+    in.number(cry, "growth.cry", "seconds", crySeconds, .5, 120);
+    in.number(cry, "growth.cry", "pace", cryPace, 1, 5);
+    in.number(cry, "growth.cry", "armour", cryArmour, 0, .9);
+    in.number(cry, "growth.cry", "wait", cryWait, 1, 600);
+
+    const auto& gear = in.object(root, "", "gear", {"chance", "mostArmour", "damage", "health", "armour", "speed", "loot"});
+    in.numbers(gear, "gear", "chance", findChance.data(), findChance.size(), 0, 1);
+    in.number(gear, "gear", "mostArmour", mostArmour, 0, .95);
+    constexpr const char* values[gearStats] = {"damage", "health", "armour", "speed", "loot"};
+    for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", values[stat], gearValues[std::size_t(stat)].data(), rarities, 0, stat == HealthStat ? 1e4 : 10);
 
     error = in.error;
     return in.ok();

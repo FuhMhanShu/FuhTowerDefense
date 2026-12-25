@@ -16,6 +16,10 @@
 
 namespace towerdefense {
 
+/// Der Plünderer trägt mehr heim.
+inline int withLoot(int amount, float more) { return int(std::lround(float(amount) * more)); }
+inline Materials withLoot(const Materials& all, float more) { return {withLoot(all.wood, more), withLoot(all.stone, more), withLoot(all.iron, more)}; }
+
 struct Loot {
     int day = 1;                 // Tag der letzten Füllung
     std::set<std::string> empty; // geplünderte Kisten
@@ -80,9 +84,12 @@ inline fuhgame::project::NativeSystem lootSystem() {
                 for (const auto& id : chests) {
                     if (!loot.empty.insert(id).second) loot.message = "Die Kiste ist leer";
                     else {
-                        loot.message = "Kiste: +" + std::to_string(chestGold) + " Gold, " + costText(chestMaterials);
-                        for (const auto& [variable, amount] : {std::pair{"game.gold", chestGold}, {"game.wood", chestMaterials.wood},
-                                                               {"game.stone", chestMaterials.stone}, {"game.iron", chestMaterials.iron}}) {
+                        const float more = currentStats(currentGrowth(registry)).loot;
+                        const int gold = withLoot(chestGold, more);
+                        const Materials found = withLoot(chestMaterials, more);
+                        giveExperience(registry, chestXp);
+                        loot.message = "Kiste: +" + std::to_string(gold) + " Gold, " + costText(found);
+                        for (const auto& [variable, amount] : {std::pair{"game.gold", gold}, {"game.wood", found.wood}, {"game.stone", found.stone}, {"game.iron", found.iron}}) {
                             const auto reward = registry.create();
                             registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{variable, double(amount)});
                         }

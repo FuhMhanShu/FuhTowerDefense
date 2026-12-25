@@ -28,6 +28,7 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<Kept>([&](entity::Entity, const Kept& from) { out = from.all; });
                 registry.each<Clock>([&](entity::Entity, const Clock& value) { out.obj["clock"] = writeKept(value); });
                 registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& value) { out.obj["hero"] = writeKept(value); });
+                registry.each<Growth>([&](entity::Entity, const Growth& value) { out.obj["growth"] = writeKept(value); });
                 registry.each<Waves>([&](entity::Entity, const Waves& value) { out.obj["waves"] = writeKept(value); });
                 registry.each<Loot>([&](entity::Entity, const Loot& value) { out.obj["loot"] = writeKept(value); });
                 registry.each<Lairs>([&](entity::Entity, const Lairs& value) { out.obj[lairPart(registry)] = writeKept(value); });

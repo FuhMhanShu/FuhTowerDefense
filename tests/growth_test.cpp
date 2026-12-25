@@ -1,0 +1,86 @@
+// Stufen, Können und Ausrüstung des Helden (gear.hpp) mit den Zahlen aus balance.json.
+#include "../balance.hpp"
+
+#include <iostream>
+#include <map>
+
+int main() {
+    using namespace towerdefense;
+    std::string error;
+    if (!loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
+    int failures = 0;
+    const auto check = [&](bool ok, const char* what) { if (!ok) { std::cerr << "FEHLER: " << what << '\n'; ++failures; } };
+    const HeroStats base{heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f};
+    Growth growth;
+    check(growth.level() == 1 && growth.points() == 0 && growth.progress() == 0.f && heroStats(base, growth).damage == heroDamage, "Anfang");
+    growth.xp = levelXp[0];
+    check(growth.level() == 2 && growth.points() == 1, "erster Aufstieg");
+    growth.xp = 1e6f;
+    check(growth.level() == heroTopLevel && growth.points() == heroTopLevel - 1 && growth.progress() == 1.f, "Höchststufe");
+    check(heroTopLevel - 1 == heroBranches * heroSkillLevels, "am Ende ist alles gelernt");
+    // Jede Stufe jedes Zweigs bringt etwas und schadet nie.
+    for (int branch = 0; branch < heroBranches; ++branch)
+        for (int level = 1; level <= heroSkillLevels; ++level) {
+            Growth less, more;
+            less.learned[std::size_t(branch)] = level - 1;
+            more.learned[std::size_t(branch)] = level;
+            const auto a = heroStats(base, less), b = heroStats(base, more);
+            check(b.damage >= a.damage && b.health >= a.health && b.speed >= a.speed && b.rest >= a.rest && b.loot >= a.loot, "Können schadet nicht");
+            check(b.damage > a.damage || b.speed > a.speed || b.loot > a.loot, "jede Stufe bringt etwas");
+        }
+    // Funde: gleiche Saat, gleiches Stück; weiter draußen seltener; jede Seltenheit hat ihre Zahl an Eigenschaften.
+    std::uint32_t one = 7, two = 7;
+    check(findGear(one, 2).stats == findGear(two, 2).stats && one == two, "gleiche Saat, gleicher Fund");
+    std::array<std::array<int, rarities>, 6> count{};
+    std::map<int, int> slots;
+    std::array<double, rarities> worth{};
+    std::array<int, rarities> pieces{};
+    std::uint32_t seed = 99;
+    for (int depth = 0; depth < 6; ++depth)
+        for (int i = 0; i < 4000; ++i) {
+            const GearItem piece = findGear(seed, depth);
+            ++count[std::size_t(depth)][std::size_t(piece.rarity)];
+            ++slots[piece.slot];
+            worth[std::size_t(piece.rarity)] += gearWorth(piece);
+            ++pieces[std::size_t(piece.rarity)];
+            const int stats = int(std::count_if(piece.stats.begin(), piece.stats.end(), [](float v) { return v > 0.f; }));
+            check(stats == std::min(int(gearStats), 1 + piece.rarity + (piece.slot == ArmourGear)), "Zahl der Eigenschaften");
+            if (failures) return 1;
+        }
+    check(count[0][Common] > 2200 && count[0][Unique] > 20 && count[0][Unique] < 160, "nah: meist gewöhnlich");
+    check(count[5][Rare] + count[5][Epic] + count[5][Unique] > count[0][Rare] + count[0][Epic] + count[0][Unique] + 800, "weit draußen seltener");
+    check(slots[WeaponGear] > 6000 && slots[ArmourGear] > 6000 && slots[BagGear] > 6000, "alle drei Plätze");
+    for (int r = 1; r < rarities; ++r) check(worth[std::size_t(r)] / pieces[std::size_t(r)] > 1.3 * worth[std::size_t(r - 1)] / pieces[std::size_t(r - 1)], "seltener ist im Schnitt deutlich besser");
+    std::cout << "gewöhnlich/selten/episch/einzigartig nah " << count[0][0] << '/' << count[0][1] << '/' << count[0][2] << '/' << count[0][3]
+              << ", weit " << count[5][0] << '/' << count[5][1] << '/' << count[5][2] << '/' << count[5][3] << '\n';
+    check(findGear(seed, 0, Epic).rarity >= Epic, "Mindestseltenheit");
+    int together = 0; // nach fünf Funden hat er meist Waffe, Rüstung und Tasche
+    for (int i = 0; i < 1000; ++i) {
+        Growth fresh;
+        fresh.seed = std::uint32_t(i) * 7919u + 1u;
+        for (int k = 0; k < 5; ++k) { const int slot = missingSlot(fresh); takeGear(fresh, findGear(fresh.seed, k % 3, Common, slot)); }
+        together += fresh.worn[0] && fresh.worn[1] && fresh.worn[2];
+    }
+    check(together > 850, "bald alles beisammen");
+    // Tragen, tauschen, volle Tasche.
+    Growth hero;
+    GearItem plain{WeaponGear, Common, {.1f, 0, 0, 0, 0}}, fine{WeaponGear, Epic, {.3f, 0, 0, .06f, 0}};
+    check(takeGear(hero, plain) == 0 && hero.worn[WeaponGear] && hero.bag.empty(), "leerer Platz: gleich angelegt");
+    check(takeGear(hero, fine) == 0 && hero.bag.size() == 1, "sonst in die Tasche");
+    wearGear(hero, 0);
+    check(hero.worn[WeaponGear].rarity == Epic && hero.bag.size() == 1 && hero.bag[0].rarity == Common, "getauscht");
+    int gold = 0;
+    for (int i = 0; i < bagSize; ++i) gold += takeGear(hero, fine);
+    check(int(hero.bag.size()) == bagSize && gold == gearWorth(plain), "volle Tasche: das Wertloseste wird verkauft");
+    wearGear(hero, 99);
+    // Auch mit allem zusammen bleibt er verwundbar.
+    for (int i = 0; i < heroBranches; ++i) hero.learned[std::size_t(i)] = heroSkillLevels;
+    for (int slot = 0; slot < gearSlots; ++slot) hero.worn[std::size_t(slot)] = GearItem{slot, Unique, {.5f, 25.f, .4f, .2f, .5f}};
+    hero.cryActive = 1.f;
+    const auto best = heroStats(base, hero);
+    check(best.armour <= mostArmour && best.armour < 1.f && best.interval < base.interval, "Schutz ist begrenzt");
+    check(gearText(hero.worn[0]).size() + 40 <= 120, "passt in eine Zeile");
+    std::cout << "Bester Held: " << best.health << " Leben, " << best.damage / best.interval << " Schaden je s (Anfang " << base.damage / base.interval << ")\n";
+    std::cout << (failures ? "Fehler\n" : "Held: Stufen, Können und Ausrüstung in Ordnung\n");
+    return failures;
+}

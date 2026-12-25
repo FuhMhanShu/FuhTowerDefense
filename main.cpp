@@ -56,6 +56,7 @@ int main(int argc, char** argv) {
     module.id = "native.tower-defense";
     module.systems.push_back(outdoors(towerdefense::waveSystem()));
     module.systems.push_back(towerdefense::daySystem());
+    module.systems.push_back(towerdefense::growthSystem()); // gleich danach: liest dessen Knöpfe
     module.systems.push_back(outdoors(towerdefense::decoSystem()));
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
     module.systems.push_back(towerdefense::lairSystem());

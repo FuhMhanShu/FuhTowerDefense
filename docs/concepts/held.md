@@ -32,8 +32,8 @@ trägt mehr heim.
 | Zweig | Wirkung |
 | --- | --- |
 | Kämpfer | mehr Schaden und Leben |
-| Kundschafter | schneller, sieht Beute und Gegner früher |
-| Plünderer | trägt mehr, öffnet Kisten schneller |
+| Kundschafter | schneller, erholt sich schneller |
+| Plünderer | bringt mehr heim |
 
 Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
@@ -61,6 +61,8 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
   geschlossene Tor (`Obstacle::friendGap`).
 - `lairs.hpp`: Wächter wecken, Beute, Rückzug zur Dämmerung. Plätze sind `lair-1` bis `lair-3` (nah nach fern) und `lair-rock` für den Fels.
   Dass Wächter ihm nachstellen und umkehren, macht die Engine (`SpawnRequest::hunt`).
+- `gear.hpp`: Regeln für Stufen, Können und Funde, ohne Engine rechenbar. `growth.hpp`: Erfahrung, Fähigkeiten und Knöpfe im Spiel.
+  Zufall kommt aus einer Saat im Spielstand: Neu laden ändert einen Fund nicht.
 - `crypt.hpp`: Eingang, Treppe und Rückruf zur Dämmerung.
 - Startplatz ist `held` im Level, Werte stehen unter `hero` in [`balance.json`](balance.md).
 
@@ -71,4 +73,4 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 | 5.1 | läuft, kämpft, plündert ([Handbuch](../handbuch/held.md)) | im Spiel |
 | 5.2 | zwei Gräber und eine Höhle je Karte mit Wächtern, Beute nach Entfernung, Tag 150 s | im Spiel |
 | 5.3 | [Gruft unter Adorf](dungeons.md), Spielstand am Tag | im Spiel |
-| 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | geplant |
+| 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | im Spiel |

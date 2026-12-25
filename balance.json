@@ -137,5 +137,27 @@
     {"guards": ["zombie", "zombie", "zombie"], "boss": 1, "gold": 60, "wood": 0, "stone": 15, "iron": 6, "points": 0},
     {"guards": ["crawler", "crawler", "plague", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
     {"guards": ["knight", "crawler"], "boss": 2, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
-  ]
+  ],
+  "growth": {
+    "levels": [20, 60, 120, 190, 280, 390, 520, 680, 870],
+    "xpPerGold": 0.5,
+    "chestXp": 3,
+    "findXp": 10,
+    "damage": [0.15, 0.3, 0.5],
+    "health": [8, 16, 28],
+    "speed": [0.08, 0.16, 0.25],
+    "rest": [0.3, 0.6, 1],
+    "loot": [0.15, 0.3, 0.5],
+    "whirl": {"level": 2, "damage": 1.3, "radius": 3.4, "wait": 9},
+    "cry": {"level": 4, "seconds": 8, "pace": 1.5, "armour": 0.35, "wait": 40}
+  },
+  "gear": {
+    "chance": [0.5, 0.75, 1],
+    "mostArmour": 0.65,
+    "damage": [0.1, 0.18, 0.3, 0.45],
+    "health": [4, 8, 14, 22],
+    "armour": [0.05, 0.1, 0.17, 0.25],
+    "speed": [0.05, 0.08, 0.12, 0.18],
+    "loot": [0.1, 0.18, 0.28, 0.4]
+  }
 }

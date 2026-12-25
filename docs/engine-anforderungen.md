@@ -17,7 +17,7 @@ decken Spawnen, Kamera, Wege, Kampf, Bauen und Effekte ab; der genaue Stand steh
 | GE-04 | Wege bei neuen Hindernissen neu berechnen (TD-04 Ausbaustufe) | Erledigt | M3 |
 | GE-05 | Zerstörbare Objekte mit Leben, Kollision wird entfernt | Erledigt: `runtime::Obstacle` | M3 |
 | GE-06 | Nahkampf mit Animationsmarkern | Animationsgraph offen | M5 |
-| GE-07 | Inventar-Bildschirm, Ausrüstung mit Werten | Gegenstände vorhanden, Rest offen | M5 |
+| GE-07 | Inventar-Bildschirm, Ausrüstung mit Werten | Erledigt: Karten mit Farbe, Vergleich und Wartezeit im gezeichneten HUD; Werte berechnet das Spiel | M5 |
 | GE-08 | Einstellungsmenü, gestaltbare Menüs, Bildtafeln | Start- und Pausenmenü vorhanden | M6 |
 | GE-09 | Export eines Spiels mit nativem Modul | In TD-01 als offen genannt | M6 |
 | GE-10 | Mehrsprachigkeit | Offen (HUD-3) | M10 |

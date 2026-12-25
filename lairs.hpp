@@ -4,6 +4,7 @@
 
 #include "enemies.hpp"
 #include "held.hpp"
+#include "loot.hpp"
 #include "sections.hpp"
 #include "waves.hpp"
 
@@ -94,6 +95,11 @@ inline fuhgame::project::NativeSystem lairSystem() {
                     registry.destroy(entity);
                     registry.emplace<runtime::DespawnRequest>(registry.create(), runtime::DespawnRequest{name});
                     ++lairs.defeated;
+                    if (struckByHero(registry, name)) { // "lair-<Ort>-<Tag>-<Nummer>"
+                        const std::size_t at = std::size_t(name[5] - '1'), number = std::size_t(std::stoi(name.substr(name.rfind('-') + 1)) - 1);
+                        if (at < kinds.size() && number < kinds[at].guards.size())
+                            giveExperience(registry, xpPerGold * float(kinds[at].guards[number]->gold) * (number == 0 ? kinds[at].boss : 1.f));
+                    }
                     for (auto& place : lairs.places) {
                         const auto at = std::find(place.alive.begin(), place.alive.end(), name);
                         if (at != place.alive.end()) place.alive.erase(at);
@@ -141,12 +147,20 @@ inline fuhgame::project::NativeSystem lairSystem() {
                         }
                     } else if (place.alive.empty()) {
                         place.looted = true;
-                        lairs.message = lairName(i + 1, crypt) + ": +" + std::to_string(kind.gold) + " Gold, " + costText(kind.loot) +
+                        const float more = currentStats(currentGrowth(registry)).loot;
+                        const int gold = withLoot(kind.gold, more);
+                        const Materials found = withLoot(kind.loot, more);
+                        giveExperience(registry, findXp);
+                        std::uint32_t chance = std::uint32_t(clock.day * 7919 + i * 104729 + (crypt ? 15485863 : 0)) * 2654435761u;
+                        roll(chance);
+                        if (crypt || roll(chance) < findChance[std::size_t(i)])
+                            registry.emplace<GearFind>(registry.create(), GearFind{crypt ? i + 3 : i, kind.boss > 1.f ? int(Epic) : crypt || i == lairCount - 1 ? int(Rare) : int(Common)});
+                        lairs.message = lairName(i + 1, crypt) + ": +" + std::to_string(gold) + " Gold, " + costText(found) +
                                         (kind.points > 0 ? ", " + std::to_string(kind.points) + (kind.points > 1 ? " Skillpunkte" : " Skillpunkt") : "") + (kind.boss > 1.f ? ", Glockenklöppel" : "");
-                        pay("game.gold", kind.gold);
-                        pay("game.wood", kind.loot.wood);
-                        pay("game.stone", kind.loot.stone);
-                        pay("game.iron", kind.loot.iron);
+                        pay("game.gold", gold);
+                        pay("game.wood", found.wood);
+                        pay("game.stone", found.stone);
+                        pay("game.iron", found.iron);
                         pay("game.skillpoints", kind.points);
                     }
                 }
