@@ -7,14 +7,14 @@ Ein neuer Build ist nicht nötig.
 
 | Abschnitt | Inhalt |
 | --- | --- |
-| `time` | Länge von Tag und Dämmerung, Abstand zwischen zwei Gegnern (Sekunden) |
-| `towers` | je Turm und Stufe Kosten, Schaden, Abstand der Schüsse, Reichweite, Umkreis, Bremse; `health`: Leben je Stufe; `manaMax`, `manaPerSecond` und `mana` für die Magie |
+| `time` | Länge von Tag und Dämmerung, Abstand zwischen zwei Gegnern im selben Pulk (Sekunden) |
+| `towers` | je Turm und Stufe Kosten, Schaden, Abstand der Schüsse, Reichweite, Umkreis, Bremse; `push`: so weit fliegen Getroffene (Meter); `health`: Leben je Stufe; `manaMax`, `manaPerSecond` und `mana` für die Magie |
 | `skills` | Preis je Stufe, Punkte je Nacht, Bonus je Zweig (0.2 = 20 %) |
 | `enemies` | Leben, verlorene Leben beim Durchbruch, Gold, Skillpunkte, Stärke gegen Mauern; Extras für Werfer, Seuchenträger und König |
 | `tutorialNight` | dasselbe für die eine Nacht im [Tutorial](milmesgrund.md) |
-| `nights` | die Gegner jeder Nacht in ihrer Reihenfolge |
+| `nights` | jede Nacht als Liste von [Pulks](horden.md#technik): Zeit und Anzahl je Gegnerart |
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
-| `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |
+| `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens, `beamBrake`: Schwung je Treffer, `push`: Flugweite |
 | `chest` | Inhalt einer Kiste |
 | `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Wirkung der drei Zweige, `whirl` und `cry` |
 | `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
@@ -40,6 +40,6 @@ build/towers_test && build/sections_test && build/growth_test
 **Handbuch:** `python3 tools/handbuch_zahlen.py` schreibt die Tabellen im [Handbuch](../handbuch/README.md) neu. Die CI meldet veraltete Tabellen.
 
 Die Tests lesen dieselbe Datei und prüfen die Spielidee: Jede Stufe ist besser als die davor, jeder Turm behält seine Rolle, die
-Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI vier Taktiken bis zum Sieg durch.
+Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI vier Taktiken gegen die Horden bis zum Sieg durch.
 
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.

@@ -76,7 +76,7 @@ Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Wilma geht hin und
 | --- | --- | --- | --- |
 | Sarkophag 1 | 3 Zombie | 60 Gold, 15 Stein, 6 Eisen | – |
 | Sarkophag 2 | 1 Zombie, 2 Kriecher, 1 Seuchenträger | 80 Gold, 20 Stein, 8 Eisen | – |
-| Altar | Gruftherr (28 Leben), 1 Kriecher | 150 Gold, 30 Stein, 15 Eisen | 2 |
+| Altar | Gruftherr (36 Leben), 1 Kriecher | 150 Gold, 30 Stein, 15 Eisen | 2 |
 <!-- /zahlen -->
 
 - **Die Uhr läuft weiter.** Oben steht, wie viele Sekunden bis zur Dämmerung bleiben. Dann ruft die Glocke sie hinaus.

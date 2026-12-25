@@ -18,9 +18,9 @@ Schnelle Schüsse auf den vordersten Gegner. Günstig und immer brauchbar, schwa
 <!-- zahlen:turm-archer -->
 | Stufe | Kosten | Schaden | Schuss alle | Reichweite | Hält aus |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 100 Gold | 1 | 1 s | 18 m | 40 |
-| 2 | 80 Gold | 1,5 | 0,85 s | 19 m | 65 |
-| 3 | 120 Gold | 2,2 | 0,7 s | 21 m | 100 |
+| 1 | 100 Gold | 2 | 0,6 s | 18 m | 110 |
+| 2 | 80 Gold | 3 | 0,55 s | 19 m | 180 |
+| 3 | 120 Gold | 4,5 | 0,5 s | 21 m | 280 |
 <!-- /zahlen -->
 
 ## Katapult
@@ -32,9 +32,9 @@ Trifft alle im Umkreis und zielt voraus. Schießt am weitesten, aber auf nichts,
 <!-- zahlen:turm-catapult -->
 | Stufe | Kosten | Schaden | Schuss alle | Reichweite | Umkreis | Hält aus |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 140 Gold | 3 | 3,5 s | 26 m | 2,6 m | 40 |
-| 2 | 110 Gold | 5 | 3,3 s | 28 m | 2,9 m | 65 |
-| 3 | 160 Gold | 8 | 3 s | 30 m | 3,3 m | 100 |
+| 1 | 140 Gold | 6 | 3 s | 26 m | 3,2 m | 110 |
+| 2 | 110 Gold | 9 | 2,8 s | 28 m | 3,7 m | 180 |
+| 3 | 160 Gold | 14 | 2,6 s | 30 m | 4,3 m | 280 |
 <!-- /zahlen -->
 
 ## Frost
@@ -46,23 +46,23 @@ Macht wenig Schaden, bremst aber alle im Umkreis. Gebremste schimmern blau. Mehr
 <!-- zahlen:turm-frost -->
 | Stufe | Kosten | Schaden | Schuss alle | Reichweite | Umkreis | Bremst | Hält aus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 90 Gold | 0,4 | 1,6 s | 15 m | 1,8 m | 40 % für 2,5 s | 40 |
-| 2 | 80 Gold | 0,7 | 1,5 s | 16 m | 2,2 m | 50 % für 2,8 s | 65 |
-| 3 | 120 Gold | 1,2 | 1,4 s | 18 m | 2,7 m | 60 % für 3,2 s | 100 |
+| 1 | 90 Gold | 0,5 | 1,6 s | 16 m | 3 m | 40 % für 2,5 s | 110 |
+| 2 | 80 Gold | 0,9 | 1,5 s | 18 m | 3,6 m | 50 % für 2,8 s | 180 |
+| 3 | 120 Gold | 1,6 | 1,4 s | 20 m | 4,2 m | 60 % für 3,2 s | 280 |
 <!-- /zahlen -->
 
 ## Magie
 
 ![Magie, Stufe 1 bis 3](../images/handbuch/turm-magie.jpg)
 
-Trifft immer den stärksten Gegner in Reichweite. Alle Magie-Türme teilen sich 100 Mana, je Sekunde kommen 3 dazu. Ist es leer, warten sie.
+Trifft den stärksten Gegner in Reichweite und alle dicht um ihn herum. Alle Magie-Türme teilen sich 100 Mana, je Sekunde kommen 7 dazu. Ist es leer, warten sie.
 
 <!-- zahlen:turm-magic -->
-| Stufe | Kosten | Schaden | Schuss alle | Reichweite | Mana je Schuss | Hält aus |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | 160 Gold | 10 | 2 s | 20 m | 20 | 40 |
-| 2 | 130 Gold | 17 | 1,9 s | 22 m | 24 | 65 |
-| 3 | 180 Gold | 28 | 1,8 s | 24 m | 28 | 100 |
+| Stufe | Kosten | Schaden | Schuss alle | Reichweite | Umkreis | Mana je Schuss | Hält aus |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 160 Gold | 12 | 2 s | 20 m | 3 m | 16 | 110 |
+| 2 | 130 Gold | 20 | 1,9 s | 22 m | 3,4 m | 20 | 180 |
+| 3 | 180 Gold | 34 | 1,8 s | 24 m | 4 m | 24 | 280 |
 <!-- /zahlen -->
 
 ![Magie-Turm hinter der Mauer](../images/magie.jpg)
@@ -83,6 +83,6 @@ Trifft immer den stärksten Gegner in Reichweite. Alle Magie-Türme teilen sich 
 <!-- /zahlen -->
 
 - **Preis:** 1, 1 und 2 Skillpunkte je Stufe, 12 für alles.
-- **Punkte:** 1 je überstandener Nacht, dazu für Werfer, Tanks und den König. Mehr als 11 gibt es nicht, du musst also wählen.
+- **Punkte:** 1 je überstandener Nacht, dazu je 2 für Tanks und den König. Mehr als 10 gibt es nicht, du musst also wählen.
 
 ![Nach der ersten Nacht: Der Skillbaum bietet Schaden Stufe 1 an](../images/skillbaum.jpg)

@@ -67,6 +67,7 @@ inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Towe
     attacker.arc = type.arc;
     attacker.muzzle = type.muzzle;
     attacker.splash = level.splash;
+    attacker.push = type.push;
     attacker.slow = level.slow;
     attacker.slowSeconds = level.slowSeconds;
     attacker.strongest = tower.type == magicTower;

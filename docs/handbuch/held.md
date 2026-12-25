@@ -22,7 +22,7 @@ Du erkennst sie am roten Umhang, am kupferroten Haar mit dem Flügelreif und am 
 <!-- zahlen:held -->
 | Leben | Schaden | Schlag alle | Tempo | Erholung am Tag | Bewacht |
 | --- | --- | --- | --- | --- | --- |
-| 40 | 3 | 0,7 s | 5,5 m/s | 2 Leben je s | 6 m Umkreis |
+| 60 | 4 | 0,7 s | 5,5 m/s | 2 Leben je s | 6 m Umkreis |
 <!-- /zahlen -->
 
 ## Stufen und Können
@@ -51,7 +51,7 @@ Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten u
 <!-- zahlen:held-faehigkeiten -->
 | Fähigkeit | Taste | Ab Stufe | Wirkung | Wartezeit |
 | --- | --- | --- | --- | --- |
-| Rundumschlag | F | 2 | 1,3-facher Schaden an allen im Umkreis von 3,4 m | 9 s |
+| Rundumschlag | F | 2 | 1,3-facher Schaden an allen im Umkreis von 4 m | 9 s |
 | Kriegsruf | G | 4 | 8 s lang schlägt sie 1,5-mal so schnell und nimmt 35 % weniger Schaden | 40 s |
 <!-- /zahlen -->
 
@@ -86,6 +86,6 @@ Gräber, Höhle und Gruft bergen Waffen, Rüstungen und Taschen. Je weiter drau�
 - **Fällt sie,** steht sie am nächsten Morgen wieder am Start. Leben der Basis kostet das nicht.
 - **Tore:** Durch das eigene Tor kommt sie auch, wenn es zu ist. Über Mauern und Gräben kommt sie nicht.
 - **Nachts** plündert sie nicht. Bis sie alle drei Kisten geleert hat, vergeht etwa ein Drittel des Tages.
-- **Höhle:** Nur ausgeruht hingehen. Im direkten Kampf bleiben ihr dort nur etwa 8 bis 10 von 40 Leben. Wer zurückweicht und sich erholt, ist sicherer.
+- **Höhle:** Nur ausgeruht hingehen. Im direkten Kampf bleiben ihr dort nur etwa 45 von 60 Leben. Wer zurückweicht und sich erholt, ist sicherer.
 
 ![Wilma in der Nacht vor der Horde](../images/held.jpg)

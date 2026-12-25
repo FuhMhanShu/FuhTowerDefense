@@ -127,7 +127,7 @@ def boss(folder):
     """Volle Vorräte, und schon in der ersten Nacht kommen alle Gegnertypen."""
     rich(folder)
     balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
-    balance["nights"][0] = ["king", "tank", "knight", "thrower", "plague", "zombie", "zombie", "crawler", "zombie", "zombie", "thrower", "runner", "runner"]
+    balance["nights"][0] = [{"at": 0, "king": 1, "tank": 1, "knight": 2, "thrower": 2, "plague": 2, "zombie": 18, "crawler": 3, "runner": 5}]
     (folder / "balance.json").write_text(json.dumps(balance))
 
 

@@ -44,7 +44,7 @@
     },
     {
       "id": "lives",
-      "initial": 20,
+      "initial": 50,
       "min": 0,
       "max": 99,
       "hud": true,

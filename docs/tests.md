@@ -10,6 +10,7 @@
 - Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, vier Taktiken bis zum Sieg, zwei bis zur Niederlage
 - Tutorial: alle Schritte bis zur Reise nach Adorf, Neustart der Vorräte, Überspringen
 - Level Osterburg und Elsterberg: Nacht ohne Türme, Rollstein, eine Taktik bis zum Sieg
+- Horden mit 60, 120 und 200 Gegnern gegen sechs Taktiken, die Mechanik mit kleinen Nächten aus `tests/klein`
 - Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`), Stufen und Ausrüstung von Wilma (`tests/growth_test.cpp`)
 - Klänge: Jede Datei aus `audio.json` ist da und wird gebraucht (`tests/check_project.py`); in ganzen Nächten klingen Horn, Schüsse, Tode, Treffer der Basis und der Morgen (Ausgabezeile `Cues:`)
 - Uhr und Wetterplan (`tests/sky_test.cpp`)

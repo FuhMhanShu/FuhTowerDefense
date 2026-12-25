@@ -83,7 +83,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     const auto& time = in.object(root, "", "time", {"daySeconds", "duskSeconds", "spawnSeconds"});
     in.number(time, "time", "daySeconds", daySeconds, 5, 3600);
     in.number(time, "time", "duskSeconds", duskSeconds, 1, 600);
-    in.number(time, "time", "spawnSeconds", spawnSeconds, .1, 60);
+    in.number(time, "time", "spawnSeconds", spawnSeconds, .02, 60);
 
     const auto& towers = in.object(root, "", "towers", {"health", "manaMax", "manaPerSecond", "archer", "catapult", "frost", "magic"});
     in.numbers(towers, "towers", "health", towerHealth.data(), towerHealth.size(), 1, 1e5);
@@ -92,11 +92,12 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     for (auto& type : towerTypes) {
         const bool magic = &type == &towerTypes[magicTower];
         const std::string path = std::string("towers.") + type.id;
-        const auto& json = in.object(towers, "towers", type.id, {"minRange", "speed", "arc", "muzzle", "levels"});
+        const auto& json = in.object(towers, "towers", type.id, {"minRange", "speed", "arc", "muzzle", "push", "levels"});
         in.number(json, path, "minRange", type.minRange, 0, 100);
         in.number(json, path, "speed", type.speed, 1, 200);
         in.number(json, path, "arc", type.arc, 0, 2);
         in.number(json, path, "muzzle", type.muzzle, 0, 10);
+        in.number(json, path, "push", type.push, 0, 20);
         const auto& levels = in.list(json, path, "levels", type.levels.size());
         for (std::size_t i = 0; in.ok() && i < type.levels.size(); ++i) {
             auto& level = type.levels[i];
@@ -152,25 +153,40 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             in.number(json, path, "burstDamage", type->burstDamage, 0, 1e5);
         }
         if (type == &kingType) {
-            in.number(json, path, "helpers", kingHelpers, 0, 20);
+            in.number(json, path, "helpers", kingHelpers, 0, 60);
             in.number(json, path, "ragePace", kingRagePace, .1, 5);
             in.number(json, path, "rageStrength", kingRageStrength, .01, 1e5);
         }
     }
 
-    const auto readNight = [&](const Json& wave, const std::string& here, std::vector<const EnemyType*>& night) {
+    // Eine Nacht ist eine Liste von Pulks: "at" in Sekunden ab der Dämmerung, dazu Gegner mit Anzahl. Im Pulk mischen sich die Arten.
+    const auto readNight = [&](const Json& wave, const std::string& here, Night& night) {
         night.clear();
-        if (!wave.isArray() || wave.arr.empty() || wave.arr.size() > 500) { in.fail(here, "braucht 1 bis 500 Gegner"); return; }
+        if (!wave.isArray() || wave.arr.empty() || wave.arr.size() > 60) { in.fail(here, "braucht 1 bis 60 Pulks"); return; }
         int kings = 0;
-        for (const auto& name : wave.arr) {
-            const EnemyType* found = nullptr;
+        for (std::size_t g = 0; in.ok() && g < wave.arr.size(); ++g) {
+            const std::string path = here + "[" + std::to_string(g) + "]";
+            std::set<std::string> keys{"at"};
             for (const auto* type : enemyTypes)
-                if (name.asString() == type->id) found = type;
-            if (!found) { in.fail(here, "unbekannter Gegner \"" + name.asString() + "\""); return; }
-            kings += found == &kingType;
-            night.push_back(found);
+                if (!wave.arr[g].at(type->id).isNull()) keys.insert(type->id);
+            const auto& pack = in.object(wave.arr[g], path, "", keys);
+            double at = 0.0;
+            in.number(pack, path, "at", at, 0, 3600);
+            std::vector<std::pair<double, const EnemyType*>> order; // gleichmäßig verteilt: jede Art über den ganzen Pulk
+            for (const auto* type : enemyTypes) {
+                if (!keys.count(type->id)) continue;
+                int count = 0;
+                in.number(pack, path, type->id, count, 1, 500);
+                kings += type == &kingType ? count : 0;
+                for (int k = 0; k < count; ++k) order.emplace_back(type == &kingType ? 2.0 : (double(k) + .5) / double(count), type); // der König kommt zuletzt
+            }
+            if (in.ok() && order.empty()) in.fail(path, "braucht mindestens einen Gegner");
+            std::stable_sort(order.begin(), order.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+            for (std::size_t k = 0; k < order.size(); ++k) night.push_back({order[k].second, at + spawnSeconds * double(k)});
         }
-        if (kings > 1) in.fail(here, "höchstens ein König je Nacht");
+        std::stable_sort(night.begin(), night.end(), [](const Arrival& a, const Arrival& b) { return a.at < b.at; });
+        if (in.ok() && night.size() > 500) in.fail(here, "hat mehr als 500 Gegner");
+        if (in.ok() && kings > 1) in.fail(here, "höchstens ein König je Nacht");
     };
     const auto& waves = in.list(root, "", "nights", nights.size());
     for (std::size_t day = 0; in.ok() && day < nights.size(); ++day) readNight(waves[day], "nights[" + std::to_string(day) + "]", nights[day]);
@@ -195,17 +211,19 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     for (std::size_t i = 1; i < gateStages.size(); ++i) stage(gateStages[i], true);
     stage(ditchStages[1], false);
 
-    const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "boulder", "barrel", "beam"});
+    const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "beamBrake", "boulder", "barrel", "beam"});
     in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);
     in.number(traps, "traps", "boulderSpeed", boulderSpeed, 1, 40);
     in.number(traps, "traps", "beamSpeed", beamSpeed, 1, 20);
     in.number(traps, "traps", "beamTurns", beamTurns, .25, 10);
     in.number(traps, "traps", "beamReload", beamReload, 1, 120);
+    in.number(traps, "traps", "beamBrake", beamBrake, 0, 1);
     for (auto& kind : trapKinds) {
         const std::string path = std::string("traps.") + kind.id;
-        const auto& json = in.object(traps, "traps", kind.id, {"wood", "stone", "iron", "damage", "radius"});
+        const auto& json = in.object(traps, "traps", kind.id, {"wood", "stone", "iron", "damage", "radius", "push"});
         materials(json, path, kind.cost);
         in.number(json, path, "damage", kind.damage, 0, 1e5);
+        in.number(json, path, "push", kind.push, 0, 20);
         in.number(json, path, "radius", kind.radius, .3, std::string(kind.id) == "boulder" ? 2 : 20); // der Stein muss durch die Straße passen
     }
 
@@ -259,10 +277,11 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     steps("speed", skillSpeed, 2);
     steps("rest", skillRest, 20);
     steps("loot", skillLoot, 10);
-    const auto& whirl = in.object(growth, "growth", "whirl", {"level", "damage", "radius", "wait"});
+    const auto& whirl = in.object(growth, "growth", "whirl", {"level", "damage", "radius", "push", "wait"});
     in.number(whirl, "growth.whirl", "level", whirlLevel, 1, heroTopLevel);
     in.number(whirl, "growth.whirl", "damage", whirlDamage, 0, 100);
     in.number(whirl, "growth.whirl", "radius", whirlRadius, .5, 20);
+    in.number(whirl, "growth.whirl", "push", whirlPush, 0, 20);
     in.number(whirl, "growth.whirl", "wait", whirlWait, .5, 600);
     const auto& cry = in.object(growth, "growth", "cry", {"level", "seconds", "pace", "armour", "wait"});
     in.number(cry, "growth.cry", "level", cryLevel, 1, heroTopLevel);

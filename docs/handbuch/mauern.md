@@ -8,11 +8,11 @@ ist Platz für einen Graben. Gebaut und repariert wird nur am Tag.
 <!-- zahlen:mauern -->
 | Bauwerk | Kosten | Hält aus |
 | --- | --- | --- |
-| Zaun | 5 Holz | 30 |
-| Palisade | 12 Holz | 120 |
-| Steinmauer | 10 Stein, 2 Eisen | 500 |
-| Holztor | 6 Holz, 1 Eisen | 80 |
-| Eisentor | 6 Stein, 3 Eisen | 350 |
+| Zaun | 5 Holz | 60 |
+| Palisade | 12 Holz | 240 |
+| Steinmauer | 10 Stein, 2 Eisen | 1000 |
+| Holztor | 6 Holz, 1 Eisen | 160 |
+| Eisentor | 6 Stein, 3 Eisen | 700 |
 | Spießgraben | 8 Holz | unzerstörbar |
 <!-- /zahlen -->
 

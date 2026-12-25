@@ -14,6 +14,7 @@ struct TrapKind {
     const char* name;
     int places;
     Materials cost{};
+    float push = 0.f; ///< so weit fliegen die Getroffenen, Meter
     float damage = 0.f, radius = 1.f; ///< Stein: Radius der Kugel; Fass: Umkreis der Explosion; Balken: Länge
 };
 
@@ -22,6 +23,7 @@ inline float fuseSeconds = 0.f;  // so lange zischt ein Fass, das von etwas ande
 inline float boulderSpeed = 0.f; // Meter je Sekunde beim Loslassen
 inline float beamSpeed = 0.f;    // Radiant je Sekunde
 inline float beamTurns = 0.f;    // Umdrehungen je Auslösung
+inline float beamBrake = 0.f;    // Anteil Schwung, den jeder Treffer kostet
 inline float beamReload = 0.f;   // Sekunden bis zur nächsten Auslösung in derselben Nacht
 constexpr float beamHub = 1.15f; // Höhe des Balkens über dem Boden
 

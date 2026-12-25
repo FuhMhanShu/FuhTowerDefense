@@ -30,7 +30,7 @@ Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspr
 | **Nacht** | bis der letzte Gegner weg ist | Türme bauen und ausbauen geht weiter, dazu Tore öffnen und Fallen auslösen |
 
 - **N** startet die Nacht sofort.
-- **Verloren** ist das Spiel, wenn alle 20 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben.
+- **Verloren** ist das Spiel, wenn alle 50 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben.
 - **Gewonnen** hast du nach der dritten Nacht.
 
 ![Morgen, Mittag, Nacht und Gewitter](../images/himmel-wetter.jpg)

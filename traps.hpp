@@ -106,7 +106,8 @@ inline fuhgame::project::NativeSystem trapSystem() {
                         beam.length = kind.radius;
                         beam.speed = beamSpeed;
                         beam.turns = beamTurns;
-                        beam.brake = .12f; // jeder Treffer kostet Schwung
+                        beam.brake = beamBrake;
+                        beam.push = kind.push;
                         beam.damage = kind.damage;
                         beam.model = "beam-log";
                         beam.impact = "archer-hit";
@@ -126,6 +127,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     stone.settings.bounce = .25f;
                     stone.settings.friction = 1.f;
                     stone.damage = kind.damage;
+                    stone.push = kind.push;
                     stone.model = "boulder-stone";
                     stone.impact = "catapult-hit";
                     registry.emplace<runtime::Body>(registry.create(), std::move(stone));
@@ -136,7 +138,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     fuse->second -= float(step.seconds);
                     if (fuse->second > 0.f) { ++fuse; continue; }
                     const auto& kind = *trapKind(fuse->first);
-                    registry.emplace<runtime::Blast>(registry.create(), runtime::Blast{fuse->first, kind.radius, kind.damage, "barrel-blast"});
+                    registry.emplace<runtime::Blast>(registry.create(), runtime::Blast{fuse->first, kind.radius, kind.damage, "barrel-blast", {}, kind.push});
                     traps.armed.erase(fuse->first);
                     ++traps.fired;
                     fuse = traps.fuses.erase(fuse);

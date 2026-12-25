@@ -99,14 +99,14 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | Schritt | Aufgabe | Anforderung | Abnahme |
 | --- | --- | --- | --- |
 | 5.1 ✅ | Wilma läuft per Klick, kämpft und plündert | TD-03, GE-06 | Sie erreicht jede Kiste auf jeder Karte |
-| 5.2 ✅ | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | GE-04 | Weiter draußen lohnt sich, ist aber riskant: Nach der Höhle bleiben Wilma etwa 8 bis 10 von 40 Leben |
+| 5.2 ✅ | Gräber und Höhlen mit Wächtern, Beute nach Entfernung, längerer Tag | GE-04 | Weiter draußen lohnt sich, ist aber riskant: Nach der Höhle bleiben Wilma etwa 45 von 60 Leben |
 | 5.3 ✅ | Gruft unter Adorf als erster Dungeon, dazu der Spielstand | GE-01 | Gold, Mauern und Uhr überstehen den Wechsel; ein geladener Spielstand führt zur selben Nacht |
 | 5.4 ✅ | Stufen, Skillbaum für Wilma, aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | GE-07 | Mit Skills kommt sie messbar weiter |
 | 5.4a ✅ | [Klänge und Musik](concepts/audio.md) (vorgezogen, 25.12.2026) | GE-14 | Jedes Ereignis im Spiel ist zu hören, Lautstärke im Menü |
 | 5.4c ✅ | [Tutorial „Am Milmesgrund“](concepts/milmesgrund.md): Straße in Plauen aus offenen Geodaten, sieben Schritte, Prolog (25.12.2026) | GE-15 | Wer das Spiel nicht kennt, baut, kämpft und reist ohne Handbuch |
 | 5.4b ✅ | Story überarbeitet: Handlung vom Prolog bis zu zwei Enden, Figuren, Ausblick auf Teil 2 ([Story](concepts/story.md)) | – | Handlung und Figuren stehen fest |
 | 5.4d ✅ | Aus dem Helden wird [Wilma](concepts/held.md): Figur nach dem Vorbild der Walküren, Porträt, Stimme, Texte (25.12.2026) | – | Im Spiel und im Handbuch ist überall Wilma zu sehen, zu hören und zu lesen |
-| 5.4f ◐ | [Horden](concepts/horden.md) (vorgezogen): Engine für Schwärme fertig (25.12.2026), dann große Nächte mit Flächenwaffen, Zombie-Katapult, Wutleiste und Boni | TD-08 | Eine Nacht mit 200 Gegnern ist gewinnbar und läuft flüssig |
+| 5.4f ◐ | [Horden](concepts/horden.md) (vorgezogen): Schwärme, große Nächte in Pulks und Druckwellen fertig (25.12.2026), dann Zombie-Katapult, Wutleiste und Boni | TD-08 | Eine Nacht mit 200 Gegnern ist gewinnbar und läuft flüssig |
 | 5.4e | Prolog und Adorf erzählen: Sprechblasen, eine Bildtafel, überspringbar | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
 | 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Wilma, Vorräte und Skills reisen mit |

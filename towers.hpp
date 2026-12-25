@@ -23,6 +23,7 @@ struct TowerType {
     const char* name;
     float minRange = 0.f, speed = 0.f, arc = 0.f, muzzle = 0.f; ///< kleinster Abstand, Geschoss: m/s, Bogenhöhe, Abschusshöhe
     std::array<TowerLevel, towerLevels> levels{};
+    float push = 0.f; ///< so weit schleudert der Einschlag die Getroffenen weg, Meter
 };
 
 // Armbrust: Einzelziele. Katapult: Gruppen, aber nichts vor den eigenen Füßen. Frost: kaum Schaden, hält auf.
