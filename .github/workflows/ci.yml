@@ -99,14 +99,13 @@ jobs:
           grep -Eq "Native HUD: Held .*, Stufe [4-9]" growth.log
           run --pick key:h,hud:whirl,hud:learn-0 | tee novice.log
           grep -q "HUD button whirl: disabled" novice.log # erst ab Stufe 2
-          # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; Gold und Leben beginnen dort neu, die Erfahrung bleibt.
+          # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
           start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
           Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")
           start --pick key:h,wait:30,go:$Z,wait:240,chest-1,until:Kiste:_+:3000,tower-slot-1,wait:5,tower-slot-1,wait:30,wall-2,wait:5,wall-2,wait:30,key:n,until:Tag_2:9000,look:riss:40,riss,wait:3600 | tee tutorial.log
           grep -q "^Level milmesgrund" tutorial.log
           grep -q "Travel: adorf" tutorial.log
           grep -q "Variable game.lives = 20" tutorial.log
-          grep -q "Variable game.gold = 200" tutorial.log
           grep -q "Native HUD: Türme: 0" tutorial.log
           grep -q "Native HUD: Tag 1 " tutorial.log
           if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then exit 1; fi
