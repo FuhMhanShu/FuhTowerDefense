@@ -161,7 +161,7 @@ inline Frames cry() {
             const float ph = (float(k) + .5f) / 12.f * 1.35f - .35f * float(wave);
             if (ph <= 0.f || ph >= 1.f) continue;
             const float r = .6f + 4.2f * ph, w = .22f * (1.f - ph) + .02f;
-            b.cylinder({0, .25f + .9f * ph, 0}, {0, .25f + .9f * ph + w, 0}, r + w, r, 28, {1.f, .62f, .08f}, false);
+            b.cylinder({0, .25f + .9f * ph, 0}, {0, .25f + .9f * ph + w, 0}, r + w, r, 56, {1.f, .62f, .08f}, false);
         }
         if (b.data.vertices.empty()) b.box({0, -3.f, 0}, {.01f, .01f, .01f}, {1.f, .62f, .08f});
         frames.push_back(std::move(b.data));
