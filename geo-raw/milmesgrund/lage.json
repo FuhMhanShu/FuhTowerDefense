@@ -1,0 +1,20 @@
+{
+ "crs": "EPSG:25833",
+ "center": [
+  296643,
+  5595787
+ ],
+ "radius": 350.0,
+ "base": 347.0,
+ "geo": [
+  50.47547779803866,
+  12.128571493300601,
+  50.48200806425222,
+  12.138805396494279
+ ],
+ "sources": [
+  "© OpenStreetMap contributors, ODbL",
+  "GeoSN, dl-de/by-2-0, Daten verändert"
+ ],
+ "date": "2026-12-25"
+}
