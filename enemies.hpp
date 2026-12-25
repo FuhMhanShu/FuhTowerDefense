@@ -41,17 +41,24 @@ inline int kingPhase(float health) {
 }
 
 constexpr int lastDay = 3; // die Regel "win" in game.json zählt genauso weit
-inline std::array<std::vector<const EnemyType*>, lastDay> nights; // Gegner in der Reihenfolge, in der sie kommen
-inline double spawnSeconds = 1.0;                                 // Abstand zwischen zweien
+/// Ein Gegner einer Nacht und wann er kommt, in Sekunden ab der Dämmerung.
+struct Arrival {
+    const EnemyType* type = nullptr;
+    double at = 0.0;
+};
+using Night = std::vector<Arrival>;
+inline std::array<Night, lastDay> nights; // in der Reihenfolge, in der sie kommen
+inline double spawnSeconds = 1.0;         // Abstand zwischen zweien im selben Pulk
 
-inline std::vector<const EnemyType*> tutorialNight;                // die eine Nacht im Tutorial
+inline Night tutorialNight;               // die eine Nacht im Tutorial
 inline bool tutorialNights = false;                               // setzt daycycle.hpp in jedem Schritt
-inline const std::vector<const EnemyType*>& nightOf(int day) { return tutorialNights ? tutorialNight : nights[std::size_t(day - 1)]; }
+inline const Night& nightOf(int day) { return tutorialNights ? tutorialNight : nights[std::size_t(day - 1)]; }
 
 inline int waveSize(int day) { return int(nightOf(day).size()); }
 
 // Der `index`-te Gegner (ab 0) der Nacht `day`.
-inline const EnemyType& enemyAt(int day, int index) { return *nightOf(day)[std::size_t(index)]; }
+inline const EnemyType& enemyAt(int day, int index) { return *nightOf(day)[std::size_t(index)].type; }
+inline double arrivalAt(int day, int index) { return nightOf(day)[std::size_t(index)].at; }
 
 inline std::string enemyName(const EnemyType& type, int number) {
     return std::string("wave-") + type.id + "-" + std::to_string(number);

@@ -7,27 +7,29 @@
 <!-- zahlen:gegner -->
 | Gegner | Tempo | Leben | Schaden an Mauern | Gold | Skillpunkte | Durchbruch kostet |
 | --- | --- | --- | --- | --- | --- | --- |
-| Zombie | 3 m/s | 6 | 1 je s | 10 | – | 1 Leben |
-| Kriecher | 2,6 m/s | 4 | 1,2 je s | 8 | – | 1 Leben |
-| Runner | 4,5 m/s | 3 | 0,7 je s | 8 | – | 1 Leben |
-| Werfer | 2,2 m/s | 8 | 0,7 je s | 15 | 1 | 1 Leben |
-| Seuchenträger | 2,3 m/s | 9 | 1 je s | 14 | – | 1 Leben |
-| Ritter | 2,1 m/s | 14 | 4 je s | 22 | – | 2 Leben |
-| Tank | 1,8 m/s | 24 | 8 je s | 30 | 1 | 3 Leben |
-| König | 1,4 m/s | 90 | 20 je s | 150 | 2 | 10 Leben |
+| Zombie | 3 m/s | 5 | 0,6 je s | 3 | – | 1 Leben |
+| Kriecher | 2,6 m/s | 3 | 0,7 je s | 2 | – | 1 Leben |
+| Runner | 4,5 m/s | 2 | 0,4 je s | 2 | – | 1 Leben |
+| Werfer | 2,2 m/s | 8 | 0,7 je s | 8 | – | 1 Leben |
+| Seuchenträger | 2,3 m/s | 6 | 0,6 je s | 4 | – | 1 Leben |
+| Ritter | 2,1 m/s | 18 | 3 je s | 8 | – | 2 Leben |
+| Tank | 1,8 m/s | 50 | 8 je s | 20 | 2 | 5 Leben |
+| König | 1,4 m/s | 240 | 20 je s | 150 | 2 | 15 Leben |
 <!-- /zahlen -->
 
 Skillpunkte und Gold gibt es nur für besiegte Gegner, nicht für durchgebrochene. **So viele kommen je Nacht:**
 
 <!-- zahlen:naechte -->
-| Nacht | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | König | zusammen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 8 | – | – | – | – | – | – | – | 8 |
-| 2 | 3 | 2 | 4 | 2 | 1 | – | – | – | 12 |
-| 3 | 2 | 1 | 4 | 2 | 1 | 2 | 3 | 1 | 16 |
+| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | König | zusammen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 60 | – | – | – | – | – | – | – | 60 |
+| 2 | 6 | 78 | 10 | 24 | 4 | 4 | – | – | – | 120 |
+| 3 | 8 | 131 | 14 | 34 | 5 | 6 | 6 | 3 | 1 | 200 |
 <!-- /zahlen -->
 
-Alle drei Sekunden erscheint einer. Dazu ruft der König bis zu sechs Zombies.
+Sie kommen in **Pulks** von 8 bis 32 dicht hintereinander, etwa alle 15 Sekunden einer. Dazu ruft der König bis zu zwanzig Zombies.
+
+![Der Pulk staut sich vor dem Tor](../images/horde.jpg)
 
 ## Zombie
 
@@ -35,7 +37,7 @@ Alle drei Sekunden erscheint einer. Dazu ruft der König bis zu sechs Zombies.
 
 Der einfache Untote. Er kommt in fünf Kleidern: in Lumpen, als Bauer, Mönch, Magd oder Wächter. Alle sind gleich stark.
 
-**Dagegen hilft:** Jeder Turm genügt.
+**Dagegen hilft:** Einzeln genügt jeder Turm, im Pulk alles mit Umkreis: Katapult, Frost, Magie, Fallen.
 
 ![Bauer](../images/handbuch/zombie-farmer.jpg) ![Mönch](../images/handbuch/zombie-monk.jpg) ![Magd](../images/handbuch/zombie-maid.jpg) ![Wächter](../images/handbuch/zombie-guard.jpg)
 
@@ -77,7 +79,7 @@ Aufgedunsen, mit leuchtenden Beulen. Fällt er, platzt er: 5 Schaden im Umkreis 
 
 ![Ritter](../images/handbuch/knight.jpg)
 
-Topfhelm, Schild und Schwert. Er hält viel aus und schlägt viermal so stark auf Mauern wie ein Zombie.
+Topfhelm, Schild und Schwert. Er hält viel aus und schlägt fünfmal so stark auf Mauern wie ein Zombie.
 
 **Dagegen hilft:** Katapult und Magie.
 
@@ -85,7 +87,7 @@ Topfhelm, Schild und Schwert. Er hält viel aus und schlägt viermal so stark au
 
 ![Tank](../images/handbuch/tank.jpg)
 
-Langsam, riesig und gefährlich für Mauern: Einen Zaun zerlegt er in vier Sekunden.
+Langsam, riesig und gefährlich für Mauern: Einen Zaun zerlegt er in acht Sekunden.
 
 **Dagegen hilft:** Magie nimmt ihn sich zuerst vor, der Rollstein trifft ihn hart.
 
@@ -93,7 +95,7 @@ Langsam, riesig und gefährlich für Mauern: Einen Zaun zerlegt er in vier Sekun
 
 ![König](../images/handbuch/king.jpg)
 
-Der Boss kommt als Letzter in Nacht 3. Bei zwei und bei einem Drittel seines Lebens ruft er je drei Zombies. Danach rast er: 60 % schneller und fast doppelt so stark gegen Mauern.
+Der Boss kommt als Letzter in Nacht 3. Bei zwei und bei einem Drittel seines Lebens ruft er je zehn Zombies. Danach rast er: 60 % schneller und fast doppelt so stark gegen Mauern.
 
 **Dagegen hilft:** Mana und Fallen für ihn aufheben. Frost bremst ihn auch in Raserei.
 

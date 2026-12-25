@@ -145,6 +145,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     blow.point = hero.feet;
                     blow.radius = whirlRadius;
                     blow.damage = hero.damage * whirlDamage;
+                    blow.push = whirlPush;
                     blow.impact = "hero-whirl";
                     registry.emplace<runtime::Blast>(registry.create(), std::move(blow));
                 }

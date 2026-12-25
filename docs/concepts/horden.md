@@ -1,6 +1,6 @@
 # Horden, Massenvernichtung und Boni
 
-> Status: **in Arbeit**. Schritt 1 ist fertig, die Nächte im Spiel haben noch 8, 12 und 16 Gegner.
+> Status: **in Arbeit**. Die Schritte 1 und 2 sind fertig.
 
 Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, und der Spieler bekommt die Mittel, sie reihenweise wegzuräumen.
 
@@ -13,7 +13,8 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 | Schritt | Inhalt | Stand |
 | --- | --- | --- |
 | 1 | Messen, Engine schneller machen, Schwarmverhalten | fertig |
-| 2 | Nächte mit etwa 60, 120 und 200 Gegnern, stärkere Flächenwaffen, Balance neu | offen |
+| 2 | Nächte mit 60, 120 und 200 Gegnern in Pulks, Druckwellen, stärkere Flächenwaffen, neue Balance | fertig |
+| 2b | Öl und Feuerpfeile, das Feuer springt über | offen |
 | 3 | Zombie-Katapult | offen |
 | 4 | Wutleiste, Superkräfte, Boni | offen |
 
@@ -25,9 +26,12 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 
 ## Massenvernichtung
 
-- **Vorhandenes stärker:** Rollstein, Pulverfass und Katapult räumen ganze Gruppen ab, Pulverfässer lösen Ketten aus.
+- **Druckwelle (im Spiel):** Pulverfass, Rollstein, Balken und Katapult schleudern Getroffene weg. Ein Fass im richtigen Moment räumt zwölf auf einmal ab.
+- **Umkreis (im Spiel):** Auch die Magie trifft jetzt alle dicht um ihr Ziel.
 - **Neu:** Öl und Feuerpfeile, das Feuer springt im Schwarm über.
-- **Wilma:** Der Rundumschlag schleudert Zombies weg.
+- **Wilma (im Spiel):** Der Rundumschlag schleudert Zombies weg.
+
+![Ein Fass mitten im Pulk](../images/druckwelle.jpg)
 
 ## Boni
 
@@ -37,6 +41,10 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 
 ## Technik
 
+- **Pulks:** `nights` in [`balance.json`](balance.md) ist je Nacht eine Liste wie `{"at": 14, "zombie": 12}`. `at` zählt in Sekunden ab der Dämmerung, im
+  Pulk mischen sich die Arten im Abstand von `spawnSeconds`.
+- **Tests:** Die Mechanik prüft ein Testspiel mit kleinen Nächten (`tests/klein/balance.json`), die Horden laufen mit den echten Werten. Ein neues Feld in
+  `balance.json` gehört deshalb in beide Dateien.
 - **Abstand:** `spawnOf()` in `waves.hpp` setzt `SpawnRequest::space`: 1 m, Tank 1,8 m, König 3 m. Den Rest macht die Engine
   ([Mengen und Schwärme](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/game-logic.md#mengen-und-schwärme)).
 - **Obergrenze:** 500 Gegner je Nacht in `balance.json`, 512 Figuren gleichzeitig in der Engine.

@@ -39,7 +39,7 @@ inline std::array<std::array<float, rarities>, gearStats> gearValues{}; ///< mit
 inline std::array<float, 3> findChance{};                     ///< Grab 1, Grab 2, Höhle; in der Gruft immer
 inline float xpPerGold = 0.f, chestXp = 0.f, findXp = 0.f, mostArmour = 0.f;
 inline int whirlLevel = 0, cryLevel = 0;
-inline float whirlDamage = 0.f, whirlRadius = 0.f, whirlWait = 1.f;
+inline float whirlDamage = 0.f, whirlRadius = 0.f, whirlPush = 0.f, whirlWait = 1.f;
 inline float crySeconds = 0.f, cryPace = 1.f, cryArmour = 0.f, cryWait = 1.f;
 
 struct HeroStats { float health = 1.f, damage = 1.f, interval = 1.f, speed = 1.f, rest = 0.f, armour = 0.f, loot = 1.f; };

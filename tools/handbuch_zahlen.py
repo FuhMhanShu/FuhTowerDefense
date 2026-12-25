@@ -55,8 +55,8 @@ def tabellen():
     out["gegner"] = tabelle(["Gegner", "Tempo", "Leben", "Schaden an Mauern", "Gold", "Skillpunkte", "Durchbruch kostet"], [
         [n, f"{zahl(tempo(i))} m/s", zahl(e["health"]), f"{zahl(e['strength'])} je s", zahl(e["gold"]), str(e["points"] or "–"), leben(e["lives"])]
         for i, n in GEGNER.items() for e in [b["enemies"][i]]])
-    out["naechte"] = tabelle(["Nacht", *GEGNER.values(), "zusammen"], [
-        [str(k + 1), *[str(nacht.count(i) or "–") for i in GEGNER], str(len(nacht))] for k, nacht in enumerate(b["nights"])])
+    out["naechte"] = tabelle(["Nacht", "Pulks", *GEGNER.values(), "zusammen"], [
+        [str(k + 1), str(len(nacht)), *[str(sum(p.get(i, 0) for p in nacht) or "–") for i in GEGNER], str(sum(p.get(i, 0) for p in nacht for i in GEGNER))] for k, nacht in enumerate(b["nights"])])
     for i, n in TUERME.items():
         stufen, zeilen = b["towers"][i]["levels"], []
         for k, s in enumerate(stufen):

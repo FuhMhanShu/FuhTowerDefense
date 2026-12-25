@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "time": {"daySeconds": 150, "duskSeconds": 10, "spawnSeconds": 3},
+  "towers": {
+    "health": [40, 65, 100],
+    "manaMax": 100,
+    "manaPerSecond": 3,
+    "archer": {
+      "minRange": 0,
+      "speed": 45,
+      "arc": 0,
+      "muzzle": 1.5,
+      "push": 0,
+      "levels": [
+        {"cost": 100, "damage": 1, "interval": 1, "range": 18, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 80, "damage": 1.5, "interval": 0.85, "range": 19, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 120, "damage": 2.2, "interval": 0.7, "range": 21, "splash": 0, "slow": 0, "slowSeconds": 0}
+      ]
+    },
+    "catapult": {
+      "minRange": 7,
+      "speed": 16,
+      "arc": 0.28,
+      "muzzle": 1.9,
+      "push": 0,
+      "levels": [
+        {"cost": 140, "damage": 3, "interval": 3.5, "range": 26, "splash": 2.6, "slow": 0, "slowSeconds": 0},
+        {"cost": 110, "damage": 5, "interval": 3.3, "range": 28, "splash": 2.9, "slow": 0, "slowSeconds": 0},
+        {"cost": 160, "damage": 8, "interval": 3, "range": 30, "splash": 3.3, "slow": 0, "slowSeconds": 0}
+      ]
+    },
+    "frost": {
+      "minRange": 0,
+      "speed": 26,
+      "arc": 0,
+      "muzzle": 1.3,
+      "push": 0,
+      "levels": [
+        {"cost": 90, "damage": 0.4, "interval": 1.6, "range": 15, "splash": 1.8, "slow": 0.4, "slowSeconds": 2.5},
+        {"cost": 80, "damage": 0.7, "interval": 1.5, "range": 16, "splash": 2.2, "slow": 0.5, "slowSeconds": 2.8},
+        {"cost": 120, "damage": 1.2, "interval": 1.4, "range": 18, "splash": 2.7, "slow": 0.6, "slowSeconds": 3.2}
+      ]
+    },
+    "magic": {
+      "minRange": 0,
+      "speed": 20,
+      "arc": 0.08,
+      "muzzle": 2.1,
+      "push": 0,
+      "levels": [
+        {"cost": 160, "damage": 10, "interval": 2, "range": 20, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 20},
+        {"cost": 130, "damage": 17, "interval": 1.9, "range": 22, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 24},
+        {"cost": 180, "damage": 28, "interval": 1.8, "range": 24, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 28}
+      ]
+    }
+  },
+  "skills": {
+    "cost": [1, 1, 2],
+    "nightPoints": 1,
+    "damage": [0.2, 0.4, 0.6],
+    "range": [0.08, 0.16, 0.25],
+    "reload": [0.08, 0.16, 0.25],
+    "splash": [0.25, 0.5, 0.8],
+    "slow": [0.05, 0.1, 0.15],
+    "mana": [0.15, 0.3, 0.45]
+  },
+  "enemies": {
+    "zombie": {"health": 6, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 1},
+    "runner": {"health": 3, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 0.7},
+    "tank": {"health": 24, "lives": 3, "gold": 30, "points": 1, "arriveDistance": 3.2, "strength": 8},
+    "thrower": {
+      "health": 8,
+      "lives": 1,
+      "gold": 15,
+      "points": 1,
+      "arriveDistance": 2.9,
+      "strength": 0.7,
+      "throwRange": 13,
+      "throwDamage": 5,
+      "throwInterval": 2.4
+    },
+    "crawler": {"health": 4, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 1.2},
+    "plague": {
+      "health": 9,
+      "lives": 1,
+      "gold": 14,
+      "points": 0,
+      "arriveDistance": 2.9,
+      "strength": 1,
+      "burstRadius": 3.2,
+      "burstDamage": 5
+    },
+    "knight": {"health": 14, "lives": 2, "gold": 22, "points": 0, "arriveDistance": 3, "strength": 4},
+    "king": {
+      "health": 90,
+      "lives": 10,
+      "gold": 150,
+      "points": 2,
+      "arriveDistance": 3.8,
+      "strength": 20,
+      "helpers": 3,
+      "ragePace": 1.6,
+      "rageStrength": 35
+    }
+  },
+  "nights": [
+    [{"at": 0, "zombie": 1}, {"at": 3, "zombie": 1}, {"at": 6, "zombie": 1}, {"at": 9, "zombie": 1}, {"at": 12, "zombie": 1}, {"at": 15, "zombie": 1}, {"at": 18, "zombie": 1}, {"at": 21, "zombie": 1}],
+    [{"at": 0, "zombie": 1}, {"at": 3, "crawler": 1}, {"at": 6, "runner": 1}, {"at": 9, "zombie": 1}, {"at": 12, "thrower": 1}, {"at": 15, "runner": 1}, {"at": 18, "plague": 1}, {"at": 21, "zombie": 1}, {"at": 24, "runner": 1}, {"at": 27, "crawler": 1}, {"at": 30, "thrower": 1}, {"at": 33, "runner": 1}],
+    [{"at": 0, "zombie": 1}, {"at": 3, "tank": 1}, {"at": 6, "runner": 1}, {"at": 9, "knight": 1}, {"at": 12, "thrower": 1}, {"at": 15, "runner": 1}, {"at": 18, "tank": 1}, {"at": 21, "plague": 1}, {"at": 24, "runner": 1}, {"at": 27, "crawler": 1}, {"at": 30, "thrower": 1}, {"at": 33, "tank": 1}, {"at": 36, "zombie": 1}, {"at": 39, "knight": 1}, {"at": 42, "runner": 1}, {"at": 45, "king": 1}]
+  ],
+  "tutorialNight": [{"at": 0, "zombie": 1}, {"at": 3, "zombie": 1}, {"at": 6, "zombie": 1}, {"at": 9, "zombie": 1}, {"at": 12, "zombie": 1}, {"at": 15, "runner": 1}],
+  "walls": {
+    "acceptedDetour": 60,
+    "fence": {"wood": 5, "stone": 0, "iron": 0, "health": 30},
+    "palisade": {"wood": 12, "stone": 0, "iron": 0, "health": 120},
+    "stone-wall": {"wood": 0, "stone": 10, "iron": 2, "health": 500},
+    "gate": {"wood": 6, "stone": 0, "iron": 1, "health": 80},
+    "iron-gate": {"wood": 0, "stone": 6, "iron": 3, "health": 350},
+    "ditch": {"wood": 8, "stone": 0, "iron": 0}
+  },
+  "traps": {
+    "fuseSeconds": 0.35,
+    "boulderSpeed": 11,
+    "beamSpeed": 6,
+    "beamTurns": 3,
+    "beamReload": 8,
+    "beamBrake": 0.12,
+    "boulder": {"wood": 4, "stone": 8, "iron": 0, "damage": 20, "radius": 1.1, "push": 0},
+    "barrel": {"wood": 3, "stone": 0, "iron": 1, "damage": 12, "radius": 4.5, "push": 0},
+    "beam": {"wood": 8, "stone": 0, "iron": 2, "damage": 6, "radius": 3.8, "push": 0}
+  },
+  "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1},
+  "hero": {"health": 40, "damage": 3, "interval": 0.7, "speed": 5.5, "restPerSecond": 2, "guard": 6, "notice": 14},
+  "lairs": [
+    {"guards": ["zombie", "zombie", "crawler"], "boss": 1, "gold": 40, "wood": 12, "stone": 8, "iron": 2, "points": 0},
+    {"guards": ["zombie", "zombie", "zombie", "runner", "runner", "plague", "plague"], "boss": 1, "gold": 70, "wood": 20, "stone": 15, "iron": 4, "points": 0},
+    {"guards": ["knight", "knight", "crawler"], "boss": 1, "gold": 110, "wood": 30, "stone": 25, "iron": 8, "points": 1}
+  ],
+  "crypt": [
+    {"guards": ["zombie", "zombie", "zombie"], "boss": 1, "gold": 60, "wood": 0, "stone": 15, "iron": 6, "points": 0},
+    {"guards": ["crawler", "crawler", "plague", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
+    {"guards": ["knight", "crawler"], "boss": 2, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
+  ],
+  "growth": {
+    "levels": [20, 60, 120, 190, 280, 390, 520, 680, 870],
+    "xpPerGold": 0.5,
+    "chestXp": 3,
+    "findXp": 10,
+    "damage": [0.15, 0.3, 0.5],
+    "health": [8, 16, 28],
+    "speed": [0.08, 0.16, 0.25],
+    "rest": [0.3, 0.6, 1],
+    "loot": [0.15, 0.3, 0.5],
+    "whirl": {"level": 2, "damage": 1.3, "radius": 3.4, "push": 0, "wait": 9},
+    "cry": {"level": 4, "seconds": 8, "pace": 1.5, "armour": 0.35, "wait": 40}
+  },
+  "gear": {
+    "chance": [0.5, 0.75, 1],
+    "mostArmour": 0.65,
+    "damage": [0.1, 0.18, 0.3, 0.45],
+    "health": [4, 8, 14, 22],
+    "armour": [0.05, 0.1, 0.17, 0.25],
+    "speed": [0.05, 0.08, 0.12, 0.18],
+    "loot": [0.1, 0.18, 0.28, 0.4]
+  }
+}

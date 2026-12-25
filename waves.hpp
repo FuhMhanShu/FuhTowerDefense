@@ -24,7 +24,7 @@ inline std::vector<std::string> route() { return {"waypoint-1", "waypoint-2", "b
 } // namespace horde
 
 struct Waves {
-    double time = 0.0, nextSpawn = 0.25;
+    double time = 0.0, begun = 0.0; // Sekunden im Level, Beginn der laufenden Welle
     int number = 0, arrived = 0, defeated = 0;
     float king = -1.f; // Leben des Königs, negativ: nicht da
     int kingPhase = 0, kingNumber = 0;
@@ -138,7 +138,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 if (clock.phase != Phase::Day && waves.day != clock.day) {
                     waves.day = clock.day;
                     waves.left = waveSize(clock.day);
-                    waves.nextSpawn = waves.time;
+                    waves.begun = waves.time;
                     const auto count = registry.create();
                     registry.emplace<runtime::VariableRequest>(count, runtime::VariableRequest{"game.wave", 1.0});
                 }
@@ -162,13 +162,14 @@ inline fuhgame::project::NativeSystem waveSystem() {
                         registry.emplace<runtime::VariableRequest>(next, runtime::VariableRequest{"game.day", 1.0});
                     }
                 }
-                if (waves.left > 0 && waves.time >= waves.nextSpawn) {
-                    const EnemyType& type = enemyAt(waves.day, waveSize(waves.day) - waves.left);
+                while (waves.left > 0) {
+                    const int index = waveSize(waves.day) - waves.left;
+                    if (waves.time - waves.begun < arrivalAt(waves.day, index)) break;
+                    const EnemyType& type = enemyAt(waves.day, index);
                     ++waves.number;
                     --waves.left;
                     if (&type == &kingType) waves.king = type.health, waves.kingPhase = 0, waves.kingNumber = waves.number;
                     registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(type, waves.number));
-                    waves.nextSpawn = waves.time + spawnSeconds;
                 }
                 *registry.get<Waves>(state) = waves;
             }};
