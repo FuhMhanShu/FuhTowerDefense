@@ -63,20 +63,21 @@ for path, (level, ids) in levels.items():
     assert {"win", "lose"} <= ends, f"{path}: Regeln für Sieg und Niederlage fehlen"
 variables = {v["id"] for v in load(project["game"])["variables"]}
 assert {"gold", "skillpoints", "lives", "wave", "day", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
-# Geodaten brauchen Quellenangaben, auch im Spiel
+# Geodaten brauchen Quellenangaben, auch im Spiel: auf dem Startbildschirm (game.json, "credits")
+shown = " ".join(load(project["game"]).get("credits", []))
+assert "Comic Relief" in shown, "Startbildschirm: Schrift fehlt"
 credits = (root / "CREDITS.md").read_text(encoding="utf-8")
 for path in assets.values():
     if path.startswith("assets/geo/"):
         assert path in credits, f"{path} fehlt in CREDITS.md"
 for path, (level, ids) in levels.items():
-    messages = " ".join(a.get("text", "") for r in level["logic"]["rules"] for a in r["then"])
     source = load(Path(assets[level["world"]["heightmapAsset"]]).with_suffix(".json"))
     assert source["attribution"], f"{path}: Quellenangabe der Höhenkarte fehlt"
     if source["source"] == "handmade":  # eigenes Gelände: ehrlich sagen, dass es keine Vermessung ist
-        assert "frei nachgebaut" in messages, f"{path}: Hinweis auf das nachgebaute Gelände fehlt"
+        assert "frei nachgebaut" in shown, f"{path}: Hinweis auf das nachgebaute Gelände fehlt auf dem Startbildschirm"
         continue
-    assert "Höhendaten:" in messages, f"{path}: Quelle der Höhendaten fehlt im Level"
+    assert "Höhendaten" in shown, f"{path}: Quelle der Höhendaten fehlt auf dem Startbildschirm"
     if level["world"]["featuresAsset"]:
-        assert "OpenStreetMap" in messages, f"{path}: OSM-Quellenangabe fehlt im Level"
+        assert "OpenStreetMap" in shown, f"{path}: OSM-Quellenangabe fehlt auf dem Startbildschirm"
 
 print(f"OK: {len(assets)} Assets, {len(levels)} Level, {sum(len(ids) for _, ids in levels.values())} Objekte")

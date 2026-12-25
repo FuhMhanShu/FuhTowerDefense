@@ -64,6 +64,15 @@ inline fuhgame::project::NativeSystem lootSystem() {
                     if (clock.phase != Phase::Day) loot.message = "Looten geht nur am Tag";
                     else loot.message.clear(); // der Held geht hin
                 }
+                if (clock.pushed("chests") && clock.phase == Phase::Day) // der Held holt alle vollen Kisten nacheinander
+                    registry.each<HeroOrders>([&](entity::Entity entity, HeroOrders& orders) {
+                        auto* hero = registry.get<runtime::Hero>(entity);
+                        if (!hero || hero->health <= 0.f) return;
+                        orders.chests.clear();
+                        orders.door.clear();
+                        for (const char* chest : {"chest-1", "chest-2", "chest-3"}) if (!loot.empty.count(chest)) orders.chests.push_back(chest);
+                        if (!orders.chests.empty()) runtime::sendTo(*hero, orders.chests.front(), 2.2f);
+                    });
                 std::vector<entity::Entity> reached;
                 std::vector<std::string> chests;
                 registry.each<HeroAtChest>([&](entity::Entity entity, HeroAtChest& at) { reached.push_back(entity); chests.push_back(at.chest); });

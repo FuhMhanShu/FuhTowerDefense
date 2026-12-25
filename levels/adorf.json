@@ -4145,7 +4145,33 @@
           ]
         }
       ],
-      "mood": 1
+      "mood": 1,
+      "flocks": [
+        {
+          "x": -34.3,
+          "z": -21.7,
+          "height": 22,
+          "radius": 26,
+          "count": 13,
+          "size": 1.8
+        },
+        {
+          "x": 17.7,
+          "z": 16.3,
+          "height": 27,
+          "radius": 26,
+          "count": 13,
+          "size": 1.8
+        },
+        {
+          "x": -6.3,
+          "z": -59.7,
+          "height": 32,
+          "radius": 26,
+          "count": 13,
+          "size": 1.8
+        }
+      ]
     }
   },
   "logic": {
@@ -4161,18 +4187,6 @@
           {
             "do": "message",
             "text": "Adorf, Mittelalter: Halte die Basis!"
-          },
-          {
-            "do": "message",
-            "text": "Karte: (c) OpenStreetMap contributors (ODbL)"
-          },
-          {
-            "do": "message",
-            "text": "Höhendaten: Terrain Tiles (Mapzen), EU-DEM/Copernicus,"
-          },
-          {
-            "do": "message",
-            "text": "USGS, NOAA. Details: CREDITS.md"
           }
         ]
       },

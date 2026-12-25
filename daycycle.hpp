@@ -6,8 +6,10 @@
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
+#include <fuhgame/runtime/strategy_view.hpp>
 
 #include <algorithm>
+#include <initializer_list>
 #include <string>
 #include <vector>
 
@@ -22,6 +24,9 @@ struct Clock {
     int gateOrders = 0; // wie oft T gedrückt wurde, ausgeführt in walls.hpp
     int towerOrders = 0; // ebenso B: Turmart wechseln, slots.hpp
     int skillOrders = 0, learnOrders = 0; // ebenso K und L: Skillbaum, skills.hpp
+    bool build = true; // Betriebsart: Bauen oder Held (hud.hpp)
+    std::vector<std::string> pressed; // Knöpfe der Anzeige in diesem Schritt, ohne "hud."
+    bool pushed(const std::string& id) const { return std::find(pressed.begin(), pressed.end(), id) != pressed.end(); }
 };
 
 inline Json writeKept(const Clock& clock) {
@@ -49,6 +54,15 @@ inline Clock currentClock(const fuhgame::entity::Registry& registry) {
     return clock;
 }
 
+/// In einem Dungeon gibt es nur den Helden.
+inline bool heroMode(const fuhgame::entity::Registry& registry) { return currentLevel(registry).dungeon || !currentClock(registry).build; }
+
+inline bool startsWith(const std::string& id, std::initializer_list<const char*> parts) {
+    return std::any_of(parts.begin(), parts.end(), [&](const char* part) { return id.rfind(part, 0) == 0; });
+}
+inline bool isBuildPlace(const std::string& id) { return startsWith(id, {"tower-slot-", "wall-", "ditch-", "boulder-", "barrel-", "beam-"}); }
+inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe"}); }
+
 inline WeatherKind currentWeather(const Clock& clock) {
     return clock.preview >= 0 ? WeatherKind(clock.preview) : plannedWeather(clock.day, clock.phase, clock.time);
 }
@@ -75,16 +89,27 @@ inline fuhgame::project::NativeSystem daySystem() {
                 // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore, B: Turmart, K und L: Skillbaum.
                 std::vector<entity::Entity> done;
                 bool startNow = false;
+                clock.pressed.clear();
                 registry.each<runtime::Command>([&](entity::Entity entity, runtime::Command& command) {
-                    startNow = startNow || command.name == "key.n";
-                    clock.gateOrders += command.name == "key.t";
-                    clock.towerOrders += command.name == "key.b";
+                    const auto is = [&](const char* key, const char* button) { return command.name == key || command.name == button; };
+                    startNow = startNow || is("key.n", "hud.night");
+                    clock.gateOrders += is("key.t", "hud.gates");
+                    if (is("key.b", "hud.mode-build") && !clock.build) clock.build = true; // sonst nächste Turmart
+                    else clock.towerOrders += command.name == "key.b";
+                    if (is("key.h", "hud.mode-hero")) clock.build = false;
                     clock.skillOrders += command.name == "key.k";
+                    if (command.name.rfind("hud.", 0) == 0) clock.pressed.push_back(command.name.substr(4));
                     clock.learnOrders += command.name == "key.l";
                     if (command.name == "key.v") clock.preview = clock.preview + 1 < weatherCount ? clock.preview + 1 : -1;
                     done.push_back(entity);
                 });
                 for (const auto entity : done) registry.destroy(entity);
+                // Ein Klick auf Bauplatz oder Kiste wechselt von selbst; beim Steuern des Helden sind Bauplätze nicht im Weg.
+                registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) {
+                    if (isBuildPlace(picked.id)) clock.build = true;
+                    else if (isHeroPlace(picked.id)) clock.build = false;
+                });
+                registry.each<runtime::PickTarget>([&](entity::Entity, runtime::PickTarget& target) { target.active = clock.build || !isBuildPlace(target.id); });
 
                 if (clock.phase == Phase::Day && (startNow || clock.time >= daySeconds))
                     clock.phase = Phase::Dusk, clock.time = 0.0;

@@ -62,8 +62,11 @@ def pictures():
     add("adorf", scene("adorf", "wait:2500"))
     add("osterburg", scene("osterburg", "wait:2500"), scene("osterburg", "key:n", "wait:1800"), columns=1, size=(1000, 1200))
     add("elsterberg", scene("elsterberg", "wait:2500"), scene("elsterberg", "key:n", "wait:1800"), columns=1, size=(1000, 1200))
-    add("titel", scene("adorf", "wait:300", hud=True))
-    add("startmenue", scene("adorf", "wait:300", hud=True, extra=("--menu", "title")))
+    add("titel", scene("adorf", "wait:900", hud=True, extra=("--size", "1280x720")))
+    add("anzeige", scene("adorf", "wait:900", "tower-slot-2", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")),
+        scene("adorf", "wait:900", "key:h", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")), columns=1, size=(1280, 1450))
+    add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:2250,go:foe,wait:190,look:-42/3:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
+    add("startmenue", scene("adorf", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
     add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),
         scene("adorf", *["key:v"] * 5, "wait:400"), columns=2, size=(1400, 800))
     add("editor-meshes", ("editor", ["--size", "1600", "900", "--click", "Meshes"]))
@@ -77,8 +80,8 @@ def pictures():
         scene("elsterberg", "wait:2500", "look:-65/-18:50", "view:20/60/22"), scene("adorf", "wait:2500", "look:-296/283:60", "view:18/20/14"), columns=2, size=(1400, 800))
     # ---- Spielzüge ----
     walls = twice(*[f"wall-{n}" for n in range(1, 6)], times=3)
-    add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:5", "look:-14/-5:34", "view:28/70/45", hud=True))
-    add("weg", scene("adorf", "wait:2000", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True))
+    add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:5", "look:-14/-5:34", "view:28/70/45", hud=True, extra=("--size", "1280x720")))
+    add("weg", scene("adorf", "wait:2000", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True, extra=("--size", "1280x720")))
     add("tor-graben", scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "look:-28/6:40", "view:34/250/45", full=True),
         scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "wall-3,key:t", "look:-28/6:40", "view:34/250/45", full=True),
         columns=1, size=(1000, 1200))
@@ -92,10 +95,10 @@ def pictures():
     add("explosion", scene("adorf", twice("boulder-1", "barrel-1", "barrel-2"), "key:n", "wait:1950", "boulder-1", "wait:95", "look:-66/-16:26", "view:34/5/45", full=True))
     add("balkenfalle", scene("adorf", twice("beam-1"), "key:n", "wait:2300", "beam-1", "wait:25", "look:-41/1:16", "view:40/60/45", full=True))
     add("gegner", *[thing(-196.1, 60 * row, 5.2, 10, tilt=14, away=60, middle=.4) for row in range(2)], columns=1, trim=.25)
-    add("held", scene("adorf", "wait:300", "go:-40/7", "key:n", "wait:2250", "go:foe", "wait:200", "look:-40/2:17", "view:36/60/40"))
-    add("graeber", scene("adorf", "wait:300", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
-        scene("osterburg", "wait:300", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))
-    add("gruft", scene("gruft", "wait:60", "go:2/15", "wait:150", "look:-1/3:44", "view:56/0/45"),
+    add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:2250", "key:h", "go:foe", "wait:200", "look:-40/2:17", "view:36/60/40"))
+    add("graeber", scene("adorf", "wait:300", "key:h", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
+        scene("osterburg", "wait:300", "key:h", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))
+    add("gruft", scene("gruft", "wait:60", "key:h", "go:2/15", "wait:150", "look:-1/3:44", "view:56/0/45"),
         scene("gruft", "lair-3", "until:Gruftherr:_noch:3000", "wait:75", "look:9.5/-14.5:15", "view:44/0/45"), columns=1, size=(1000, 1200))
-    add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "wait:7000", "key:k", "wait:20", hud=True))
+    add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "wait:7000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))
     return p

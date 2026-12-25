@@ -77,6 +77,16 @@ jobs:
           run --pick chest-1,until:wartet_auf_Befehle:3600,key:n,until:Tag_2:9000,chest-1,until:wartet_auf_Befehle:3600 | tee day.log
           grep -q "Native HUD: Kiste: +30 Gold" day.log
           grep -q "Native HUD: Kisten voll: 2" day.log
+          # Gezeichnete Anzeige: Karten bauen und lernen, der Klick auf den Boden bewegt den Helden nur in seiner Betriebsart.
+          run --pick hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
+          test "$(grep -c "HUD button .*: pressed" hud.log)" = 5
+          grep -q "Native HUD: Türme: 1" hud.log
+          grep -q "Native HUD: Zu wenig Punkte. Schaden 0/3" hud.log
+          run --pick tower-slot-1,go:-40/7,wait:5,hud:halt | tee hudbuild.log
+          grep -q "Native HUD: Held 40/40: wartet" hudbuild.log
+          grep -q "HUD button halt: not there" hudbuild.log
+          run --pick hud:mode-hero,hud:chests,until:Kisten_voll:_0:6000 | tee hudhero.log
+          grep -q "Native HUD: Kisten voll: 0" hudhero.log
           # Held: erreicht jede Kiste auf jeder Karte, kämpft auf Befehl, fällt gegen die Übermacht und steht am Morgen wieder da.
           for level in adorf osterburg elsterberg; do
             run --level $level --pick chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600 | tee hero.log
@@ -116,12 +126,12 @@ jobs:
           print("Gleiche Nacht:", a["values"])
           PY
           run --pick key:n,wait:300,save | grep -q "Not saved: Speichern geht nur am Tag"
-          run --pick go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
+          run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
           sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json levels prefabs assets weak/ && mv weak.json weak/balance.json
-          timeout 150 build/fuh_tower_defense weak --quality standard --pick go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
+          timeout 150 build/fuh_tower_defense weak --quality standard --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
           if grep -q "Never shown" fallen.log; then exit 1; fi
-          timeout 150 build/fuh_tower_defense weak --quality standard --pick go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
+          timeout 150 build/fuh_tower_defense weak --quality standard --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
           grep -Eq "Native HUD: Held 2/2: wartet" risen.log
           # Alle Abschnitte zu: Der Held kommt durch sein eigenes Tor hinaus zur Kiste und zurück.
           run --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5,chest-3,until:wartet_auf_Befehle:3600 | tee owngate.log
@@ -200,7 +210,7 @@ jobs:
           F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
           run --pick $C,$T1,$K,key:n,until:Tag_2:9000,$C,$K,$T3,key:n,until:Tag_3:9000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
           grep -q "outcome won" won.log
-          run --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
+          run --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
           grep -q "outcome won" tactic.log
           grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
           grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
@@ -220,7 +230,7 @@ jobs:
           grep -q "Variable game.lives = 12" weida.log
           run --level osterburg --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,boulder-1,boulder-1,key:n,wait:1400,boulder-1,wait:420 | tee weidastone.log
           grep -Eq "Native HUD: Besiegt: [2-9]" weidastone.log
-          run --level osterburg --pick $C,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
+          run --level osterburg --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee weidawon.log
           grep -q "outcome won" weidawon.log
           for log in weida weidawon; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Drittes Level Elsterberg: der Weg knickt im Hof ab, Zäune mit Katapult und Frost gewinnen.

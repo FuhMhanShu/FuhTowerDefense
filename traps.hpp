@@ -69,6 +69,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     if (spent.paid) traps.armed.insert(spent.id);
                     traps.message = spent.paid ? "scharf, nachts anklicken löst aus" : "Zu wenig Material";
                 });
+                if (!traps.selected.empty() && currentClock(registry).pushed("trap")) clicks.push_back(traps.selected); // Karte der Anzeige
                 for (const auto& id : clicks) {
                     const auto* kind = trapKind(id);
                     const bool again = kind && id == traps.selected;

@@ -5011,6 +5011,32 @@
           "speed": 0.9,
           "walk": "deer-walk"
         }
+      ],
+      "flocks": [
+        {
+          "x": -19.6,
+          "z": -8.5,
+          "height": 22,
+          "radius": 26,
+          "count": 13,
+          "size": 1.8
+        },
+        {
+          "x": 32.4,
+          "z": 29.5,
+          "height": 27,
+          "radius": 26,
+          "count": 13,
+          "size": 1.8
+        },
+        {
+          "x": 8.4,
+          "z": -46.5,
+          "height": 32,
+          "radius": 26,
+          "count": 13,
+          "size": 1.8
+        }
       ]
     }
   },
@@ -5027,10 +5053,6 @@
           {
             "do": "message",
             "text": "Osterburg, Weida: Halte den Bergfried!"
-          },
-          {
-            "do": "message",
-            "text": "Gelände und Stadt: frei nachgebaut, keine Kartendaten"
           }
         ]
       },

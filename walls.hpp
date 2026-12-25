@@ -121,6 +121,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     walls.message = std::string(walls.repairing ? "repariert, " : "gebaut, ") + offer(walls, spent.id);
                 });
 
+                if (!walls.selected.empty() && currentClock(registry).pushed("section")) clicks.push_back(walls.selected); // Karte der Anzeige
                 // Erster Klick wählt, zweiter Klick auf denselben Abschnitt baut die nächste Stufe.
                 const bool day = currentClock(registry).phase == Phase::Day;
                 for (const auto& id : clicks) {
@@ -171,6 +172,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     else if (section->second == 0 && obstacle) opening.emplace_back(entity, prop.at);
                     else if (obstacle) {
                         obstacle->health = health;
+                        obstacle->top = 3.2f;
                         obstacle->gap = open ? gateGap : 0.f;
                         obstacle->friendGap = isGate(prop.at) ? gateGap : 0.f; // der Held schlüpft auch durchs geschlossene Tor
                     }
