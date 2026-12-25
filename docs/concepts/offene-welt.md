@@ -47,7 +47,7 @@ Stufe 1 braucht den Spielstand aus M5. Jede Stufe ist für sich spielbar.
 | --- | --- |
 | Geländestücke werden beim Laufen nachgeladen | Wegsuche über das Umland: Heute deckt sie höchstens 192 × 192 m ab |
 | Import echter Orte aus OpenStreetMap und Höhendaten | Geodaten für das ganze Gebiet, samt Quellenangaben |
-| Levelwechsel | Orte, Vorräte und Fortschritt über den Wechsel behalten (GE-01) |
+| Levelwechsel | vorhanden (GE-01); fehlt: getrennter Zustand je Ort |
 
 ## Offen
 

@@ -28,6 +28,9 @@ build/fuh_tower_defense . --benchmark 300        # Bildzeit messen
 build/fuh_tower_defense . --editor               # Editor
 ```
 
+Ruckelt es, spart das Spiel nach wenigen Sekunden von selbst Schatten, Lampen und Bildpunkte. Reicht das nicht: `--savings 3` beginnt gleich
+sparsam, `--quality standard` nimmt die einfache Grafik. Der erste Start nach jedem Bauen lädt länger, weil er die Modelle berechnet.
+
 Die wichtigsten Tasten: **Linksklick** wählt, baut und schickt den Helden, **B** wechselt die Turmart, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
 die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
@@ -38,7 +41,8 @@ Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagn
 | Im Spiel | Fehlt noch |
 | --- | --- |
 | Adorf mit echten Kartendaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
-| Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen | Skills, Ausrüstung, Dungeons |
+| Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen | Skills, Ausrüstung |
+| Gruft unter Adorf als erster Dungeon, Speichern am Tag | Drachenhöhle Syrau, Reisekarte |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |

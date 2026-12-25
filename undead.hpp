@@ -274,7 +274,18 @@ inline std::vector<fuhgame::runtime::Model> models() {
     add("zombie-guard", animate(guard(), clothPaint, 1.03f), 1.1f);
     add("crawler", animate(crawler(), clothPaint, 1.05f, crawl, crawlDie, crawlAttack), .9f);
     add("plague", animate(plague(), plaguePaint, 1.12f), 1.0f);
-    add("knight", animate(knight(), clothPaint, 1.15f), 1.2f);
+    const auto rider = animate(knight(), clothPaint, 1.15f);
+    add("knight", rider, 1.2f);
+    // Der Gruftherr (crypt.hpp): derselbe Ritter, größer und in schwarzem Eisen.
+    auto lord = rider;
+    for (auto* frames : {&lord.walk, &lord.die, &lord.attack})
+        for (auto& mesh : *frames)
+            for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex) {
+                for (std::size_t k = 0; k < 3; ++k) mesh.vertices[v + k] *= 1.25f;
+                float* colour = &mesh.vertices[v + 6];
+                if (same({colour[0], colour[1], colour[2]}, steel)) colour[0] = .24f, colour[1] = .25f, colour[2] = .28f;
+            }
+    add("crypt-lord", std::move(lord), 1.5f);
     all.push_back(Model{"plague-hit", burst(3.2f), 0.f});
     return all;
 }

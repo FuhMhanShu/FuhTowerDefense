@@ -41,7 +41,7 @@ Auf jeder Karte liegen zwei Gräber und eine Höhle abseits des Weges. Untote be
 desto besser die Beute:
 
 <!-- zahlen:fundorte -->
-| Fundort | Wächter | Beute | Skillpunkt |
+| Fundort | Wächter | Beute | Skillpunkte |
 | --- | --- | --- | --- |
 | Grab 1 | 2 Zombie, 1 Kriecher | 40 Gold, 12 Holz, 8 Stein, 2 Eisen | – |
 | Grab 2 | 3 Zombie, 2 Runner, 2 Seuchenträger | 70 Gold, 20 Holz, 15 Stein, 4 Eisen | – |
@@ -59,6 +59,32 @@ desto besser die Beute:
 - **Dämmerung:** Die Wächter kriechen zurück. Am nächsten Morgen sind alle Fundorte wieder voll und bewacht.
 
 ![Wächter am Grab und Ritter vor der Höhle](../images/graeber.jpg)
+
+## Gruft unter Adorf
+
+| Eingang | Sarkophag | Gruftherr |
+| --- | --- | --- |
+| ![Eingang](../images/handbuch/gruft-eingang.jpg) | ![Sarkophag](../images/handbuch/sarkophag.jpg) | ![Gruftherr](../images/handbuch/gruftherr.jpg) |
+
+Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Der Held geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
+
+<!-- zahlen:gruft -->
+| Fundort | Wächter | Beute | Skillpunkte |
+| --- | --- | --- | --- |
+| Sarkophag 1 | 3 Zombie | 60 Gold, 15 Stein, 6 Eisen | – |
+| Sarkophag 2 | 1 Zombie, 2 Kriecher, 1 Seuchenträger | 80 Gold, 20 Stein, 8 Eisen | – |
+| Altar | Gruftherr (28 Leben), 1 Kriecher | 150 Gold, 30 Stein, 15 Eisen | 2 |
+<!-- /zahlen -->
+
+- **Die Uhr läuft weiter.** Oben steht, wie viele Sekunden bis zur Dämmerung bleiben. Dann ruft die Glocke ihn hinaus.
+- **Alles bleibt:** Türme, Mauern, Fallen und Vorräte warten oben unverändert.
+- **Jeden Tag neu** sind die beiden Sarkophage. Den **Gruftherrn** gibt es nur einmal. Er bewacht den Klöppel der geweihten Glocke, der
+  später für die [Superwaffe](../concepts/story.md#superwaffen) gebraucht wird.
+- **Fällt der Held,** wird er hinausgetragen und steht am nächsten Morgen wieder an der Basis.
+
+Die Gruft ist erfunden.
+
+![Die Gruft von oben und der Kampf mit dem Gruftherrn](../images/gruft.jpg)
 
 ## Licht
 

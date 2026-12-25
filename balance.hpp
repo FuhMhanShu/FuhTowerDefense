@@ -75,7 +75,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest", "hero", "lairs"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest", "hero", "lairs", "crypt"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -220,24 +220,29 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(hero, "hero", "guard", heroGuard, 0, 50);
     in.number(hero, "hero", "notice", heroNotice, 3, 40);
 
-    const auto& lairs = in.list(root, "", "lairs", lairKinds.size());
-    for (std::size_t i = 0; in.ok() && i < lairKinds.size(); ++i) {
-        const std::string here = "lairs[" + std::to_string(i) + "]";
-        auto& kind = lairKinds[i];
-        const auto& json = in.object(lairs[i], here, "", {"guards", "gold", "wood", "stone", "iron", "points"});
-        in.number(json, here, "gold", kind.gold, 0, 99999);
-        in.number(json, here, "points", kind.points, 0, 99);
-        materials(json, here, kind.loot);
-        kind.guards.clear();
-        if (!json.at("guards").isArray() || json.at("guards").arr.empty() || json.at("guards").arr.size() > 9) { in.fail(here + ".guards", "braucht 1 bis 9 Gegner"); break; }
-        for (const auto& name : json.at("guards").arr) {
-            const EnemyType* found = nullptr;
-            for (const auto* type : enemyTypes)
-                if (name.asString() == type->id && type != &kingType) found = type;
-            if (!found) { in.fail(here + ".guards", "unbekannter Gegner \"" + name.asString() + "\""); break; }
-            kind.guards.push_back(found);
+    const auto places = [&](const char* name, std::array<LairKind, lairCount>& kinds) {
+        const auto& list = in.list(root, "", name, kinds.size());
+        for (std::size_t i = 0; in.ok() && i < kinds.size(); ++i) {
+            const std::string here = std::string(name) + "[" + std::to_string(i) + "]";
+            auto& kind = kinds[i];
+            const auto& json = in.object(list[i], here, "", {"guards", "boss", "gold", "wood", "stone", "iron", "points"});
+            in.number(json, here, "boss", kind.boss, 1, 20);
+            in.number(json, here, "gold", kind.gold, 0, 99999);
+            in.number(json, here, "points", kind.points, 0, 99);
+            materials(json, here, kind.loot);
+            kind.guards.clear();
+            if (!json.at("guards").isArray() || json.at("guards").arr.empty() || json.at("guards").arr.size() > 9) { in.fail(here + ".guards", "braucht 1 bis 9 Gegner"); break; }
+            for (const auto& name : json.at("guards").arr) {
+                const EnemyType* found = nullptr;
+                for (const auto* type : enemyTypes)
+                    if (name.asString() == type->id && type != &kingType) found = type;
+                if (!found) { in.fail(here + ".guards", "unbekannter Gegner \"" + name.asString() + "\""); break; }
+                kind.guards.push_back(found);
+            }
         }
-    }
+    };
+    places("lairs", lairKinds);
+    places("crypt", cryptKinds);
 
     error = in.error;
     return in.ok();

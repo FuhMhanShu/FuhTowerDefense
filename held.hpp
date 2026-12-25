@@ -21,9 +21,56 @@ struct HeroOrders {
     int day = 1;
     std::vector<std::string> chests; ///< der Reihe nach, die erste ist sein Ziel
     std::string message;
+    std::string door; ///< Tür, durch die er gehen soll
 };
 /// Er steht vor dieser Kiste. lootSystem leert sie und entfernt das Ereignis.
 struct HeroAtChest { std::string chest; };
+
+/// Er steht an der Tür, zu der er geschickt wurde (crypt.hpp).
+struct HeroAtDoor { std::string door; };
+
+inline Json writeKept(const fuhgame::runtime::Hero& hero) {
+    Json out = jsonObject();
+    out.obj["health"] = json(hero.health);
+    out.obj["x"] = json(hero.feet.x);
+    out.obj["y"] = json(hero.feet.y);
+    out.obj["z"] = json(hero.feet.z);
+    out.obj["yaw"] = json(hero.yaw);
+    return out;
+}
+
+/// In der Gruft liegen die Räume dicht beieinander: Er soll niemanden durch die Wand wecken.
+constexpr float cryptNotice = 7.f;
+
+inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry) {
+    fuhgame::runtime::Hero hero;
+    const auto level = currentLevel(registry);
+    hero.at = !level.at.empty() ? level.at : level.dungeon ? "ankunft" : "held"; // nach einem Levelwechsel an der Tür, durch die er kam
+    hero.model = "hero";
+    hero.idleModel = "hero-idle";
+    hero.attackModel = "hero-attack";
+    hero.deathModel = "hero-death";
+    hero.health = heroHealth;
+    hero.damage = heroDamage;
+    hero.interval = heroInterval;
+    hero.speed = heroSpeed;
+    hero.guard = heroGuard;
+    hero.notice = level.dungeon ? cryptNotice : heroNotice;
+    registry.each<Kept>([&](fuhgame::entity::Entity, const Kept& from) {
+        if (!from.all.contains("hero")) return;
+        const auto& before = from.all.at("hero");
+        readNumber(before, "health", hero.health);
+        hero.health = std::clamp(hero.health, 0.f, heroHealth);
+        if (!level.at.empty()) return;
+        readNumber(before, "x", hero.feet.x); // geladener Spielstand: genau dort, wo er stand
+        readNumber(before, "y", hero.feet.y);
+        readNumber(before, "z", hero.feet.z);
+        readNumber(before, "yaw", hero.yaw);
+        hero.post = hero.feet;
+        hero.placed = true;
+    });
+    return hero;
+}
 
 inline fuhgame::project::NativeSystem heroSystem() {
     using namespace fuhgame;
@@ -34,20 +81,10 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 registry.each<HeroOrders>([&](entity::Entity entity, HeroOrders&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<HeroOrders>(state, HeroOrders{});
-                    runtime::Hero hero;
-                    hero.at = "held";
-                    hero.model = "hero";
-                    hero.idleModel = "hero-idle";
-                    hero.attackModel = "hero-attack";
-                    hero.deathModel = "hero-death";
-                    hero.health = heroHealth;
-                    hero.damage = heroDamage;
-                    hero.interval = heroInterval;
-                    hero.speed = heroSpeed;
-                    hero.guard = heroGuard;
-                    hero.notice = heroNotice;
-                    registry.emplace<runtime::Hero>(state, hero);
+                    HeroOrders orders;
+                    orders.day = currentClock(registry).day;
+                    registry.emplace<HeroOrders>(state, std::move(orders));
+                    registry.emplace<runtime::Hero>(state, newHero(registry));
                     return;
                 }
                 HeroOrders orders = *registry.get<HeroOrders>(state);
@@ -57,7 +94,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 if (clock.day != orders.day) { // ein neuer Morgen: ausgeruht, und wer fiel, steht wieder am Start
                     orders.day = clock.day;
                     orders.message.clear();
-                    if (hero.health <= 0.f) hero.placed = false;
+                    if (hero.health <= 0.f) hero.placed = false, hero.at = "held";
                     hero.health = heroHealth;
                 } else if (day && hero.health > 0.f) hero.health = std::min(heroHealth, hero.health + heroRest * float(step.seconds));
 
@@ -65,16 +102,17 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 std::vector<runtime::Picked> clicks;
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked); });
                 for (const auto& click : clicks) {
-                    const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0;
-                    if (!chest && !lair && click.npc.empty() && !click.ground) continue;
+                    const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe";
+                    if (!chest && !lair && !door && click.npc.empty() && !click.ground) continue;
                     if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht er wieder an der Basis"; continue; }
-                    orders.message.clear();
+                    orders.message = door && !day ? "Die Gruft bleibt nachts zu" : "";
                     if (!chest) {
                         orders.chests.clear();
-                        if (lair) runtime::sendTo(hero, click.id, 2.5f);
+                        orders.door = door ? click.id : std::string();
+                        if (lair || door) runtime::sendTo(hero, click.id, 2.5f);
                         else if (click.ground) runtime::sendTo(hero, click.at);
                         else runtime::sendAgainst(hero, click.npc);
-                    } else if (day && std::find(orders.chests.begin(), orders.chests.end(), click.id) == orders.chests.end()) {
+                    } else if (orders.door.clear(); day && std::find(orders.chests.begin(), orders.chests.end(), click.id) == orders.chests.end()) {
                         orders.chests.push_back(click.id);
                         if (orders.chests.size() == 1) runtime::sendTo(hero, click.id, 2.2f);
                     }
@@ -86,7 +124,11 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     else registry.emplace<HeroAtChest>(registry.create(), HeroAtChest{orders.chests.front()});
                     orders.chests.erase(orders.chests.begin());
                     if (!orders.chests.empty()) runtime::sendTo(hero, orders.chests.front(), 2.2f);
+                } else if (hero.done && !hero.failed && !orders.door.empty()) {
+                    registry.emplace<HeroAtDoor>(registry.create(), HeroAtDoor{orders.door});
+                    orders.door.clear();
                 } else if (hero.done && hero.failed) {
+                    orders.door.clear();
                     orders.message = "findet keinen Weg";
                     hero.failed = false;
                 }

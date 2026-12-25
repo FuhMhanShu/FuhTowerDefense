@@ -85,9 +85,15 @@ def tabellen():
     out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
         [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])
     zahlwort = lambda g, i: f"{g.count(i)} {GEGNER[i]}"
-    out["fundorte"] = tabelle(["Fundort", "Wächter", "Beute", "Skillpunkt"], [
-        [n, ", ".join(zahlwort(p["guards"], i) for i in GEGNER if i in p["guards"]), material(p), str(p["points"] or "–")]
-        for n, p in zip(("Grab 1", "Grab 2", "Höhle"), b["lairs"])])
+    def orte(namen, liste):
+        def waechter(p):
+            boss = p["guards"][:1] if p["boss"] > 1 else []
+            rest = p["guards"][len(boss):]
+            text = [f"Gruftherr ({zahl(b['enemies'][i]['health'] * p['boss'])} Leben)" for i in boss]
+            return ", ".join(text + [zahlwort(rest, i) for i in GEGNER if i in rest])
+        return tabelle(["Fundort", "Wächter", "Beute", "Skillpunkte"], [[n, waechter(p), material(p), str(p["points"] or "–")] for n, p in zip(namen, liste)])
+    out["fundorte"] = orte(("Grab 1", "Grab 2", "Höhle"), b["lairs"])
+    out["gruft"] = orte(("Sarkophag 1", "Sarkophag 2", "Altar"), b["crypt"])
     start = {v["id"]: v["initial"] for v in load("game.json")["variables"]}
     out["vorrat"] = tabelle(["", "Gold", "Holz", "Stein", "Eisen"], [
         ["Zu Beginn", *[str(start[k]) for k in ("gold", "wood", "stone", "iron")]], ["Je Kiste", *[str(b["chest"].get(k, 0)) for k in ("gold", "wood", "stone", "iron")]]])

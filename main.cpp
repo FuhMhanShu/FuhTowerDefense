@@ -1,6 +1,7 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
 #include "balance.hpp"
+#include "crypt.hpp"
 #include "daycycle.hpp"
 #include "held.hpp"
 #include "lairs.hpp"
@@ -8,6 +9,7 @@
 #include "models.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
+#include "state.hpp"
 #include "traps.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
@@ -17,12 +19,23 @@
 #endif
 
 #include <fuhgame/host/desktop.hpp>
+#include <fuhgame/project/model_cache.hpp>
+#include <fuhgame/project/project_export.hpp>
+#include <fuhgame/runtime/save_game.hpp>
 
 #include <filesystem>
 #include <iostream>
 #include <string>
 #include <string_view>
 #include <vector>
+
+/// Bauen, Wellen und Kisten gibt es nur oben, nicht in einem Dungeon.
+static fuhgame::project::NativeSystem outdoors(fuhgame::project::NativeSystem system) {
+    system.callback = [run = std::move(system.callback)](fuhgame::entity::Registry& registry, const fuhgame::entity::SystemStep& step) {
+        if (!towerdefense::currentLevel(registry).dungeon) run(registry, step);
+    };
+    return system;
+}
 
 int main(int argc, char** argv) {
     using namespace fuhgame;
@@ -39,24 +52,35 @@ int main(int argc, char** argv) {
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
-    module.systems.push_back(towerdefense::waveSystem());
+    module.systems.push_back(outdoors(towerdefense::waveSystem()));
     module.systems.push_back(towerdefense::daySystem());
-    module.systems.push_back(towerdefense::decoSystem());
+    module.systems.push_back(outdoors(towerdefense::decoSystem()));
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
     module.systems.push_back(towerdefense::lairSystem());
-    module.systems.push_back(towerdefense::lootSystem()); // liest Klicks vor dem Bauplatz-System
-    module.systems.push_back(towerdefense::wallSystem()); // ebenso
-    module.systems.push_back(towerdefense::trapSystem()); // ebenso
-    module.systems.push_back(towerdefense::skillSystem()); // ebenso
-    module.systems.push_back(towerdefense::slotSystem());
+    module.systems.push_back(towerdefense::cryptSystem());
+    module.state = towerdefense::nativeState();
+    module.openDoors = true;
+    module.systems.push_back(outdoors(towerdefense::lootSystem())); // liest Klicks vor dem Bauplatz-System
+    module.systems.push_back(outdoors(towerdefense::wallSystem())); // ebenso
+    module.systems.push_back(outdoors(towerdefense::trapSystem())); // ebenso
+    module.systems.push_back(outdoors(towerdefense::skillSystem())); // ebenso
+    module.systems.push_back(outdoors(towerdefense::slotSystem()));
 #ifdef TD_KONZEPT
     module.models = towerdefense::konzept::models; // nur für Konzeptgrafiken
 #else
-    module.models = towerdefense::gameModels;
+    // Rund zehn Sekunden Rechenzeit: nur einmal je Programmstand und balance.json, danach aus dem Datenordner.
+    const auto store = runtime::saveGameDirectory("fuh-tower-defense") / "cache" / "models.bin";
+    const auto key = project::fileStamp(project::executablePath(argv[0])) + ' ' + project::fileStamp(folder / "balance.json");
+    module.models = [store, key] { return project::cachedModels(store, key, towerdefense::gameModels); };
 #endif
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
+        if (towerdefense::currentLevel(registry).dungeon) {
+            lines.push_back(towerdefense::lairText(registry));
+            lines.push_back(towerdefense::heroText(registry));
+            return lines;
+        }
         for (auto& line : towerdefense::selectionText(registry)) lines.push_back(std::move(line));
         // Skillbaum, gewählte Falle und Mauern teilen sich eine Zeile.
         const auto skill = towerdefense::skillText(registry), trap = towerdefense::trapText(registry);

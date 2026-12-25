@@ -16,7 +16,7 @@ Ein neuer Build ist nicht nötig.
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |
 | `chest` | Inhalt einer Kiste |
 | `hero` | Leben, Schaden und Tempo des Helden, Erholung am Tag, `guard`: Umkreis in Metern, den er bewacht; `notice`: so nah weckt er Wächter |
-| `lairs` | Grab 1, Grab 2 und Höhle: `guards` (Gegner aus `enemies`, höchstens neun) und die Beute |
+| `lairs`, `crypt` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
 **Nicht hier:** Startvorräte und Leben stehen in `game.json`, Tempo und Größe der Gegner in `prefabs/enemies/`.
 

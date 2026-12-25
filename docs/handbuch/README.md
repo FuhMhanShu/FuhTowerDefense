@@ -11,7 +11,7 @@ Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der O
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Pulverfass, Balkenfalle |
-| [Orte und Gebäude](orte.md) | die drei Karten, Kisten, Basis, Höfe und Burgen |
+| [Orte und Gebäude](orte.md) | die drei Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
 | [Taktik](taktik.md) | erste Nacht, vier Wege zum Sieg |
 
 ## Ablauf
@@ -51,6 +51,7 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 | **Mausrad**, **C** | Zoom, Übersicht von oben |
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera drehen und neigen |
 | **Tab** | Kamera folgt dem Helden, nochmal: frei |
+| **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü |
 
 ## Anzeige

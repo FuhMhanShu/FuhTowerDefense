@@ -17,13 +17,19 @@ for i, p in assets.items():
 levels = {}
 for path in [project["startLevel"], *project["levels"]]:
     level = load(path)
-    half = level["world"]["worldSize"] / 2  # Welt ist um den Ursprung zentriert
+    dungeon = level["world"]["kind"] == "dungeon"
+    half = 100 if dungeon else level["world"]["worldSize"] / 2  # Welt ist um den Ursprung zentriert
     ids = [o["id"] for o in level["authored"]]
     assert len(ids) == len(set(ids)), f"{path}: Objekt-IDs doppelt"
     for o in level["authored"]:
         assert o["prefabAsset"] in assets, f"{path}: {o['id']}: unbekanntes Prefab"
         x, _, z = o["transform"]["translation"]
         assert abs(x) <= 0.9 * half and abs(z) <= 0.9 * half, f"{path}: {o['id']}: außerhalb der Welt"
+    if dungeon:  # keine Wellen und keine Bauplätze, dafür Treppe und Fundorte
+        for i in ["spawn", "kamera", "treppe", "ankunft", "lair-1", "lair-2", "lair-3"]:
+            assert i in ids, f"{path}: {i} fehlt"
+        assert "erfunden" in json.dumps(level["logic"], ensure_ascii=False), f"{path}: Hinweis fehlt, dass der Ort erfunden ist"
+        continue
     levels[path] = (level, ids)
 
 assert "native.tower-defense" in project["modules"], "Spielmodul fehlt"
@@ -52,6 +58,7 @@ needed = (["spawn", "zombie-spawn", "base", "kamera", "held", "lair-1", "lair-2"
 for path, (level, ids) in levels.items():
     for i in needed:
         assert i in ids, f"{path}: {i} fehlt"
+    assert path != project["startLevel"] or "gruft" in ids, f"{path}: Eingang zur Gruft fehlt"
     ends = {a["do"] for r in level["logic"]["rules"] for a in r["then"]}
     assert {"win", "lose"} <= ends, f"{path}: Regeln für Sieg und Niederlage fehlen"
 variables = {v["id"] for v in load(project["game"])["variables"]}

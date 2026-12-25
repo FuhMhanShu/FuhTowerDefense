@@ -91,6 +91,31 @@ jobs:
           run --pick look:lair-1:40,lair-1,until:Grab_1:_noch:4000,key:n,wait:5 | tee lairdusk.log
           if grep -q "Never shown" lairdusk.log; then exit 1; fi
           grep -q "removed 3, NPCs present 1" lairdusk.log
+          # Gruft und Spielstand (GE-01): Oben Gebautes, Gold und Uhr überstehen Hin- und Rückweg, der Gruftherr ist besiegbar.
+          export FUHGAME_SAVE_DIR=$PWD/saves
+          run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,look:gruft:40,gruft,until:Sarkophage_offen:3000,lair-1,until:Sarkophag_1:_+:3000,lair-2,until:Sarkophag_2:_+:3000,lair-3,until:Gruftherr:_+:4000,save,treppe,until:Kisten_voll:3000,wait:30 | tee crypt.log
+          if grep -Eq "Never shown|Not saved" crypt.log; then exit 1; fi
+          grep -q "Travel: gruft at ankunft" crypt.log
+          grep -q "Travel: adorf at gruft" crypt.log
+          grep -q "Native HUD: Türme: 1" crypt.log
+          grep -q "Native HUD: Abschnitte gebaut: 1 von 18" crypt.log
+          if grep -q "Native HUD: Tag 1 (7 Uhr" crypt.log; then exit 1; fi
+          run --pick load,wait:5 | tee cryptload.log
+          grep -q "Native HUD: Sarkophage offen: 0" cryptload.log
+          # Zur Dämmerung ruft die Glocke ihn hinaus.
+          run --level gruft --pick lair-1,wait:200,key:n,wait:60 | tee cryptdusk.log
+          grep -q "Native HUD: Dämmerung, Tag 1" cryptdusk.log
+          # Ein geladener Spielstand führt zur selben Nacht.
+          run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night1.json
+          run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save && run --pick load,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night2.json
+          python3 - <<'PY'
+          import json
+          a, b = (json.load(open(f"night{n}.json"))["game"] for n in (1, 2))
+          assert a["values"] == b["values"] and a["values"]["day"] == 2, (a["values"], b["values"])
+          assert all(a["modules"]["native.tower-defense"][k] == b["modules"]["native.tower-defense"][k] for k in ("towers", "walls", "waves", "loot"))
+          print("Gleiche Nacht:", a["values"])
+          PY
+          run --pick key:n,wait:300,save | grep -q "Not saved: Speichern geht nur am Tag"
           run --pick go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
           sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json levels prefabs assets weak/ && mv weak.json weak/balance.json

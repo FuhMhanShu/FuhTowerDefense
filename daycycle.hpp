@@ -1,6 +1,7 @@
 // M1.8: Tag -> Dämmerung -> Nacht. Die Nacht endet, wenn die Welle vorbei ist.
 #pragma once
 
+#include "kept.hpp"
 #include "sky.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -23,6 +24,25 @@ struct Clock {
     int skillOrders = 0, learnOrders = 0; // ebenso K und L: Skillbaum, skills.hpp
 };
 
+inline Json writeKept(const Clock& clock) {
+    Json out = jsonObject();
+    out.obj["day"] = json(clock.day);
+    out.obj["phase"] = json(double(clock.phase));
+    out.obj["time"] = json(clock.time);
+    out.obj["preview"] = json(clock.preview);
+    out.obj["hour"] = json(clock.hour);
+    return out;
+}
+inline void readKept(const Json& from, Clock& clock) {
+    readNumber(from, "day", clock.day);
+    int phase = 0;
+    readNumber(from, "phase", phase);
+    clock.phase = Phase(std::clamp(phase, 0, 2));
+    readNumber(from, "time", clock.time);
+    readNumber(from, "preview", clock.preview);
+    readNumber(from, "hour", clock.hour);
+}
+
 inline Clock currentClock(const fuhgame::entity::Registry& registry) {
     Clock clock;
     registry.each<Clock>([&](fuhgame::entity::Entity, const Clock& value) { clock = value; });
@@ -42,8 +62,12 @@ inline fuhgame::project::NativeSystem daySystem() {
                 registry.each<Clock>([&](entity::Entity entity, Clock&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<Clock>(state, Clock{});
-                    registry.emplace<runtime::Daylight>(state, runtime::Daylight{});
+                    const Clock begin = kept<Clock>(registry, "clock");
+                    const Weather look = weatherLook(currentWeather(begin));
+                    runtime::Daylight sky;
+                    if (begin.time > 0.0) sky.clouds = look.clouds, sky.rain = look.rain, sky.storm = look.storm;
+                    registry.emplace<Clock>(state, begin);
+                    registry.emplace<runtime::Daylight>(state, sky);
                 }
                 Clock clock = *registry.get<Clock>(state);
                 clock.time += step.seconds;
@@ -88,6 +112,8 @@ inline std::string clockText(const fuhgame::entity::Registry& registry) {
     const std::string when = std::to_string(clock.day) + " (" + std::to_string(int(clock.hour) % 24) + " Uhr, " +
                              (clock.phase == Phase::Night && currentWeather(clock) == WeatherKind::Sunny
                                   ? "klar" : weatherLook(currentWeather(clock)).name) + ")";
+    if (currentLevel(registry).dungeon)
+        return "Gruft, Tag " + when + ", Dämmerung in " + std::to_string(int(std::max(0.0, daySeconds - clock.time))) + " s";
     if (clock.phase == Phase::Day) return "Tag " + when + " N: Nacht V: Wetter";
     return (clock.phase == Phase::Dusk ? "Dämmerung, Tag " : "Nacht ") + when;
 }

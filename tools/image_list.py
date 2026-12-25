@@ -39,6 +39,9 @@ def pictures():
     add("handbuch/kiste", thing(40, 110, 1.8, 25, tilt=24, middle=.3), crop=1.5, size=(480, 320))
     add("handbuch/grab", thing(-120, 200, 3.8, 200, tilt=28, middle=.25), crop=1.5, size=(480, 320))
     add("handbuch/hoehle", thing(-40, 202, 6, 200, tilt=20, middle=.35), crop=1.5, size=(480, 320))
+    add("handbuch/gruft-eingang", thing(0, 160.5, 5, 205, tilt=16, middle=.35), crop=1.5, size=(480, 320))
+    add("handbuch/sarkophag", scene("gruft", "wait:60", "look:-10/10:7", "view:42/-35/40"), crop=1.5, size=(480, 320))
+    add("handbuch/gruftherr", scene("gruft", "lair-3", "until:Gruftherr:_noch:3000", "wait:75", "look:9.7/-15:7", "view:30/20/40"), crop=1.5, size=(480, 320))
     add("handbuch/bauplatz", thing(-28, 110, 4.5, 25, tilt=28, middle=.1), crop=1.5, size=(480, 320))
     for name, source, high, turn in (("laterne", "lantern", 3, 25), ("fackel", "torch", 2.8, 25), ("bauernhaus", "farmhouse", 13, 25), ("scheune", "barn", 15, 25),
                                      ("stall", "stable", 12, 25), ("windmuehle", "windmill", 20, 25), ("bergfried", "castle-keep", 88, 25),
@@ -86,5 +89,7 @@ def pictures():
     add("held", scene("adorf", "wait:300", "go:-40/7", "key:n", "wait:2250", "go:foe", "wait:200", "look:-40/2:17", "view:36/60/40"))
     add("graeber", scene("adorf", "wait:300", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
         scene("osterburg", "wait:300", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))
+    add("gruft", scene("gruft", "wait:60", "go:2/15", "wait:150", "look:-1/3:44", "view:56/0/45"),
+        scene("gruft", "lair-3", "until:Gruftherr:_noch:3000", "wait:75", "look:9.5/-14.5:15", "view:44/0/45"), columns=1, size=(1000, 1200))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "wait:7000", "key:k", "wait:20", hud=True))
     return p
