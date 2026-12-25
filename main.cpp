@@ -14,6 +14,7 @@
 #include "slots.hpp"
 #include "state.hpp"
 #include "traps.hpp"
+#include "tutorial.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
 
@@ -52,6 +53,8 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    towerdefense::siedlung::file() = (folder / towerdefense::siedlung::file()).string();
+
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
@@ -62,6 +65,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
     module.systems.push_back(towerdefense::lairSystem());
     module.systems.push_back(towerdefense::cryptSystem());
+    module.systems.push_back(towerdefense::tutorialSystem());
     module.state = towerdefense::nativeState();
     module.openDoors = true;
     module.systems.push_back(outdoors(towerdefense::lootSystem())); // liest Klicks vor dem Bauplatz-System
@@ -75,7 +79,8 @@ int main(int argc, char** argv) {
 #else
     // Rund zehn Sekunden Rechenzeit: nur einmal je Programmstand und balance.json, danach aus dem Datenordner.
     const auto store = runtime::saveGameDirectory("fuh-tower-defense") / "cache" / "models.bin";
-    const auto key = project::fileStamp(project::executablePath(argv[0])) + ' ' + project::fileStamp(folder / "balance.json");
+    const auto key = project::fileStamp(project::executablePath(argv[0])) + ' ' + project::fileStamp(folder / "balance.json") +
+                     ' ' + project::fileStamp(towerdefense::siedlung::file());
     module.models = [store, key] { return project::cachedModels(store, key, towerdefense::gameModels); };
 #endif
     module.readout = [](const entity::Registry& registry) {

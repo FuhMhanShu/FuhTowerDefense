@@ -47,13 +47,14 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          timeout 200 build/fuh_tower_defense . --benchmark 3 --screenshot smoke.ppm 2>&1 | tee smoke.log
+          timeout 200 build/fuh_tower_defense . --level adorf --benchmark 3 --screenshot smoke.ppm 2>&1 | tee smoke.log
           grep -q "world 800 x 800" smoke.log
           grep -Eq "walkable cells [1-9]" smoke.log
           grep -q "Benchmark high" smoke.log
           grep -Eq "[1-9][0-9]* plants in view as impostors" smoke.log
           grep -q "Native HUD: Tag 1 " smoke.log
-          run() { timeout 150 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
+          # Adorf ist der Prüfstand; ohne --level beginnt das Spiel mit dem Tutorial.
+          run() { timeout 150 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
           # Am Tag keine Zombies.
           run --ticks 900 | tee calm.log
           grep -q "Spawned 0, removed 0" calm.log
@@ -93,11 +94,24 @@ jobs:
           # Können und Ausrüstung: Erfahrung für besiegte Wächter, Fund mit Werten, beides überlebt Speichern und Laden.
           mkdir strong && cp -r project.json game.json audio.json levels prefabs assets strong/
           sed 's/"levels": \[20, 60, 120, 190/"levels": [1, 2, 3, 4/' balance.json > strong/balance.json
-          timeout 240 build/fuh_tower_defense strong --quality standard --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:learn-2,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
+          timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:learn-2,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
           test "$(grep -c "HUD button .*: pressed" growth.log)" = 4
           grep -Eq "Native HUD: Held .*, Stufe [4-9]" growth.log
           run --pick key:h,hud:whirl,hud:learn-0 | tee novice.log
           grep -q "HUD button whirl: disabled" novice.log # erst ab Stufe 2
+          # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; Gold und Leben beginnen dort neu, die Erfahrung bleibt.
+          start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
+          Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")
+          start --pick key:h,wait:30,go:$Z,wait:240,chest-1,until:Kiste:_+:3000,tower-slot-1,wait:5,tower-slot-1,wait:30,wall-2,wait:5,wall-2,wait:30,key:n,until:Tag_2:9000,look:riss:40,riss,wait:3600 | tee tutorial.log
+          grep -q "^Level milmesgrund" tutorial.log
+          grep -q "Travel: adorf" tutorial.log
+          grep -q "Variable game.lives = 20" tutorial.log
+          grep -q "Variable game.gold = 200" tutorial.log
+          grep -q "Native HUD: Türme: 0" tutorial.log
+          grep -q "Native HUD: Tag 1 " tutorial.log
+          if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then exit 1; fi
+          start --pick wait:30,hud:tutorial-skip,wait:30 | tee skip.log # wer es kennt, springt weiter
+          grep -q "Travel: adorf" skip.log
           # Benchmark: zwei Stufen nacheinander, mit Bericht (Zahlen von llvmpipe sagen nichts über echte Geräte).
           run --size 320x180 --pick key:n,wait:200 --benchmark 3 --benchmark-stages minimal,standard --report bench.json | tee bench.log
           grep -Eq "^minimal +240x135" bench.log
@@ -144,9 +158,9 @@ jobs:
           run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
           sed 's/"hero": {"health": 40/"hero": {"health": 2/' balance.json > weak.json && mkdir weak && cp -r project.json game.json audio.json levels prefabs assets weak/ && mv weak.json weak/balance.json
-          timeout 150 build/fuh_tower_defense weak --quality standard --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
+          timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
           if grep -q "Never shown" fallen.log; then exit 1; fi
-          timeout 150 build/fuh_tower_defense weak --quality standard --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
+          timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
           grep -Eq "Native HUD: Held 2/2: wartet" risen.log
           # Alle Abschnitte zu: Der Held kommt durch sein eigenes Tor hinaus zur Kiste und zurück.
           run --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5,chest-3,until:wartet_auf_Befehle:3600 | tee owngate.log
@@ -175,23 +189,23 @@ jobs:
           mkdir rich && cp -r project.json game.json audio.json balance.json levels prefabs assets rich/
           python3 -c "import json; g = json.load(open('game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
           P=$(for i in 1 2 3 4 5; do printf "wall-$i,wall-$i,wall-$i,"; done)
-          timeout 150 build/fuh_tower_defense rich --quality standard --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
+          timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
           grep -q "Variable game.lives = 20" repair.log
           grep -q "Native HUD: Abschnitt 2: Palisade, repariert" repair.log
           # Tor: zu hält es, mit T offen läuft die Horde hindurch und lässt die Mauern stehen.
-          timeout 150 build/fuh_tower_defense rich --quality standard --pick ${P}wall-3,key:n,key:t --ticks 7000 2>&1 | tee gate.log
+          timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick ${P}wall-3,key:n,key:t --ticks 7000 2>&1 | tee gate.log
           grep -q "Native HUD: Abschnitt 3: Eisentor offen" gate.log
           grep -q "Spawned 8, removed 8" gate.log
           grep -q "Variable game.lives = 12" gate.log
           if grep -q "DURCHBRUCH" gate.log; then exit 1; fi
           # Gräben vor der ganzen Reihe lenken zum Tor; niemand läuft durch Wasser, Graben oder Mauer.
           G=$(for i in 1 2 4 5; do printf "ditch-$i,ditch-$i,"; done)
-          timeout 150 build/fuh_tower_defense rich --quality standard --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
+          timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
           grep -q "Spawned 8, removed 8" ditch.log
           for log in night gap through gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
           # Fallen: Der Rollstein überrollt Zombies und zündet zwei Fässer, die Kette lässt drei von sechs Fallen übrig.
           X=boulder-1,boulder-1,boulder-2,boulder-2,barrel-1,barrel-1,barrel-2,barrel-2,barrel-3,barrel-3,barrel-4,barrel-4
-          timeout 150 build/fuh_tower_defense rich --quality standard --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
+          timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
           grep -q "Native HUD: Rollstein 1: ausgelöst, Fallen scharf: 3" traps.log
           grep -q "Native HUD: Besiegt: 3" traps.log
           # Balkenfalle: mehrmals in einer Nacht, erst nach dem Aufziehen; am nächsten Tag ist sie verbraucht.
@@ -205,7 +219,7 @@ jobs:
           grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
           # Spielwerte ohne neuen Build ändern: eine Kiste gibt 77 statt 30 Gold. Ein Tippfehler stoppt den Start und nennt die Stelle.
           sed -i 's/"chest": {"gold": 30/"chest": {"gold": 77/' rich/balance.json
-          timeout 150 build/fuh_tower_defense rich --quality standard --pick chest-1,until:wartet_auf_Befehle:3600 2>&1 | tee values.log
+          timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick chest-1,until:wartet_auf_Befehle:3600 2>&1 | tee values.log
           grep -q "Native HUD: Kiste: +77 Gold" values.log
           sed -i 's/"gold": 77/"gould": 77/' rich/balance.json
           if build/fuh_tower_defense rich --ticks 1 > broken.log 2>&1; then exit 1; fi

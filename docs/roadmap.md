@@ -103,6 +103,7 @@ Konzepte: [Held](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.3 ✅ | Gruft unter Adorf als erster Dungeon, dazu der Spielstand | GE-01 | Gold, Mauern und Uhr überstehen den Wechsel; ein geladener Spielstand führt zur selben Nacht |
 | 5.4 ✅ | Stufen, Helden-Skillbaum, aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | GE-07 | Mit Skills kommt er messbar weiter |
 | 5.4a ✅ | [Klänge und Musik](concepts/audio.md) (vorgezogen, 25.12.2026) | GE-14 | Jedes Ereignis im Spiel ist zu hören, Lautstärke im Menü |
+| 5.4c ✅ | [Tutorial „Am Milmesgrund“](concepts/milmesgrund.md): Straße in Plauen aus offenen Geodaten, sieben Schritte, Prolog (25.12.2026) | GE-15 | Wer das Spiel nicht kennt, baut, kämpft und reist ohne Handbuch |
 | 5.4b | Story überarbeiten: durchgehende Handlung vom Prolog bis Plauen, vor den weiteren Orten ([Story](concepts/story.md)) | GE-08 | Handlung, Figuren und Texte stehen fest |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
 | 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Held, Vorräte und Skills reisen mit |

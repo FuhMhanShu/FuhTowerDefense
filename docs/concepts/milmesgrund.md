@@ -1,0 +1,48 @@
+# Tutorial: Am Milmesgrund, Plauen
+
+![Die Straße am Vormittag](../images/milmesgrund.jpg)
+
+Hier beginnt das Spiel. Einzeln starten: `build/fuh_tower_defense . --level milmesgrund`.
+
+## Ablauf
+
+Plauen, heute. Der Held kommt vom Mittelaltermarkt zurück, das Wohnmobil steht noch auf der Straße. Dann reißt am Ende der Straße die
+Luft auf. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Ziel.
+
+| Schritt | Aufgabe | Erledigt, wenn |
+| --- | --- | --- |
+| 1 | auf die Straße klicken | der Held 5 m gelaufen ist |
+| 2 | Marktkiste öffnen | eine Kiste leer ist |
+| 3 | Armbrust bauen, der Riss geht auf | ein Turm steht |
+| 4 | Zaun bauen | ein Abschnitt steht |
+| 5 | Nacht starten | die Dämmerung beginnt; bis dahin wartet die Uhr |
+| 6 | sechs Untote abwehren | der Morgen kommt |
+| 7 | den Helden in den Riss schicken | Reise nach Adorf |
+
+- **Danach frisch:** Gold, Leben, Tag und Bauten beginnen in Adorf neu, nur die Erfahrung des Helden kommt mit.
+- **Überspringen:** Knopf oben rechts.
+- **Code:** `tutorial.hpp`. Die Schritte ergeben sich aus dem Spielstand, darum stimmen sie auch nach dem Laden. Die Gegner stehen in
+  `balance.json` unter `tutorialNight`.
+
+![Der Riss am Morgen danach](../images/milmesgrund-riss.jpg)
+
+## Was echt ist und was nicht
+
+- **Echt:** Straßenverlauf, Gelände, Lage und Form von 463 Gebäuden mit ihren Dachflächen, Dachfarbe (rot oder grau), Bäume und Hecken
+  dort, wo die Vermessung Bewuchs zeigt.
+- **Erfunden:** Farben der Wände, Fenster, Türen, Schornsteine, Solarplatten, Zäune, Einfahrten, Autos und alles in den Gärten. Das Level zeigt
+  bewusst keine Hausnummern, Namen oder Kennzeichen.
+- Quellen: [CREDITS.md](../../CREDITS.md).
+
+![Blick über Dächer und Gärten](../images/milmesgrund-nah.jpg)
+
+## Wie es gebaut ist
+
+1. `tools/fetch_street_geo.py "Am Milmesgrund" Plauen milmesgrund 350` lädt die offenen Daten nach `geo-raw/` (nicht im Repo).
+2. `python3 tools/make_milmesgrund.py` schreibt Höhenkarte, Karte, Hausdaten und Level.
+3. `siedlung.hpp` baut daraus die Häuser: Wo eine Dachkante frei ist, hängt das Dach über und darunter steht eine Wand. Nahe der Straße gibt es
+   Fensterrahmen, Rollläden, Rinnen und Fallrohre, weiter weg nur Flächen.
+4. `vorstadt.hpp` enthält Laternen, Zäune, Autos, Wohnmobil und Gartenmöbel.
+
+Je Feld von 48 oder 90 m sind die Häuser ein Modell plus eines für die Ziegel. Das spart Zeichenaufrufe. Gartenbäume sind Kopien aus dem Wald
+der Engine (`plants`) und teilen sich dessen Fernbilder. Putz, Ziegel und Pflaster sind Texturen mit Relief, keine Dreiecke.

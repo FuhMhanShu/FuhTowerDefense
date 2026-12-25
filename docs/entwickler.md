@@ -26,7 +26,8 @@ Systemen, je Thema eine Datei:
 | Türme und Skills | `slots.hpp`, `towers.hpp`, `skills.hpp`, `skillkinds.hpp` |
 | Mauern, Fallen, Kisten | `walls.hpp`, `sections.hpp`, `traps.hpp`, `trapkinds.hpp`, `loot.hpp` |
 | Figuren | `zombie.hpp`, `undead.hpp`, `horde.hpp` |
-| Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp` |
+| Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp`, `siedlung.hpp`, `vorstadt.hpp` |
+| Einstieg | `tutorial.hpp` |
 | Werkzeug für Modelle | `kit.hpp`, `lighten.hpp`, `materials.hpp`, Liste aller Modelle in `models.hpp` |
 
 **Wohin gehört Code?** Spielregeln, Level, Zahlen und Modelle ins Spiel, Wiederverwendbares in die

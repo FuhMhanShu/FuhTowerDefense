@@ -3,8 +3,9 @@
   "projectId": "fuh-tower-defense",
   "name": "FuhTowerDefense - Zombies im Vogtland",
   "engineVersion": "0.1.0",
-  "startLevel": "levels/adorf.json",
+  "startLevel": "levels/milmesgrund.json",
   "levels": [
+    "levels/adorf.json",
     "levels/osterburg.json",
     "levels/elsterberg.json",
     "levels/gruft.json"
@@ -138,6 +139,14 @@
     {
       "id": "elsterberg-features",
       "path": "assets/geo/elsterberg_features.json"
+    },
+    {
+      "id": "milmesgrund-heightmap",
+      "path": "assets/geo/milmesgrund.png"
+    },
+    {
+      "id": "milmesgrund-features",
+      "path": "assets/geo/milmesgrund_features.json"
     }
   ],
   "meshes": [

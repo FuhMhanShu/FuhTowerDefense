@@ -1,0 +1,11 @@
+{
+  "encoding": "gray16",
+  "projection": "local",
+  "source": "geosn",
+  "attribution": "Am Milmesgrund, Plauen: © OpenStreetMap contributors (ODbL); Gelände, Gebäude: GeoSN, dl-de/by-2-0, Daten verändert",
+  "minMeters": 1.3775,
+  "maxMeters": 79.03,
+  "metersPerPixel": 1.0,
+  "width": 601,
+  "height": 601
+}

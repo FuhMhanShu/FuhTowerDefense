@@ -44,10 +44,14 @@ constexpr int lastDay = 3; // die Regel "win" in game.json zählt genauso weit
 inline std::array<std::vector<const EnemyType*>, lastDay> nights; // Gegner in der Reihenfolge, in der sie kommen
 inline double spawnSeconds = 1.0;                                 // Abstand zwischen zweien
 
-inline int waveSize(int day) { return int(nights[std::size_t(day - 1)].size()); }
+inline std::vector<const EnemyType*> tutorialNight;                // die eine Nacht im Tutorial
+inline bool tutorialNights = false;                               // setzt daycycle.hpp in jedem Schritt
+inline const std::vector<const EnemyType*>& nightOf(int day) { return tutorialNights ? tutorialNight : nights[std::size_t(day - 1)]; }
+
+inline int waveSize(int day) { return int(nightOf(day).size()); }
 
 // Der `index`-te Gegner (ab 0) der Nacht `day`.
-inline const EnemyType& enemyAt(int day, int index) { return *nights[std::size_t(day - 1)][std::size_t(index)]; }
+inline const EnemyType& enemyAt(int day, int index) { return *nightOf(day)[std::size_t(index)]; }
 
 inline std::string enemyName(const EnemyType& type, int number) {
     return std::string("wave-") + type.id + "-" + std::to_string(number);

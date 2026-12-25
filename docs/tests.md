@@ -8,6 +8,7 @@
 - Linux x64: Player lädt Adorf, die Horde hat begehbares Gelände (surfaceless)
 - Hohe und Standard-Qualität rendern, Zeitmessung läuft (llvmpipe, keine echten FPS-Werte)
 - Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, vier Taktiken bis zum Sieg, zwei bis zur Niederlage
+- Tutorial: alle Schritte bis zur Reise nach Adorf, Neustart der Vorräte, Überspringen
 - Level Osterburg und Elsterberg: Nacht ohne Türme, Rollstein, eine Taktik bis zum Sieg
 - Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`), Stufen und Ausrüstung des Helden (`tests/growth_test.cpp`)
 - Klänge: Jede Datei aus `audio.json` ist da und wird gebraucht (`tests/check_project.py`); in ganzen Nächten klingen Horn, Schüsse, Tode, Treffer der Basis und der Morgen (Ausgabezeile `Cues:`)

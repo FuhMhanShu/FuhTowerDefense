@@ -48,4 +48,8 @@ inline fuhgame::runtime::CurrentLevel currentLevel(const fuhgame::entity::Regist
     return level;
 }
 
+/// Das Tutorial (tutorial.hpp): eigene Nacht, die Uhr wartet, danach beginnt das Spiel frisch.
+constexpr const char* tutorialLevel = "milmesgrund";
+inline bool onTutorial(const fuhgame::entity::Registry& registry) { return currentLevel(registry).id == tutorialLevel; }
+
 } // namespace towerdefense

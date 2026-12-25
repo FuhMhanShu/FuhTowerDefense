@@ -11,8 +11,15 @@ Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der O
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Pulverfass, Balkenfalle |
-| [Orte und Gebäude](orte.md) | die drei Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
+| [Orte und Gebäude](orte.md) | die vier Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
 | [Taktik](taktik.md) | erste Nacht, vier Wege zum Sieg |
+
+## Einstieg
+
+Ein neues Spiel beginnt mit einem kurzen Tutorial in Plauen: Ein Feld unter der Uhr sagt den nächsten Schritt, ein Pfeil zeigt das Ziel.
+Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspringen**.
+
+![Schritt für Schritt](../images/milmesgrund-riss.jpg)
 
 ## Ablauf
 

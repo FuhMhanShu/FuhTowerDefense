@@ -186,7 +186,12 @@ inline fuhgame::project::NativeSystem wallSystem() {
 #ifdef TD_KONZEPT // Konzeptgrafiken ohne Pfeile
                 const bool shown = false;
 #else
-                const bool shown = day;
+                bool shown = day;
+                if (onTutorial(registry)) { // erst wenn der Riss offen ist
+                    bool open = false;
+                    registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) { open = open || prop.at == "riss"; });
+                    shown = shown && open;
+                }
 #endif
                 if (shown && !preview) registry.emplace<runtime::RoutePreview>(state, runtime::RoutePreview{horde::start, horde::route()});
                 else if (!shown && preview) registry.remove<runtime::RoutePreview>(state);

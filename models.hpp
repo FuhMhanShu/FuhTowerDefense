@@ -11,10 +11,13 @@
 #include "horde.hpp"
 #include "osterburg.hpp"
 #include "props.hpp"
+#include "siedlung.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
 #include "trapkinds.hpp"
 #include "trapmodels.hpp"
+#include "tutorial.hpp"
+#include "vorstadt.hpp"
 #include "weapons.hpp"
 #include "zombie.hpp"
 
@@ -48,6 +51,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames12 = job([] { return weapons::magicFrames(12); });
     auto frames13 = job([] { return props::chestFrames(); });
     auto figures = job(undead::models), heroes = job(held::models), folk = job(folk::models);
+    auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
     const auto castle = props::baseParts();
     const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
@@ -156,6 +160,23 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     for (auto& model : figures.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));
+    // Siedlung von heute (Level „Am Milmesgrund“), siehe siedlung.hpp und vorstadt.hpp
+    for (auto& group : homes.get()) {
+        models.push_back(Model{group.name, {std::move(group.rest)}, 0.f, std::move(group.plaster), group.name.rfind("pflaster-", 0) == 0 ? "brick" : "plaster"});
+        if (!group.tiles.vertices.empty()) models.push_back(Model{group.name + "-dach", {fuhgl::render::MeshData{}}, 0.f, std::move(group.tiles), "clay-tiles"});
+    }
+    models.push_back(Model{rift, tutorialart::riftModel(), 0.f});
+    models.push_back(Model{"zeiger", tutorialart::arrowModel(), 0.f});
+    const auto street = [&](const char* name, fuhgl::render::MeshData mesh) { models.push_back(Model{name, {std::move(mesh)}, 0.f}); };
+    models.push_back(Model{"strassenlaterne", {vorstadt::lantern()}, 0.f, {}, {}, 0.f, {{0.f, 4.9f, .9f}, {1.f, .84f, .62f}, 12.f, 17.f}});
+    models.push_back(Model{"wohnmobil", {vorstadt::camper()}, 0.f, {}, {}, 0.f, props::flame(-.6f, 2.f, 9.f, 14.f)});
+    street("zaun-latten", vorstadt::fence(0)); street("zaun-metall", vorstadt::fence(1)); street("mauer-niedrig", vorstadt::fence(2));
+    street("hecke", vorstadt::hedge()); street("fichte", vorstadt::spruce()); street("laubbaum", vorstadt::broadleaf());
+    street("auto-rot", vorstadt::car(0, {.62f, .07f, .06f})); street("auto-weiss", vorstadt::car(1, {.88f, .89f, .90f}));
+    street("auto-blau", vorstadt::car(2, {.10f, .20f, .42f})); street("auto-grau", vorstadt::car(1, {.34f, .36f, .39f}));
+    street("tonnen", vorstadt::bins()); street("briefkasten", vorstadt::mailbox()); street("pool", vorstadt::pool()); street("trampolin", vorstadt::trampoline());
+    street("gewaechshaus", vorstadt::greenhouse()); street("schaukel", vorstadt::swing()); street("beet", vorstadt::bed()); street("sitzgruppe", vorstadt::seats());
+    street("waescheleine", vorstadt::washing()); street("sandkasten", vorstadt::sandpit());
     for (auto& model : models) model.materials = materials(model.name);
     return models;
 }
@@ -186,6 +207,11 @@ inline fuhgame::project::NativeSystem decoSystem() {
                         registry.emplace<runtime::Lamp>(entity, lamp);
                     }
                 };
+                if (onTutorial(registry)) { // eine Straße von heute: keine Gräber und Fackeln, Riss und Pfeil stellt tutorial.hpp auf
+                    add("base", "wohnmobil", 1, 0.0, 0.0);
+                    for (int i = 1; i <= 5; ++i) add("tower-slot-" + std::to_string(i), "build-site", 1, 0.0, 0.0);
+                    return;
+                }
                 // Jedes Level hat nur einen Teil dieser Orte; was fehlt, lässt die Engine weg.
                 add("burg", "base", props::flagSteps, 10.0, 0.0, 16.f); // Adorf: kleine Burg mit Feuerschein
                 add("bergfried", "castle-keep", 1, 0.0, 0.0);           // Osterburg

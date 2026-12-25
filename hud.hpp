@@ -10,6 +10,7 @@
 #include "skills.hpp"
 #include "slots.hpp"
 #include "traps.hpp"
+#include "tutorial.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
 
@@ -316,6 +317,14 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         else if (!walls.attacked.empty())
             hud.warning = walls.stage.at(walls.attacked) > 0 ? "Angriff auf " + std::string(isGate(walls.attacked) ? "Tor " : "Mauer ") + std::to_string(numberOf(walls.attacked)) + "!" : "Durchbruch!";
         else if (!towers.attacked.empty()) hud.warning = "Turm " + towers.attacked.substr(towers.attacked.size() - 1) + (towers.attackedHealth > 0.f ? " wird beworfen!" : " zerstört!");
+    }
+    if (onTutorial(registry)) { // nur zeigen, was es hier gibt
+        const int step = hudState<Tutorial>(registry).step;
+        const auto& text = tutorialText(step);
+        hud.guide = fuhgame::hud::HudGuide{text.picture, text.title, text.text, step, int(Tutorial::Count) - 1};
+        hud.counters.assign(1, {"game.lives", 0, {{0, "heart"}}, ""});
+        hud.corner.insert(hud.corner.begin(), {"tutorial-skip", "follow", "Überspringen"});
+        if (step != Tutorial::Night) hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "night"; }), hud.corner.end());
     }
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairText(registry); near.find("noch ") != std::string::npos) hud.warning = near;

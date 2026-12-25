@@ -1,6 +1,6 @@
 # Story
 
-> Status: **Idee**. Spielbar sind bisher drei Orte aus Akt II, noch ohne Erzählung.
+> Status: **Idee**. Spielbar sind bisher der Prolog und drei Orte aus Akt II, diese noch ohne Erzählung.
 
 Die Hölle kann in großen Abständen durch ein besonderes Ereignis untote Horden ausspucken.
 
@@ -11,6 +11,9 @@ Die Hölle kann in großen Abständen durch ein besonderes Ereignis untote Horde
 | II | Mittelalter | Der Riss öffnet sich erneut |
 | III | Zukunft | Die nächste Wiederkehr |
 | Finale | Jetztzeit | Zurück in der Gegenwart öffnet sich der Riss in einer dramatischen Szene erneut |
+
+Den Prolog gibt es schon als [Tutorial](milmesgrund.md): Der Held kommt vom Mittelaltermarkt nach Hause, am Ende der Straße
+„Am Milmesgrund“ in Plauen geht ein Riss auf, durch ihn gelangt er ins mittelalterliche Adorf.
 
 Später können neben den Untoten auch Dämonen auftreten.
 

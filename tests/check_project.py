@@ -54,6 +54,10 @@ for i in ["thrower", "king"]:
 
 # Spielwerte: gültige Form, die Zahlen prüfen das Spiel und tests/towers_test.cpp
 balance = load("balance.json")
+houses = load("assets/geo/milmesgrund_haeuser.json")  # Häuser des Tutorials (siedlung.hpp)
+built = {part["model"] for part in houses["groups"] + houses["paving"]}
+placed = {s["model"].removesuffix("-dach") for s in load("levels/milmesgrund.json")["world"]["landscape"]["scenery"] if s["model"].startswith(("siedlung-", "pflaster-"))}
+assert built == placed, f"Häuser und Level passen nicht zusammen: {sorted(built ^ placed)[:5]}"
 for i in balance["enemies"]:
     assert i in assets, f"Prefab zu {i} aus balance.json fehlt"
 
@@ -62,9 +66,13 @@ needed = (["spawn", "zombie-spawn", "base", "kamera", "held", "lair-1", "lair-2"
           [f"chest-{n}" for n in range(1, 4)] + [f"wall-{n}" for n in range(1, 11)] + [f"barrel-{n}" for n in range(1, 5)] + ["beam-1", "beam-2"] +
           [f"tower-slot-{n}" for n in range(1, 6)] + [f"ditch-{n}" for n in range(1, 11) if n % 5 != 3])
 for path, (level, ids) in levels.items():
+    if path == project["startLevel"]:  # Tutorial: nur das Nötige, dafür Riss und Pfeile (tutorial.hpp)
+        for i in ["spawn", "zombie-spawn", "base", "kamera", "held", "riss", "ziel", "chest-1", "chest-2", "chest-3", "tower-slot-1", "wall-2", *(f"zeiger-{n}" for n in range(1, 6))]:
+            assert i in ids, f"{path}: {i} fehlt"
+        continue
     for i in needed:
         assert i in ids, f"{path}: {i} fehlt"
-    assert path != project["startLevel"] or "gruft" in ids, f"{path}: Eingang zur Gruft fehlt"
+    assert path != "levels/adorf.json" or "gruft" in ids, f"{path}: Eingang zur Gruft fehlt"
     ends = {a["do"] for r in level["logic"]["rules"] for a in r["then"]}
     assert {"win", "lose"} <= ends, f"{path}: Regeln für Sieg und Niederlage fehlen"
 variables = {v["id"] for v in load(project["game"])["variables"]}
@@ -83,6 +91,8 @@ for path, (level, ids) in levels.items():
         assert "frei nachgebaut" in shown, f"{path}: Hinweis auf das nachgebaute Gelände fehlt auf dem Startbildschirm"
         continue
     assert "Höhendaten" in shown, f"{path}: Quelle der Höhendaten fehlt auf dem Startbildschirm"
+    if source["source"] == "geosn":
+        assert "dl-de/by-2-0, Daten verändert" in shown, f"{path}: Quelle GeoSN fehlt auf dem Startbildschirm"
     if level["world"]["featuresAsset"]:
         assert "OpenStreetMap" in shown, f"{path}: OSM-Quellenangabe fehlt auf dem Startbildschirm"
 

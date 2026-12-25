@@ -76,7 +76,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -158,22 +158,23 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         }
     }
 
-    const auto& waves = in.list(root, "", "nights", nights.size());
-    for (std::size_t day = 0; in.ok() && day < nights.size(); ++day) {
-        const std::string here = "nights[" + std::to_string(day) + "]";
-        nights[day].clear();
-        if (!waves[day].isArray() || waves[day].arr.empty() || waves[day].arr.size() > 200) { in.fail(here, "braucht 1 bis 200 Gegner"); break; }
+    const auto readNight = [&](const Json& wave, const std::string& here, std::vector<const EnemyType*>& night) {
+        night.clear();
+        if (!wave.isArray() || wave.arr.empty() || wave.arr.size() > 200) { in.fail(here, "braucht 1 bis 200 Gegner"); return; }
         int kings = 0;
-        for (const auto& name : waves[day].arr) {
+        for (const auto& name : wave.arr) {
             const EnemyType* found = nullptr;
             for (const auto* type : enemyTypes)
                 if (name.asString() == type->id) found = type;
-            if (!found) { in.fail(here, "unbekannter Gegner \"" + name.asString() + "\""); break; }
+            if (!found) { in.fail(here, "unbekannter Gegner \"" + name.asString() + "\""); return; }
             kings += found == &kingType;
-            nights[day].push_back(found);
+            night.push_back(found);
         }
         if (kings > 1) in.fail(here, "höchstens ein König je Nacht");
-    }
+    };
+    const auto& waves = in.list(root, "", "nights", nights.size());
+    for (std::size_t day = 0; in.ok() && day < nights.size(); ++day) readNight(waves[day], "nights[" + std::to_string(day) + "]", nights[day]);
+    if (in.ok()) readNight(root.at("tutorialNight"), "tutorialNight", tutorialNight);
 
     const auto materials = [&](const fuhglgraphics::io::Json& json, const std::string& path, Materials& cost) {
         in.number(json, path, "wood", cost.wood, 0, 999);

@@ -25,6 +25,11 @@ inline fuhgame::project::NativeState nativeState() {
                     registry.each<SkillTree>([&](entity::Entity, const SkillTree& value) { paying = paying || value.pending; });
                     if (paying) return false;
                 }
+                if (leaving && onTutorial(registry)) { // nach dem Tutorial zählt nur die Erfahrung
+                    out = jsonObject();
+                    registry.each<Growth>([&](entity::Entity, const Growth& value) { out.obj["growth"] = writeKept(value); });
+                    return true;
+                }
                 registry.each<Kept>([&](entity::Entity, const Kept& from) { out = from.all; });
                 registry.each<Clock>([&](entity::Entity, const Clock& value) { out.obj["clock"] = writeKept(value); });
                 registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& value) { out.obj["hero"] = writeKept(value); });

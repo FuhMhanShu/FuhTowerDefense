@@ -19,7 +19,8 @@ mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
 ```sh
 tools/build.sh                                   # holt die Engine im festgepinnten Stand und baut das Spiel
 
-build/fuh_tower_defense .                        # Adorf
+build/fuh_tower_defense .                        # Tutorial „Am Milmesgrund“ in Plauen, danach Adorf
+build/fuh_tower_defense . --level adorf          # gleich nach Adorf
 build/fuh_tower_defense . --level osterburg      # Osterburg in Weida
 build/fuh_tower_defense . --level elsterberg     # Burgruine Elsterberg
 
@@ -40,7 +41,7 @@ Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagn
 
 | Im Spiel | Fehlt noch |
 | --- | --- |
-| Adorf mit echten Kartendaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
+| Adorf und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
 | Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu Stufen, Können, Ausrüstung | Drachen und Einzelstücke |
 | Gruft unter Adorf als erster Dungeon, Speichern am Tag | Drachenhöhle Syrau, Reisekarte |
 | [Klänge und Musik](docs/concepts/audio.md): 64 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
@@ -65,7 +66,7 @@ FuhTowerDefense/
 ├── balance.json          # Spielwerte: Kosten, Schaden, Leben, Wellen
 ├── game.json             # Vorräte und Anzeige
 ├── project.json          # Projektmanifest
-├── levels/               # adorf, osterburg, elsterberg
+├── levels/               # milmesgrund (Tutorial), adorf, osterburg, elsterberg, gruft
 ├── prefabs/              # Gegner, Basis, Bauplätze, Burgteile
 ├── assets/               # Karten und GLB-Figuren
 ├── *.hpp, main.cpp       # Spielmodul: Regeln und Modelle
