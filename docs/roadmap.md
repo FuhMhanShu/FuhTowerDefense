@@ -106,6 +106,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4c ✅ | [Tutorial „Am Milmesgrund“](concepts/milmesgrund.md): Straße in Plauen aus offenen Geodaten, sieben Schritte, Prolog (25.12.2026) | GE-15 | Wer das Spiel nicht kennt, baut, kämpft und reist ohne Handbuch |
 | 5.4b ✅ | Story überarbeitet: Handlung vom Prolog bis zu zwei Enden, Figuren, Ausblick auf Teil 2 ([Story](concepts/story.md)) | – | Handlung und Figuren stehen fest |
 | 5.4d ✅ | Aus dem Helden wird [Wilma](concepts/held.md): Figur nach dem Vorbild der Walküren, Porträt, Stimme, Texte (25.12.2026) | – | Im Spiel und im Handbuch ist überall Wilma zu sehen, zu hören und zu lesen |
+| 5.4f ◐ | [Horden](concepts/horden.md) (vorgezogen): Engine für Schwärme fertig (25.12.2026), dann große Nächte mit Flächenwaffen, Zombie-Katapult, Wutleiste und Boni | TD-08 | Eine Nacht mit 200 Gegnern ist gewinnbar und läuft flüssig |
 | 5.4e | Prolog und Adorf erzählen: Sprechblasen, eine Bildtafel, überspringbar | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
 | 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Wilma, Vorräte und Skills reisen mit |
