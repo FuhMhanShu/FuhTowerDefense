@@ -77,6 +77,7 @@ def studio(folder):
     for i in range(3):
         put(f"lair-{i + 1}", "waypoint", -120 + 40 * i, 200, 0)
     put("lair-rock", "waypoint", -40, 203.4, 0)
+    put("gruft", "waypoint", 0, 160, 0)
     for i in range(5):  # Türme: Stufe 1 bis 3 nebeneinander
         put(f"tower-slot-{i + 1}", "tower_slot", -60 + 8 * i, 110)
     for i in range(3):

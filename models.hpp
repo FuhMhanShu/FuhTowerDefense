@@ -20,6 +20,8 @@
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
 
+#include <future>
+
 namespace towerdefense {
 
 // Alle Modelle des Spiels. Player und Editor holen sie hier ab (NativeModule::models), der Editor
@@ -28,6 +30,23 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     using fuhgame::runtime::Model;
     // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
+    // Das Teure rechnet nebenher, je Figur ein Auftrag; das Ergebnis legt die Engine ab (cachedModels in main.cpp).
+    const auto job = [](auto build) { return std::async(std::launch::async, build); };
+    auto frames0 = job([] { return zombie::walkFrames(16, .016f); });
+    auto frames1 = job([] { return zombie::dieFrames(10, .016f); });
+    auto frames2 = job([] { return zombie::attackFrames(12, .016f); });
+    auto frames3 = job([] { return horde_models::throwerWalk(); });
+    auto frames4 = job([] { return horde_models::throwerDie(); });
+    auto frames5 = job([] { return horde_models::throwerThrow(); });
+    auto frames6 = job([] { return horde_models::kingWalk(); });
+    auto frames7 = job([] { return horde_models::kingDie(); });
+    auto frames8 = job([] { return horde_models::kingAttack(); });
+    auto frames9 = job([] { return tower::shootFrames(12); });
+    auto frames10 = job([] { return weapons::catapultFrames(10); });
+    auto frames11 = job([] { return weapons::frostFrames(10); });
+    auto frames12 = job([] { return weapons::magicFrames(12); });
+    auto frames13 = job([] { return props::chestFrames(); });
+    auto figures = job(undead::models), heroes = job(held::models);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
     const auto castle = props::baseParts();
     const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
@@ -37,38 +56,41 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
     const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
-    std::vector<Model> models{Model{"zombie", zombie::walkFrames(16, .016f), 1.1f},
-            Model{"zombie-death", zombie::dieFrames(10, .016f), 0.f},
-            Model{"zombie-attack", zombie::attackFrames(12, .016f), 0.f},
-            Model{"thrower", horde_models::throwerWalk(), 1.1f},
-            Model{"thrower-death", horde_models::throwerDie(), 0.f},
-            Model{"thrower-attack", horde_models::throwerThrow(), 0.f},
-            Model{"king", horde_models::kingWalk(), 1.1f * horde_models::kingScale},
-            Model{"king-death", horde_models::kingDie(), 0.f},
-            Model{"king-attack", horde_models::kingAttack(), 0.f},
+    std::vector<Model> models{Model{"zombie", frames0.get(), 1.1f},
+            Model{"zombie-death", frames1.get(), 0.f},
+            Model{"zombie-attack", frames2.get(), 0.f},
+            Model{"thrower", frames3.get(), 1.1f},
+            Model{"thrower-death", frames4.get(), 0.f},
+            Model{"thrower-attack", frames5.get(), 0.f},
+            Model{"king", frames6.get(), 1.1f * horde_models::kingScale},
+            Model{"king-death", frames7.get(), 0.f},
+            Model{"king-attack", frames8.get(), 0.f},
             Model{"stone-hit", weapons::rockHit(1.1f), 0.f},
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
             Model{"tower-3", {keep3.rest}, 0.f, keep3.surface, "stone"},
-            Model{"archer", tower::shootFrames(12), 0.f},
+            Model{"archer", frames9.get(), 0.f},
             Model{"archer-shot", weapons::bolt(), 0.f},
             Model{"archer-hit", weapons::boltHit(), 0.f},
-            Model{"catapult", weapons::catapultFrames(10), 0.f},
+            Model{"catapult", frames10.get(), 0.f},
             Model{"catapult-shot", weapons::boulder(), 0.f},
             Model{"catapult-hit", weapons::rockHit(towerTypes[1].levels[0].splash), 0.f},
-            Model{"frost", weapons::frostFrames(10), 0.f},
+            Model{"frost", frames11.get(), 0.f},
             Model{"frost-shot", weapons::iceShard(), 0.f},
             Model{"frost-hit", weapons::iceHit(towerTypes[2].levels[0].splash), 0.f},
-            Model{"chest", props::chestFrames(), 0.f},
+            Model{"chest", frames13.get(), 0.f},
             Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
             Model{"lantern", props::lanternFrames(), 0.f, {}, {}, 0.f, props::flame(1.15f, 1.75f, 5.f, 16.f)},
             Model{"torch", props::torchFrames(), 0.f, {}, {}, 0.f, props::flame(.05f, 2.1f, 6.f, 18.f)},
             Model{"build-site", {props::buildSite()}, 0.f},
             Model{"graves", {props::graves()}, 0.f},
             Model{"lair-grave", {props::lairGrave(false), props::lairGrave(true)}, 0.f},
+            Model{"crypt-door", {props::cryptDoor()}, 0.f},
+            Model{"crypt-coffin", {props::cryptCoffin(false), props::cryptCoffin(true)}, 0.f},
+            Model{"crypt-altar", {props::cryptAltar(false), props::cryptAltar(true)}, 0.f},
             Model{"lair-treasure", {props::lairTreasure(false), props::lairTreasure(true)}, 0.f},
             Model{"lair-cave", {props::lairCave(false), props::lairCave(true)}, 0.f},
-            Model{"magic", weapons::magicFrames(12), 0.f},
+            Model{"magic", frames12.get(), 0.f},
             Model{"magic-shot", weapons::magicOrb(), 0.f},
             Model{"magic-hit", weapons::magicHit(), 0.f},
             Model{"boulder-site", {trapmodels::boulderSite()}, 0.f},
@@ -130,8 +152,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"cow-brown", farm::cow(true), 0.f},
             Model{"sheep", farm::sheep(), 0.f},
             Model{"chickens", farm::chickens(), 0.f}};
-    for (auto& model : undead::models()) models.push_back(std::move(model));
-    for (auto& model : held::models()) models.push_back(std::move(model));
+    for (auto& model : figures.get()) models.push_back(std::move(model));
+    for (auto& model : heroes.get()) models.push_back(std::move(model));
     for (auto& model : models) model.materials = materials(model.name);
     return models;
 }

@@ -246,6 +246,28 @@
       }
     },
     {
+      "id": "gruft",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          55,
+          32.64,
+          -55
+        ],
+        "rotation-degrees": [
+          0,
+          174,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "waypoint-4",
       "prefabAsset": "waypoint",
       "variantAsset": null,

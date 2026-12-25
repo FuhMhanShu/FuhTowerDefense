@@ -8,6 +8,7 @@
 #include <fuhgame/runtime/spawn.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
 
+#include <algorithm>
 #include <string>
 
 namespace towerdefense {
@@ -20,6 +21,18 @@ struct SkillTree {
     int browse = 0, learn = 0; // schon ausgeführte Tastendrücke auf K und L
     std::string message;
 };
+
+inline Json writeKept(const SkillTree& tree) {
+    Json out = jsonObject();
+    for (std::size_t i = 0; i < tree.learned.size(); ++i) out.obj[std::to_string(i)] = json(tree.learned[i]);
+    return out;
+}
+inline void readKept(const Json& from, SkillTree& tree) {
+    for (std::size_t i = 0; i < tree.learned.size(); ++i) {
+        readNumber(from, std::to_string(i).c_str(), tree.learned[i]);
+        tree.learned[i] = std::clamp(tree.learned[i], 0, int(skillLevels));
+    }
+}
 
 inline Skills currentSkills(const fuhgame::entity::Registry& registry) {
     Skills skills{};
@@ -37,7 +50,7 @@ inline fuhgame::project::NativeSystem skillSystem() {
                 registry.each<SkillTree>([&](entity::Entity entity, SkillTree&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<SkillTree>(state, SkillTree{});
+                    registry.emplace<SkillTree>(state, kept<SkillTree>(registry, "skills"));
                 }
                 SkillTree tree = *registry.get<SkillTree>(state);
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked&) { tree.shown = -1; }); // ein Klick schließt

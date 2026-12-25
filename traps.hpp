@@ -29,6 +29,17 @@ struct Traps {
     int fired = 0;
 };
 
+inline Json writeKept(const Traps& traps) {
+    Json out = jsonObject();
+    out.obj["armed"] = json(traps.armed);
+    out.obj["worn"] = json(traps.worn);
+    return out;
+}
+inline void readKept(const Json& from, Traps& traps) {
+    readNames(from, "armed", traps.armed);
+    readNames(from, "worn", traps.worn);
+}
+
 inline std::string trapName(const std::string& id) { return std::string(trapKind(id)->name) + " " + id.substr(id.find('-') + 1); }
 
 inline fuhgame::project::NativeSystem trapSystem() {
@@ -41,7 +52,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                 registry.each<Traps>([&](entity::Entity entity, Traps&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<Traps>(state, Traps{});
+                    registry.emplace<Traps>(state, kept<Traps>(registry, "traps"));
                     for (const auto& id : trapIds()) {
                         const auto target = registry.create();
                         registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{id, 1.8f, false});

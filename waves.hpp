@@ -30,6 +30,22 @@ struct Waves {
     int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Gegner
 };
 
+/// Gespeichert wird nur am Tag, also zwischen zwei Wellen.
+inline Json writeKept(const Waves& waves) {
+    Json out = jsonObject();
+    out.obj["number"] = json(waves.number);
+    out.obj["arrived"] = json(waves.arrived);
+    out.obj["defeated"] = json(waves.defeated);
+    out.obj["day"] = json(waves.day);
+    return out;
+}
+inline void readKept(const Json& from, Waves& waves) {
+    readNumber(from, "number", waves.number);
+    readNumber(from, "arrived", waves.arrived);
+    readNumber(from, "defeated", waves.defeated);
+    readNumber(from, "day", waves.day);
+}
+
 inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number) {
     const std::string id = type.id;
     const std::string model = modelOf(type, number);
@@ -55,7 +71,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 registry.each<Waves>([&](entity::Entity entity, Waves&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<Waves>(state, Waves{});
+                    registry.emplace<Waves>(state, kept<Waves>(registry, "waves"));
                 }
                 Waves waves = *registry.get<Waves>(state);
                 waves.time += step.seconds;

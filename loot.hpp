@@ -22,6 +22,17 @@ struct Loot {
     std::string message;
 };
 
+inline Json writeKept(const Loot& loot) {
+    Json out = jsonObject();
+    out.obj["day"] = json(loot.day);
+    out.obj["empty"] = json(loot.empty);
+    return out;
+}
+inline void readKept(const Json& from, Loot& loot) {
+    readNumber(from, "day", loot.day);
+    readNames(from, "empty", loot.empty);
+}
+
 inline fuhgame::project::NativeSystem lootSystem() {
     using namespace fuhgame;
     return {{"tower-defense.loot", entity::Phase::Fixed, -1, {entity::ComponentAccess::write<Loot>()}},
@@ -31,7 +42,7 @@ inline fuhgame::project::NativeSystem lootSystem() {
                 registry.each<Loot>([&](entity::Entity entity, Loot&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<Loot>(state, Loot{});
+                    registry.emplace<Loot>(state, kept<Loot>(registry, "loot"));
                     for (const char* chest : {"chest-1", "chest-2", "chest-3"}) {
                         const auto target = registry.create();
                         registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{chest, 2.f});

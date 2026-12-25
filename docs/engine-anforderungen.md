@@ -11,7 +11,7 @@ decken Spawnen, Kamera, Wege, Kampf, Bauen und Effekte ab; der genaue Stand steh
 
 | ID | Bedarf | Heute | Ab |
 | --- | --- | --- | --- |
-| GE-01 | Modulzustand in Spielständen | In TD-01 als offen genannt | M5 |
+| GE-01 ✅ | Modulzustand in Spielständen und beim Levelwechsel | `NativeModule::state`, `TravelRequest` | M5 |
 | GE-02 | Tageszeit und Wetter im laufenden Spiel ändern | Erledigt: Uhrzeit und Wetter steuert das Spielmodul | M1/M2 |
 | GE-03 | Viele animierte Figuren (Instancing oder gebackene Animation, LOD) | Erledigt: fertige Animationsbilder mit Detailstufen; Messung auf dem Pi 5 offen | M2 |
 | GE-04 | Wege bei neuen Hindernissen neu berechnen (TD-04 Ausbaustufe) | Erledigt | M3 |

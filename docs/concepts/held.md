@@ -61,6 +61,7 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
   geschlossene Tor (`Obstacle::friendGap`).
 - `lairs.hpp`: Wächter wecken, Beute, Rückzug zur Dämmerung. Plätze sind `lair-1` bis `lair-3` (nah nach fern) und `lair-rock` für den Fels.
   Dass Wächter ihm nachstellen und umkehren, macht die Engine (`SpawnRequest::hunt`).
+- `crypt.hpp`: Eingang, Treppe und Rückruf zur Dämmerung.
 - Startplatz ist `held` im Level, Werte stehen unter `hero` in [`balance.json`](balance.md).
 
 ## Schritte
@@ -69,4 +70,5 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 | --- | --- | --- |
 | 5.1 | läuft, kämpft, plündert ([Handbuch](../handbuch/held.md)) | im Spiel |
 | 5.2 | zwei Gräber und eine Höhle je Karte mit Wächtern, Beute nach Entfernung, Tag 150 s | im Spiel |
+| 5.3 | [Gruft unter Adorf](dungeons.md), Spielstand am Tag | im Spiel |
 | 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | geplant |

@@ -21,6 +21,7 @@ Systemen, je Thema eine Datei:
 | Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
 | Held | `held.hpp`, `heromodel.hpp` |
 | Gräber und Höhlen | `lairs.hpp` |
+| Gruft, Levelwechsel, Spielstand | `crypt.hpp`, `state.hpp`, `kept.hpp` |
 | Tag, Wetter, Wellen | `daycycle.hpp`, `sky.hpp`, `waves.hpp`, `enemies.hpp` |
 | Türme und Skills | `slots.hpp`, `towers.hpp`, `skills.hpp`, `skillkinds.hpp` |
 | Mauern, Fallen, Kisten | `walls.hpp`, `sections.hpp`, `traps.hpp`, `trapkinds.hpp`, `loot.hpp` |

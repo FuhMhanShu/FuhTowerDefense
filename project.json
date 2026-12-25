@@ -6,7 +6,8 @@
   "startLevel": "levels/adorf.json",
   "levels": [
     "levels/osterburg.json",
-    "levels/elsterberg.json"
+    "levels/elsterberg.json",
+    "levels/gruft.json"
   ],
   "game": "game.json",
   "modules": [

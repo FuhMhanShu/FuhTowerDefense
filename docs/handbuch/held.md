@@ -11,6 +11,7 @@ Das bist du. Du erkennst ihn am roten Umhang und am goldenen Kreis unter seinen 
 | **Boden** | läuft dorthin und bewacht den Platz |
 | **Kiste** | geht hin und plündert sie. Mehrere Kisten anklicken: Er macht die Runde |
 | **Grab, Höhle** | geht hin, kämpft mit den [Wächtern](orte.md#gräber-und-höhle) und nimmt die Beute |
+| **Gruft** | geht zum [Eingang](orte.md#gruft-unter-adorf) und steigt hinab |
 | **Gegner** | verfolgt ihn und schlägt zu |
 
 **Tab** lässt die Kamera ihm folgen, **W A S D** löst sie wieder.

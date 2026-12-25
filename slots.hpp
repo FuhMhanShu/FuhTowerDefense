@@ -75,6 +75,46 @@ inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Towe
     return attacker;
 }
 
+inline Json writeKept(const BuildSelection& selection) {
+    Json out = jsonObject();
+    out.obj["mana"] = json(selection.mana);
+    out.obj["type"] = json(selection.type);
+    Json built = jsonObject();
+    for (const auto& [slot, tower] : selection.built) {
+        Json one = jsonObject();
+        one.obj["type"] = json(tower.type);
+        one.obj["level"] = json(tower.level);
+        built.obj[slot] = std::move(one);
+    }
+    out.obj["built"] = std::move(built);
+    return out;
+}
+inline void readKept(const Json& from, BuildSelection& selection) {
+    readNumber(from, "mana", selection.mana);
+    readNumber(from, "type", selection.type);
+    selection.type = std::clamp(selection.type, 0, int(towerTypes.size()) - 1);
+    if (!from.contains("built") || !from.at("built").isObject()) return;
+    for (const auto& [slot, json] : from.at("built").obj) {
+        Tower tower;
+        readNumber(json, "type", tower.type);
+        readNumber(json, "level", tower.level);
+        tower.type = std::clamp(tower.type, 0, int(towerTypes.size()) - 1);
+        tower.level = std::clamp(tower.level, 0, towerLevels - 1);
+        tower.health = towerHealth[std::size_t(tower.level)]; // am Tag sind alle heil
+        selection.built[slot] = tower;
+    }
+}
+
+/// Stellt den Turm in die Welt: schießt, und Zombies gehen herum, Werfer zielen darauf.
+inline void raiseTower(fuhgame::entity::Registry& registry, const std::string& slot, const Tower& tower, const Skills& skills) {
+    using namespace fuhgame;
+    const auto entity = registry.create();
+    registry.emplace<runtime::Attacker>(entity, attackerOf(slot, tower, 0.f, skills));
+    runtime::Obstacle obstacle{slot, 1.4f, 1.4f, towerHealth[std::size_t(tower.level)]};
+    obstacle.target = true;
+    registry.emplace<runtime::Obstacle>(entity, std::move(obstacle));
+}
+
 inline fuhgame::project::NativeSystem slotSystem() {
     using namespace fuhgame;
     return {{"tower-defense.slots", entity::Phase::Fixed, 1, {entity::ComponentAccess::write<BuildSelection>()}},
@@ -84,7 +124,9 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 registry.each<BuildSelection>([&](entity::Entity entity, BuildSelection&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<BuildSelection>(state, BuildSelection{});
+                    registry.emplace<BuildSelection>(state, kept<BuildSelection>(registry, "towers"));
+                    const auto standing = registry.get<BuildSelection>(state)->built;
+                    for (const auto& [slot, tower] : standing) raiseTower(registry, slot, tower, {});
                     registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"kamera", 90.f, 18.f, 0.f, 60.f});
                     for (int i = 1; i <= towerSlots; ++i) {
                         const std::string slot = "tower-slot-" + std::to_string(i);
@@ -159,25 +201,14 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     const bool fresh = !selection.built.count(slot);
                     selection.ordered.before = fresh ? 0.f : selection.built[slot].before;
                     selection.built[slot] = selection.ordered;
-                    entity::Entity tower{};
-                    float cooldown = 0.f;
-                    if (fresh) tower = registry.create();
-                    else registry.each<runtime::Attacker>([&](entity::Entity entity, runtime::Attacker& attacker) {
-                        if (attacker.at == slot) tower = entity, cooldown = attacker.cooldown;
-                    });
-                    auto attacker = attackerOf(slot, selection.ordered, cooldown, selection.skills);
                     const float full = towerHealth[std::size_t(selection.ordered.level)]; // Ausbau macht auch heil
                     selection.built[slot].health = full;
-                    if (fresh) {
-                        registry.emplace<runtime::Attacker>(tower, std::move(attacker));
-                        runtime::Obstacle obstacle{slot, 1.4f, 1.4f, full}; // Zombies gehen herum, Werfer zielen darauf
-                        obstacle.target = true;
-                        registry.emplace<runtime::Obstacle>(tower, std::move(obstacle));
-                    }
-                    else {
-                        *registry.get<runtime::Attacker>(tower) = std::move(attacker);
-                        registry.get<runtime::Obstacle>(tower)->health = full;
-                    }
+                    if (fresh) raiseTower(registry, slot, selection.ordered, selection.skills);
+                    else registry.each<runtime::Attacker>([&](entity::Entity entity, runtime::Attacker& attacker) {
+                        if (attacker.at != slot) return;
+                        attacker = attackerOf(slot, selection.ordered, attacker.cooldown, selection.skills);
+                        registry.get<runtime::Obstacle>(entity)->health = full;
+                    });
                     selection.pending.clear();
                     selection.message = (fresh ? "Gebaut. " : "Ausgebaut. ") + towerOffer(selection, slot);
                 }

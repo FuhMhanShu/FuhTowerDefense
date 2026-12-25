@@ -261,4 +261,51 @@ inline fuhgl::render::MeshData lairCave(bool looted) {
     return m.build().mesh;
 }
 
+// Gruft unter Adorf (crypt.hpp): Eingang, Sarkophage und der Altar des Gruftherrn. Vorne ist -z.
+inline fuhgl::render::MeshData cryptDoor() {
+    Kit m;
+    for (const float s : {-1.f, 1.f}) {
+        m.add(kit::box({s * 1.55f, 1.35f, 1.2f}, {.7f, 2.7f, 3.2f}), stone);
+        m.add(kit::box({s * 1.55f, 2.8f, 1.2f}, {.86f, .22f, 3.4f}), stone);
+        m.add(kit::ball({s * 1.55f, 3.15f, -.1f}, {.26f, .3f, .26f}), stone);
+    }
+    m.add(kit::box({0, 2.95f, 1.2f}, {2.5f, .5f, 3.2f}), stone); // Sturz und Dach
+    m.add(kit::box({0, 3.35f, 1.4f}, {1.7f, .34f, 2.6f}), stone);
+    m.add(kit::box({0, 1.3f, 2.6f}, {2.5f, 2.6f, .3f}), lairBlack);
+    for (int i = 0; i < 4; ++i) m.add(kit::box({0, .17f - .05f * float(i), -.4f + .75f * float(i)}, {2.4f, .06f, .7f}), i % 2 ? dark : stone); // hinab ins Dunkle
+    m.add(kit::box({0, 3.05f, -.43f}, {.14f, .5f, .06f}), dark);
+    m.add(kit::box({0, 3.12f, -.43f}, {.38f, .13f, .06f}), dark);
+    for (const float s : {-.4f, .4f}) m.add(kit::ball({s, 1.25f, 2.42f}, .07f), lairGlow);
+    return m.build().mesh;
+}
+inline fuhgl::render::MeshData cryptCoffin(bool looted) {
+    Kit m;
+    m.add(kit::box({0, .12f, 0}, {1.7f, .24f, 2.9f}), stone);
+    for (const float s : {-1.f, 1.f}) m.add(kit::box({s * .6f, .62f, 0}, {.18f, .8f, 2.5f}), stone);
+    for (const float s : {-1.f, 1.f}) m.add(kit::box({0, .62f, s * 1.17f}, {1.2f, .8f, .18f}), stone);
+    m.add(kit::box({0, .5f, 0}, {1.05f, .3f, 2.2f}), lairBlack);
+    if (!looted) {
+        m.add(kit::box({0, 1.1f, 0}, {1.5f, .18f, 2.7f}), stone);
+        m.add(kit::box({0, 1.22f, 0}, {.16f, .07f, 1.7f}), lairGold);
+        m.add(kit::box({0, 1.22f, .35f}, {.75f, .07f, .16f}), lairGold);
+        for (const float s : {-.45f, .45f}) m.add(kit::ball({s, .75f, -1.27f}, .07f), lairGlow);
+    } else m.add(kit::capsule({1.25f, .15f, -.9f}, {1.35f, .15f, 1.1f}, .1f, .1f), stone), m.add(kit::box({1.35f, .1f, .1f}, {1.1f, .18f, 2.7f}), stone);
+    return m.build().mesh;
+}
+inline fuhgl::render::MeshData cryptAltar(bool looted) {
+    Kit m;
+    m.add(kit::box({0, .15f, .6f}, {3.4f, .3f, 1.9f}), stone);
+    m.add(kit::box({0, .7f, .7f}, {2.2f, .8f, 1.0f}), stone);
+    m.add(kit::box({0, 1.16f, .7f}, {2.5f, .14f, 1.25f}), stone);
+    for (const float s : {-1.45f, 1.45f}) {
+        m.add(kit::capsule({s, .3f, .7f}, {s, 1.5f, .7f}, .07f, .05f), dark);
+        m.add(kit::ball({s, 1.66f, .7f}, {.1f, .17f, .1f}), {1.f, .78f, .15f});
+    }
+    if (looted) return m.build().mesh;
+    m.add(kit::capsule({-.45f, 1.42f, .7f}, {.35f, 1.42f, .7f}, .07f, .07f), lairGold); // Klöppel der geweihten Glocke
+    m.add(kit::ball({.55f, 1.45f, .7f}, {.24f, .22f, .22f}), lairGold);
+    treasure(m, 1.5f, -.9f);
+    return m.build().mesh;
+}
+
 } // namespace towerdefense::props

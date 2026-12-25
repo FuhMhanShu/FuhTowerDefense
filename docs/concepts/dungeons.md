@@ -1,6 +1,6 @@
 # Dungeons
 
-> Status: **geplant** (M5), noch nicht im Spiel.
+> Status: **in Arbeit** (M5). Im Spiel ist die [Gruft unter Adorf](../handbuch/orte.md#gruft-unter-adorf).
 
 Unter dem Vogtland liegen Höhlen, Grüfte und Stollen. Der [Held](held.md) findet ihre Eingänge am Tag auf der Karte und geht hinein.
 
@@ -9,12 +9,26 @@ Unter dem Vogtland liegen Höhlen, Grüfte und Stollen. Der [Held](held.md) find
 
 | Dungeon | Art | Besonderheit |
 | --- | --- | --- |
-| Gruft unter Adorf | fiktiv | kurz, für den Einstieg |
+| Gruft unter Adorf ✅ | fiktiv | kurz, für den Einstieg: sieben Räume, zwei Sarkophage, Gruftherr |
 | Drachenhöhle Syrau | echt, frei nachgebaut | Tropfsteine, Höhlenseen, Drache als Boss |
 | Gewölbe unter der Osterburg | fiktiv | Kerker, untote Ritter |
 | Verlassener Bergstollen | fiktiv | Eisen und Stein, Einsturz als Falle |
 
 Weitere echte und erfundene Orte können folgen.
+
+![Die Gruft von oben und der Kampf mit dem Gruftherrn](../images/gruft.jpg)
+
+*Spielszenen.*
+
+## So entsteht ein Dungeon
+
+1. Level mit `"kind": "dungeon"` anlegen, Vorbild ist `levels/gruft.json`. Räume, Möbel und Licht erzeugt die Engine aus dem Seed.
+2. Platzierungen setzen: `kamera`, `treppe`, `ankunft` und `lair-1` bis `lair-3`.
+3. Wächter und Beute stehen in [`balance.json`](balance.md) unter `crypt`.
+
+`crypt.hpp` führt den Helden hinein und hinaus. `state.hpp` sammelt vorher den Zustand aller Systeme, `kept.hpp` gibt ihn im nächsten Level
+zurück. Derselbe Zustand steht im Spielstand (F5, F9). Gespeichert wird nur am Tag: Dann ist keine Welle unterwegs, und ein geladener
+Spielstand führt zur selben Nacht.
 
 ## Drachenhöhle Syrau
 
@@ -35,5 +49,5 @@ Quellen: [Freizeitmonster](https://freizeitmonster.de/aktivitaeten/orte/drachenh
 
 | Vorhanden | Fehlt |
 | --- | --- |
-| Dungeons aus Räumen und Gängen, Levelwechsel | natürliche Höhlenwände, Tropfsteine, Höhlenseen |
-| Spielstand für Regeln und Figuren | Gold, Mauern, Türme und Tageszeit müssen den Wechsel überstehen (GE-01) |
+| Dungeons aus Räumen und Gängen | natürliche Höhlenwände, Tropfsteine, Höhlenseen |
+| Levelwechsel und Spielstand samt Türmen, Mauern, Gold und Uhr (GE-01) | – |

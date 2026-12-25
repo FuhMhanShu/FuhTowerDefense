@@ -46,6 +46,30 @@ inline std::string offer(const Walls& walls, const std::string& id) {
     return std::string("nochmal klicken: ") + next.name + " (" + costText(next.cost) + ")";
 }
 
+inline Json writeKept(const Walls& walls) {
+    Json out = jsonObject();
+    out.obj["open"] = json(walls.open);
+    Json stages = jsonObject(), health = jsonObject();
+    for (const auto& [id, stage] : walls.stage)
+        if (stage > 0) stages.obj[id] = json(stage), health.obj[id] = json(walls.health.at(id));
+    out.obj["stage"] = std::move(stages);
+    out.obj["health"] = std::move(health);
+    return out;
+}
+inline void readKept(const Json& from, Walls& walls) {
+    readNames(from, "open", walls.open);
+    for (const auto& id : sectionIds()) {
+        if (!from.contains("stage") || !from.at("stage").contains(id)) continue;
+        int stage = 0;
+        readNumber(from.at("stage"), id.c_str(), stage);
+        walls.stage[id] = std::clamp(stage, 0, int(stageCount(id)) - 1);
+        walls.health[id] = stageOf(id, walls.stage[id]).health;
+        float health = walls.health[id];
+        if (from.contains("health")) readNumber(from.at("health"), id.c_str(), health);
+        walls.health[id] = std::min(health, walls.health[id]);
+    }
+}
+
 inline fuhgame::project::NativeSystem wallSystem() {
     using namespace fuhgame;
     // Vor dem Bauplatz-System: Das entfernt Klicks und Zahlungen, hier werden sie nur gelesen.
@@ -55,10 +79,10 @@ inline fuhgame::project::NativeSystem wallSystem() {
                 bool found = false;
                 registry.each<Walls>([&](entity::Entity entity, Walls&) { state = entity; found = true; });
                 if (!found) {
-                    Walls walls;
+                    Walls walls = kept<Walls>(registry, "walls");
                     for (const auto& id : sectionIds()) {
-                        walls.stage[id] = 0;
-                        walls.health[id] = 0.f;
+                        walls.stage.emplace(id, 0);
+                        walls.health.emplace(id, 0.f);
                         const auto target = registry.create();
                         registry.emplace<runtime::PickTarget>(target, runtime::PickTarget{id, 2.2f, false});
                         registry.emplace<runtime::Prop>(target, runtime::Prop{id, stageOf(id, 0).model});
