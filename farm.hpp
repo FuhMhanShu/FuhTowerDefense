@@ -314,16 +314,19 @@ inline fuhgl::render::MeshData hedge(int kind) {
     return lighten(m.build(.1f), .002f).mesh;
 }
 
-/// Kuh, grasend: Der Kopf geht langsam auf und ab. Blick nach +Z.
-inline Frames cow(bool brown) {
+/// Kuh, grasend: Der Kopf geht langsam auf und ab. Mit `walking` ein Doppelschritt mit erhobenem Kopf. Blick nach +Z.
+inline Frames cow(bool brown, bool walking = false) {
     Frames frames;
     const Vec3 coat = brown ? Vec3{.50f, .30f, .18f} : white, patch = brown ? Vec3{.62f, .42f, .27f} : Vec3{.13f, .10f, .09f}, horn{.90f, .84f, .68f};
     for (int k = 0; k < 10; ++k) {
-        const float nod = .5f - .5f * std::cos(.6283185f * float(k)), y = .38f + .16f * nod;
+        const float nod = .5f - .5f * std::cos(.6283185f * float(k)), y = walking ? 1.02f + .05f * nod : .38f + .16f * nod;
         sc::Sculpt m;
         m.add(sc::ball({0, 1.05f, -.1f}, {.44f, .46f, .92f}), coat);
         m.add(sc::ball({0, 1.12f, .62f}, {.36f, .4f, .42f}), coat, 0, .1f);
-        for (const float s : {-1.f, 1.f}) for (const float z : {-.72f, .58f}) m.add(sc::capsule({.24f * s, .8f, z}, {.25f * s, .06f, z + .02f}, .12f, .075f), z > 0 ? coat : patch, 0, .04f);
+        for (const float s : {-1.f, 1.f}) for (const float z : {-.72f, .58f}) {
+            const float step = .6283185f * float(k) + ((s > 0) == (z > 0) ? 0.f : 3.1415927f), reach = walking ? .26f * std::sin(step) : .02f, lift = walking ? .13f * std::max(0.f, std::cos(step)) : 0.f;
+            m.add(sc::capsule({.24f * s, .8f, z}, {.25f * s, .06f + lift, z + reach}, .12f, .075f), z > 0 ? coat : patch, 0, .04f);
+        }
         m.add(sc::ball({.3f, 1.2f, -.35f}, {.2f, .26f, .34f}), patch);
         m.add(sc::ball({-.3f, 1.15f, .25f}, {.2f, .24f, .3f}), patch);
         m.add(sc::ball({0, .68f, -.42f}, {.17f, .13f, .19f}), Vec3{.95f, .66f, .60f});

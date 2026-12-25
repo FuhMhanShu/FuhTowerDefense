@@ -14,6 +14,7 @@
 
 ![Felder bei Elsterberg](../images/felder.jpg)
 ![Hof bei Adorf](../images/hof.jpg)
+![Die Weiße Elster bei Elsterberg, am Ufer Schafe](../images/leben.jpg)
 
 - **Felder:** Weizen, Roggen, Stoppeln mit Garben, Acker, Kohl, Flachs und Blumenwiesen, dazu schmale Streifen wie in der
   Dreifelderwirtschaft. Sie folgen dem Gelände, haben leicht geschwungene Furchen und Ränder, die in die Wiese übergehen.
@@ -24,8 +25,12 @@
 - **Maßstab:** Alles ist in Metern gebaut und an einem Zombie (1,86 m) gemessen: Haustür 2,1 m, Kuh 1,5 m, Bauernhaus 8 m,
   Scheune 9,6 m. Stadthäuser haben Giebel von etwa 6 bis 12 m Breite.
 - **Vieh und Bäume:** Kühe, Schafe, Hühner, Weiden mit Tränke, Streuobst, Feldhecken, Vogelscheuchen. Mühle und Vieh bewegen sich.
+- **Leben:** Drei Vogelschwärme kreisen über jedem Ort. Kühe und Schafe gehen umher und grasen, Rehe und ein Hirsch stehen am Waldrand.
+  In den Straßen sind Bauern, Bäuerinnen und Hunde unterwegs; in der Dämmerung gehen sie heim, morgens kommen sie wieder. Bei
+  starkem Regen fliegen keine Vögel. Flüsse tragen Schaumstreifen mit der Strömung, auch im Bild „standard“.
 - `tools/farmland.py` verteilt alles auf freie, flache Stellen. Es hält Abstand zu Häusern, Straßen, Flüssen und zum Weg der Horde.
   Die Teile sind nur Kulisse: keine Kollision, kein Einfluss auf die Wege.
+- Nur Tiere und Dorfbewohner neu verteilen: `python3 tools/farmland.py osterburg leben`. Modelle dazu in `folk.hpp`.
 - Modelle in `farm.hpp`, Listen im Level unter `world.landscape.fields` und `scenery`, Farbstärke unter `colour`.
 
 ## Mittelalterliche Stadt

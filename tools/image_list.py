@@ -49,8 +49,14 @@ def pictures():
                                      ("mauerturm", "castle-tower", 22, 25), ("ruinenturm", "ruin-tower", 15, 25),
                                      ("turm-im-bau", "ruin-tower-rebuilt", 15, 25), ("hungerturm", "hunger-tower", 27, 25), ("palas", "ruin-palas", 34, 25),
                                      ("kapelle", "ruin-chapel", 19, 25), ("brunnen", "ruin-well", 5, 25), ("kuh", "cow", 2.2, 80), ("schafe", "sheep", 3.6, 80),
-                                     ("huehner", "chickens", 1.6, 60), ("heuwagen", "hay-cart", 4, 60), ("vogelscheuche", "scarecrow", 2.8, 20)):
+                                     ("huehner", "chickens", 1.6, 60), ("heuwagen", "hay-cart", 4, 60), ("vogelscheuche", "scarecrow", 2.8, 20),
+                                     ("bauer", "villager", 2.2, 15), ("baeuerin", "villager-woman", 2.2, 15), ("hirsch", "stag-walk", 2.0, 70), ("reh", "deer", 1.7, 70),
+                                     ("hund", "dog-walk", 1.1, 60)):
         add(f"handbuch/{name}", model(source, high, turn, middle=.45 if high < 8 else .33, away=60 if high < 8 else 110 if high < 30 else 180), crop=1.5, size=(480, 320))
+
+    # ---- Leben ----
+    add("leben", scene("elsterberg", "wait:2500", "look:-28/-118:75", "view:22/200/45"))
+    add("leben-dorf", scene("adorf", "wait:2500", "look:-4/-12:24", "view:32/20/45"))
 
     # ---- Orte ----
     add("adorf", scene("adorf", "wait:2500"))

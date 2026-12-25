@@ -2,6 +2,7 @@
 """Verteilt Felder, Höfe, Vieh und Obstbäume auf freie, flache Stellen einer Karte.
 
 Aufruf im Projektordner: python3 tools/farmland.py adorf    (die nachgebauten Level rufen farm() selbst auf)
+Nur Tiere und Dorfbewohner neu verteilen: python3 tools/farmland.py osterburg leben
 Schreibt world.landscape.fields und world.landscape.scenery in die Leveldatei; gleiche Saat, gleiches Ergebnis.
 Abstand halten: Häuser, Straßen, Flüsse, alles Bespielbare. Bäume räumt die Engine selbst weg.
 """
@@ -149,6 +150,65 @@ class Map:
         return round(math.degrees(min(around)[1])), float(self.road[i, j])
 
 
+def alive(level, seed):
+    """Lässt das Vieh umhergehen und verteilt Dorfbewohner, Hunde, Schafherden und Rehe. Ersetzt nur, was es selbst gesetzt hat."""
+    land, rng = Map(level), np.random.default_rng(seed)
+    landscape = level["world"]["landscape"]
+    own = ("villager", "villager-woman", "dog", "sheep-one", "deer", "stag")
+    scenery = [s for s in landscape["scenery"] if s["model"] not in own]
+    paddocks = [s for s in scenery if s["model"] == "paddock"]
+    for s in scenery:
+        if s["model"] in ("cow", "cow-brown"):
+            fence = min((math.dist((s["x"], s["z"]), (p["x"], p["z"])) for p in paddocks), default=99)
+            s.update(roam=1.4 if fence < 8 else 3.0, speed=.55, walk=s["model"] + "-walk")  # im Gatter bleibt sie im Gatter
+    middle = (float(np.mean([p[0] for p in land.spots])), float(np.mean([p[1] for p in land.spots])))
+    cell = lambda x, z: (int(round((z + land.size / 2) / land.cell)), int(round((x + land.size / 2) / land.cell)))
+    count = {}
+
+    def put(model, x, z, roam, speed, day=False):
+        item = {"model": model, "x": round(float(x), 1), "z": round(float(z), 1), "turn": round(float(rng.uniform(0, 360)), 1), "roam": roam, "speed": speed, "walk": model + "-walk"}
+        if day:
+            item["day"] = True
+        scenery.append(item)
+        count[model] = count.get(model, 0) + 1
+
+    def place(wanted, near, far, fits, action):
+        done, spots = 0, []
+        for _ in range(30000):
+            if done == wanted:
+                break
+            angle, reach = rng.uniform(0, 2 * math.pi), rng.uniform(near, far)
+            x, z = middle[0] + reach * math.cos(angle), middle[1] + reach * math.sin(angle)
+            if max(abs(x), abs(z)) > land.size / 2 - 25 or land.walls[cell(x, z)] or any(math.dist((x, z), s) < 14 for s in spots) or not fits(x, z):
+                continue
+            spots.append((x, z))
+            action(x, z, done)
+            done += 1
+
+    def in_town(x, z):  # an der Straße, nicht auf Bauplätzen
+        return land.road[cell(x, z)] < 3 and land.slope[cell(x, z)] < .3 and all(math.dist((x, z), s) > 5 for s in land.spots)
+
+    def folk(x, z, n):
+        put("villager" if n % 2 else "villager-woman", x, z, 13, 1.0, True)
+        if n % 4 == 0:
+            put("dog", x + 1.5, z + 1, 11, 1.7, True)
+
+    def flock(x, z, n):
+        for i in range(5):
+            put("sheep-one", x + 2.2 * math.cos(1.26 * i), z + 2.2 * math.sin(1.26 * i), 6, .5)
+
+    def deer(x, z, n):
+        for i in range(3):
+            put("stag" if i == 0 else "deer", x + 3 * math.cos(2.1 * i), z + 3 * math.sin(2.1 * i), 12, .9)
+
+    meadow = lambda x, z: land.fits(x, z, 14, 14, 0, .3)
+    place(12, 5, 75, in_town, folk)
+    place(3, 30, 130, meadow, flock)
+    place(3, 70, 170, meadow, deer)
+    landscape["scenery"] = scenery
+    print("Leben:", ", ".join(f"{n}x {m}" for m, n in count.items()), f"und {sum(s['model'] in ('cow', 'cow-brown') for s in scenery)} Kühe")
+
+
 def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0):
     """`look`: Mitte der Blickrichtung der Startkamera, dort liegt am meisten."""
     wide = spread
@@ -276,10 +336,14 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
         put(model, x, z, turn)
     level["world"]["landscape"].update(colour=1.14, mood=1, fields=out_fields, paths=paths, scenery=scenery)
     print(f"{len(out_fields)} Felder, {count} Höfe, {grazing} Weiden, {trees} Obstwiesen, {'eine' if best else 'keine'} Mühle, {len(paths)} Feldwege, {len(lights)} Lichter, {len(scenery)} Teile")
+    alive(level, seed + 1)
 
 
 if __name__ == "__main__":
     file = ROOT / f"levels/{sys.argv[1]}.json"
     data = json.loads(file.read_text(encoding="utf-8"))
-    farm(data, 1200, (-170, 10), fields=22, farms=5, herds=4, orchards=3, spread=1.2)
+    if sys.argv[2:] == ["leben"]:
+        alive(data, 1201)
+    else:
+        farm(data, 1200, (-170, 10), fields=22, farms=5, herds=4, orchards=3, spread=1.2)
     file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
