@@ -32,6 +32,12 @@ for path in [project["startLevel"], *project["levels"]]:
         continue
     levels[path] = (level, ids)
 
+# Klänge: jede genannte Datei ist da, jede vorhandene wird gebraucht (die Form prüft die Engine)
+audio = load(project["audio"])
+named = {f for sound in audio["sounds"].values() for f in sound["files"]} | {track["file"] for track in audio["music"].values()}
+stored = {str(p.relative_to(root).as_posix()) for p in (root / "assets/audio").rglob("*.ogg")}
+assert named == stored, f"Klänge: {sorted(named ^ stored)} fehlen oder werden nicht gebraucht"
+
 assert "native.tower-defense" in project["modules"], "Spielmodul fehlt"
 
 # Gegner: Prefab und drei Modelle je Typ; Zombie-Modelle baut models.hpp selbst

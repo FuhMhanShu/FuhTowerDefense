@@ -1,5 +1,6 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
+#include "audio.hpp"
 #include "balance.hpp"
 #include "comicfont.hpp"
 #include "crypt.hpp"
@@ -67,6 +68,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(outdoors(towerdefense::wallSystem())); // ebenso
     module.systems.push_back(outdoors(towerdefense::trapSystem())); // ebenso
     module.systems.push_back(outdoors(towerdefense::skillSystem())); // ebenso
+    module.systems.push_back(towerdefense::soundSystem()); // vor dem Bauplatz-System: liest Zahlungen
     module.systems.push_back(outdoors(towerdefense::slotSystem()));
 #ifdef TD_KONZEPT
     module.models = towerdefense::konzept::models; // nur für Konzeptgrafiken
