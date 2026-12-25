@@ -92,7 +92,9 @@ inline Beast dog() {
     return b;
 }
 
-/// Bauer mit Strohhut oder Bäuerin mit Kopftuch und Schürze. Skelett wie der Held.
+const Vec3 face{.78f, .58f, .44f}, locks{.45f, .30f, .16f}, boots{.30f, .17f, .10f}, dark{.12f, .09f, .08f}, hose{.50f, .40f, .24f};
+
+/// Bauer mit Strohhut oder Bäuerin mit Kopftuch und Schürze. Skelett wie bei Wilma.
 inline held::Body villager(bool woman) {
     using namespace held;
     const Vec3& cloth = woman ? dress : habit;

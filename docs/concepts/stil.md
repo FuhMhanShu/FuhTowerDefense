@@ -24,10 +24,10 @@
 
 ## Anzeige
 
-![Anzeige beim Bauen und beim Helden](../images/anzeige.jpg)
+![Anzeige beim Bauen und bei Wilma](../images/anzeige.jpg)
 
 Papier, dicke Tusche, harter Schatten, Druckpunkte in der Ecke. Kleine Bilder statt Wörter: Vorräte als Stämmchen, Münzen, Steine und Barren.
-Orange heißt Bauen, Blau heißt Held, Rot heißt Gefahr. Bilder in `hudart.hpp` (im Code gezeichnet), Inhalt, Farben und Maße in `hud.hpp`, Schrift Comic Relief in `comicfont.hpp`. Die Engine zeichnet
+Orange heißt Bauen, Blau heißt Wilma, Rot heißt Gefahr. Bilder in `hudart.hpp` (im Code gezeichnet), Inhalt, Farben und Maße in `hud.hpp`, Schrift Comic Relief in `comicfont.hpp`. Die Engine zeichnet
 nur, was das Spiel beschreibt; Bilder, Schrift und Stil liegen hier. Schrift neu erzeugen (mit der `.ttf`-Datei von Comic Relief):
 `python3 ../FuhGameEngine/tools/make_hud_font.py ComicRelief-Bold.ttf comicfont.hpp towerdefense::comicfont "<Lizenzzeile>"`.
 

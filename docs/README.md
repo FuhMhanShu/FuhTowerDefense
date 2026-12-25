@@ -2,7 +2,7 @@
 
 ## Spielen
 
-- **[Spielhandbuch](handbuch/README.md):** [Held](handbuch/held.md), [Gegner](handbuch/gegner.md), [Türme und Skills](handbuch/tuerme.md),
+- **[Spielhandbuch](handbuch/README.md):** [Wilma](handbuch/held.md), [Gegner](handbuch/gegner.md), [Türme und Skills](handbuch/tuerme.md),
   [Mauern, Tore, Gräben](handbuch/mauern.md), [Fallen](handbuch/fallen.md), [Orte und Gebäude](handbuch/orte.md), [Taktik](handbuch/taktik.md)
 
 ## Tutorials
@@ -22,7 +22,7 @@
 | Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md) |
 | Karten | [Am Milmesgrund (Tutorial)](concepts/milmesgrund.md), [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md) |
 | Klänge und Musik | [Klänge und Musik](concepts/audio.md) |
-| Heldin und Dungeons (M5) | [Held](concepts/held.md), [Dungeons](concepts/dungeons.md) |
+| Heldin und Dungeons (M5) | [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Langfristig | [Offenes Vogtland](concepts/offene-welt.md) |
 
 ## Projekt

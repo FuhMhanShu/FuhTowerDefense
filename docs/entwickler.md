@@ -19,7 +19,7 @@ Systemen, je Thema eine Datei:
 | Thema | Dateien |
 | --- | --- |
 | Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
-| Heldin | `held.hpp`, `heromodel.hpp`, `gear.hpp`, `growth.hpp` |
+| Heldin | `held.hpp`, `wilma.hpp`, `heromodel.hpp`, `gear.hpp`, `growth.hpp` |
 | Gräber und Höhlen | `lairs.hpp` |
 | Gruft, Levelwechsel, Spielstand | `crypt.hpp`, `state.hpp`, `kept.hpp` |
 | Tag, Wetter, Wellen | `daycycle.hpp`, `sky.hpp`, `waves.hpp`, `enemies.hpp` |
@@ -42,7 +42,7 @@ build/fuh_tower_defense . --level adorf --pick chest-1,tower-slot-1,tower-slot-1
 ```
 
 `--pick` klickt der Reihe nach: Orte aus dem Level, `key:n` drückt eine Taste, `hud:ID` einen Knopf der Anzeige (IDs in `hud.hpp`), `wait:60` wartet eine Sekunde, `look:ID:METER` und
-`view:NEIGUNG/DREHUNG/WINKEL` richten die Kamera. `--no-hud` lässt die Anzeige weg. `go:X/Z` schickt den Helden dorthin, `go:foe` gegen den nächsten Gegner, `until:TEXT:TICKS` wartet, bis die Anzeige den Text zeigt (`_` = Leerzeichen).
+`view:NEIGUNG/DREHUNG/WINKEL` richten die Kamera. `--no-hud` lässt die Anzeige weg. `go:X/Z` schickt Wilma dorthin, `go:foe` gegen den nächsten Gegner, `until:TEXT:TICKS` wartet, bis die Anzeige den Text zeigt (`_` = Leerzeichen).
 Ohne Bildschirm hilft `FUHGL_BACKEND=surfaceless`.
 
 ## Bilder der Doku
@@ -55,7 +55,7 @@ python3 tools/make_images.py kampf      # nur Bilder, deren Name so beginnt
 Was gezeigt wird, steht in `tools/image_list.py`. Alle Bilder kommen aus dem echten Spiel. Porträts entstehen auf einer leeren Wiese, die das
 Werkzeug in einem temporären Ordner anlegt. Ausnahme: `images/vision/` (Konzeptbilder).
 
-**Konzeptgrafiken** zu Held, Dungeons und Reisekarte: `cmake --build build --target fuh_konzept`, dann `python3 tools/make_konzept_held.py`. Entwürfe
+**Konzeptgrafiken** zu Wilma, Dungeons und Reisekarte: `cmake --build build --target fuh_konzept`, dann `python3 tools/make_konzept_held.py`. Entwürfe
 wie der Drache stehen in `tools/konzept_modelle.hpp` und sind nicht im Spiel.
 
 ## Nach einer Änderung

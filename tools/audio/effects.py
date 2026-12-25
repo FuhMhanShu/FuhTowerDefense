@@ -270,14 +270,15 @@ def _(i):
     return mix(.2, (grit, 0, .5), (drum(85, .1, 1.3, .15, i, .025), 0, .7))
 
 
-@effect('held-verletzt', 3, .85)
+# Wilma: helle Stimme, höhere Formanten (scale) und wenig Rauheit
+@effect('wilma-verletzt', 3, .85)
 def _(i):
-    return mix(.45, (voice(.36, ((0, 150 + 10 * i), (.08, 175), (.36, 110)), ['a', 'e' if i == 1 else 'o'], 130 + i, .25, .3, 1.), .02, .8), (flesh(133 + i), 0, .5))
+    return mix(.45, (voice(.30, ((0, 300 + 22 * i), (.07, 385 + 15 * i), (.30, 235)), ['a', 'e' if i == 1 else 'a'], 130 + i, .10, .34, 1.22), .02, .8), (flesh(133 + i), 0, .45))
 
 
-@effect('held-faellt')
+@effect('wilma-faellt')
 def _(i):
-    return mix(1.8, (voice(1., ((0, 180), (.2, 190), (1., 82)), ['a', 'a', 'o'], 136, .3, .35), 0, .8), (drum(60, .4, 1.4, .2, 1, .1), 1., .8), (metal(700, .7, 137, .15), 1.03, .4), (metal(930, .5, 138, .1), 1.2, .25))
+    return mix(1.8, (voice(.95, ((0, 330), (.16, 400), (.95, 190)), ['a', 'a', 'o'], 136, .12, .38, 1.22), 0, .8), (drum(60, .4, 1.4, .2, 1, .1), 1., .7), (metal(700, .7, 137, .15), 1.03, .4), (metal(930, .5, 138, .1), 1.2, .25))
 
 
 @effect('rundumschlag')
@@ -287,8 +288,8 @@ def _(i):
 
 @effect('kriegsruf')
 def _(i):
-    shout = [(voice(1.25, ((0, 150 * d), (.18, 215 * d), (.9, 225 * d), (1.25, 150 * d)), ['a', 'a', 'o'], 150 + k, .3, .3, s, ((0, 0), (.06, 1), (.9, .95), (1.25, 0))), .012 * k, .5)
-             for k, (d, s) in enumerate(((1, 1), (.5, .95), (1.01, 1.06), (.75, .98)))]
+    shout = [(voice(1.25, ((0, 300 * d), (.16, 420 * d), (.85, 450 * d), (1.25, 310 * d)), ['a', 'a', 'o'], 150 + k, .12, .28, s, ((0, 0), (.05, 1), (.9, .95), (1.25, 0))), .012 * k, g)
+             for k, (d, s, g) in enumerate(((1, 1.22, .62), (1.006, 1.19, .42), (.5, 1.05, .22)))]  # Wilma, darunter ein leiser Widerhall wie von alten Hallen
     return mono(reverb(mix(1.5, *shout, (drum(55, .9, 1.6, .2, 3), 0, .7)), .4, size=1.6, dark=3500))
 
 

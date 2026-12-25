@@ -139,14 +139,29 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.polygon({{.36f, .24f}, {.52f, .08f}, {.90f, .42f}, {.74f, .58f}}, iron, .02f).stroke({.52f, .17f}, {.80f, .42f}, .035f, {.84f, .90f, .97f});
     });
     add("sword", [](auto& p) { sword(p, .20f, .82f, .86f, .12f); });
-    add("hero", [](auto& p) { // Kopf mit Goldreif, Bart und blauem Kragen
-        p.polygon({{.10f, .99f}, {.20f, .78f}, {.80f, .78f}, {.90f, .99f}}, red, .02f).polygon({{.28f, .99f}, {.34f, .78f}, {.66f, .78f}, {.72f, .99f}}, blue, .02f);
-        p.ellipse({.5f, .44f}, {.33f, .36f}, {.62f, .40f, .20f}).ellipse({.5f, .50f}, {.25f, .29f}, skin);
-        p.polygon({{.25f, .58f}, {.38f, .64f}, {.62f, .64f}, {.75f, .58f}, {.68f, .80f}, {.5f, .88f}, {.32f, .80f}}, {.62f, .40f, .20f}, .01f);
-        p.dot({.5f, .70f}, {.075f, .028f}, {.75f, .30f, .24f});
-        p.dot({.40f, .50f}, {.045f, .055f}, cream).dot({.60f, .50f}, {.045f, .055f}, cream).dot({.41f, .51f}, {.024f, .034f}, dark).dot({.59f, .51f}, {.024f, .034f}, dark);
-        p.stroke({.33f, .42f}, {.45f, .44f}, .03f, {.40f, .24f, .12f}).stroke({.67f, .42f}, {.55f, .44f}, .03f, {.40f, .24f, .12f});
-        p.polygon({{.19f, .34f}, {.18f, .16f}, {.32f, .24f}, {.5f, .08f}, {.68f, .24f}, {.82f, .16f}, {.81f, .34f}}, gold, .01f).dot({.5f, .25f}, {.04f, .045f}, red);
+    add("hero", [](auto& p) { // Wilma: Flügelreif, rotes Haar mit Zopf, Pelzkragen
+        const Vec3 hair{.96f, .53f, .20f}, shade{.74f, .34f, .11f}, fur{.84f, .80f, .74f}, fair{.99f, .82f, .69f}, iris{.16f, .56f, .38f};
+        p.polygon({{.08f, .99f}, {.20f, .80f}, {.80f, .80f}, {.92f, .99f}}, red, .02f);
+        for (const float s : {-1.f, 1.f}) // Flügel am Reif
+            for (int i = 0; i < 4; ++i) {
+                const float k = float(i);
+                p.capsule({.5f + s * .31f, .34f}, {.5f + s * (.37f + .035f * k), .06f + .055f * k}, .045f, .018f, i % 2 ? cream : steel);
+            }
+        p.ellipse({.5f, .45f}, {.32f, .34f}, shade).capsule({.24f, .44f}, {.23f, .80f}, .075f, .04f, hair).capsule({.76f, .44f}, {.76f, .66f}, .075f, .06f, hair);
+        p.polygon({{.43f, .92f}, {.44f, .72f}, {.56f, .72f}, {.57f, .92f}}, fair * .86f, .02f);
+        for (int i = 0; i < 6; ++i) p.ellipse({.21f + .116f * float(i), .90f + .02f * std::fabs(float(i) - 2.5f)}, {.075f, .06f}, fur);
+        for (int i = 0; i < 4; ++i) p.ellipse({.76f + (i % 2 ? .012f : -.012f), .70f + .075f * float(i)}, {.055f, .048f}, i % 2 ? shade : hair); // Zopf
+        p.ellipse({.5f, .52f}, {.225f, .27f}, fair);
+        p.polygon({{.27f, .50f}, {.28f, .30f}, {.40f, .20f}, {.62f, .20f}, {.73f, .32f}, {.74f, .50f}, {.67f, .38f}, {.58f, .33f}, {.44f, .42f}, {.34f, .38f}}, hair, .01f);
+        for (const float s : {-1.f, 1.f}) {
+            const float x = .5f + s * .100f;
+            p.dot({x, .53f}, {.056f, .050f}, cream).dot({x, .535f}, {.034f, .043f}, iris).dot({x, .54f}, {.016f, .022f}, dark).dot({x + .013f, .518f}, {.011f, .012f}, {1.f, 1.f, 1.f});
+            p.stroke({x - s * .052f, .505f}, {x, .480f}, .020f, dark).stroke({x, .480f}, {x + s * .068f, .500f}, .020f, dark);
+            p.stroke({x - s * .045f, .440f}, {x + s * .055f, .432f}, .018f, shade).dot({.5f + s * .135f, .625f}, {.040f, .026f}, {.98f, .64f, .55f});
+        }
+        p.stroke({.655f, .585f}, {.630f, .640f}, .016f, blue).stroke({.690f, .580f}, {.665f, .635f}, .016f, blue); // die beiden Striche auf der Wange
+        p.stroke({.505f, .60f}, {.488f, .625f}, .012f, fair * .76f).stroke({.445f, .695f}, {.5f, .713f}, .022f, {.80f, .26f, .26f}).stroke({.5f, .713f}, {.555f, .695f}, .022f, {.80f, .26f, .26f});
+        p.polygon({{.20f, .33f}, {.5f, .385f}, {.80f, .33f}, {.80f, .28f}, {.5f, .325f}, {.20f, .28f}}, gold, .006f).ellipse({.5f, .345f}, {.045f, .055f}, gold).dot({.5f, .345f}, {.024f, .032f}, {.25f, .66f, .98f});
     });
     add("fallen", [](auto& p) { // Grabstein
         p.polygon({{.24f, .86f}, {.24f, .38f}, {.32f, .20f}, {.5f, .12f}, {.68f, .20f}, {.76f, .38f}, {.76f, .86f}}, stone, .02f);

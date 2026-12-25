@@ -20,7 +20,7 @@ def pictures():
              "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5}
     for name, high in looks.items():
         add(f"handbuch/{name}", figure(name, high, middle=.3 if name == "crawler" else .5), crop=.8, size=(400, 500))
-    add("handbuch/held", figure("hero-idle", 2.3), crop=.8, size=(400, 500))
+    add("wilma", figure("hero-idle", 2.15, 20), figure("hero-idle", 2.15, 200), model("hero-idle", .95, 12, away=36, middle=1.74), crop=.62, size=(1240, 660))
     # ---- Handbuch: Türme, je Stufe 1 bis 3 ----
     for i, name in enumerate(("armbrust", "katapult", "frost", "magie")):
         build = "key:b," * i + twice("tower-slot-1") + "," + twice("tower-slot-2", times=3) + "," + twice("tower-slot-3", times=4) + ",beam-2,"

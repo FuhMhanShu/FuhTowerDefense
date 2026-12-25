@@ -33,7 +33,7 @@ Alle Figuren sind erfunden.
 
 | Figur | Zeit | Rolle |
 | --- | --- | --- |
-| **Wilma** | 2026 | Die Heldin, 19, frech, geschickt und stur. Baut Armbrust, Katapult und Palisade für Zuschauer nach, ihre Krone ist aus dem Kostümverleih. 1354 halten sie alle für einen Ritter, nur Marga merkt sofort, was los ist |
+| **Wilma** | 2026 | Die Heldin, 19, frech, geschickt und stur. Baut Armbrust, Katapult und Palisade für Zuschauer nach, ihr Walkürenkostüm mit Flügelreif ist aus dem Verleih ([Aussehen](held.md#aussehen)). 1354 halten sie alle für einen Ritter, nur Marga merkt sofort, was los ist |
 | **Jana** | 2026 | Nachbarin und Erdbebenforscherin. Sieht den Schwarm auf ihren Geräten, führt im Tutorial durch die Schritte, im Finale durch die Stadt |
 | **Marga** | 1354 | Glockengießerin in Adorf, trocken und furchtlos. Glaubt Wilma als Erste, weil ihre Technik funktioniert |
 | **Vogt Heinrich** | 1354 | Herr der Osterburg. Tapfer, eitel, will die Glocke nur für sich. Alle in seiner Familie heißen Heinrich, das führt zu Verwechslungen |
@@ -145,7 +145,7 @@ So klingt es, Adorf, erster Morgen:
 
 > **Marga:** Ihr seid kein Ritter.\
 > **Wilma:** Woran sieht man das?\
-> **Marga:** Ihr habt Euch bei der Magd bedankt. Und Eure Krone ist aus Blech.\
+> **Marga:** Ihr habt Euch bei der Magd bedankt. Und Eure Flügel sind aus Blech.\
 > **Wilma:** Und dass ich ein Mädchen bin, stört dich nicht?\
 > **Marga:** Ich gieße Glocken. Fragt mich mal, wen das stört.
 
@@ -178,6 +178,6 @@ Darum **Bronzezeit statt Antike**: Sie ist hier belegt, passt zum Erz und zu den
 
 ## Umsetzung
 
-1. Aus dem Helden wird Wilma: Figur, Porträt, Stimme und Texte im Spiel und im Handbuch.
+1. ✅ Aus dem Helden wird [Wilma](held.md): Figur, Porträt, Stimme und Texte im Spiel und im Handbuch.
 2. Prolog und Adorf bekommen Sprechblasen und eine Bildtafel (GE-08).
 3. Danach die Orte aus Akt I, beginnend mit der Drachenhöhle ([Roadmap](../roadmap.md)).

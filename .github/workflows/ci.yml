@@ -87,7 +87,7 @@ jobs:
           grep -q "Native HUD: Türme: 1" hud.log
           grep -q "Native HUD: Zu wenig Punkte. Schaden 0/3" hud.log
           run --pick tower-slot-1,go:-40/7,wait:5,hud:halt | tee hudbuild.log
-          grep -q "Native HUD: Held 40/40: wartet" hudbuild.log
+          grep -q "Native HUD: Wilma 40/40: wartet" hudbuild.log
           grep -q "HUD button halt: not there" hudbuild.log
           run --pick hud:mode-hero,hud:chests,until:Kisten_voll:_0:6000 | tee hudhero.log
           grep -q "Native HUD: Kisten voll: 0" hudhero.log
@@ -96,7 +96,7 @@ jobs:
           sed 's/"levels": \[20, 60, 120, 190/"levels": [1, 2, 3, 4/' balance.json > strong/balance.json
           timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:learn-2,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
           test "$(grep -c "HUD button .*: pressed" growth.log)" = 4
-          grep -Eq "Native HUD: Held .*, Stufe [4-9]" growth.log
+          grep -Eq "Native HUD: Wilma .*, Stufe [4-9]" growth.log
           run --pick key:h,hud:whirl,hud:learn-0 | tee novice.log
           grep -q "HUD button whirl: disabled" novice.log # erst ab Stufe 2
           # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
@@ -160,7 +160,7 @@ jobs:
           timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
           if grep -q "Never shown" fallen.log; then exit 1; fi
           timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
-          grep -Eq "Native HUD: Held 2/2: wartet" risen.log
+          grep -Eq "Native HUD: Wilma 2/2: wartet" risen.log
           # Alle Abschnitte zu: Der Held kommt durch sein eigenes Tor hinaus zur Kiste und zurück.
           run --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5,chest-3,until:wartet_auf_Befehle:3600 | tee owngate.log
           grep -q "Native HUD: Kisten voll: 0" owngate.log

@@ -258,7 +258,7 @@ def flame(image, a, b):
 
 
 def equipment(scenes):
-    """Ausrüstung und Skillbaum des Helden."""
+    """Ausrüstung und Skillbaum von Wilma."""
     hero = scenes.shoot("studio", "adorf", [], "wait:1500," + tele(*spot(HELD), 2.25, 15, 14))
     im = Image.new("RGB", (W, H), (30, 25, 30))
     noise = np.random.default_rng(1).normal(0, 5, (H // 4, W // 4, 1)).astype(np.float32)
@@ -268,7 +268,7 @@ def equipment(scenes):
     def panel(x0, y0, x1, y1, title):
         d.rounded_rectangle([x0, y0, x1, y1], 16, fill=(20, 16, 20, 235), outline=(150, 112, 62), width=4)
         text(d, ((x0 + x1) / 2, y0 + 30), title, 26, (255, 205, 110), face=SERIF)
-    panel(40, 130, 590, 860, "Held, Stufe 12")
+    panel(40, 130, 590, 860, "Wilma, Stufe 12")
     portrait = hero.crop((W // 2 - 289, 0, W // 2 + 289, 900)).resize((300, 467), Image.LANCZOS)
     im.paste(portrait, (165, 185))
     d.rectangle([163, 183, 467, 654], outline=(150, 112, 62), width=3)
@@ -292,8 +292,8 @@ def equipment(scenes):
         text(d, (815, 515 + 38 * i), line, 21, (130, 170, 255) if i else (255, 240, 210), stroke=0)
     text(d, (815, 742), "„Weida vergisst nicht.“", 20, (205, 170, 110), face=SERIF, stroke=0)
     text(d, (815, 815), "Drachenhöhle Syrau", 19, (150, 140, 130), stroke=0)
-    panel(1040, 130, 1560, 860, "Skillbaum des Helden")
-    trees = (("Kämpfer", (225, 90, 60), ("hieb", "sprung", "schild")), ("Kundschafter", (90, 190, 120), ("stiefel", "ruf", "helm")), ("Plünderer", (235, 190, 70), ("tasche", "ring", "trank")))
+    panel(1040, 130, 1560, 860, "Skillbaum von Wilma")
+    trees = (("Kampf", (225, 90, 60), ("hieb", "sprung", "schild")), ("Erkundung", (90, 190, 120), ("stiefel", "ruf", "helm")), ("Beute", (235, 190, 70), ("tasche", "ring", "trank")))
     for k, (name, colour, kinds) in enumerate(trees):
         x = 1130 + 170 * k
         text(d, (x, 205), name, 20, colour)
@@ -306,7 +306,7 @@ def equipment(scenes):
             slot(im, x - 48, y, 96, kind, colour if on else (85, 78, 76), colour if on else (95, 90, 90))
             text(d, (x, y + 112), "3/3" if i < 2 - k else "1/3" if on else "0/3", 17, (255, 240, 210) if on else (130, 122, 118))
     text(d, (1300, 828), "Freie Punkte: 2", 22, (255, 215, 90))
-    return banner(im, "AUSRÜSTUNG UND SKILLS", "Zufällige Beute mit Seltenheiten, eigener Skillbaum für den Helden")
+    return banner(im, "AUSRÜSTUNG UND SKILLS", "Zufällige Beute mit Seltenheiten, eigener Skillbaum für Wilma")
 
 
 PLACES = [  # Länge, Breite, Name, Zustand, Zusatz
@@ -432,7 +432,7 @@ def cycle(scenes):
         d.polygon([(x + 26 * tx, y + 26 * ty), (x - 18 * tx - 22 * ty, y - 18 * ty + 22 * tx), (x - 18 * tx + 22 * ty, y - 18 * ty - 22 * tx)], fill=(255, 225, 160))
     items = ((cx, cy - ry, vision("held-abenteuer").crop((420, 160, 1180, 700)), "1  Abenteuer am Tag", "Horden, Gräber, Dungeons"),
              (cx + rx - 40, cy, vision("held-ausruestung").crop((620, 170, 1010, 480)), "2  Beute und Ausbau", "Ausrüstung, Türme, Mauern"),
-             (cx, cy + ry, night, "3  Verteidigung in der Nacht", "Türme, Fallen und der Held"),
+             (cx, cy + ry, night, "3  Verteidigung in der Nacht", "Türme, Fallen und Wilma"),
              (cx - rx + 40, cy, vision("reisekarte").crop((560, 250, 1100, 640)), "4  Ort gehalten, weiter", "Neue Wege, härtere Horden"))
     for x, y, photo, title, sub in items:
         w, h = 372, 209
@@ -448,7 +448,7 @@ def cycle(scenes):
         text(d, (x, y0 + h + 20), title, 23, (255, 205, 110), stroke=0)
         text(d, (x, y0 + h + 46), sub, 17, stroke=0)
     text(d, (cx, cy - 8), "Jeder Ort macht", 30)
-    text(d, (cx, cy + 32), "den Helden stärker", 30)
+    text(d, (cx, cy + 32), "Wilma stärker", 30)
     return banner(im, "TOWER DEFENSE TRIFFT ACTION-ROLLENSPIEL", "Tag und Nacht treiben sich gegenseitig an")
 
 

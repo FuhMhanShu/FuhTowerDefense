@@ -193,7 +193,7 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const int full = 3 - int(loot.empty.size()), points = growth.points();
     std::string doing = heroDoing(hero, orders);
     if (!doing.empty() && doing[0] >= 'a' && doing[0] <= 'z') doing[0] = char(doing[0] - 'a' + 'A');
-    hud.info = fuhgame::hud::HudInfo{alive ? "hero" : "fallen", "Held, Stufe " + std::to_string(growth.level()), doing, std::clamp(hero.health / stats.health, 0.f, 1.f),
+    hud.info = fuhgame::hud::HudInfo{alive ? "hero" : "fallen", "Wilma, Stufe " + std::to_string(growth.level()), doing, std::clamp(hero.health / stats.health, 0.f, 1.f),
                                      std::to_string(int(std::ceil(std::max(0.f, hero.health)))) + "/" + std::to_string(int(stats.health)), growth.progress()};
     if (growth.view == Growth::SkillView) {
         hud.info->picture = "star";
@@ -274,7 +274,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     else heroHud(registry, hud);
     hud.accent = building ? fuhgl::math::Vec3{1.f, .68f, .22f} : fuhgl::math::Vec3{.42f, .70f, .98f};
     if (!dungeon) {
-        hud.modes = {{"mode-build", "hammer", "Bauen", "B"}, {"mode-hero", "sword", "Held", "H"}};
+        hud.modes = {{"mode-build", "hammer", "Bauen", "B"}, {"mode-hero", "sword", "Wilma", "H"}};
         hud.modes[0].chosen = building;
         hud.modes[1].chosen = !building;
     }

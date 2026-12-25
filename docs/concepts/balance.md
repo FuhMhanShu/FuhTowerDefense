@@ -16,9 +16,9 @@ Ein neuer Build ist nicht nötig.
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens |
 | `chest` | Inhalt einer Kiste |
-| `growth` | Held: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Wirkung der drei Zweige, `whirl` und `cry` |
+| `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Wirkung der drei Zweige, `whirl` und `cry` |
 | `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
-| `hero` | Leben, Schaden und Tempo des Helden, Erholung am Tag, `guard`: Umkreis in Metern, den er bewacht; `notice`: so nah weckt er Wächter |
+| `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter |
 | `lairs`, `crypt` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
 **Nicht hier:** Startvorräte und Leben stehen in `game.json`, Tempo und Größe der Gegner in `prefabs/enemies/`.

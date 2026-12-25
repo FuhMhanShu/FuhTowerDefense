@@ -117,7 +117,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 for (const auto& click : clicks) {
                     const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe" || click.id == "riss";
                     if (!chest && !lair && !door && (heroMode(registry) ? click.npc.empty() && !click.ground : true)) continue; // Boden und Gegner nur in der Betriebsart Held
-                    if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht er wieder an der Basis"; continue; }
+                    if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis"; continue; }
                     orders.message = door && !day ? click.id == "riss" ? "Dort kommen sie heraus!" : "Die Gruft bleibt nachts zu" : "";
                     if (!chest) {
                         orders.chests.clear();
@@ -152,7 +152,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     orders.message = "findet keinen Weg";
                     hero.failed = false;
                 }
-                if (hero.health <= 0.f) orders.message = "ist gefallen, am Morgen steht er wieder an der Basis";
+                if (hero.health <= 0.f) orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis";
                 *registry.get<runtime::Hero>(state) = std::move(hero);
                 *registry.get<HeroOrders>(state) = std::move(orders);
             }};
@@ -169,9 +169,9 @@ inline std::string heroText(const fuhgame::entity::Registry& registry) {
     HeroOrders orders;
     registry.each<HeroOrders>([&](fuhgame::entity::Entity, const HeroOrders& value) { orders = value; });
     const Growth growth = currentGrowth(registry);
-    std::string text = "Held";
+    std::string text = "Wilma";
     registry.each<fuhgame::runtime::Hero>([&](fuhgame::entity::Entity, const fuhgame::runtime::Hero& hero) {
-        text = "Held " + std::to_string(int(std::ceil(hero.health))) + "/" + std::to_string(int(currentStats(growth).health)) + ": " + heroDoing(hero, orders) +
+        text = "Wilma " + std::to_string(int(std::ceil(hero.health))) + "/" + std::to_string(int(currentStats(growth).health)) + ": " + heroDoing(hero, orders) +
                (growth.level() > 1 ? ", Stufe " + std::to_string(growth.level()) : "") + (growth.message.empty() ? "" : ". " + growth.message);
     });
     return text;

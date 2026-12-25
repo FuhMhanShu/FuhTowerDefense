@@ -36,7 +36,7 @@ build/fuh_tower_defense . --editor               # Editor
 Ruckelt es, spart das Spiel nach wenigen Sekunden von selbst Schatten, Lampen und Bildpunkte. Reicht das nicht: `--savings 3` beginnt gleich
 sparsam, `--quality standard` nimmt die einfache Grafik. Der erste Start nach jedem Bauen lädt länger, weil er die Modelle berechnet.
 
-Die wichtigsten Tasten: **B** und **H** wechseln zwischen Bauen und Held, **Linksklick** wählt, baut und schickt den Helden, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
+Die wichtigsten Tasten: **B** und **H** wechseln zwischen Bauen und Wilma, **Linksklick** wählt, baut und schickt Wilma, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
 die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
 ## Stand heute
@@ -48,7 +48,7 @@ Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 | --- | --- |
 | [Tutorial](docs/concepts/milmesgrund.md) mit Anleitung Schritt für Schritt | Dialoge und Bildtafeln der [Story](docs/concepts/story.md) |
 | Adorf und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
-| Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu Stufen, Können, Ausrüstung | Wilma als Figur (heute noch der alte Held), Drachen und Einzelstücke |
+| Wilma als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu Stufen, Können, Ausrüstung | Drachen und Einzelstücke |
 | Gruft unter Adorf als erster Dungeon, Speichern am Tag | Drachenhöhle Syrau, Reisekarte |
 | [Klänge und Musik](docs/concepts/audio.md): 64 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
