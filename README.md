@@ -3,11 +3,15 @@
 Ein Tower Defense, das an **echten Orten des Vogtlands** spielt. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
 mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
 
+**Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor. Dann geht in ihrer Straße in Plauen ein Riss auf, und sie landet im echten
+Jahr 1354. Wie es weitergeht: [Story](docs/concepts/story.md).
+
 ![Adorf am Vormittag](docs/images/adorf.jpg)
 
 | | |
 | --- | --- |
 | ![Die Horde an der Palisade](docs/images/angriff.jpg) | ![Der König vor der Mauer](docs/images/koenig.jpg) |
+| ![Die Straße Am Milmesgrund](docs/images/milmesgrund.jpg) | ![Der Riss am Morgen nach der ersten Nacht](docs/images/milmesgrund-riss.jpg) |
 | ![Der Rollstein ist unterwegs](docs/images/rollstein.jpg) | ![Osterburg am Tag und bei Nacht](docs/images/osterburg.jpg) |
 
 *Diese Bilder stammen aus dem Spiel.*
@@ -25,7 +29,7 @@ build/fuh_tower_defense . --level osterburg      # Osterburg in Weida
 build/fuh_tower_defense . --level elsterberg     # Burgruine Elsterberg
 
 build/fuh_tower_defense . --quality standard     # schwächere Hardware
-build/fuh_tower_defense . --benchmark 300        # Bildzeit messen
+build/fuh_tower_defense . --benchmark-stages all # Bildzeit in sechs Grafikstufen messen
 build/fuh_tower_defense . --editor               # Editor
 ```
 
@@ -37,12 +41,14 @@ die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
 ## Stand heute
 
-Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagne, Speichern und ein fertiges Installationspaket.
+Spielbar sind das Tutorial in Plauen, das nach Adorf führt, und zwei weitere Karten einzeln. Das Kampfsystem ist fertig, gespeichert wird am Tag.
+Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 
 | Im Spiel | Fehlt noch |
 | --- | --- |
+| [Tutorial](docs/concepts/milmesgrund.md) mit Anleitung Schritt für Schritt | Dialoge und Bildtafeln der [Story](docs/concepts/story.md) |
 | Adorf und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
-| Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu Stufen, Können, Ausrüstung | Drachen und Einzelstücke |
+| Held als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu Stufen, Können, Ausrüstung | Wilma als Figur (heute noch der alte Held), Drachen und Einzelstücke |
 | Gruft unter Adorf als erster Dungeon, Speichern am Tag | Drachenhöhle Syrau, Reisekarte |
 | [Klänge und Musik](docs/concepts/audio.md): 64 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
@@ -51,7 +57,7 @@ Drei Karten sind einzeln spielbar, das Kampfsystem ist fertig. Es fehlen Kampagn
 | Rollstein, Pulverfass, Balkenfalle | |
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
 | Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
-| [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffe, Inventar, Spielstand |
+| [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffen |
 
 **Das Ziel:** Tower Defense trifft Action-Rollenspiel, im ganzen Vogtland frei erkundbar, mit Dungeons und dem Finale in Plauen.
 
@@ -68,7 +74,8 @@ FuhTowerDefense/
 ├── project.json          # Projektmanifest
 ├── levels/               # milmesgrund (Tutorial), adorf, osterburg, elsterberg, gruft
 ├── prefabs/              # Gegner, Basis, Bauplätze, Burgteile
-├── assets/               # Karten und GLB-Figuren
+├── audio.json            # Zuordnung der Klänge und Musik
+├── assets/               # Karten, Klänge, Musik und GLB-Figuren
 ├── *.hpp, main.cpp       # Spielmodul: Regeln und Modelle
 ├── tools/                # Bauen, Karten, Handbuch-Tabellen, Bilder
 ├── tests/                # Tests für Daten, Modelle, Werte und Doku
@@ -84,6 +91,6 @@ Code, Level und eigene Modelle: [PolyForm Noncommercial 1.0.0](LICENSE), kostenl
 nichtkommerzielle Nutzung. Wer damit Geld verdienen will, braucht eine kostenpflichtige Lizenz: [Wer darf was?](LICENSING.md)
 Für die Engine gilt dasselbe. Geodaten haben eigene Lizenzen, siehe [Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
 Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
-mit EU-DEM/Copernicus.
+mit EU-DEM/Copernicus. Gelände und Häuser in Plauen: GeoSN, dl-de/by-2-0, Daten verändert.
 
 Powered by [FuhGameEngine](https://github.com/FuhMhanShu/FuhGameEngine) · [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu

@@ -19,19 +19,21 @@ Systemen, je Thema eine Datei:
 | Thema | Dateien |
 | --- | --- |
 | Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
-| Held | `held.hpp`, `heromodel.hpp` |
+| Heldin | `held.hpp`, `heromodel.hpp`, `gear.hpp`, `growth.hpp` |
 | Gräber und Höhlen | `lairs.hpp` |
 | Gruft, Levelwechsel, Spielstand | `crypt.hpp`, `state.hpp`, `kept.hpp` |
 | Tag, Wetter, Wellen | `daycycle.hpp`, `sky.hpp`, `waves.hpp`, `enemies.hpp` |
 | Türme und Skills | `slots.hpp`, `towers.hpp`, `skills.hpp`, `skillkinds.hpp` |
 | Mauern, Fallen, Kisten | `walls.hpp`, `sections.hpp`, `traps.hpp`, `trapkinds.hpp`, `loot.hpp` |
-| Figuren | `zombie.hpp`, `undead.hpp`, `horde.hpp` |
+| Figuren | `zombie.hpp`, `undead.hpp`, `horde.hpp`, `folk.hpp` |
 | Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp`, `siedlung.hpp`, `vorstadt.hpp` |
 | Einstieg | `tutorial.hpp` |
+| Anzeige | `hud.hpp`, `hudart.hpp`, `comicfont.hpp` |
+| Klänge | `audio.json`, `audio.hpp` |
 | Werkzeug für Modelle | `kit.hpp`, `lighten.hpp`, `materials.hpp`, Liste aller Modelle in `models.hpp` |
 
 **Wohin gehört Code?** Spielregeln, Level, Zahlen und Modelle ins Spiel, Wiederverwendbares in die
-[Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/entwickler.md). Speichern, Laden und Export gehen mit nativen Modulen noch nicht.
+[Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/entwickler.md). Der Export als fertiges Paket geht mit nativen Modulen noch nicht (GE-09).
 
 ## Szene ohne Maus nachstellen
 

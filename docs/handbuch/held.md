@@ -2,7 +2,7 @@
 
 ![Der Held](../images/handbuch/held.jpg)
 
-Das bist du. Du erkennst ihn am roten Umhang und am goldenen Kreis unter seinen Füßen.
+Das bist du. In der [Geschichte](../concepts/story.md) ist es Wilma aus Plauen; ihr eigenes Aussehen bekommt sie als Nächstes. Du erkennst die Figur am roten Umhang und am goldenen Kreis unter seinen Füßen.
 
 ## Befehle
 

@@ -25,6 +25,8 @@ kommen als GLB-Datei. Bilder aller Modelle zeigt das [Handbuch](../handbuch/READ
 | Laterne | 322 |
 | Tor | 2.356 |
 | Zombie in Lumpen, Mönch, Ritter | 2.656, 1.500, 2.234 |
+| Auto, Fichte, Laterne am Milmesgrund | 1.000, 958, 96 |
+| Hausgruppe am Milmesgrund | 26 bis 7.259, ein Modell je Feld |
 | Kriecher, Seuchenträger | 3.100, 2.544 |
 | König | 4.708 |
 

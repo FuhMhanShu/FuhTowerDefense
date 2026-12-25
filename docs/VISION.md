@@ -18,10 +18,10 @@
 | Baustein | Konzept | Stand |
 | --- | --- | --- |
 | Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
-| Held | [Held](concepts/held.md) | erster Schritt im Spiel |
-| Dungeons | [Dungeons](concepts/dungeons.md) | geplant |
+| Held | [Held](concepts/held.md) | im Spiel: Kampf, Stufen, Können, Ausrüstung |
+| Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |
 | Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
-| Epochen und Superwaffen | [Story](concepts/story.md) | geplant |
+| Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
 
 ## Das Kernversprechen
 
@@ -76,11 +76,11 @@ Der Held wählt seinen Weg selbst. Viele feste Orte lassen sich verteidigen und 
 
 | Ort | Besonderheit | Level-Idee |
 | --- | --- | --- |
-| **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | Tutorial-Level: Mittelalter |
+| **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | [Marktstadt](concepts/landschaft.md): Mittelalter, spielbar |
 | **Weida** | Osterburg, Stammsitz der Vögte | [Burg-Level](concepts/osterburg.md): Mittelalter, spielbar |
 | **Reichenbach** | Oberes Vogtland, Talsperre in der Nähe | Staudamm-Level |
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
-| **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | Finale: Brückenverteidigung |
+| **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | [Am Milmesgrund](concepts/milmesgrund.md): Tutorial, spielbar. Finale: Altstadt und Brücke |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
 | **Syrau** | Drachenhöhle mit Tropfsteinen und Seen | [Dungeon](concepts/dungeons.md#drachenhöhle-syrau) mit Drachen |
 
@@ -126,9 +126,9 @@ Türme mit drei Ausbauzweigen: [Türme & Skills](handbuch/tuerme.md).
 
 ### 6. Ressourcen & Loot
 
-Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern ([Handbuch](handbuch/README.md)).
+Im Spiel: Gold von besiegten Gegnern, Gold, Holz, Stein und Eisen aus Kisten, Skillpunkte von starken Gegnern, bewachte Gräber, eine Gruft, Ausrüstung mit zufälligen Werten ([Handbuch](handbuch/README.md)).
 
-Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, bewachte Kisten, Dungeons und Ausrüstung für den Helden.
+Geplant: Steinbrüche und Schmieden als Fundorte, Beute aus zerstörten Barrikaden, weitere Dungeons und Einzelstücke.
 
 ### 7. Physik & Umgebung als Waffe
 

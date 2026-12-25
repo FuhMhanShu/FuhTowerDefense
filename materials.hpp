@@ -32,7 +32,7 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.30f, .30f, .30f}, "plain"}, {{.40f, .40f, .40f}, "plain"}, {{.50f, .50f, .50f}, "plain"}, {{.20f, .21f, .24f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};
     if (is({"riss", "zeiger"})) return {{{.50f, 1.f, .20f}, "glow"}, {{1.f, .78f, .15f}, "glow"}, {{.34f, .10f, .48f}, "glow"}};
     if (is({"auto-", "wohnmobil", "pool", "trampolin", "tonnen", "briefkasten", "waescheleine", "strassenlaterne"})) // Lack und Kunststoff bleiben glatt
-        return {{{1.f, .78f, .15f}, "glow"}, {{.66f, .45f, .27f}, "planks"}, {{.62f, .52f, .10f}, "plain"}};
+        return {{{1.f, .78f, .15f}, "glow"}, {{.66f, .45f, .27f}, "planks"}, {{.62f, .52f, .10f}, "plain"}, {{.95f, .93f, .86f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};
     if (is({"hecke", "fichte", "laubbaum"}))
         return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.13f, .27f, .13f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}};
     if (is({"hedge", "apple-tree", "blossom-tree"}))

@@ -21,7 +21,7 @@ python3 tools/fetch_adorf_geo.py          # Gelände, Oberfläche, 3D-Gebäude, 
 python3 tools/fetch_adorf_geo.py --core   # nur um die Kartenmitte
 ```
 
-Die Rohdaten landen in `geo-raw/adorf/`. Für die GeoSN-Daten fehlt noch der Konverter (Roadmap 2.2).
+Die Rohdaten landen in `geo-raw/adorf/`. Für diese Karte gibt es noch keinen Konverter.
 Der Download von den echten Servern hat am 22.12.2026 funktioniert (rund 190 MB).
 
 Die OSM-Rohdaten lassen sich schon umrechnen:
@@ -30,3 +30,14 @@ Die OSM-Rohdaten lassen sich schon umrechnen:
 python3 FuhGlGraphics/tools/geo_prep/fetch_osm.py --heightmap assets/geo/adorf.json \
   --input geo-raw/adorf/osm/adorf_overpass.json --out assets/geo/adorf_osm
 ```
+
+## Eine Straße mit echten Häusern
+
+So ist das Tutorial entstanden, für andere Straßen in Sachsen ist es eine Vorlage:
+
+```sh
+python3 tools/fetch_street_geo.py "Am Milmesgrund" Plauen milmesgrund 350   # Umkreis 350 m, braucht rasterio und pyproj
+python3 tools/make_milmesgrund.py                                          # Karte, Häuser und Level
+```
+
+Der zweite Schritt ist auf diese Straße zugeschnitten. Wie die Häuser entstehen: [Am Milmesgrund](../concepts/milmesgrund.md#wie-es-gebaut-ist).

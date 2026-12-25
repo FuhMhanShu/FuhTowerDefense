@@ -54,6 +54,13 @@ def pictures():
                                      ("hund", "dog-walk", 1.1, 60)):
         add(f"handbuch/{name}", model(source, high, turn, middle=.45 if high < 8 else .33, away=60 if high < 8 else 110 if high < 30 else 180), crop=1.5, size=(480, 320))
 
+    # ---- Am Milmesgrund (Tutorial) ----
+    add("milmesgrund", scene("milmesgrund", "wait:3000", "look:20/40:46", "view:15/25/55"))
+    add("milmesgrund-nah", scene("milmesgrund", "wait:3000", "look:70/-30:26", "view:14/140/50"))
+    add("milmesgrund-riss", scene("milmesgrund", "key:h", "wait:60", "go:42/16", "wait:240", "chest-1", "until:Kiste:_+:3000", twice("tower-slot-1"), "wait:30", twice("wall-2"), "wait:30",
+                                  "key:n", "until:Tag_2:9000", "wait:900", "look:riss:30", "view:12/-20/50", hud=True, extra=("--size", "1280x720")))
+    add("handbuch/wohnmobil", model("wohnmobil", 6, 230, middle=.4), crop=1.5, size=(480, 320))
+
     # ---- Leben ----
     add("leben", scene("elsterberg", "wait:2500", "look:-28/-118:75", "view:22/200/45"))
     add("leben-dorf", scene("adorf", "wait:2500", "look:-4/-12:24", "view:32/20/45"))
@@ -72,7 +79,7 @@ def pictures():
     add("held-ausruestung", scene("adorf", "lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,key:n,until:Tag_2:9000,lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,lair-3,until:Höhle:_+:9000",
                                   "key:i,wait:5", hud=True, trained=True, extra=big))
     add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:2250,go:foe,wait:190,look:-42/3:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
-    add("startmenue", scene("adorf", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
+    add("startmenue", scene("milmesgrund", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
     add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),
         scene("adorf", *["key:v"] * 5, "wait:400"), columns=2, size=(1400, 800))
     add("editor-meshes", ("editor", ["--size", "1600", "900", "--click", "Meshes"]))

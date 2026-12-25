@@ -1,6 +1,6 @@
 # Roadmap – FuhTowerDefense
 
-Stand: 24.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
+Stand: 25.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
 [Engine-Anforderungen](engine-anforderungen.md) (IDs `GE-`, `GL-`, `CO-`).
 
 Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
@@ -87,10 +87,10 @@ Konzept: [Aufbau](concepts/aufbau.md).
 - [Skillbaum](handbuch/tuerme.md#skillbaum) ✅
 - [Balancing-Werte in `balance.json`](concepts/balance.md) ✅, automatischer Test spielt Nächte headless durch ✅
 
-**Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level. Erfüllt: Vier gewinnen auf allen drei Karten ([Taktik](handbuch/taktik.md)).
+**Abnahme:** Mindestens zwei deutlich verschiedene Taktiken gewinnen das Level. Erfüllt: Vier gewinnen auf Adorf, Osterburg und Elsterberg ([Taktik](handbuch/taktik.md)).
 
 Dazu gekommen (24.12.2026): zweites Level [Osterburg in Weida](concepts/osterburg.md), einzeln startbar, ebenso die [Burgruine Elsterberg](concepts/elsterberg.md). Der Platz in der
-Kampagne folgt mit der Story in M5 und M6.
+Handlung steht in der [Story](concepts/story.md): beide sind Kapitel von Akt I.
 
 ## M5 · Held, Looten, Dungeons, Superwaffe (in Arbeit)
 
@@ -136,7 +136,7 @@ Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, erste Dämonen 
 
 ## M10 · Release 1.0
 
-Balancing, Tutorial im Spiel, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
+Balancing, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
 (GE-10), [Lizenz-Checkliste](../CREDITS.md#vor-einer-veröffentlichung) abarbeiten, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
 
 ## Offenes Vogtland (langfristig)

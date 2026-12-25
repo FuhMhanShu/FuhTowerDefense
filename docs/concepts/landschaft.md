@@ -2,6 +2,7 @@
 
 ![Adorf am Vormittag](../images/adorf.jpg)
 
+- **Plauen:** Die Straße des Tutorials hat eigene Häuser aus Vermessungsdaten: [Am Milmesgrund](milmesgrund.md).
 - **Adorf:** Maßstab 1 : 1, 800 m um den Markt ([ADR-005](../adr/005-kartenmassstab.md)), Häuser und Straßen
   aus OpenStreetMap.
 - **Vegetation:** 6.000 Bäume, 7.000 Büsche, 44.000 Grasbüschel. Wo sie wachsen, bestimmen Landnutzung,

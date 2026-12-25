@@ -1,4 +1,6 @@
-# Geodaten Adorf
+# Geodaten
+
+## Adorf
 
 Das Spiel nutzt den Ausschnitt `adorf-markt` (800 × 800 m um den Markt, 1 Einheit = 1 m), erzeugt mit
 `python3 tools/crop_geo.py assets/geo/adorf 615 592 800 assets/geo/adorf-markt`. Quelle ist die große Karte:
@@ -20,11 +22,17 @@ Copernicus data and information funded by the European Union - EU-DEM layers), S
 
 Diese Daten stehen nicht unter der Lizenz des Spiels, siehe [CREDITS.md](../../CREDITS.md).
 
-# Osterburg (Weida)
+## Am Milmesgrund (Plauen)
+
+`milmesgrund.png` und `milmesgrund.json` (Höhen, 600 × 600 m, 1 Pixel = 1 m), `milmesgrund_features.json` (Straßen, Bach, Landnutzung) und
+`milmesgrund_haeuser.json` (Dachflächen, Wege), erzeugt mit `python3 tools/make_milmesgrund.py`, Stand 25.12.2026.
+Quellen: © OpenStreetMap contributors (ODbL); GeoSN, dl-de/by-2-0, Daten verändert. Siehe [Level](../../docs/concepts/milmesgrund.md).
+
+## Osterburg (Weida)
 
 `osterburg.png`, `osterburg.json` und `osterburg_features.json`: 600 × 600 m, 1 Pixel = 1 m, frei nachgebaut mit
 `python3 tools/make_osterburg.py`. Keine Kartendaten, siehe [Level Osterburg](../../docs/concepts/osterburg.md).
 
-# Elsterberg
+## Elsterberg
 
 `elsterberg.png`, `elsterberg.json` und `elsterberg_features.json`: wie bei der Osterburg, erzeugt mit `python3 tools/make_elsterberg.py`.
