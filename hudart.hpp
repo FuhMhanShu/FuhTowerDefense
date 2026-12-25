@@ -1,7 +1,7 @@
 // Bilder der Anzeige, im Code gezeichnet: kräftige Farben, dicke Tusche, Licht von links oben. Maße 0..1, (0,0) oben links.
 #pragma once
 
-#include <fuhgame/runtime/game_hud.hpp>
+#include <fuhgame/hud/game_hud.hpp>
 
 #include <cmath>
 #include <string>
@@ -10,7 +10,7 @@
 
 namespace towerdefense::hudart {
 
-using fuhgame::runtime::HudPainter;
+using fuhgame::hud::HudPainter;
 using fuhgl::math::Vec3;
 using P = fuhgl::math::Vec2;
 
@@ -80,8 +80,8 @@ inline void stake(HudPainter& p, float x, float top, float bottom, float w, Vec3
     p.polygon({{x - w, bottom}, {x - w, top + 1.4f * w}, {x, top}, {x + w, top + 1.4f * w}, {x + w, bottom}}, colour);
 }
 
-inline std::vector<fuhgame::runtime::HudPicture> pictures() {
-    std::vector<fuhgame::runtime::HudPicture> all;
+inline std::vector<fuhgame::hud::HudPicture> pictures() {
+    std::vector<fuhgame::hud::HudPicture> all;
     const auto add = [&](const char* name, const auto& paint) { HudPainter p; paint(p); all.push_back(p.picture(name)); };
 
     // Vorräte: Der Haufen wächst mit der Menge.

@@ -1,4 +1,4 @@
-// Gezeichnete Anzeige (runtime::GameHud) mit zwei Betriebsarten: Bauen (Türme, Mauern, Fallen, Skills) und Held.
+// Gezeichnete Anzeige (hud::GameHud) mit zwei Betriebsarten: Bauen (Türme, Mauern, Fallen, Skills) und Held.
 // Umschalten: Reiter unten links, Tasten B und H, oder von selbst durch einen Klick auf Bauplatz, Kiste, Grab. Die Bilder malt hudart.hpp.
 #pragma once
 
@@ -20,10 +20,10 @@
 
 namespace towerdefense {
 
-using fuhgame::runtime::GameHud;
-using fuhgame::runtime::HudButton;
-using fuhgame::runtime::HudCost;
-using fuhgame::runtime::HudStock;
+using fuhgame::hud::GameHud;
+using fuhgame::hud::HudButton;
+using fuhgame::hud::HudCost;
+using fuhgame::hud::HudStock;
 
 template <class T> T hudState(const fuhgame::entity::Registry& registry) {
     T state{};
@@ -61,7 +61,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const auto traps = hudState<Traps>(registry);
     const auto tree = hudState<SkillTree>(registry);
     const std::string onlyByDay = "Bauen geht nur am Tag";
-    fuhgame::runtime::HudInfo info{"hammer", "Baumeister", "Klicke auf einen Bauplatz, eine Mauer oder eine Falle.", -1.f, ""};
+    fuhgame::hud::HudInfo info{"hammer", "Baumeister", "Klicke auf einen Bauplatz, eine Mauer oder eine Falle.", -1.f, ""};
 
     const auto towerCards = [&](bool placeChosen) {
         for (int type = 0; type < int(towerTypes.size()); ++type) {
@@ -155,7 +155,7 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const std::string text = heroText(registry);
     std::string doing = text.substr(std::min(text.size(), text.find(": ") == std::string::npos ? 0 : text.find(": ") + 2));
     if (!doing.empty() && doing[0] >= 'a' && doing[0] <= 'z') doing[0] = char(doing[0] - 'a' + 'A');
-    hud.info = fuhgame::runtime::HudInfo{alive ? "hero" : "fallen", "Dein Held", doing, std::clamp(hero.health / heroHealth, 0.f, 1.f),
+    hud.info = fuhgame::hud::HudInfo{alive ? "hero" : "fallen", "Dein Held", doing, std::clamp(hero.health / heroHealth, 0.f, 1.f),
                                          std::to_string(int(std::ceil(std::max(0.f, hero.health)))) + "/" + std::to_string(int(heroHealth))};
     const int full = 3 - int(loot.empty.size());
     if (!dungeon) {
@@ -198,7 +198,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     const char* skies[weatherCount] = {"sun", "cloudy", "overcast", "rain", "storm"};
     const auto weather = currentWeather(clock);
     const int horde = waveSize(clock.day);
-    fuhgame::runtime::HudClock face;
+    fuhgame::hud::HudClock face;
     face.picture = clock.phase == Phase::Night && weather == WeatherKind::Sunny ? "moon" : skies[int(weather)];
     face.title = (clock.phase == Phase::Night ? "Nacht " : "Tag ") + std::to_string(clock.day);
     if (clock.phase == Phase::Day) {
