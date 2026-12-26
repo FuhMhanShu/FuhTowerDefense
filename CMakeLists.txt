@@ -9,7 +9,7 @@ target_compile_features(fuh_tower_defense PRIVATE cxx_std_17)
 target_link_libraries(fuh_tower_defense PRIVATE FuhGameEngine::fuhgame_hosts)
 
 # Prüfen die Spielwerte aus balance.json, Aufruf im Projektordner: cmake --build build --target towers_test sections_test
-foreach(test towers_test sections_test growth_test)
+foreach(test towers_test sections_test growth_test journey_test)
     add_executable(${test} EXCLUDE_FROM_ALL tests/${test}.cpp)
     target_compile_features(${test} PRIVATE cxx_std_17)
     target_link_libraries(${test} PRIVATE FuhGameEngine::fuhgame_hosts)

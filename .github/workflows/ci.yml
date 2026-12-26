@@ -38,7 +38,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test && build/models_test && build/towers_test && build/sections_test && build/growth_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -54,8 +54,7 @@ jobs:
           grep -Eq "[1-9][0-9]* plants in view as impostors" smoke.log
           grep -q "Native HUD: Tag 1 " smoke.log
           # Die Mechanik prüft ein Testspiel mit alten, kleinen Nächten (tests/klein); die Horden kommen am Ende mit den echten Werten.
-          mkdir klein && cp -r project.json game.json audio.json levels prefabs assets klein/ && cp tests/klein/balance.json klein/
-          sed -i '/"id": "lives"/{n;s/50/20/}' klein/game.json
+          mkdir klein && cp -r project.json game.json audio.json levels prefabs assets effects klein/ && cp tests/klein/balance.json klein/
           # Adorf ist der Prüfstand; ohne --level beginnt das Spiel mit dem Tutorial.
           run() { timeout 150 build/fuh_tower_defense klein --quality standard --level adorf "$@" 2>&1; }
           horde() { timeout 240 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
@@ -67,7 +66,7 @@ jobs:
           grep -q "Spawned 8, removed 8" night.log
           grep -Eq "^Cues:.* base.hit=[1-9].* time.dusk=1 time.morning=1" night.log # Klänge: docs/concepts/audio.md
           if grep -q "^No sound" night.log; then exit 1; fi
-          grep -q "Variable game.lives = 12" night.log
+          grep -Eq "Native HUD: Besiegt.* Leben 12," night.log
           grep -q "Native HUD: Tag 2 " night.log
           if grep -Eq "Cannot (spawn|remove)|Unknown variable" night.log; then exit 1; fi
           # Zwei Türme passen ins Gold, der dritte nicht; sie besiegen Zombies.
@@ -96,20 +95,46 @@ jobs:
           run --pick hud:mode-hero,hud:chests,until:Kisten_voll:_0:6000 | tee hudhero.log
           grep -q "Native HUD: Kisten voll: 0" hudhero.log
           # Können und Ausrüstung: Erfahrung für besiegte Wächter, Fund mit Werten, beides überlebt Speichern und Laden.
-          mkdir strong && cp -r klein/game.json project.json audio.json levels prefabs assets strong/
-          sed 's/"levels": \[20, 60, 120, 190/"levels": [1, 2, 3, 4/' klein/balance.json > strong/balance.json
-          timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:learn-2,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
-          test "$(grep -c "HUD button .*: pressed" growth.log)" = 4
+          mkdir strong && cp -r klein/game.json project.json audio.json levels prefabs assets effects strong/
+          sed 's/"levels": \[20, 50, 95, 150/"levels": [1, 2, 3, 4/' klein/balance.json > strong/balance.json
+          timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:aspect-2-1,hud:learn-2,key:k,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
+          test "$(grep -c "HUD button .*: pressed" growth.log)" = 5
           grep -Eq "Native HUD: Wilma .*, Stufe [4-9]" growth.log
-          run --pick key:h,hud:whirl,hud:learn-0 | tee novice.log
-          grep -q "HUD button whirl: disabled" novice.log # erst ab Stufe 2
+          run --pick key:h,hud:whirl | tee novice.log
+          grep -q "HUD button whirl: not there" novice.log # erst mit dem ersten Rang der Klinge
+          # Alle acht Fähigkeiten wirken; das Gewitter und die Blitze besiegen Untote, der Runenkreis heilt.
+          mkdir storm && cp -r klein/game.json project.json audio.json levels prefabs assets effects storm/
+          python3 -c "import json; b = json.load(open('klein/balance.json')); b['growth'].update(levels=list(range(1, 20)), chestXp=99); json.dump(b, open('storm/balance.json', 'w'))"
+          R=$(for b in 0 1 2 3; do printf "hud:aspect-$b-1,hud:learn-$b,hud:learn-$b,hud:learn-$b,"; done)
+          timeout 240 build/fuh_tower_defense storm --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,${R}key:k,key:h,key:n,wait:2100,go:foe,wait:330,key:q,key:j,key:x,key:f,key:g,key:p,key:u,key:o,until:Tag_2:9000 2>&1 | tee storm.log
+          test "$(grep -c "HUD button .*: pressed" storm.log)" = 16
+          grep -Eq "^Impact effects: [1-9][0-9]*, failed systems: 0" storm.log # Blitze als Partikel
+          grep -Eq "^Cues:.* hit.hero-bolt=[1-9].*hit.hero-circle=1 hit.hero-cry=1 hit.hero-gold=1 .*hit.hero-whirl=[1-9].*hit.hero-wind=1" storm.log
+          if grep -Eq "Never shown|Unknown model|^No sound" storm.log; then exit 1; fi
+          # Reise: Adorf halten, nach Elsterberg ziehen, dort bauen, zurück und wieder hin; beides steht noch.
+          mkdir reise && cp -r klein/balance.json project.json audio.json levels prefabs assets effects reise/
+          python3 -c "import json; g = json.load(open('klein/game.json')); [v.update(initial=3000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('reise/game.json', 'w'))"
+          T=$(for i in 1 2 3 4 5; do printf "tower-slot-$i,tower-slot-$i,tower-slot-$i,"; done)
+          timeout 400 build/fuh_tower_defense reise --quality standard --level adorf --pick ${T}key:n,until:Tag_2:9000,key:n,until:Tag_3:9000,key:n,until:Adorf_ist_gehalten:12000,wait:320,hud:place-1,hud:explore-0,until:Kammern_offen:_3:300,treppe,until:legt_zusammen:900,tower-slot-1,tower-slot-1,wait:10,key:m,hud:place-0,hud:travel,until:Türme:_5:200,key:m,hud:place-1,hud:travel,until:Türme:_1:200,key:m,wait:5 2>&1 | tee journey.log
+          if grep -Eq "Never shown|not there|disabled|Cannot (spawn|remove)|Unknown (variable|model)" journey.log; then exit 1; fi
+          test "$(grep -c "^Travel: " journey.log)" = 4 # der Hinweg führt durch einen Dungeon am Weg
+          grep -q "Travel: raubritterkeller at ankunft" journey.log
+          grep -q "Native HUD: Karte: Elsterberg, gehalten: 1" journey.log
+          # Ein Ort fällt: Die Karte öffnet sich von selbst, zurückerobern beginnt mit leeren Bauplätzen.
+          mkdir fall && cp -r klein/game.json project.json audio.json levels prefabs assets effects fall/
+          python3 -c "import json; b = json.load(open('klein/balance.json')); b['journey']['lives'] = 5; json.dump(b, open('fall/balance.json', 'w'))"
+          timeout 240 build/fuh_tower_defense fall --quality standard --level adorf --pick tower-slot-5,tower-slot-5,key:n,until:ist_gefallen:9000,key:m,hud:travel,until:legt_zusammen:200,wait:5 2>&1 | tee lost.log
+          if grep -Eq "Never shown|not there|disabled" lost.log; then exit 1; fi
+          grep -q "Travel: adorf at held" lost.log
+          grep -q "Native HUD: Türme: 0" lost.log
+          grep -Eq "Native HUD: Besiegt: 0, durchgebrochen: 0, Leben 5," lost.log
           # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
           start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
           Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")
           start --pick key:h,wait:30,go:$Z,wait:240,chest-1,until:Kiste:_+:3000,tower-slot-1,wait:5,tower-slot-1,wait:30,wall-2,wait:5,wall-2,wait:30,key:n,until:Tag_2:9000,look:riss:40,riss,wait:3600 | tee tutorial.log
           grep -q "^Level milmesgrund" tutorial.log
           grep -q "Travel: adorf" tutorial.log
-          grep -q "Variable game.lives = 50" tutorial.log
+          grep -Eq "Native HUD: Besiegt.* Leben 50," tutorial.log
           grep -q "Native HUD: Türme: 0" tutorial.log
           grep -q "Native HUD: Tag 1 " tutorial.log
           if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then exit 1; fi
@@ -164,14 +189,15 @@ jobs:
           python3 - <<'PY'
           import json
           a, b = (json.load(open(f"night{n}.json"))["game"] for n in (1, 2))
-          assert a["values"] == b["values"] and a["values"]["day"] == 2, (a["values"], b["values"])
-          assert all(a["modules"]["native.tower-defense"][k] == b["modules"]["native.tower-defense"][k] for k in ("towers", "walls", "waves", "loot"))
+          assert a["values"] == b["values"], (a["values"], b["values"])
+          assert a["modules"]["native.tower-defense"]["clock"]["day"] == 2
+          assert all(a["modules"]["native.tower-defense"][k] == b["modules"]["native.tower-defense"][k] for k in ("towers", "walls", "waves", "loot", "journey"))
           print("Gleiche Nacht:", a["values"])
           PY
           run --pick key:n,wait:300,save | grep -q "Not saved: Speichern geht nur am Tag"
           run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
-          sed 's/"hero": {"health": 40/"hero": {"health": 2/' klein/balance.json > weak.json && mkdir weak && cp -r klein/game.json project.json audio.json levels prefabs assets weak/ && mv weak.json weak/balance.json
+          sed 's/"hero": {"health": 40/"hero": {"health": 2/' klein/balance.json > weak.json && mkdir weak && cp -r klein/game.json project.json audio.json levels prefabs assets effects weak/ && mv weak.json weak/balance.json
           timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
           if grep -q "Never shown" fallen.log; then exit 1; fi
           timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
@@ -200,17 +226,17 @@ jobs:
           run --pick $F,wall-5,wall-5,key:n --ticks 7000 | tee through.log
           grep -q "Spawned 8, removed 8" through.log
           # Palisaden und zwei Türme halten Nacht 1; am Tag wird repariert (Projektkopie mit mehr Material).
-          mkdir rich && cp -r klein/balance.json project.json audio.json levels prefabs assets rich/
+          mkdir rich && cp -r klein/balance.json project.json audio.json levels prefabs assets effects rich/
           python3 -c "import json; g = json.load(open('klein/game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
           P=$(for i in 1 2 3 4 5; do printf "wall-$i,wall-$i,wall-$i,"; done)
           timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,${P}key:n,wait:7000,wall-1,wall-2,wall-2 2>&1 | tee repair.log
-          grep -q "Variable game.lives = 20" repair.log
+          grep -Eq "Native HUD: Besiegt.* Leben 20," repair.log
           grep -q "Native HUD: Abschnitt 2: Palisade, repariert" repair.log
           # Tor: zu hält es, mit T offen läuft die Horde hindurch und lässt die Mauern stehen.
           timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick ${P}wall-3,key:n,key:t --ticks 7000 2>&1 | tee gate.log
           grep -q "Native HUD: Abschnitt 3: Eisentor offen" gate.log
           grep -q "Spawned 8, removed 8" gate.log
-          grep -q "Variable game.lives = 12" gate.log
+          grep -Eq "Native HUD: Besiegt.* Leben 12," gate.log
           if grep -q "DURCHBRUCH" gate.log; then exit 1; fi
           # Gräben vor der ganzen Reihe lenken zum Tor; niemand läuft durch Wasser, Graben oder Mauer.
           G=$(for i in 1 2 4 5; do printf "ditch-$i,ditch-$i,"; done)
@@ -240,9 +266,9 @@ jobs:
           grep -q "chest.gould: unbekannt" broken.log
           # Ohne Türme verloren; zwei Türme ohne Ausbau fallen den Werfern und dem König zum Opfer.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
-          grep -q "outcome lost" lost.log
+          grep -q "ist gefallen" lost.log
           run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:12000 | tee thrown.log
-          grep -q "outcome lost" thrown.log
+          grep -q "ist gefallen" thrown.log
           grep -q "Native HUD: Türme: 0" thrown.log
           # Drei Taktiken gewinnen: ausgebaute Armbrüste, Katapult mit Frost, dasselbe hinter Zäunen mit den meisten Leben.
           C=chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600
@@ -252,13 +278,13 @@ jobs:
           T4=tower-slot-4,tower-slot-4
           F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
           run --pick $C,$T1,$K,key:n,until:Tag_2:9000,$C,$K,$T3,key:n,until:Tag_3:9000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
-          grep -q "outcome won" won.log
+          grep -q "ist gehalten" won.log
           run --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
-          grep -q "outcome won" tactic.log
+          grep -q "ist gehalten" tactic.log
           grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
           grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
           run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$F,$K,key:n,until:Tag_3:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
-          grep -q "outcome won" walls.log
+          grep -q "ist gehalten" walls.log
           # Am Tag ist das Mana voll.
           M=key:b,key:b,key:b
           run --pick $M,$K | tee mana.log
@@ -267,7 +293,7 @@ jobs:
           # Zweites Level Osterburg: ohne Türme brechen acht durch, der Rollstein trifft auf der Auffahrt.
           run --level osterburg --pick key:n --ticks 7000 | tee weida.log
           grep -q "Spawned 8, removed 8" weida.log
-          grep -q "Variable game.lives = 12" weida.log
+          grep -Eq "Native HUD: Besiegt.* Leben 12," weida.log
           run --level osterburg --pick chest-1,chest-2,until:wartet_auf_Befehle:3600,boulder-1,boulder-1,key:n,wait:1400,boulder-1,wait:420 | tee weidastone.log
           grep -Eq "Native HUD: Besiegt: [2-9]" weidastone.log
           grep -q "NPC steps into water or walls: 0" weida.log
@@ -293,10 +319,10 @@ jobs:
           N2=key:n,until:Tag_2:16000
           N3=key:n,until:Tag_3:16000
           horde --pick key:n,wait:16000 | tee horde0.log
-          grep -q "outcome lost" horde0.log
+          grep -q "ist gefallen" horde0.log
           grep -q "Native HUD: Nacht 1 " horde0.log
           horde --pick $T1,$K,$N2,$N3,key:n,wait:16000 | tee horde1.log
-          grep -q "outcome lost" horde1.log
+          grep -q "ist gefallen" horde1.log
           horde --pick $C,$T1,$K,$N2,$C,$K,$T3,$N3,$C,$T1,$T4,$K,key:n,wait:16000 | tee horde2.log
           horde --level osterburg --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,$N2,$C,$K,$N3,$C,$K,$T4,key:n,wait:16000 | tee horde3.log
           horde --level elsterberg --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,$N2,$C,$F,$K,$N3,$C,$F,$K,$T4,key:n,wait:16000 | tee horde4.log
@@ -305,10 +331,10 @@ jobs:
           horde --pick $C,$T1,tower-slot-2,$M,tower-slot-2,key:n,$H,until:Tag_2:14000,key:b,$C,$K,key:n,$H,wait:40000 | tee horde5.log
           grep -Eq "^Cues:.* death.siege=3" horde5.log
           grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde5.log
-          for n in 2 3 4 5; do grep -q "outcome won" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
+          for n in 2 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
           grep -Eq "Spawned (4[0-9][0-9]), removed \1," horde2.log # 380, zwanzig ruft der König, der Rest flog über die Mauer
           # Zombie-Katapult allein: bewirft den Turm von außerhalb seiner Reichweite und schleudert Zombies; Wilma schaltet es aus.
-          mkdir belagert && cp -r project.json audio.json levels prefabs assets belagert/ && cp rich/game.json belagert/
+          mkdir belagert && cp -r project.json audio.json levels prefabs assets effects belagert/ && cp rich/game.json belagert/
           python3 -c "import json; b = json.load(open('balance.json')); b['nights'][0] = [{'at': 0, 'siege': 1}]; json.dump(b, open('belagert/balance.json', 'w'))"
           siege() { timeout 150 build/fuh_tower_defense belagert --quality standard --level adorf --pick "$1" 2>&1; }
           siege $T1,key:n,wait:9000 | tee siege1.log
@@ -318,7 +344,7 @@ jobs:
           grep -q "Native HUD: Türme: 1" siege2.log
           if grep -E "Cannot (spawn|remove)|Unknown model" siege?.log; then exit 1; fi
           if grep -hE "Cannot (spawn|remove)" horde?.log; then exit 1; fi
-          mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets voll/ && cp rich/game.json voll/
+          mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets effects voll/ && cp rich/game.json voll/
           timeout 150 build/fuh_tower_defense voll --quality standard --level adorf --pick barrel-3,barrel-3,barrel-4,barrel-4,key:n,wait:2690,barrel-3,wait:90 2>&1 | tee blast.log
           grep -Eq "Native HUD: Besiegt: (8|9|[1-9][0-9])" blast.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"

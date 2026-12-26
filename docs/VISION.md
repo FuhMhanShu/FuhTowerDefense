@@ -18,7 +18,7 @@
 | Baustein | Konzept | Stand |
 | --- | --- | --- |
 | Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
-| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, Stufen, Können, Ausrüstung |
+| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, vier Aspekte, Ausrüstung |
 | Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |
 | Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
 | Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
@@ -64,7 +64,9 @@ Unter dem Land liegen Höhlen, Grüfte und Stollen, allen voran die Drachenhöhl
 
 ## Das ganze Vogtland
 
-Wilma wählt ihren Weg selbst. Viele feste Orte lassen sich verteidigen und werden zu Stützpunkten. Am Ende steht Plauen.
+Das Vogtland ist ein Sandkasten: Orte rufen um Hilfe, Wilma wählt ihren Weg selbst. Gehaltene Orte werden zu Stützpunkten und schicken Nachschub, gefallene
+lassen sich zurückerobern. Unterwegs liegen kleine Dungeons. Mit jedem Ort und jeder Stufe werden die Untoten zäher. Am Ende steht Plauen.
+Reise und Dungeons am Weg [sind im Spiel](handbuch/reise.md), das freie Umland folgt ([Konzept](concepts/offene-welt.md)).
 
 ![Reisekarte des Vogtlands mit Orten, Dungeon und Ziel Plauen](images/vision/konzept-reisekarte.jpg)
 

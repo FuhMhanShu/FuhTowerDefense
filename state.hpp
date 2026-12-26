@@ -2,6 +2,7 @@
 #pragma once
 
 #include "held.hpp"
+#include "journey.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
 #include "skills.hpp"
@@ -31,6 +32,7 @@ inline fuhgame::project::NativeState nativeState() {
                     return true;
                 }
                 registry.each<Kept>([&](entity::Entity, const Kept& from) { out = from.all; });
+                registry.each<Journey>([&](entity::Entity, const Journey& value) { out.obj["journey"] = writeKept(value); });
                 registry.each<Clock>([&](entity::Entity, const Clock& value) { out.obj["clock"] = writeKept(value); });
                 registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& value) { out.obj["hero"] = writeKept(value); });
                 registry.each<Growth>([&](entity::Entity, const Growth& value) { out.obj["growth"] = writeKept(value); });
@@ -43,7 +45,7 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<BuildSelection>([&](entity::Entity, const BuildSelection& value) { out.obj["towers"] = writeKept(value); });
                 return true;
             },
-            [](entity::Registry& registry, const Json& all) { registry.emplace<Kept>(registry.create(), Kept{all}); }};
+            [](entity::Registry& registry, const Json& all) { registry.emplace<Kept>(registry.create(), Kept{keepPlaces(all, currentLevel(registry))}); }};
 }
 
 } // namespace towerdefense

@@ -154,18 +154,31 @@
     {"guards": ["crawler", "crawler", "plague", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
     {"guards": ["knight", "crawler"], "boss": 2, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
   ],
+  "ways": [
+    {"guards": ["zombie", "zombie", "runner"], "boss": 1, "gold": 45, "wood": 8, "stone": 6, "iron": 3, "points": 0},
+    {"guards": ["zombie", "crawler", "crawler", "plague"], "boss": 1, "gold": 55, "wood": 8, "stone": 10, "iron": 4, "points": 0},
+    {"guards": ["knight", "zombie", "zombie"], "boss": 1.6, "gold": 100, "wood": 10, "stone": 15, "iron": 8, "points": 1}
+  ],
   "growth": {
-    "levels": [20, 60, 120, 190, 280, 390, 520, 680, 870],
+    "levels": [20, 50, 95, 150, 215, 290, 375, 475, 590, 720, 870, 1040, 1230, 1440, 1670, 1920, 2190, 2480, 2800],
     "xpPerGold": 0.5,
     "chestXp": 3,
     "findXp": 10,
-    "damage": [0.15, 0.3, 0.5],
-    "health": [8, 16, 28],
-    "speed": [0.08, 0.16, 0.25],
-    "rest": [0.3, 0.6, 1],
-    "loot": [0.15, 0.3, 0.5],
-    "whirl": {"level": 2, "damage": 1.3, "radius": 3.4, "push": 0, "wait": 9},
-    "cry": {"level": 4, "seconds": 8, "pace": 1.5, "armour": 0.35, "wait": 40}
+    "blade": {"damage": [0.1, 0.2, 0.32, 0.45, 0.6], "leech": 1.5},
+    "storm": {"spark": [0.25, 0.35, 0.45, 0.55, 0.7], "quicker": 0.2},
+    "guard": {"health": [8, 16, 26, 38, 52], "armour": [0.03, 0.06, 0.1, 0.14, 0.18], "rise": 0.5},
+    "scout": {"speed": [0.06, 0.12, 0.18, 0.24, 0.3], "rest": [0.3, 0.6, 1, 1.4, 1.8], "loot": [0.1, 0.2, 0.32, 0.45, 0.6]},
+    "betterPerRank": 0.12,
+    "abilities": {
+      "whirl": {"damage": 1.3, "radius": 3.4, "push": 0, "wait": 9},
+      "bladestorm": {"seconds": 4, "beat": 0.4, "damage": 0.8, "radius": 3.4, "push": 0.8, "wait": 32},
+      "bolt": {"targets": 4, "reach": 14, "damage": 2, "wait": 8},
+      "thunder": {"seconds": 6, "beat": 0.4, "targets": 2, "reach": 18, "damage": 1.4, "radius": 2.2, "wait": 45},
+      "cry": {"seconds": 8, "pace": 1.5, "armour": 0.35, "wait": 40},
+      "circle": {"share": 0.35, "wait": 35},
+      "dash": {"seconds": 4, "pace": 1.7, "armour": 0.4, "wait": 18},
+      "haul": {"seconds": 12, "share": 0.6, "wait": 50}
+    }
   },
   "gear": {
     "chance": [0.5, 0.75, 1],
@@ -175,5 +188,16 @@
     "armour": [0.05, 0.1, 0.17, 0.25],
     "speed": [0.05, 0.08, 0.12, 0.18],
     "loot": [0.1, 0.18, 0.28, 0.4]
+  },
+  "journey": {
+    "lives": 20,
+    "toughPerPlace": 0,
+    "toughPerLevel": 0,
+    "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0},
+    "supplies": {
+      "adorf": {"gold": 40, "wood": 0, "stone": 0, "iron": 0},
+      "elsterberg": {"gold": 0, "wood": 12, "stone": 0, "iron": 0},
+      "osterburg": {"gold": 0, "wood": 0, "stone": 10, "iron": 2}
+    }
   }
 }

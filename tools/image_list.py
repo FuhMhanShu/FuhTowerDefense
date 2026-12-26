@@ -9,6 +9,11 @@ def twice(*names, times=2):
     return ",".join(",".join([n] * times) for n in names)
 
 
+def learn(*aspects):
+    """Tafel öffnen und je Eintrag einen Rang dieses Aspekts lernen."""
+    return "key:k," + ",".join(f"hud:aspect-{a}-1,hud:learn-{a}" for a in aspects)
+
+
 def pictures():
     p = {}
 
@@ -75,8 +80,14 @@ def pictures():
         scene("adorf", "wait:900", "key:h", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")), columns=1, size=(1280, 1450))
     big = ("--size", "1280x720")
     first = "chest-1,until:Kiste:_+:3000"
-    add("held-koennen", scene("adorf", first, "key:k,hud:learn-0,wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, trained=True, extra=big))
-    add("held-rundumschlag", scene("adorf", first, "lair-1,until:Grab_1:_noch:4000,wait:110,look:lair-1:15,view:38/20/45,hud:whirl,wait:4", hud=True, trained=True, extra=(*big, "--ticks", "1")))
+    add("held-koennen", scene("adorf", first, learn(0, 0, 0, 1, 1, 1, 1, 2, 3), "hud:aspect-1-3,wait:3", hud=True, trained=True, extra=big))
+    add("held-rundumschlag", scene("adorf", first, learn(0), "key:k", "lair-1,until:Grab_1:_noch:4000,wait:110,look:lair-1:15,view:38/20/45,hud:whirl,wait:4", hud=True, trained=True, extra=(*big, "--ticks", "1")))
+    add("held-gewitter", scene("adorf", first, learn(0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3), "key:k,key:h,go:-61/2,key:n,wait:1500,go:foe,wait:200,key:x,key:j,wait:16",
+                               hud=True, trained=True, extra=(*big, "--ticks", "1")))
+    calm = twice("tower-slot-1", "tower-slot-2", times=3) + "," + ",".join(f"key:n,until:{end}:9000" for end in ("Tag_2", "Tag_3", "Adorf_ist_gehalten")) + ",wait:320"
+    add("reisekarte", scene("adorf", calm, hud=True, calm=True, extra=big))
+    add("dungeons-am-weg", *[scene(name, "wait:10", look, "view:62/20/45", "wait:2", hud=False) for name, look in
+                             (("raubritterkeller", "look:-4/-1:30"), ("versunkene-kapelle", "look:-1/-5:24"), ("alter-stollen", "look:-4/0:30"))], crop=1.0, size=(1400, 480))
     add("held-ausruestung", scene("adorf", "lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,key:n,until:Tag_2:9000,lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,lair-3,until:Höhle:_+:9000",
                                   "key:i,wait:5", hud=True, trained=True, extra=big))
     add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:1980,go:foe,wait:60,look:-35/4:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
@@ -107,13 +118,13 @@ def pictures():
     add("magie", scene("adorf", "key:b,key:b,key:b", twice("tower-slot-2", times=4), stone, "key:n", "wait:3080", "look:-24/1:27", "view:32/258/45", everyone=True))
     add("koenig", scene("adorf", stone, "key:n", "wait:5600", "look:-30/3:22", "view:35/250/45", everyone=True))
     add("rollstein", scene("adorf", twice("boulder-1", "barrel-1", "barrel-2"), "key:n", "wait:1950", "boulder-1", "wait:55", "look:-65/-10:26", "view:34/5/45", full=True))
-    add("explosion", scene("adorf", twice("boulder-1", "barrel-1", "barrel-2"), "key:n", "wait:1950", "boulder-1", "wait:95", "look:-66/-16:26", "view:34/5/45", full=True))
+    add("explosion", *[scene("adorf", twice("barrel-1", "barrel-2"), "key:n", "wait:1950", "barrel-1", f"wait:{t}", "look:-66/-16:24", "view:34/5/45", full=True, extra=("--ticks", "1")) for t in (7, 24)], size=(1400, 480))
     add("balkenfalle", scene("adorf", twice("beam-1"), "key:n", "wait:2020", "beam-1", "wait:25", "look:-41/1:16", "view:40/60/45", full=True))
     add("gegner", *[thing(-196.1, 60 * row, 5.2, 10, tilt=14, away=60, middle=.4) for row in range(2)], columns=1, trim=.25)
     add("horde", scene("adorf", ",".join(twice(f"wall-{i}", times=3) for i in range(1, 6)), "key:n", "wait:5400", "look:-34/0:34", "view:34/50/45", full=True), size=(1280, 720))
     add("zombie-katapult", scene("elsterberg", twice("wall-1", "wall-2", "wall-4", "wall-5", times=3), twice("wall-3"), twice("tower-slot-1", times=4), "key:n", "wait:3174",
                                  "look:14.5/67.5:25", "view:17/64/48", siege=True, extra=("--ticks", "1")), size=(1280, 720))
-    add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:18", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
+    add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:26", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
     add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40"))
     add("graeber", scene("adorf", "wait:300", "key:h", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
         scene("osterburg", "wait:300", "key:h", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))

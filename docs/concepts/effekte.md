@@ -1,0 +1,28 @@
+# Effekte aus Partikeln
+
+> Status: **im Spiel**.
+
+![Ein Pulverfass explodiert](../images/explosion.jpg)
+
+Explosionen, Staub, Gift und Funken kommen aus dem Partikelsystem von FuhGlGraphics. Der Feuerball besteht aus etwa 30 kleinen Wolken: Jede wird als
+Kugel aus Rauschen durchleuchtet, glüht zuerst und kühlt zu Rauch ab.
+
+| Effekt | Wo | Teile |
+| --- | --- | --- |
+| `barrel-blast` | Pulverfass | Feuerball, Rauch, Glut, Lichtblitz |
+| `catapult-hit`, `stone-hit` | Katapult, Rollstein, Werfer | Staubwolke, Brocken |
+| `plague-hit` | Seuchenträger platzt | Giftwolke, Spritzer |
+| `magic-hit`, `frost-hit` | Türme Magie und Frost | Kern und Funken, Nebel und Splitter |
+| `hero-bolt`, `hero-wind`, `hero-gold` | Fähigkeiten von [Wilma](held.md) | Funken, Luft, Glanz, zusätzlich zum Modell |
+
+## Ändern
+
+- **Zahlen:** `tools/make_effects.py` anpassen und ausführen. Es schreibt `effects/*.vfx.json` und meldet sie in `project.json` an.
+- **Ansehen:** im Editor, Reiter Effekte. Was dort gefällt, in das Werkzeug zurücktragen, sonst überschreibt es der nächste Lauf.
+- **Neuer Effekt:** Er heißt wie der `impact` des Angriffs. Die Engine spielt ihn dann ohne Code
+  ([Effekte für Einschläge](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/effect-definition.md#effekte-für-einschläge)).
+
+## Schwache Geräte
+
+Der Schalter **Partikel** im [Grafikmenü](../handbuch/README.md#grafik-einstellen) stellt auf die einfachen Modelle um. Es laufen höchstens etwa zwölf
+Einschläge zugleich als Partikel, alle weiteren erscheinen als Modell. Auf dem Raspberry Pi 5 ist noch nicht gemessen.

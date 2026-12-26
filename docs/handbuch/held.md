@@ -26,37 +26,54 @@ Autos geht sie nicht, sie sucht den Weg darum herum. Dorfleute grüßen, wenn si
 | 60 | 4 | 0,7 s | 5,5 m/s | 2 Leben je s | 6 m Umkreis |
 <!-- /zahlen -->
 
-## Stufen und Können
+## Aspekte
 
 Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten und für geplünderte Gräber. Jede Stufe bringt einen Punkt.
-**K** öffnet ihr Können, ein Klick auf einen Zweig lernt. Auf Stufe 10 ist alles gelernt.
+**K** öffnet die Tafel mit ihren vier Aspekten. Ein Klick auf einen Rang erklärt ihn, der Knopf rechts lernt den nächsten.
+
+![Vier Aspekte mit je fünf Rängen](../images/held-koennen.jpg)
 
 <!-- zahlen:held-koennen -->
-| Zweig | Wirkung Stufe 1 / 2 / 3 |
-| --- | --- |
-| Kampf | +15 / 30 / 50 % Schaden, +8 / 16 / 28 Leben |
-| Erkundung | +8 / 16 / 25 % Tempo, +30 / 60 / 100 % Erholung |
-| Beute | +15 / 30 / 50 % Beute aus Kisten und Gräbern |
+| Aspekt | Dauerhaft, Rang 1 bis 5 | Fähigkeiten (Rang 1, Rang 3) | Meisterschaft (Rang 5) |
+| --- | --- | --- | --- |
+| **Klinge** | +10 / 20 / 32 / 45 / 60 % Schaden | Rundumschlag, Klingensturm | Blutdurst: Jeder Treffer heilt 1,5 Leben |
+| **Sturm** | Hiebe springen auf Nachbarn über: 25 / 35 / 45 / 55 / 70 % Schaden | Blitzschlag, Donnerwetter | Gewitterherz: 20 % kürzere Wartezeiten |
+| **Hüterin** | +8 / 16 / 26 / 38 / 52 Leben, +3 / 6 / 10 / 14 / 18 % Schutz | Kriegsruf, Runenkreis | Walküre: Einmal am Tag steht sie mit 50 % Leben wieder auf |
+| **Spürnase** | +6 / 12 / 18 / 24 / 30 % Tempo, +30 / 60 / 100 / 140 / 180 % Erholung, +10 / 20 / 32 / 45 / 60 % Beute | Windschritt, Goldrausch | Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung |
 <!-- /zahlen -->
+
+- **Spezialisieren oder mischen:** Bis Stufe 20 gibt es 19 Punkte für 20 Ränge. Lange reicht es nur für ein oder zwei Aspekte.
+- **Jeder Rang** macht auch die schon gelernten Fähigkeiten dieses Aspekts stärker.
 
 <!-- zahlen:held-stufen -->
-| Stufe | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Erfahrung | 20 | 60 | 120 | 190 | 280 | 390 | 520 | 680 | 870 |
+| Stufe | Erfahrung insgesamt |
+| --- | --- |
+| 2 bis 6 | 20 / 50 / 95 / 150 / 215 |
+| 7 bis 11 | 290 / 375 / 475 / 590 / 720 |
+| 12 bis 16 | 870 / 1040 / 1230 / 1440 / 1670 |
+| 17 bis 20 | 1920 / 2190 / 2480 / 2800 |
 <!-- /zahlen -->
-
-![Drei Zweige: Kampf, Erkundung, Beute](../images/held-koennen.jpg)
 
 ## Fähigkeiten
 
 <!-- zahlen:held-faehigkeiten -->
-| Fähigkeit | Taste | Ab Stufe | Wirkung | Wartezeit |
+| Fähigkeit | Taste | Aspekt, Rang | Wirkung | Wartezeit |
 | --- | --- | --- | --- | --- |
-| Rundumschlag | F | 2 | 1,3-facher Schaden an allen im Umkreis von 4 m | 9 s |
-| Kriegsruf | G | 4 | 8 s lang schlägt sie 1,5-mal so schnell und nimmt 35 % weniger Schaden | 40 s |
+| Rundumschlag | F | Klinge 1 | 1,3-facher Schaden an allen im Umkreis von 4 m, sie fliegen weg | 9 s |
+| Klingensturm | X | Klinge 3 | 4 s lang alle 0,4 s 0,8-facher Schaden ringsum, auch im Laufen | 32 s |
+| Blitzschlag | Q | Sturm 1 | 2-facher Schaden an den 4 nächsten Untoten, bis 14 m weit | 8 s |
+| Donnerwetter | J | Sturm 3 | 6 s lang schlagen Blitze bis 18 m weit ein, je 1,4-facher Schaden im Umkreis von 2,2 m | 45 s |
+| Kriegsruf | G | Hüterin 1 | 8 s lang schlägt sie 1,5-mal so schnell und nimmt 35 % weniger Schaden | 40 s |
+| Runenkreis | P | Hüterin 3 | heilt Wilma um 35 % und flickt Türme und Mauern in der Nähe ebenso | 35 s |
+| Windschritt | U | Spürnase 1 | 4 s lang 1,7-mal so schnell, 40 % weniger Schaden | 18 s |
+| Goldrausch | O | Spürnase 3 | 12 s lang bringen besiegte Untote 60 % mehr Gold | 50 s |
 <!-- /zahlen -->
 
+Der Schaden ist ein Vielfaches ihres Hiebs. Waffen und die Klinge machen also auch Blitze stärker.
+
 ![Rundumschlag am Grab](../images/held-rundumschlag.jpg)
+
+![Donnerwetter in der Horde](../images/held-gewitter.jpg)
 
 ## Ausrüstung
 
@@ -84,7 +101,7 @@ Gräber, Höhle und Gruft bergen Waffen, Rüstungen und Taschen. Je weiter drau�
 - **Wache:** Steht sie still, greift sie Gegner in ihrer Nähe von selbst an und geht dann zurück auf ihren Platz.
 - **Unterwegs** kämpft sie nicht. Schick sie nicht mitten durch die Horde.
 - **Schaden** nimmt sie von jedem Gegner dicht neben sich, so stark, wie der auf Mauern schlägt. Tanks und der König fällen sie schnell.
-- **Fällt sie,** steht sie am nächsten Morgen wieder am Start. Leben der Basis kostet das nicht.
+- **Fällt sie,** steht sie am nächsten Morgen wieder am Start, in einem gehaltenen Ort schon nach wenigen Sekunden. Leben der Basis kostet das nicht.
 - **Tore:** Durch das eigene Tor kommt sie auch, wenn es zu ist. Über Mauern und Gräben kommt sie nicht.
 - **Nachts** plündert sie nicht. Bis sie alle drei Kisten geleert hat, vergeht etwa ein Drittel des Tages.
 - **Höhle:** Nur ausgeruht hingehen. Im direkten Kampf bleiben ihr dort nur etwa 45 von 60 Leben. Wer zurückweicht und sich erholt, ist sicherer.

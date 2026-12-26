@@ -4,6 +4,7 @@
 
 #include "enemies.hpp"
 #include "held.hpp"
+#include "journey.hpp"
 #include "gear.hpp"
 #include "lairs.hpp"
 #include "sky.hpp"
@@ -76,7 +77,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -246,7 +247,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(hero, "hero", "guard", heroGuard, 0, 50);
     in.number(hero, "hero", "notice", heroNotice, 3, 40);
 
-    const auto places = [&](const char* name, std::array<LairKind, lairCount>& kinds) {
+    const auto finds = [&](const char* name, std::array<LairKind, lairCount>& kinds) {
         const auto& list = in.list(root, "", name, kinds.size());
         for (std::size_t i = 0; in.ok() && i < kinds.size(); ++i) {
             const std::string here = std::string(name) + "[" + std::to_string(i) + "]";
@@ -267,40 +268,81 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             }
         }
     };
-    places("lairs", lairKinds);
-    places("crypt", cryptKinds);
+    finds("lairs", lairKinds);
+    finds("crypt", cryptKinds);
+    finds("ways", wayKinds);
 
-    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "damage", "health", "speed", "rest", "loot", "whirl", "cry"});
+    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "blade", "storm", "guard", "scout", "betterPerRank", "abilities"});
     in.numbers(growth, "growth", "levels", levelXp.data(), levelXp.size(), 1, 1e6);
     for (std::size_t i = 1; in.ok() && i < levelXp.size(); ++i)
         if (levelXp[i] <= levelXp[i - 1]) in.fail("growth.levels", "muss aufsteigen");
     in.number(growth, "growth", "xpPerGold", xpPerGold, 0, 100);
     in.number(growth, "growth", "chestXp", chestXp, 0, 1e4);
     in.number(growth, "growth", "findXp", findXp, 0, 1e4);
-    const auto steps = [&](const char* key, HeroSteps& to, double most) { to[0] = 0.f; in.numbers(growth, "growth", key, to.data() + 1, heroSkillLevels, 0, most); };
-    steps("damage", skillDamage, 10);
-    steps("health", skillHealth, 1e4);
-    steps("speed", skillSpeed, 2);
-    steps("rest", skillRest, 20);
-    steps("loot", skillLoot, 10);
-    const auto& whirl = in.object(growth, "growth", "whirl", {"level", "damage", "radius", "push", "wait"});
-    in.number(whirl, "growth.whirl", "level", whirlLevel, 1, heroTopLevel);
-    in.number(whirl, "growth.whirl", "damage", whirlDamage, 0, 100);
-    in.number(whirl, "growth.whirl", "radius", whirlRadius, .5, 20);
-    in.number(whirl, "growth.whirl", "push", whirlPush, 0, 20);
-    in.number(whirl, "growth.whirl", "wait", whirlWait, .5, 600);
-    const auto& cry = in.object(growth, "growth", "cry", {"level", "seconds", "pace", "armour", "wait"});
-    in.number(cry, "growth.cry", "level", cryLevel, 1, heroTopLevel);
-    in.number(cry, "growth.cry", "seconds", crySeconds, .5, 120);
-    in.number(cry, "growth.cry", "pace", cryPace, 1, 5);
-    in.number(cry, "growth.cry", "armour", cryArmour, 0, .9);
-    in.number(cry, "growth.cry", "wait", cryWait, 1, 600);
+    const auto aspect = [&](const char* name, std::set<std::string> keys) -> const fuhglgraphics::io::Json& { return in.object(growth, "growth", name, keys); };
+    const auto steps = [&](const fuhglgraphics::io::Json& json, const char* name, const char* key, HeroSteps& to, double most) {
+        to[0] = 0.f;
+        in.numbers(json, std::string("growth.") + name, key, to.data() + 1, heroSkillLevels, 0, most);
+    };
+    const auto& blade = aspect("blade", {"damage", "leech"});
+    steps(blade, "blade", "damage", skillDamage, 10);
+    in.number(blade, "growth.blade", "leech", leech, 0, 100);
+    const auto& storm = aspect("storm", {"spark", "quicker"});
+    steps(storm, "storm", "spark", skillSpark, 10);
+    in.number(storm, "growth.storm", "quicker", quicker, 0, .9);
+    const auto& guard = aspect("guard", {"health", "armour", "rise"});
+    steps(guard, "guard", "health", skillHealth, 1e4);
+    steps(guard, "guard", "armour", skillArmour, .9);
+    in.number(guard, "growth.guard", "rise", riseHealth, .05, 1);
+    const auto& scout = aspect("scout", {"speed", "rest", "loot"});
+    steps(scout, "scout", "speed", skillSpeed, 2);
+    steps(scout, "scout", "rest", skillRest, 20);
+    steps(scout, "scout", "loot", skillLoot, 10);
+    in.number(growth, "growth", "betterPerRank", betterPerRank, 0, 2);
+    // Jede Fähigkeit nennt genau die Werte, die sie braucht.
+    static const std::array<std::set<std::string>, heroAbilities> needs{{{"wait", "damage", "radius", "push"}, {"wait", "seconds", "beat", "damage", "radius", "push"}, {"wait", "damage", "reach", "targets"},
+        {"wait", "seconds", "beat", "damage", "radius", "reach", "targets"}, {"wait", "seconds", "pace", "armour"}, {"wait", "share"}, {"wait", "seconds", "pace", "armour"}, {"wait", "seconds", "share"}}};
+    std::set<std::string> names;
+    for (const auto& kind : abilityKinds) names.insert(kind.id);
+    const auto& abilities = in.object(growth, "growth", "abilities", names);
+    for (std::size_t i = 0; in.ok() && i < abilityKinds.size(); ++i) {
+        const std::string path = std::string("growth.abilities.") + abilityKinds[i].id;
+        const auto& json = in.object(abilities, "growth.abilities", abilityKinds[i].id, needs[i]);
+        auto& values = abilityValues[i] = {};
+        const auto read = [&](const char* key, auto& to, double min, double max) { if (needs[i].count(key)) in.number(json, path, key, to, min, max); };
+        read("wait", values.wait, .5, 600);
+        read("seconds", values.seconds, .5, 120);
+        read("beat", values.beat, .1, 10);
+        read("damage", values.damage, 0, 100);
+        read("radius", values.radius, .5, 20);
+        read("push", values.push, 0, 20);
+        read("reach", values.reach, 3, 40);
+        read("share", values.share, .01, 10);
+        read("pace", values.pace, 1, 5);
+        read("armour", values.armour, 0, .9);
+        read("targets", values.targets, 1, 30);
+    }
 
     const auto& gear = in.object(root, "", "gear", {"chance", "mostArmour", "damage", "health", "armour", "speed", "loot"});
     in.numbers(gear, "gear", "chance", findChance.data(), findChance.size(), 0, 1);
     in.number(gear, "gear", "mostArmour", mostArmour, 0, .95);
     constexpr const char* values[gearStats] = {"damage", "health", "armour", "speed", "loot"};
     for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", values[stat], gearValues[std::size_t(stat)].data(), rarities, 0, stat == HealthStat ? 1e4 : 10);
+
+    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "arrival", "supplies"});
+    in.number(journey, "journey", "lives", placeLives, 1, 999);
+    in.number(journey, "journey", "toughPerPlace", toughPerPlace, 0, 5);
+    in.number(journey, "journey", "toughPerLevel", toughPerLevel, 0, 2);
+    const auto goods = [&](const fuhglgraphics::io::Json& parent, const std::string& path, const std::string& key, int& gold, Materials& stock) {
+        const auto& json = in.object(parent, path, key, {"gold", "wood", "stone", "iron"});
+        in.number(json, path + "." + key, "gold", gold, 0, 99999);
+        materials(json, path + "." + key, stock);
+    };
+    goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
+    std::set<std::string> homes;
+    for (const auto& place : places) if (*place.level) homes.insert(place.level);
+    const auto& sent = in.object(journey, "journey", "supplies", homes);
+    for (const auto& name : homes) goods(sent, "journey.supplies", name, supplies[name].gold, supplies[name].stock);
 
     error = in.error;
     return in.ok();

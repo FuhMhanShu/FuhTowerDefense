@@ -5440,47 +5440,22 @@
         ]
       },
       {
-        "id": "game-over",
-        "when": {
-          "event": "variable",
-          "source": "game.lives"
-        },
-        "if": [
-          {
-            "variable": "game.lives",
-            "compare": "<=",
-            "value": 0
-          }
-        ],
-        "then": [
-          {
-            "do": "lose",
-            "text": "Der Palas ist gefallen! Die Zombies haben Elsterberg."
-          }
-        ]
-      },
-      {
         "id": "win",
         "when": {
           "event": "variable",
-          "source": "game.nights"
+          "source": "game.held"
         },
         "if": [
           {
-            "variable": "game.nights",
+            "variable": "game.held",
             "compare": ">=",
             "value": 3
-          },
-          {
-            "variable": "game.lives",
-            "compare": ">",
-            "value": 0
           }
         ],
         "then": [
           {
             "do": "win",
-            "text": "Drei Nächte überstanden. Elsterberg steht wieder auf!"
+            "text": "Alle Orte gehalten. Das Vogtland atmet auf!"
           }
         ]
       }

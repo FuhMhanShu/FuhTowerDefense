@@ -1,13 +1,11 @@
 # Offenes Vogtland
 
-> Status: **Vision**, noch nicht im Spiel. Heute führt das Tutorial nach Adorf, zwei weitere Karten sind einzeln startbar.
+> Status: **in Arbeit**. Stufe 1 ist im Spiel: [Reise](../handbuch/reise.md) mit Karte, Hilferufen, gehaltenen und gefallenen Orten und kleinen Dungeons am Weg.
 
 Das ganze Vogtland ist ein großer Sandkasten, den [Wilma](held.md) frei erkundet. An vielen festen Orten wird verteidigt, und
 am Ende der Reise steht **Plauen**.
 
-![Reisekarte des Vogtlands](../images/vision/konzept-reisekarte.jpg)
-
-*Konzeptgrafik. Die Lage der Orte ist ungefähr, die Reiseroute ein Beispiel.*
+![Reisekarte im Spiel](../images/reisekarte.jpg)
 
 ## So spielt es sich
 
@@ -32,23 +30,35 @@ am Ende der Reise steht **Plauen**.
 
 Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vorbereiten.
 
-## Umsetzung in Stufen (Vorschlag)
+## Der Kreislauf
 
-| Stufe | Inhalt |
-| --- | --- |
-| 1 | **Reisekarte:** Karte des Vogtlands mit Anlaufstellen, die nach und nach aufgehen. Wilma, Vorräte und Skills reisen mit |
-| 2 | **Umland:** Rund um jeden Ort liegt mehr Gelände zum Erkunden, mit Gräbern, Höhlen und Höfen |
-| 3 | **Zusammenhängende Welt:** Gelände wird beim Laufen nachgeladen, Orte und Dungeons liegen darin |
+1. **Hilferuf:** Ein Ort bittet um Hilfe. Mehrere rufen zugleich, der Spieler wählt.
+2. **Weg:** Unterwegs liegen kleine Dungeons, später freies Land.
+3. **Verteidigung:** Drei Nächte Tower Defense mit eigenem Zustand je Ort.
+4. **Folge:** Gehaltene Orte schicken Nachschub, gefallene lassen sich zurückerobern. Die Untoten werden mit jedem Ort und jeder Stufe von Wilma zäher.
 
-Den Spielstand für Stufe 1 gibt es. Jede Stufe ist für sich spielbar.
+## Umsetzung in Stufen
+
+| Stufe | Inhalt | Stand |
+| --- | --- | --- |
+| 1 | **Reisekarte:** Hilferufe, eigener Zustand je Ort, Nachschub, Dungeons am Weg | im Spiel |
+| 2 | **Umland:** Rund um jeden Ort liegt mehr Gelände zum Erkunden, zuerst um Adorf, mit Gräbern, Höhlen und Höfen | offen |
+| 3 | **Zusammenhängende Welt:** ein verkleinertes Vogtland von etwa 3 × 3 km zum Durchlaufen, Gelände wird nachgeladen. Die Orte darin bleiben 1 : 1 und laden mit kurzer Blende | offen |
+
+Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: Adorf allein hat gut drei Millionen Dreiecke.
 
 ## Technik
 
 | Vorhanden | Fehlt |
 | --- | --- |
+| `journey.hpp`: Orte, Dungeons am Weg, was mitreist und was wartet; geprüft in `tests/journey_test.cpp` | mehr Orte |
+| `journeymap.hpp`: Karte als Tafel der Engine (`GameHud::board`), Grund aus `tools/make_map.py` | |
+| `tools/make_ways.py`: kleine Dungeons aus Seeds | Dungeons mit eigenen Regeln oder Rätseln |
 | Geländestücke werden beim Laufen nachgeladen | Wegsuche über das Umland: Heute deckt sie höchstens 192 × 192 m ab |
 | Import echter Orte aus OpenStreetMap und Höhendaten | Geodaten für das ganze Gebiet, samt Quellenangaben |
-| Levelwechsel | vorhanden (GE-01); fehlt: getrennter Zustand je Ort |
+
+**Neuer Ort:** Level bauen, in `journey.hpp` unter `places` mit Lage, Hilferuf und Dank eintragen, `playablePlaces` und die Regel `win` in
+`tools/level_kit.py` anpassen, Nachschub in `balance.json` ergänzen.
 
 ## Offen
 

@@ -2,7 +2,7 @@
 #pragma once
 
 #include "enemies.hpp"
-#include "kept.hpp"
+#include "journey.hpp"
 #include "sky.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -96,7 +96,8 @@ inline fuhgame::project::NativeSystem daySystem() {
                     registry.emplace<runtime::Daylight>(state, sky);
                 }
                 Clock clock = *registry.get<Clock>(state);
-                clock.time += step.seconds;
+                const bool resting = heldHere(registry), reading = mapOpen(registry) || onTheWay(registry);
+                if (!(clock.phase == Phase::Day && (resting || reading))) clock.time += step.seconds; // über der Karte und in Sicherheit steht die Zeit
 
                 // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore, B: Turmart, K und L: Skillbaum.
                 std::vector<entity::Entity> done;
@@ -111,7 +112,8 @@ inline fuhgame::project::NativeSystem daySystem() {
                     if (is("key.h", "hud.mode-hero")) clock.build = false;
                     clock.skillOrders += command.name == "key.k" && clock.build && !currentLevel(registry).dungeon; // beim Helden: sein Können, growth.hpp
                     if (command.name == "key.k" && (!clock.build || currentLevel(registry).dungeon)) clock.pressed.push_back("hero-skills");
-                    for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.g", "cry"}})
+                    for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.x", "bladestorm"}, {"key.q", "bolt"}, {"key.j", "thunder"}, {"key.g", "cry"}, {"key.p", "circle"},
+                                                     {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}})
                         if (command.name == key) clock.pressed.push_back(button);
                     if (command.name == "key.i") clock.build = false;
                     if (command.name.rfind("hud.", 0) == 0) clock.pressed.push_back(command.name.substr(4));
@@ -133,6 +135,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     if (clock.phase == Phase::Day) clock.time = std::min(clock.time, daySeconds * .35);
                     startNow = startNow && clock.day == 1; // eine Nacht genügt
                 }
+                startNow = startNow && !resting && !reading;
                 if (clock.phase == Phase::Day && (startNow || clock.time >= daySeconds))
                     clock.phase = Phase::Dusk, clock.time = 0.0;
                 else if (clock.phase == Phase::Dusk && clock.time >= duskSeconds)
@@ -159,9 +162,10 @@ inline std::string clockText(const fuhgame::entity::Registry& registry) {
     const std::string when = std::to_string(clock.day) + " (" + std::to_string(int(clock.hour) % 24) + " Uhr, " +
                              (clock.phase == Phase::Night && currentWeather(clock) == WeatherKind::Sunny
                                   ? "klar" : weatherLook(currentWeather(clock)).name) + ")";
+    if (const int way = wayOf(currentLevel(registry).id); way >= 0) return std::string(ways[std::size_t(way)].name) + ", die Zeit steht";
     if (currentLevel(registry).dungeon)
         return "Gruft, Tag " + when + ", Dämmerung in " + std::to_string(int(std::max(0.0, daySeconds - clock.time))) + " s";
-    if (clock.phase == Phase::Day) return "Tag " + when + " N: Nacht V: Wetter";
+    if (clock.phase == Phase::Day) return "Tag " + when + " N: Nacht V: Wetter M: Karte";
     return (clock.phase == Phase::Dusk ? "Dämmerung, Tag " : "Nacht ") + when;
 }
 

@@ -43,14 +43,6 @@
       "label": "Eisen"
     },
     {
-      "id": "lives",
-      "initial": 50,
-      "min": 0,
-      "max": 99,
-      "hud": true,
-      "label": "Leben"
-    },
-    {
       "id": "skillpoints",
       "initial": 0,
       "min": 0,
@@ -59,28 +51,20 @@
       "label": "Skillpunkte"
     },
     {
-      "id": "wave",
-      "initial": 0,
-      "min": 0,
-      "max": 3,
-      "hud": true,
-      "label": "Welle"
-    },
-    {
-      "id": "day",
-      "initial": 1,
-      "min": 0,
-      "max": 3,
-      "hud": true,
-      "label": "Tag"
-    },
-    {
-      "id": "nights",
+      "id": "held",
       "initial": 0,
       "min": 0,
       "max": 3,
       "hud": false,
-      "label": "Überstandene Nächte"
+      "label": "Gehaltene Orte"
+    },
+    {
+      "id": "fallen",
+      "initial": 0,
+      "min": 0,
+      "max": 1,
+      "hud": false,
+      "label": "Straße verloren (Tutorial)"
     }
   ],
   "timers": [],

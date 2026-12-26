@@ -8,7 +8,10 @@
     "levels/adorf.json",
     "levels/osterburg.json",
     "levels/elsterberg.json",
-    "levels/gruft.json"
+    "levels/gruft.json",
+    "levels/raubritterkeller.json",
+    "levels/versunkene-kapelle.json",
+    "levels/alter-stollen.json"
   ],
   "game": "game.json",
   "audio": "audio.json",
@@ -151,6 +154,42 @@
     {
       "id": "milmesgrund-features",
       "path": "assets/geo/milmesgrund_features.json"
+    },
+    {
+      "id": "barrel-blast",
+      "path": "effects/barrel-blast.vfx.json"
+    },
+    {
+      "id": "catapult-hit",
+      "path": "effects/catapult-hit.vfx.json"
+    },
+    {
+      "id": "stone-hit",
+      "path": "effects/stone-hit.vfx.json"
+    },
+    {
+      "id": "plague-hit",
+      "path": "effects/plague-hit.vfx.json"
+    },
+    {
+      "id": "magic-hit",
+      "path": "effects/magic-hit.vfx.json"
+    },
+    {
+      "id": "frost-hit",
+      "path": "effects/frost-hit.vfx.json"
+    },
+    {
+      "id": "hero-bolt",
+      "path": "effects/hero-bolt.vfx.json"
+    },
+    {
+      "id": "hero-gold",
+      "path": "effects/hero-gold.vfx.json"
+    },
+    {
+      "id": "hero-wind",
+      "path": "effects/hero-wind.vfx.json"
     }
   ],
   "meshes": [
