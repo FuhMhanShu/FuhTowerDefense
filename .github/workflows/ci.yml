@@ -254,7 +254,7 @@ jobs:
           X=boulder-1,boulder-1,boulder-2,boulder-2,barrel-1,barrel-1,barrel-2,barrel-2,barrel-3,barrel-3,barrel-4,barrel-4
           timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
           grep -q "Native HUD: Rollstein 1: ausgelöst, Fallen scharf: 3" traps.log
-          grep -q "Native HUD: Besiegt: 3" traps.log
+          grep -Eq "Native HUD: Besiegt: [3-8]" traps.log # das brennende Öl holt sich weitere
           # Balkenfalle: mehrmals in einer Nacht, erst nach dem Aufziehen; am nächsten Tag ist sie verbraucht.
           B=chest-1,chest-2,until:wartet_auf_Befehle:3600,beam-1,beam-1,key:n,wait:2300,beam-1,wait:60
           run --pick $B,beam-1 | tee beam.log
