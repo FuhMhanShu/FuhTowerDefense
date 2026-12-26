@@ -61,6 +61,7 @@ int main() {
     all.obj["journey"] = writeKept(journey);
     Json second = keepPlaces(all, at("elsterberg"));
     for (const char* name : placeParts) check(!second.contains(name), "nichts aus Adorf in Elsterberg");
+    check(!second.contains("free") && std::find(placeParts.begin(), placeParts.end(), std::string("free")) != placeParts.end(), "frei Gebautes bleibt am Ort");
     check(!second.contains("hero") && from(second, "growth") == "tutorial" && journeyOf(second).gift && journeyOf(second).held.count("adorf"), "Wilma ausgeruht, Können dabei, Geschenk zur Ankunft");
     second.obj["towers"] = part("elsterberg");
     journey = journeyOf(second);

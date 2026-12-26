@@ -167,7 +167,7 @@ inline bool mapOpen(const fuhgame::entity::Registry& registry) {
 inline int heldPlaces(const fuhgame::entity::Registry& registry) { return int(currentJourney(registry).held.size()); }
 
 /// Was im Ort bleibt; alles andere reist mit.
-constexpr std::array<const char*, 8> placeParts{"clock", "waves", "loot", "lairs", "crypt", "walls", "traps", "towers"};
+constexpr std::array<const char*, 9> placeParts{"clock", "waves", "loot", "lairs", "crypt", "walls", "traps", "towers", "free"};
 
 /// Vor dem ersten Schritt eines Levels: legt den verlassenen Ort ab und holt den neuen hervor. Ein Dungeon gehört zum Ort darüber.
 inline Json keepPlaces(Json all, const fuhgame::runtime::CurrentLevel& level) {

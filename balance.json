@@ -178,6 +178,7 @@
   },
   "tutorialNight": [{"at": 0, "zombie": 5}, {"at": 10, "zombie": 7}, {"at": 22, "zombie": 6, "runner": 2}],
   "walls": {
+    "ditchFill": 900,
     "acceptedDetour": 60,
     "fence": {"wood": 5, "stone": 0, "iron": 0, "health": 60},
     "palisade": {"wood": 12, "stone": 0, "iron": 0, "health": 240},
@@ -198,7 +199,7 @@
     "puddleRadius": 3.5,
     "inRain": 0.4
   },
-  "free": {"towers": 3, "traps": 6, "rise": 0.4},
+  "free": {"towers": 3, "traps": 6, "sections": 30, "rise": 0.4},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,
