@@ -279,9 +279,10 @@ jobs:
           F=wall-1,wall-1,wall-2,wall-2,wall-3,wall-3,wall-4,wall-4,wall-5,wall-5
           run --pick $C,$T1,$K,key:n,until:Tag_2:9000,$C,$K,$T3,key:n,until:Tag_3:9000,$C,$T1,$T4,$K,key:n,wait:12000 | tee won.log
           grep -q "ist gehalten" won.log
+          run --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4 | tee built.log
+          grep -q "Native HUD: Ausgebaut. Frost Stufe 2" built.log
           run --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$K,key:n,until:Tag_3:9000,$C,$K,$T4,key:n,wait:12000 | tee tactic.log
           grep -q "ist gehalten" tactic.log
-          grep -q "Native HUD: Ausgebaut. Frost Stufe 2" tactic.log
           grep -q "Spawned 42, removed 42" tactic.log # 36 und sechs, die der König ruft
           run --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,key:n,until:Tag_2:9000,$C,$F,$K,key:n,until:Tag_3:9000,$C,$F,$K,$T4,key:n,wait:13000 | tee walls.log
           grep -q "ist gehalten" walls.log
