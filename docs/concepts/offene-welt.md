@@ -24,6 +24,7 @@ am Ende der Reise steht **Plauen**.
 | Adorf | Marktstadt | spielbar |
 | Osterburg in Weida | Burg | spielbar |
 | Burgruine Elsterberg | Ruine | spielbar |
+| Markneukirchen | [Musikstadt](markneukirchen.md) | spielbar |
 | Syrau | Windmühle, Drachenhöhle als [Dungeon](dungeons.md#drachenhöhle-syrau) | Idee |
 | Reichenbach, Klingenthal | Talsperre, Bergpass | Idee |
 | Plauen | Altstadt und Elstertalbrücke, Finale | Idee |

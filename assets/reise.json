@@ -13,7 +13,7 @@
       "about": "Marktstadt",
       "lon": 12.26,
       "lat": 50.32,
-      "label": "right",
+      "label": "left",
       "picture": "home",
       "needs": 0,
       "call": "Die Toten steigen aus der Gruft unter dem Markt! Haltet unser Tor drei Nächte lang, dann öffnen wir euch unsere Speicher.",
@@ -54,7 +54,7 @@
       "lat": 50.54,
       "label": "left",
       "picture": "cave",
-      "needs": 3,
+      "needs": 4,
       "call": "Aus der Tiefe grollt es. Der Weg hinab ist noch verschüttet.",
       "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
       "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
@@ -67,17 +67,32 @@
       "lat": 50.495,
       "label": "right",
       "picture": "rift",
-      "needs": 3,
+      "needs": 4,
       "call": "Über der Stadt steht der Riss. Noch bist du nicht stark genug.",
       "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
       "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
+    },
+    {
+      "id": "markneukirchen",
+      "name": "Markneukirchen",
+      "about": "Musikwinkel",
+      "lon": 12.35,
+      "lat": 50.325,
+      "label": "right",
+      "picture": "violin",
+      "needs": 1,
+      "call": "Nachts fiedelt es vor dem Tor, und wer hinhört, dem zucken die Beine. Die Toten marschieren im Takt! Helft uns drei Nächte!",
+      "thanks": "Endlich Stille. Die Leute spielen die liegen gebliebenen Geigen selbst und schicken dir jeden Morgen, was die Zuhörer geben.",
+      "supply": {"gold": 25, "wood": 6, "stone": 0, "iron": 0},
+      "music": "totentanz"
     }
   ],
   "roads": [
     ["adorf", "plauen"],
     ["plauen", "syrau"],
     ["syrau", "elsterberg"],
-    ["elsterberg", "osterburg"]
+    ["elsterberg", "osterburg"],
+    ["adorf", "markneukirchen"]
   ],
   "ways": [
     {

@@ -6,9 +6,11 @@
 #include "heromodel.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
+#include "band.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
 #include "horde.hpp"
+#include "musikstadt.hpp"
 #include "osterburg.hpp"
 #include "props.hpp"
 #include "siedlung.hpp"
@@ -72,7 +74,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames13 = job([] { return props::chestFrames(); });
     struct Siege { siege::Frames walk, die, attack, fly; };
     auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
-    auto figures = job(undead::models), heroes = job(held::models), folk = job(folk::models);
+    auto figures = job(undead::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
     auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
     const auto castle = props::baseParts();
@@ -185,6 +187,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     models.push_back(Model{"siege-attack", std::move(siegeParts.attack), 0.f});
     models.push_back(Model{"siege-zombie", std::move(siegeParts.fly), 0.f});
     for (auto& model : figures.get()) models.push_back(std::move(model));
+    for (auto& model : musikstadt::models()) models.push_back(std::move(model));
+    for (auto& model : players.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));
     // Siedlung von heute (Level „Am Milmesgrund“), siehe siedlung.hpp und vorstadt.hpp

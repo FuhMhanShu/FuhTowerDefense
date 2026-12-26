@@ -111,6 +111,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
 | 5.4g ✅ | Wilma: vier [Aspekte](concepts/held.md) mit acht Fähigkeiten, Schwierigkeit wächst mit (26.12.2026) | GE-07 | Jeder Aspekt bringt sie messbar weiter |
 | 5.6 ✅ | [Reise](handbuch/reise.md) (vorgezogen, 26.12.2026): Karte, Hilferufe, eigener Zustand je Ort, Nachschub, Zurückerobern, drei Dungeons am Weg ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Drei Orte lassen sich nacheinander halten; Wilma, Vorräte und Skills reisen mit |
+| 5.6a ✅ | [Markneukirchen](concepts/markneukirchen.md) mit der Totenkapelle, vierter Ort der Reise und Kapitel 2d; neue Orte per Befehl ([Tutorial 5](tutorials/05-neuer-ort.md)) (26.12.2026) | – | Musikanten machen die Horde messbar gefährlicher |
 | 5.8 | Umland von Adorf zum Erkunden (Offenes Vogtland, Stufe 2) | AI-3 | Wilma läuft über die Ortsgrenze hinaus und zurück |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 

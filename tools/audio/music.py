@@ -200,4 +200,52 @@ def niederlage():
     return s.finish(3.6, 3000, .75)
 
 
-TRACKS = {'thema': thema, 'tag': tag, 'daemmerung': daemmerung, 'nacht': nacht, 'koenig': koenig, 'gruft': gruft, 'sieg': sieg, 'niederlage': niederlage}
+def fiddle(f, length, seed=0, sour=0.):
+    """Eine einzelne Geige: schneller Strich, Vibrato, auf Wunsch leicht verstimmt."""
+    t = seconds(length)
+    f = f * 2 ** (sour * np.sin(seed * 1.7) / 12)
+    swing = 1 + .006 * np.sin(2 * np.pi * 5.8 * t + seed) * np.clip((t - .12) / .15, 0, 1) - .035 * np.exp(-t / .025)
+    phase = 2 * np.pi * np.cumsum(f * swing) / RATE
+    x = sum(g * np.sin(k * phase + .4 * k) for k, g in enumerate((1, .75, .55, .5, .28, .3, .18, .12, .1, .06), 1) if k * f < 11000)
+    x += .10 * noise(length, seed, 1800, 7000) * (.35 + np.exp(-t / .03))  # Bogen auf der Saite
+    env = np.minimum(1, t / .022) * np.minimum(1, (length - t) / .05) * (.8 + .2 * np.sin(np.pi * t / length))
+    return x * np.clip(env, 0, 1) * .34
+
+
+def totentanz():
+    """Die Kapelle spielt auf: schräger Dreher in d-Moll, Tuba und Pauke halten den Takt, die Geige rennt davon."""
+    s = Song(152, 192)  # Dreivierteltakt, 64 Takte
+    a, b = ['dm', 'dm', 'gm', 'dm', 'bb', 'gm', 'a', 'dm'], ['f', 'c', 'gm', 'dm', 'bb', 'gm', 'a', 'a']
+    plan = a + a + b + a + b + a + a + a
+    tuba = lambda f, l, k: brass(f, min(l, .34), k, .7)
+    for bar, name in enumerate(plan):
+        root = chord(name)[0] - (12 if chord(name)[0] >= 50 else 0)
+        s.add(tuba(hertz(root if bar % 2 == 0 else root + 7 - (12 if root > 43 else 0)), 1, bar), bar * 3, .55, -.15, .25)
+        for at in (1, 2):
+            for n in chord(name)[1:4]: s.add(pluck(hertz(n + 12), .35, .5, .985, bar * 7 + at + n), bar * 3 + at, .13, .3, .3)
+        s.add(drum(58, .8, 1.6, .2, bar), bar * 3, .62, 0, .35)
+        for at in (1, 2): s.add(drum(180, .16, 1.15, .9, bar * 5 + at, .05), bar * 3 + at, .16 if at == 1 else .2, .2, .25)
+        if bar % 8 == 7:
+            for j in range(6): s.add(drum(180, .14, 1.15, .9, bar * 9 + j, .05), bar * 3 + j * .5, .12 + .025 * j, .2, .25)
+    one = ('d5:.5 e5:.5 f5:.5 e5:.5 d5:.5 a4:.5 d5:1 f5:1 a5:1 bb5:.5 a5:.5 g5:.5 f5:.5 e5:.5 g5:.5 f5:1 d5:2 '
+           'd5:.5 f5:.5 bb5:1 a5:1 g5:.5 bb5:.5 a5:.5 g5:.5 f5:.5 e5:.5 c#5:.5 e5:.5 a5:.5 g5:.5 e5:.5 c#5:.5 d5:2 r:1 ')
+    two = ('a5:1 c6:.5 a5:.5 f5:1 g5:1 e5:.5 g5:.5 c5:1 bb4:.5 d5:.5 g5:1 bb5:1 a5:1.5 f5:.5 d5:1 '
+           'bb5:.5 a5:.5 bb5:.5 d6:.5 bb5:1 g5:.5 f5:.5 g5:.5 bb5:.5 g5:1 e5:.5 c#5:.5 a4:.5 c#5:.5 e5:.5 g5:.5 a5:3 ')
+    play = lambda f, l, k: fiddle(f, l * .96, k, .12)
+    line(s, one, 24, play, .30, .15, .35, 0, 1)
+    line(s, two, 48, play, .30, .15, .35, 0, 2)
+    line(s, one, 72, play, .32, .15, .35, 0, 3)
+    line(s, two, 96, play, .30, .2, .35, 0, 4)
+    line(s, one, 120, play, .30, .2, .35, 0, 5)
+    line(s, one, 144, play, .32, .1, .35, 0, 6)
+    line(s, one, 96 + 24, lambda f, l, k: fiddle(f, l * .9, k + 50, .16), .16, -.45, .4, -5, 7)  # zweite Geige, schön daneben
+    line(s, one, 144, lambda f, l, k: fiddle(f, l * .9, k + 70, .16), .18, -.45, .4, -5, 8)
+    line(s, one, 168, lambda f, l, k: flute(f, l * .95, k), .20, .4, .4, 0, 9)
+    line(s, one, 168, play, .26, -.1, .35, -12, 10)
+    pad(s, plan[16:24], 1, 3, 48, .10, voices=True, vowel='o')
+    pad(s, plan[32:40], 1, 3, 96, .12, voices=True, vowel='a')
+    for at in (0, 48, 96, 144): s.add(bell(hertz(note('d4')), 5, at), at, .12, .5, .9)
+    return s.finish(2., 4600, .82)
+
+
+TRACKS = {'totentanz': totentanz, 'thema': thema, 'tag': tag, 'daemmerung': daemmerung, 'nacht': nacht, 'koenig': koenig, 'gruft': gruft, 'sieg': sieg, 'niederlage': niederlage}

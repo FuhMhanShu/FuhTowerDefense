@@ -18,6 +18,9 @@ MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "
 FALLEN = {"boulder": "Rollstein", "barrel": "Pulverfass", "beam": "Balkenfalle"}
 
 
+KAPELLE = {"fiddler": "Geiger", "drummer": "Trommler", "tubist": "Tubist", "maestro": "Kapellmeister"}
+
+
 def load(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
@@ -57,6 +60,20 @@ def tabellen():
         for i, n in GEGNER.items() for e in [b["enemies"][i]]])
     out["naechte"] = tabelle(["Nacht", "Pulks", *GEGNER.values(), "zusammen"], [
         [str(k + 1), str(len(nacht)), *[str(sum(p.get(i, 0) for p in nacht) or "–") for i in GEGNER], str(sum(p.get(i, 0) for p in nacht for i in GEGNER))] for k, nacht in enumerate(b["nights"])])
+    def wirkung(e):
+        if "aura" not in e: return f"bläst alle {zahl(e['throwInterval'])} s auf Türme und Mauern, {zahl(e['throwRange'])} m weit, {zahl(e['throwDamage'])} Schaden"
+        a, teile = e["aura"], []
+        if a["speed"] > 1: teile.append(f"{zahl(round(100 * (a['speed'] - 1)))} % schneller")
+        if a["strength"] > 1: teile.append(f"schlagen {zahl(a['strength'])}-mal so stark")
+        if a["armour"] > 0: teile.append(f"nehmen {zahl(round(100 * a['armour']))} % weniger Schaden")
+        return f"alle im Umkreis von {zahl(a['radius'])} m: " + ", ".join(teile)
+    out["kapelle"] = tabelle(["Musikant", "Tempo", "Leben", "Gold", "Durchbruch kostet", "Wirkung"], [
+        [n, f"{zahl(tempo(i))} m/s", zahl(e["health"]), zahl(e["gold"]), leben(e["lives"]), wirkung(e)] for i, n in KAPELLE.items() for e in [b["enemies"][i]]])
+    for ort, eigene in b["placeNights"].items():
+        alle = {**GEGNER, **KAPELLE}
+        da = {i: n for i, n in alle.items() if any(p.get(i) for nacht in eigene for p in nacht)}
+        out[f"naechte-{ort}"] = tabelle(["Nacht", "Pulks", *da.values(), "zusammen"], [
+            [str(k + 1), str(len(nacht)), *[str(sum(p.get(i, 0) for p in nacht) or "–") for i in da], str(sum(p.get(i, 0) for p in nacht for i in da))] for k, nacht in enumerate(eigene)])
     for i, n in TUERME.items():
         stufen, zeilen = b["towers"][i]["levels"], []
         for k, s in enumerate(stufen):

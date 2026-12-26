@@ -11,6 +11,7 @@
 | Zombie in Lumpen | `zombie.hpp` |
 | Bauer, Mönch, Magd, Wächter, Kriecher, Seuchenträger, Ritter | `undead.hpp` |
 | Werfer, König | `horde.hpp` |
+| Geiger, Trommler, Tubist, Kapellmeister | `band.hpp` |
 | Zombie-Katapult samt Zombie im Flug | `siege.hpp` |
 | Runner, Tank | `assets/models/*.glb`, eingetragen in `project.json` unter `meshes` |
 
@@ -21,6 +22,9 @@
 - **Zombie-Katapult:** `siege` in `balance.json`. `rounds` begrenzt die Würfe, jeder `cargoEvery`-te trägt einen Zombie. Die Engine meldet mit
   `runtime::Landed`, wo er aufkommt; `waves.hpp` lässt ihn dort aufstehen und mitzählen. `Waves::sieges` steuert Warnung und Klang.
 - **Seuchenträger:** `burstRadius` und `burstDamage` gehen als `SpawnRequest::burst` an die Engine.
+- **Totenkapelle:** `aura` in `balance.json` (Umkreis, Tempo, Schlagkraft, Schutz) geht als `SpawnRequest::aura` an die Engine. Mehrere Musikanten
+  verstärken sich nicht, je Wert zählt der beste. Der Tubist wirft Schall wie der Werfer Steine, auch auf Mauern. Die Noten über den Köpfen stecken in den Bildern des Laufs.
+- **Eigene Nächte:** `placeNights` nennt je Ort drei Nächte, sonst gilt `nights`.
 - **König:** Phasen in `kingPhase`, Helfer und Raserei in `balance.json`.
 - **Nachts lesbar:** Augen und Beulen haben das leuchtende Material `glow` (`materials.hpp`). Die Engine zeichnet Figuren mit weniger
   Tusche und einem hellen Rand.

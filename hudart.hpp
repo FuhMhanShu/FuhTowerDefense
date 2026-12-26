@@ -276,6 +276,12 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.polygon({{.06f, .86f}, {.14f, .46f}, {.34f, .20f}, {.60f, .16f}, {.84f, .40f}, {.94f, .86f}}, stone * .85f, .015f);
         p.polygon({{.28f, .86f}, {.30f, .58f}, {.5f, .40f}, {.70f, .58f}, {.72f, .86f}}, dark).dot({.43f, .62f}, {.045f, .03f}, fire).dot({.57f, .62f}, {.045f, .03f}, fire);
     });
+    add("violin", [](auto& p) {
+        const Vec3 varnish{.80f, .36f, .12f};
+        p.stroke({.62f, .38f}, {.90f, .10f}, .07f, dark).ellipse({.36f, .64f}, {.25f, .25f}, varnish).ellipse({.56f, .44f}, {.18f, .18f}, varnish).dot({.45f, .55f}, {.17f, .17f}, varnish);
+        p.stroke({.28f, .72f}, {.84f, .16f}, .022f, cream).stroke({.30f, .52f}, {.40f, .58f}, .03f, dark).stroke({.48f, .70f}, {.42f, .60f}, .03f, dark);
+        p.stroke({.14f, .30f}, {.78f, .88f}, .035f, bark).stroke({.17f, .27f}, {.81f, .85f}, .014f, cream);
+    });
     add("rift", [](auto& p) {
         p.polygon({{.52f, .04f}, {.62f, .30f}, {.56f, .44f}, {.70f, .62f}, {.48f, .96f}, {.42f, .68f}, {.30f, .52f}, {.46f, .34f}}, {.50f, 1.f, .20f}, .01f);
         p.stroke({.52f, .16f}, {.50f, .46f}, .06f, night).stroke({.50f, .46f}, {.55f, .62f}, .07f, night).stroke({.55f, .62f}, {.49f, .84f}, .05f, night);

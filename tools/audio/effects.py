@@ -598,3 +598,57 @@ def _(i):
 @effect('modus', 1, .5)
 def _(i):
     return mix(.5, (noise(.2, 205, 1200, 5000) * np.sin(np.pi * seconds(.2) / .2) ** 2, 0, .3), (pluck(hertz(62), .4, .5, .99, 6), .05, .7))
+
+
+# ---- Totenkapelle aus Markneukirchen (band.hpp): alles in d-Moll, damit es zur Musik der Nacht passt ----
+def tune(text, beat, play, tail=.6):
+    """Kurze Melodie als einzelner Klang."""
+    parts, at = [], 0.
+    for k, part in enumerate(text.split()):
+        name, length = part.split(':')
+        if name != 'r': parts.append((play(hertz(note(name)), float(length) * beat, k), at, 1.))
+        at += float(length) * beat
+    return mix(at + tail, *parts)
+
+
+@effect('geiger', 5, .85)
+def _(i):
+    from music import fiddle
+    text = ('d5:.5 e5:.5 f5:.5 e5:.5 d5:.5 a4:.5 d5:1.5', 'a5:.5 g5:.5 f5:.5 e5:.5 c#5:.5 e5:.5 d5:1.5', 'bb5:1 a5:.5 g5:.5 a5:2',
+            'd5:.25 e5:.25 f5:.25 g5:.25 a5:.5 f5:.5 a5:.5 d6:1.5', 'f5:.5 d5:.5 g#4:1 a4:2')[i]
+    return mono(reverb(tune(text, .36, lambda f, l, k: fiddle(f, l * .95, k + 9 * i, .22)), .22, size=1.4))
+
+
+@effect('trommler', 3, .9)
+def _(i):
+    skin = lambda k, g: (drum(150, .22, 1.2, .8, 300 + i * 40 + k, .07), g)
+    beats = ((0, 1.), (.36, .6), (.54, .6), (.72, 1.), (1.08, .7), (1.26, .5), (1.44, 1.))
+    if i == 1: beats = tuple((.055 * k, .35 + .035 * k) for k in range(18)) + ((1.02, 1.1),)
+    if i == 2: beats = ((0, 1.), (.18, .5), (.36, .8), (.45, .5), (.54, .8), (.72, 1.), (.90, .5), (1.08, 1.), (1.17, .6), (1.26, .6), (1.44, 1.1))
+    return mono(reverb(mix(2.1, *[(sound, at, g) for k, (at, g) in enumerate(beats) for sound, g in (skin(k, g),)]), .2, size=1.4))
+
+
+@effect('tubist', 3, .9)
+def _(i):
+    text = ('d2:1 a2:1 d2:1 f2:1.5', 'd2:.5 r:.5 d2:.5 r:.5 a1:.5 r:.5 d2:1.5', 'bb1:1 a1:1 g#1:1 a1:2')[i]
+    return mono(reverb(tune(text, .36, lambda f, l, k: brass(f, l * .9, k + i, 1.1)), .22, size=1.6, dark=2600))
+
+
+@effect('kapellmeister', 2, .95)
+def _(i):
+    from music import fiddle
+    chords = ((('d3', 'a3', 'd4', 'f4', 'd5'), 0, .30), (('d3', 'a3', 'd4', 'f4', 'd5'), .36, .16), (('a2', 'a3', 'c#4', 'e4', 'g4') if i == 0 else ('bb2', 'bb3', 'd4', 'g#4', 'd5'), .54, 1.2))
+    parts = [(brass(hertz(note(n)), length, k), at, .3) for names, at, length in chords for k, n in enumerate(names[:4])]
+    parts += [(fiddle(hertz(note(names[4])), length, k, .2), at, .3) for k, (names, at, length) in enumerate(chords)]
+    parts += [(drum(60, .9, 1.6, .3, 700 + k), at, .9) for k, (_, at, _l) in enumerate(chords)]
+    return mono(reverb(mix(2.4, *parts), .35, size=2.2))
+
+
+@effect('schall-stoss', 2, .9)
+def _(i):
+    return mix(1.1, (brass(hertz(note('d2')) * (1, .944)[i], .7, i, 1.8), 0, 1.), (whoosh(.8, 160, 900, 710 + i), .05, .5))
+
+
+@effect('schall-treffer', 2, .9)
+def _(i):
+    return mix(1.1, (boom(70, .7, 720 + i, 500, .16), 0, .8), (metal(330 + 40 * i, .8, 724 + i, .2), 0, .35), (rubble(.4, 10, 726 + i, .6), .04, .25))

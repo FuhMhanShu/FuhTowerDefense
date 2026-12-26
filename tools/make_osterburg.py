@@ -111,7 +111,6 @@ def make_level(low):
 
     write_level("osterburg", objects, 1163, {"trees": 3300},
                 ["Osterburg, Weida: Halte den Bergfried!"],
-                "Der Bergfried ist gefallen! Die Zombies haben die Osterburg.", "Drei Nächte überstanden. Die Osterburg hält stand!",
                 {"weather": "clear", "timeOfDay": 14, "wind": 0.35}, look=(40, -120))
 
 

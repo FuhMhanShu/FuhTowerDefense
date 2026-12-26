@@ -22,6 +22,11 @@ Copernicus data and information funded by the European Union - EU-DEM layers), S
 
 Diese Daten stehen nicht unter der Lizenz des Spiels, siehe [CREDITS.md](../../CREDITS.md).
 
+## Markneukirchen
+
+`markneukirchen.png`, `markneukirchen.json` und `markneukirchen_features.json`: 800 × 800 m um den Markt, Stand 26.12.2026, Quellen und Lizenzen wie bei Adorf. Geladen mit
+`fetch_terrarium.py` und `fetch_osm.py` aus FuhGlGraphics (`--bbox 12.310 50.299 12.350 50.323 --zoom 15`), ausgeschnitten mit `tools/crop_geo.py … 470 430 800`.
+
 ## Am Milmesgrund (Plauen)
 
 `milmesgrund.png` und `milmesgrund.json` (Höhen, 600 × 600 m, 1 Pixel = 1 m), `milmesgrund_features.json` (Straßen, Bach, Landnutzung) und

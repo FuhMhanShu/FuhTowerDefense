@@ -1,6 +1,6 @@
 # Story
 
-> Status: **Handlung steht** (25.12.2026), Texte im Spiel fehlen noch. Spielbar sind der Prolog und drei Orte aus Akt I, diese noch ohne Erzählung.
+> Status: **Handlung steht** (25.12.2026), Texte im Spiel fehlen noch. Spielbar sind der Prolog und vier Orte aus Akt I, diese noch ohne Erzählung.
 
 ## In fünf Sätzen
 
@@ -38,6 +38,8 @@ Alle Figuren sind erfunden.
 | **Marga** | 1354 | Glockengießerin in Adorf, trocken und furchtlos. Glaubt Wilma als Erste, weil ihre Technik funktioniert |
 | **Vogt Heinrich** | 1354 | Herr der Osterburg. Tapfer, eitel, will die Glocke nur für sich. Alle in seiner Familie heißen Heinrich, das führt zu Verwechslungen |
 | **Bruder Anselm** | 1354 | Mönch in Elsterberg, schreibt alles auf. Seine Chronik liegt 2026 im Museum und enthält eine Zeichnung von einem Wohnmobil |
+| **Veit** | 1354 | Stadtpfeifer in Neukirchen (heute Markneukirchen), fast taub. Deshalb kann ihm die Totenkapelle nichts anhaben. Findet Wilmas Handyklingelton „ganz ordentlich“ |
+| **Der Kapellmeister** | aus einer Zeit, die es 1354 noch nicht gibt | Untoter Dirigent mit Zylinder. Hat nicht gemerkt, dass er tot ist, und probt seit Ewigkeiten dasselbe Stück |
 | **Aru** | Bronzezeit | Meister der Bergleute, großzügig und stur. Wird zum **König der Untoten** |
 | **Lotte** | 2354 | Wartungsdrohne der Elstertalbrücke. Tut ihren Dienst, obwohl seit hundert Jahren kein Zug mehr fährt |
 
@@ -54,7 +56,7 @@ folgen. Am Morgen steht der Riss noch offen, und von drüben läutet eine Glocke
 ### Akt I: Mittelalter, 1354
 
 Krieg im Vogtland, Burgen brennen, und niemand hat Zeit für Gespenster. Marga kennt eine alte Regel: Eine Glocke aus dem richtigen Erz treibt die Toten zurück.
-Nach Adorf wählt der Spieler die Reihenfolge der drei Orte selbst.
+Nach Adorf wählt der Spieler die Reihenfolge der vier Orte selbst.
 
 | Kapitel | Handlung | Teil der Glocke |
 | --- | --- | --- |
@@ -62,7 +64,8 @@ Nach Adorf wählt der Spieler die Reihenfolge der drei Orte selbst.
 | 2a. **Syrau** | Unter dem Dorf liegt eine Höhle, die offiziell erst 1928 entdeckt wird. Der Drache schläft auf Kupfer und Zinn aus der Bronzezeit | Erz |
 | 2b. **Osterburg** | Der Vogt nimmt Wilma als „Ritter Wilm vom Milmesgrund“ auf und gibt die Krone der Glocke erst her, als seine Mauer bricht | Krone |
 | 2c. **Elsterberg** | Zwischen Ruine und Baugerüst rettet Wilma Bruder Anselm und die Gussform aus der Kapelle | Form |
-| 3. **Die Nacht der Glocke** | Zurück in Adorf wird gegossen, während die größte Horde angreift. Die Glocke fegt sie fort. Der König sagt sein erstes Wort: „Wilma.“ | ganze Glocke |
+| 2d. **[Neukirchen](markneukirchen.md)** | Der Riss spuckt tote Musikanten aus, die noch gar nicht geboren sind: Ihre Geigen baut hier erst in dreihundert Jahren jemand. Wilma begreift, dass der Riss **Zeiten** mischt, nicht nur Lebende und Tote. Veit kennt den Ton, vor dem die Kapelle flieht | Stimmton |
+| 3. **Die Nacht der Glocke** | Zurück in Adorf wird gegossen und auf Veits Ton gestimmt, während die größte Horde angreift. Die Glocke fegt sie fort. Der König sagt sein erstes Wort: „Wilma.“ | ganze Glocke |
 
 **Ende:** Der Riss schlägt zu und reißt Wilma mit. Sie nimmt den Klöppel mit, Marga behält den Bauplan des Katapults.
 
@@ -124,7 +127,7 @@ Dann folgt eine kurze Szene je nach Wahl:
 
 | Epoche | Superwaffe | Wirkung | Relikt fürs Finale |
 | --- | --- | --- | --- |
-| Mittelalter | Geweihte Glocke, vier Teile | Schallwellen vernichten Untote | Klöppel |
+| Mittelalter | Geweihte Glocke: Klöppel, Erz, Krone, Form und der richtige Ton | Schallwellen vernichten Untote | Klöppel |
 | Bronzezeit | Donnerstein | Kettenblitze über das Schlachtfeld | Splitter |
 | Zukunft | Riss-Kollapsor | Strahl aus dem Orbit | Kern |
 
@@ -157,6 +160,10 @@ Das [Level](osterburg.md) ist Kapitel 2b: Stammsitz der Vögte von Weida, nach d
 
 Das [Level](elsterberg.md) ist Kapitel 2c: Die Burg ist im Krieg von 1354 zerstört, der Wiederaufbau hat begonnen.
 
+## Markneukirchen
+
+Das [Level](markneukirchen.md) ist Kapitel 2d. 1354 heißt der Ort Neukirchen.
+
 ## Was echt ist und was nicht
 
 | Echt | Quelle |
@@ -164,6 +171,7 @@ Das [Level](elsterberg.md) ist Kapitel 2c: Die Burg ist im Krieg von 1354 zerst�
 | Erdbebenschwärme sind hier seit dem 16. Jahrhundert bekannt, das Wort „Schwarmbeben“ stammt von einem Schwarm von 1824 in dieser Gegend | [Wikipedia](https://en.wikipedia.com/wiki/Seismic_swarm) |
 | Die Vögte von Weida hießen alle Heinrich | [Digitale Bibliothek Thüringen](https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00029754/heiter%20bis%20wolkig.pdf) |
 | Zerstörung und Wiederaufbau von Elsterberg | [Level Elsterberg](elsterberg.md#was-echt-ist-und-was-nicht) |
+| Die Geigenmacher-Innung in Markneukirchen gibt es erst seit 1677 | [Level Markneukirchen](markneukirchen.md#was-echt-ist-und-was-nicht) |
 | Drachenhöhle, 1928 entdeckt, und ihre Sage | [Dungeons](dungeons.md#drachenhöhle-syrau) |
 | Die Gegend um Plauen war spätestens ab der jüngeren Bronzezeit besiedelt | [Wicke und Krabath](https://journals.ub.uni-heidelberg.de/index.php/mitt-dgamn/article/view/33670/27371) |
 | Kupfer- und Zinnerz liegen im Vogtland beieinander. Bronze und Glocken bestehen aus beidem | [Zum ältesten Erzbergbau](https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/1030/1756/97875) |

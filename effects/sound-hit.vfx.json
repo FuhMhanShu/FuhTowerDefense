@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "name": "Schall trifft",
+  "duration": 0.85,
+  "layers": [
+    {
+      "id": "1-druck",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.7,
+      "size": 2.6,
+      "color": [
+        1,
+        0.84,
+        0.45,
+        0.5
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 160,
+        "speed": 5.5,
+        "spread": 1.6,
+        "lifetime": 0.4,
+        "grow": 1.2,
+        "gravity": 0,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 3,
+        "blend": "additive"
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.1429,
+          1
+        ],
+        [
+          0.1449,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "2-funken",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.85,
+      "size": 0.4,
+      "color": [
+        1,
+        0.76,
+        0.2,
+        0.9
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 340,
+        "speed": 6,
+        "spread": 1.7,
+        "lifetime": 0.5,
+        "grow": 0.0,
+        "gravity": -3,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 1.2,
+        "blend": "additive",
+        "streak": 0.03
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.1176,
+          1
+        ],
+        [
+          0.1196,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "3-licht",
+      "kind": "light",
+      "start": 0,
+      "end": 0.25,
+      "intensity": 3.5,
+      "size": 1.6,
+      "color": [
+        1,
+        0.8,
+        0.4,
+        1
+      ],
+      "intensityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

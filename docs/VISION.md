@@ -81,6 +81,7 @@ Reise und Dungeons am Weg [sind im Spiel](handbuch/reise.md), das freie Umland f
 | **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | [Marktstadt](concepts/landschaft.md): Mittelalter, spielbar |
 | **Weida** | Osterburg, Stammsitz der Vögte | [Burg-Level](concepts/osterburg.md): Mittelalter, spielbar |
 | **Reichenbach** | Oberes Vogtland, Talsperre in der Nähe | Staudamm-Level |
+| **Markneukirchen** | Stadt des Musikinstrumentenbaus | [Musik-Level](concepts/markneukirchen.md): Mittelalter mit Totenkapelle, spielbar |
 | **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
 | **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | [Am Milmesgrund](concepts/milmesgrund.md): Tutorial, spielbar. Finale: Altstadt und Brücke |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |

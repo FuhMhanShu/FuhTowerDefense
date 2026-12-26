@@ -56,6 +56,10 @@ EFFECTS = {
     "frost-hit": ("Frost zersplittert", [
         burst("nebel", (.74, .90, 1, .75), 8.0, 11, 3.0, .9, gravity=-.2, drag=2.6, grow=.8, alpha=True, volume=3.5, box=(.6, .1, .6), up=.4),
         burst("splitter", ICE, .36, 44, 6, .6, gravity=-9, drag=.6, spread=1.4, streak=.015)]),
+    "sound-hit": ("Schall trifft", [
+        burst("druck", (1, .84, .45, .5), 2.6, 16, 5.5, .4, gravity=0, drag=3, grow=1.2, spread=1.6),
+        burst("funken", GOLD, .40, 34, 6, .5, gravity=-3, drag=1.2, spread=1.7, streak=.03),
+        flash((1, .8, .4), 3.5, 1.6, .25)]),
     "hero-bolt": ("Blitz schlägt ein", [
         burst("funken", STORM, .45, 46, 8, .45, gravity=-10, drag=.8, spread=1.5, streak=.03, over=.06),
         flash((.5, .85, 1), 7, 2.4, .25)]),

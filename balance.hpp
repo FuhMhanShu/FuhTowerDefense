@@ -93,7 +93,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -146,11 +146,12 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     bonus("mana", manaBonus, .9);
     bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
 
-    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "king"});
+    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "fiddler", "drummer", "tubist", "maestro", "king"});
     for (auto* type : enemyTypes) {
         const std::string path = std::string("enemies.") + type->id;
         std::set<std::string> keys{"health", "lives", "gold", "points", "arriveDistance", "strength"};
-        const bool throws = type == &throwerType || type == &siegeType;
+        const bool throws = throwsAt(*type);
+        if (playsMusic(*type)) keys.insert("aura");
         if (type == &siegeType) keys.insert({"rounds", "cargoEvery"});
         if (throws) keys.insert({"throwRange", "throwDamage", "throwInterval"});
         if (type == &plagueType) keys.insert({"burstRadius", "burstDamage"});
@@ -170,6 +171,13 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             in.number(json, path, "throwRange", type->throwRange, 1, 100);
             in.number(json, path, "throwDamage", type->throwDamage, .1, 1e5); // 0 bliebe ewig vor einem Turm stehen
             in.number(json, path, "throwInterval", type->throwInterval, .2, 60);
+        }
+        if (playsMusic(*type)) {
+            const auto& aura = in.object(json, path, "aura", {"radius", "speed", "strength", "armour"});
+            in.number(aura, path + ".aura", "radius", type->auraRadius, .5, 60);
+            in.number(aura, path + ".aura", "speed", type->auraSpeed, 1, 4);
+            in.number(aura, path + ".aura", "strength", type->auraStrength, 1, 20);
+            in.number(aura, path + ".aura", "armour", type->auraArmour, 0, .9);
         }
         if (type == &plagueType) {
             in.number(json, path, "burstRadius", type->burstRadius, 0, 20);
@@ -213,6 +221,14 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     };
     const auto& waves = in.list(root, "", "nights", nights.size());
     for (std::size_t day = 0; in.ok() && day < nights.size(); ++day) readNight(waves[day], "nights[" + std::to_string(day) + "]", nights[day]);
+    // Orte mit eigenen Nächten, zum Beispiel mit der Totenkapelle.
+    placeNights.clear();
+    if (!root.at("placeNights").isObject()) in.fail("placeNights", "fehlt oder ist kein Objekt");
+    else
+        for (const auto& [place, own] : root.at("placeNights").obj) {
+            const auto& list = in.list(root.at("placeNights"), "placeNights", place, lastDay);
+            for (std::size_t day = 0; in.ok() && day < lastDay; ++day) readNight(list[day], "placeNights." + place + "[" + std::to_string(day) + "]", placeNights[place][day]);
+        }
     if (in.ok()) readNight(root.at("tutorialNight"), "tutorialNight", tutorialNight);
 
     const auto materials = [&](const fuhglgraphics::io::Json& json, const std::string& path, Materials& cost) {
@@ -406,13 +422,14 @@ bool readJourney(const fuhglgraphics::io::Json& root, const Exists& exists, std:
     };
     for (std::size_t i = 0; in.ok() && i < root.at("places").arr.size(); ++i) {
         const std::string path = "places[" + std::to_string(i) + "]";
-        const Json& json = in.object(root.at("places").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "picture", "needs", "call", "thanks", "supply"});
+        const Json& json = in.object(root.at("places").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "picture", "needs", "call", "thanks", "supply", "music"});
         if (!in.ok()) break;
         Place place;
         common(json, path, place.id, place);
         place.picture = in.line(json, path, "picture", 40);
         place.call = in.line(json, path, "call", 240);
         place.thanks = in.line(json, path, "thanks", 240);
+        if (!json.at("music").isNull()) place.music = in.line(json, path, "music", 40);
         in.number(json, path, "needs", place.needs, 0, 99);
         in.goods(json, path, "supply", place.supply.gold, place.supply.stock);
         if (in.ok() && exists(place.id)) place.level = place.id;

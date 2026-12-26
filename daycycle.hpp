@@ -130,6 +130,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                 registry.each<runtime::PickTarget>([&](entity::Entity, runtime::PickTarget& target) { target.active = clock.build || !isBuildPlace(target.id); });
 
                 tutorialNights = onTutorial(registry);
+                if (!currentLevel(registry).dungeon) nightPlace = currentLevel(registry).id;
                 if (tutorialNights) { // schönes Wetter; der Tag wartet, bis der Spieler so weit ist
                     clock.preview = int(WeatherKind::Sunny);
                     if (clock.phase == Phase::Day) clock.time = std::min(clock.time, daySeconds * .35);

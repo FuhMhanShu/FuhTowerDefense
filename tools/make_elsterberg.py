@@ -105,7 +105,6 @@ def make_level(low):
     place("fackel-2", "waypoint", -55, -11)
     write_level("elsterberg", objects, 1354, {"trees": 3000, "bushes": 4000, "wind": 5, "windDirection": 200},
                 ["Burgruine Elsterberg: Halte den Palas!"],
-                "Der Palas ist gefallen! Die Zombies haben Elsterberg.", "Drei Nächte überstanden. Elsterberg steht wieder auf!",
                 {"weather": "clear", "timeOfDay": 14, "wind": 0.3}, look=(-120, -100))
 
 

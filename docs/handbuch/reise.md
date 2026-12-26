@@ -7,7 +7,7 @@ solange sie offen ist, steht die Zeit.
 
 ## Ein Ort ruft
 
-1. **Hinreisen:** Ort anklicken, dann **Nach … reisen**. Zuerst ruft Adorf, danach rufen Elsterberg und die Osterburg. Die Reihenfolge bestimmst du.
+1. **Hinreisen:** Ort anklicken, dann **Nach … reisen**. Zuerst ruft Adorf, danach rufen Elsterberg, die Osterburg und Markneukirchen. Die Reihenfolge bestimmst du.
 2. **Drei Nächte halten.** Jeder Ort hat eigene Leben, eigene Tage und eigene Bauplätze.
 3. **Gehalten:** Der Ort ist sicher, dort kommt keine Nacht mehr. Er schickt dir ab jetzt jeden Morgen Nachschub, wo immer du bist.
 
@@ -17,6 +17,7 @@ solange sie offen ist, steht die Zeit.
 | Adorf | 40 Gold |
 | Elsterberg | 12 Holz |
 | Osterburg | 10 Stein, 2 Eisen |
+| Markneukirchen | 25 Gold, 6 Holz |
 <!-- /zahlen -->
 
 **Alle Orte gehalten** heißt gewonnen. Syrau und Plauen stehen schon auf der Karte, sind aber noch nicht spielbar.
@@ -63,8 +64,8 @@ Türme und Mauern sind verloren, Vorräte, Stufe und Skills behältst du. Die Le
 
 ## Es wird schwerer
 
-Mit den ersten drei gehaltenen Orten und mit jeder Stufe von Wilma werden die Untoten zäher. Ihr Schaden wächst halb so schnell. Wie viel es gerade ist, steht auf der
-Karte beim Ort. Türme allein reichen im dritten Ort kaum noch, dort zählen Wilmas [Aspekte](held.md#aspekte).
+Mit den ersten beiden gehaltenen Orten und mit jeder Stufe von Wilma werden die Untoten zäher. Ihr Schaden wächst halb so schnell. Wie viel es gerade ist, steht auf der
+Karte beim Ort. Türme allein reichen ab dem dritten Ort kaum noch, dort zählen Wilmas [Aspekte](held.md#aspekte).
 
 <!-- zahlen:zaeher -->
 | Je gehaltenem Ort | Je Stufe Wilmas | Leben eines Ortes | Geschenk zur Ankunft |

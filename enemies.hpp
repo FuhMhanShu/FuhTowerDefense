@@ -3,6 +3,7 @@
 #pragma once
 
 #include <array>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,7 @@ struct EnemyType {
     int points = 0;       ///< Skillpunkte fürs Besiegen
     int rounds = 0;       ///< so viele Würfe, dann geht er weiter; 0 = kein Ende
     int cargoEvery = 0;   ///< jeder wievielte Wurf ein Zombie ist, der hinter dem Ziel landet
+    float auraRadius = 0.f, auraSpeed = 1.f, auraStrength = 1.f, auraArmour = 0.f; ///< spielt auf: so viel schneller, stärker und zäher werden andere ringsum
     float burstRadius = 0.f, burstDamage = 0.f; ///< platzt, wenn er fällt: trifft Zombies, Mauern und Türme ringsum
 };
 
@@ -27,8 +29,13 @@ inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
     throwerType{"thrower"}, // bleibt stehen und bewirft Türme
     crawlerType{"crawler"}, plagueType{"plague"}, knightType{"knight"},
     siegeType{"siege"},     // Zombie-Katapult: beschießt Mauern und Türme von weit draußen
+    fiddlerType{"fiddler"}, drummerType{"drummer"}, // Totenkapelle (band.hpp): treiben die anderen an
+    tubistType{"tubist"},   // bleibt stehen und bläst auf Türme und Mauern
+    maestroType{"maestro"}, // Kapellmeister: wirkt weiter und auf alles
     kingType{"king"};       // Boss, höchstens einer je Nacht
-inline const std::array<EnemyType*, 9> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &kingType};
+inline const std::array<EnemyType*, 13> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &fiddlerType, &drummerType, &tubistType, &maestroType, &kingType};
+inline bool throwsAt(const EnemyType& type) { return &type == &throwerType || &type == &siegeType || &type == &tubistType; }
+inline bool playsMusic(const EnemyType& type) { return &type == &fiddlerType || &type == &drummerType || &type == &maestroType; }
 
 // Der einfache Zombie trägt fünf verschiedene Kleider; Werte und Tempo sind gleich.
 inline const std::array<const char*, 5> zombieLooks{"zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "zombie"};
@@ -50,12 +57,19 @@ struct Arrival {
     double at = 0.0;
 };
 using Night = std::vector<Arrival>;
-inline std::array<Night, lastDay> nights; // in der Reihenfolge, in der sie kommen
+using Nights = std::array<Night, lastDay>;
+inline Nights nights;                     // in der Reihenfolge, in der sie kommen
+inline std::map<std::string, Nights> placeNights; // Orte mit eigenen Nächten, Level-ID als Schlüssel
+inline std::string nightPlace;            // hier wird gespielt; setzt daycycle.hpp in jedem Schritt
 inline double spawnSeconds = 1.0;         // Abstand zwischen zweien im selben Pulk
 
 inline Night tutorialNight;               // die eine Nacht im Tutorial
 inline bool tutorialNights = false;                               // setzt daycycle.hpp in jedem Schritt
-inline const Night& nightOf(int day) { return tutorialNights ? tutorialNight : nights[std::size_t(day - 1)]; }
+inline const Night& nightOf(int day) {
+    if (tutorialNights) return tutorialNight;
+    const auto own = placeNights.find(nightPlace);
+    return (own == placeNights.end() ? nights : own->second)[std::size_t(day - 1)];
+}
 
 inline int waveSize(int day) { return int(nightOf(day).size()); }
 

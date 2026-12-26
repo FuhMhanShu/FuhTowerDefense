@@ -82,9 +82,18 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number,
         request.ranged.cargoPast = 6.f;
         request.ranged.cargo = "siege-zombie";
     }
+    if (&type == &tubistType) { // der Ton fliegt gerade und trifft auch Mauern
+        request.ranged.walls = true;
+        request.ranged.speed = 13.f;
+        request.ranged.arc = .06f;
+        request.ranged.muzzle = 2.2f;
+        request.ranged.projectile = "sound-shot";
+        request.ranged.impact = "sound-hit";
+    }
+    request.aura = {type.auraRadius, type.auraSpeed, type.auraStrength, type.auraArmour};
     request.reportHurt = &type == &kingType;
     request.burst = {type.burstRadius, type.burstDamage, type.burstRadius > 0.f ? "plague-hit" : ""};
-    request.space = &type == &kingType || &type == &siegeType ? 3.f : &type == &tankType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
+    request.space = &type == &kingType || &type == &siegeType ? 3.f : &type == &tankType || &type == &maestroType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
     return request;
 }
 

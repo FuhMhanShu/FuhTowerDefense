@@ -22,7 +22,7 @@ def pictures():
 
     # ---- Handbuch: Gegner ----
     looks = {"zombie": 2.0, "zombie-farmer": 2.0, "zombie-monk": 2.0, "zombie-maid": 2.0, "zombie-guard": 2.3, "crawler": 1.3, "runner": 2.0,
-             "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5}
+             "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5, "fiddler": 2.7, "drummer": 2.7, "tubist": 2.9, "maestro": 3.7}
     for name, high in looks.items():
         add(f"handbuch/{name}", figure(name, high, middle=.3 if name == "crawler" else .5), crop=.8, size=(400, 500))
     add("handbuch/siege", model("siege", 4.6, 300, middle=.36, away=60), crop=1.0, size=(480, 480))
@@ -54,7 +54,7 @@ def pictures():
                                      ("altes-schloss", "castle-old-palace", 44, 25), ("neues-schloss", "castle-new-palace", 34, 25),
                                      ("mauerturm", "castle-tower", 22, 25), ("ruinenturm", "ruin-tower", 15, 25),
                                      ("turm-im-bau", "ruin-tower-rebuilt", 15, 25), ("hungerturm", "hunger-tower", 27, 25), ("palas", "ruin-palas", 34, 25),
-                                     ("kapelle", "ruin-chapel", 19, 25), ("brunnen", "ruin-well", 5, 25), ("kuh", "cow", 2.2, 80), ("schafe", "sheep", 3.6, 80),
+                                     ("kapelle", "ruin-chapel", 19, 25), ("brunnen", "ruin-well", 5, 25), ("riesengeige", "riesengeige", 12, 205), ("musikpavillon", "musikpavillon", 11, 200), ("kuh", "cow", 2.2, 80), ("schafe", "sheep", 3.6, 80),
                                      ("huehner", "chickens", 1.6, 60), ("heuwagen", "hay-cart", 4, 60), ("vogelscheuche", "scarecrow", 2.8, 20),
                                      ("bauer", "villager", 2.2, 15), ("baeuerin", "villager-woman", 2.2, 15), ("hirsch", "stag-walk", 2.0, 70), ("reh", "deer", 1.7, 70),
                                      ("hund", "dog-walk", 1.1, 60)):
@@ -66,6 +66,10 @@ def pictures():
     add("milmesgrund-riss", scene("milmesgrund", "key:h", "wait:60", "go:42/16", "wait:240", "chest-1", "until:Kiste:_+:3000", twice("tower-slot-1"), "wait:30", twice("wall-2"), "wait:30",
                                   "key:n", "until:Tag_2:9000", "wait:900", "look:riss:30", "view:12/-20/50", hud=True, extra=("--size", "1280x720")))
     add("handbuch/wohnmobil", model("wohnmobil", 6, 230, middle=.4), crop=1.5, size=(480, 320))
+
+    # ---- Markneukirchen ----
+    add("markneukirchen", scene("markneukirchen", "wait:2500", "look:-30/-70:48", "view:19/68/50"), scene("markneukirchen", "key:n", "wait:3000", "look:-30/-70:48", "view:19/68/50"), columns=1, size=(1280, 1450))
+    add("totenkapelle", scene("markneukirchen", "key:n", "wait:1500", "look:-4/-65:60", "view:22/300/13", hud=False, band=True, extra=("--size", "1280x720")), size=(1280, 720))
 
     # ---- Leben ----
     add("leben", scene("elsterberg", "wait:2500", "look:-28/-118:75", "view:22/200/45"))
