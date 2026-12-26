@@ -4,6 +4,7 @@
 
 #include "enemies.hpp"
 #include "held.hpp"
+#include "journey.hpp"
 #include "gear.hpp"
 #include "lairs.hpp"
 #include "sky.hpp"
@@ -14,6 +15,7 @@
 #include <fuhglgraphics/io/json.hpp>
 
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <initializer_list>
 #include <iterator>
@@ -57,6 +59,21 @@ public:
             values[i] = T(check(json[i], join(path, key) + "[" + std::to_string(i) + "]", min, max, std::is_integral_v<T>, double(values[i])));
     }
 
+    /// Gold und Baustoffe.
+    void goods(const Json& parent, const std::string& path, const std::string& key, int& gold, Materials& stock) {
+        const std::string here = join(path, key);
+        const Json& json = object(parent, path, key, {"gold", "wood", "stone", "iron"});
+        for (const auto& [name, value] : {std::pair<const char*, int*>{"gold", &gold}, {"wood", &stock.wood}, {"stone", &stock.stone}, {"iron", &stock.iron}})
+            number(json, here, name, *value, 0, 99999);
+    }
+    /// Ein Text, der auf die Anzeige passt.
+    std::string line(const Json& parent, const std::string& path, const std::string& key, std::size_t most) {
+        const Json& json = parent.at(key);
+        if (!json.isString() || json.str.empty()) { fail(join(path, key), "fehlt oder ist kein Text"); return {}; }
+        if (json.str.size() > most) fail(join(path, key), "ist länger als " + std::to_string(most) + " Zeichen");
+        return json.str;
+    }
+
     std::string error;
 
 private:
@@ -76,7 +93,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -246,7 +263,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(hero, "hero", "guard", heroGuard, 0, 50);
     in.number(hero, "hero", "notice", heroNotice, 3, 40);
 
-    const auto places = [&](const char* name, std::array<LairKind, lairCount>& kinds) {
+    const auto finds = [&](const char* name, std::array<LairKind, lairCount>& kinds) {
         const auto& list = in.list(root, "", name, kinds.size());
         for (std::size_t i = 0; in.ok() && i < kinds.size(); ++i) {
             const std::string here = std::string(name) + "[" + std::to_string(i) + "]";
@@ -267,34 +284,60 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             }
         }
     };
-    places("lairs", lairKinds);
-    places("crypt", cryptKinds);
+    finds("lairs", lairKinds);
+    finds("crypt", cryptKinds);
+    finds("ways", wayKinds);
 
-    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "damage", "health", "speed", "rest", "loot", "whirl", "cry"});
+    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "blade", "storm", "guard", "scout", "betterPerRank", "abilities"});
     in.numbers(growth, "growth", "levels", levelXp.data(), levelXp.size(), 1, 1e6);
     for (std::size_t i = 1; in.ok() && i < levelXp.size(); ++i)
         if (levelXp[i] <= levelXp[i - 1]) in.fail("growth.levels", "muss aufsteigen");
     in.number(growth, "growth", "xpPerGold", xpPerGold, 0, 100);
     in.number(growth, "growth", "chestXp", chestXp, 0, 1e4);
     in.number(growth, "growth", "findXp", findXp, 0, 1e4);
-    const auto steps = [&](const char* key, HeroSteps& to, double most) { to[0] = 0.f; in.numbers(growth, "growth", key, to.data() + 1, heroSkillLevels, 0, most); };
-    steps("damage", skillDamage, 10);
-    steps("health", skillHealth, 1e4);
-    steps("speed", skillSpeed, 2);
-    steps("rest", skillRest, 20);
-    steps("loot", skillLoot, 10);
-    const auto& whirl = in.object(growth, "growth", "whirl", {"level", "damage", "radius", "push", "wait"});
-    in.number(whirl, "growth.whirl", "level", whirlLevel, 1, heroTopLevel);
-    in.number(whirl, "growth.whirl", "damage", whirlDamage, 0, 100);
-    in.number(whirl, "growth.whirl", "radius", whirlRadius, .5, 20);
-    in.number(whirl, "growth.whirl", "push", whirlPush, 0, 20);
-    in.number(whirl, "growth.whirl", "wait", whirlWait, .5, 600);
-    const auto& cry = in.object(growth, "growth", "cry", {"level", "seconds", "pace", "armour", "wait"});
-    in.number(cry, "growth.cry", "level", cryLevel, 1, heroTopLevel);
-    in.number(cry, "growth.cry", "seconds", crySeconds, .5, 120);
-    in.number(cry, "growth.cry", "pace", cryPace, 1, 5);
-    in.number(cry, "growth.cry", "armour", cryArmour, 0, .9);
-    in.number(cry, "growth.cry", "wait", cryWait, 1, 600);
+    const auto aspect = [&](const char* name, std::set<std::string> keys) -> const fuhglgraphics::io::Json& { return in.object(growth, "growth", name, keys); };
+    const auto steps = [&](const fuhglgraphics::io::Json& json, const char* name, const char* key, HeroSteps& to, double most) {
+        to[0] = 0.f;
+        in.numbers(json, std::string("growth.") + name, key, to.data() + 1, heroSkillLevels, 0, most);
+    };
+    const auto& blade = aspect("blade", {"damage", "leech"});
+    steps(blade, "blade", "damage", skillDamage, 10);
+    in.number(blade, "growth.blade", "leech", leech, 0, 100);
+    const auto& storm = aspect("storm", {"spark", "quicker"});
+    steps(storm, "storm", "spark", skillSpark, 10);
+    in.number(storm, "growth.storm", "quicker", quicker, 0, .9);
+    const auto& guard = aspect("guard", {"health", "armour", "rise"});
+    steps(guard, "guard", "health", skillHealth, 1e4);
+    steps(guard, "guard", "armour", skillArmour, .9);
+    in.number(guard, "growth.guard", "rise", riseHealth, .05, 1);
+    const auto& scout = aspect("scout", {"speed", "rest", "loot"});
+    steps(scout, "scout", "speed", skillSpeed, 2);
+    steps(scout, "scout", "rest", skillRest, 20);
+    steps(scout, "scout", "loot", skillLoot, 10);
+    in.number(growth, "growth", "betterPerRank", betterPerRank, 0, 2);
+    // Jede Fähigkeit nennt genau die Werte, die sie braucht.
+    static const std::array<std::set<std::string>, heroAbilities> needs{{{"wait", "damage", "radius", "push"}, {"wait", "seconds", "beat", "damage", "radius", "push"}, {"wait", "damage", "reach", "targets"},
+        {"wait", "seconds", "beat", "damage", "radius", "reach", "targets"}, {"wait", "seconds", "pace", "armour"}, {"wait", "share"}, {"wait", "seconds", "pace", "armour"}, {"wait", "seconds", "share"}}};
+    std::set<std::string> names;
+    for (const auto& kind : abilityKinds) names.insert(kind.id);
+    const auto& abilities = in.object(growth, "growth", "abilities", names);
+    for (std::size_t i = 0; in.ok() && i < abilityKinds.size(); ++i) {
+        const std::string path = std::string("growth.abilities.") + abilityKinds[i].id;
+        const auto& json = in.object(abilities, "growth.abilities", abilityKinds[i].id, needs[i]);
+        auto& values = abilityValues[i] = {};
+        const auto read = [&](const char* key, auto& to, double min, double max) { if (needs[i].count(key)) in.number(json, path, key, to, min, max); };
+        read("wait", values.wait, .5, 600);
+        read("seconds", values.seconds, .5, 120);
+        read("beat", values.beat, .1, 10);
+        read("damage", values.damage, 0, 100);
+        read("radius", values.radius, .5, 20);
+        read("push", values.push, 0, 20);
+        read("reach", values.reach, 3, 40);
+        read("share", values.share, .01, 10);
+        read("pace", values.pace, 1, 5);
+        read("armour", values.armour, 0, .9);
+        read("targets", values.targets, 1, 30);
+    }
 
     const auto& gear = in.object(root, "", "gear", {"chance", "mostArmour", "damage", "health", "armour", "speed", "loot"});
     in.numbers(gear, "gear", "chance", findChance.data(), findChance.size(), 0, 1);
@@ -302,8 +345,103 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     constexpr const char* values[gearStats] = {"damage", "health", "armour", "speed", "loot"};
     for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", values[stat], gearValues[std::size_t(stat)].data(), rarities, 0, stat == HealthStat ? 1e4 : 10);
 
+    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPlaces", "arrival"});
+    in.number(journey, "journey", "lives", placeLives, 1, 999);
+    in.number(journey, "journey", "toughPerPlace", toughPerPlace, 0, 5);
+    in.number(journey, "journey", "toughPerLevel", toughPerLevel, 0, 2);
+    in.number(journey, "journey", "toughPlaces", toughPlaces, 0, 99);
+    in.goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
+
     error = in.error;
     return in.ok();
+}
+
+/// assets/reise.json: Orte, Straßen und Dungeons am Weg. `exists` sagt, ob es ein Level schon gibt.
+template <class Exists>
+bool readJourney(const fuhglgraphics::io::Json& root, const Exists& exists, std::string& error) {
+    using Json = fuhglgraphics::io::Json;
+    BalanceReader in;
+    in.object(root, "reise.json", "", {"formatVersion", "map", "places", "roads", "ways"});
+    const Json& map = in.object(root, "", "map", {"west", "east", "south", "north"});
+    float west = 0.f, east = 1.f, south = 0.f, north = 1.f;
+    in.number(map, "map", "west", west, -180, 180);
+    in.number(map, "map", "east", east, west + .01, 180);
+    in.number(map, "map", "south", south, -90, 90);
+    in.number(map, "map", "north", north, south + .01, 90);
+    for (const char* key : {"places", "roads", "ways"}) if (!root.at(key).isArray()) in.fail(key, "fehlt oder ist keine Liste");
+    if (in.ok() && root.at("places").arr.empty()) in.fail("places", "braucht mindestens einen Ort");
+    if (!in.ok()) { error = in.error; return false; }
+
+    std::vector<Place> newPlaces;
+    std::vector<Way> newWays;
+    std::vector<std::array<int, 2>> newRoads;
+    std::set<std::string> known;
+    // Kennung, Name und Lage haben Orte und Dungeons gemeinsam.
+    const auto common = [&](const Json& json, const std::string& path, std::string& id, auto& spot) {
+        id = in.line(json, path, "id", 40);
+        if (id.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789-") != std::string::npos) in.fail(path + ".id", "nur Kleinbuchstaben, Ziffern und Bindestrich");
+        if (!known.insert(id).second) in.fail(path + ".id", id + " gibt es schon");
+        spot.name = in.line(json, path, "name", 40);
+        spot.about = in.line(json, path, "about", 40);
+        const std::string label = in.line(json, path, "label", 5);
+        if (in.ok() && label != "left" && label != "right") in.fail(path + ".label", "left oder right");
+        spot.left = label == "left";
+        float lon = west, lat = south;
+        in.number(json, path, "lon", lon, west, east);
+        in.number(json, path, "lat", lat, south, north);
+        spot.x = (lon - west) / (east - west);
+        spot.y = 1.f - (lat - south) / (north - south);
+    };
+    const auto placeId = [&](const Json& json, const std::string& where) {
+        for (std::size_t i = 0; i < newPlaces.size(); ++i) if (json.isString() && json.str == newPlaces[i].id) return int(i);
+        in.fail(where, "kein Ort mit dieser id");
+        return 0;
+    };
+    const auto road = [&](const Json& json, const std::string& where) {
+        std::array<int, 2> ends{};
+        if (!json.isArray() || json.arr.size() != 2) { in.fail(where, "braucht genau zwei Orte"); return ends; }
+        ends = {placeId(json.arr[0], where), placeId(json.arr[1], where)};
+        if (in.ok() && ends[0] == ends[1]) in.fail(where, "braucht zwei verschiedene Orte");
+        return ends;
+    };
+    for (std::size_t i = 0; in.ok() && i < root.at("places").arr.size(); ++i) {
+        const std::string path = "places[" + std::to_string(i) + "]";
+        const Json& json = in.object(root.at("places").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "picture", "needs", "call", "thanks", "supply"});
+        if (!in.ok()) break;
+        Place place;
+        common(json, path, place.id, place);
+        place.picture = in.line(json, path, "picture", 40);
+        place.call = in.line(json, path, "call", 240);
+        place.thanks = in.line(json, path, "thanks", 240);
+        in.number(json, path, "needs", place.needs, 0, 99);
+        in.goods(json, path, "supply", place.supply.gold, place.supply.stock);
+        if (in.ok() && exists(place.id)) place.level = place.id;
+        newPlaces.push_back(std::move(place));
+    }
+    if (in.ok() && (newPlaces.front().level.empty() || newPlaces.front().needs != 0)) in.fail("places[0]", "hier beginnt die Reise: braucht ein Level und needs 0");
+    for (std::size_t i = 0; in.ok() && i < root.at("roads").arr.size(); ++i) newRoads.push_back(road(root.at("roads").arr[i], "roads[" + std::to_string(i) + "]"));
+    for (std::size_t i = 0; in.ok() && i < root.at("ways").arr.size(); ++i) {
+        const std::string path = "ways[" + std::to_string(i) + "]";
+        const Json& json = in.object(root.at("ways").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "road", "text", "keeper"});
+        if (!in.ok()) break;
+        Way way;
+        common(json, path, way.level, way);
+        way.text = in.line(json, path, "text", 240);
+        way.keeper = in.line(json, path, "keeper", 40);
+        way.road = road(json.at("road"), path + ".road");
+        if (in.ok() && !exists(way.level)) in.fail(path + ".id", "levels/" + way.level + ".json fehlt");
+        newWays.push_back(std::move(way));
+    }
+    // Niemand darf auf einen Ruf warten, der nie kommt.
+    int playable = 0;
+    for (const auto& place : newPlaces) playable += !place.level.empty();
+    for (const auto& place : newPlaces) if (in.ok() && !place.level.empty() && place.needs >= playable) in.fail(place.id + ".needs", "so viele andere Orte gibt es nicht");
+    error = in.error;
+    if (!in.ok()) return false;
+    places = std::move(newPlaces);
+    ways = std::move(newWays);
+    roads = std::move(newRoads);
+    return true;
 }
 
 inline bool loadBalance(const std::string& path, std::string& error) {
@@ -313,6 +451,14 @@ inline bool loadBalance(const std::string& path, std::string& error) {
     fuhglgraphics::io::Json root;
     if (!fuhglgraphics::io::parseJson(text, root, &error)) { error = path + ": " + error; return false; }
     if (!readBalance(root, error)) { error = path + ": " + error; return false; }
+    const auto folder = std::filesystem::path(path).parent_path();
+    const auto journeyPath = folder / "assets" / "reise.json";
+    std::ifstream journeyFile(journeyPath, std::ios::binary);
+    if (!journeyFile) { error = journeyPath.string() + " fehlt oder ist nicht lesbar"; return false; }
+    const std::string journeyText{std::istreambuf_iterator<char>(journeyFile), {}};
+    fuhglgraphics::io::Json journey;
+    const auto exists = [&](const std::string& id) { return std::filesystem::exists(folder / "levels" / (id + ".json")); };
+    if (!fuhglgraphics::io::parseJson(journeyText, journey, &error) || !readJourney(journey, exists, error)) { error = journeyPath.string() + ": " + error; return false; }
     return true;
 }
 

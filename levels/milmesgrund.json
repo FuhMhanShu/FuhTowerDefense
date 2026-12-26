@@ -8598,44 +8598,12 @@
         "id": "game-over",
         "when": {
           "event": "variable",
-          "source": "game.lives"
+          "source": "game.fallen"
         },
-        "if": [
-          {
-            "variable": "game.lives",
-            "compare": "<=",
-            "value": 0
-          }
-        ],
         "then": [
           {
             "do": "lose",
             "text": "Die Straße ist verloren! Versuch es noch einmal."
-          }
-        ]
-      },
-      {
-        "id": "win",
-        "when": {
-          "event": "variable",
-          "source": "game.nights"
-        },
-        "if": [
-          {
-            "variable": "game.nights",
-            "compare": ">=",
-            "value": 3
-          },
-          {
-            "variable": "game.lives",
-            "compare": ">",
-            "value": 0
-          }
-        ],
-        "then": [
-          {
-            "do": "win",
-            "text": "Geschafft!"
           }
         ]
       }

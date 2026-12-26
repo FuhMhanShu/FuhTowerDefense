@@ -45,11 +45,14 @@ Sie befehligt wie bisher Türme, Tore und Fallen, kann selbst mitkämpfen und st
 Erfahrung gibt es für Tagkämpfe und Funde, getrennt von den Skillpunkten der Türme. Wer besser wird, kommt weiter und schneller ins Land und
 trägt mehr heim.
 
-| Zweig | Wirkung |
-| --- | --- |
-| Kampf | mehr Schaden und Leben |
-| Erkundung | schneller, erholt sich schneller |
-| Beute | bringt mehr heim |
+| Aspekt | Spielweise | Fähigkeiten | Meisterschaft |
+| --- | --- | --- | --- |
+| **Klinge** | mitten hinein | Rundumschlag, Klingensturm | Treffer heilen |
+| **Sturm** | aus der Entfernung | Blitzschlag, Donnerwetter | kürzere Wartezeiten |
+| **Hüterin** | aushalten, die Verteidigung stützen | Kriegsruf, Runenkreis | steht einmal am Tag wieder auf |
+| **Spürnase** | schnell und reich | Windschritt, Goldrausch | täglich ein Fund |
+
+Fünf Ränge je Aspekt, 19 Punkte bis Stufe 20: Die Wahl prägt das Spiel fast bis zum Schluss. Zahlen stehen im [Handbuch](../handbuch/held.md#aspekte).
 
 Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
@@ -61,7 +64,7 @@ Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
 | Baustein | Idee |
 | --- | --- |
-| **Aktive Fähigkeiten** | Rundumschlag, Sprung, Schildstoß, Kriegsruf; auf Tasten mit Abklingzeit |
+| **Aktive Fähigkeiten** | acht sind im Spiel, zwei je Aspekt; Ideen: Sprung, Schildstoß |
 | **Zufällige Beute** | Seltenheiten von gewöhnlich bis einzigartig, jedes Stück mit eigenen Werten |
 | **Stufen** | Erfahrung hebt ihre Stufe, jede Stufe gibt einen Skillpunkt |
 | **Gegnerhorden** | auch am Tag Gruppen mit Anführern, die besondere Eigenschaften und bessere Beute haben |
@@ -79,6 +82,7 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 - `lairs.hpp`: Wächter wecken, Beute, Rückzug zur Dämmerung. Plätze sind `lair-1` bis `lair-3` (nah nach fern) und `lair-rock` für den Fels.
   Dass Wächter ihr nachstellen und umkehren, macht die Engine (`SpawnRequest::hunt`).
 - `gear.hpp`: Regeln für Stufen, Können und Funde, ohne Engine rechenbar. `growth.hpp`: Erfahrung, Fähigkeiten und Knöpfe im Spiel.
+  `aspects.hpp`: Tafel der Aspekte, Runenkreis an Türmen und Mauern.
   Zufall kommt aus einer Saat im Spielstand: Neu laden ändert einen Fund nicht.
 - `crypt.hpp`: Eingang, Treppe und Rückruf zur Dämmerung.
 - Startplatz ist `held` im Level, Werte stehen unter `hero` in [`balance.json`](balance.md).
@@ -91,3 +95,4 @@ Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nic
 | 5.2 | zwei Gräber und eine Höhle je Karte mit Wächtern, Beute nach Entfernung, Tag 150 s | im Spiel |
 | 5.3 | [Gruft unter Adorf](dungeons.md), Spielstand am Tag | im Spiel |
 | 5.4 | Stufen, Skillbaum, erste aktive Fähigkeiten, Ausrüstung mit zufälligen Werten | im Spiel |
+| 5.4g | Vier Aspekte mit acht Fähigkeiten, Stufe 20, Schwierigkeit wächst mit | im Spiel |

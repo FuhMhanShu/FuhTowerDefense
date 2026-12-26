@@ -22,13 +22,17 @@ struct LairKind {
     int gold = 0, points = 0;
     Materials loot;
 };
-inline std::array<LairKind, lairCount> lairKinds, cryptKinds; ///< aus balance.json, von nah nach fern; in der Gruft
+inline std::array<LairKind, lairCount> lairKinds, cryptKinds, wayKinds; ///< aus balance.json, von nah nach fern; in der Gruft; in den Dungeons am Weg
 
-inline std::string lairName(int number, bool crypt) {
+inline std::string lairName(int number, bool crypt, int way = -1) {
+    if (way >= 0) return number == lairCount ? ways[std::size_t(way)].keeper : "Kammer " + std::to_string(number);
     if (crypt) return number == lairCount ? "Gruftherr" : "Sarkophag " + std::to_string(number);
     return number == lairCount ? "Höhle" : "Grab " + std::to_string(number);
 }
-inline const char* lairPart(const fuhgame::entity::Registry& registry) { return currentLevel(registry).dungeon ? "crypt" : "lairs"; }
+inline std::string lairPart(const fuhgame::entity::Registry& registry) {
+    const auto level = currentLevel(registry);
+    return wayOf(level.id) >= 0 ? "way-" + level.id : level.dungeon ? "crypt" : "lairs";
+}
 
 struct Lairs {
     struct State { bool awake = false, looted = false; std::vector<std::string> alive; };
@@ -60,13 +64,14 @@ inline fuhgame::project::NativeSystem lairSystem() {
     return {{"tower-defense.lairs", entity::Phase::Fixed, -1, {entity::ComponentAccess::write<Lairs>()}},
             [](entity::Registry& registry, const entity::SystemStep&) {
                 const bool crypt = currentLevel(registry).dungeon;
-                const auto& kinds = crypt ? cryptKinds : lairKinds;
+                const int way = wayOf(currentLevel(registry).id);
+                const auto& kinds = way >= 0 ? wayKinds : crypt ? cryptKinds : lairKinds;
                 entity::Entity state{};
                 bool found = false;
                 registry.each<Lairs>([&](entity::Entity entity, Lairs&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    registry.emplace<Lairs>(state, kept<Lairs>(registry, lairPart(registry)));
+                    registry.emplace<Lairs>(state, kept<Lairs>(registry, lairPart(registry).c_str()));
                     for (int i = 1; i <= lairCount; ++i) {
                         const auto place = registry.create();
                         const std::string at = "lair-" + std::to_string(i);
@@ -107,7 +112,9 @@ inline fuhgame::project::NativeSystem lairSystem() {
                 }
 
                 std::vector<std::string> nearby;
+                const float tough = toughness(registry);
                 registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& hero) { nearby = hero.nearby; });
+                if (way >= 0) lairs.day = clock.day; // dort kommt nichts wieder
                 if (clock.day != lairs.day || !day) { // zur Dämmerung kriechen die Wächter zurück, am Morgen ist alles wie neu
                     for (auto& place : lairs.places) {
                         for (const auto& name : place.alive) registry.emplace<runtime::DespawnRequest>(registry.create(), runtime::DespawnRequest{name});
@@ -127,7 +134,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
                         place.awake = true;
                         int number = 0;
                         for (const auto* type : kind.guards) {
-                            auto guard = spawnOf(*type, clock.day * 10 + i * 3 + ++number);
+                            auto guard = spawnOf(*type, clock.day * 10 + i * 3 + ++number, tough);
                             guard.id = at + "-" + std::to_string(clock.day) + "-" + std::to_string(number);
                             guard.route.clear();
                             guard.arriveDistance = 0.f;
@@ -155,8 +162,8 @@ inline fuhgame::project::NativeSystem lairSystem() {
                         roll(chance);
                         if (crypt || roll(chance) < findChance[std::size_t(i)])
                             registry.emplace<GearFind>(registry.create(), GearFind{crypt ? i + 3 : i, kind.boss > 1.f ? int(Epic) : crypt || i == lairCount - 1 ? int(Rare) : int(Common)});
-                        lairs.message = lairName(i + 1, crypt) + ": +" + std::to_string(gold) + " Gold, " + costText(found) +
-                                        (kind.points > 0 ? ", " + std::to_string(kind.points) + (kind.points > 1 ? " Skillpunkte" : " Skillpunkt") : "") + (kind.boss > 1.f ? ", Glockenklöppel" : "");
+                        lairs.message = lairName(i + 1, crypt, way) + ": +" + std::to_string(gold) + " Gold, " + costText(found) +
+                                        (kind.points > 0 ? ", " + std::to_string(kind.points) + (kind.points > 1 ? " Skillpunkte" : " Skillpunkt") : "") + (kind.boss > 1.f && way < 0 ? ", Glockenklöppel" : "");
                         pay("game.gold", gold);
                         pay("game.wood", found.wood);
                         pay("game.stone", found.stone);
@@ -175,6 +182,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
 /// Meldung, solange es eine gibt, sonst wie viele Fundorte noch unberührt sind.
 inline std::string lairText(const fuhgame::entity::Registry& registry) {
     const bool crypt = currentLevel(registry).dungeon;
+    const int way = wayOf(currentLevel(registry).id);
     Lairs lairs;
     registry.each<Lairs>([&](fuhgame::entity::Entity, const Lairs& value) { lairs = value; });
     int open = 0;
@@ -184,10 +192,11 @@ inline std::string lairText(const fuhgame::entity::Registry& registry) {
         for (const auto& at : hero.nearby)
             for (int i = 1; i <= lairCount; ++i)
                 if (const auto& alive = lairs.places[std::size_t(i - 1)].alive; !alive.empty() && at == "lair-" + std::to_string(i))
-                    fight = lairName(i, crypt) + ": noch " + std::to_string(alive.size()) + " Wächter";
+                    fight = lairName(i, crypt, way) + ": noch " + std::to_string(alive.size()) + " Wächter";
     });
     if (!fight.empty()) return fight;
-    return (lairs.message.empty() ? "" : lairs.message + ", ") + (crypt ? "Sarkophage offen: " : "Gräber und Höhlen offen: ") + std::to_string(open);
+    if (!lairs.message.empty()) return lairs.message + ", offen: " + std::to_string(open);
+    return std::string(way >= 0 ? "Kammern offen: " : crypt ? "Sarkophage offen: " : "Gräber und Höhlen offen: ") + std::to_string(open);
 }
 
 } // namespace towerdefense

@@ -1,4 +1,4 @@
-"""Schreibt die Tabellen im Spielhandbuch aus balance.json, game.json und prefabs/enemies.
+"""Schreibt die Tabellen im Spielhandbuch aus balance.json, assets/reise.json, game.json und prefabs/enemies.
 
     python3 tools/handbuch_zahlen.py            # Tabellen neu schreiben
     python3 tools/handbuch_zahlen.py --pruefen  # nur prüfen (CI): Fehler, wenn eine Tabelle veraltet ist
@@ -87,26 +87,42 @@ def tabellen():
     g, a = b["growth"], b["gear"]
     p = lambda werte, plus="+": plus + " / ".join(zahl(round(100 * x, 1)) for x in werte) + " %"
     punkte = lambda werte: "+" + " / ".join(zahl(x) for x in werte)
-    out["held-stufen"] = tabelle(["Stufe", *[str(i + 2) for i in range(len(g["levels"]))]], [["Erfahrung", *[zahl(x) for x in g["levels"]]]])
-    out["held-koennen"] = tabelle(["Zweig", "Wirkung Stufe 1 / 2 / 3"], [
-        ["Kampf", p(g["damage"]) + " Schaden, " + punkte(g["health"]) + " Leben"], ["Erkundung", p(g["speed"]) + " Tempo, " + p(g["rest"]) + " Erholung"],
-        ["Beute", p(g["loot"]) + " Beute aus Kisten und Gräbern"]])
-    w, c = g["whirl"], g["cry"]
-    out["held-faehigkeiten"] = tabelle(["Fähigkeit", "Taste", "Ab Stufe", "Wirkung", "Wartezeit"], [
-        ["Rundumschlag", "F", str(w["level"]), f"{zahl(w['damage'])}-facher Schaden an allen im Umkreis von {zahl(w['radius'])} m", f"{zahl(w['wait'])} s"],
-        ["Kriegsruf", "G", str(c["level"]), f"{zahl(c['seconds'])} s lang schlägt sie {zahl(c['pace'])}-mal so schnell und nimmt {zahl(100 * c['armour'])} % weniger Schaden", f"{zahl(c['wait'])} s"]])
+    stufen = g["levels"]
+    out["held-stufen"] = tabelle(["Stufe", "Erfahrung insgesamt"], [[f"{i + 2} bis {min(i + 6, len(stufen) + 1)}", " / ".join(zahl(x) for x in stufen[i:i + 5])] for i in range(0, len(stufen), 5)])
+    k, s, h2, n = g["blade"], g["storm"], g["guard"], g["scout"]
+    out["held-koennen"] = tabelle(["Aspekt", "Dauerhaft, Rang 1 bis 5", "Fähigkeiten (Rang 1, Rang 3)", "Meisterschaft (Rang 5)"], [
+        ["**Klinge**", p(k["damage"]) + " Schaden", "Rundumschlag, Klingensturm", f"Blutdurst: Jeder Treffer heilt {zahl(k['leech'])} Leben"],
+        ["**Sturm**", "Hiebe springen auf Nachbarn über: " + p(s["spark"], "") + " Schaden", "Blitzschlag, Donnerwetter", f"Gewitterherz: {zahl(100 * s['quicker'])} % kürzere Wartezeiten"],
+        ["**Hüterin**", punkte(h2["health"]) + " Leben, " + p(h2["armour"]) + " Schutz", "Kriegsruf, Runenkreis", f"Walküre: Einmal am Tag steht sie mit {zahl(100 * h2['rise'])} % Leben wieder auf"],
+        ["**Spürnase**", p(n["speed"]) + " Tempo, " + p(n["rest"]) + " Erholung, " + p(n["loot"]) + " Beute", "Windschritt, Goldrausch", "Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung"]])
+    f = g["abilities"]
+    fach, prozent = lambda x: f"{zahl(x)}-facher Schaden", lambda x: f"{zahl(round(100 * x, 1))} %"
+    out["held-faehigkeiten"] = tabelle(["Fähigkeit", "Taste", "Aspekt, Rang", "Wirkung", "Wartezeit"], [[*zeile, f"{zahl(f[i]['wait'])} s"] for i, zeile in (
+        ("whirl", ["Rundumschlag", "F", "Klinge 1", f"{fach(f['whirl']['damage'])} an allen im Umkreis von {zahl(f['whirl']['radius'])} m, sie fliegen weg"]),
+        ("bladestorm", ["Klingensturm", "X", "Klinge 3", f"{zahl(f['bladestorm']['seconds'])} s lang alle {zahl(f['bladestorm']['beat'])} s {fach(f['bladestorm']['damage'])} ringsum, auch im Laufen"]),
+        ("bolt", ["Blitzschlag", "Q", "Sturm 1", f"{fach(f['bolt']['damage'])} an den {zahl(f['bolt']['targets'])} nächsten Untoten, bis {zahl(f['bolt']['reach'])} m weit"]),
+        ("thunder", ["Donnerwetter", "J", "Sturm 3", f"{zahl(f['thunder']['seconds'])} s lang schlagen Blitze bis {zahl(f['thunder']['reach'])} m weit ein, je {fach(f['thunder']['damage'])} im Umkreis von {zahl(f['thunder']['radius'])} m"]),
+        ("cry", ["Kriegsruf", "G", "Hüterin 1", f"{zahl(f['cry']['seconds'])} s lang schlägt sie {zahl(f['cry']['pace'])}-mal so schnell und nimmt {prozent(f['cry']['armour'])} weniger Schaden"]),
+        ("circle", ["Runenkreis", "P", "Hüterin 3", f"heilt Wilma um {prozent(f['circle']['share'])} und flickt Türme und Mauern in der Nähe ebenso"]),
+        ("dash", ["Windschritt", "U", "Spürnase 1", f"{zahl(f['dash']['seconds'])} s lang {zahl(f['dash']['pace'])}-mal so schnell, {prozent(f['dash']['armour'])} weniger Schaden"]),
+        ("haul", ["Goldrausch", "O", "Spürnase 3", f"{zahl(f['haul']['seconds'])} s lang bringen besiegte Untote {prozent(f['haul']['share'])} mehr Gold"]))])
+    j = b["journey"]
+    ware = lambda w: ", ".join(f"{zahl(w[i])} {n}" for i, n in (("gold", "Gold"), ("wood", "Holz"), ("stone", "Stein"), ("iron", "Eisen")) if w[i])
+    out["nachschub"] = tabelle(["Gehaltener Ort", "Schickt jeden Morgen"], [[p["name"], ware(p["supply"])] for p in load("assets/reise.json")["places"] if (ROOT / f"levels/{p['id']}.json").exists()])
+    out["zaeher"] = tabelle(["Je gehaltenem Ort", "Je Stufe Wilmas", "Leben eines Ortes", "Geschenk zur Ankunft"], [[f"+{prozent(j['toughPerPlace'])}", f"+{prozent(j['toughPerLevel'])}", zahl(j["lives"]), ware(j["arrival"])]])
     out["ausruestung"] = tabelle(["Eigenschaft", "Gewöhnlich", "Selten", "Episch", "Einzigartig"], [
         [n, *[("+" + (zahl(x) if k == "health" else zahl(round(100 * x, 1)) + " %")) for x in a[k]]] for k, n in
         (("damage", "Schaden (Waffe)"), ("health", "Leben (Rüstung)"), ("armour", "Schutz (Rüstung)"), ("loot", "Beute (Tasche)"), ("speed", "Tempo"))])
     zahlwort = lambda g, i: f"{g.count(i)} {GEGNER[i]}"
-    def orte(namen, liste):
+    def orte(namen, liste, chef="Gruftherr"):
         def waechter(p):
             boss = p["guards"][:1] if p["boss"] > 1 else []
             rest = p["guards"][len(boss):]
-            text = [f"Gruftherr ({zahl(b['enemies'][i]['health'] * p['boss'])} Leben)" for i in boss]
+            text = [f"{chef} ({zahl(b['enemies'][i]['health'] * p['boss'])} Leben)" for i in boss]
             return ", ".join(text + [zahlwort(rest, i) for i in GEGNER if i in rest])
         return tabelle(["Fundort", "Wächter", "Beute", "Skillpunkte"], [[n, waechter(p), material(p), str(p["points"] or "–")] for n, p in zip(namen, liste)])
     out["fundorte"] = orte(("Grab 1", "Grab 2", "Höhle"), b["lairs"])
+    out["wege"] = orte(("Kammer 1", "Kammer 2", "ganz hinten"), b["ways"], "Anführer")
     out["gruft"] = orte(("Sarkophag 1", "Sarkophag 2", "Altar"), b["crypt"])
     start = {v["id"]: v["initial"] for v in load("game.json")["variables"]}
     out["vorrat"] = tabelle(["", "Gold", "Holz", "Stein", "Eisen"], [

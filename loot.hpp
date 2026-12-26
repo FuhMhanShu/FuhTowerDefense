@@ -88,6 +88,7 @@ inline fuhgame::project::NativeSystem lootSystem() {
                         const int gold = withLoot(chestGold, more);
                         const Materials found = withLoot(chestMaterials, more);
                         giveExperience(registry, chestXp);
+                        if (currentGrowth(registry).mastered(ScoutAspect) && loot.empty.size() == 1) registry.emplace<GearFind>(registry.create(), GearFind{3, int(Rare)});
                         loot.message = "Kiste: +" + std::to_string(gold) + " Gold, " + costText(found);
                         for (const auto& [variable, amount] : {std::pair{"game.gold", gold}, {"game.wood", found.wood}, {"game.stone", found.stone}, {"game.iron", found.iron}}) {
                             const auto reward = registry.create();

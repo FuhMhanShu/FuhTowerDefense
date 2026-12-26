@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "name": "Blitz schlägt ein",
+  "duration": 0.735,
+  "layers": [
+    {
+      "id": "1-funken",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.735,
+      "size": 0.45,
+      "color": [
+        0.45,
+        0.9,
+        1,
+        0.8
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 767,
+        "speed": 8,
+        "spread": 1.5,
+        "lifetime": 0.45,
+        "grow": 0.0,
+        "gravity": -10,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 0.8,
+        "blend": "additive",
+        "streak": 0.03
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.0816,
+          1
+        ],
+        [
+          0.0836,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "2-licht",
+      "kind": "light",
+      "start": 0,
+      "end": 0.25,
+      "intensity": 7,
+      "size": 2.4,
+      "color": [
+        0.5,
+        0.85,
+        1,
+        1
+      ],
+      "intensityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

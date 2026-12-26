@@ -5430,47 +5430,22 @@
         ]
       },
       {
-        "id": "game-over",
-        "when": {
-          "event": "variable",
-          "source": "game.lives"
-        },
-        "if": [
-          {
-            "variable": "game.lives",
-            "compare": "<=",
-            "value": 0
-          }
-        ],
-        "then": [
-          {
-            "do": "lose",
-            "text": "Der Bergfried ist gefallen! Die Zombies haben die Osterburg."
-          }
-        ]
-      },
-      {
         "id": "win",
         "when": {
           "event": "variable",
-          "source": "game.nights"
+          "source": "game.journey"
         },
         "if": [
           {
-            "variable": "game.nights",
+            "variable": "game.journey",
             "compare": ">=",
-            "value": 3
-          },
-          {
-            "variable": "game.lives",
-            "compare": ">",
-            "value": 0
+            "value": 1
           }
         ],
         "then": [
           {
             "do": "win",
-            "text": "Drei Nächte überstanden. Die Osterburg hält stand!"
+            "text": "Alle Orte gehalten. Das Vogtland atmet auf!"
           }
         ]
       }

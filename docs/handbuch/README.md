@@ -2,11 +2,12 @@
 
 ![Adorf am Vormittag](../images/adorf.jpg)
 
-Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der Ort gerettet.
+Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der Ort gerettet und der nächste ruft um Hilfe.
 
 | Kapitel | Inhalt |
 | --- | --- |
-| [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, Stufen und Ausrüstung |
+| [Reise](reise.md) | Karte des Vogtlands, Hilferufe, Dungeons am Weg, gehaltene und gefallene Orte |
+| [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
@@ -30,8 +31,8 @@ Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspr
 | **Nacht** | bis der letzte Gegner weg ist | Türme bauen und ausbauen geht weiter, dazu Tore öffnen und Fallen auslösen |
 
 - **N** startet die Nacht sofort.
-- **Verloren** ist das Spiel, wenn alle 50 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben.
-- **Gewonnen** hast du nach der dritten Nacht.
+- **Verloren** ist ein Ort, wenn alle 50 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben. Du kannst ihn [zurückerobern](reise.md#ein-ort-fällt).
+- **Gehalten** ist er nach der dritten Nacht. Wer alle Orte hält, hat gewonnen.
 
 ![Morgen, Mittag, Nacht und Gewitter](../images/himmel-wetter.jpg)
 
@@ -44,7 +45,7 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 | Betriebsart | Klicks in der Landschaft | Karten unten |
 | --- | --- | --- |
 | **Bauen** (B) | Bauplätze, Mauern, Tore, Gräben und Fallen wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
-| **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), Zur Basis, Halt |
+| **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), gelernte Fähigkeiten, Zur Basis, Halt |
 
 **Kamera:** Beim Bauen ist sie frei. Mit Wilma bleibt sie immer bei ihr; verdeckt ein Haus die Sicht, weicht sie von selbst aus.
 
@@ -63,9 +64,10 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **B** | Betriebsart Bauen, nochmal: Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
 | **H** | Betriebsart Wilma |
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
-| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihr Können |
+| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihre [Aspekte](held.md#aspekte) |
 | **I** | [Ausrüstung](held.md#ausrüstung) von Wilma |
-| **F**, **G** | [Rundumschlag, Kriegsruf](held.md#fähigkeiten) |
+| **F X**, **Q J**, **G P**, **U O** | [Fähigkeiten](held.md#fähigkeiten) von Klinge, Sturm, Hüterin und Spürnase |
+| **M** | [Reisekarte](reise.md) (nur am Tag) |
 | **N** | Nacht starten |
 | **V** | Wetter durchschalten (nur zum Ansehen) |
 | **W A S D**, **Q E** | Kamera verschieben (nur beim Bauen), drehen |
@@ -77,7 +79,7 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 
 ## Grafik einstellen
 
-Im Startbildschirm oder in der Pause (**Esc**) führt **Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur und mehr. Die Wirkung ist
+Im Startbildschirm oder in der Pause (**Esc**) führt **Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur, Partikel und mehr. Die Wirkung ist
 sofort zu sehen, die Wahl bleibt gespeichert. Mit `--quality high` gibt es andere Schalter als mit `--quality standard`. **Automatisch anpassen** lässt
 Teile weg, wenn das Bild ruckelt; ausgeschaltet bleibt alles, wie es gewählt ist.
 

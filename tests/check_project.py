@@ -74,9 +74,17 @@ for path, (level, ids) in levels.items():
         assert i in ids, f"{path}: {i} fehlt"
     assert path != "levels/adorf.json" or "gruft" in ids, f"{path}: Eingang zur Gruft fehlt"
     ends = {a["do"] for r in level["logic"]["rules"] for a in r["then"]}
-    assert {"win", "lose"} <= ends, f"{path}: Regeln für Sieg und Niederlage fehlen"
+    assert "win" in ends, f"{path}: Regel für das Ende der Reise fehlt"
+# Reisekarte: Was es als Level gibt, muss das Spiel auch laden dürfen (Form und Straßen prüft tests/journey_test.cpp)
+journey = load("assets/reise.json")
+for spot in journey["places"] + journey["ways"]:
+    path = f"levels/{spot['id']}.json"
+    assert path in project["levels"] or not (root / path).exists(), f"{path} fehlt in project.json"
+stops = {p["id"] for p in journey["places"]}
+for path, (level, ids) in levels.items():
+    assert path == project["startLevel"] or level["id"] in stops, f"{path}: Ort fehlt in assets/reise.json"
 variables = {v["id"] for v in load(project["game"])["variables"]}
-assert {"gold", "skillpoints", "lives", "wave", "day", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
+assert {"gold", "skillpoints", "journey", "fallen", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
 # Geodaten brauchen Quellenangaben, auch im Spiel: auf dem Startbildschirm (game.json, "credits")
 shown = " ".join(load(project["game"]).get("credits", []))
 assert "Comic Relief" in shown, "Startbildschirm: Schrift fehlt"

@@ -109,7 +109,9 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4f ◐ | [Horden](concepts/horden.md) (vorgezogen): Schwärme, große Nächte in Pulks und Druckwellen fertig (25.12.2026), Zombie-Katapult fertig (26.12.2026), dann Wutleiste und Boni | TD-08 | Eine Nacht mit 200 Gegnern ist gewinnbar und läuft flüssig |
 | 5.4e | Prolog und Adorf erzählen: Sprechblasen, eine Bildtafel, überspringbar | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
 | 5.5 | Drachenhöhle Syrau mit Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
-| 5.6 | Reisekarte des Vogtlands: Orte aufdecken und auswählen ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Wilma, Vorräte und Skills reisen mit |
+| 5.4g ✅ | Wilma: vier [Aspekte](concepts/held.md) mit acht Fähigkeiten, Schwierigkeit wächst mit (26.12.2026) | GE-07 | Jeder Aspekt bringt sie messbar weiter |
+| 5.6 ✅ | [Reise](handbuch/reise.md) (vorgezogen, 26.12.2026): Karte, Hilferufe, eigener Zustand je Ort, Nachschub, Zurückerobern, drei Dungeons am Weg ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Drei Orte lassen sich nacheinander halten; Wilma, Vorräte und Skills reisen mit |
+| 5.8 | Umland von Adorf zum Erkunden (Offenes Vogtland, Stufe 2) | AI-3 | Wilma läuft über die Ortsgrenze hinaus und zurück |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 
 **Abnahme:** Spielstand laden ergibt dieselbe Nacht; die Glocke ist in einem Durchlauf erreichbar.
@@ -142,8 +144,8 @@ Balancing, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
 
 ## Offenes Vogtland (langfristig)
 
-Das ganze Vogtland frei erkunden, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reisekarte kommt in M5,
-das Umland der Orte und die zusammenhängende Welt folgen nach der Demo (M6). **Abnahme je Stufe:** für sich spielbar.
+Das ganze Vogtland als Sandkasten, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reise gibt es seit M5,
+das Umland beginnt mit Adorf (5.8), die zusammenhängende Welt folgt nach der Demo (M6). **Abnahme je Stufe:** für sich spielbar.
 
 ## Optional
 
