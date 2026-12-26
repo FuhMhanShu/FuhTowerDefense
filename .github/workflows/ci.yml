@@ -277,6 +277,7 @@ jobs:
           run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:12000 | tee thrown.log
           grep -q "ist gefallen" thrown.log
           grep -q "Native HUD: Türme: 0" thrown.log
+          cp klein/balance.json rich/ # der Tippfehler von oben
           # Öl und Feuer: Ein Klick zündet den Ölgraben, er brennt aus, am nächsten Tag ist er wieder voll.
           O=ditch-2,ditch-2,ditch-2,ditch-4,ditch-4,ditch-4
           timeout 400 build/fuh_tower_defense rich --quality standard --level adorf --pick $O,key:n,wait:900,ditch-2,until:Feuer:_1_brennen:60,until:Feuer:_0_brennen:1200,ditch-2,wait:5,until:Tag_2:9000,key:n,wait:900,ditch-2,ditch-4,until:3_gez:60 2>&1 | tee fire.log
