@@ -195,7 +195,8 @@ inline std::string lairText(const fuhgame::entity::Registry& registry) {
                     fight = lairName(i, crypt, way) + ": noch " + std::to_string(alive.size()) + " Wächter";
     });
     if (!fight.empty()) return fight;
-    return (lairs.message.empty() ? "" : lairs.message + ", ") + (way >= 0 ? "Kammern offen: " : crypt ? "Sarkophage offen: " : "Gräber und Höhlen offen: ") + std::to_string(open);
+    if (!lairs.message.empty()) return lairs.message + ", offen: " + std::to_string(open);
+    return std::string(way >= 0 ? "Kammern offen: " : crypt ? "Sarkophage offen: " : "Gräber und Höhlen offen: ") + std::to_string(open);
 }
 
 } // namespace towerdefense

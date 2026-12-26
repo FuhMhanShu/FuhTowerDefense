@@ -105,6 +105,12 @@ int main(int argc, char** argv) {
         lines.push_back(towerdefense::heroText(registry));
         if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
+        for (auto& line : lines) { // mehr als 120 Zeichen lehnt die Engine ab, dann stünde das Spiel still
+            if (line.size() <= 120) continue;
+            std::size_t end = 117;
+            while (end > 0 && (static_cast<unsigned char>(line[end]) & 0xC0) == 0x80) --end;
+            line = line.substr(0, end) + "...";
+        }
         while (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
         return lines;
     };
