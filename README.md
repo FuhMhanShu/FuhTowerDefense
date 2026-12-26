@@ -27,6 +27,7 @@ build/fuh_tower_defense .                        # Tutorial „Am Milmesgrund“
 build/fuh_tower_defense . --level adorf          # gleich nach Adorf
 build/fuh_tower_defense . --level osterburg      # Osterburg in Weida
 build/fuh_tower_defense . --level elsterberg     # Burgruine Elsterberg
+build/fuh_tower_defense . --level markneukirchen # Markneukirchen, Stadt der Musikinstrumente
 
 build/fuh_tower_defense . --quality standard     # schwächere Hardware
 build/fuh_tower_defense . --benchmark-stages all # Bildzeit in sechs Grafikstufen messen
@@ -47,14 +48,14 @@ Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 | Im Spiel | Fehlt noch |
 | --- | --- |
 | [Tutorial](docs/concepts/milmesgrund.md) mit Anleitung Schritt für Schritt | Dialoge und Bildtafeln der [Story](docs/concepts/story.md) |
-| Adorf und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
+| Adorf, Markneukirchen und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
 | Wilma als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu vier Aspekte mit acht Fähigkeiten und Ausrüstung | Drachen und Einzelstücke |
 | Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, drei Dungeons am Weg, Speichern am Tag | Drachenhöhle Syrau, Finale in Plauen, freies Umland |
 | [Klänge und Musik](docs/concepts/audio.md): 86 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |
-| Rollstein, Pulverfass, Balkenfalle | |
+| Rollstein, Ölfass, Balkenfalle | |
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
 | Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffen |

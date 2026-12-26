@@ -6,7 +6,7 @@ Alles, was im Spiel passiert, ist zu hören. Das Spiel liefert Dateien und Zuord
 | Wo | Was |
 | --- | --- |
 | `audio.json` | welcher Klang bei welchem Ereignis, Lautstärke, Reichweite, Mischung |
-| `assets/audio/` | 175 kurze Klänge und acht Musikstücke, OGG, zusammen rund 7 MB |
+| `assets/audio/` | 198 kurze Klänge und neun Musikstücke, OGG, zusammen rund 8 MB |
 | `audio.hpp` | meldet, was nur das Spiel weiß: Kiste, Tor, Stufe, Fund, Horn, König, Musikwechsel |
 | `tools/make_audio.py`, `tools/audio/` | erzeugt alle Dateien |
 
@@ -20,6 +20,7 @@ Alle Stücke sind eigene Kompositionen über dasselbe Motiv (d f g a), damit sie
 | `tag` | Tag | Dreivierteltakt, Laute, Blockflöte, leichte Trommel |
 | `daemmerung` | Dämmerung | Bordun, Herzschlag, Streicher |
 | `nacht` | Nacht | treibende Bässe, Kriegstrommeln, Horn |
+| `totentanz` | Nacht in Markneukirchen (`music` in `assets/reise.json`) | schräger Dreher, zwei Geigen, Tuba, Trommel |
 | `koenig` | solange der Zombie-König lebt | schneller, mit Chor |
 | `gruft` | in der Gruft | Wind, Tropfen, ferne Stimmen, Glocken |
 | `sieg`, `niederlage` | Ende | hell in Dur, leise in Moll |
@@ -29,6 +30,8 @@ Alle Stücke sind eigene Kompositionen über dasselbe Motiv (d f g a), damit sie
 Schüsse, Einschläge, Schläge, Schritte, Verletzte und Besiegte erkennt die Engine an den Modellnamen, etwa `shot.frost-shot` oder `struck.palisade`.
 Für einen neuen Gegner reicht oft nichts: `death.hexe` fällt auf `death` zurück. Einen eigenen Klang bekommt er mit einem Eintrag in `audio.json`.
 
+Feuer: `fire.light` beim Zünden, `fire.burn` knistert, solange es brennt.
+
 Jeder häufige Klang hat zwei bis sechs Varianten und schwankt etwas in Höhe und Lautstärke.
 
 ## Stimmen
@@ -36,6 +39,7 @@ Jeder häufige Klang hat zwei bis sechs Varianten und schwankt etwas in Höhe un
 | Wer | Klänge | Wann |
 | --- | --- | --- |
 | Zombies | 16 (`zombie-stoehnen`, `zombie-murmeln`): Stöhnen, Gemurmel in Silben, Blubbern, kurzes Grunzen; Läufer, Kriecher, Seuche, Ritter, Koloss eigene | je mehr in der Nähe, desto dichter |
+| Totenkapelle | Geige 5, Trommel 3, Tuba 3, Tusch des Kapellmeisters 2, alle in d-Moll wie der `totentanz` | solange sie leben, bis 100 m: Man hört, wo sie sind |
 | Dorfleute | 14 je Mann und Frau: Sätze in einer erfundenen Sprache, Fragen, Rufe, ein Lachen, ein Summen | nur am Tag, bis 34 m |
 | Gruß | je 3 | wenn Wilma bis auf 4 m herankommt |
 | Hunde, Kühe, Schafe | 3 bis 4 | ab und zu, bis 55 m |

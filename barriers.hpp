@@ -152,6 +152,29 @@ inline fuhgl::render::MeshData ditch() {
     return lighten(m.build(.05f), .003f).mesh;
 }
 
+/// Ölgraben: statt Wasser schwarzes Öl bis zum Rand, am Ende steht ein Fass mit Kelle. `burnt`: verkohlt und fast leer.
+inline fuhgl::render::MeshData oilDitch(bool burnt = false) {
+    Kit m;
+    const Vec3 earth = burnt ? Vec3{.09f, .08f, .07f} : Vec3{.25f, .17f, .10f}, oil{.05f, .035f, .045f}, char_{.07f, .06f, .055f};
+    for (const float side : {-1.f, 1.f})
+        for (int i = 0; i < 9; ++i) {
+            const float x = -3.05f + .76f * float(i), h = .56f + .09f * vary(i, 2.3f + side);
+            m.add(kit::ball({x, .02f, side * (1.14f + .05f * vary(i, 3.7f))}, {.62f, h, .44f}), earth);
+        }
+    m.add(kit::box({0, burnt ? .02f : .14f, 0}, {6.9f, .44f, 1.7f}, .04f), oil);
+    if (!burnt)
+        for (int i = 0; i < 6; ++i) m.add(kit::ball({-2.6f + 1.05f * float(i), .355f, .28f * vary(i, 2.9f)}, {.34f, .014f, .16f}), i % 2 ? Vec3{.42f, .30f, .48f} : Vec3{.24f, .38f, .46f}); // schillert
+    for (int i = 0; i < 9; ++i) {
+        const float x = -3.1f + .77f * float(i), up = (i % 2 ? .95f : 1.3f) * (burnt ? .62f : 1.f), lean = .06f * vary(i, 1.9f);
+        m.add(kit::capsule({x, 0, .55f}, {x + lean, up * .8f, -.75f}, .09f, .08f), burnt ? char_ : bark);
+        m.add(kit::capsule({x + lean, up * .8f, -.75f}, {x + lean, up, -1.08f}, .075f, .015f), burnt ? char_ : cut);
+    }
+    m.add(kit::capsule({3.15f, .55f, .95f}, {3.15f, 1.25f, .95f}, .34f, .34f), plank); // Vorratsfass
+    for (const float y : {.68f, 1.12f}) m.add(kit::capsule({3.15f, y, .95f}, {3.15f, y + .06f, .95f}, .37f, .37f), props::iron);
+    m.add(kit::capsule({3.0f, 1.45f, .9f}, {2.6f, 1.95f, .6f}, .035f, .035f), cut);
+    return lighten(m.build(.05f), .003f).mesh;
+}
+
 /// Mauer mit Zinnen und Wehrgang; die Fugen macht die Relieftextur der Engine.
 inline Masonry stoneWall(bool damaged = false) {
     using props::masonry;

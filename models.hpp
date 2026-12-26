@@ -6,9 +6,11 @@
 #include "heromodel.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
+#include "band.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
 #include "horde.hpp"
+#include "musikstadt.hpp"
 #include "osterburg.hpp"
 #include "props.hpp"
 #include "siedlung.hpp"
@@ -45,7 +47,7 @@ inline void standing(fuhgame::project::ModelMesh& model) {
         model.stand = ModelStand::Lean;
     } else if (is({"haystack"})) model.solid = ModelSolid::Box;
     else if (model.name == "windmill") model.solid = ModelSolid::Mesh;
-    else if (is({"field-tools", "sitzgruppe", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch",
+    else if (is({"field-tools", "sitzgruppe", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch",
              "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
     else if (model.name == "lantern") model.stand = ModelStand::Follow; // steht neben dem Weg
 }
@@ -72,7 +74,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames13 = job([] { return props::chestFrames(); });
     struct Siege { siege::Frames walk, die, attack, fly; };
     auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
-    auto figures = job(undead::models), heroes = job(held::models), folk = job(folk::models);
+    auto figures = job(undead::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
     auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
     const auto castle = props::baseParts();
@@ -142,6 +144,10 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"iron-gate-damaged", {barriers::gate(true, false, true)}, 0.f},
             Model{"ditch-site", {barriers::ditchSite()}, 0.f},
             Model{"ditch", {barriers::ditch()}, 0.f},
+            Model{"oil-ditch", {barriers::oilDitch()}, 0.f},
+            Model{"oil-ditch-burnt", {barriers::oilDitch(true)}, 0.f},
+            Model{"flames", trapmodels::bodyFlames(), 0.f},
+            Model{"oil-puddle-fire", trapmodels::burningGround(barrelPuddle * .8f, 0.f, 15, 1.35f), 0.f},
             Model{"fence-damaged", {barriers::fence(true)}, 0.f},
             Model{"palisade-damaged", {barriers::palisade(true)}, 0.f},
             Model{"stone-wall-damaged", {ruin.rest}, 0.f, ruin.surface, "stone"},
@@ -185,6 +191,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     models.push_back(Model{"siege-attack", std::move(siegeParts.attack), 0.f});
     models.push_back(Model{"siege-zombie", std::move(siegeParts.fly), 0.f});
     for (auto& model : figures.get()) models.push_back(std::move(model));
+    Model blaze{"oil-ditch-fire", trapmodels::burningGround(3.3f, .6f, 21, 1.9f), 0.f}; // der verkohlte Graben mit Flammen darin
+    for (auto& frame : blaze.frames) fuhgl::render::sculpt::append(frame, barriers::oilDitch(true));
+    models.push_back(std::move(blaze));
+    for (auto& model : models) if (model.name == "flames") model.shine[0] = .12f, model.shine[1] = .02f, model.shine[2] = 0.f, model.besideEffect = true;
+    for (auto& model : musikstadt::models()) models.push_back(std::move(model));
+    for (auto& model : players.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));
     // Siedlung von heute (Level „Am Milmesgrund“), siehe siedlung.hpp und vorstadt.hpp

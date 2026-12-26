@@ -21,6 +21,7 @@ struct Place {
     std::string id, name, about;      ///< `about`: zweite Zeile auf der Karte
     std::string level;                ///< Level-ID, leer: angekündigt, noch nicht spielbar
     std::string picture, call, thanks;///< Bild auf der Karte, Hilferuf und Dank
+    std::string music;                ///< eigenes Stück für die Nacht (audio.json), leer: wie überall
     float x = 0.f, y = 0.f;           ///< auf assets/hud/reisekarte.png, 0..1
     int needs = 0;                    ///< so viele gehaltene Orte, bis der Hilferuf kommt
     bool left = false;                ///< Beschriftung links

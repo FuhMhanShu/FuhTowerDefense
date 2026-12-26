@@ -162,6 +162,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     blow.damage = hero.damage * values.damage * power;
                     blow.push = values.push;
                     blow.impact = impact;
+                    if (std::string(impact) == "hero-bolt") blow.flames.seconds = .2f, blow.flames.damage = 0.f; // zündet Öl an, sonst nichts
                     registry.emplace<runtime::Blast>(registry.create(), std::move(blow));
                 };
                 const auto picture = [&](fuhgl::math::Vec3 at, const char* impact) { blast(at, AbilityValues{}, 0.f, impact); };

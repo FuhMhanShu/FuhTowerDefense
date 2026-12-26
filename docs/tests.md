@@ -9,6 +9,8 @@
 - Hohe und Standard-Qualität rendern, Zeitmessung läuft (llvmpipe, keine echten FPS-Werte)
 - Ganze Partien: Wellen, Mauern, Türme, Fallen, Skills, vier Taktiken bis zum Sieg, zwei bis zur Niederlage
 - Tutorial: alle Schritte bis zur Reise nach Adorf, Neustart der Vorräte, Überspringen
+- Öl und Feuer: Ölgraben zündet per Klick und durch ein Fass, brennt aus und ist am Morgen wieder voll
+- Level Markneukirchen: Mauern neben Riesengeige und Pavillon sind dicht, die Totenkapelle spielt und schießt, Wilma erreicht Kisten, Gräber und Höhle
 - Level Osterburg und Elsterberg: Nacht ohne Türme, Rollstein, eine Taktik bis zum Sieg
 - Horden mit 60, 120 und 200 Gegnern gegen sechs Taktiken, die Mechanik mit kleinen Nächten aus `tests/klein`
 - Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`), Stufen und Ausrüstung von Wilma (`tests/growth_test.cpp`)

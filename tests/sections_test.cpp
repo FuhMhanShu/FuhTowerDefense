@@ -51,6 +51,9 @@ int main() {
     check(trapIds().size() == 8 && !trapKind("wall-1") && !trapKind("chest-1"), "acht Fallenplätze");
     check(all.stone > chests * chestMaterials.stone || all.iron > chests * chestMaterials.iron, "nicht alle Fallen an Tag 1");
     check(beamReload > beamTurns * 6.2831853f / beamSpeed + 2.f, "der Balken steht, bevor er wieder bereit ist");
+    // Feuer: Ein Brand tötet einen einfachen Zombie, reicht bis in den Pulk und ist im Regen schwächer. Der Ölgraben ist ein Ausbau des Spießgrabens.
+    check(burnDamage * burnSeconds >= zombieType.health && burnSpread >= 1.2f && burnChain >= 1, "Feuer tötet und springt über");
+    check(fireInRain < 1.f && ditchReach > 0.f && std::string(ditchStages[2].model) == "oil-ditch" && ditchStages[2].cost.iron > 0, "Ölgraben");
     check(trapKinds[1].radius + .6f > 4.6f, "ein Fass zündet das nächste");
     if (failures == 0) std::cout << "Bauabschnitte: ok\n";
     return failures == 0 ? 0 : 1;

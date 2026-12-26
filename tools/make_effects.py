@@ -27,6 +27,13 @@ def burst(name, colour, size, count, speed, life, *, spread=1.4, gravity=-6, dra
             "emissionCurve": [[0, 1], [round(edge, 4), 1], [round(min(1, edge + .002), 4), 0], [1, 0]]}
 
 
+def steady(name, colour, size, rate, speed, life, *, spread, gravity, drag, grow, box, volume=0, heat=0, streak=0):
+    """Brennt durch, bis die Engine ihn löscht (runtime::Fire)."""
+    return {"id": name, "kind": "particles", "start": 0, "end": 40, "size": size, "color": list(colour),
+            "emitter": {"spawnBox": list(box), "direction": [0, .9, 0], "rate": rate, "speed": speed, "spread": spread, "lifetime": life, "grow": grow, "gravity": gravity,
+                        "wind": [.4, 0, .15], "drag": drag, **({"blend": "alpha", "volume": volume, "heat": heat} if volume else {"blend": "additive", "streak": streak})}}
+
+
 def flash(colour, intensity, size, seconds=.35):
     return {"id": "licht", "kind": "light", "start": 0, "end": seconds, "intensity": intensity, "size": size, "color": [*colour, 1],
             "intensityCurve": [[0, 1], [.3, .7], [1, 0]]}
@@ -56,6 +63,15 @@ EFFECTS = {
     "frost-hit": ("Frost zersplittert", [
         burst("nebel", (.74, .90, 1, .75), 8.0, 11, 3.0, .9, gravity=-.2, drag=2.6, grow=.8, alpha=True, volume=3.5, box=(.6, .1, .6), up=.4),
         burst("splitter", ICE, .36, 44, 6, .6, gravity=-9, drag=.6, spread=1.4, streak=.015)]),
+    "flames": ("Ein Untoter brennt", [
+        burst("flamme", (1, .27, .035, .55), .75, 16, 2.8, .5, gravity=3.5, drag=.8, spread=.25, box=(.26, .5, .26), streak=.2, over=.45)]),
+    "oil-fire": ("Brennendes Öl", [
+        steady("qualm", (.34, .30, .29, .75), 3.6, 5, 2.6, 1.5, spread=.3, gravity=2.0, drag=.8, grow=1.0, box=(1.4, .3, 1.0), volume=4, heat=1.0),
+        steady("flammen", (1, .27, .035, .50), .7, 26, 4.4, .75, spread=.35, gravity=4.0, drag=.8, grow=0, box=(1.6, .1, 1.5), streak=.22)]),
+    "sound-hit": ("Schall trifft", [
+        burst("druck", (1, .84, .45, .5), 2.6, 16, 5.5, .4, gravity=0, drag=3, grow=1.2, spread=1.6),
+        burst("funken", GOLD, .40, 34, 6, .5, gravity=-3, drag=1.2, spread=1.7, streak=.03),
+        flash((1, .8, .4), 3.5, 1.6, .25)]),
     "hero-bolt": ("Blitz schlägt ein", [
         burst("funken", STORM, .45, 46, 8, .45, gravity=-10, drag=.8, spread=1.5, streak=.03, over=.06),
         flash((.5, .85, 1), 7, 2.4, .25)]),

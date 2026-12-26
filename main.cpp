@@ -6,6 +6,7 @@
 #include "comicfont.hpp"
 #include "crypt.hpp"
 #include "daycycle.hpp"
+#include "fire.hpp"
 #include "held.hpp"
 #include "journeymap.hpp"
 #include "hud.hpp"
@@ -76,6 +77,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(outdoors(towerdefense::lootSystem())); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(outdoors(towerdefense::wallSystem())); // ebenso
     module.systems.push_back(outdoors(towerdefense::trapSystem())); // ebenso
+    module.systems.push_back(outdoors(towerdefense::fireSystem())); // ebenso, nach Mauern und Fallen
     module.systems.push_back(outdoors(towerdefense::skillSystem())); // ebenso
     module.systems.push_back(towerdefense::soundSystem()); // vor dem Bauplatz-System: liest Zahlungen
     module.systems.push_back(outdoors(towerdefense::slotSystem()));
@@ -103,6 +105,7 @@ int main(int argc, char** argv) {
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
         lines.back() += ", " + towerdefense::lairText(registry);
         lines.push_back(towerdefense::heroText(registry));
+        if (const auto fire = towerdefense::fireText(registry); !fire.empty()) lines.push_back(fire);
         if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
         for (auto& line : lines) { // mehr als 120 Zeichen lehnt die Engine ab, dann stünde das Spiel still

@@ -12,7 +12,7 @@ Kernburg bis zum Bergfried. Auf den Seiten sperrt die Ringmauer, sie ist unzerst
 
 | Ort | Aufgabe |
 | --- | --- |
-| Auffahrt | Rollstein 1 rollt bergab, zwei Pulverfässer |
+| Auffahrt | Rollstein 1 rollt bergab, zwei Ölfässer |
 | Vorburg, Westseite | Bauabschnitte 1 bis 5, Tor in der Mitte, Gräben davor |
 | Kernburg, Westseite | Bauabschnitte 6 bis 10, Tor in der Mitte, Gräben davor |
 | Vor der Vorburg, im Kernburghof | je eine Balkenfalle |

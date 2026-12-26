@@ -75,7 +75,7 @@ def make_level(low):
             place(f"ditch-{row * 5 + i + 1}", "wall_section", x - 6, -14 + 7 * i, 90)
     place("fackel-1", "waypoint", 58, -6)
     place("fackel-2", "waypoint", 58, 6)
-    write_level(NAME, objects, SEED, {"trees": 3000}, ["@NAME@: Halte das Dorf!"], "", "",
+    write_level(NAME, objects, SEED, {"trees": 3000}, ["@NAME@: Halte das Dorf!"],
                 {"weather": "clear", "timeOfDay": 14, "wind": 0.35}, look=(40, -120))
 
 

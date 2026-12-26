@@ -8,8 +8,9 @@
 | **Adorf** | `--level adorf` | Straßen und Häuser aus echten Kartendaten, enge Gassen, langer Markt |
 | **Osterburg (Weida)** | `--level osterburg` | Bergsporn mit Ringmauer. Die Horde kommt die Auffahrt herauf |
 | **Burgruine Elsterberg** | `--level elsterberg` | Der Weg knickt im Hof ab, Türme an der Ecke erreichen beide Höfe |
+| **Markneukirchen** | `--level markneukirchen` | Echter Marktplatz mit Riesengeige und Pavillon. Hier spielt die [Totenkapelle](gegner.md#die-totenkapelle) |
 
-Regeln, Gegner und Preise sind überall gleich, nur das Tutorial hat eine eigene kleine Nacht.
+Regeln und Preise sind überall gleich. Eigene Nächte haben das Tutorial und Markneukirchen.
 
 ![Am Milmesgrund](../images/milmesgrund.jpg)
 
@@ -22,7 +23,7 @@ Regeln, Gegner und Preise sind überall gleich, nur das Tutorial hat eine eigene
 | --- | --- | --- | --- |
 | ![Basis](../images/handbuch/basis.jpg) | ![Wohnmobil](../images/handbuch/wohnmobil.jpg) | ![Kiste](../images/handbuch/kiste.jpg) | ![Bauplatz](../images/handbuch/bauplatz.jpg) |
 
-- **Basis:** Hier darf niemand ankommen. Im Tutorial ist es das Wohnmobil, in Adorf eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas.
+- **Basis:** Hier darf niemand ankommen. Im Tutorial ist es das Wohnmobil, in Adorf eine kleine Burg, in Weida der Bergfried, in Elsterberg der Palas, in Markneukirchen eine kleine Burg vor der Kirche.
 - **Kisten:** drei je Karte, jeden Morgen wieder voll. Ein Klick schickt [Wilma](held.md) hin, nur am Tag.
 
 <!-- zahlen:vorrat -->
@@ -56,6 +57,7 @@ desto besser die Beute:
 | Adorf | nördlich des Marktes | noch weiter nördlich | ganz im Westen |
 | Osterburg | südwestlich unter dem Berg | südöstlich vor der Burg | weit im Südwesten an der Straße |
 | Elsterberg | südöstlich unter der Burg | südwestlich im Tal | im Osten |
+| Markneukirchen | nördlich in der Seitenstraße | südlich in der Hohen Gasse | südwestlich hinter der Breiten Straße |
 
 - **Wecken:** Kommt [Wilma](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihr nach und sie entkommt, kehren sie um.
 - **Beute:** Sie gehört Wilma, sobald alle Wächter liegen und sie in der Nähe steht. Der goldene Schatz verschwindet dann.
@@ -151,6 +153,19 @@ Ringmauer und Mauertürme sind unzerstörbar und sperren die Seiten.
 | Turmruine | Turm im Wiederaufbau | Brunnen |
 | --- | --- | --- |
 | ![Turmruine](../images/handbuch/ruinenturm.jpg) | ![Turm im Wiederaufbau](../images/handbuch/turm-im-bau.jpg) | ![Brunnen](../images/handbuch/brunnen.jpg) |
+
+## Markneukirchen
+
+![Der Markt von Markneukirchen](../images/markneukirchen.jpg)
+
+| Riesengeige | Pavillon |
+| --- | --- |
+| ![Riesengeige](../images/handbuch/riesengeige.jpg) | ![Pavillon](../images/handbuch/musikpavillon.jpg) |
+
+Beide sind unzerstörbar und sperren die halbe Straße. Mit fünf Abschnitten daneben ist der Markt dicht. Was echt und was erfunden ist:
+[Level Markneukirchen](../concepts/markneukirchen.md#was-echt-ist-und-was-nicht).
+
+## Was ist echt?
 
 Was an beiden Burgen belegt und was erfunden ist, steht bei [Osterburg](../concepts/osterburg.md) und
 [Elsterberg](../concepts/elsterberg.md).

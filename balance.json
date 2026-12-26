@@ -104,6 +104,10 @@
       "rounds": 10,
       "cargoEvery": 2
     },
+    "fiddler": {"health": 9, "lives": 1, "gold": 9, "points": 0, "arriveDistance": 2.9, "strength": 0.6, "aura": {"radius": 7, "speed": 1.35, "strength": 1, "armour": 0}},
+    "drummer": {"health": 14, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 0.8, "aura": {"radius": 7, "speed": 1, "strength": 2, "armour": 0}},
+    "tubist": {"health": 20, "lives": 2, "gold": 14, "points": 0, "arriveDistance": 3, "strength": 1.5, "throwRange": 15, "throwDamage": 6, "throwInterval": 3},
+    "maestro": {"health": 110, "lives": 6, "gold": 60, "points": 1, "arriveDistance": 3.3, "strength": 7, "aura": {"radius": 10, "speed": 1.25, "strength": 1.6, "armour": 0.35}},
     "king": {
       "health": 240,
       "lives": 15,
@@ -143,6 +147,35 @@
       {"at": 112, "zombie": 25, "tank": 1, "king": 1}
     ]
   ],
+  "placeNights": {
+    "markneukirchen": [
+      [
+        {"at": 0, "zombie": 9, "fiddler": 1},
+        {"at": 16, "zombie": 12, "drummer": 1},
+        {"at": 34, "zombie": 13, "fiddler": 1},
+        {"at": 52, "runner": 8, "zombie": 5},
+        {"at": 68, "zombie": 12, "drummer": 1, "fiddler": 1}
+      ],
+      [
+        {"at": 0, "zombie": 13, "fiddler": 1},
+        {"at": 15, "runner": 10, "crawler": 4, "drummer": 1},
+        {"at": 32, "zombie": 17, "tubist": 1, "fiddler": 1},
+        {"at": 50, "zombie": 14, "plague": 4, "drummer": 1},
+        {"at": 68, "runner": 12, "zombie": 6, "fiddler": 2},
+        {"at": 86, "zombie": 18, "tubist": 2, "drummer": 1, "maestro": 1}
+      ],
+      [
+        {"at": 0, "zombie": 17, "fiddler": 2},
+        {"at": 14, "runner": 14, "crawler": 6, "drummer": 1},
+        {"at": 30, "zombie": 19, "tubist": 2, "fiddler": 1},
+        {"at": 48, "zombie": 16, "plague": 6, "knight": 2, "drummer": 2},
+        {"at": 66, "runner": 18, "fiddler": 2},
+        {"at": 82, "zombie": 20, "tank": 1, "tubist": 2, "drummer": 1},
+        {"at": 100, "zombie": 16, "knight": 3, "fiddler": 2, "maestro": 1},
+        {"at": 120, "zombie": 20, "drummer": 2, "tubist": 1, "king": 1}
+      ]
+    ]
+  },
   "tutorialNight": [{"at": 0, "zombie": 5}, {"at": 10, "zombie": 7}, {"at": 22, "zombie": 6, "runner": 2}],
   "walls": {
     "acceptedDetour": 60,
@@ -151,7 +184,19 @@
     "stone-wall": {"wood": 0, "stone": 10, "iron": 2, "health": 1000},
     "gate": {"wood": 6, "stone": 0, "iron": 1, "health": 160},
     "iron-gate": {"wood": 0, "stone": 6, "iron": 3, "health": 700},
-    "ditch": {"wood": 8, "stone": 0, "iron": 0}
+    "ditch": {"wood": 8, "stone": 0, "iron": 0},
+    "oil-ditch": {"wood": 6, "stone": 0, "iron": 2}
+  },
+  "fire": {
+    "damage": 2.5,
+    "seconds": 4,
+    "spread": 1.7,
+    "chain": 3,
+    "ditchSeconds": 14,
+    "ditchReach": 2,
+    "puddleSeconds": 6,
+    "puddleRadius": 3.5,
+    "inRain": 0.4
   },
   "traps": {
     "fuseSeconds": 0.35,
@@ -215,7 +260,7 @@
     "lives": 50,
     "toughPerPlace": 0.7,
     "toughPerLevel": 0.03,
-    "toughPlaces": 3,
+    "toughPlaces": 2,
     "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }
 }

@@ -11,7 +11,8 @@
     "levels/gruft.json",
     "levels/raubritterkeller.json",
     "levels/versunkene-kapelle.json",
-    "levels/alter-stollen.json"
+    "levels/alter-stollen.json",
+    "levels/markneukirchen.json"
   ],
   "game": "game.json",
   "audio": "audio.json",
@@ -156,6 +157,30 @@
       "path": "assets/geo/milmesgrund_features.json"
     },
     {
+      "id": "fiddler",
+      "path": "prefabs/enemies/fiddler.json"
+    },
+    {
+      "id": "drummer",
+      "path": "prefabs/enemies/drummer.json"
+    },
+    {
+      "id": "tubist",
+      "path": "prefabs/enemies/tubist.json"
+    },
+    {
+      "id": "maestro",
+      "path": "prefabs/enemies/maestro.json"
+    },
+    {
+      "id": "markneukirchen-heightmap",
+      "path": "assets/geo/markneukirchen.png"
+    },
+    {
+      "id": "markneukirchen-features",
+      "path": "assets/geo/markneukirchen_features.json"
+    },
+    {
       "id": "barrel-blast",
       "path": "effects/barrel-blast.vfx.json"
     },
@@ -178,6 +203,18 @@
     {
       "id": "frost-hit",
       "path": "effects/frost-hit.vfx.json"
+    },
+    {
+      "id": "flames",
+      "path": "effects/flames.vfx.json"
+    },
+    {
+      "id": "oil-fire",
+      "path": "effects/oil-fire.vfx.json"
+    },
+    {
+      "id": "sound-hit",
+      "path": "effects/sound-hit.vfx.json"
     },
     {
       "id": "hero-bolt",

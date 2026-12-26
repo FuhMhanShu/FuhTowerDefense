@@ -11,7 +11,7 @@ Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
-| [Fallen](fallen.md) | Rollstein, Pulverfass, Balkenfalle |
+| [Fallen](fallen.md) | Rollstein, Ölfass, Balkenfalle |
 | [Orte und Gebäude](orte.md) | die vier Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
 | [Taktik](taktik.md) | erste Nacht, vier Wege zum Sieg |
 

@@ -27,7 +27,7 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 
 ## Massenvernichtung
 
-- **Druckwelle (im Spiel):** Pulverfass, Rollstein, Balken und Katapult schleudern Getroffene weg. Ein Fass im richtigen Moment räumt zwölf auf einmal ab.
+- **Druckwelle (im Spiel):** Ölfass, Rollstein, Balken und Katapult schleudern Getroffene weg. Ein Fass im richtigen Moment räumt zwölf auf einmal ab.
 - **Umkreis (im Spiel):** Auch die Magie trifft jetzt alle dicht um ihr Ziel.
 - **Neu:** Öl und Feuerpfeile, das Feuer springt im Schwarm über.
 - **Wilma (im Spiel):** Der Rundumschlag schleudert Zombies weg.

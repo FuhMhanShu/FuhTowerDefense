@@ -22,7 +22,7 @@ inline std::array<WallStage, 4> wallStages{{{"leer", "wall-site"}, {"Zaun", "fen
 /// In der Mitte jeder Reihe: nachts (oder tags) mit T auf und zu.
 inline std::array<WallStage, 3> gateStages{{{"leer", "wall-site"}, {"Holztor", "gate"}, {"Eisentor", "iron-gate"}}};
 /// Vor den Mauern: Kein Zombie kommt hinüber, aber vor dem Tor bleibt immer der Weg frei.
-inline std::array<WallStage, 2> ditchStages{{{"leer", "ditch-site"}, {"Spießgraben", "ditch"}}};
+inline std::array<WallStage, 3> ditchStages{{{"leer", "ditch-site"}, {"Spießgraben", "ditch"}, {"Ölgraben", "oil-ditch"}}};
 
 // Zwei Reihen quer über den Markt, je fünf Abschnitte von Nord nach Süd: wall-1 bis wall-5 vor dem
 // Markt, wall-6 bis wall-10 vor der Basis. wall-3 und wall-8 sind Tore; vor allen anderen liegt ein

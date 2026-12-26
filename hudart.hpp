@@ -234,6 +234,12 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         for (const float x : {.24f, .42f, .60f, .78f}) p.polygon({{x - .06f, .80f}, {x + .05f, .24f + .1f * std::fabs(x - .5f)}, {x + .06f, .80f}}, plank);
     });
 
+    add("oil-ditch", [](auto& p) {
+        p.ellipse({.5f, .74f}, {.44f, .20f}, {.40f, .27f, .17f}).ellipse({.5f, .74f}, {.34f, .12f}, {.12f, .08f, .10f});
+        p.polygon({{.30f, .74f}, {.24f, .50f}, {.34f, .34f}, {.38f, .46f}, {.50f, .10f}, {.60f, .42f}, {.68f, .30f}, {.76f, .54f}, {.70f, .74f}}, fire, .01f);
+        p.polygon({{.40f, .74f}, {.38f, .60f}, {.50f, .36f}, {.60f, .58f}, {.58f, .74f}}, gold, .0f);
+    });
+
     // Fallen
     add("boulder", [](auto& p) {
         p.polygon({{.06f, .92f}, {.94f, .92f}, {.94f, .60f}}, plank, .01f);
@@ -275,6 +281,12 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
     add("cave", [](auto& p) {
         p.polygon({{.06f, .86f}, {.14f, .46f}, {.34f, .20f}, {.60f, .16f}, {.84f, .40f}, {.94f, .86f}}, stone * .85f, .015f);
         p.polygon({{.28f, .86f}, {.30f, .58f}, {.5f, .40f}, {.70f, .58f}, {.72f, .86f}}, dark).dot({.43f, .62f}, {.045f, .03f}, fire).dot({.57f, .62f}, {.045f, .03f}, fire);
+    });
+    add("violin", [](auto& p) {
+        const Vec3 varnish{.80f, .36f, .12f};
+        p.stroke({.62f, .38f}, {.90f, .10f}, .07f, dark).ellipse({.36f, .64f}, {.25f, .25f}, varnish).ellipse({.56f, .44f}, {.18f, .18f}, varnish).dot({.45f, .55f}, {.17f, .17f}, varnish);
+        p.stroke({.28f, .72f}, {.84f, .16f}, .022f, cream).stroke({.30f, .52f}, {.40f, .58f}, .03f, dark).stroke({.48f, .70f}, {.42f, .60f}, .03f, dark);
+        p.stroke({.14f, .30f}, {.78f, .88f}, .035f, bark).stroke({.17f, .27f}, {.81f, .85f}, .014f, cream);
     });
     add("rift", [](auto& p) {
         p.polygon({{.52f, .04f}, {.62f, .30f}, {.56f, .44f}, {.70f, .62f}, {.48f, .96f}, {.42f, .68f}, {.30f, .52f}, {.46f, .34f}}, {.50f, 1.f, .20f}, .01f);

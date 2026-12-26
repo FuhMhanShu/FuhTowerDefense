@@ -14,8 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 GEGNER = {"zombie": "Zombie", "crawler": "Kriecher", "runner": "Runner", "thrower": "Werfer", "plague": "Seuchenträger", "knight": "Ritter",
           "tank": "Tank", "siege": "Zombie-Katapult", "king": "König"}
 TUERME = {"archer": "Armbrust", "catapult": "Katapult", "frost": "Frost", "magic": "Magie"}
-MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "gate": "Holztor", "iron-gate": "Eisentor", "ditch": "Spießgraben"}
-FALLEN = {"boulder": "Rollstein", "barrel": "Pulverfass", "beam": "Balkenfalle"}
+MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "gate": "Holztor", "iron-gate": "Eisentor", "ditch": "Spießgraben", "oil-ditch": "Ölgraben"}
+FALLEN = {"boulder": "Rollstein", "barrel": "Ölfass", "beam": "Balkenfalle"}
+
+
+KAPELLE = {"fiddler": "Geiger", "drummer": "Trommler", "tubist": "Tubist", "maestro": "Kapellmeister"}
 
 
 def load(name):
@@ -57,6 +60,20 @@ def tabellen():
         for i, n in GEGNER.items() for e in [b["enemies"][i]]])
     out["naechte"] = tabelle(["Nacht", "Pulks", *GEGNER.values(), "zusammen"], [
         [str(k + 1), str(len(nacht)), *[str(sum(p.get(i, 0) for p in nacht) or "–") for i in GEGNER], str(sum(p.get(i, 0) for p in nacht for i in GEGNER))] for k, nacht in enumerate(b["nights"])])
+    def wirkung(e):
+        if "aura" not in e: return f"bläst alle {zahl(e['throwInterval'])} s auf Türme und Mauern, {zahl(e['throwRange'])} m weit, {zahl(e['throwDamage'])} Schaden"
+        a, teile = e["aura"], []
+        if a["speed"] > 1: teile.append(f"{zahl(round(100 * (a['speed'] - 1)))} % schneller")
+        if a["strength"] > 1: teile.append(f"schlagen {zahl(a['strength'])}-mal so stark")
+        if a["armour"] > 0: teile.append(f"nehmen {zahl(round(100 * a['armour']))} % weniger Schaden")
+        return f"alle im Umkreis von {zahl(a['radius'])} m: " + ", ".join(teile)
+    out["kapelle"] = tabelle(["Musikant", "Tempo", "Leben", "Gold", "Durchbruch kostet", "Wirkung"], [
+        [n, f"{zahl(tempo(i))} m/s", zahl(e["health"]), zahl(e["gold"]), leben(e["lives"]), wirkung(e)] for i, n in KAPELLE.items() for e in [b["enemies"][i]]])
+    for ort, eigene in b["placeNights"].items():
+        alle = {**GEGNER, **KAPELLE}
+        da = {i: n for i, n in alle.items() if any(p.get(i) for nacht in eigene for p in nacht)}
+        out[f"naechte-{ort}"] = tabelle(["Nacht", "Pulks", *da.values(), "zusammen"], [
+            [str(k + 1), str(len(nacht)), *[str(sum(p.get(i, 0) for p in nacht) or "–") for i in da], str(sum(p.get(i, 0) for p in nacht for i in da))] for k, nacht in enumerate(eigene)])
     for i, n in TUERME.items():
         stufen, zeilen = b["towers"][i]["levels"], []
         for k, s in enumerate(stufen):
@@ -81,6 +98,11 @@ def tabellen():
         [n, material(w), zahl(w["health"]) if "health" in w else "unzerstörbar"] for i, n in MAUERN.items() for w in [b["walls"][i]]])
     out["fallen"] = tabelle(["Falle", "Kosten", "Schaden", "Umkreis"], [
         [n, material(t), zahl(t["damage"]), f"{zahl(t['radius'])} m"] for i, n in FALLEN.items() for t in [b["traps"][i]]])
+    f = b["fire"]
+    out["feuer"] = tabelle(["Was brennt", "Dauer", "Reichweite"], [
+        ["Ölgraben", f"{zahl(f['ditchSeconds'])} s, einmal je Nacht", f"{zahl(f['ditchReach'])} m um den Graben"],
+        ["Pfütze eines Ölfasses", f"{zahl(f['puddleSeconds'])} s", f"{zahl(f['puddleRadius'])} m"],
+        ["Ein Untoter", f"{zahl(f['seconds'])} s nach der letzten Berührung, {zahl(f['damage'])} Schaden je s", f"springt bis {zahl(f['spread'])} m weit über, {f['chain']}-mal nacheinander"]])
     h = b["hero"]
     out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
         [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])

@@ -126,20 +126,24 @@ class Objects(list):
                      "transform": {"translation": [x, round(y, 2), z], "rotation-degrees": [0, turn, 0], "scale": [1, 1, 1]}})
 
 
-def write_level(name, objects, seed, landscape, messages, lost, won, ambience, look):
+def write_level(name, objects, seed, landscape, messages, ambience, look, size=SIZE, scenery=(), **fields):
+    """`scenery`: eigene Kulissen (Modell, x, z, Drehung) zusätzlich zu Höfen und Feldern; `fields` geht an farm()."""
     from farmland import farm  # braucht selbst ROOT und to_line von hier
+    from ground import level_ground
     say = lambda text: {"do": "message", "text": text}
     level = {
         "formatVersion": 2, "id": name, "mode": "authored", "authored": objects, "generator": None, "overrides": [],
         "world": {"kind": "geo", "heightmapAsset": f"{name}-heightmap", "featuresAsset": f"{name}-features", "seed": seed, "grid": 401,
-                  "worldSize": SIZE,
+                  "worldSize": size,
                   "landscape": {"era": "medieval", "trees": 4500, "bushes": 4500, "treeSpacing": 4, "treeSize": 1.5, "variants": 3,
                                 "grass": 150000, "clearRadius": 9, "wind": 6, "windDirection": 60, "life": True, **landscape}},
         "logic": {"variables": [], "timers": [], "rules": [
             {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome()]},
         "ambience": ambience}
     register(name)
-    farm(level, seed, look)
+    farm(level, seed, look, **fields)
+    level["world"]["landscape"]["scenery"] += [{"model": m, "x": x, "z": z, "turn": t} for m, x, z, t in scenery]
+    level_ground(level)
     (ROOT / f"levels/{name}.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(objects), "Platzierungen")
 

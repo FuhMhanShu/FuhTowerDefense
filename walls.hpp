@@ -41,7 +41,7 @@ inline std::string offer(const Walls& walls, const std::string& id) {
     const int stage = walls.stage.at(id);
     if (stage > 0 && walls.health.at(id) < stageOf(id, stage).health)
         return "nochmal klicken: reparieren (" + costText(repairCost(stageOf(id, stage), walls.health.at(id))) + ")";
-    if (stage + 1 >= stageCount(id)) return "fertig ausgebaut";
+    if (stage + 1 >= stageCount(id)) return isDitch(id) ? "voll Öl: nachts anklicken zündet ihn an" : "fertig ausgebaut";
     const auto& next = stageOf(id, stage + 1);
     return std::string("nochmal klicken: ") + next.name + " (" + costText(next.cost) + ")";
 }

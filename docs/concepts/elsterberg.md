@@ -13,7 +13,7 @@ Palas ab. Türme an der Innenecke erreichen beide Höfe.
 
 | Ort | Aufgabe |
 | --- | --- |
-| Schlossberg | Rollstein 1 rollt bergab, zwei Pulverfässer, Balkenfalle 1 |
+| Schlossberg | Rollstein 1 rollt bergab, zwei Ölfässer, Balkenfalle 1 |
 | Tor am Vorhof | Bauabschnitte 1 bis 5, Gräben davor |
 | Zwischen Vorhof und Haupthof | Bauabschnitte 6 bis 10, Gräben davor |
 | Palas | Basis |

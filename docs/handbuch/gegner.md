@@ -104,6 +104,38 @@ verschossen, dann rollt es selbst zur Basis.
 
 ![Das Katapult schleudert einen Zombie](../images/zombie-katapult.jpg)
 
+## Die Totenkapelle
+
+![Geiger, Trommler, Tubisten und Kapellmeister](../images/totenkapelle.jpg)
+
+Nur in [Markneukirchen](orte.md#markneukirchen). Musikanten sind selbst harmlos, aber sie treiben alle ringsum an. Bunte Noten verraten sie, und man hört sie.
+
+| Geiger | Trommler | Tubist | Kapellmeister |
+| --- | --- | --- | --- |
+| ![Geiger](../images/handbuch/fiddler.jpg) | ![Trommler](../images/handbuch/drummer.jpg) | ![Tubist](../images/handbuch/tubist.jpg) | ![Kapellmeister](../images/handbuch/maestro.jpg) |
+
+<!-- zahlen:kapelle -->
+| Musikant | Tempo | Leben | Gold | Durchbruch kostet | Wirkung |
+| --- | --- | --- | --- | --- | --- |
+| Geiger | 2,3 m/s | 9 | 9 | 1 Leben | alle im Umkreis von 7 m: 35 % schneller |
+| Trommler | 2,2 m/s | 14 | 10 | 1 Leben | alle im Umkreis von 7 m: schlagen 2-mal so stark |
+| Tubist | 2 m/s | 20 | 14 | 2 Leben | bläst alle 3 s auf Türme und Mauern, 15 m weit, 6 Schaden |
+| Kapellmeister | 1,9 m/s | 110 | 60 | 6 Leben | alle im Umkreis von 10 m: 25 % schneller, schlagen 1,6-mal so stark, nehmen 35 % weniger Schaden |
+<!-- /zahlen -->
+
+Zwei Geiger machen niemanden doppelt so schnell, es zählt immer der stärkste.
+
+**Dagegen hilft:** Musikanten zuerst. Fällt der Letzte, ist der Zauber sofort vorbei. Wilma erreicht sie mit Blitzschlag und Windschritt mitten in der Horde.
+Den Kapellmeister hebst du dir für Rollstein und Fässer auf: Um ihn herum stecken alle Treffer besser weg.
+
+<!-- zahlen:naechte-markneukirchen -->
+| Nacht | Pulks | Zombie | Kriecher | Runner | Seuchenträger | Ritter | Tank | König | Geiger | Trommler | Tubist | Kapellmeister | zusammen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 51 | – | 8 | – | – | – | – | 3 | 2 | – | – | 64 |
+| 2 | 6 | 68 | 4 | 22 | 4 | – | – | – | 4 | 3 | 3 | 1 | 109 |
+| 3 | 8 | 108 | 6 | 32 | 6 | 5 | 1 | 1 | 7 | 6 | 5 | 1 | 178 |
+<!-- /zahlen -->
+
 ## König
 
 ![König](../images/handbuch/king.jpg)

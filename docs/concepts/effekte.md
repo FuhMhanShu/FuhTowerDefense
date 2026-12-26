@@ -2,14 +2,15 @@
 
 > Status: **im Spiel**.
 
-![Ein Pulverfass explodiert](../images/explosion.jpg)
+![Ein Ölfass explodiert](../images/explosion.jpg)
 
 Explosionen, Staub, Gift und Funken kommen aus dem Partikelsystem von FuhGlGraphics. Der Feuerball besteht aus etwa 30 kleinen Wolken: Jede wird als
 Kugel aus Rauschen durchleuchtet, glüht zuerst und kühlt zu Rauch ab.
 
 | Effekt | Wo | Teile |
 | --- | --- | --- |
-| `barrel-blast` | Pulverfass | Feuerball, Rauch, Glut, Lichtblitz |
+| `barrel-blast` | Ölfass | Feuerball, Rauch, Glut, Lichtblitz |
+| `oil-fire`, `flames` | Ölgraben, Pfütze, brennende Untote | Qualm und Funken, dazu leuchtende Flammenzungen als Modell |
 | `catapult-hit`, `stone-hit` | Katapult, Rollstein, Werfer | Staubwolke, Brocken |
 | `plague-hit` | Seuchenträger platzt | Giftwolke, Spritzer |
 | `magic-hit`, `frost-hit` | Türme Magie und Frost | Kern und Funken, Nebel und Splitter |
@@ -24,5 +25,5 @@ Kugel aus Rauschen durchleuchtet, glüht zuerst und kühlt zu Rauch ab.
 
 ## Schwache Geräte
 
-Der Schalter **Partikel** im [Grafikmenü](../handbuch/README.md#grafik-einstellen) stellt auf die einfachen Modelle um. Es laufen höchstens etwa zwölf
+Der Schalter **Partikel** im [Grafikmenü](../handbuch/README.md#grafik-einstellen) stellt auf die einfachen Modelle um. Es laufen höchstens 32 Partikelschichten zugleich, etwa zwanzig
 Einschläge zugleich als Partikel, alle weiteren erscheinen als Modell. Auf dem Raspberry Pi 5 ist noch nicht gemessen.

@@ -12,7 +12,7 @@ namespace towerdefense {
 
 inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string& model) {
     // Was leuchtet, fliegt oder zerplatzt, bleibt glatt.
-    for (const char* part : {"-shot", "-hit", "-blast"})
+    for (const char* part : {"-shot", "-hit", "-blast", "oil-fire"})
         if (model.find(part) != std::string::npos && model != "catapult-shot") return {};
     const auto is = [&](std::initializer_list<const char*> names) {
         for (const char* name : names)
@@ -25,6 +25,17 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.50f, .40f, .24f}, "cloth"}, {{.27f, .06f, .12f}, "cloth"}, {{.36f, .10f, .13f}, "iron"}, {{.72f, .74f, .78f}, "iron"}, {{.24f, .25f, .28f}, "iron"}, {{.62f, .65f, .70f}, "iron"}, {{.86f, .70f, .34f}, "thatch"},
                 {{.40f, .27f, .17f}, "cloth"}, {{.80f, .74f, .56f}, "cloth"}, {{.24f, .38f, .58f}, "cloth"}, {{.90f, .87f, .78f}, "cloth"}, {{.72f, .16f, .12f}, "cloth"},
                 {{.88f, .68f, .20f}, "cloth"}, {{.18f, .40f, .72f}, "cloth"}, {{.30f, .17f, .10f}, "timber"}, {{.66f, .68f, .34f}, "skin"}, {{.56f, .62f, .52f}, "skin"}, {{1.f, .62f, .08f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, gem};
+    if (is({"fiddler", "drummer", "tubist", "maestro"})) { // Totenkapelle (band.hpp): Stoff und Haut wie Zombies, Lack und Messing glatt, Noten leuchten
+        auto all = materials("zombie");
+        for (const auto& [colour, name] : {std::pair<std::initializer_list<float>, const char*>{{.72f, .30f, .08f}, "plain"}, {{.504f, .21f, .056f}, "plain"}, {{.07f, .05f, .05f}, "plain"}, {{.88f, .84f, .74f}, "plain"},
+                                           {{.95f, .70f, .20f}, "plain"}, {{.55f, .34f, .08f}, "plain"}, {{.92f, .90f, .84f}, "plain"}, {{.12f, .20f, .48f}, "cloth"}, {{.16f, .36f, .20f}, "cloth"},
+                                           {{.78f, .13f, .10f}, "cloth"}, {{.09f, .09f, .12f}, "cloth"}, {{.45f, .95f, 1.f}, "glow"}, {{1.f, .45f, .25f}, "glow"}, {{1.f, .84f, .30f}, "glow"}})
+            all.push_back({{colour.begin()[0], colour.begin()[1], colour.begin()[2]}, name});
+        return all;
+    }
+    if (is({"riesengeige", "musikpavillon"}))
+        return {{{.50f, .47f, .43f}, "masonry"}, {{.60f, .57f, .52f}, "rock"}, {{.42f, .26f, .13f}, "planks"}, {{.72f, .30f, .08f}, "timber"}, {{.504f, .21f, .056f}, "timber"}, {{.07f, .05f, .05f}, "plain"},
+                {{.88f, .84f, .74f}, "plain"}, {{.95f, .70f, .20f}, "plain"}, {{.80f, .16f, .12f}, "cloth"}, {{.93f, .87f, .70f}, "cloth"}};
     if (is({"siege"})) { // Holz und Seile wie das Katapult, die Mannschaft wie Zombies
         auto all = materials("zombie");
         for (auto& more : materials("catapult")) all.push_back(more);
@@ -51,7 +62,7 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         {{.33f, .21f, .11f}, "bark"}, {{.36f, .21f, .09f}, "planks"}, {{.45f, .30f, .16f}, "planks"}, {{.66f, .45f, .27f}, "planks"}, {{.30f, .17f, .10f}, "timber"},
         {{.72f, .54f, .32f}, "timber"}, {{.66f, .54f, .33f}, "thatch"}, {{.48f, .37f, .21f}, "thatch"}, {{.88f, .72f, .34f}, "hay"}, {{.62f, .52f, .33f}, "cloth"},
         {{.24f, .25f, .28f}, "iron"}, {{.46f, .44f, .41f}, "rock"}, {{.64f, .61f, .56f}, "rock"}, {{.24f, .30f, .16f}, "leaves"}, {{.36f, .62f, .16f}, "leaves"},
-        {{.25f, .17f, .10f}, "soil"}, {{.44f, .15f, .09f}, "masonry"}, {{.18f, .40f, .72f}, "planks"}, {{.22f, .52f, .26f}, "planks"}, {{.62f, .07f, .06f}, "thatch"}, {{.75f, .58f, .18f}, "iron"}, {{.50f, 1.f, .20f}, "glow"}, flame, gem, lime};
+        {{.25f, .17f, .10f}, "soil"}, {{.44f, .15f, .09f}, "masonry"}, {{.18f, .40f, .72f}, "planks"}, {{.22f, .52f, .26f}, "planks"}, {{.62f, .07f, .06f}, "thatch"}, {{.75f, .58f, .18f}, "iron"}, {{.50f, 1.f, .20f}, "glow"}, {{.95f, .62f, .12f}, "glow"}, {{.95f, .30f, .03f}, "glow"}, {{.80f, .12f, .02f}, "glow"}, flame, gem, lime};
     if (is({"build-site", "boulder", "stone-wall", "catapult-shot", "wall-site"})) result[11].material = "masonry";
     if (is({"boulder-stone", "catapult-shot"})) result[11].material = "rock";
     if (is({"barrel", "chest", "gate", "iron-gate"})) result[4].material = "planks";

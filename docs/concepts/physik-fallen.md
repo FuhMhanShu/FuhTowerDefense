@@ -5,7 +5,7 @@
 | Falle | Plätze | Baustein der Engine |
 | --- | --- | --- |
 | Rollstein | `boulder-1`, `boulder-2` | `runtime::Body`: echte Physik, folgt dem Gelände |
-| Pulverfass | `barrel-1` bis `barrel-4` | `runtime::Blast`, dazu `runtime::Sensor` für die Kettenreaktion |
+| Ölfass | `barrel-1` bis `barrel-4` | `runtime::Blast`, dazu `runtime::Sensor` für die Kettenreaktion |
 | Balkenfalle | `beam-1`, `beam-2` | `runtime::Swing`: Scharnier mit Motor, jeder Treffer bremst |
 
 - **Richtung** des Steins und Ruhelage des Balkens: Drehung der Platzierung im Level.

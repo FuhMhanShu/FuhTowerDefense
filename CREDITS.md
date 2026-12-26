@@ -8,7 +8,7 @@ Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)
 (`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Arbeit aus `tools/make_audio.py`, keine fremden Aufnahmen) und die Bilder (`docs/images/`). Die Bilder im Handbuch
 und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
-**Nicht** darunter fallen die Geodaten von Adorf und Plauen (`assets/geo/adorf*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
+**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen und Plauen (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
@@ -26,6 +26,9 @@ Die Kacheln fassen mehrere Quellen zusammen
 Gewässer, Landnutzung) sind aus OpenStreetMap abgeleitet: © OpenStreetMap contributors. Beide Dateien stehen unter der
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
 siehe [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). Stand: 22.12.2026.
+
+`assets/geo/markneukirchen.png` mit `markneukirchen.json` (Höhen) und `assets/geo/markneukirchen_features.json` (Gebäude, Straßen, Gewässer, Landnutzung) haben dieselben
+Quellen und Lizenzen wie bei Adorf: Terrain Tiles und © OpenStreetMap contributors (ODbL). Stand: 26.12.2026, zwei Gebäude auf dem Markt entfernt.
 
 `assets/geo/milmesgrund.png`, `milmesgrund.json`, `assets/geo/milmesgrund_features.json` und `milmesgrund_haeuser.json` (Straße „Am Milmesgrund“, Plauen)
 baut `tools/make_milmesgrund.py` aus zwei Quellen, geladen mit `tools/fetch_street_geo.py` am 25.12.2026:

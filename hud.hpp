@@ -4,6 +4,7 @@
 
 #include "aspects.hpp"
 #include "daycycle.hpp"
+#include "fire.hpp"
 #include "hudart.hpp"
 #include "held.hpp"
 #include "journeymap.hpp"
@@ -132,6 +133,15 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
                 stage == 0 ? "Noch nichts gebaut." : std::string(now.name) + (stage + 1 >= stageCount(id) ? ", fertig ausgebaut" : ""), -1.f, ""};
         if (now.health > 0.f) info.bar = walls.health.at(id) / now.health, info.barText = std::to_string(percent(walls, id)) + " %";
         if (!day) info.text = onlyByDay;
+        if (std::string(now.model) == oilDitch) {
+            Fires fires;
+            registry.each<Fires>([&](fuhgame::entity::Entity, const Fires& value) { fires = value; });
+            const bool burnt = fires.burnt.count(id) > 0;
+            info.text = burnt ? "Ausgebrannt. Über Tag wird Öl nachgefüllt." : day ? "Voll Öl. Zünde ihn nachts an, wenn die Horde daneben steht." : "Voll Öl. Zünde an, wenn die Horde daneben steht!";
+            HudButton card{"section", "fire", "Anzünden!"};
+            card.enabled = !day && !burnt;
+            hud.actions.push_back(std::move(card));
+        }
         if (stage > 0 && walls.health.at(id) < now.health) {
             HudButton card{"section", "hammer", "Reparieren"};
             card.cost = hudCost(repairCost(now, walls.health.at(id)));
