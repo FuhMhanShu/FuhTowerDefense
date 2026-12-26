@@ -14,6 +14,7 @@ import sys
 import numpy as np
 from PIL import Image
 
+from ground import level_ground
 from level_kit import ROOT, to_line
 
 CROPS = ["strips"] * 7 + ["wheat", "wheat", "rye", "rye", "stubble", "flowers"]
@@ -340,6 +341,7 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
     level["world"]["landscape"].update(colour=1.14, mood=1, fields=out_fields, paths=paths, scenery=scenery)
     print(f"{len(out_fields)} Felder, {count} Höfe, {grazing} Weiden, {trees} Obstwiesen, {'eine' if best else 'keine'} Mühle, {len(paths)} Feldwege, {len(lights)} Lichter, {len(scenery)} Teile")
     alive(level, seed + 1)
+    level_ground(level)
 
 
 if __name__ == "__main__":

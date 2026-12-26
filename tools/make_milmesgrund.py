@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import ground
 import level_kit
 from level_kit import ROOT, SIZE, Objects, outcome, smooth, to_line
 
@@ -394,6 +395,7 @@ def main():
         "logic": {"variables": [], "timers": [], "rules": [{"id": "level-start", "when": {"event": "start"}, "then": [say("Plauen, Am Milmesgrund, heute")]},
                   *outcome("Die Straße ist verloren! Versuch es noch einmal.", "Geschafft!")]},
         "ambience": {"weather": "clear", "timeOfDay": 17, "wind": 0.2}}
+    ground.level_ground(level)
     (ROOT / "levels/milmesgrund.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     from collections import Counter
     assert len(scenery) <= 1024 and len(plants) <= 2048

@@ -33,7 +33,7 @@ struct Tutorial {
 struct TutorialText { const char *picture, *title, *text, *target; };
 inline const TutorialText& tutorialText(int step) {
     static const std::array<TutorialText, Tutorial::Count> texts{{
-        {"hero", "Zurück vom Mittelaltermarkt", "Klicke auf die Straße, dann läuft Wilma dorthin. Kamera: W A S D schieben, Mausrad zoomen.", "zeiger-1"},
+        {"hero", "Zurück vom Mittelaltermarkt", "Klicke auf die Straße, dann läuft Wilma dorthin. Die Kamera folgt ihr, das Mausrad zoomt.", "zeiger-1"},
         {"chest", "Die Marktkiste", "Neben dem Wohnmobil steht noch die Kiste vom Markt. Klicke sie an, Wilma holt Gold und Holz heraus.", "zeiger-2"},
         {"archer", "Ein Riss in der Luft!", "Unten in der Straße leuchtet es giftgrün, und etwas stöhnt. Klicke auf den Bauplatz und baue die Armbrust.", "zeiger-3"},
         {"palisade", "Straße sperren", "Klicke auf die Absperrung und baue einen Zaun. Untote schlagen ihn ein oder suchen einen Umweg, beides kostet sie Zeit.", "zeiger-4"},

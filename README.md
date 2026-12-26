@@ -50,7 +50,7 @@ Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 | Adorf und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
 | Wilma als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu Stufen, Können, Ausrüstung | Drachen und Einzelstücke |
 | Gruft unter Adorf als erster Dungeon, Speichern am Tag | Drachenhöhle Syrau, Reisekarte |
-| [Klänge und Musik](docs/concepts/audio.md): 64 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
+| [Klänge und Musik](docs/concepts/audio.md): 78 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |

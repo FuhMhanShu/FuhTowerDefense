@@ -30,7 +30,10 @@
   In den Straßen sind Bauern, Bäuerinnen und Hunde unterwegs; in der Dämmerung gehen sie heim, morgens kommen sie wieder. Bei
   starkem Regen fliegen keine Vögel. Flüsse tragen Schaumstreifen mit der Strömung, auch im Bild „standard“.
 - `tools/farmland.py` verteilt alles auf freie, flache Stellen. Es hält Abstand zu Häusern, Straßen, Flüssen und zum Weg der Horde.
-  Die Teile sind nur Kulisse: keine Kollision, kein Einfluss auf die Wege.
+- **Fest oder nicht:** Durch Häuser, Scheunen, Zäune, Hecken, Heu und Autos läuft niemand, weder Wilma noch Zombies. Beete, Wäscheleinen und
+  Bäume halten niemanden auf (`standing()` in `models.hpp`).
+- **Ebene Standplätze:** Türme, Mauern, Gräben, Fallen, Kisten, Gräber und Höfe stehen auf ebenem Boden, Zäune legen sich an den Hang.
+  `python3 tools/ground.py` schreibt die Plätze in die Level; nach dem Verschieben eines Platzes noch einmal aufrufen.
 - Nur Tiere und Dorfbewohner neu verteilen: `python3 tools/farmland.py osterburg leben`. Modelle dazu in `folk.hpp`.
 - Modelle in `farm.hpp`, Listen im Level unter `world.landscape.fields` und `scenery`, Farbstärke unter `colour`.
 

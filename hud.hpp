@@ -252,7 +252,6 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         ability("whirl", "Rundumschlag", "F", whirlLevel, growth.whirlLeft, whirlWait);
         ability("cry", growth.cryActive > 0.f ? "Kampfrausch!" : "Kriegsruf", "G", cryLevel, growth.cryLeft, cryWait);
         if (growth.cryActive > 0.f) hud.actions.back().chosen = true;
-        hud.actions.push_back({"engine.follow", "follow", "Kamera folgt", "Tab"});
     }
     hud.corner.push_back({"hero-skills", "star", points > 0 ? "Können +" + std::to_string(points) : "Können", "K"});
     hud.corner.back().chosen = points > 0;

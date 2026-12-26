@@ -1,6 +1,6 @@
 """Die Geräusche. Jede Funktion bekommt die Nummer der Variante und liefert Mono-Samples."""
 import numpy as np
-from synth import (RATE, band, bell, brass, creak, curve, drive, drum, fade, flute, hertz, knock, level, metal, mono, noise,
+from synth import (RATE, band, bell, brass, creak, curve, drive, drum, fade, flute, formants, hertz, knock, level, metal, mono, noise,
                    note, place, pluck, reverb, rng, rubble, seconds, voice, whoosh, wood)
 
 EFFECTS = {}
@@ -197,6 +197,159 @@ def _(i):
     a, b, c, vowels = GROANS[i]
     length = 1.25 + .22 * (i % 4)
     return fade(voice(length, ((0, a), (length * .35, b), (length, c)), list(vowels), 30 + i, .7, .3, .93 + .03 * (i % 3)), .02, .15)
+
+
+def throat(length, pitch, vowels, seed, scale=.95, rough=.7, breath=.3, bumps=0, mouth=None):
+    """Eine Kehle, die nicht nur einen Bogen singt: `bumps` Silben, `mouth` begrenzt den Klang (Hertz)."""
+    r = np.random.default_rng(900 + seed)
+    amp = None
+    if bumps:
+        amp = [(0, 0)]
+        for k in range(bumps):
+            at, wide = (k + .15) * length / bumps, length / bumps
+            amp += [(at + .1 * wide, r.uniform(.6, 1.)), (at + r.uniform(.45, .65) * wide, r.uniform(.3, .7)), (at + .8 * wide, .04)]
+        amp += [(length, 0)]
+    x = voice(length, pitch, vowels, seed, rough, breath, scale, amp)
+    return band(x, None, mouth) if mouth else x
+
+
+def gurgle(length, seed, depth=.8):
+    """Blasen im Hals: unregelmäßiges Zittern der Lautstärke."""
+    r = np.random.default_rng(700 + seed)
+    n = len(seconds(length))
+    knots = int(length * 24) + 2
+    return 1 - depth * np.interp(np.arange(n), np.linspace(0, n, knots), r.uniform(0, 1, knots))
+
+
+# Gemurmel einer Horde: jeder klingt anders. (Länge, Tonhöhen, Laute, Silben, Größe, Rauheit, Hauch, Mund, Blasen)
+MURMURS = (
+    (1.5, (68, 82, 74, 60), 'uoau', 4, .92, .6, .3, 1500, 0), (1.1, (96, 88, 70), 'aeo', 3, 1.02, .7, .35, 2600, 0),
+    (2.1, (52, 58, 50, 44), 'uou', 5, .84, .8, .25, 1100, .5), (.6, (110, 72), 'ao', 0, 1., .9, .3, None, 0),
+    (1.8, (80, 126, 118, 64), 'oaao', 0, .97, .5, .5, None, 0), (1.3, (60, 60, 56), 'u', 3, .88, .8, .2, 700, 0),
+    (1.6, (74, 90, 66), 'aeau', 4, 1.08, .8, .45, None, .7), (2.4, (46, 64, 70, 40), 'uoou', 0, .8, .9, .4, 1700, .3),
+    (.9, (140, 112, 84), 'eae', 2, 1.12, .8, .7, None, 0), (1.9, (88, 70, 92, 58), 'oueo', 6, .95, .5, .3, 1900, 0),
+)
+
+
+@effect('zombie-murmeln', 10, .8)
+def _(i):
+    length, pitch, sounds, bumps, scale, rough, breath, mouth, bubbles = MURMURS[i]
+    x = throat(length, tuple((k * length / (len(pitch) - 1), f) for k, f in enumerate(pitch)), list(sounds), 130 + i, scale, rough, breath, bumps, mouth)
+    if bubbles: x = x * gurgle(length, i, bubbles)[:len(x)]
+    return fade(x, .02, .14)
+
+
+@effect('zombie-atem', 3, .6)
+def _(i):  # röchelnder Atem: ein, aus
+    length = 1.7 + .25 * i
+    n = noise(length, 260 + i, 350, 3200) * curve(length, (0, 0), (.3, .5), (.7, .1), (.9, .05), (1.15, .9), (length, 0))
+    return fade(mix(length, (formants(n, 'ae' if i == 1 else 'o', .95, 1.), 0, .8), (voice(.75, ((0, 66 + 9 * i), (.75, 48)), ['o', 'u'], 270 + i, 1., .5, .9) * gurgle(.75, 30 + i), .95, .5)), .03, .2)
+
+
+# ---- Dorfleute ----
+VOWEL_SET = ('a', 'o', 'u', 'e', 'ae')
+
+
+def speech(seed, pitch, scale, syllables, mood='erzählen', speed=1.):
+    """Ein Satz in einer Sprache, die es nicht gibt: Silben mit Mitlauten, Satzmelodie, kurze Pausen."""
+    r = np.random.default_rng(3000 + seed)
+    starts, lengths, at = [], [], .02
+    for k in range(syllables):
+        long = r.uniform(.11, .17) * (1.55 if k == syllables - 1 else 1.) / speed
+        starts.append(at); lengths.append(long)
+        at += long + (r.uniform(.09, .16) if r.random() < .16 and k < syllables - 2 else r.uniform(.012, .03)) / speed
+    total = at + .1
+    end = {'fragen': 1.42, 'erzählen': .8, 'rufen': .92}[mood]
+    melody, loud, vowels = [(0, pitch)], [(0, 0)], []
+    for k, (a, long) in enumerate(zip(starts, lengths)):
+        accent = r.random() < .36 or k == 0
+        f = pitch * (1.08 - .16 * k / syllables) * (r.uniform(1.12, 1.26) if accent else r.uniform(.94, 1.05))
+        if k == syllables - 1: f = pitch * end
+        melody += [(a + .02, f), (a + long * .8, f * (.95 if k < syllables - 1 else (1.08 if mood == 'fragen' else .86)))]
+        peak = 1. if accent else r.uniform(.55, .8)
+        loud += [(a, .02), (a + .025, peak), (a + long * .65, peak * .8), (a + long, .03)]
+    x = np.zeros(len(seconds(total)))
+    pitchline = curve(total, *melody, (total, melody[-1][1]))
+    loudness = curve(total, *loud, (total, 0))
+    for k, (a, long) in enumerate(zip(starts, lengths)):  # jede Silbe mit eigenem Laut, manche gleiten
+        i, j = int((a - .015) * RATE) if a > .015 else 0, int((a + long + .02) * RATE)
+        v = VOWEL_SET[r.integers(5)]
+        glide = [v] if r.random() < .6 else [v, VOWEL_SET[r.integers(5)]]
+        part = voice((j - i) / RATE, pitchline[i:j], glide, seed * 31 + k, .12, .1, scale, ((0, 1), ((j - i) / RATE, 1)))
+        m = min(len(part), len(x) - i)
+        x[i:i + m] += fade(part[:m], .012, .02)
+    x = x[:len(loudness)] * loudness[:len(x)]
+    parts = [(x, 0, .9)]
+    for k, (a, long) in enumerate(zip(starts, lengths)):
+        kind = r.random()
+        if kind < .22: parts.append((fade(noise(.075, seed * 17 + k, 3800, 8500), .02, .03), max(0, a - .055), r.uniform(.05, .1)))   # s, sch
+        elif kind < .5: parts.append((fade(noise(.022, seed * 19 + k, 700, 4200), .001, .015), max(0, a - .02), r.uniform(.12, .22)))  # t, k, p
+        elif kind < .62: parts.append((fade(band(voice(.06, ((0, pitch), (.06, pitch)), ['u'], seed * 23 + k, .1, .05, scale), None, 480), .015, .02), max(0, a - .05), .35))  # m, n
+    return fade(band(mix(total + .05, *parts), 110 if pitch < 150 else 170, 6500), .005, .05)
+
+
+def laugh(seed, pitch, scale, count=5):
+    parts = []
+    for k in range(count):
+        f = pitch * (1.35 - .09 * k)
+        parts.append((fade(voice(.13, ((0, f * 1.1), (.13, f * .85)), ['a'], 400 + seed + k, .15, .45, scale), .01, .05), .04 + .155 * k, .9 - .11 * k))
+        parts.append((fade(noise(.05, 420 + seed + k, 900, 3500), .01, .03), .155 * k, .12))
+    return mix(.2 + .155 * count, *parts)
+
+
+def hum(seed, pitch, notes, scale):
+    """Vor sich hin summen."""
+    beat, parts = .34, []
+    for k, step in enumerate(notes):
+        f = pitch * 2 ** (step / 12)
+        parts.append((fade(band(voice(beat * 1.1, ((0, f * .98), (.05, f), (beat * 1.1, f)), ['u'], 500 + seed + k, .05, .05, scale), None, 700), .04, .08), beat * k, .8))
+    return mix(beat * len(notes) + .3, *parts)
+
+
+MOODS = ('erzählen', 'fragen', 'erzählen', 'rufen', 'erzählen', 'fragen')
+
+
+def villager_talk(i, seeds, pitch, scale):
+    if i == 12: return laugh(seeds, pitch, scale)
+    if i == 13: return hum(seeds, pitch * 1.1, (0, 2, 3, 7, 5, 3, 2, 0), scale)
+    voices = (1., .88, 1.12)  # drei verschiedene Leute
+    return speech(seeds + i, pitch * voices[i % 3], scale * (1., .97, 1.04)[i % 3], 4 + (i * 5) % 8, MOODS[i % 6], (1., 1.12, .92)[(i // 2) % 3])
+
+
+@effect('dorf-mann', 14, .75)
+def _(i): return villager_talk(i, 100, 118, 1.)
+
+
+@effect('dorf-frau', 14, .75)
+def _(i): return villager_talk(i, 200, 208, 1.17)
+
+
+@effect('gruss-mann', 3, .8)
+def _(i): return speech(320 + i, 128 + 8 * i, 1. + .02 * i, 2 + i % 2, 'rufen' if i else 'fragen')
+
+
+@effect('gruss-frau', 3, .8)
+def _(i): return speech(340 + i, 224 + 10 * i, 1.17, 2 + i % 2, 'rufen' if i else 'fragen')
+
+
+@effect('hund-bellen', 4, .8)
+def _(i):
+    bark = lambda s, f: mix(.24, (fade(voice(.16, ((0, f * .8), (.04, f * 1.5), (.16, f * .7)), ['a', 'o'], 600 + s, .7, .6, 1.25), .004, .06), 0, 1.), (fade(noise(.05, 640 + s, 800, 5000), .002, .03), 0, .3))
+    f = (270, 310, 240, 290)[i]
+    return mix(1., *[(bark(10 * i + k, f * (1 - .05 * k)), .24 * k, 1. - .12 * k) for k in range((2, 1, 3, 2)[i])])
+
+
+@effect('kuh-muh', 3, .75)
+def _(i):
+    length = 1.5 + .25 * i
+    return fade(voice(length, ((0, 105 + 8 * i), (.35, 150 + 6 * i), (length * .75, 138), (length, 96)), ['u', 'o', 'o', 'u'], 680 + i, .3, .2, .7), .06, .3)
+
+
+@effect('schaf-maeh', 3, .7)
+def _(i):
+    length = .75 + .15 * i
+    x = voice(length, ((0, 330 + 25 * i), (.1, 390 + 20 * i), (length, 300)), ['e', 'ae'], 700 + i, .35, .3, 1.15)
+    return fade(x * (.62 + .38 * np.sin(2 * np.pi * (8.5 + i) * seconds(length)[:len(x)])), .03, .12)
 
 
 @effect('laeufer-fauchen', 4, .85)
