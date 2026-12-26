@@ -1,0 +1,22 @@
+{
+  "encoding": "gray16",
+  "minMeters": 475.594,
+  "maxMeters": 626.164,
+  "metersPerPixel": 3.0509,
+  "width": 933,
+  "height": 877,
+  "bbox": [
+    12.31,
+    50.299,
+    12.35,
+    50.323
+  ],
+  "projection": "webmercator",
+  "zoom": 15,
+  "pixelOrigin": [
+    4481147,
+    2833203
+  ],
+  "source": "terrarium",
+  "attribution": "Terrain Tiles (AWS Open Data, Mapzen/Tilezen): SRTM, GMTED2010, ETOPO1, EU-DEM and others, see https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+}
