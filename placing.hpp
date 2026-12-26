@@ -187,12 +187,14 @@ inline fuhgame::project::NativeSystem placingSystem() {
                     siting.away = {{"base", 7.f}, {"burg", 9.f}, {"zombie-spawn", 14.f}};
                     if (places.tower >= 0) {
                         siting.model = "tower";
-                        siting.halfX = siting.halfZ = 1.6f;
+                        siting.halfX = siting.halfZ = 1.9f; // so breit wie das Fundament
+                        siting.height = 7.5f;             // samt Zinnen, auch unter Dachüberständen kein Platz
                         siting.range = towerTypes[std::size_t(places.tower)].levels[0].range;
                     } else {
                         const std::string kind = trapKinds[std::size_t(places.trap)].id;
                         siting.model = kind + "-armed";
                         siting.halfX = siting.halfZ = kind == "boulder" ? 1.5f : .6f;
+                        siting.height = kind == "boulder" ? 3.2f : 2.f;
                         siting.apart = .2f;
                         siting.turn = places.turn;
                         if (kind != "boulder") siting.range = trapKinds[std::size_t(places.trap)].radius;

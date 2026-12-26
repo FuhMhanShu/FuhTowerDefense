@@ -20,6 +20,7 @@ Freie Plätze bekommen die nächsten Nummern: `tower-slot-6`, `boulder-3`, `barr
 | Höchstzahl und Aufschlag | `free` in [`balance.json`](balance.md) |
 | Abstand: Basis 7 m, Burg 9 m, Gräber der Horde 14 m | `siting.away` in `placing.hpp` |
 | Boden frei und eben genug | `runtime::siteFits` der Engine |
+| Nicht in oder an Häuser, Burgen, Kulissen, nicht unter Dächer | `runtime::siteClear` der Engine: Kollision des ganzen Turms bis zu den Zinnen |
 | Weg ganz zugebaut: Die Horde schlägt sich durch einen Turm | `Obstacle` mit Leben |
 | Verbrauchtes und Zerstörtes gibt den Platz am Tag frei | `placingSystem` |
 
