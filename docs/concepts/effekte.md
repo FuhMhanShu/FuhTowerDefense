@@ -14,6 +14,9 @@ Kugel aus Rauschen durchleuchtet, glüht zuerst und kühlt zu Rauch ab.
 | `catapult-hit`, `stone-hit` | Katapult, Rollstein, Werfer | Staubwolke, Brocken |
 | `plague-hit` | Seuchenträger platzt | Giftwolke, Spritzer |
 | `magic-hit`, `frost-hit` | Türme Magie und Frost | Kern und Funken, Nebel und Splitter |
+| `riss`, `riss-wirbel`, `riss-wirbel-violett` | Riss am [Milmesgrund](milmesgrund.md), solange er offen ist | Nebel am Boden, Giftschein, Funken, zwei kreisende Spuren |
+| `riss-auf` | der Riss bricht auf | Wolke, Blitze, Licht |
+| `plopp`, `sternchen`, `erdpuff` | [Abgang](gegner.md#abgang) der Besiegten | Wölkchen und Konfetti, Stern, Staub |
 | `hero-bolt`, `hero-wind`, `hero-gold` | Fähigkeiten von [Wilma](held.md) | Funken, Luft, Glanz, zusätzlich zum Modell |
 
 ## Ändern

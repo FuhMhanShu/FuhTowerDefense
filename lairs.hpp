@@ -146,6 +146,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
                                 guard.health *= kind.boss;
                                 guard.model = "crypt-lord";
                                 guard.deathModel = "crypt-lord-death";
+                                guard.leave = leaveOf(kingType, number);
                                 guard.arriveModel = "crypt-lord-attack";
                             }
                             guard.reportHurt = false;

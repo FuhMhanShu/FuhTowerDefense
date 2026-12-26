@@ -27,11 +27,11 @@ def burst(name, colour, size, count, speed, life, *, spread=1.4, gravity=-6, dra
             "emissionCurve": [[0, 1], [round(edge, 4), 1], [round(min(1, edge + .002), 4), 0], [1, 0]]}
 
 
-def steady(name, colour, size, rate, speed, life, *, spread, gravity, drag, grow, box, volume=0, heat=0, streak=0):
-    """Brennt durch, bis die Engine ihn löscht (runtime::Fire)."""
-    return {"id": name, "kind": "particles", "start": 0, "end": 40, "size": size, "color": list(colour),
+def steady(name, colour, size, rate, speed, life, *, spread, gravity, drag, grow, box, volume=0, heat=0, streak=0, wind=(.4, 0, .15), seconds=40):
+    """Läuft durch, bis die Engine ihn löscht (runtime::Fire, runtime::LastingEffect)."""
+    return {"id": name, "kind": "particles", "start": 0, "end": seconds, "size": size, "color": list(colour),
             "emitter": {"spawnBox": list(box), "direction": [0, .9, 0], "rate": rate, "speed": speed, "spread": spread, "lifetime": life, "grow": grow, "gravity": gravity,
-                        "wind": [.4, 0, .15], "drag": drag, **({"blend": "alpha", "volume": volume, "heat": heat} if volume else {"blend": "additive", "streak": streak})}}
+                        "wind": list(wind), "drag": drag, **({"blend": "alpha", "volume": volume, "heat": heat} if volume else {"blend": "additive", "streak": streak})}}
 
 
 def flash(colour, intensity, size, seconds=.35):
@@ -68,6 +68,26 @@ EFFECTS = {
     "oil-fire": ("Brennendes Öl", [
         steady("qualm", (.34, .30, .29, .75), 3.6, 5, 2.6, 1.5, spread=.3, gravity=2.0, drag=.8, grow=1.0, box=(1.4, .3, 1.0), volume=4, heat=1.0),
         steady("flammen", (1, .27, .035, .50), .7, 26, 4.4, .75, spread=.35, gravity=4.0, drag=.8, grow=0, box=(1.6, .1, 1.5), streak=.22)]),
+    "riss": ("Der Riss steht offen", [
+        steady("nebel", (.30, .20, .42, .62), 4.2, 5, .9, 3.2, spread=.7, gravity=.05, drag=.6, grow=.9, box=(1.7, .25, 1.1), volume=3, wind=(0, 0, 0), seconds=600),
+        steady("giftschein", (.36, 1, .16, .16), 1.5, 9, .5, 1.6, spread=.5, gravity=.5, drag=.8, grow=.5, box=(1.2, 3.4, .3), wind=(0, 0, 0), seconds=600),
+        steady("funken", (.55, 1, .25, .95), .30, 110, 1.5, 1.9, spread=1.5, gravity=1.4, drag=.5, grow=0, box=(1.5, 3.8, .35), streak=.05, wind=(0, 0, 0), seconds=600)]),
+    "riss-wirbel": ("Wirbel um den Riss, grün", [
+        steady("spur", (.45, 1, .22, .9), .55, 90, .3, 1.2, spread=.8, gravity=.1, drag=1.2, grow=0, box=(.05, .05, .05), wind=(0, 0, 0), seconds=600)]),
+    "riss-wirbel-violett": ("Wirbel um den Riss, violett", [
+        steady("spur", (.70, .25, 1, .9), .60, 90, .3, 1.3, spread=.8, gravity=.1, drag=1.2, grow=0, box=(.05, .05, .05), wind=(0, 0, 0), seconds=600)]),
+    "riss-auf": ("Der Riss bricht auf", [
+        burst("wolke", (.36, .24, .50, .85), 9, 18, 5.5, 1.8, gravity=.2, drag=2.4, grow=.9, alpha=True, volume=4, box=(1.0, 2.6, .5), spread=1.4),
+        burst("blitze", (.60, 1, .30, 1), .42, 110, 13, .9, gravity=-5, drag=.9, spread=1.8, streak=.05, box=(.4, 2.5, .3), over=.15),
+        flash((.5, 1, .3), 9, 4.0, .7)]),
+    "plopp": ("Ein Untoter platzt wie ein Luftballon", [
+        burst("woelkchen", (.93, .92, .84, .8), 2.6, 9, 2.6, .6, gravity=.4, drag=2.6, grow=.9, alpha=True, volume=4, box=(.3, .3, .3), spread=1.6),
+        burst("konfetti", (1, .85, .35, .9), .20, 26, 5, .8, gravity=-7, drag=1.0, spread=1.7)]),
+    "sternchen": ("Nur noch ein Stern am Himmel", [
+        burst("stern", (1, .92, .55, .95), .34, 30, 4.5, .7, gravity=-1.5, drag=1.6, spread=1.9, streak=.04),
+        flash((1, .9, .5), 3, 1.6, .25)]),
+    "erdpuff": ("Die Erde schließt sich", [
+        burst("staub", (.45, .36, .26, .75), 2.4, 8, 1.8, .7, gravity=.2, drag=2.4, grow=.8, alpha=True, volume=4, box=(.5, .1, .5), up=.7)]),
     "sound-hit": ("Schall trifft", [
         burst("druck", (1, .84, .45, .5), 2.6, 16, 5.5, .4, gravity=0, drag=3, grow=1.2, spread=1.6),
         burst("funken", GOLD, .40, 34, 6, .5, gravity=-3, drag=1.2, spread=1.7, streak=.03),

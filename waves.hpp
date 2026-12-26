@@ -1,6 +1,7 @@
 // Wellen: Gegner laufen vom Zombie-Spawn zur Basis, jede Ankunft kostet Leben (enemies.hpp).
 #pragma once
 
+#include "abgang.hpp"
 #include "daycycle.hpp"
 #include "growth.hpp"
 #include "enemies.hpp"
@@ -67,6 +68,7 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number,
     const std::string model = modelOf(type, number);
     fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health * tough, model, model + "-death",
                                            model + "-attack", type.arriveDistance, type.strength * (.5f + .5f * tough)}; // greift vor der Burgmauer an
+    request.leave = leaveOf(type, number);
     request.ranged.range = type.throwRange;
     request.ranged.damage = type.throwDamage;
     request.ranged.interval = type.throwInterval;

@@ -141,6 +141,7 @@ jobs:
           start --pick key:h,wait:30,go:$Z,wait:240,chest-1,until:Kiste:_+:3000,tower-slot-1,wait:5,tower-slot-1,wait:30,wall-2,wait:5,wall-2,wait:30,key:n,until:Tag_2:9000,look:riss:40,riss,wait:3600 | tee tutorial.log
           grep -q "^Level milmesgrund" tutorial.log
           grep -q "Travel: adorf" tutorial.log
+          grep -Eq "^Cues:.* hit\.(plopp|sternchen|erdpuff)=[1-9].* rift.opens=1" tutorial.log # der Riss bricht auf, Besiegte verabschieden sich
           grep -Eq "Native HUD: Besiegt.* Leben 50," tutorial.log
           grep -q "Native HUD: Türme: 0" tutorial.log
           grep -q "Native HUD: Tag 1 " tutorial.log

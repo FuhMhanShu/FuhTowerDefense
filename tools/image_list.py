@@ -65,6 +65,8 @@ def pictures():
     add("milmesgrund-nah", scene("milmesgrund", "wait:3000", "look:70/-30:26", "view:14/140/50"))
     add("milmesgrund-riss", scene("milmesgrund", "key:h", "wait:60", "go:42/16", "wait:240", "chest-1", "until:Kiste:_+:3000", twice("tower-slot-1"), "wait:30", twice("wall-2"), "wait:30",
                                   "key:n", "until:Tag_2:9000", "wait:900", "look:riss:30", "view:12/-20/50", hud=True, extra=("--size", "1280x720")))
+    add("riss", scene("milmesgrund", "key:h", "wait:60", "go:42/16", "wait:240", "chest-1", "until:Kiste:_+:3000", twice("tower-slot-1"), "wait:415", "look:riss:15", "view:14/-25/45"), size=(1280, 720))
+    add("abgang", *[scene("adorf", twice("beam-1"), "key:n", "wait:3860", "beam-1", f"wait:{t}", "look:-41/1:60", "view:24/60/11", full=True, extra=("--ticks", "1")) for t in (130, 222, 245)], columns=1, size=(1000, 1690))
     add("handbuch/wohnmobil", model("wohnmobil", 6, 230, middle=.4), crop=1.5, size=(480, 320))
 
     # ---- Markneukirchen ----

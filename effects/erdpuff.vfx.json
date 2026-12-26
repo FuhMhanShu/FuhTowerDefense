@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "name": "Die Erde schließt sich",
+  "duration": 1.15,
+  "layers": [
+    {
+      "id": "1-staub",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 1.15,
+      "size": 2.4,
+      "color": [
+        0.45,
+        0.36,
+        0.26,
+        0.75
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.5,
+          0.1,
+          0.5
+        ],
+        "direction": [
+          0,
+          0.7,
+          0
+        ],
+        "rate": 80,
+        "speed": 1.8,
+        "spread": 1.4,
+        "lifetime": 0.7,
+        "grow": 0.8,
+        "gravity": 0.2,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 2.4,
+        "blend": "alpha",
+        "volume": 4
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.087,
+          1
+        ],
+        [
+          0.089,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

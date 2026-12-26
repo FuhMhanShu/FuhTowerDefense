@@ -213,6 +213,34 @@
       "path": "effects/oil-fire.vfx.json"
     },
     {
+      "id": "riss",
+      "path": "effects/riss.vfx.json"
+    },
+    {
+      "id": "riss-wirbel",
+      "path": "effects/riss-wirbel.vfx.json"
+    },
+    {
+      "id": "riss-wirbel-violett",
+      "path": "effects/riss-wirbel-violett.vfx.json"
+    },
+    {
+      "id": "riss-auf",
+      "path": "effects/riss-auf.vfx.json"
+    },
+    {
+      "id": "plopp",
+      "path": "effects/plopp.vfx.json"
+    },
+    {
+      "id": "sternchen",
+      "path": "effects/sternchen.vfx.json"
+    },
+    {
+      "id": "erdpuff",
+      "path": "effects/erdpuff.vfx.json"
+    },
+    {
       "id": "sound-hit",
       "path": "effects/sound-hit.vfx.json"
     },
