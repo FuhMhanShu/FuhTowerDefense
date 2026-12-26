@@ -115,6 +115,10 @@ jobs:
           if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then exit 1; fi
           start --pick wait:30,hud:tutorial-skip,wait:30 | tee skip.log # wer es kennt, springt weiter
           grep -q "Travel: adorf" skip.log
+          # Wilma geht bis an die Hauswand, nicht hindurch; die Kamera bleibt bei ihr und weicht dem Haus aus.
+          start --pick key:h,go:68.9/22,wait:600,hero | tee house.log
+          grep -Eq "^Solid scenery: [1-9][0-9]{3,}" house.log
+          grep -Eq "^Hero at 6[0-5]\.[0-9]+/[0-9.]+ standing, camera (2[6-9]|3[0-9])[0-9.]* m, [5-7][0-9.]* degrees, step [1-9]" house.log
           # Benchmark: zwei Stufen nacheinander, mit Bericht (Zahlen von llvmpipe sagen nichts über echte Geräte).
           run --size 320x180 --pick key:n,wait:200 --benchmark 3 --benchmark-stages minimal,standard --report bench.json | tee bench.log
           grep -Eq "^minimal +240x135" bench.log
