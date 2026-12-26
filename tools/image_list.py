@@ -80,6 +80,7 @@ def pictures():
     add("held-ausruestung", scene("adorf", "lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,key:n,until:Tag_2:9000,lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,lair-3,until:Höhle:_+:9000",
                                   "key:i,wait:5", hud=True, trained=True, extra=big))
     add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:1980,go:foe,wait:60,look:-35/4:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
+    add("grafikmenue", scene("osterburg", "wait:20", "look:0/0:120", "view:16/200/60", "wait:10", hud=True, extra=("--quality", "standard", "--menu", "graphics", "--size", "1280x720")))
     add("startmenue", scene("milmesgrund", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
     add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),
         scene("adorf", *["key:v"] * 5, "wait:400"), columns=2, size=(1400, 800))
