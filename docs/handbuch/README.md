@@ -44,7 +44,9 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 | Betriebsart | Klicks in der Landschaft | Karten unten |
 | --- | --- | --- |
 | **Bauen** (B) | Bauplätze, Mauern, Tore, Gräben und Fallen wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
-| **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), Zur Basis, Halt, Kamera folgt |
+| **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), Zur Basis, Halt |
+
+**Kamera:** Beim Bauen ist sie frei. Mit Wilma bleibt sie immer bei ihr; verdeckt ein Haus die Sicht, weicht sie von selbst aus.
 
 Umgeschaltet wird mit den Reitern unten links. Ein Klick auf eine Kiste, ein Grab oder die Gruft wechselt von selbst zu Wilma.
 
@@ -66,10 +68,10 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **F**, **G** | [Rundumschlag, Kriegsruf](held.md#fähigkeiten) |
 | **N** | Nacht starten |
 | **V** | Wetter durchschalten (nur zum Ansehen) |
-| **W A S D**, **Q E** | Kamera verschieben, drehen |
-| **Mausrad**, **C** | Zoom, Übersicht von oben |
+| **W A S D**, **Q E** | Kamera verschieben (nur beim Bauen), drehen |
+| **Mausrad**, **C** | Zoom, Übersicht von oben (nur beim Bauen) |
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera drehen und neigen |
-| **Tab** | Kamera folgt Wilma, nochmal: frei |
+| **Linke Maustaste halten** | mit Wilma: Sie läuft dem Mauszeiger nach |
 | **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 

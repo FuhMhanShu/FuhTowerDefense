@@ -59,6 +59,16 @@ inline Clock currentClock(const fuhgame::entity::Registry& registry) {
 /// In einem Dungeon gibt es nur den Helden.
 inline bool heroMode(const fuhgame::entity::Registry& registry) { return currentLevel(registry).dungeon || !currentClock(registry).build; }
 
+/// Beim Bauen eine freie Kamera, mit Wilma bleibt sie immer bei ihr und weicht Häusern aus.
+inline fuhgame::project::NativeSystem cameraSystem() {
+    using namespace fuhgame;
+    return {{"tower-defense.camera", entity::Phase::Fixed, 5, {entity::ComponentAccess::write<runtime::StrategyView>()}},
+            [](entity::Registry& registry, const entity::SystemStep&) {
+                const bool follow = heroMode(registry);
+                registry.each<runtime::StrategyView>([&](entity::Entity, runtime::StrategyView& view) { view.follow = follow; });
+            }};
+}
+
 inline bool startsWith(const std::string& id, std::initializer_list<const char*> parts) {
     return std::any_of(parts.begin(), parts.end(), [&](const char* part) { return id.rfind(part, 0) == 0; });
 }

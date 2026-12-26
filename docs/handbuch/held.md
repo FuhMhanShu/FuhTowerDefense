@@ -15,7 +15,8 @@ Du erkennst sie am roten Umhang, am kupferroten Haar mit dem Flügelreif und am 
 | **Gruft** | geht zum [Eingang](orte.md#gruft-unter-adorf) und steigt hinab |
 | **Gegner** | verfolgt ihn und schlägt zu |
 
-**Tab** lässt die Kamera ihr folgen, **W A S D** löst sie wieder.
+Die Kamera bleibt immer bei ihr und weicht Häusern aus. Wer die linke Maustaste hält, führt sie mit dem Mauszeiger. Durch Häuser, Zäune, Hecken und
+Autos geht sie nicht, sie sucht den Weg darum herum. Dorfleute grüßen, wenn sie vorbeikommt.
 
 ## Werte
 

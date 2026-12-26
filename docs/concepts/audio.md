@@ -6,7 +6,7 @@ Alles, was im Spiel passiert, ist zu hören. Das Spiel liefert Dateien und Zuord
 | Wo | Was |
 | --- | --- |
 | `audio.json` | welcher Klang bei welchem Ereignis, Lautstärke, Reichweite, Mischung |
-| `assets/audio/` | 110 kurze Klänge und acht Musikstücke, OGG, zusammen rund 6 MB |
+| `assets/audio/` | 175 kurze Klänge und acht Musikstücke, OGG, zusammen rund 7 MB |
 | `audio.hpp` | meldet, was nur das Spiel weiß: Kiste, Tor, Stufe, Fund, Horn, König, Musikwechsel |
 | `tools/make_audio.py`, `tools/audio/` | erzeugt alle Dateien |
 
@@ -31,6 +31,18 @@ Für einen neuen Gegner reicht oft nichts: `death.hexe` fällt auf `death` zurü
 
 Jeder häufige Klang hat zwei bis sechs Varianten und schwankt etwas in Höhe und Lautstärke.
 
+## Stimmen
+
+| Wer | Klänge | Wann |
+| --- | --- | --- |
+| Zombies | 16 (`zombie-stoehnen`, `zombie-murmeln`): Stöhnen, Gemurmel in Silben, Blubbern, kurzes Grunzen; Läufer, Kriecher, Seuche, Ritter, Koloss eigene | je mehr in der Nähe, desto dichter |
+| Dorfleute | 14 je Mann und Frau: Sätze in einer erfundenen Sprache, Fragen, Rufe, ein Lachen, ein Summen | nur am Tag, bis 34 m |
+| Gruß | je 3 | wenn Wilma bis auf 4 m herankommt |
+| Hunde, Kühe, Schafe | 3 bis 4 | ab und zu, bis 55 m |
+
+**Nähe:** Bis `near` voll, ab `far` still. In der Betriebsart Wilma hört man, was sie hört, beim Bauen das, worauf die Kamera schaut.
+Dorfleute gehen in der Dämmerung heim, dann ist es im Ort still.
+
 ## Ändern
 
 ```sh
@@ -44,4 +56,4 @@ python3 tools/make_audio.py schwert    # nur die Klänge mit diesem Namen
 
 ## Grenzen
 
-Die Klänge sind berechnet, nicht aufgenommen. Für Stimmen (Stöhnen, Kriegsruf) sind Aufnahmen später der größte Gewinn. Es gibt noch keine gesprochenen Texte und keinen eigenen Klang für Vieh und Dorfbewohner.
+Die Klänge sind berechnet, nicht aufgenommen. Für Stimmen (Stöhnen, Kriegsruf) sind Aufnahmen später der größte Gewinn. Es gibt noch keine gesprochenen Texte. Am Milmesgrund sind noch keine Leute unterwegs.

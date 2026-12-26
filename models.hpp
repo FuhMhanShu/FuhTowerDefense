@@ -25,12 +25,31 @@
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
 
+#include <algorithm>
 #include <future>
 
 namespace towerdefense {
 
 // Alle Modelle des Spiels. Player und Editor holen sie hier ab (NativeModule::models), der Editor
 // zeigt sie im Reiter „Meshes“. Änderungen von dort stehen in project.json unter "meshes".
+// Was von der Kulisse fest ist und was sich an den Hang legt. Kronen, Beete und Wäsche halten niemanden auf.
+inline void standing(fuhgame::project::ModelMesh& model) {
+    using fuhgame::project::ModelSolid;
+    using fuhgame::project::ModelStand;
+    const auto is = [&](std::initializer_list<const char*> names) {
+        return std::any_of(names.begin(), names.end(), [&](const char* name) { return model.name.rfind(name, 0) == 0; });
+    };
+    if (is({"farmhouse", "barn", "stable", "siedlung-"})) model.solid = ModelSolid::Mesh; // die Wände, nicht das Dach mit Überstand als Klotz
+    else if (is({"hedge", "hay-cart", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock"})) {
+        model.solid = ModelSolid::Box;
+        model.stand = ModelStand::Lean;
+    } else if (is({"haystack"})) model.solid = ModelSolid::Box;
+    else if (model.name == "windmill") model.solid = ModelSolid::Mesh;
+    else if (is({"field-tools", "sitzgruppe", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch",
+             "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
+    else if (model.name == "lantern") model.stand = ModelStand::Follow; // steht neben dem Weg
+}
+
 inline std::vector<fuhgame::runtime::Model> gameModels() {
     using fuhgame::runtime::Model;
     // Zombie: 16 Bilder Schlurfgang, ein Zyklus je 1,1 m Weg. Schütze: 12 Bilder je Schuss.
@@ -185,7 +204,10 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     street("tonnen", vorstadt::bins()); street("briefkasten", vorstadt::mailbox()); street("pool", vorstadt::pool()); street("trampolin", vorstadt::trampoline());
     street("gewaechshaus", vorstadt::greenhouse()); street("schaukel", vorstadt::swing()); street("beet", vorstadt::bed()); street("sitzgruppe", vorstadt::seats());
     street("waescheleine", vorstadt::washing()); street("sandkasten", vorstadt::sandpit());
-    for (auto& model : models) model.materials = materials(model.name);
+    for (auto& model : models) {
+        model.materials = materials(model.name);
+        standing(model);
+    }
     return models;
 }
 
