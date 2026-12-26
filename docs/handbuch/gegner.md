@@ -14,17 +14,18 @@
 | Seuchenträger | 2,3 m/s | 6 | 0,6 je s | 4 | – | 1 Leben |
 | Ritter | 2,1 m/s | 18 | 3 je s | 8 | – | 2 Leben |
 | Tank | 1,8 m/s | 50 | 8 je s | 20 | 2 | 5 Leben |
+| Zombie-Katapult | 1,4 m/s | 45 | 3 je s | 40 | – | 3 Leben |
 | König | 1,4 m/s | 240 | 20 je s | 150 | 2 | 15 Leben |
 <!-- /zahlen -->
 
 Skillpunkte und Gold gibt es nur für besiegte Gegner, nicht für durchgebrochene. **So viele kommen je Nacht:**
 
 <!-- zahlen:naechte -->
-| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | König | zusammen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 5 | 60 | – | – | – | – | – | – | – | 60 |
-| 2 | 6 | 78 | 10 | 24 | 4 | 4 | – | – | – | 120 |
-| 3 | 8 | 131 | 14 | 34 | 5 | 6 | 6 | 3 | 1 | 200 |
+| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | Zombie-Katapult | König | zusammen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 60 | – | – | – | – | – | – | – | – | 60 |
+| 2 | 6 | 77 | 10 | 24 | 4 | 4 | – | – | 1 | – | 120 |
+| 3 | 8 | 129 | 14 | 34 | 5 | 6 | 6 | 3 | 2 | 1 | 200 |
 <!-- /zahlen -->
 
 Sie kommen in **Pulks** von 8 bis 32 dicht hintereinander, etwa alle 15 Sekunden einer. Dazu ruft der König bis zu zwanzig Zombies.
@@ -90,6 +91,18 @@ Topfhelm, Schild und Schwert. Er hält viel aus und schlägt fünfmal so stark a
 Langsam, riesig und gefährlich für Mauern: Einen Zaun zerlegt er in acht Sekunden.
 
 **Dagegen hilft:** Magie nimmt ihn sich zuerst vor, der Rollstein trifft ihn hart.
+
+## Zombie-Katapult
+
+![Zombie-Katapult](../images/handbuch/siege.jpg)
+
+Rollt langsam an und bleibt 34 m vor dem ersten Turm oder der ersten Mauer stehen, außer Reichweite fast aller Türme. Alle 4,5 Sekunden wirft es:
+abwechselnd einen Stein (12 Schaden) und einen Zombie, der hinter dem Ziel landet und von dort zur Basis läuft. Nach zehn Würfen ist die Munition
+verschossen, dann rollt es selbst zur Basis.
+
+**Dagegen hilft:** Wilma. Mit **H** steuern, hinausschicken und das Katapult anklicken. Ein voll ausgebautes Katapult mit Reichweiten-Skill trifft es auch.
+
+![Das Katapult schleudert einen Zombie](../images/zombie-katapult.jpg)
 
 ## König
 

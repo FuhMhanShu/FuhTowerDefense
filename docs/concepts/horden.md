@@ -1,6 +1,6 @@
 # Horden, Massenvernichtung und Boni
 
-> Status: **in Arbeit**. Die Schritte 1 und 2 sind fertig.
+> Status: **in Arbeit**. Die Schritte 1, 2 und 3 sind fertig.
 
 Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, und der Spieler bekommt die Mittel, sie reihenweise wegzuräumen.
 
@@ -15,13 +15,14 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 | 1 | Messen, Engine schneller machen, Schwarmverhalten | fertig |
 | 2 | Nächte mit 60, 120 und 200 Gegnern in Pulks, Druckwellen, stärkere Flächenwaffen, neue Balance | fertig |
 | 2b | Öl und Feuerpfeile, das Feuer springt über | offen |
-| 3 | Zombie-Katapult | offen |
+| 3 | Zombie-Katapult | fertig |
 | 4 | Wutleiste, Superkräfte, Boni | offen |
 
 ## Horde
 
 - **Schwärme:** Die meisten sind schwach und kommen in dichten Pulks. Tanks, Ritter und Werfer bleiben selten und gefährlich.
-- **Zombie-Katapult:** beschießt Mauern und Türme von weit hinten und schleudert Zombies über die Mauer. Wilma muss hinaus und es ausschalten.
+- **Zombie-Katapult (im Spiel):** beschießt Mauern und Türme von weit hinten und schleudert Zombies über die Mauer. Wilma muss hinaus und es
+  ausschalten. Eines kommt in Nacht 2, zwei in Nacht 3.
 - **Später:** ein Rammbock fürs Tor, Zombies, die sich an der Mauer auftürmen.
 
 ## Massenvernichtung

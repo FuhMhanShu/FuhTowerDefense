@@ -12,6 +12,7 @@
 #include "osterburg.hpp"
 #include "props.hpp"
 #include "siedlung.hpp"
+#include "siege.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
 #include "trapkinds.hpp"
@@ -50,6 +51,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames11 = job([] { return weapons::frostFrames(10); });
     auto frames12 = job([] { return weapons::magicFrames(12); });
     auto frames13 = job([] { return props::chestFrames(); });
+    struct Siege { siege::Frames walk, die, attack, fly; };
+    auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
     auto figures = job(undead::models), heroes = job(held::models), folk = job(folk::models);
     auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
@@ -157,6 +160,11 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"cow-brown", farm::cow(true), 0.f},
             Model{"sheep", farm::sheep(), 0.f},
             Model{"chickens", farm::chickens(), 0.f}};
+    auto siegeParts = engine.get();
+    models.push_back(Model{"siege", std::move(siegeParts.walk), siege::stride});
+    models.push_back(Model{"siege-death", std::move(siegeParts.die), 0.f});
+    models.push_back(Model{"siege-attack", std::move(siegeParts.attack), 0.f});
+    models.push_back(Model{"siege-zombie", std::move(siegeParts.fly), 0.f});
     for (auto& model : figures.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));

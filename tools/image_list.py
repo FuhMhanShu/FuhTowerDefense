@@ -20,6 +20,7 @@ def pictures():
              "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5}
     for name, high in looks.items():
         add(f"handbuch/{name}", figure(name, high, middle=.3 if name == "crawler" else .5), crop=.8, size=(400, 500))
+    add("handbuch/siege", model("siege", 4.6, 300, middle=.36, away=60), crop=1.0, size=(480, 480))
     add("wilma", figure("hero-idle", 2.15, 20), figure("hero-idle", 2.15, 200), model("hero-idle", .95, 12, away=36, middle=1.74), crop=.62, size=(1240, 660))
     # ---- Handbuch: Türme, je Stufe 1 bis 3 ----
     for i, name in enumerate(("armbrust", "katapult", "frost", "magie")):
@@ -109,6 +110,8 @@ def pictures():
     add("balkenfalle", scene("adorf", twice("beam-1"), "key:n", "wait:2020", "beam-1", "wait:25", "look:-41/1:16", "view:40/60/45", full=True))
     add("gegner", *[thing(-196.1, 60 * row, 5.2, 10, tilt=14, away=60, middle=.4) for row in range(2)], columns=1, trim=.25)
     add("horde", scene("adorf", ",".join(twice(f"wall-{i}", times=3) for i in range(1, 6)), "key:n", "wait:5400", "look:-34/0:34", "view:34/50/45", full=True), size=(1280, 720))
+    add("zombie-katapult", scene("elsterberg", twice("wall-1", "wall-2", "wall-4", "wall-5", times=3), twice("wall-3"), twice("tower-slot-1", times=4), "key:n", "wait:3174",
+                                 "look:14.5/67.5:25", "view:17/64/48", siege=True, extra=("--ticks", "1")), size=(1280, 720))
     add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:18", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
     add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40"))
     add("graeber", scene("adorf", "wait:300", "key:h", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),

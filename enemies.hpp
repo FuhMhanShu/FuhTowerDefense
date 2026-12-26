@@ -17,6 +17,8 @@ struct EnemyType {
     float strength = 0.f; ///< Schaden je Sekunde an Mauern
     float throwRange = 0.f, throwDamage = 0.f, throwInterval = 0.f; ///< wirft auf Türme (Meter, Schaden, Sekunden)
     int points = 0;       ///< Skillpunkte fürs Besiegen
+    int rounds = 0;       ///< so viele Würfe, dann geht er weiter; 0 = kein Ende
+    int cargoEvery = 0;   ///< jeder wievielte Wurf ein Zombie ist, der hinter dem Ziel landet
     float burstRadius = 0.f, burstDamage = 0.f; ///< platzt, wenn er fällt: trifft Zombies, Mauern und Türme ringsum
 };
 
@@ -24,8 +26,9 @@ struct EnemyType {
 inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
     throwerType{"thrower"}, // bleibt stehen und bewirft Türme
     crawlerType{"crawler"}, plagueType{"plague"}, knightType{"knight"},
+    siegeType{"siege"},     // Zombie-Katapult: beschießt Mauern und Türme von weit draußen
     kingType{"king"};       // Boss, höchstens einer je Nacht
-inline const std::array<EnemyType*, 8> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &kingType};
+inline const std::array<EnemyType*, 9> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &kingType};
 
 // Der einfache Zombie trägt fünf verschiedene Kleider; Werte und Tempo sind gleich.
 inline const std::array<const char*, 5> zombieLooks{"zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "zombie"};

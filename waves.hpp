@@ -29,6 +29,8 @@ struct Waves {
     float king = -1.f; // Leben des Königs, negativ: nicht da
     int kingPhase = 0, kingNumber = 0;
     int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Gegner
+    int sieges = 0;        // Zombie-Katapulte im Feld
+    int alive() const { return left + number - arrived - defeated; }
 };
 
 /// Gespeichert wird nur am Tag, also zwischen zwei Wellen.
@@ -57,9 +59,19 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number)
     request.ranged.interval = type.throwInterval;
     request.ranged.projectile = "catapult-shot";
     request.ranged.impact = "stone-hit";
+    if (&type == &siegeType) { // weit und hoch, auch auf Mauern; dazwischen fliegt ein Zombie hinüber
+        request.ranged.walls = true;
+        request.ranged.rounds = type.rounds;
+        request.ranged.speed = 15.f;
+        request.ranged.arc = .3f;
+        request.ranged.muzzle = 3.2f;
+        request.ranged.cargoEvery = type.cargoEvery;
+        request.ranged.cargoPast = 6.f;
+        request.ranged.cargo = "siege-zombie";
+    }
     request.reportHurt = &type == &kingType;
     request.burst = {type.burstRadius, type.burstDamage, type.burstRadius > 0.f ? "plague-hit" : ""};
-    request.space = &type == &kingType ? 3.f : &type == &tankType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
+    request.space = &type == &kingType || &type == &siegeType ? 3.f : &type == &tankType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
     return request;
 }
 
@@ -100,6 +112,18 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     waves.king = health;
                 }
 
+                // Vom Katapult herübergeworfen: Der Zombie steht auf und läuft von dort zur Basis.
+                std::vector<std::pair<entity::Entity, fuhgl::math::Vec3>> landed;
+                registry.each<runtime::Landed>([&](entity::Entity entity, runtime::Landed& load) { landed.emplace_back(entity, load.at); });
+                for (const auto& [entity, at] : landed) {
+                    registry.destroy(entity);
+                    if (currentClock(registry).phase == Phase::Day) continue; // die Nacht ist schon gewonnen
+                    auto flung = spawnOf(zombieType, ++waves.number);
+                    flung.point = at;
+                    flung.route = {"base"};
+                    registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(flung));
+                }
+
                 // Angekommene Gegner: entfernen und Leben abziehen.
                 std::vector<std::pair<entity::Entity, std::string>> arrivals;
                 registry.each<runtime::Arrived>([&](entity::Entity entity, runtime::Arrived& arrived) {
@@ -112,6 +136,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
                     const auto life = registry.create();
                     registry.emplace<runtime::VariableRequest>(life, runtime::VariableRequest{"game.lives", -double(enemyByName(name).lives)});
+                    waves.sieges -= &enemyByName(name) == &siegeType;
                     ++waves.arrived;
                 }
 
@@ -130,6 +155,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", enemyByName(name).gold});
                     if (const int points = enemyByName(name).points; points > 0)
                         registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(points)});
+                    waves.sieges -= &enemyByName(name) == &siegeType;
                     ++waves.defeated;
                 }
 
@@ -168,6 +194,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     const EnemyType& type = enemyAt(waves.day, index);
                     ++waves.number;
                     --waves.left;
+                    waves.sieges += &type == &siegeType;
                     if (&type == &kingType) waves.king = type.health, waves.kingPhase = 0, waves.kingNumber = waves.number;
                     registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(type, waves.number));
                 }

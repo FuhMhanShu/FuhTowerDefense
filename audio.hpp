@@ -21,7 +21,7 @@ struct Heard {
     Growth growth;
     Lairs lairs;
     std::set<std::string> chests, gates;
-    int arrived = 0, defeated = 0, kingPhase = 0;
+    int arrived = 0, defeated = 0, kingPhase = 0, sieges = 0;
     bool king = false;
 };
 
@@ -38,6 +38,7 @@ inline Heard listen(const fuhgame::entity::Registry& registry) {
         now.defeated = waves.defeated;
         now.king = waves.king >= 0.f;
         now.kingPhase = waves.kingPhase;
+        now.sieges = waves.sieges;
     });
     return now;
 }
@@ -97,6 +98,7 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 if (now.clock.build != before.clock.build) play("ui.mode");
                 if (now.arrived > before.arrived) play("base.hit", "base");
                 if (now.defeated > before.defeated) play("coins");
+                if (now.sieges > before.sieges) play("siege.comes", "zombie-spawn");
                 if (now.king && !before.king) play("king.comes");
                 else if (now.king && now.kingPhase > before.kingPhase) play("king.rage");
 

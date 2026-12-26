@@ -33,7 +33,7 @@ HELD = "hero-idle"
 HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
 SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens",
-         "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil"]
+         "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil", "siege"]
 
 
 def spot(name):
@@ -131,6 +131,14 @@ def boss(folder):
     (folder / "balance.json").write_text(json.dumps(balance))
 
 
+def besieged(folder):
+    """Volle Vorräte, und in der ersten Nacht kommt ein Zombie-Katapult."""
+    rich(folder)
+    balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
+    balance["nights"][0] = [{"at": 0, "siege": 1, "zombie": 4}, {"at": 12, "zombie": 14}]
+    (folder / "balance.json").write_text(json.dumps(balance))
+
+
 def veteran(folder):
     """Volle Vorräte und ein Held, der schnell aufsteigt."""
     rich(folder)
@@ -169,9 +177,9 @@ def model(name, high, turn=25, **more):
     return thing(*spot(name), high, turn, **more)
 
 
-def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, extra=()):
+def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, extra=()):
     """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
-    return ("*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
+    return ("%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
 
 
 def main():
@@ -194,14 +202,16 @@ def main():
         rich(folder / "rich")
         (folder / "boss").mkdir()
         boss(folder / "boss")
+        (folder / "besieged").mkdir()
+        besieged(folder / "besieged")
         (folder / "veteran").mkdir()
         veteran(folder / "veteran")
 
         def render(job):
             number, (place, options) = job
             shot = folder / f"{number}.ppm"
-            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran"}[place[0]] if place[0] in "+!*" else ROOT
-            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*")]
+            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged"}[place[0]] if place[0] in "+!*%" else ROOT
+            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%")]
             run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
                                  env={**os.environ})
             if run.returncode or not shot.exists():

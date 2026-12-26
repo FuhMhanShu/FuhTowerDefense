@@ -25,6 +25,11 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.50f, .40f, .24f}, "cloth"}, {{.27f, .06f, .12f}, "cloth"}, {{.36f, .10f, .13f}, "iron"}, {{.72f, .74f, .78f}, "iron"}, {{.24f, .25f, .28f}, "iron"}, {{.62f, .65f, .70f}, "iron"}, {{.86f, .70f, .34f}, "thatch"},
                 {{.40f, .27f, .17f}, "cloth"}, {{.80f, .74f, .56f}, "cloth"}, {{.24f, .38f, .58f}, "cloth"}, {{.90f, .87f, .78f}, "cloth"}, {{.72f, .16f, .12f}, "cloth"},
                 {{.88f, .68f, .20f}, "cloth"}, {{.18f, .40f, .72f}, "cloth"}, {{.30f, .17f, .10f}, "timber"}, {{.66f, .68f, .34f}, "skin"}, {{.56f, .62f, .52f}, "skin"}, {{1.f, .62f, .08f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, gem};
+    if (is({"siege"})) { // Holz und Seile wie das Katapult, die Mannschaft wie Zombies
+        auto all = materials("zombie");
+        for (auto& more : materials("catapult")) all.push_back(more);
+        return all;
+    }
     if (is({"hero"})) // Wilma (wilma.hpp): Falten und Nähte sind modelliert, grobes Gewebe würde sie verdecken. Runen und Uhr leuchten
         return {{{.35f, .95f, .85f}, "glow"}, {{1.f, .62f, .08f}, "glow"}, {{.13f, .33f, .66f}, "plain"}, {{.08f, .21f, .46f}, "plain"}, {{.66f, .10f, .10f}, "plain"}, {{.40f, .05f, .07f}, "plain"},
                 {{.42f, .23f, .11f}, "plain"}, {{.24f, .13f, .07f}, "plain"}, {{.60f, .37f, .19f}, "plain"}, {{.23f, .19f, .20f}, "plain"}, {{.93f, .70f, .57f}, "plain"}, {{.80f, .30f, .29f}, "plain"},

@@ -14,19 +14,22 @@ Der automatische Test spielt jede Taktik auf drei Karten über drei Nächte. So 
 
 | Taktik | Adorf | Osterburg | Elsterberg |
 | --- | --- | --- | --- |
-| Vier Armbrüste, zwei ausgebaut, keine Mauern | 36 | 47 | 27 |
-| Katapult und Frost ohne Mauern | 19 | 33 | 47 |
-| Katapult und Frost hinter einer Reihe Zäune | 25 | 50 | 50 |
-| Ausgebaute Magie mit Armbrust, keine Mauern | 16 | 50 | 50 |
+| Vier Armbrüste, zwei ausgebaut, keine Mauern | 37 | 45 | 25 |
+| Katapult und Frost ohne Mauern | 5 * | 29 | 43 |
+| Katapult und Frost hinter einer Reihe Zäune | 27 | 40 | 29 |
+| Ausgebaute Magie mit Armbrust, keine Mauern | 19 * | 49 | 30 |
 
-Die Testläufe lernen keine Skills, stellen keine Fallen auf und lassen Wilma nur Kisten plündern, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren in Nacht 3:
+\* nur wenn Wilma nachts hinausgeht und die Zombie-Katapulte ausschaltet, sonst verloren.
+
+Die Testläufe lernen keine Skills und stellen keine Fallen auf. Ohne Stern plündert Wilma nur Kisten, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren in Nacht 3:
 So viele Zombies schaffen sie nicht.
 
 ## Tipps
 
 - **Den Pulk treffen, nicht den Ersten.** Ein Fass oder Rollstein lohnt sich, wenn zehn auf einmal danebenstehen.
 - **Stauen, dann treffen.** Schon ein Zaun hält die Horde lange genug für Katapult und Fässer.
-- **Werfer zuerst.** Sie sind die einzigen, die Türme gezielt angreifen.
+- **Werfer zuerst.** Ein Stein nach dem anderen bringt jeden Turm zu Fall.
+- **Wilma gegen das Zombie-Katapult.** Steht oben „Zombie-Katapult!“, sofort hinausschicken. Am besten wartet sie schon draußen, abseits der Straße.
 - **Seuchenträger abseits der Mauer erledigen,** am besten mitten unter Zombies.
 - **Ein Zweig statt drei.** Vier Skillpunkte reichen für einen fertigen Zweig.
 - **Für den König aufheben:** volles Mana, ein Rollstein, die Balkenfalle.

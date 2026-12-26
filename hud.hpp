@@ -301,11 +301,9 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         face.text = "Sie kommen!";
         face.progress = 0.f;
     } else {
-        int left = -waves.defeated - waves.arrived; // gezählt wird über alle Nächte
-        for (int night = 1; night <= clock.day; ++night) left += waveSize(night);
-        left = std::clamp(left, waves.left, std::max(horde, waves.left));
+        const int left = std::max(0, waves.alive()); // auch herbeigerufene und herübergeworfene
         face.text = "noch " + std::to_string(left) + (left == 1 ? " Untoter" : " Untote");
-        face.progress = horde > 0 ? 1.f - float(left) / float(horde) : 0.f;
+        face.progress = horde > 0 ? 1.f - float(std::min(left, horde)) / float(horde) : 0.f;
     }
     hud.clock = std::move(face);
     if (!dungeon) {
@@ -314,6 +312,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         // Mauer, König und Turm: was nachts am dringendsten ist.
         const auto walls = hudState<Walls>(registry);
         if (waves.king >= 0.f) hud.warning = "König: " + std::to_string(int(std::ceil(100.f * waves.king / kingType.health))) + " %";
+        else if (waves.sieges > 0 && clock.phase == Phase::Night && std::fmod(waves.time, 8.0) < 4.0) hud.warning = "Zombie-Katapult! Schick Wilma hinaus"; // im Wechsel mit dem Angriff
         else if (!walls.attacked.empty())
             hud.warning = walls.stage.at(walls.attacked) > 0 ? "Angriff auf " + std::string(isGate(walls.attacked) ? "Tor " : "Mauer ") + std::to_string(numberOf(walls.attacked)) + "!" : "Durchbruch!";
         else if (!towers.attacked.empty()) hud.warning = "Turm " + towers.attacked.substr(towers.attacked.size() - 1) + (towers.attackedHealth > 0.f ? " wird beworfen!" : " zerstört!");
