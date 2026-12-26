@@ -11,6 +11,7 @@
 2. [Adorf im Editor erkunden](tutorials/02-adorf-erkunden.md)
 3. [Eigenen Gegner anlegen](tutorials/03-neue-zombies.md)
 4. [Vogtland-Ort importieren](tutorials/04-geo-import.md)
+5. [Neuen Ort auf die Reisekarte setzen](tutorials/05-neuer-ort.md)
 
 ## Technik und Inhalte
 

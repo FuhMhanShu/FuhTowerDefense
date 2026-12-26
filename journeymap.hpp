@@ -43,7 +43,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                     if (begin.gift) {
                         begin.gift = false;
                         pay(arrivalGold, arrivalStock);
-                        begin.message = std::string(places[std::size_t(placeOf(level))].name) + " legt zusammen: " + goodsText(arrivalGold, arrivalStock);
+                        begin.message = places[std::size_t(placeOf(level))].name + " legt zusammen: " + goodsText(arrivalGold, arrivalStock);
                     }
                     state = registry.create();
                     registry.emplace<Journey>(state, std::move(begin));
@@ -63,7 +63,9 @@ inline fuhgame::project::NativeSystem journeySystem() {
                     now.nights = waves.nights;
                     Supply all;
                     for (const auto& other : now.held) {
-                        const auto& sent = supplies[other];
+                        const int from = placeOf(other);
+                        if (from < 0) continue;
+                        const auto& sent = places[std::size_t(from)].supply;
                         all.gold += sent.gold;
                         all.stock.wood += sent.stock.wood;
                         all.stock.stone += sent.stock.stone;
@@ -77,7 +79,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                         now.message = std::string(place.name) + " ist gehalten!";
                         now.chosen.clear();
                         now.time = 0.0;
-                        registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.held", 1.0});
+                        if (allHeld(now)) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.journey", 1.0}); // Regel "win"
                     }
                 }
                 const bool held = now.held.count(level) > 0;
@@ -101,19 +103,18 @@ inline fuhgame::project::NativeSystem journeySystem() {
                     now.chosen = level;
                     if (held)
                         for (const auto& other : places)
-                            if (const auto status = now.status(other.level); *other.level && (status == Journey::Called || status == Journey::Lost)) { now.chosen = other.level; break; }
+                            if (const auto status = now.status(other.level); !other.level.empty() && (status == Journey::Called || status == Journey::Lost)) { now.chosen = other.level; break; }
                 }
-                for (std::size_t i = 0; i < places.size(); ++i)
-                    if (clock.pushed("place-" + std::to_string(i))) now.chosen = *places[i].level ? places[i].level : places[i].name;
+                for (const auto& other : places) if (clock.pushed("place-" + other.id)) now.chosen = other.id;
                 for (std::size_t i = 0; i < ways.size(); ++i) {
-                    const std::string id = std::to_string(i);
-                    if (clock.pushed("way-" + id)) now.chosen = ways[i].level;
+                    const std::string& id = ways[i].level;
+                    if (clock.pushed("way-" + id)) now.chosen = id;
                     // Von der Karte aus: hin und zurück; auf der Reise: Die Treppe führt ans Ziel.
                     if (clock.pushed("explore-" + id) && now.canExplore(int(i))) {
                         now.next = placeOf(now.chosen) >= 0 && now.status(now.chosen) != Journey::Waiting ? now.chosen : now.forced ? std::string() : level;
                         if (now.next.empty()) continue;
                         now.leaving = true;
-                        registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{ways[i].level, "ankunft"});
+                        registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{id, "ankunft"});
                     }
                 }
                 if (now.leaving) return;
@@ -135,11 +136,10 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     if (!now.message.empty()) hud.notes.push_back(now.message);
     const Place& here = places[std::size_t(placeOf(level))];
     if (clock.phase == Phase::Day && now.time < 14.0 && waves.nights == 0 && !now.held.count(level))
-        hud.guide = fuhgame::hud::HudGuide{"map", std::string("Hilferuf aus ") + here.name, here.call, waves.nights, lastDay};
+        hud.guide = fuhgame::hud::HudGuide{"map", "Hilferuf aus " + here.name, here.call, waves.nights, lastDay};
     if (!now.open) return;
 
     using fuhgl::math::Vec3;
-    constexpr const char* pictures[places.size()] = {"home", "stone-wall", "castle", "cave", "rift"};
     const Vec3 colours[] = {{.72f, .69f, .64f}, {1.f, .72f, .20f}, {.45f, .76f, .34f}, {.88f, .26f, .20f}};
     fuhgame::hud::HudBoard board;
     board.title = "Das Vogtland";
@@ -147,14 +147,14 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     std::size_t chosen = 0;
     for (std::size_t i = 0; i < places.size(); ++i) {
         const auto& place = places[i];
-        const bool playable = *place.level != 0;
+        const bool playable = !place.level.empty();
         const auto status = playable ? now.status(place.level) : Journey::Waiting;
         fuhgame::hud::HudBoard::Mark mark;
-        mark.button.id = "place-" + std::to_string(i);
-        mark.button.picture = pictures[i];
+        mark.button.id = "place-" + place.id;
+        mark.button.picture = place.picture;
         mark.button.title = place.name;
         mark.button.tint = colours[status];
-        mark.button.chosen = now.chosen == (playable ? place.level : place.name);
+        mark.button.chosen = now.chosen == place.id;
         if (mark.button.chosen) chosen = i;
         if (status == Journey::Called && place.level != level) mark.button.badge = "!";
         mark.x = place.x;
@@ -166,7 +166,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     for (std::size_t i = 0; i < ways.size(); ++i) {
         const bool done = now.explored.count(ways[i].level) > 0;
         fuhgame::hud::HudBoard::Mark mark;
-        mark.button.id = "way-" + std::to_string(i);
+        mark.button.id = "way-" + ways[i].level;
         mark.button.picture = done ? "chest" : "cave";
         mark.button.title = ways[i].name;
         mark.button.tint = done ? colours[Journey::Held] : now.canExplore(int(i)) ? Vec3{.62f, .46f, .86f} : colours[Journey::Waiting];
@@ -174,23 +174,23 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
         mark.x = ways[i].x;
         mark.y = ways[i].y;
         mark.text = done ? "leer geräumt" : ways[i].about;
-        mark.left = i == 0;
+        mark.left = ways[i].left;
         board.marks.push_back(std::move(mark));
     }
-    for (const auto& [from, to] : {std::pair{0, 4}, {4, 3}, {3, 1}, {1, 2}}) board.links.push_back({"place-" + std::to_string(from), "place-" + std::to_string(to), false});
-    const std::string at = "place-" + std::to_string(placeOf(level)), target = "place-" + std::to_string(chosen);
+    for (const auto& road : roads) board.links.push_back({"place-" + places[std::size_t(road[0])].id, "place-" + places[std::size_t(road[1])].id, false});
+    const std::string at = "place-" + level, target = "place-" + places[chosen].id;
     if (at != target) board.links.push_back({at, target, true});
 
     if (const int way = wayOf(now.chosen); way >= 0) {
         const bool done = now.explored.count(now.chosen) > 0;
-        board.links.back().to = "way-" + std::to_string(way);
-        if (at == target) board.links.push_back({at, "way-" + std::to_string(way), true});
+        board.links.back().to = "way-" + now.chosen;
+        if (at == target) board.links.push_back({at, "way-" + now.chosen, true});
         board.info = fuhgame::hud::HudInfo{"cave", ways[std::size_t(way)].name, ways[std::size_t(way)].text, -1.f, ""};
         const bool open = now.canExplore(way);
-        if (!done && !open) board.info->text += " Doch erst muss Adorf sicher sein.";
-        board.details = {done ? "Hier ist nichts mehr zu holen." : "Drei Kammern, ganz hinten: " + std::string(ways[std::size_t(way)].keeper), "Die Uhr steht, solange Wilma unten ist."};
+        if (!done && !open) board.info->text += " Doch erst muss " + places.front().name + " sicher sein.";
+        board.details = {done ? "Hier ist nichts mehr zu holen." : "Drei Kammern, ganz hinten: " + ways[std::size_t(way)].keeper, "Die Uhr steht, solange Wilma unten ist."};
         if (open && !now.forced && !now.leaving) {
-            fuhgame::hud::HudButton go{"explore-" + std::to_string(way), "cave", "Hingehen und erkunden"};
+            fuhgame::hud::HudButton go{"explore-" + now.chosen, "cave", "Hingehen und erkunden"};
             go.chosen = true;
             board.buttons.push_back(std::move(go));
         }
@@ -200,15 +200,15 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     }
 
     const auto& place = places[chosen];
-    const bool playable = *place.level != 0, isHere = playable && place.level == level;
+    const bool playable = !place.level.empty(), isHere = playable && place.level == level;
     const auto status = playable ? now.status(place.level) : Journey::Waiting;
     // Ein Ort, in dem Wilma schon war, hat Nächte und Leben; die anderen beginnen von vorn.
     Waves there;
     if (isHere) there = waves;
     else if (const auto found = now.stored.find(place.level); found != now.stored.end() && found->second.contains("waves")) readKept(found->second.at("waves"), there);
     const std::string text = status == Journey::Held ? place.thanks : status == Journey::Lost ? "Die Untoten haben den Ort überrannt, von Türmen und Mauern ist nichts geblieben. Die Leute warten im Wald auf dich: Hol ihn zurück!"
-                             : playable && status == Journey::Waiting ? "Noch ist es dort ruhig. Halte zuerst Adorf." : place.call;
-    board.info = fuhgame::hud::HudInfo{pictures[chosen], place.name, text, -1.f, ""};
+                             : playable && status == Journey::Waiting ? "Noch ist es dort ruhig. Halte zuerst " + (place.needs == 1 ? places.front().name : std::to_string(place.needs) + " Orte") + "." : place.call;
+    board.info = fuhgame::hud::HudInfo{place.picture, place.name, text, -1.f, ""};
     if (status == Journey::Called || status == Journey::Held) {
         board.info->bar = float(there.nights) / float(lastDay);
         board.info->barText = status == Journey::Held ? "gehalten" : "Nacht " + std::to_string(there.nights) + " von " + std::to_string(lastDay);
@@ -220,19 +220,19 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
             board.details.push_back(more > 0 ? "Untote: " + std::to_string(more) + " % zäher als am Anfang" : "Untote: noch schwach");
             if (!isHere && !now.visited.count(place.level)) board.details.push_back("Zur Ankunft: " + goodsText(arrivalGold, arrivalStock));
         }
-        const auto& sent = supplies[place.level];
+        const auto& sent = place.supply;
         board.details.push_back((status == Journey::Held ? "Jeden Morgen: " : "Lohn jeden Morgen: ") + goodsText(sent.gold, sent.stock));
     }
     if (now.leaving) board.buttons.push_back({"wait", "map", "Wilma ist unterwegs ...", "", {}, "", false});
     else if (playable && (!isHere || now.forced)) {
-        fuhgame::hud::HudButton go{"travel", status == Journey::Lost ? "sword" : "learn-1", status == Journey::Lost ? "Zurückerobern" : std::string("Nach ") + place.name + " reisen"};
+        fuhgame::hud::HudButton go{"travel", status == Journey::Lost ? "sword" : "learn-1", status == Journey::Lost ? "Zurückerobern" : "Nach " + place.name + " reisen"};
         go.enabled = status != Journey::Waiting;
         go.chosen = go.enabled;
         board.buttons.push_back(std::move(go));
         if (status != Journey::Waiting)
             if (const auto between = waysBetween(now, level, place.level); !between.empty()) {
                 const auto& way = ways[std::size_t(between.front())];
-                board.buttons.push_back({"explore-" + std::to_string(between.front()), "cave", std::string("Über: ") + way.name});
+                board.buttons.push_back({"explore-" + way.level, "cave", "Über: " + way.name});
             }
     }
     if (!now.forced) board.buttons.push_back({"map", "close", "Schließen", "M"});

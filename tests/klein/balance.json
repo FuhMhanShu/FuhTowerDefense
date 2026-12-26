@@ -193,11 +193,7 @@
     "lives": 20,
     "toughPerPlace": 0,
     "toughPerLevel": 0,
-    "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0},
-    "supplies": {
-      "adorf": {"gold": 40, "wood": 0, "stone": 0, "iron": 0},
-      "elsterberg": {"gold": 0, "wood": 12, "stone": 0, "iron": 0},
-      "osterburg": {"gold": 0, "wood": 0, "stone": 10, "iron": 2}
-    }
+    "toughPlaces": 3,
+    "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }
 }

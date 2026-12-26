@@ -32,7 +32,7 @@ jobs:
       - name: Mesa installieren
         run: |
           sudo apt-get update
-          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil python3-numpy
 
       - name: Spiel mit festgepinnter Engine bauen
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
@@ -115,11 +115,18 @@ jobs:
           mkdir reise && cp -r klein/balance.json project.json audio.json levels prefabs assets effects reise/
           python3 -c "import json; g = json.load(open('klein/game.json')); [v.update(initial=3000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('reise/game.json', 'w'))"
           T=$(for i in 1 2 3 4 5; do printf "tower-slot-$i,tower-slot-$i,tower-slot-$i,"; done)
-          timeout 400 build/fuh_tower_defense reise --quality standard --level adorf --pick ${T}key:n,until:Tag_2:9000,key:n,until:Tag_3:9000,key:n,until:Adorf_ist_gehalten:12000,wait:320,hud:place-1,hud:explore-0,until:Kammern_offen:_3:300,treppe,until:legt_zusammen:900,tower-slot-1,tower-slot-1,wait:10,key:m,hud:place-0,hud:travel,until:Türme:_5:200,key:m,hud:place-1,hud:travel,until:Türme:_1:200,key:m,wait:5 2>&1 | tee journey.log
+          timeout 400 build/fuh_tower_defense reise --quality standard --level adorf --pick ${T}key:n,until:Tag_2:9000,key:n,until:Tag_3:9000,key:n,until:Adorf_ist_gehalten:12000,wait:320,hud:place-elsterberg,hud:explore-raubritterkeller,until:Kammern_offen:_3:300,treppe,until:legt_zusammen:900,tower-slot-1,tower-slot-1,wait:10,key:m,hud:place-adorf,hud:travel,until:Türme:_5:200,key:m,hud:place-elsterberg,hud:travel,until:Türme:_1:200,key:m,wait:5 2>&1 | tee journey.log
           if grep -Eq "Never shown|not there|disabled|Cannot (spawn|remove)|Unknown (variable|model)" journey.log; then exit 1; fi
           test "$(grep -c "^Travel: " journey.log)" = 4 # der Hinweg führt durch einen Dungeon am Weg
           grep -q "Travel: raubritterkeller at ankunft" journey.log
           grep -q "Native HUD: Karte: Elsterberg, gehalten: 1" journey.log
+          # Ein neuer Ort: ein Befehl, danach steht er auf der Karte, Wilma findet Kisten und Höhle, und die Horde kommt an.
+          mkdir neu && cp -r assets levels prefabs effects tools tests docs licenses ./*.json ./*.md LICENSE neu/
+          (cd neu && python3 tools/new_place.py greiz Greiz 12.20 50.655 --about Residenz --road elsterberg && python3 tests/check_project.py && python3 tests/check_docs.py && ../build/journey_test)
+          cp klein/balance.json neu/
+          timeout 400 build/fuh_tower_defense neu --quality standard --level greiz --pick key:m,hud:place-greiz,until:Karte:_Greiz:60,key:m,chest-1,chest-2,chest-3,until:Kisten_voll:_0:4000,lair-3,until:Höhle:_+:5400,tower-slot-1,tower-slot-1,key:n,until:Tag_2:9000 2>&1 | tee neu.log
+          if grep -Eq "Never shown|not there|found no way|Unknown model" neu.log; then exit 1; fi
+          grep -Eq "Native HUD: Besiegt: [1-9]" neu.log
           # Ein Ort fällt: Die Karte öffnet sich von selbst, zurückerobern beginnt mit leeren Bauplätzen.
           mkdir fall && cp -r klein/game.json project.json audio.json levels prefabs assets effects fall/
           python3 -c "import json; b = json.load(open('klein/balance.json')); b['journey']['lives'] = 5; json.dump(b, open('fall/balance.json', 'w'))"

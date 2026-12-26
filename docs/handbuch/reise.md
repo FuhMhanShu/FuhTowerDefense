@@ -63,7 +63,7 @@ Türme und Mauern sind verloren, Vorräte, Stufe und Skills behältst du. Die Le
 
 ## Es wird schwerer
 
-Mit jedem gehaltenen Ort und mit jeder Stufe von Wilma werden die Untoten zäher. Ihr Schaden wächst halb so schnell. Wie viel es gerade ist, steht auf der
+Mit den ersten drei gehaltenen Orten und mit jeder Stufe von Wilma werden die Untoten zäher. Ihr Schaden wächst halb so schnell. Wie viel es gerade ist, steht auf der
 Karte beim Ort. Türme allein reichen im dritten Ort kaum noch, dort zählen Wilmas [Aspekte](held.md#aspekte).
 
 <!-- zahlen:zaeher -->

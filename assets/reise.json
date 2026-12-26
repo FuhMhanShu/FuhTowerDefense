@@ -1,0 +1,117 @@
+{
+  "formatVersion": 1,
+  "map": {
+    "west": 11.8,
+    "east": 12.52,
+    "south": 50.26,
+    "north": 50.83
+  },
+  "places": [
+    {
+      "id": "adorf",
+      "name": "Adorf",
+      "about": "Marktstadt",
+      "lon": 12.26,
+      "lat": 50.32,
+      "label": "right",
+      "picture": "home",
+      "needs": 0,
+      "call": "Die Toten steigen aus der Gruft unter dem Markt! Haltet unser Tor drei Nächte lang, dann öffnen wir euch unsere Speicher.",
+      "thanks": "Der Markt lebt wieder. Jeden Morgen schicken die Händler Gold, wohin ihr auch zieht.",
+      "supply": {"gold": 40, "wood": 0, "stone": 0, "iron": 0}
+    },
+    {
+      "id": "elsterberg",
+      "name": "Elsterberg",
+      "about": "Burgruine",
+      "lon": 12.17,
+      "lat": 50.607,
+      "label": "right",
+      "picture": "stone-wall",
+      "needs": 1,
+      "call": "In unserer Ruine brennt wieder Licht, und das lockt sie an. Die Mauern haben Lücken, wir haben Holz. Helft uns drei Nächte!",
+      "thanks": "Aus der Ruine wird wieder eine Burg. Die Holzfäller schicken jeden Morgen Stämme.",
+      "supply": {"gold": 0, "wood": 12, "stone": 0, "iron": 0}
+    },
+    {
+      "id": "osterburg",
+      "name": "Osterburg",
+      "about": "Weida",
+      "lon": 12.06,
+      "lat": 50.77,
+      "label": "left",
+      "picture": "castle",
+      "needs": 1,
+      "call": "Der Vogt ruft alle Schwerter nach Weida. Der Bergfried steht, doch der Hang wimmelt von Untoten. Haltet ihn drei Nächte!",
+      "thanks": "Die Wiege des Vogtlands ist sicher. Steinmetz und Schmied arbeiten jetzt für euch.",
+      "supply": {"gold": 0, "wood": 0, "stone": 10, "iron": 2}
+    },
+    {
+      "id": "syrau",
+      "name": "Syrau",
+      "about": "Drachenhöhle",
+      "lon": 12.08,
+      "lat": 50.54,
+      "label": "left",
+      "picture": "cave",
+      "needs": 3,
+      "call": "Aus der Tiefe grollt es. Der Weg hinab ist noch verschüttet.",
+      "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
+      "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
+    },
+    {
+      "id": "plauen",
+      "name": "Plauen",
+      "about": "Finale",
+      "lon": 12.14,
+      "lat": 50.495,
+      "label": "right",
+      "picture": "rift",
+      "needs": 3,
+      "call": "Über der Stadt steht der Riss. Noch bist du nicht stark genug.",
+      "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
+      "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
+    }
+  ],
+  "roads": [
+    ["adorf", "plauen"],
+    ["plauen", "syrau"],
+    ["syrau", "elsterberg"],
+    ["elsterberg", "osterburg"]
+  ],
+  "ways": [
+    {
+      "id": "raubritterkeller",
+      "name": "Raubritterkeller",
+      "about": "am Weg",
+      "lon": 12.1996,
+      "lat": 50.411,
+      "label": "left",
+      "road": ["adorf", "plauen"],
+      "text": "Unter einer Ruine am Weg haben Raubritter ihre Beute versteckt. Sie bewachen sie noch immer.",
+      "keeper": "Raubritter"
+    },
+    {
+      "id": "versunkene-kapelle",
+      "name": "Versunkene Kapelle",
+      "about": "am Weg",
+      "lon": 12.25,
+      "lat": 50.5364,
+      "label": "right",
+      "road": ["syrau", "elsterberg"],
+      "text": "Der Boden hat eine Kapelle verschluckt. Wer nachts vorbeikommt, hört sie unten beten.",
+      "keeper": "Abt ohne Namen"
+    },
+    {
+      "id": "alter-stollen",
+      "name": "Alter Stollen",
+      "about": "am Weg",
+      "lon": 12.142,
+      "lat": 50.6903,
+      "label": "right",
+      "road": ["elsterberg", "osterburg"],
+      "text": "Die Bergleute sind gegangen, das Klopfen ist geblieben.",
+      "keeper": "Obersteiger"
+    }
+  ]
+}

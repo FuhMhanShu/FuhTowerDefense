@@ -5433,13 +5433,13 @@
         "id": "win",
         "when": {
           "event": "variable",
-          "source": "game.held"
+          "source": "game.journey"
         },
         "if": [
           {
-            "variable": "game.held",
+            "variable": "game.journey",
             "compare": ">=",
-            "value": 3
+            "value": 1
           }
         ],
         "then": [

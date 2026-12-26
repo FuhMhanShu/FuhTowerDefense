@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die kleinen Dungeons am Weg (journey.hpp, `ways`): levels/<name>.json und die Liste in project.json.
+"""Baut die kleinen Dungeons am Weg (assets/reise.json, `ways`): levels/<name>.json und die Liste in project.json.
 
 Räume, Möbel und Licht erzeugt die Engine aus dem Seed. Die Plätze stehen von Hand in freien Ecken der Räume;
 nach einem anderen Seed mit einem Bild prüfen: --level NAME --pick look:lair-1:14.

@@ -15,6 +15,7 @@
 #include <fuhglgraphics/io/json.hpp>
 
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <initializer_list>
 #include <iterator>
@@ -56,6 +57,21 @@ public:
         const Json& json = list(parent, path, key, count);
         for (std::size_t i = 0; ok() && i < count; ++i)
             values[i] = T(check(json[i], join(path, key) + "[" + std::to_string(i) + "]", min, max, std::is_integral_v<T>, double(values[i])));
+    }
+
+    /// Gold und Baustoffe.
+    void goods(const Json& parent, const std::string& path, const std::string& key, int& gold, Materials& stock) {
+        const std::string here = join(path, key);
+        const Json& json = object(parent, path, key, {"gold", "wood", "stone", "iron"});
+        for (const auto& [name, value] : {std::pair<const char*, int*>{"gold", &gold}, {"wood", &stock.wood}, {"stone", &stock.stone}, {"iron", &stock.iron}})
+            number(json, here, name, *value, 0, 99999);
+    }
+    /// Ein Text, der auf die Anzeige passt.
+    std::string line(const Json& parent, const std::string& path, const std::string& key, std::size_t most) {
+        const Json& json = parent.at(key);
+        if (!json.isString() || json.str.empty()) { fail(join(path, key), "fehlt oder ist kein Text"); return {}; }
+        if (json.str.size() > most) fail(join(path, key), "ist länger als " + std::to_string(most) + " Zeichen");
+        return json.str;
     }
 
     std::string error;
@@ -329,23 +345,103 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     constexpr const char* values[gearStats] = {"damage", "health", "armour", "speed", "loot"};
     for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", values[stat], gearValues[std::size_t(stat)].data(), rarities, 0, stat == HealthStat ? 1e4 : 10);
 
-    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "arrival", "supplies"});
+    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPlaces", "arrival"});
     in.number(journey, "journey", "lives", placeLives, 1, 999);
     in.number(journey, "journey", "toughPerPlace", toughPerPlace, 0, 5);
     in.number(journey, "journey", "toughPerLevel", toughPerLevel, 0, 2);
-    const auto goods = [&](const fuhglgraphics::io::Json& parent, const std::string& path, const std::string& key, int& gold, Materials& stock) {
-        const auto& json = in.object(parent, path, key, {"gold", "wood", "stone", "iron"});
-        in.number(json, path + "." + key, "gold", gold, 0, 99999);
-        materials(json, path + "." + key, stock);
-    };
-    goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
-    std::set<std::string> homes;
-    for (const auto& place : places) if (*place.level) homes.insert(place.level);
-    const auto& sent = in.object(journey, "journey", "supplies", homes);
-    for (const auto& name : homes) goods(sent, "journey.supplies", name, supplies[name].gold, supplies[name].stock);
+    in.number(journey, "journey", "toughPlaces", toughPlaces, 0, 99);
+    in.goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
 
     error = in.error;
     return in.ok();
+}
+
+/// assets/reise.json: Orte, Straßen und Dungeons am Weg. `exists` sagt, ob es ein Level schon gibt.
+template <class Exists>
+bool readJourney(const fuhglgraphics::io::Json& root, const Exists& exists, std::string& error) {
+    using Json = fuhglgraphics::io::Json;
+    BalanceReader in;
+    in.object(root, "reise.json", "", {"formatVersion", "map", "places", "roads", "ways"});
+    const Json& map = in.object(root, "", "map", {"west", "east", "south", "north"});
+    float west = 0.f, east = 1.f, south = 0.f, north = 1.f;
+    in.number(map, "map", "west", west, -180, 180);
+    in.number(map, "map", "east", east, west + .01, 180);
+    in.number(map, "map", "south", south, -90, 90);
+    in.number(map, "map", "north", north, south + .01, 90);
+    for (const char* key : {"places", "roads", "ways"}) if (!root.at(key).isArray()) in.fail(key, "fehlt oder ist keine Liste");
+    if (in.ok() && root.at("places").arr.empty()) in.fail("places", "braucht mindestens einen Ort");
+    if (!in.ok()) { error = in.error; return false; }
+
+    std::vector<Place> newPlaces;
+    std::vector<Way> newWays;
+    std::vector<std::array<int, 2>> newRoads;
+    std::set<std::string> known;
+    // Kennung, Name und Lage haben Orte und Dungeons gemeinsam.
+    const auto common = [&](const Json& json, const std::string& path, std::string& id, auto& spot) {
+        id = in.line(json, path, "id", 40);
+        if (id.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789-") != std::string::npos) in.fail(path + ".id", "nur Kleinbuchstaben, Ziffern und Bindestrich");
+        if (!known.insert(id).second) in.fail(path + ".id", id + " gibt es schon");
+        spot.name = in.line(json, path, "name", 40);
+        spot.about = in.line(json, path, "about", 40);
+        const std::string label = in.line(json, path, "label", 5);
+        if (in.ok() && label != "left" && label != "right") in.fail(path + ".label", "left oder right");
+        spot.left = label == "left";
+        float lon = west, lat = south;
+        in.number(json, path, "lon", lon, west, east);
+        in.number(json, path, "lat", lat, south, north);
+        spot.x = (lon - west) / (east - west);
+        spot.y = 1.f - (lat - south) / (north - south);
+    };
+    const auto placeId = [&](const Json& json, const std::string& where) {
+        for (std::size_t i = 0; i < newPlaces.size(); ++i) if (json.isString() && json.str == newPlaces[i].id) return int(i);
+        in.fail(where, "kein Ort mit dieser id");
+        return 0;
+    };
+    const auto road = [&](const Json& json, const std::string& where) {
+        std::array<int, 2> ends{};
+        if (!json.isArray() || json.arr.size() != 2) { in.fail(where, "braucht genau zwei Orte"); return ends; }
+        ends = {placeId(json.arr[0], where), placeId(json.arr[1], where)};
+        if (in.ok() && ends[0] == ends[1]) in.fail(where, "braucht zwei verschiedene Orte");
+        return ends;
+    };
+    for (std::size_t i = 0; in.ok() && i < root.at("places").arr.size(); ++i) {
+        const std::string path = "places[" + std::to_string(i) + "]";
+        const Json& json = in.object(root.at("places").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "picture", "needs", "call", "thanks", "supply"});
+        if (!in.ok()) break;
+        Place place;
+        common(json, path, place.id, place);
+        place.picture = in.line(json, path, "picture", 40);
+        place.call = in.line(json, path, "call", 240);
+        place.thanks = in.line(json, path, "thanks", 240);
+        in.number(json, path, "needs", place.needs, 0, 99);
+        in.goods(json, path, "supply", place.supply.gold, place.supply.stock);
+        if (in.ok() && exists(place.id)) place.level = place.id;
+        newPlaces.push_back(std::move(place));
+    }
+    if (in.ok() && (newPlaces.front().level.empty() || newPlaces.front().needs != 0)) in.fail("places[0]", "hier beginnt die Reise: braucht ein Level und needs 0");
+    for (std::size_t i = 0; in.ok() && i < root.at("roads").arr.size(); ++i) newRoads.push_back(road(root.at("roads").arr[i], "roads[" + std::to_string(i) + "]"));
+    for (std::size_t i = 0; in.ok() && i < root.at("ways").arr.size(); ++i) {
+        const std::string path = "ways[" + std::to_string(i) + "]";
+        const Json& json = in.object(root.at("ways").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "road", "text", "keeper"});
+        if (!in.ok()) break;
+        Way way;
+        common(json, path, way.level, way);
+        way.text = in.line(json, path, "text", 240);
+        way.keeper = in.line(json, path, "keeper", 40);
+        way.road = road(json.at("road"), path + ".road");
+        if (in.ok() && !exists(way.level)) in.fail(path + ".id", "levels/" + way.level + ".json fehlt");
+        newWays.push_back(std::move(way));
+    }
+    // Niemand darf auf einen Ruf warten, der nie kommt.
+    int playable = 0;
+    for (const auto& place : newPlaces) playable += !place.level.empty();
+    for (const auto& place : newPlaces) if (in.ok() && !place.level.empty() && place.needs >= playable) in.fail(place.id + ".needs", "so viele andere Orte gibt es nicht");
+    error = in.error;
+    if (!in.ok()) return false;
+    places = std::move(newPlaces);
+    ways = std::move(newWays);
+    roads = std::move(newRoads);
+    return true;
 }
 
 inline bool loadBalance(const std::string& path, std::string& error) {
@@ -355,6 +451,14 @@ inline bool loadBalance(const std::string& path, std::string& error) {
     fuhglgraphics::io::Json root;
     if (!fuhglgraphics::io::parseJson(text, root, &error)) { error = path + ": " + error; return false; }
     if (!readBalance(root, error)) { error = path + ": " + error; return false; }
+    const auto folder = std::filesystem::path(path).parent_path();
+    const auto journeyPath = folder / "assets" / "reise.json";
+    std::ifstream journeyFile(journeyPath, std::ios::binary);
+    if (!journeyFile) { error = journeyPath.string() + " fehlt oder ist nicht lesbar"; return false; }
+    const std::string journeyText{std::istreambuf_iterator<char>(journeyFile), {}};
+    fuhglgraphics::io::Json journey;
+    const auto exists = [&](const std::string& id) { return std::filesystem::exists(folder / "levels" / (id + ".json")); };
+    if (!fuhglgraphics::io::parseJson(journeyText, journey, &error) || !readJourney(journey, exists, error)) { error = journeyPath.string() + ": " + error; return false; }
     return true;
 }
 

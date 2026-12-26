@@ -51,14 +51,14 @@ Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: A
 
 | Vorhanden | Fehlt |
 | --- | --- |
-| `journey.hpp`: Orte, Dungeons am Weg, was mitreist und was wartet; geprüft in `tests/journey_test.cpp` | mehr Orte |
+| `assets/reise.json`: Orte, Straßen und Dungeons am Weg; `tools/new_place.py` legt einen [neuen Ort](../tutorials/05-neuer-ort.md) an | mehr Orte |
+| `journey.hpp`: was mitreist und was wartet; geprüft in `tests/journey_test.cpp` | |
 | `journeymap.hpp`: Karte als Tafel der Engine (`GameHud::board`), Grund aus `tools/make_map.py` | |
 | `tools/make_ways.py`: kleine Dungeons aus Seeds | Dungeons mit eigenen Regeln oder Rätseln |
 | Geländestücke werden beim Laufen nachgeladen | Wegsuche über das Umland: Heute deckt sie höchstens 192 × 192 m ab |
 | Import echter Orte aus OpenStreetMap und Höhendaten | Geodaten für das ganze Gebiet, samt Quellenangaben |
 
-**Neuer Ort:** Level bauen, in `journey.hpp` unter `places` mit Lage, Hilferuf und Dank eintragen, `playablePlaces` und die Regel `win` in
-`tools/level_kit.py` anpassen, Nachschub in `balance.json` ergänzen.
+**Neuer Ort:** ein Befehl, kein C++: [Tutorial 5](../tutorials/05-neuer-ort.md). Alte Spielstände laufen weiter, der neue Ort ruft einfach mit.
 
 ## Offen
 

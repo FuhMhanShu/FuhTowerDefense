@@ -1,4 +1,4 @@
-"""Schreibt die Tabellen im Spielhandbuch aus balance.json, game.json und prefabs/enemies.
+"""Schreibt die Tabellen im Spielhandbuch aus balance.json, assets/reise.json, game.json und prefabs/enemies.
 
     python3 tools/handbuch_zahlen.py            # Tabellen neu schreiben
     python3 tools/handbuch_zahlen.py --pruefen  # nur prüfen (CI): Fehler, wenn eine Tabelle veraltet ist
@@ -108,7 +108,7 @@ def tabellen():
         ("haul", ["Goldrausch", "O", "Spürnase 3", f"{zahl(f['haul']['seconds'])} s lang bringen besiegte Untote {prozent(f['haul']['share'])} mehr Gold"]))])
     j = b["journey"]
     ware = lambda w: ", ".join(f"{zahl(w[i])} {n}" for i, n in (("gold", "Gold"), ("wood", "Holz"), ("stone", "Stein"), ("iron", "Eisen")) if w[i])
-    out["nachschub"] = tabelle(["Gehaltener Ort", "Schickt jeden Morgen"], [[n, ware(j["supplies"][i])] for i, n in (("adorf", "Adorf"), ("elsterberg", "Elsterberg"), ("osterburg", "Osterburg"))])
+    out["nachschub"] = tabelle(["Gehaltener Ort", "Schickt jeden Morgen"], [[p["name"], ware(p["supply"])] for p in load("assets/reise.json")["places"] if (ROOT / f"levels/{p['id']}.json").exists()])
     out["zaeher"] = tabelle(["Je gehaltenem Ort", "Je Stufe Wilmas", "Leben eines Ortes", "Geschenk zur Ankunft"], [[f"+{prozent(j['toughPerPlace'])}", f"+{prozent(j['toughPerLevel'])}", zahl(j["lives"]), ware(j["arrival"])]])
     out["ausruestung"] = tabelle(["Eigenschaft", "Gewöhnlich", "Selten", "Episch", "Einzigartig"], [
         [n, *[("+" + (zahl(x) if k == "health" else zahl(round(100 * x, 1)) + " %")) for x in a[k]]] for k, n in

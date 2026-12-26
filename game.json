@@ -51,12 +51,12 @@
       "label": "Skillpunkte"
     },
     {
-      "id": "held",
+      "id": "journey",
       "initial": 0,
       "min": 0,
-      "max": 3,
+      "max": 1,
       "hud": false,
-      "label": "Gehaltene Orte"
+      "label": "Reise geschafft"
     },
     {
       "id": "fallen",

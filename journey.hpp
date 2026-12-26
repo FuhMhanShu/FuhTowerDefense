@@ -15,54 +15,61 @@
 
 namespace towerdefense {
 
+struct Supply { int gold = 0; Materials stock; };
+/// Orte und Dungeons am Weg stehen in assets/reise.json (balance.hpp: readJourney). Ein Ort ist spielbar, sobald es levels/<id>.json gibt.
 struct Place {
-    const char *level, *name, *about; ///< Level-ID (leer: noch nicht spielbar), Name, zweite Zeile auf der Karte
-    float x, y;                       ///< auf assets/hud/reisekarte.png, 0..1; Ausgabe von tools/make_map.py
-    int needs;                        ///< so viele gehaltene Orte, bis der Hilferuf kommt
-    bool left;                        ///< Beschriftung links
-    const char *call, *thanks;        ///< Hilferuf und Dank
+    std::string id, name, about;      ///< `about`: zweite Zeile auf der Karte
+    std::string level;                ///< Level-ID, leer: angekündigt, noch nicht spielbar
+    std::string picture, call, thanks;///< Bild auf der Karte, Hilferuf und Dank
+    float x = 0.f, y = 0.f;           ///< auf assets/hud/reisekarte.png, 0..1
+    int needs = 0;                    ///< so viele gehaltene Orte, bis der Hilferuf kommt
+    bool left = false;                ///< Beschriftung links
+    Supply supply;                    ///< schickt der gehaltene Ort jeden Morgen
 };
-inline const std::array<Place, 5> places{{
-    {"adorf", "Adorf", "Marktstadt", .639f, .895f, 0, false,
-     "Die Toten steigen aus der Gruft unter dem Markt! Haltet unser Tor drei Nächte lang, dann öffnen wir euch unsere Speicher.",
-     "Der Markt lebt wieder. Jeden Morgen schicken die Händler Gold, wohin ihr auch zieht."},
-    {"elsterberg", "Elsterberg", "Burgruine", .514f, .391f, 1, false,
-     "In unserer Ruine brennt wieder Licht, und das lockt sie an. Die Mauern haben Lücken, wir haben Holz. Helft uns drei Nächte!",
-     "Aus der Ruine wird wieder eine Burg. Die Holzfäller schicken jeden Morgen Stämme."},
-    {"osterburg", "Osterburg", "Weida", .361f, .105f, 1, true,
-     "Der Vogt ruft alle Schwerter nach Weida. Der Bergfried steht, doch der Hang wimmelt von Untoten. Haltet ihn drei Nächte!",
-     "Die Wiege des Vogtlands ist sicher. Steinmetz und Schmied arbeiten jetzt für euch."},
-    {"", "Syrau", "Drachenhöhle", .389f, .509f, 99, true, "Aus der Tiefe grollt es. Der Weg hinab ist noch verschüttet.", ""},
-    {"", "Plauen", "Finale", .472f, .588f, 99, false, "Über der Stadt steht der Riss. Noch bist du nicht stark genug.", ""}}};
+/// Kleiner Dungeon an einer Straße: einmal zu erkunden, die Uhr steht so lange. Gebaut von tools/make_ways.py.
+struct Way {
+    std::string level, name, about, text;
+    std::string keeper;               ///< wer ganz hinten wartet
+    std::array<int, 2> road{};        ///< liegt zwischen diesen Orten
+    float x = 0.f, y = 0.f;
+    bool left = false;
+};
+inline std::vector<Place> places;     ///< der erste ist der Anfang der Reise
+inline std::vector<Way> ways;
+inline std::vector<std::array<int, 2>> roads;
+
 inline int placeOf(const std::string& level) {
     for (std::size_t i = 0; i < places.size(); ++i) if (!level.empty() && level == places[i].level) return int(i);
     return -1;
 }
-/// Kleine Dungeons zwischen den Orten: einmal zu erkunden, die Uhr steht so lange. Gebaut von tools/make_ways.py.
-struct Way {
-    const char *level, *name, *about;
-    float x, y;
-    float at;            ///< liegt auf dem Weg zwischen den Orten mit diesen Nummern: 0,5 = zwischen Ort 0 und Ort 1
-    const char* text;
-    const char* keeper;  ///< wer ganz hinten wartet
-};
-inline const std::array<Way, 3> ways{{
-    {"raubritterkeller", "Raubritterkeller", "am Weg", .555f, .735f, .35f, "Unter einer Ruine am Weg haben Raubritter ihre Beute versteckt. Sie bewachen sie noch immer.", "Raubritter"},
-    {"versunkene-kapelle", "Versunkene Kapelle", "am Weg", .625f, .515f, .70f, "Der Boden hat eine Kapelle verschluckt. Wer nachts vorbeikommt, hört sie unten beten.", "Abt ohne Namen"},
-    {"alter-stollen", "Alter Stollen", "am Weg", .475f, .245f, 1.5f, "Die Bergleute sind gegangen, das Klopfen ist geblieben.", "Obersteiger"}}};
 inline int wayOf(const std::string& level) {
     for (std::size_t i = 0; i < ways.size(); ++i) if (level == ways[i].level) return int(i);
     return -1;
 }
-constexpr int playablePlaces = 3; // die Regel "win" in den Leveln zählt genauso weit
+/// Kürzester Weg über die Straßen, mit Anfang und Ende; leer ohne Verbindung.
+inline std::vector<int> routeBetween(int from, int to) {
+    std::vector<int> before(places.size(), -1), next{to};
+    if (from < 0 || to < 0) return {};
+    before[std::size_t(to)] = to;
+    for (std::size_t i = 0; i < next.size(); ++i) // vom Ziel aus suchen, dann stimmt die Richtung
+        for (const auto& road : roads)
+            for (const int side : {0, 1})
+                if (const int other = road[std::size_t(1 - side)]; road[std::size_t(side)] == next[i] && before[std::size_t(other)] < 0) {
+                    before[std::size_t(other)] = next[i];
+                    next.push_back(other);
+                }
+    if (before[std::size_t(from)] < 0) return {};
+    std::vector<int> route{from};
+    while (route.back() != to) route.push_back(before[std::size_t(route.back())]);
+    return route;
+}
 
 // Aus balance.json ("journey")
 inline int placeLives = 50;                    ///< Leben jedes Ortes
 inline float toughPerPlace = 0.f, toughPerLevel = 0.f; ///< so viel zäher werden Untote je gehaltenem Ort und je Stufe Wilmas
+inline int toughPlaces = 1;                    ///< mehr Orte zählen dafür nicht
 inline int arrivalGold = 0;                    ///< gibt der Ort, wenn Wilma dort zum ersten Mal ankommt
 inline Materials arrivalStock;
-struct Supply { int gold = 0; Materials stock; };
-inline std::map<std::string, Supply> supplies; ///< jeden Morgen, je gehaltenem Ort
 
 struct Journey {
     enum Status { Waiting, Called, Held, Lost };
@@ -123,6 +130,11 @@ inline Journey currentJourney(const fuhgame::entity::Registry& registry) {
     registry.each<Journey>([&](fuhgame::entity::Entity, const Journey& value) { journey = value; found = true; });
     return found ? journey : kept<Journey>(registry, "journey"); // in der Gruft und im allerersten Schritt
 }
+/// Ist jeder spielbare Ort gehalten? Dann ist die Reise geschafft.
+inline bool allHeld(const Journey& journey) {
+    for (const auto& place : places) if (!place.level.empty() && !journey.held.count(place.level)) return false;
+    return true;
+}
 /// Hier ist Ruhe eingekehrt: Die Uhr steht, es kommt keine Nacht mehr.
 inline bool heldHere(const fuhgame::entity::Registry& registry) {
     const auto level = currentLevel(registry);
@@ -135,10 +147,14 @@ inline bool heldHere(const fuhgame::entity::Registry& registry) {
 inline bool onTheWay(const fuhgame::entity::Registry& registry) { return wayOf(currentLevel(registry).id) >= 0; }
 /// Unerkundete Dungeons zwischen zwei Orten.
 inline std::vector<int> waysBetween(const Journey& journey, const std::string& from, const std::string& to) {
-    const float a = float(placeOf(from)), b = float(placeOf(to));
+    const auto route = routeBetween(placeOf(from), placeOf(to));
     std::vector<int> found;
-    for (std::size_t i = 0; i < ways.size(); ++i)
-        if (ways[i].at > std::min(a, b) && ways[i].at < std::max(a, b) && journey.canExplore(int(i))) found.push_back(int(i));
+    for (std::size_t step = 1; step < route.size(); ++step)
+        for (std::size_t i = 0; i < ways.size(); ++i) {
+            const auto& road = ways[i].road;
+            const bool here = (road[0] == route[step - 1] && road[1] == route[step]) || (road[1] == route[step - 1] && road[0] == route[step]);
+            if (here && journey.canExplore(int(i))) found.push_back(int(i));
+        }
     return found;
 }
 inline bool mapOpen(const fuhgame::entity::Registry& registry) {
@@ -168,7 +184,7 @@ inline Json keepPlaces(Json all, const fuhgame::runtime::CurrentLevel& level) {
     };
     const bool first = journey.here.empty();
     for (const auto& way : ways) { // leer geräumt?
-        const std::string part = std::string("way-") + way.level;
+        const std::string part = "way-" + way.level;
         if (!all.contains(part) || !all.at(part).contains("looted") || all.at(part).at("looted").obj.size() < 3) continue;
         journey.explored.insert(way.level);
         all.obj.erase(part);

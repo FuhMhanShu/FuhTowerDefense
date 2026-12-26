@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Malt den Grund der Tafeln: assets/hud/reisekarte.png und aspekte.png. Selbst gezeichnet, keine Kartendaten.
 
-Die Lage der Orte ist ungefähr und steht auch in journey.hpp (`places`): place(lon, lat) gibt sie aus.
+Die Lage der Orte ist ungefähr und kommt aus assets/reise.json.
 
     python3 tools/make_map.py
 """
+import json
 import math
 from pathlib import Path
 
@@ -13,14 +14,16 @@ from PIL import Image, ImageDraw, ImageFilter
 
 OUT = Path(__file__).resolve().parents[1] / "assets/hud"
 W, H, S = 1080, 720, 2
-PLACES = {"Adorf": (12.26, 50.32), "Elsterberg": (12.17, 50.607), "Osterburg": (12.06, 50.77), "Syrau": (12.08, 50.54), "Plauen": (12.14, 50.495)}
+JOURNEY = json.loads((OUT.parent / "reise.json").read_text(encoding="utf-8"))
+MAP = JOURNEY["map"]
+PLACES = {p["name"]: (p["lon"], p["lat"]) for p in JOURNEY["places"]}
 ELSTER = [(12.33, 50.235), (12.27, 50.31), (12.18, 50.41), (12.15, 50.45), (12.135, 50.50), (12.19, 50.555), (12.165, 50.60), (12.20, 50.65), (12.13, 50.70), (12.08, 50.765), (12.09, 50.84)]
 INK = (62, 40, 26)
 
 
 def place(lon, lat):
     """0..1 von links oben, Norden oben."""
-    return (lon - 11.80) / .72, 1 - (lat - 50.26) / .57
+    return (lon - MAP["west"]) / (MAP["east"] - MAP["west"]), 1 - (lat - MAP["south"]) / (MAP["north"] - MAP["south"])
 
 
 def smooth(points, steps=14):
@@ -168,7 +171,6 @@ def main():
     edge = np.clip(np.minimum.reduce([xx, yy, W - xx, H - yy]) / 60, 0, 1)
     a = a * (.72 + .28 * edge[..., None])
     save(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), "reisekarte.png")
-    print({n: tuple(round(c, 3) for c in place(*q)) for n, q in PLACES.items()})
 
 
 def noise_at(field, px, py):

@@ -59,7 +59,7 @@ inline void readKept(const Json& from, Waves& waves) {
 /// Die Untoten wachsen mit: je gehaltenem Ort und je Stufe Wilmas. Im Tutorial nicht.
 inline float toughness(const fuhgame::entity::Registry& registry) {
     if (onTutorial(registry)) return 1.f;
-    return 1.f + toughPerPlace * float(heldPlaces(registry)) + toughPerLevel * float(currentGrowth(registry).level() - 1);
+    return 1.f + toughPerPlace * float(std::min(heldPlaces(registry), toughPlaces)) + toughPerLevel * float(currentGrowth(registry).level() - 1);
 }
 
 inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number, float tough) {

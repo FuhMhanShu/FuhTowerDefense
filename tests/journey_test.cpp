@@ -1,7 +1,9 @@
 // Reisezustand (journey.hpp): Was mitreist, was im Ort wartet, was mit einem gefallenen Ort geschieht.
 #include "../balance.hpp"
 
+#include <fstream>
 #include <iostream>
+#include <iterator>
 
 int main() {
     using namespace towerdefense;
@@ -14,15 +16,29 @@ int main() {
     const auto from = [](const Json& all, const char* name) { return all.contains(name) ? all.at(name).at("von").asString() : std::string("-"); };
     const auto journeyOf = [](const Json& all) { Journey journey; readKept(all.at("journey"), journey); return journey; };
 
-    // Karte und Spielwerte passen zusammen.
-    int playable = 0;
+    // Karte: jeder Ort ist über Straßen zu erreichen, jeder spielbare steht in project.json, und seine Leute schicken etwas.
+    std::ifstream file("project.json");
+    const std::string project{std::istreambuf_iterator<char>(file), {}};
     for (const auto& place : places) {
         check(place.x > 0.f && place.x < 1.f && place.y > 0.f && place.y < 1.f, "auf der Karte");
-        if (!*place.level) continue;
-        ++playable;
-        check(supplies.count(place.level) && *place.call && *place.thanks, "Nachschub, Hilferuf und Dank");
+        check(!routeBetween(0, int(&place - places.data())).empty(), "über Straßen erreichbar");
+        if (place.level.empty()) continue;
+        check(project.find("levels/" + place.level + ".json") != std::string::npos, "Level in project.json");
+        const auto& sent = place.supply;
+        check(sent.gold + sent.stock.wood + sent.stock.stone + sent.stock.iron > 0, "Nachschub");
     }
-    check(playable == playablePlaces && placeOf("adorf") == 0 && placeOf("gruft") < 0 && placeOf("") < 0, "spielbare Orte");
+    check(placeOf("adorf") == 0 && placeOf("gruft") < 0 && placeOf("") < 0, "spielbare Orte");
+
+    // Ab hier zählt nur der Stand mit drei spielbaren Orten, damit neue Orte in reise.json diesen Test nicht ändern.
+    std::ifstream journeyFile("assets/reise.json");
+    const std::string text{std::istreambuf_iterator<char>(journeyFile), {}};
+    Json map;
+    check(fuhglgraphics::io::parseJson(text, map, &error), "reise.json lesbar");
+    map.obj["places"].arr.resize(5);
+    map.obj["roads"].arr.resize(4);
+    map.obj["ways"].arr.resize(3);
+    const auto level = [](const std::string& id) { return id != "syrau" && id != "plauen"; };
+    check(readJourney(map, level, error), "Karte mit drei Orten");
 
     // Nach dem Tutorial kommt nur die Erfahrung an.
     Json all = jsonObject();
@@ -64,6 +80,37 @@ int main() {
     check(!retake.contains("towers") && journeyOf(retake).lost.empty() && journeyOf(retake).gift, "gleich zurückerobern");
     const Json later = keepPlaces(keepPlaces(again, at("adorf")), at("elsterberg"));
     check(!later.contains("towers") && journeyOf(later).lost.empty() && journeyOf(later).gift && journeyOf(later).stored.count("adorf"), "später zurückerobern");
+
+    // Dungeons liegen auf dem Weg, in der Reihenfolge der Reise.
+    Journey walk;
+    walk.held.insert("adorf");
+    check(waysBetween(walk, "adorf", "elsterberg") == std::vector<int>{0, 1} && waysBetween(walk, "elsterberg", "adorf") == std::vector<int>{1, 0}, "Dungeons am Weg");
+    check(waysBetween(walk, "elsterberg", "osterburg") == std::vector<int>{2}, "Stollen vor der Osterburg");
+
+    // Ein neuer Ort braucht nur die Datei: Er ruft, zählt für das Ende der Reise und schickt Nachschub.
+    const auto rejected = [&](Json changed, const std::string& reason) { error.clear(); return !readJourney(changed, level, error) && error.find(reason) != std::string::npos; };
+    Json extra = map, place = map.at("places").arr[1];
+    place.obj["id"] = json(std::string("neuort"));
+    extra.obj["places"].arr.push_back(place);
+    check(rejected(map, "?") == false, "unverändert gültig");
+    Json twice = map;
+    twice.obj["places"].arr.push_back(map.at("places").arr[1]);
+    check(rejected(twice, "gibt es schon"), "doppelte id");
+    Json far = map;
+    far.obj["places"].arr[1].obj["lon"] = json(20.0);
+    check(rejected(far, "places[1].lon"), "außerhalb der Karte");
+    Json never = map;
+    never.obj["places"].arr[1].obj["needs"] = json(3.0);
+    check(rejected(never, "elsterberg.needs"), "Ruf, der nie kommt");
+    Json lonely = map;
+    lonely.obj["ways"].arr[0].obj["road"].arr[1] = json(std::string("nirgends"));
+    check(rejected(lonely, "kein Ort"), "Straße ins Nichts");
+    for (const char* name : {"elsterberg", "osterburg"}) walk.held.insert(name);
+    check(allHeld(walk), "alle Orte gehalten");
+    check(readJourney(extra, level, error) && placeOf("neuort") == 5, "neuer Ort");
+    check(!allHeld(walk) && walk.status("neuort") == Journey::Called, "der neue Ort ruft, die Reise geht weiter");
+    Json known = keepPlaces(all, at("neuort"));
+    check(journeyOf(known).stored.count("adorf") && journeyOf(known).gift, "alter Stand läuft im neuen Ort weiter");
 
     std::cout << (failures ? "Fehler\n" : "Reise: Orte, Mitgebrachtes und Verlorenes in Ordnung\n");
     return failures;

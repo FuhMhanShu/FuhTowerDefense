@@ -138,12 +138,28 @@ def write_level(name, objects, seed, landscape, messages, lost, won, ambience, l
         "logic": {"variables": [], "timers": [], "rules": [
             {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome()]},
         "ambience": ambience}
+    register(name)
     farm(level, seed, look)
     (ROOT / f"levels/{name}.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(objects), "Platzierungen")
 
 
+def register(name):
+    """Trägt Level, Höhenkarte und Kartendaten in project.json ein, falls sie dort fehlen."""
+    path = ROOT / "project.json"
+    project = json.loads(path.read_text(encoding="utf-8"))
+    assets = {a["id"] for a in project["assets"]}
+    missing = [{"id": f"{name}-{kind}", "path": f"assets/geo/{name}{end}"} for kind, end in (("heightmap", ".png"), ("features", "_features.json"))
+               if f"{name}-{kind}" not in assets]
+    if not missing and f"levels/{name}.json" in project["levels"]:
+        return
+    project["assets"] += missing
+    if f"levels/{name}.json" not in project["levels"]:
+        project["levels"].append(f"levels/{name}.json")
+    path.write_text(json.dumps(project, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def outcome():
     """Ob ein Ort gehalten oder gefallen ist, entscheidet das Spielmodul (journeymap.hpp); hier steht nur das Ende der Reise."""
-    return [{"id": "win", "when": {"event": "variable", "source": "game.held"}, "if": [{"variable": "game.held", "compare": ">=", "value": 3}],
+    return [{"id": "win", "when": {"event": "variable", "source": "game.journey"}, "if": [{"variable": "game.journey", "compare": ">=", "value": 1}],
              "then": [{"do": "win", "text": "Alle Orte gehalten. Das Vogtland atmet auf!"}]}]
