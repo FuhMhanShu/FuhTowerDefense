@@ -13,6 +13,7 @@
 #include "lairs.hpp"
 #include "loot.hpp"
 #include "models.hpp"
+#include "placing.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "state.hpp"
@@ -76,6 +77,7 @@ int main(int argc, char** argv) {
     module.openDoors = true;
     module.systems.push_back(outdoors(towerdefense::lootSystem())); // liest Klicks vor dem Bauplatz-System
     module.systems.push_back(outdoors(towerdefense::wallSystem())); // ebenso
+    module.systems.push_back(outdoors(towerdefense::placingSystem())); // ebenso, vor Fallen und Bauplätzen
     module.systems.push_back(outdoors(towerdefense::trapSystem())); // ebenso
     module.systems.push_back(outdoors(towerdefense::fireSystem())); // ebenso, nach Mauern und Fallen
     module.systems.push_back(outdoors(towerdefense::skillSystem())); // ebenso
@@ -105,6 +107,7 @@ int main(int argc, char** argv) {
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
         lines.back() += ", " + towerdefense::lairText(registry);
         lines.push_back(towerdefense::heroText(registry));
+        if (const auto placing = towerdefense::placingText(registry); !placing.empty()) lines.push_back(placing);
         if (const auto fire = towerdefense::fireText(registry); !fire.empty()) lines.push_back(fire);
         if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));

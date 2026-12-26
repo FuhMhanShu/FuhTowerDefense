@@ -10,6 +10,7 @@
 #include "journeymap.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
+#include "placing.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "traps.hpp"
@@ -85,13 +86,15 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const auto traps = hudState<Traps>(registry);
     const auto tree = hudState<SkillTree>(registry);
     const std::string onlyByDay = "Bauen geht nur am Tag";
-    fuhgame::hud::HudInfo info{"hammer", "Baumeister", "Klicke auf einen Bauplatz, eine Mauer oder eine Falle.", -1.f, ""};
+    fuhgame::hud::HudInfo info{"hammer", "Baumeister", "Karte wählen, dann auf den Boden klicken.", -1.f, ""};
 
+    const auto places = hudState<FreePlaces>(registry);
     const auto towerCards = [&](bool placeChosen) {
         for (int type = 0; type < int(towerTypes.size()); ++type) {
             HudButton card{"tower-" + std::to_string(type), towerTypes[std::size_t(type)].id, towerTypes[std::size_t(type)].name};
-            card.cost = goldCost(towerTypes[std::size_t(type)].levels[0].cost);
-            card.chosen = !placeChosen && type == towers.type;
+            card.cost = goldCost(towerPrice(type, int(towers.built.size())));
+            card.enabled = int(towers.built.size()) < mostTowers();
+            card.chosen = !placeChosen && type == places.tower;
             hud.actions.push_back(std::move(card));
         }
     };
@@ -108,7 +111,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         }
         hud.actions.push_back({"skills", "close", "Schließen"});
     } else if (!towers.slot.empty()) {
-        const std::string number = towers.slot.substr(towers.slot.size() - 1);
+        const std::string number = towerNumber(towers.slot);
         const auto found = towers.built.find(towers.slot);
         if (found == towers.built.end()) {
             info = {"plot", "Bauplatz " + number, "Wähle einen Turm, er wird sofort gebaut.", -1.f, ""};
@@ -162,19 +165,36 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         if (winding != traps.winding.end()) info.text = "Wird aufgezogen, noch " + std::to_string(int(std::ceil(winding->second))) + " s";
         HudButton card{"trap", armed ? "fire" : kind.id, armed ? "Auslösen!" : "Aufstellen"};
         card.enabled = armed ? winding == traps.winding.end() : day;
-        if (!armed) card.cost = hudCost(kind.cost);
+        if (!armed) card.cost = hudCost(trapPrice(kind, int(traps.armed.size())));
         hud.actions.push_back(std::move(card));
     } else {
         towerCards(false);
-        if (std::any_of(walls.stage.begin(), walls.stage.end(), [](const auto& wall) { return isGate(wall.first) && wall.second > 0; }))
+        if (!onTutorial(registry))
+            for (int i = 0; i < int(trapKinds.size()); ++i) {
+                const auto& kind = trapKinds[std::size_t(i)];
+                HudButton card{std::string("place-") + kind.id, kind.id, kind.name};
+                card.cost = hudCost(trapPrice(kind, int(traps.armed.size())));
+                card.enabled = day && int(traps.armed.size()) < mostTraps();
+                card.chosen = i == places.trap;
+                hud.actions.push_back(std::move(card));
+            }
+        if (places.active()) {
+            const bool turns = places.trap >= 0 && std::string(trapKinds[std::size_t(places.trap)].id) != "barrel";
+            info = places.tower >= 0 ? fuhgame::hud::HudInfo{towerTypes[std::size_t(places.tower)].id, std::string(towerTypes[std::size_t(places.tower)].name) + " setzen", "", -1.f, ""}
+                                     : fuhgame::hud::HudInfo{trapKinds[std::size_t(places.trap)].id, std::string(trapKinds[std::size_t(places.trap)].name) + " setzen", "", -1.f, ""};
+            info.text = std::string("Klicke auf den Boden. Grün passt, Rot nicht.") + (turns ? " R dreht." : "");
+            if (turns) hud.actions.push_back({"place-turn", "turn", "Drehen", "R"});
+            hud.actions.push_back({"place-stop", "close", "Abbrechen"});
+        } else if (std::any_of(walls.stage.begin(), walls.stage.end(), [](const auto& wall) { return isGate(wall.first) && wall.second > 0; }))
             hud.actions.push_back({"gates", walls.open.empty() ? "gate-open" : "gate", walls.open.empty() ? "Tore auf" : "Tore zu", "T"});
     }
     hud.info = std::move(info);
-    HudStock tower{"", double(towers.built.size()), {{0, "tower"}}, "/" + std::to_string(towerSlots)};
+    HudStock tower{"", double(towers.built.size()), {{0, "tower"}}, "/" + std::to_string(mostTowers())};
     int built = 0;
     for (const auto& [id, stage] : walls.stage) built += stage > 0;
     HudStock wall{"", double(built), {{0, "stone-wall"}}, "/" + std::to_string(walls.stage.size())};
     hud.counters = {std::move(tower), std::move(wall)};
+    if (places.active() && !places.message.empty() && startsWith(places.message, {"Hier", "Mehr"})) hud.notes.push_back(places.message + "!");
     if (towers.message == "Zu wenig Gold") hud.notes.push_back("Zu wenig Gold!");
     if (walls.message == "Zu wenig Material" || traps.message == "Zu wenig Material") hud.notes.push_back("Zu wenig Material!");
 }
@@ -307,7 +327,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         else if (waves.sieges > 0 && clock.phase == Phase::Night && std::fmod(waves.time, 8.0) < 4.0) hud.warning = "Zombie-Katapult! Schick Wilma hinaus"; // im Wechsel mit dem Angriff
         else if (!walls.attacked.empty())
             hud.warning = walls.stage.at(walls.attacked) > 0 ? "Angriff auf " + std::string(isGate(walls.attacked) ? "Tor " : "Mauer ") + std::to_string(numberOf(walls.attacked)) + "!" : "Durchbruch!";
-        else if (!towers.attacked.empty()) hud.warning = "Turm " + towers.attacked.substr(towers.attacked.size() - 1) + (towers.attackedHealth > 0.f ? " wird beworfen!" : " zerstört!");
+        else if (!towers.attacked.empty()) hud.warning = "Turm " + towerNumber(towers.attacked) + (towers.attackedHealth > 0.f ? " wird beworfen!" : " zerstört!");
     }
     if (onTutorial(registry)) { // nur zeigen, was es hier gibt
         const int step = hudState<Tutorial>(registry).step;

@@ -24,6 +24,7 @@
 | Karten | [Am Milmesgrund (Tutorial)](concepts/milmesgrund.md), [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md), [Markneukirchen](concepts/markneukirchen.md) |
 | Klänge und Musik | [Klänge und Musik](concepts/audio.md) |
 | Heldin und Dungeons (M5) | [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md) |
+| Bauen | [Freies Bauen](concepts/freies-bauen.md) |
 | Reise und Sandbox | [Offenes Vogtland](concepts/offene-welt.md) |
 
 ## Projekt

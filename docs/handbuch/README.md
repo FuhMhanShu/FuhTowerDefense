@@ -44,14 +44,14 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 
 | Betriebsart | Klicks in der Landschaft | Karten unten |
 | --- | --- | --- |
-| **Bauen** (B) | Bauplätze, Mauern, Tore, Gräben und Fallen wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
+| **Bauen** (B) | Türme und Fallen auf den Boden setzen; Bauten, Mauern, Tore und Gräben wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
 | **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), gelernte Fähigkeiten, Zur Basis, Halt |
 
 **Kamera:** Beim Bauen ist sie frei. Mit Wilma bleibt sie immer bei ihr; verdeckt ein Haus die Sicht, weicht sie von selbst aus.
 
 Umgeschaltet wird mit den Reitern unten links. Ein Klick auf eine Kiste, ein Grab oder die Gruft wechselt von selbst zu Wilma.
 
-**Bauen:** Platz anklicken, dann auf eine Karte. Sie baut sofort, rote Zahlen heißen: Das reicht noch nicht. Ein zweiter Klick auf den
+**Bauen:** Karte wählen und auf den Boden klicken ([so geht es](tuerme.md#bauen-wo-du-willst)). Oder einen Bauplatz anklicken, dann baut die Karte sofort; rote Zahlen heißen: Das reicht noch nicht. Ein zweiter Klick auf den
 Platz baut auch, nämlich die zuletzt gewählte Turmart.
 
 ![Ein Turm ist gebaut, rote Pfeile zeigen den Weg der Horde](../images/bauen.jpg)

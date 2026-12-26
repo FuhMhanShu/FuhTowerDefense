@@ -112,6 +112,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"lantern", props::lanternFrames(), 0.f, {}, {}, 0.f, props::flame(1.15f, 1.75f, 5.f, 16.f)},
             Model{"torch", props::torchFrames(), 0.f, {}, {}, 0.f, props::flame(.05f, 2.1f, 6.f, 18.f)},
             Model{"build-site", {props::buildSite()}, 0.f},
+            Model{"tower-footing", {props::towerFooting()}, 0.f},
             Model{"graves", {props::graves()}, 0.f},
             Model{"lair-grave", {props::lairGrave(false), props::lairGrave(true)}, 0.f},
             Model{"crypt-door", {props::cryptDoor()}, 0.f},

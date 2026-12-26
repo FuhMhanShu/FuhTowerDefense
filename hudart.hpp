@@ -362,6 +362,13 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.capsule({.5f, .5f}, {.88f, .12f}, .025f, .025f, bark).polygon({{.80f, .12f}, {.95f, .04f}, {.90f, .20f}}, green);
     });
     add("skill-2", [](auto& p) { star(p, .44f, .56f, .36f, violet, 4, .36f); star(p, .78f, .24f, .18f, gold, 4, .36f); star(p, .20f, .18f, .12f, ice, 4, .36f); });
+    add("turn", [](auto& p) { // Pfeil im Kreis
+        for (int i = 0; i < 9; ++i) {
+            const float a = -.6f + .55f * float(i), b = a + .55f;
+            p.capsule({.5f + .30f * std::cos(a), .5f + .30f * std::sin(a)}, {.5f + .30f * std::cos(b), .5f + .30f * std::sin(b)}, .07f, .07f, red);
+        }
+        p.polygon({{.62f, .12f}, {.94f, .22f}, {.76f, .48f}}, red);
+    });
     add("close", [](auto& p) { p.capsule({.24f, .24f}, {.76f, .76f}, .09f, .09f, red).capsule({.76f, .24f}, {.24f, .76f}, .09f, .09f, red).stroke({.28f, .28f}, {.72f, .72f}, .12f, red); });
     return all;
 }

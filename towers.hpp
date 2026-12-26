@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <string>
 #include <vector>
 
@@ -31,6 +32,16 @@ struct TowerType {
 // Hier stehen nur Namen, die Zahlen lädt loadBalance() aus balance.json.
 inline std::array<TowerType, 4> towerTypes{{{"archer", "Armbrust"}, {"catapult", "Katapult"}, {"frost", "Frost"}, {"magic", "Magie"}}};
 constexpr int magicTower = 3;
+
+/// Freies Bauen, aus balance.json ("free"): so viele mehr als vorbereitete Plätze, und so viel teurer wird jeder davon.
+inline int moreTowers = 0, moreTraps = 0;
+inline float priceRise = 0.f;
+inline float priceFactor(int standing, int usual) { return 1.f + priceRise * float(std::max(0, standing + 1 - usual)); }
+inline int mostTowers() { return towerSlots + moreTowers; }
+/// Preis des nächsten Turms, wenn schon `standing` stehen; der Ausbau kostet immer gleich viel.
+inline int towerPrice(int type, int standing) { return int(std::lround(float(towerTypes[std::size_t(type)].levels[0].cost) * priceFactor(standing, towerSlots))); }
+inline std::string towerNumber(const std::string& id) { return id.substr(id.rfind('-') + 1); } // freie Plätze gehen über neun hinaus
+inline bool isTowerPlace(const std::string& id) { return id.rfind("tower-slot-", 0) == 0; }
 
 /// Leben je Stufe; nur Werfer treffen Türme. Am Morgen ist alles wieder heil, Zerstörtes ist weg.
 inline std::array<float, towerLevels> towerHealth{};

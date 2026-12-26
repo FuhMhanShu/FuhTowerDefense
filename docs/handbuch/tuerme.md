@@ -2,7 +2,18 @@
 
 ![Türme hinter der Mauer bei Nacht](../images/kampf.jpg)
 
-Jeder Ort hat fünf Bauplätze. Platz anklicken, dann auf die Karte des Turms. Weitere Klicks bauen bis Stufe 3 aus,
+## Bauen, wo du willst
+
+Karte des Turms wählen, dann auf den Boden klicken. Die Vorschau folgt der Maus: **Grün** passt, **Rot** nicht. Der Kreis zeigt die
+Reichweite. Rot wird sie auf Häusern, im Wasser, am Steilhang, zu nah an anderen Bauten, an der Basis und an den Gräbern der Horde.
+Die Karte bleibt gewählt, bis du sie noch einmal anklickst oder **Abbrechen** drückst.
+
+![Oben passt der Turm, unten nicht](../images/freies-bauen.jpg)
+
+- **Fünf Türme** kosten den normalen Preis, egal wo. **Drei weitere** sind möglich, jeder 40 % des Grundpreises teurer als der davor.
+- Jeder Ort hat außerdem fünf vorbereitete Bauplätze. Sie zählen mit und liegen gut für den Anfang.
+
+Einen fertigen Turm anklicken und dann auf die Karte baut ihn bis Stufe 3 aus,
 auch nachts. Zombies gehen um Türme herum; angreifen können sie nur Werfer, Zombie-Katapulte und platzende Seuchenträger.
 
 ![Bauplatz](../images/handbuch/bauplatz.jpg)

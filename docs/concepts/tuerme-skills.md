@@ -7,7 +7,7 @@
 - **Baustein der Engine:** `runtime::Attacker` mit `splash`, `slow`, `minRange` und `strongest`.
 - **Leben:** Jeder Turm ist ein `Obstacle` mit Leben, deshalb treffen ihn Werfer, Zombie-Katapulte und platzende Seuchenträger.
 - **Skillpunkte** reichen nie für alles, auch das prüft der Test.
-- Arten in `towers.hpp`, Bauplätze in `slots.hpp`, Skills in `skillkinds.hpp` und `skills.hpp`, Modelle in `tower.hpp` und `weapons.hpp`,
+- Arten in `towers.hpp`, Bauplätze in `slots.hpp`, [freies Bauen](freies-bauen.md) in `placing.hpp`, Skills in `skillkinds.hpp` und `skills.hpp`, Modelle in `tower.hpp` und `weapons.hpp`,
   Zahlen in [`balance.json`](balance.md).
 
 ## Geplant
