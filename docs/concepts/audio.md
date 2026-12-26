@@ -61,3 +61,9 @@ python3 tools/make_audio.py schwert    # nur die Klänge mit diesem Namen
 ## Grenzen
 
 Die Klänge sind berechnet, nicht aufgenommen. Für Stimmen (Stöhnen, Kriegsruf) sind Aufnahmen später der größte Gewinn. Es gibt noch keine gesprochenen Texte. Am Milmesgrund sind noch keine Leute unterwegs.
+
+## Klangbild
+
+`tools/make_audio.py` schickt jeden Klang durch `brighten` (`tools/audio/synth.py`): weniger Mulm im Bass, dazu Obertöne aus dem Klang selbst und
+Rauschen, das seinem Verlauf folgt. Ziel ist ein Anteil über 2 kHz je Art: Stimmen 11 %, Melodien 10 %, Wuchtiges 13 %, Holz, Stein und Eisen
+20 %, Musik 7,5 %. Vorher waren es oft unter 2 %, das klang wie hinter einer Wand. `as_loud` hält die Lautheit gleich.
