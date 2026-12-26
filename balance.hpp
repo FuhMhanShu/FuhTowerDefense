@@ -93,7 +93,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "fire", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -276,6 +276,11 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         in.number(json, path, "push", kind.push, 0, 20);
         in.number(json, path, "radius", kind.radius, .3, std::string(kind.id) == "boulder" ? 2 : 20); // der Stein muss durch die Straße passen
     }
+
+    const auto& more = in.object(root, "", "free", {"towers", "traps", "rise"});
+    in.number(more, "free", "towers", moreTowers, 0, 20);
+    in.number(more, "free", "traps", moreTraps, 0, 40);
+    in.number(more, "free", "rise", priceRise, 0, 10);
 
     const auto& chest = in.object(root, "", "chest", {"gold", "wood", "stone", "iron"});
     in.number(chest, "chest", "gold", chestGold, 0, 99999);

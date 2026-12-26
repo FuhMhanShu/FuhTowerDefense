@@ -85,8 +85,8 @@ jobs:
           grep -q "Native HUD: Kiste: +30 Gold" day.log
           grep -q "Native HUD: Kisten voll: 2" day.log
           # Gezeichnete Anzeige: Karten bauen und lernen, der Klick auf den Boden bewegt den Helden nur in seiner Betriebsart.
-          run --pick hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
-          test "$(grep -c "HUD button .*: pressed" hud.log)" = 5
+          run --pick hud:tower-2,hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
+          test "$(grep -c "HUD button .*: pressed" hud.log)" = 6
           grep -q "Native HUD: Türme: 1" hud.log
           grep -q "Native HUD: Zu wenig Punkte. Schaden 0/3" hud.log
           run --pick tower-slot-1,go:-40/7,wait:5,hud:halt | tee hudbuild.log
@@ -372,6 +372,22 @@ jobs:
           mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets effects voll/ && cp rich/game.json voll/
           timeout 150 build/fuh_tower_defense voll --quality standard --level adorf --pick barrel-3,barrel-3,barrel-4,barrel-4,key:n,wait:2690,barrel-3,wait:90 2>&1 | tee blast.log
           grep -Eq "Native HUD: Besiegt: (8|9|[1-9][0-9])" blast.log
+          # Freies Bauen: Türme und Fallen neben den Bauplätzen, belegter Boden abgelehnt, höchstens acht Türme, Speichern und Laden, eine Nacht damit.
+          python3 -c "import json; g = json.load(open('voll/game.json')); [v.update(initial=9000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('voll/game.json', 'w'))"
+          setzen() { FUHGAME_SAVE_DIR=$PWD/frei timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
+          A=hud:tower-0,site:-50/12,site:-50/12,site:-40/14,site:-46/18,site:-52/20,site:-58/20,site:-74/12,site:-74/2,site:-80/10,site:-80/2
+          setzen $A,hud:place-stop,hud:place-beam,key:r,site:-70/20,wait:3,hud:place-stop,save | tee frei1.log
+          test "$(grep -c "does not fit" frei1.log)" -eq 1
+          grep -q "Native HUD: Türme: 8" frei1.log
+          setzen hud:tower-0,site:-59/-32,site:-49/-33,site:-56/24,site:-40/-38,hud:place-barrel,site:-59/-32 | tee haus.log # an und in Häusern
+          if grep "Placed at" haus.log | grep -vq "does not fit"; then exit 1; fi
+          setzen load,wait:5 | tee frei2.log
+          grep -q "Native HUD: Türme: 8" frei2.log
+          grep -q "Native HUD: frei gebaut: 9" frei2.log
+          setzen hud:tower-0,site:-50/12,site:-74/2,site:-74/12,hud:place-boulder,site:-40/14,hud:place-stop,key:n,wait:1950,boulder-3,until:Tag_2:9000,wait:10 | tee frei3.log
+          grep -q "Native HUD: frei gebaut: 3" frei3.log # der Rollstein ist verbraucht, sein Platz wieder frei
+          grep -q "Native HUD: Türme: 3" frei3.log
+          grep -q "NPC steps into water or walls: 0" frei3.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

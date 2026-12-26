@@ -160,6 +160,7 @@
     "puddleRadius": 3.5,
     "inRain": 0.4
   },
+  "free": {"towers": 3, "traps": 6, "rise": 0.4},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,

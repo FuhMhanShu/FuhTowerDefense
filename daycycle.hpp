@@ -113,7 +113,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     clock.skillOrders += command.name == "key.k" && clock.build && !currentLevel(registry).dungeon; // beim Helden: sein Können, growth.hpp
                     if (command.name == "key.k" && (!clock.build || currentLevel(registry).dungeon)) clock.pressed.push_back("hero-skills");
                     for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.x", "bladestorm"}, {"key.q", "bolt"}, {"key.j", "thunder"}, {"key.g", "cry"}, {"key.p", "circle"},
-                                                     {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}})
+                                                     {"key.r", "place-turn"}, {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}})
                         if (command.name == key) clock.pressed.push_back(button);
                     if (command.name == "key.i") clock.build = false;
                     if (command.name.rfind("hud.", 0) == 0) clock.pressed.push_back(command.name.substr(4));

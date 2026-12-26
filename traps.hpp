@@ -42,6 +42,10 @@ inline void readKept(const Json& from, Traps& traps) {
 
 inline std::string trapName(const std::string& id) { return std::string(trapKind(id)->name) + " " + id.substr(id.find('-') + 1); }
 
+inline fuhgame::runtime::SpendRequest trapPayment(const std::string& id, const Materials& cost) {
+    return {id, "game.wood", double(cost.wood), {{"game.stone", double(cost.stone)}, {"game.iron", double(cost.iron)}}};
+}
+
 inline fuhgame::project::NativeSystem trapSystem() {
     using namespace fuhgame;
     // Vor dem Bauplatz-System: Das entfernt Klicks und Zahlungen, hier werden sie nur gelesen.
@@ -82,11 +86,11 @@ inline fuhgame::project::NativeSystem trapSystem() {
                         if (!day || again) release.push_back(id);
                         else traps.message = "scharf, nochmal klicken löst aus";
                     } else if (!day) traps.message = "Bauen geht nur am Tag";
-                    else if (!again) traps.message = "nochmal klicken: bauen (" + costText(kind->cost) + ")";
+                    else if (int(traps.armed.size()) >= mostTraps()) traps.message = "Mehr Fallen gehen hier nicht";
+                    else if (!again) traps.message = "nochmal klicken: bauen (" + costText(trapPrice(*kind, int(traps.armed.size()))) + ")";
                     else if (traps.pending.empty()) {
                         traps.pending = id;
-                        registry.emplace<runtime::SpendRequest>(registry.create(), runtime::SpendRequest{id, "game.wood", double(kind->cost.wood),
-                            {{"game.stone", double(kind->cost.stone)}, {"game.iron", double(kind->cost.iron)}}});
+                        registry.emplace<runtime::SpendRequest>(registry.create(), trapPayment(id, trapPrice(*kind, int(traps.armed.size()))));
                     }
                 }
                 // Fässer, die ein Stein oder eine andere Explosion erreicht hat.

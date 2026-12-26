@@ -2,6 +2,7 @@
 #pragma once
 
 #include "sections.hpp"
+#include "towers.hpp"
 
 #include <array>
 #include <string>
@@ -45,6 +46,17 @@ inline std::vector<std::string> trapIds() {
     for (const auto& kind : trapKinds)
         for (int i = 1; i <= kind.places; ++i) ids.push_back(std::string(kind.id) + "-" + std::to_string(i));
     return ids;
+}
+
+inline int usualTraps() { int all = 0; for (const auto& kind : trapKinds) all += kind.places; return all; }
+inline int mostTraps() { return usualTraps() + moreTraps; }
+/// Preis der nächsten Falle, wenn schon `armed` scharf sind.
+inline Materials trapPrice(const TrapKind& kind, int armed) {
+    const float factor = priceFactor(armed, usualTraps());
+    const auto part = [&](int amount) { return int(std::lround(float(amount) * factor)); };
+    Materials cost = kind.cost;
+    cost.wood = part(cost.wood), cost.stone = part(cost.stone), cost.iron = part(cost.iron);
+    return cost;
 }
 
 } // namespace towerdefense

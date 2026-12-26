@@ -111,6 +111,8 @@ def pictures():
     # ---- Spielzüge ----
     walls = twice(*[f"wall-{n}" for n in range(1, 6)], times=3)
     add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:5", "look:-14/-5:34", "view:28/70/45", hud=True, extra=("--size", "1280x720")))
+    add("freies-bauen", scene("adorf", "wait:300", "hud:tower-1,site:-50/12,site:-40/14,hud:place-barrel,site:-62/2,site:-60/-3,hud:tower-3,hover:-52/20", "look:-48/12:40", "view:42/20/45", hud=True, full=True, extra=("--size", "1280x720")),
+        scene("adorf", "wait:300", "hud:tower-1,site:-50/12,site:-40/14,hud:tower-3,hover:-30/12", "look:-42/9:40", "view:42/20/45", hud=True, full=True, extra=("--size", "1280x720")), columns=1, size=(1000, 1200))
     add("weg", scene("adorf", "wait:2000", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True, extra=("--size", "1280x720")))
     add("tor-graben", scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "look:-28/6:40", "view:34/250/45", full=True),
         scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "wall-3,key:t", "look:-28/6:40", "view:34/250/45", full=True),

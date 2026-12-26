@@ -192,6 +192,13 @@ inline fuhgl::render::MeshData buildSite() {
     return m.build().mesh;
 }
 
+// Fundament für frei gesetzte Türme: reicht am Hang bis in den Boden.
+inline fuhgl::render::MeshData towerFooting() {
+    Kit m;
+    m.add(kit::box({0, -.75f, 0}, {3.7f, 1.7f, 3.7f}), stone);
+    return m.build().mesh;
+}
+
 // Zombie-Spawn: schiefe Grabsteine und aufgewühlte Erde im Ring.
 inline fuhgl::render::MeshData graves() {
     const Vec3 earth{.2f, .13f, .08f};

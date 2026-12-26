@@ -5,6 +5,7 @@
 #include "journey.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
+#include "placing.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "traps.hpp"
@@ -40,6 +41,7 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<Loot>([&](entity::Entity, const Loot& value) { out.obj["loot"] = writeKept(value); });
                 registry.each<Lairs>([&](entity::Entity, const Lairs& value) { out.obj[lairPart(registry)] = writeKept(value); });
                 registry.each<Walls>([&](entity::Entity, const Walls& value) { out.obj["walls"] = writeKept(value); });
+                registry.each<FreePlaces>([&](entity::Entity, const FreePlaces& value) { out.obj["free"] = writeKept(value); });
                 registry.each<Traps>([&](entity::Entity, const Traps& value) { out.obj["traps"] = writeKept(value); });
                 registry.each<SkillTree>([&](entity::Entity, const SkillTree& value) { out.obj["skills"] = writeKept(value); });
                 registry.each<BuildSelection>([&](entity::Entity, const BuildSelection& value) { out.obj["towers"] = writeKept(value); });

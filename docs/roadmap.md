@@ -113,7 +113,8 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.6 ✅ | [Reise](handbuch/reise.md) (vorgezogen, 26.12.2026): Karte, Hilferufe, eigener Zustand je Ort, Nachschub, Zurückerobern, drei Dungeons am Weg ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Drei Orte lassen sich nacheinander halten; Wilma, Vorräte und Skills reisen mit |
 | 5.6a ✅ | [Markneukirchen](concepts/markneukirchen.md) mit der Totenkapelle, vierter Ort der Reise und Kapitel 2d; neue Orte per Befehl ([Tutorial 5](tutorials/05-neuer-ort.md)) (26.12.2026) | – | Musikanten machen die Horde messbar gefährlicher |
 | 5.4h ✅ | [Öl und Feuer](handbuch/fallen.md#öl-und-feuer): Ölgräben, brennende Pfützen, Feuer springt im Pulk über (26.12.2026) | TD-08 | Ein Ölgraben im dichten Pulk ersetzt einen ausgebauten Turm |
-| 5.9 | Freies Bauen: zuerst Türme und Fallen beliebig setzen, danach Mauern und Gräben ziehen | GE-06 | Jede Karte ist ohne feste Bauplätze zu halten |
+| 5.9a ✅ | [Freies Bauen](concepts/freies-bauen.md), Teil 1: Türme und Fallen beliebig setzen | GE-06 | Türme und Fallen stehen, wo der Spieler will |
+| 5.9b | Freies Bauen, Teil 2: Mauern, Tore und Gräben ziehen | GE-06 | Jede Karte ist ohne feste Bauplätze zu halten |
 | 5.8 | Umland von Adorf zum Erkunden (Offenes Vogtland, Stufe 2) | AI-3 | Wilma läuft über die Ortsgrenze hinaus und zurück |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 

@@ -1,6 +1,9 @@
 # Fallen
 
-Am Tag zwei Klicks zum Bauen, nachts löst **ein** Klick aus. Am Tag löst erst der zweite Klick auf eine fertige Falle aus.
+Karte wählen und am Tag auf den Boden klicken, wie bei den [Türmen](tuerme.md#bauen-wo-du-willst). **R** dreht Rollstein und Balken.
+Acht Fallen kosten den normalen Preis, sechs weitere werden immer teurer. Am Morgen ist der Platz einer verbrauchten Falle wieder frei.
+
+Die vorbereiteten Plätze gibt es weiterhin: am Tag zwei Klicks zum Bauen. Nachts löst **ein** Klick jede Falle aus. Am Tag löst erst der zweite Klick auf eine fertige Falle aus.
 
 <!-- zahlen:fallen -->
 | Falle | Kosten | Schaden | Umkreis |

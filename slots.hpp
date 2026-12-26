@@ -37,16 +37,16 @@ struct BuildSelection {
 
 /// Was der nächste Klick auf den Platz täte.
 inline std::string towerOffer(const BuildSelection& selection, const std::string& slot) {
-    const auto price = [](const TowerType& type, int level) { return " (" + std::to_string(type.levels[std::size_t(level)].cost) + " Gold)"; };
+    const auto price = [](int gold) { return " (" + std::to_string(gold) + " Gold)"; };
     const auto found = selection.built.find(slot);
     if (found == selection.built.end()) {
         const auto& type = towerTypes[std::size_t(selection.type)];
-        return std::string("Nochmal klicken: ") + type.name + price(type, 0) + ", B: andere Art";
+        return std::string("Nochmal klicken: ") + type.name + price(towerPrice(selection.type, int(selection.built.size()))) + ", B: andere Art";
     }
     const auto& type = towerTypes[std::size_t(found->second.type)];
     const int level = found->second.level;
     if (level + 1 >= towerLevels) return std::string(type.name) + " fertig ausgebaut";
-    return std::string(type.name) + levelText(level) + ", nochmal klicken: Stufe " + std::to_string(level + 2) + price(type, level + 1);
+    return std::string(type.name) + levelText(level) + ", nochmal klicken: Stufe " + std::to_string(level + 2) + price(type.levels[std::size_t(level + 1)].cost);
 }
 
 /// Werte des Turms für die Engine; beim Ausbau bleibt die Wartezeit bis zum nächsten Schuss.
@@ -244,11 +244,13 @@ inline fuhgame::project::NativeSystem slotSystem() {
                         const auto found = selection.built.find(slot);
                         const Tower next = found == selection.built.end() ? Tower{selection.type, 0} : Tower{found->second.type, found->second.level + 1};
                         if (next.level >= towerLevels) continue;
+                        const int standing = int(selection.built.size());
+                        if (found == selection.built.end() && standing >= mostTowers()) { selection.message = "Mehr Türme gehen hier nicht"; continue; }
                         selection.pending = slot;
                         selection.ordered = next;
                         const auto request = registry.create();
                         registry.emplace<runtime::SpendRequest>(request, runtime::SpendRequest{slot, "game.gold",
-                            double(towerTypes[std::size_t(next.type)].levels[std::size_t(next.level)].cost)});
+                            double(next.level == 0 ? towerPrice(next.type, standing) : towerTypes[std::size_t(next.type)].levels[std::size_t(next.level)].cost)});
                     }
                 }
                 *registry.get<BuildSelection>(state) = std::move(selection);
@@ -259,11 +261,11 @@ inline std::vector<std::string> selectionText(const fuhgame::entity::Registry& r
     BuildSelection state;
     registry.each<BuildSelection>([&](fuhgame::entity::Entity, const BuildSelection& value) { state = value; });
     std::vector<std::string> lines{state.slot.empty() ? "Bauplatz: keiner (Linksklick)"
-                                                      : "Bauplatz " + state.slot.substr(state.slot.size() - 1) + " gewählt"};
+                                                      : "Bauplatz " + towerNumber(state.slot) + " gewählt"};
     if (!state.message.empty()) lines.push_back(state.message);
     std::string towers = "Türme: " + std::to_string(state.built.size());
     if (!state.attacked.empty())
-        towers += (state.attackedHealth > 0.f ? ", beworfen: Turm " : ", ZERSTÖRT: Turm ") + state.attacked.substr(state.attacked.size() - 1) +
+        towers += (state.attackedHealth > 0.f ? ", beworfen: Turm " : ", ZERSTÖRT: Turm ") + towerNumber(state.attacked) +
                   (state.attackedHealth > 0.f ? " " + std::to_string(int(std::ceil(100.f * state.attackedHealth))) + " %" : "");
     if (std::any_of(state.built.begin(), state.built.end(), [](const auto& slot) { return slot.second.type == magicTower; }))
         towers += ", Mana " + std::to_string(int(state.mana)) + "/" + std::to_string(int(manaMax));

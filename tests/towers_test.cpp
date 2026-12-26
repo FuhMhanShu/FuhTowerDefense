@@ -16,6 +16,10 @@ int main() {
             check(after.cost > 0 && after.slow < 1.f, "Preis, und niemand bleibt ganz stehen");
         }
     const auto &archer = towerTypes[0].levels[0], &catapult = towerTypes[1].levels[0], &frost = towerTypes[2].levels[0];
+    // Freies Bauen: Die ersten fünf kosten überall gleich viel, jeder weitere mehr, und irgendwann ist Schluss.
+    check(towerPrice(0, 0) == archer.cost && towerPrice(0, towerSlots - 1) == archer.cost, "die üblichen Türme zum Grundpreis");
+    check(towerPrice(0, towerSlots) > archer.cost && towerPrice(0, towerSlots + 1) > towerPrice(0, towerSlots), "jeder weitere wird teurer");
+    check(moreTowers >= 1 && moreTowers <= 5 && isTowerPlace("tower-slot-12") && towerNumber("tower-slot-12") == "12", "Zahl der freien Türme");
     // Jede Art hat ihre Rolle.
     check(damagePerSecond(archer) > damagePerSecond(catapult) && 2.f * damagePerSecond(catapult) > damagePerSecond(archer), "Katapult lohnt ab zwei Zielen");
     check(catapult.splash > 2.f && towerTypes[1].minRange > 3.f && catapult.range > archer.range, "Katapult: weit, Fläche, blind in der Nähe");
