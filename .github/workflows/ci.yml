@@ -373,6 +373,7 @@ jobs:
           timeout 150 build/fuh_tower_defense voll --quality standard --level adorf --pick barrel-3,barrel-3,barrel-4,barrel-4,key:n,wait:2690,barrel-3,wait:90 2>&1 | tee blast.log
           grep -Eq "Native HUD: Besiegt: (8|9|[1-9][0-9])" blast.log
           # Freies Bauen: Türme und Fallen neben den Bauplätzen, belegter Boden abgelehnt, höchstens acht Türme, Speichern und Laden, eine Nacht damit.
+          python3 -c "import json; g = json.load(open('voll/game.json')); [v.update(initial=9000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('voll/game.json', 'w'))"
           setzen() { FUHGAME_SAVE_DIR=$PWD/frei timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
           A=hud:tower-0,site:-50/12,site:-50/12,site:-40/14,site:-46/18,site:-52/20,site:-58/20,site:-74/12,site:-74/2,site:-80/10,site:-80/2
           setzen $A,hud:place-stop,hud:place-beam,key:r,site:-70/20,wait:3,hud:place-stop,save | tee frei1.log
