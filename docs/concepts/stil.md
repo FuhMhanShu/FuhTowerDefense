@@ -34,7 +34,7 @@ nur, was das Spiel beschreibt; Bilder, Schrift und Stil liegen hier. Schrift neu
 ## Technik
 
 Der Comic-Pass kommt aus FuhGlGraphics und läuft im Bild „high“ (ab OpenGL 3.3). Darunter, auch auf dem Raspberry Pi mit OpenGL 3.1, bleibt das
-Bild „standard“ ohne Comic-Look und Relief. Die Leistung auf echter Hardware ist noch nicht gemessen.
+Bild „standard“ ohne Comic-Look und Relief, aber mit Himmel, Dunst, Schatten und Bodenstruktur. Die Leistung auf echter Hardware ist noch nicht gemessen.
 
 ## Referenz vom Anfang
 

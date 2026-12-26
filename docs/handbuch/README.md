@@ -75,6 +75,14 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
+## Grafik einstellen
+
+Im Startbildschirm oder in der Pause (**Esc**) führt **Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur und mehr. Die Wirkung ist
+sofort zu sehen, die Wahl bleibt gespeichert. Mit `--quality high` gibt es andere Schalter als mit `--quality standard`. **Automatisch anpassen** lässt
+Teile weg, wenn das Bild ruckelt; ausgeschaltet bleibt alles, wie es gewählt ist.
+
+![Grafikmenü im einfachen Bild](../images/grafikmenue.jpg)
+
 ## Anzeige
 
 | Wo | Bedeutung |
