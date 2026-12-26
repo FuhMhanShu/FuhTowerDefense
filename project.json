@@ -73,6 +73,10 @@
       "path": "prefabs/enemies/thrower.json"
     },
     {
+      "id": "siege",
+      "path": "prefabs/enemies/siege.json"
+    },
+    {
       "id": "king",
       "path": "prefabs/enemies/king.json"
     },

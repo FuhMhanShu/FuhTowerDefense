@@ -3,7 +3,7 @@
 ![Türme hinter der Mauer bei Nacht](../images/kampf.jpg)
 
 Jeder Ort hat fünf Bauplätze. Platz anklicken, dann auf die Karte des Turms. Weitere Klicks bauen bis Stufe 3 aus,
-auch nachts. Zombies gehen um Türme herum; angreifen können sie nur Werfer und platzende Seuchenträger.
+auch nachts. Zombies gehen um Türme herum; angreifen können sie nur Werfer, Zombie-Katapulte und platzende Seuchenträger.
 
 ![Bauplatz](../images/handbuch/bauplatz.jpg)
 

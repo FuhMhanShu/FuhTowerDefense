@@ -129,11 +129,13 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     bonus("mana", manaBonus, .9);
     bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
 
-    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "king"});
+    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "king"});
     for (auto* type : enemyTypes) {
         const std::string path = std::string("enemies.") + type->id;
         std::set<std::string> keys{"health", "lives", "gold", "points", "arriveDistance", "strength"};
-        if (type == &throwerType) keys.insert({"throwRange", "throwDamage", "throwInterval"});
+        const bool throws = type == &throwerType || type == &siegeType;
+        if (type == &siegeType) keys.insert({"rounds", "cargoEvery"});
+        if (throws) keys.insert({"throwRange", "throwDamage", "throwInterval"});
         if (type == &plagueType) keys.insert({"burstRadius", "burstDamage"});
         if (type == &kingType) keys.insert({"helpers", "ragePace", "rageStrength"});
         const auto& json = in.object(enemies, "enemies", type->id, keys);
@@ -143,7 +145,11 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         in.number(json, path, "points", type->points, 0, 99);
         in.number(json, path, "arriveDistance", type->arriveDistance, .5, 20);
         in.number(json, path, "strength", type->strength, .01, 1e5); // 0 bliebe ewig vor einer Mauer stehen
-        if (type == &throwerType) {
+        if (type == &siegeType) {
+            in.number(json, path, "rounds", type->rounds, 1, 1000); // ohne Ende stünde es ewig außer Reichweite
+            in.number(json, path, "cargoEvery", type->cargoEvery, 0, 100);
+        }
+        if (throws) {
             in.number(json, path, "throwRange", type->throwRange, 1, 100);
             in.number(json, path, "throwDamage", type->throwDamage, .1, 1e5); // 0 bliebe ewig vor einem Turm stehen
             in.number(json, path, "throwInterval", type->throwInterval, .2, 60);

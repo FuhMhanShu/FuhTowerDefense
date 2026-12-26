@@ -49,7 +49,7 @@ for i in ["runner", "tank"]:
     for mesh in [i, i + "-attack", i + "-death"]:
         assert mesh in meshes, f"Mesh {mesh} fehlt"
 
-for i in ["thrower", "king"]:
+for i in ["thrower", "siege", "king"]:
     assert i in assets, f"Prefab {i} fehlt"
 
 # Spielwerte: gültige Form, die Zahlen prüfen das Spiel und tests/towers_test.cpp

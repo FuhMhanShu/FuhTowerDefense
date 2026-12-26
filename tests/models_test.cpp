@@ -67,6 +67,14 @@ int main() {
     ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 3000);
     ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 3000);
     ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 5000);
+    {   // Zombie-Katapult: fährt, wirft, bricht zusammen; der Zombie im Flug dreht sich um seine Mitte
+        const auto crew = towerdefense::siege::crewBody();
+        ok &= check("katapult faehrt", towerdefense::siege::walkFrames(crew, 3), 6500);
+        ok &= check("katapult wirft", towerdefense::siege::throwFrames(crew, 6), 6500);
+        ok &= check("katapult bricht", towerdefense::siege::dieFrames(crew, 3), 6500);
+        for (const auto& mesh : towerdefense::siege::flyFrames(crew, 4))
+            for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += 11) ok &= std::abs(mesh.vertices[v + 1]) < 1.6f && std::abs(mesh.vertices[v + 2]) < 1.6f;
+    }
     for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 32000); // Wilma darf mehr: Es gibt sie nur einmal
     for (const float end : {-1.f, 1.f}) { // Schläuche (Haar, Ärmel, Riemen) zeigen nach außen, egal wie herum die Linie läuft
         towerdefense::wilma::Weaver w;
@@ -176,9 +184,9 @@ int main() {
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
     const auto light = towerdefense::lighten(raw, .001f);
     ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
-    // Mischung je Nacht: erst Zombies, ab Nacht 2 Runner, Werfer, Kriecher und Seuchenträger, in Nacht 3 Tanks, Ritter und der König; der Name verrät den Typ.
+    // Mischung je Nacht: erst Zombies, ab Nacht 2 Runner, Werfer, Kriecher und Seuchenträger, dazu das Zombie-Katapult, in Nacht 3 Tanks, Ritter und der König; der Name verrät den Typ.
     for (int day = 1; day <= 3; ++day) {
-        int runners = 0, tanks = 0, throwers = 0, crawlers = 0, plagues = 0, knights = 0, kings = 0;
+        int runners = 0, tanks = 0, throwers = 0, crawlers = 0, plagues = 0, knights = 0, sieges = 0, kings = 0;
         for (int i = 0; i < towerdefense::waveSize(day); ++i) {
             const auto& type = towerdefense::enemyAt(day, i);
             runners += &type == &towerdefense::runnerType;
@@ -187,13 +195,14 @@ int main() {
             crawlers += &type == &towerdefense::crawlerType;
             plagues += &type == &towerdefense::plagueType;
             knights += &type == &towerdefense::knightType;
+            sieges += &type == &towerdefense::siegeType;
             kings += &type == &towerdefense::kingType;
             ok &= &towerdefense::enemyByName(towerdefense::enemyName(type, i + 1)) == &type;
         }
         std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << crawlers << " Kriecher, "
-                  << plagues << " Seuchenträger, " << knights << " Ritter, " << kings << " König\n";
+                  << plagues << " Seuchenträger, " << knights << " Ritter, " << sieges << " Katapulte, " << kings << " König\n";
         ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3) && (throwers > 0) == (day >= 2) &&
-              (crawlers > 0) == (day >= 2) && (plagues > 0) == (day >= 2) && (knights > 0) == (day >= 3) && kings == (day == 3);
+              (crawlers > 0) == (day >= 2) && (plagues > 0) == (day >= 2) && (knights > 0) == (day >= 3) && sieges == day - 1 && kings == (day == 3);
     }
     // Der König wird nach und nach gefährlicher, seine Phasen kommen in Reihenfolge.
     const float full = towerdefense::kingType.health;

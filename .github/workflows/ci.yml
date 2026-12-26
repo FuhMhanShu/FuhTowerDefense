@@ -289,10 +289,23 @@ jobs:
           horde --pick $C,$T1,$K,$N2,$C,$K,$T3,$N3,$C,$T1,$T4,$K,key:n,wait:16000 | tee horde2.log
           horde --level osterburg --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,$N2,$C,$K,$N3,$C,$K,$T4,key:n,wait:16000 | tee horde3.log
           horde --level elsterberg --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,$N2,$C,$F,$K,$N3,$C,$F,$K,$T4,key:n,wait:16000 | tee horde4.log
-          horde --pick $C,$T1,tower-slot-2,$M,tower-slot-2,$N2,$C,$K,$N3,$C,$T4,$K,key:n,wait:16000 | tee horde5.log
+          # Magie auf Adorf braucht Wilma: Sie geht jede Nacht hinaus und schaltet die Zombie-Katapulte aus.
+          H=wait:4200,key:h,go:-66/-18
+          horde --pick $C,$T1,tower-slot-2,$M,tower-slot-2,key:n,$H,until:Tag_2:14000,key:b,$C,$K,key:n,$H,wait:40000 | tee horde5.log
+          grep -Eq "^Cues:.* death.siege=3" horde5.log
           grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde5.log
           for n in 2 3 4 5; do grep -q "outcome won" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
-          grep -q "Spawned 400, removed 400" horde2.log # 380 und zwanzig, die der König ruft
+          grep -Eq "Spawned (4[0-9][0-9]), removed \1," horde2.log # 380, zwanzig ruft der König, der Rest flog über die Mauer
+          # Zombie-Katapult allein: bewirft den Turm von außerhalb seiner Reichweite und schleudert Zombies; Wilma schaltet es aus.
+          mkdir belagert && cp -r project.json audio.json levels prefabs assets belagert/ && cp rich/game.json belagert/
+          python3 -c "import json; b = json.load(open('balance.json')); b['nights'][0] = [{'at': 0, 'siege': 1}]; json.dump(b, open('belagert/balance.json', 'w'))"
+          siege() { timeout 150 build/fuh_tower_defense belagert --quality standard --level adorf --pick "$1" 2>&1; }
+          siege $T1,key:n,wait:9000 | tee siege1.log
+          grep -Eq "^Cues:.* shot.siege-zombie=5 siege.comes=1 struck.tower=5" siege1.log # zehn Würfe, dann rollt es vor
+          siege $T1,key:h,go:-60/0,wait:1500,key:n,wait:2400,go:-70/-26,wait:2600 | tee siege2.log
+          grep -Eq "^Cues:.* death.siege=1" siege2.log
+          grep -q "Native HUD: Türme: 1" siege2.log
+          if grep -E "Cannot (spawn|remove)|Unknown model" siege?.log; then exit 1; fi
           if grep -hE "Cannot (spawn|remove)" horde?.log; then exit 1; fi
           mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets voll/ && cp rich/game.json voll/
           timeout 150 build/fuh_tower_defense voll --quality standard --level adorf --pick barrel-3,barrel-3,barrel-4,barrel-4,key:n,wait:2690,barrel-3,wait:90 2>&1 | tee blast.log

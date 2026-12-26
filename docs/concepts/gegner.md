@@ -11,12 +11,15 @@
 | Zombie in Lumpen | `zombie.hpp` |
 | Bauer, Mönch, Magd, Wächter, Kriecher, Seuchenträger, Ritter | `undead.hpp` |
 | Werfer, König | `horde.hpp` |
+| Zombie-Katapult samt Zombie im Flug | `siege.hpp` |
 | Runner, Tank | `assets/models/*.glb`, eingetragen in `project.json` unter `meshes` |
 
 ## Besonderheiten
 
 - **Kleider:** `zombieLooks` nennt die fünf Modelle, `modelOf` verteilt sie nach der laufenden Nummer. Jede Nacht sieht gleich aus.
 - **Werfer:** `throwRange`, `throwDamage`, `throwInterval` gehen als `SpawnRequest::ranged` an die Engine.
+- **Zombie-Katapult:** `siege` in `balance.json`. `rounds` begrenzt die Würfe, jeder `cargoEvery`-te trägt einen Zombie. Die Engine meldet mit
+  `runtime::Landed`, wo er aufkommt; `waves.hpp` lässt ihn dort aufstehen und mitzählen. `Waves::sieges` steuert Warnung und Klang.
 - **Seuchenträger:** `burstRadius` und `burstDamage` gehen als `SpawnRequest::burst` an die Engine.
 - **König:** Phasen in `kingPhase`, Helfer und Raserei in `balance.json`.
 - **Nachts lesbar:** Augen und Beulen haben das leuchtende Material `glow` (`materials.hpp`). Die Engine zeichnet Figuren mit weniger

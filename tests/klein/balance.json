@@ -91,6 +91,19 @@
       "burstDamage": 5
     },
     "knight": {"health": 14, "lives": 2, "gold": 22, "points": 0, "arriveDistance": 3, "strength": 4},
+    "siege": {
+      "health": 45,
+      "lives": 3,
+      "gold": 40,
+      "points": 1,
+      "arriveDistance": 5,
+      "strength": 3,
+      "throwRange": 34,
+      "throwDamage": 12,
+      "throwInterval": 4.5,
+      "rounds": 10,
+      "cargoEvery": 2
+    },
     "king": {
       "health": 90,
       "lives": 10,

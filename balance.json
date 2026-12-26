@@ -91,6 +91,19 @@
       "burstDamage": 5
     },
     "knight": {"health": 18, "lives": 2, "gold": 8, "points": 0, "arriveDistance": 3, "strength": 3},
+    "siege": {
+      "health": 45,
+      "lives": 3,
+      "gold": 40,
+      "points": 1,
+      "arriveDistance": 5,
+      "strength": 3,
+      "throwRange": 34,
+      "throwDamage": 12,
+      "throwInterval": 4.5,
+      "rounds": 10,
+      "cargoEvery": 2
+    },
     "king": {
       "health": 240,
       "lives": 15,
@@ -115,7 +128,7 @@
       {"at": 0, "zombie": 14},
       {"at": 14, "runner": 10, "crawler": 4},
       {"at": 30, "zombie": 18, "thrower": 2},
-      {"at": 48, "zombie": 16, "plague": 4},
+      {"at": 48, "zombie": 15, "plague": 4, "siege": 1},
       {"at": 64, "runner": 14, "zombie": 6},
       {"at": 82, "zombie": 24, "thrower": 2, "crawler": 6}
     ],
@@ -123,10 +136,10 @@
       {"at": 0, "zombie": 20},
       {"at": 12, "runner": 14, "crawler": 6},
       {"at": 28, "zombie": 22, "tank": 1, "thrower": 2},
-      {"at": 46, "zombie": 20, "plague": 6, "knight": 2},
+      {"at": 46, "zombie": 19, "plague": 6, "knight": 2, "siege": 1},
       {"at": 62, "runner": 20},
       {"at": 76, "zombie": 24, "tank": 1, "thrower": 3},
-      {"at": 94, "zombie": 20, "knight": 4, "crawler": 8},
+      {"at": 94, "zombie": 19, "knight": 4, "crawler": 8, "siege": 1},
       {"at": 112, "zombie": 25, "tank": 1, "king": 1}
     ]
   ],
