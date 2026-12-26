@@ -3,6 +3,8 @@
 
 #include <iostream>
 #include <map>
+#include <set>
+#include <string>
 
 int main() {
     using namespace towerdefense;
@@ -17,7 +19,7 @@ int main() {
     check(growth.level() == 2 && growth.points() == 1, "erster Aufstieg");
     growth.xp = 1e6f;
     check(growth.level() == heroTopLevel && growth.points() == heroTopLevel - 1 && growth.progress() == 1.f, "Höchststufe");
-    check(heroTopLevel - 1 == heroBranches * heroSkillLevels, "am Ende ist alles gelernt");
+    check(heroTopLevel - 1 < heroBranches * heroSkillLevels && heroTopLevel - 1 >= 3 * heroSkillLevels, "eine Wahl bleibt bis zum Schluss");
     // Jede Stufe jedes Zweigs bringt etwas und schadet nie.
     for (int branch = 0; branch < heroBranches; ++branch)
         for (int level = 1; level <= heroSkillLevels; ++level) {
@@ -25,9 +27,29 @@ int main() {
             less.learned[std::size_t(branch)] = level - 1;
             more.learned[std::size_t(branch)] = level;
             const auto a = heroStats(base, less), b = heroStats(base, more);
-            check(b.damage >= a.damage && b.health >= a.health && b.speed >= a.speed && b.rest >= a.rest && b.loot >= a.loot, "Können schadet nicht");
-            check(b.damage > a.damage || b.speed > a.speed || b.loot > a.loot, "jede Stufe bringt etwas");
+            check(b.damage >= a.damage && b.health >= a.health && b.speed >= a.speed && b.rest >= a.rest && b.loot >= a.loot && b.armour >= a.armour, "Können schadet nicht");
+            check(b.damage > a.damage || b.speed > a.speed || b.health > a.health || skillSpark[std::size_t(level)] > skillSpark[std::size_t(level - 1)], "jeder Rang bringt etwas");
         }
+    // Fähigkeiten: Rang 1 und 3, jeder weitere Rang macht sie stärker; Tasten und Namen kommen nur einmal vor.
+    std::set<std::string> keys, names;
+    for (int i = 0; i < heroAbilities; ++i) {
+        const auto& kind = abilityKinds[std::size_t(i)];
+        const auto ability = HeroAbility(i);
+        check(keys.insert(kind.key).second && names.insert(kind.id).second && std::string("NTBKLIHVMRWASDCE").find(kind.key) == std::string::npos, "eigene, freie Taste");
+        Growth now;
+        auto& rank = now.learned[std::size_t(kind.branch)];
+        rank = kind.rank - 1;
+        check(!now.knows(ability), "noch nicht gelernt");
+        rank = kind.rank;
+        check(now.knows(ability) && now.power(ability) == 1.f && now.wait(ability) > 0.f, "gelernt");
+        rank = heroSkillLevels;
+        check(now.power(ability) > 1.f && now.mastered(kind.branch), "stärker mit jedem Rang");
+        check(abilityValues[std::size_t(i)].seconds < now.wait(ability), "wirkt nicht ohne Pause");
+        Growth quick = now;
+        quick.learned[StormAspect] = heroSkillLevels;
+        now.learned[StormAspect] = std::min(now.learned[StormAspect], heroSkillLevels - 1);
+        check(quick.wait(ability) < now.wait(ability), "Gewitterherz lädt schneller nach");
+    }
     // Funde: gleiche Saat, gleiches Stück; weiter draußen seltener; jede Seltenheit hat ihre Zahl an Eigenschaften.
     std::uint32_t one = 7, two = 7;
     check(findGear(one, 2).stats == findGear(two, 2).stats && one == two, "gleiche Saat, gleicher Fund");
@@ -76,7 +98,7 @@ int main() {
     // Auch mit allem zusammen bleibt er verwundbar.
     for (int i = 0; i < heroBranches; ++i) hero.learned[std::size_t(i)] = heroSkillLevels;
     for (int slot = 0; slot < gearSlots; ++slot) hero.worn[std::size_t(slot)] = GearItem{slot, Unique, {.5f, 25.f, .4f, .2f, .5f}};
-    hero.cryActive = 1.f;
+    hero.active[Cry] = hero.active[Dash] = 1.f;
     const auto best = heroStats(base, hero);
     check(best.armour <= mostArmour && best.armour < 1.f && best.interval < base.interval, "Schutz ist begrenzt");
     check(gearText(hero.worn[0]).size() + 40 <= 120, "passt in eine Zeile");

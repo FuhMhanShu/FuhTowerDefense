@@ -30,6 +30,9 @@ struct Waves {
     int kingPhase = 0, kingNumber = 0;
     int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Gegner
     int sieges = 0;        // Zombie-Katapulte im Feld
+    int lives = placeLives, nights = 0; // Leben des Ortes, überstandene Nächte
+    float tough = 1.f;     // so viel zäher sind die Untoten dieser Nacht
+    bool fallen = false;   // keine Leben mehr: Der Ort ist verloren
     int alive() const { return left + number - arrived - defeated; }
 };
 
@@ -40,6 +43,8 @@ inline Json writeKept(const Waves& waves) {
     out.obj["arrived"] = json(waves.arrived);
     out.obj["defeated"] = json(waves.defeated);
     out.obj["day"] = json(waves.day);
+    out.obj["lives"] = json(waves.lives);
+    out.obj["nights"] = json(waves.nights);
     return out;
 }
 inline void readKept(const Json& from, Waves& waves) {
@@ -47,13 +52,21 @@ inline void readKept(const Json& from, Waves& waves) {
     readNumber(from, "arrived", waves.arrived);
     readNumber(from, "defeated", waves.defeated);
     readNumber(from, "day", waves.day);
+    readNumber(from, "lives", waves.lives);
+    readNumber(from, "nights", waves.nights);
 }
 
-inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number) {
+/// Die Untoten wachsen mit: je gehaltenem Ort und je Stufe Wilmas. Im Tutorial nicht.
+inline float toughness(const fuhgame::entity::Registry& registry) {
+    if (onTutorial(registry)) return 1.f;
+    return 1.f + toughPerPlace * float(std::min(heldPlaces(registry), toughPlaces)) + toughPerLevel * float(currentGrowth(registry).level() - 1);
+}
+
+inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number, float tough) {
     const std::string id = type.id;
     const std::string model = modelOf(type, number);
-    fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health, model, model + "-death",
-                                           model + "-attack", type.arriveDistance, type.strength}; // greift vor der Burgmauer an
+    fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health * tough, model, model + "-death",
+                                           model + "-attack", type.arriveDistance, type.strength * (.5f + .5f * tough)}; // greift vor der Burgmauer an
     request.ranged.range = type.throwRange;
     request.ranged.damage = type.throwDamage;
     request.ranged.interval = type.throwInterval;
@@ -100,15 +113,15 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 for (const auto entity : reports) registry.destroy(entity);
                 if (health > 0.f && health < waves.king) {
                     const std::string king = enemyName(kingType, waves.kingNumber);
-                    for (int called = (kingPhase(health) - waves.kingPhase) * kingHelpers; called > 0; --called) {
-                        auto helper = spawnOf(zombieType, ++waves.number);
+                    for (int called = (kingPhase(health / waves.tough) - waves.kingPhase) * kingHelpers; called > 0; --called) {
+                        auto helper = spawnOf(zombieType, ++waves.number, waves.tough);
                         helper.near = king; // geht seinen restlichen Weg mit
                         helper.route.clear();
                         registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(helper));
                     }
-                    if (kingPhase(health) == 2 && waves.kingPhase < 2)
+                    if (kingPhase(health / waves.tough) == 2 && waves.kingPhase < 2)
                         registry.emplace<runtime::ChangeRequest>(registry.create(), runtime::ChangeRequest{king, kingRagePace, kingRageStrength});
-                    waves.kingPhase = kingPhase(health);
+                    waves.kingPhase = kingPhase(health / waves.tough);
                     waves.king = health;
                 }
 
@@ -118,7 +131,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 for (const auto& [entity, at] : landed) {
                     registry.destroy(entity);
                     if (currentClock(registry).phase == Phase::Day) continue; // die Nacht ist schon gewonnen
-                    auto flung = spawnOf(zombieType, ++waves.number);
+                    auto flung = spawnOf(zombieType, ++waves.number, waves.tough);
                     flung.point = at;
                     flung.route = {"base"};
                     registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(flung));
@@ -134,10 +147,15 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     if (&enemyByName(name) == &kingType) waves.king = -1.f;
                     const auto despawn = registry.create();
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
-                    const auto life = registry.create();
-                    registry.emplace<runtime::VariableRequest>(life, runtime::VariableRequest{"game.lives", -double(enemyByName(name).lives)});
+                    if (currentClock(registry).phase != Phase::Day) waves.lives = std::max(0, waves.lives - enemyByName(name).lives);
                     waves.sieges -= &enemyByName(name) == &siegeType;
                     ++waves.arrived;
+                }
+
+                if (waves.lives == 0 && !waves.fallen) { // wie es weitergeht, sagt die Reisekarte (journeymap.hpp), im Tutorial die Regel "game-over"
+                    waves.fallen = true;
+                    waves.left = 0;
+                    if (onTutorial(registry)) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.fallen", 1.0});
                 }
 
                 // Besiegte Gegner: entfernen und Gold geben.
@@ -145,6 +163,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 registry.each<runtime::Defeated>([&](entity::Entity entity, runtime::Defeated& event) {
                     if (event.id.rfind("wave-", 0) == 0) defeated.emplace_back(entity, event.id); // Wächter: lairs.hpp
                 });
+                const Growth growth = currentGrowth(registry);
                 for (const auto& [entity, name] : defeated) {
                     registry.destroy(entity);
                     if (&enemyByName(name) == &kingType) waves.king = -1.f;
@@ -152,7 +171,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
                     if (struckByHero(registry, name)) giveExperience(registry, xpPerGold * float(enemyByName(name).gold));
                     const auto reward = registry.create();
-                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", enemyByName(name).gold});
+                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", std::round(enemyByName(name).gold * (growth.active[Haul] > 0.f ? 1.0 + double(abilityValues[Haul].share * growth.power(Haul)) : 1.0))});
                     if (const int points = enemyByName(name).points; points > 0)
                         registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(points)});
                     waves.sieges -= &enemyByName(name) == &siegeType;
@@ -165,13 +184,12 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     waves.day = clock.day;
                     waves.left = waveSize(clock.day);
                     waves.begun = waves.time;
-                    const auto count = registry.create();
-                    registry.emplace<runtime::VariableRequest>(count, runtime::VariableRequest{"game.wave", 1.0});
+                    waves.tough = toughness(registry);
                 }
                 // Alle Gegner weg: nächster Tag.
-                if (clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
+                if (!waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
                     waves.number == waves.arrived + waves.defeated) {
-                    // Nach der letzten Nacht bleibt der Tag stehen; die Regel "win" beendet das Spiel.
+                    // Nach der letzten Nacht bleibt der Tag stehen; der Ort ist gehalten.
                     const int day = std::min(clock.day + 1, lastDay);
                     registry.each<Clock>([&](entity::Entity, Clock& value) {
                         value.day = day; // die gezählten Tastendrücke bleiben
@@ -180,13 +198,8 @@ inline fuhgame::project::NativeSystem waveSystem() {
                         value.preview = -1;
                         value.hour = 7.f;
                     });
-                    const auto survived = registry.create();
-                    registry.emplace<runtime::VariableRequest>(survived, runtime::VariableRequest{"game.nights", 1.0});
+                    ++waves.nights;
                     registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(nightPoints)});
-                    if (day != clock.day) {
-                        const auto next = registry.create();
-                        registry.emplace<runtime::VariableRequest>(next, runtime::VariableRequest{"game.day", 1.0});
-                    }
                 }
                 while (waves.left > 0) {
                     const int index = waveSize(waves.day) - waves.left;
@@ -195,23 +208,23 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     ++waves.number;
                     --waves.left;
                     waves.sieges += &type == &siegeType;
-                    if (&type == &kingType) waves.king = type.health, waves.kingPhase = 0, waves.kingNumber = waves.number;
-                    registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(type, waves.number));
+                    if (&type == &kingType) waves.king = type.health * waves.tough, waves.kingPhase = 0, waves.kingNumber = waves.number;
+                    registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(type, waves.number, waves.tough));
                 }
                 *registry.get<Waves>(state) = waves;
             }};
 }
 
 inline std::string arrivedText(const fuhgame::entity::Registry& registry) {
-    int arrived = 0;
-    registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& waves) { arrived = waves.arrived; });
-    return "durchgebrochen: " + std::to_string(arrived);
+    int arrived = 0, lives = 0;
+    registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& waves) { arrived = waves.arrived; lives = waves.lives; });
+    return "durchgebrochen: " + std::to_string(arrived) + ", Leben " + std::to_string(lives);
 }
 
 inline std::string defeatedText(const fuhgame::entity::Registry& registry) {
     Waves waves;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& value) { waves = value; });
-    const std::string king = waves.king < 0.f ? "" : "KÖNIG " + std::to_string(int(std::ceil(100.f * waves.king / kingType.health))) + " %" +
+    const std::string king = waves.king < 0.f ? "" : "KÖNIG " + std::to_string(int(std::ceil(100.f * waves.king / (waves.tough * kingType.health)))) + " %" +
                                                         (waves.kingPhase == 2 ? " (rasend)" : "") + ", ";
     return king + "Besiegt: " + std::to_string(waves.defeated);
 }

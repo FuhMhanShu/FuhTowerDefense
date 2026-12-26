@@ -22,6 +22,8 @@ inline HeroStats currentStats(const Growth& growth) {
     return heroStats({heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f}, growth);
 }
 
+inline float currentHealth(const Growth& growth) { return currentStats(growth).health; }
+
 struct HeroOrders {
     int day = 1;
     std::vector<std::string> chests; ///< der Reihe nach, die erste ist sein Ziel
@@ -63,6 +65,7 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.armour = stats.armour;
     hero.guard = heroGuard;
     hero.notice = level.dungeon ? cryptNotice : heroNotice;
+    hero.sight = std::max(abilityValues[Bolt].reach, abilityValues[Thunder].reach);
     registry.each<Kept>([&](fuhgame::entity::Entity, const Kept& from) {
         if (!from.all.contains("hero")) return;
         const auto& before = from.all.at("hero");
@@ -109,6 +112,11 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     orders.message.clear();
                     if (hero.health <= 0.f) hero.placed = false, hero.at = "held";
                     hero.health = stats.health;
+                } else if (hero.health <= 0.f && hero.time > 5.f && heldHere(registry)) { // hier kommt kein Morgen mehr: gleich wieder auf den Beinen
+                    hero.placed = false;
+                    hero.at = "held";
+                    hero.health = stats.health;
+                    orders.message.clear();
                 } else if (day && hero.health > 0.f) hero.health = std::min(stats.health, hero.health + stats.rest * float(step.seconds));
 
                 // Klicks nur lesen; das Bauplatz-System entfernt sie danach.

@@ -16,12 +16,13 @@ Ein neuer Build ist nicht nötig.
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens, `beamBrake`: Schwung je Treffer, `push`: Flugweite |
 | `chest` | Inhalt einer Kiste |
-| `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Wirkung der drei Zweige, `whirl` und `cry` |
+| `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der vier Aspekte je Rang (`blade`, `storm`, `guard`, `scout`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |
 | `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
 | `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter |
-| `lairs`, `crypt` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
+| `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace` und `toughPerLevel` (so viel zäher werden Untote je gehaltenem Ort und je Stufe), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
+| `lairs`, `crypt`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
-**Nicht hier:** Startvorräte und Leben stehen in `game.json`, Tempo und Größe der Gegner in `prefabs/enemies/`.
+**Nicht hier:** Startvorräte stehen in `game.json`, Partikeleffekte in [`effects/`](effekte.md), Tempo und Größe der Gegner in `prefabs/enemies/`.
 
 **Fehler:** Das Spiel prüft die Datei beim Start. Fehlt ein Wert oder ist einer falsch geschrieben oder unsinnig, startet es
 nicht und nennt die Stelle, zum Beispiel:
@@ -33,13 +34,13 @@ Spielwerte ungültig: ./balance.json: towers.archer.levels[1].damage: -1 liegt n
 **Balance prüfen:** Im Projektordner
 
 ```sh
-cmake --build build --target towers_test sections_test growth_test
-build/towers_test && build/sections_test && build/growth_test
+cmake --build build --target towers_test sections_test growth_test journey_test
+build/towers_test && build/sections_test && build/growth_test && build/journey_test
 ```
 
 **Handbuch:** `python3 tools/handbuch_zahlen.py` schreibt die Tabellen im [Handbuch](../handbuch/README.md) neu. Die CI meldet veraltete Tabellen.
 
 Die Tests lesen dieselbe Datei und prüfen die Spielidee: Jede Stufe ist besser als die davor, jeder Turm behält seine Rolle, die
-Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI vier Taktiken gegen die Horden bis zum Sieg durch.
+Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI vier Taktiken gegen die Horden durch, bis der Ort gehalten ist.
 
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.

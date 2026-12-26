@@ -48,7 +48,10 @@ inline fuhgame::project::NativeSystem cryptSystem() {
                 for (const auto entity : done) registry.destroy(entity);
                 if (!go) return;
                 crypt.going = true;
-                registry.emplace<runtime::TravelRequest>(registry.create(), level.dungeon ? runtime::TravelRequest{cryptOwner, cryptDoor}
+                if (wayOf(level.id) >= 0) { // ein Dungeon am Weg führt ans Ziel der Reise
+                    const auto next = currentJourney(registry).next;
+                    registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{placeOf(next) >= 0 ? next : cryptOwner, "held"});
+                } else registry.emplace<runtime::TravelRequest>(registry.create(), level.dungeon ? runtime::TravelRequest{cryptOwner, cryptDoor}
                                                                                          : runtime::TravelRequest{cryptLevel, cryptArrival});
             }};
 }

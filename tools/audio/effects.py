@@ -446,6 +446,37 @@ def _(i):
     return mono(reverb(mix(1.5, *shout, (drum(55, .9, 1.6, .2, 3), 0, .7)), .4, size=1.6, dark=3500))
 
 
+@effect('blitz', 3, .9)
+def _(i):
+    t = seconds(.5)
+    crack = noise(.5, 600 + i, 1500, 9000) * np.exp(-t / .03) * (1 + .9 * np.sign(np.sin(2 * np.pi * (63 + 9 * i) * t)))
+    return mix(1.5, (crack, 0, 1.), (boom(72 - 6 * i, 1.2, 603 + i, 700, .32), .03, .8), (rubble(.7, 40, 606 + i, .2, 2600), .10, .3))
+
+
+@effect('funken', 3, .6)
+def _(i):
+    t = seconds(.16)
+    return mix(.2, (noise(.16, 610 + i, 2600, 11000) * np.exp(-t / .03) * (np.sin(2 * np.pi * (110 + 30 * i) * t) > 0), 0, .8))
+
+
+@effect('runenkreis')
+def _(i):
+    out = np.zeros(int(2.4 * RATE))
+    for k, n in enumerate(('d4', 'a4', 'd5', 'f#5', 'a5')): place(out, bell(hertz(note(n)), 1.8, 620 + k), .09 * k, .34)
+    place(out, flute(hertz(note('d4')), 1.4, 626), .05, .4)
+    return mono(reverb(out, .45, size=2., dark=5000))
+
+
+@effect('windschritt', 1, .75)
+def _(i):
+    return mix(1.1, (whoosh(.9, 350, 5200, 630, .35), 0, 1.), (whoosh(.6, 900, 7500, 631, .5), .12, .5))
+
+
+@effect('goldrausch')
+def _(i):
+    return mono(reverb(mix(1.6, (coins(34, 1., 640), 0, .9), (bell(hertz(note('a5')), 1.2, 641), .02, .3), (bell(hertz(note('d6')), 1.2, 642), .14, .3)), .2, size=1.2, dark=7000))
+
+
 @effect('aufstieg')
 def _(i):
     out = np.zeros(int(2.6 * RATE))
@@ -460,6 +491,32 @@ def _(i):
 @effect('kiste')
 def _(i):
     return mix(1.7, (metal(1300, .2, 160, .03), 0, .4), (creak(.5, 30, 75, 161), .08, .7), (wood(1.4, .3, 162), .6, .7), (coins(16, .55, 163), .68, .6))
+
+
+@effect('karte', 1, .7)
+def _(i):  # Pergament wird entrollt
+    r, t = rng(650), seconds(.5)
+    rustle = noise(.5, 651, 900, 6500) * np.interp(t, np.linspace(0, .5, 26), r.uniform(.1, 1, 26)) * np.exp(-t / .3)
+    return mix(.6, (rustle, 0, .9), (drum(130, .12, 1.2, .1, 652, .03), .36, .3))
+
+
+@effect('ort-gehalten')
+def _(i):
+    out = np.zeros(int(4.2 * RATE))
+    for at, names, length in ((0, ('d4', 'f#4', 'a4'), .28), (.3, ('d4', 'f#4', 'a4'), .14), (.46, ('e4', 'a4', 'c#5'), .28), (.78, ('d4', 'a4', 'd5', 'f#5'), 2.)):
+        for k, n in enumerate(names): place(out, brass(hertz(note(n)), length, 660 + k), at, .32)
+    for k in range(5): place(out, bell(hertz(note('d5')), 1.8, 670 + k), .8 + .45 * k, .16)
+    place(out, drum(65, .8, 1.5, .2, 676), .78, .6)
+    return mono(reverb(out, .35, size=2., dark=5000))
+
+
+@effect('ort-gefallen')
+def _(i):
+    out = np.zeros(int(4. * RATE))
+    for at, names, length in ((0, ('d3', 'f3', 'a3'), .7), (.75, ('c3', 'eb3', 'g3'), .7), (1.5, ('bb2', 'd3', 'f3'), 1.8)):
+        for k, n in enumerate(names): place(out, brass(hertz(note(n)), length, 680 + k), at, .34)
+    for at in (0, .75, 1.5, 2.1): place(out, drum(48, .9, 1.4, .2, 690), at, .6)
+    return mono(reverb(out, .4, size=2.2, dark=2600))
 
 
 @effect('muenzen', 3, .7)

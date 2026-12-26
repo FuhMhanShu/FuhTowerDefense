@@ -1,11 +1,13 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
+#include "aspects.hpp"
 #include "audio.hpp"
 #include "balance.hpp"
 #include "comicfont.hpp"
 #include "crypt.hpp"
 #include "daycycle.hpp"
 #include "held.hpp"
+#include "journeymap.hpp"
 #include "hud.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
@@ -63,10 +65,12 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::cameraSystem());
     module.systems.push_back(towerdefense::growthSystem()); // gleich danach: liest dessen Knöpfe
     module.systems.push_back(outdoors(towerdefense::decoSystem()));
+    module.systems.push_back(outdoors(towerdefense::mendSystem()));
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
     module.systems.push_back(towerdefense::lairSystem());
     module.systems.push_back(towerdefense::cryptSystem());
     module.systems.push_back(towerdefense::tutorialSystem());
+    module.systems.push_back(outdoors(towerdefense::journeySystem()));
     module.state = towerdefense::nativeState();
     module.openDoors = true;
     module.systems.push_back(outdoors(towerdefense::lootSystem())); // liest Klicks vor dem Bauplatz-System
@@ -99,12 +103,25 @@ int main(int argc, char** argv) {
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
         lines.back() += ", " + towerdefense::lairText(registry);
         lines.push_back(towerdefense::heroText(registry));
+        if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
         for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
-        if (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
+        for (auto& line : lines) { // mehr als 120 Zeichen lehnt die Engine ab, dann stünde das Spiel still
+            if (line.size() <= 120) continue;
+            std::size_t end = 117;
+            while (end > 0 && (static_cast<unsigned char>(line[end]) & 0xC0) == 0x80) --end;
+            line = line.substr(0, end) + "...";
+        }
+        while (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
         return lines;
     };
     module.hud = towerdefense::gameHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
-    module.hudPictures = towerdefense::hudart::pictures;
+    module.hudPictures = [art = folder / "assets/hud"] {
+        auto all = towerdefense::hudart::pictures();
+        for (const char* name : {"reisekarte", "aspekte"}) // Grund der Tafeln, gemalt von tools/make_map.py
+            if (auto picture = hud::loadHudPicture((art / (std::string(name) + ".png")).string(), name)) all.push_back(std::move(*picture));
+            else std::cerr << "assets/hud/" << name << ".png fehlt, die Tafel bleibt leer\n";
+        return all;
+    };
     module.hudFont = towerdefense::comicfont::font;
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';

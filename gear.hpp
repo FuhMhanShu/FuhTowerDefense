@@ -11,9 +11,32 @@
 
 namespace towerdefense {
 
-constexpr int heroSkillLevels = 3, heroTopLevel = 10, bagSize = 5;
-enum HeroBranch { FighterSkill, ScoutSkill, LooterSkill, heroBranches };
-constexpr std::array<const char*, heroBranches> heroBranchNames{"Kampf", "Erkundung", "Beute"};
+constexpr int heroSkillLevels = 5, heroTopLevel = 20, bagSize = 5;
+/// Vier Aspekte mit je fünf Rängen; 19 Punkte reichen für fast alles, bis dahin prägt die Wahl das Spiel.
+enum HeroBranch { BladeAspect, StormAspect, GuardAspect, ScoutAspect, heroBranches };
+constexpr std::array<const char*, heroBranches> heroBranchNames{"Klinge", "Sturm", "Hüterin", "Spürnase"};
+
+/// Fähigkeiten: Rang 1 und Rang 3 jedes Aspekts. Reihenfolge wie auf den Karten.
+enum HeroAbility { Whirl, BladeStorm, Bolt, Thunder, Cry, Circle, Dash, Haul, heroAbilities };
+struct AbilityKind {
+    const char *id, *name, *key; ///< Knopf und Bild, Name, Taste
+    HeroBranch branch;
+    int rank;                    ///< ab diesem Rang
+    const char* text;
+};
+inline const std::array<AbilityKind, heroAbilities> abilityKinds{{
+    {"whirl", "Rundumschlag", "F", BladeAspect, 1, "Wilma dreht sich einmal und schleudert alle ringsum weg."},
+    {"bladestorm", "Klingensturm", "X", BladeAspect, 3, "Vier Sekunden lang wirbelt die Klinge weiter, auch im Laufen."},
+    {"bolt", "Blitzschlag", "Q", StormAspect, 1, "Blitze treffen die nächsten Untoten, auch auf Entfernung."},
+    {"thunder", "Donnerwetter", "J", StormAspect, 3, "Sechs Sekunden Gewitter: Blitz um Blitz schlägt in den Schwarm ein."},
+    {"cry", "Kriegsruf", "G", GuardAspect, 1, "Wilma schlägt schneller zu und steckt mehr weg."},
+    {"circle", "Runenkreis", "P", GuardAspect, 3, "Heilt Wilma und flickt Türme und Mauern in ihrer Nähe."},
+    {"dash", "Windschritt", "U", ScoutAspect, 1, "Einige Sekunden schnell wie der Wind und kaum zu treffen."},
+    {"haul", "Goldrausch", "O", ScoutAspect, 3, "Wer jetzt fällt, bringt mehr Gold."}}};
+/// Was der höchste Rang zusätzlich bringt.
+constexpr std::array<const char*, heroBranches> masteryNames{"Blutdurst", "Gewitterherz", "Walküre", "Glückspilz"};
+constexpr std::array<const char*, heroBranches> masteryTexts{"Jeder Treffer heilt Wilma.", "Fähigkeiten laden schneller nach.",
+                                                             "Einmal je Nacht steht sie wieder auf.", "Jeden Tag birgt eine Kiste auch Ausrüstung."};
 
 enum GearSlot { WeaponGear, ArmourGear, BagGear, gearSlots };
 enum GearStat { DamageStat, HealthStat, ArmourStat, SpeedStat, LootStat, gearStats }; ///< Leben in Punkten, alles andere als Anteil
@@ -34,13 +57,15 @@ struct GearItem {
 // Aus balance.json
 inline std::array<float, heroTopLevel - 1> levelXp{};        ///< Erfahrung insgesamt für Stufe 2, 3, ...
 using HeroSteps = std::array<float, heroSkillLevels + 1>;     ///< [0] = ungelernt
-inline HeroSteps skillDamage{}, skillHealth{}, skillSpeed{}, skillRest{}, skillLoot{};
+inline HeroSteps skillDamage{}, skillHealth{}, skillArmour{}, skillSpeed{}, skillRest{}, skillLoot{};
+inline HeroSteps skillSpark{};                                ///< Sturm: Anteil des Schadens, der vom Getroffenen weiterspringt
+inline float leech = 0.f, quicker = 0.f, riseHealth = 0.f;    ///< höchster Rang: Leben je Treffer, Anteil der Wartezeit, Anteil der Leben
+inline float betterPerRank = 0.f;                             ///< Fähigkeiten wirken stärker mit jedem Rang darüber
+struct AbilityValues { float wait = 1.f, seconds = 0.f, beat = 0.f, damage = 0.f, radius = 0.f, push = 0.f, reach = 0.f, share = 0.f, pace = 1.f, armour = 0.f; int targets = 0; };
+inline std::array<AbilityValues, heroAbilities> abilityValues{};
 inline std::array<std::array<float, rarities>, gearStats> gearValues{}; ///< mittlerer Wert je Seltenheit
 inline std::array<float, 3> findChance{};                     ///< Grab 1, Grab 2, Höhle; in der Gruft immer
 inline float xpPerGold = 0.f, chestXp = 0.f, findXp = 0.f, mostArmour = 0.f;
-inline int whirlLevel = 0, cryLevel = 0;
-inline float whirlDamage = 0.f, whirlRadius = 0.f, whirlPush = 0.f, whirlWait = 1.f;
-inline float crySeconds = 0.f, cryPace = 1.f, cryArmour = 0.f, cryWait = 1.f;
 
 struct HeroStats { float health = 1.f, damage = 1.f, interval = 1.f, speed = 1.f, rest = 0.f, armour = 0.f, loot = 1.f; };
 
@@ -50,7 +75,9 @@ struct Growth {
     std::array<GearItem, gearSlots> worn{};
     std::vector<GearItem> bag;
     std::uint32_t seed = 2463534242u;
-    float whirlLeft = 0.f, cryLeft = 0.f, cryActive = 0.f; ///< Sekunden
+    std::array<float, heroAbilities> left{}, active{}, beat{}; ///< Sekunden: bis sie wieder bereit ist, wie lange sie noch wirkt, bis zum nächsten Schlag
+    int rose = 0;                 ///< Tag, an dem sie zuletzt wieder aufstand
+    int branch = 0, rank = 0;     ///< auf der Tafel gewählt
     enum View { Plain, SkillView, GearView } view = Plain;
     std::string message; ///< letzter Fund oder Aufstieg
 
@@ -71,6 +98,17 @@ struct Growth {
         for (const int steps : learned) spent += steps;
         return level() - 1 - spent; // je Aufstieg ein Punkt
     }
+    bool knows(HeroAbility ability) const {
+        const auto& kind = abilityKinds[std::size_t(ability)];
+        return learned[std::size_t(kind.branch)] >= kind.rank;
+    }
+    bool mastered(HeroBranch branch) const { return learned[std::size_t(branch)] >= heroSkillLevels; }
+    /// So viel stärker wirkt sie durch weitere Ränge.
+    float power(HeroAbility ability) const {
+        const auto& kind = abilityKinds[std::size_t(ability)];
+        return 1.f + betterPerRank * float(std::max(0, learned[std::size_t(kind.branch)] - kind.rank));
+    }
+    float wait(HeroAbility ability) const { return abilityValues[std::size_t(ability)].wait * (mastered(StormAspect) ? 1.f - quicker : 1.f); }
     float gear(GearStat stat) const {
         float sum = 0.f;
         for (const auto& piece : worn) if (piece) sum += piece.stats[std::size_t(stat)];
@@ -81,13 +119,14 @@ struct Growth {
 inline HeroStats heroStats(const HeroStats& base, const Growth& growth) {
     const auto skill = [&](const HeroSteps& steps, HeroBranch branch) { return steps[std::size_t(growth.learned[std::size_t(branch)])]; };
     HeroStats out = base;
-    out.health = base.health + skill(skillHealth, FighterSkill) + growth.gear(HealthStat);
-    out.damage = base.damage * (1.f + skill(skillDamage, FighterSkill) + growth.gear(DamageStat));
-    out.speed = base.speed * (1.f + skill(skillSpeed, ScoutSkill) + growth.gear(SpeedStat));
-    out.rest = base.rest * (1.f + skill(skillRest, ScoutSkill));
-    out.loot = base.loot + skill(skillLoot, LooterSkill) + growth.gear(LootStat);
-    out.armour = growth.gear(ArmourStat);
-    if (growth.cryActive > 0.f) out.interval = base.interval / cryPace, out.armour += cryArmour;
+    out.health = base.health + skill(skillHealth, GuardAspect) + growth.gear(HealthStat);
+    out.damage = base.damage * (1.f + skill(skillDamage, BladeAspect) + growth.gear(DamageStat));
+    out.speed = base.speed * (1.f + skill(skillSpeed, ScoutAspect) + growth.gear(SpeedStat));
+    out.rest = base.rest * (1.f + skill(skillRest, ScoutAspect));
+    out.loot = base.loot + skill(skillLoot, ScoutAspect) + growth.gear(LootStat);
+    out.armour = growth.gear(ArmourStat) + skill(skillArmour, GuardAspect);
+    if (growth.active[Cry] > 0.f) out.interval = base.interval / abilityValues[Cry].pace, out.armour += abilityValues[Cry].armour;
+    if (growth.active[Dash] > 0.f) out.speed *= abilityValues[Dash].pace, out.armour += abilityValues[Dash].armour;
     out.armour = std::min(out.armour, mostArmour);
     return out;
 }

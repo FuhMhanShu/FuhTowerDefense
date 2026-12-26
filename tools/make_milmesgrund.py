@@ -393,7 +393,7 @@ def main():
                                 "wind": 3.5, "windDirection": 70, "life": True, "mood": 1, "colour": 1.12, "scenery": scenery, "plants": plants,
                                 "flocks": [{"x": -60, "z": -40, "height": 26, "radius": 40, "count": 14, "size": 1.6}, {"x": 90, "z": 60, "height": 30, "radius": 34, "count": 10, "size": 1.6}]}},
         "logic": {"variables": [], "timers": [], "rules": [{"id": "level-start", "when": {"event": "start"}, "then": [say("Plauen, Am Milmesgrund, heute")]},
-                  *outcome("Die Straße ist verloren! Versuch es noch einmal.", "Geschafft!")]},
+                  {"id": "game-over", "when": {"event": "variable", "source": "game.fallen"}, "then": [{"do": "lose", "text": "Die Straße ist verloren! Versuch es noch einmal."}]}]},
         "ambience": {"weather": "clear", "timeOfDay": 17, "wind": 0.2}}
     ground.level_ground(level)
     (ROOT / "levels/milmesgrund.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

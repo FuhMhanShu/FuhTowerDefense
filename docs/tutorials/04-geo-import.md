@@ -8,7 +8,8 @@ python3 FuhGlGraphics/tools/geo_prep/fetch_terrarium.py --bbox LON_MIN LAT_MIN L
 python3 FuhGlGraphics/tools/geo_prep/fetch_osm.py --heightmap assets/geo/reichenbach.json --out assets/geo/reichenbach_osm
 ```
 
-Dann in `project.json` als Assets registrieren und ein Level mit `"kind": "geo"` anlegen.
+Dann in `project.json` als Assets registrieren und ein Level mit `"kind": "geo"` anlegen. Am einfachsten zuerst den
+[Ort anlegen](05-neuer-ort.md) und danach im Level die beiden Kartendateien gegen die echten tauschen.
 
 Koordinaten für `--bbox` liefert der erste Befehl.
 

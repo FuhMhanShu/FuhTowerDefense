@@ -5,8 +5,8 @@
 ```sh
 tools/build.sh                              # Engine im festgepinnten Stand (engine.commit) und Spiel
 python3 tests/check_project.py              # ohne Engine
-cmake --build build --target models_test towers_test sections_test growth_test
-build/models_test && build/towers_test && build/sections_test && build/growth_test
+cmake --build build --target models_test towers_test sections_test growth_test journey_test
+build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test
 ```
 
 Weitere Tests: [Tests](tests.md).

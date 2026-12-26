@@ -136,16 +136,30 @@ def write_level(name, objects, seed, landscape, messages, lost, won, ambience, l
                   "landscape": {"era": "medieval", "trees": 4500, "bushes": 4500, "treeSpacing": 4, "treeSize": 1.5, "variants": 3,
                                 "grass": 150000, "clearRadius": 9, "wind": 6, "windDirection": 60, "life": True, **landscape}},
         "logic": {"variables": [], "timers": [], "rules": [
-            {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome(lost, won)]},
+            {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome()]},
         "ambience": ambience}
+    register(name)
     farm(level, seed, look)
     (ROOT / f"levels/{name}.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(objects), "Platzierungen")
 
 
-def outcome(lost, won):
-    """Sieg und Niederlage stehen im Level, damit jeder Ort seinen eigenen Text hat."""
-    lives = lambda compare: {"variable": "game.lives", "compare": compare, "value": 0}
-    return [{"id": "game-over", "when": {"event": "variable", "source": "game.lives"}, "if": [lives("<=")], "then": [{"do": "lose", "text": lost}]},
-            {"id": "win", "when": {"event": "variable", "source": "game.nights"},
-             "if": [{"variable": "game.nights", "compare": ">=", "value": 3}, lives(">")], "then": [{"do": "win", "text": won}]}]
+def register(name):
+    """Trägt Level, Höhenkarte und Kartendaten in project.json ein, falls sie dort fehlen."""
+    path = ROOT / "project.json"
+    project = json.loads(path.read_text(encoding="utf-8"))
+    assets = {a["id"] for a in project["assets"]}
+    missing = [{"id": f"{name}-{kind}", "path": f"assets/geo/{name}{end}"} for kind, end in (("heightmap", ".png"), ("features", "_features.json"))
+               if f"{name}-{kind}" not in assets]
+    if not missing and f"levels/{name}.json" in project["levels"]:
+        return
+    project["assets"] += missing
+    if f"levels/{name}.json" not in project["levels"]:
+        project["levels"].append(f"levels/{name}.json")
+    path.write_text(json.dumps(project, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def outcome():
+    """Ob ein Ort gehalten oder gefallen ist, entscheidet das Spielmodul (journeymap.hpp); hier steht nur das Ende der Reise."""
+    return [{"id": "win", "when": {"event": "variable", "source": "game.journey"}, "if": [{"variable": "game.journey", "compare": ">=", "value": 1}],
+             "then": [{"do": "win", "text": "Alle Orte gehalten. Das Vogtland atmet auf!"}]}]

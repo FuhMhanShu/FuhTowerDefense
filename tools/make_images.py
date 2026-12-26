@@ -52,6 +52,7 @@ def studio(folder):
     """Kopie des Projekts, in der Adorf durch die flache Wiese ersetzt ist."""
     shutil.copytree(ROOT / "assets", folder / "assets", ignore=shutil.ignore_patterns("*_osm*", "adorf.png"))
     shutil.copytree(ROOT / "prefabs", folder / "prefabs")
+    shutil.copytree(ROOT / "effects", folder / "effects")
     for name in ("balance.json", "project.json", "audio.json"):
         shutil.copy(ROOT / name, folder / name)
     (folder / "levels").mkdir()
@@ -102,7 +103,7 @@ def studio(folder):
     look = level["world"]["landscape"]
     level["world"].update(heightmapAsset="studio-map", featuresAsset="studio-features", worldSize=size, grid=161)
     look.update(trees=0, bushes=0, grass=0, life=False, fields=[], paths=[], scenery=scenery)
-    level["logic"]["rules"] = outcome("", "")
+    level["logic"]["rules"] = outcome()
     (folder / "levels/adorf.json").write_text(json.dumps(level))
     project = json.loads((folder / "project.json").read_text(encoding="utf-8"))
     project["startLevel"], project["levels"] = "levels/adorf.json", []
@@ -115,7 +116,7 @@ def studio(folder):
 
 def rich(folder):
     """Kopie des Projekts mit vollen Vorräten, damit eine Szene schnell aufgebaut ist."""
-    for name in ("assets", "prefabs", "levels"):
+    for name in ("assets", "prefabs", "levels", "effects"):
         shutil.copytree(ROOT / name, folder / name)
     shutil.copy(ROOT / "balance.json", folder)
     shutil.copy(ROOT / "project.json", folder)
@@ -143,7 +144,15 @@ def veteran(folder):
     """Volle Vorräte und ein Held, der schnell aufsteigt."""
     rich(folder)
     balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
-    balance["growth"]["levels"][:4] = [1, 2, 3, 4]
+    balance["growth"].update(levels=list(range(1, 20)), chestXp=99)
+    (folder / "balance.json").write_text(json.dumps(balance))
+
+
+def quiet(folder):
+    """Volle Vorräte und Nächte mit einem einzigen Zombie: So ist ein Ort schnell gehalten."""
+    veteran(folder)
+    balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
+    balance["nights"] = [[{"at": 0, "zombie": 1}] for _ in balance["nights"]]
     (folder / "balance.json").write_text(json.dumps(balance))
 
 
@@ -177,9 +186,9 @@ def model(name, high, turn=25, **more):
     return thing(*spot(name), high, turn, **more)
 
 
-def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, extra=()):
+def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, extra=()):
     """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
-    return ("%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
+    return ("~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
 
 
 def main():
@@ -206,12 +215,14 @@ def main():
         besieged(folder / "besieged")
         (folder / "veteran").mkdir()
         veteran(folder / "veteran")
+        (folder / "quiet").mkdir()
+        quiet(folder / "quiet")
 
         def render(job):
             number, (place, options) = job
             shot = folder / f"{number}.ppm"
-            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged"}[place[0]] if place[0] in "+!*%" else ROOT
-            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%")]
+            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet"}[place[0]] if place[0] in "+!*%~" else ROOT
+            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~")]
             run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
                                  env={**os.environ})
             if run.returncode or not shot.exists():

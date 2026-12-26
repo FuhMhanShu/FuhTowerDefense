@@ -13,11 +13,11 @@
 #include <utility>
 
 namespace {
-bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames, std::size_t budget) {
+bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames, std::size_t budget, std::size_t least = 100) {
     const auto triangles = frames[0].indices.size() / 3;
     std::cout << name << ": " << triangles << " Dreiecke, " << frames.size() << " Bilder\n";
     const bool moving = frames.size() == 1 || frames[0].vertices != frames[1].vertices;
-    return triangles > 100 && triangles <= budget && moving;
+    return triangles > least && triangles <= budget && moving;
 }
 } // namespace
 
@@ -75,7 +75,7 @@ int main() {
         for (const auto& mesh : towerdefense::siege::flyFrames(crew, 4))
             for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += 11) ok &= std::abs(mesh.vertices[v + 1]) < 1.6f && std::abs(mesh.vertices[v + 2]) < 1.6f;
     }
-    for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 32000); // Wilma darf mehr: Es gibt sie nur einmal
+    for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 32000, 50); // Wilma darf mehr: Es gibt sie nur einmal; Funken sind klein
     for (const float end : {-1.f, 1.f}) { // Schläuche (Haar, Ärmel, Riemen) zeigen nach außen, egal wie herum die Linie läuft
         towerdefense::wilma::Weaver w;
         w.tube(12, 4, [&](float t) { return fuhgl::math::Vec3{0, end * t, 0}; }, [](float) { return std::pair{.1f, .1f}; }, towerdefense::wilma::one({1, 1, 1}), towerdefense::wilma::rigid(0));

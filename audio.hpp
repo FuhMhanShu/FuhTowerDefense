@@ -22,7 +22,8 @@ struct Heard {
     Lairs lairs;
     std::set<std::string> chests, gates;
     int arrived = 0, defeated = 0, kingPhase = 0, sieges = 0;
-    bool king = false;
+    bool king = false, map = false;
+    std::size_t held = 0, lost = 0; ///< Orte
 };
 
 inline Heard listen(const fuhgame::entity::Registry& registry) {
@@ -40,6 +41,7 @@ inline Heard listen(const fuhgame::entity::Registry& registry) {
         now.kingPhase = waves.kingPhase;
         now.sieges = waves.sieges;
     });
+    registry.each<Journey>([&](Entity, const Journey& journey) { now.map = journey.open; now.held = journey.held.size(); now.lost = journey.lost.size(); });
     return now;
 }
 
@@ -96,6 +98,9 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 // Uhr, Horde, Betriebsart
                 if (now.clock.phase != before.clock.phase && now.clock.phase != Phase::Night) play(now.clock.phase == Phase::Dusk ? "time.dusk" : "time.morning");
                 if (now.clock.build != before.clock.build) play("ui.mode");
+                if (now.held > before.held) play("journey.held");
+                if (now.lost > before.lost) play("journey.lost");
+                else if (now.map && !before.map) play("journey.map");
                 if (now.arrived > before.arrived) play("base.hit", "base");
                 if (now.defeated > before.defeated) play("coins");
                 if (now.sieges > before.sieges) play("siege.comes", "zombie-spawn");

@@ -262,6 +262,24 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.dot({.42f, .44f}, {.055f, .065f}, dark).dot({.58f, .44f}, {.055f, .065f}, dark).stroke({.42f, .62f}, {.58f, .62f}, .035f, dark);
         p.ellipse({.5f, .84f}, {.40f, .10f}, {.46f, .32f, .20f});
     });
+    add("map", [](auto& p) { // gefaltete Karte mit Weg und Ziel
+        p.polygon({{.08f, .24f}, {.36f, .14f}, {.36f, .78f}, {.08f, .88f}}, cream).polygon({{.36f, .14f}, {.64f, .24f}, {.64f, .88f}, {.36f, .78f}}, straw * 1.02f).polygon({{.64f, .24f}, {.92f, .14f}, {.92f, .78f}, {.64f, .88f}}, cream);
+        for (const auto& [a, b] : {std::pair{P{.17f, .72f}, P{.27f, .62f}}, {P{.36f, .58f}, P{.46f, .60f}}, {P{.56f, .56f}, P{.64f, .48f}}}) p.stroke(a, b, .045f, red);
+        p.capsule({.74f, .30f}, {.74f, .46f}, .10f, .02f, red).dot({.74f, .29f}, {.04f, .04f}, cream);
+    });
+    add("castle", [](auto& p) {
+        merlons(p, .10f, .90f, .46f, .88f, stone * .92f);
+        merlons(p, .32f, .68f, .12f, .60f, stone);
+        p.polygon({{.40f, .88f}, {.40f, .70f}, {.5f, .61f}, {.60f, .70f}, {.60f, .88f}}, bark).polygon({{.46f, .28f}, {.54f, .28f}, {.54f, .42f}, {.46f, .42f}}, dark);
+    });
+    add("cave", [](auto& p) {
+        p.polygon({{.06f, .86f}, {.14f, .46f}, {.34f, .20f}, {.60f, .16f}, {.84f, .40f}, {.94f, .86f}}, stone * .85f, .015f);
+        p.polygon({{.28f, .86f}, {.30f, .58f}, {.5f, .40f}, {.70f, .58f}, {.72f, .86f}}, dark).dot({.43f, .62f}, {.045f, .03f}, fire).dot({.57f, .62f}, {.045f, .03f}, fire);
+    });
+    add("rift", [](auto& p) {
+        p.polygon({{.52f, .04f}, {.62f, .30f}, {.56f, .44f}, {.70f, .62f}, {.48f, .96f}, {.42f, .68f}, {.30f, .52f}, {.46f, .34f}}, {.50f, 1.f, .20f}, .01f);
+        p.stroke({.52f, .16f}, {.50f, .46f}, .06f, night).stroke({.50f, .46f}, {.55f, .62f}, .07f, night).stroke({.55f, .62f}, {.49f, .84f}, .05f, night);
+    });
     add("home", [](auto& p) {
         p.polygon({{.18f, .90f}, {.18f, .46f}, {.82f, .46f}, {.82f, .90f}}, stone).polygon({{.08f, .50f}, {.5f, .14f}, {.92f, .50f}}, red, .01f);
         p.polygon({{.41f, .90f}, {.41f, .66f}, {.5f, .59f}, {.59f, .66f}, {.59f, .90f}}, bark).stroke({.5f, .16f}, {.5f, .03f}, .025f, dark);
@@ -288,6 +306,26 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.ellipse({.77f, .34f}, {.09f, .20f}, bark).stroke({.36f, .43f}, {.40f, .63f}, .05f, red).stroke({.52f, .37f}, {.58f, .64f}, .05f, red);
         for (const float y : {.10f, .74f}) p.stroke({.84f, y < .5f ? .14f : .62f}, {.95f, y}, .035f, fire);
     });
+    add("bladestorm", [](auto& p) {
+        for (int i = 0; i < 3; ++i) { const float a = 2.0944f * float(i) - .6f; sword(p, .5f + .08f * std::cos(a), .5f + .08f * std::sin(a), .5f + .46f * std::cos(a), .5f + .46f * std::sin(a)); }
+        for (int i = 0; i < 3; ++i) { const float a = 2.0944f * float(i) + .35f; p.stroke({.5f + .40f * std::cos(a), .5f + .40f * std::sin(a)}, {.5f + .40f * std::cos(a + .5f), .5f + .40f * std::sin(a + .5f)}, .05f, ice); }
+    });
+    add("bolt", [](auto& p) { p.polygon({{.60f, .04f}, {.22f, .56f}, {.46f, .56f}, {.34f, .96f}, {.80f, .38f}, {.54f, .38f}}, {.55f, .92f, 1.f}, .012f); });
+    add("thunder", [](auto& p) {
+        cloud(p, .5f, .30f, .40f, {.42f, .46f, .62f});
+        for (const float x : {.30f, .56f, .80f}) p.polygon({{x + .05f, .44f}, {x - .10f, .70f}, {x, .70f}, {x - .06f, .94f}, {x + .13f, .62f}, {x + .02f, .62f}}, {1.f, .86f, .26f}, .006f);
+    });
+    add("circle", [](auto& p) {
+        p.ellipse({.5f, .5f}, {.44f, .44f}, {.16f, .42f, .44f}).dot({.5f, .5f}, {.34f, .34f}, {.10f, .28f, .32f});
+        const Vec3 rune{.55f, 1.f, .86f};
+        p.stroke({.42f, .24f}, {.42f, .76f}, .055f, rune).stroke({.42f, .26f}, {.64f, .40f}, .055f, rune).stroke({.64f, .40f}, {.42f, .52f}, .055f, rune).stroke({.42f, .52f}, {.64f, .76f}, .055f, rune);
+        for (int i = 0; i < 8; ++i) { const float a = .7854f * float(i) + .39f; p.dot({.5f + .39f * std::cos(a), .5f + .39f * std::sin(a)}, {.03f, .03f}, rune); }
+    });
+    add("dash", [](auto& p) {
+        for (const auto& [y, x] : {std::pair{.28f, .10f}, {.50f, .04f}, {.72f, .14f}}) p.stroke({x, y}, {.46f, y}, .05f, ice);
+        p.polygon({{.44f, .14f}, {.90f, .50f}, {.44f, .86f}, {.56f, .50f}}, green, .015f);
+    });
+    add("haul", [](auto& p) { star(p, .5f, .5f, .46f, fire, 10, .72f); coin(p, .5f, .5f, .27f); });
     add("learn-0", [](auto& p) { sword(p, .16f, .84f, .84f, .14f); sword(p, .84f, .84f, .16f, .14f); });
     add("learn-1", [](auto& p) { // Stiefel mit Flügel
         p.polygon({{.34f, .12f}, {.62f, .12f}, {.62f, .56f}, {.86f, .66f}, {.88f, .84f}, {.34f, .84f}}, plank, .02f).capsule({.34f, .86f}, {.88f, .86f}, .03f, .03f, bark).stroke({.34f, .24f}, {.62f, .24f}, .06f, straw);

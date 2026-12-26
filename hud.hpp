@@ -2,9 +2,11 @@
 // Umschalten: Reiter unten links, Tasten B und H, oder von selbst durch einen Klick auf Bauplatz, Kiste, Grab. Die Bilder malt hudart.hpp.
 #pragma once
 
+#include "aspects.hpp"
 #include "daycycle.hpp"
 #include "hudart.hpp"
 #include "held.hpp"
+#include "journeymap.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
 #include "skills.hpp"
@@ -174,13 +176,6 @@ inline fuhgl::math::Vec3 rarityColour(int rarity) {
     return {c[0], c[1], c[2]};
 }
 inline std::string gearPicture(const GearItem& piece) { return "gear-" + std::to_string(piece.slot); }
-inline std::string heroSkillEffect(int branch, int level) {
-    const auto at = std::size_t(level);
-    if (branch == FighterSkill) return "+" + percent(skillDamage[at]) + " Schaden, +" + std::to_string(int(skillHealth[at])) + " Leben";
-    if (branch == ScoutSkill) return "+" + percent(skillSpeed[at]) + " Tempo, +" + percent(skillRest[at]) + " Erholung";
-    return "+" + percent(skillLoot[at]) + " Beute aus Kisten und Gräbern";
-}
-
 inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const Clock clock = currentClock(registry);
     const bool day = clock.phase == Phase::Day, dungeon = currentLevel(registry).dungeon;
@@ -195,25 +190,7 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     if (!doing.empty() && doing[0] >= 'a' && doing[0] <= 'z') doing[0] = char(doing[0] - 'a' + 'A');
     hud.info = fuhgame::hud::HudInfo{alive ? "hero" : "fallen", "Wilma, Stufe " + std::to_string(growth.level()), doing, std::clamp(hero.health / stats.health, 0.f, 1.f),
                                      std::to_string(int(std::ceil(std::max(0.f, hero.health)))) + "/" + std::to_string(int(stats.health)), growth.progress()};
-    if (growth.view == Growth::SkillView) {
-        hud.info->picture = "star";
-        hud.info->title = points > 0 ? std::to_string(points) + (points > 1 ? " Punkte frei" : " Punkt frei") : "Können";
-        hud.info->text.clear();
-        for (int branch = 0; branch < heroBranches; ++branch) {
-            const int level = growth.learned[std::size_t(branch)];
-            HudButton card{"learn-" + std::to_string(branch), "learn-" + std::to_string(branch), heroBranchNames[std::size_t(branch)]};
-            card.badge = std::to_string(level) + "/" + std::to_string(heroSkillLevels);
-            card.enabled = points > 0 && level < heroSkillLevels;
-            hud.actions.push_back(std::move(card));
-        }
-        hud.info->bar = -1.f;
-        for (int branch = 0; branch < heroBranches; ++branch) {
-            const int level = growth.learned[std::size_t(branch)];
-            hud.details.push_back(std::string(heroBranchNames[std::size_t(branch)]) + ": " + (level < heroSkillLevels ? heroSkillEffect(branch, level + 1) : "fertig gelernt"));
-        }
-        hud.info->text = points > 0 ? "Wähle einen Zweig." : "Jede Stufe bringt einen Punkt.";
-        hud.actions.push_back({"hero-skills", "close", "Schließen", "K"});
-    } else if (growth.view == Growth::GearView) {
+    if (growth.view == Growth::GearView) {
         hud.info->picture = growth.worn[WeaponGear] ? "gear-0" : "hero";
         hud.info->title = "Ausrüstung";
         hud.info->text = growth.bag.empty() ? "Die Tasche ist leer. Gräber, Höhle und Gruft bergen mehr." : "Karte anklicken: anlegen und tauschen.";
@@ -234,26 +211,28 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         }
         hud.actions.push_back({"gear", "close", "Schließen", "I"});
     } else {
-        const auto ability = [&](const char* id, const char* name, const char* key, int from, float left, float wait) {
-            const bool known = growth.level() >= from;
-            HudButton card{id, id, known ? name : "Ab Stufe " + std::to_string(from), key};
-            card.enabled = known && alive;
-            if (known && left > 0.f) card.wait = left / wait, card.badge = std::to_string(int(std::ceil(left)));
-            hud.actions.push_back(std::move(card));
-        };
         if (!dungeon) {
             HudButton chests{"chests", "chest", "Plündern"};
             chests.badge = std::to_string(full);
             chests.enabled = alive && day && full > 0;
             hud.actions.push_back(std::move(chests));
-            hud.actions.push_back({"home", "home", "Zur Basis", "", {}, "", alive});
         }
-        hud.actions.push_back({"halt", "halt", "Halt!", "", {}, "", alive});
-        ability("whirl", "Rundumschlag", "F", whirlLevel, growth.whirlLeft, whirlWait);
-        ability("cry", growth.cryActive > 0.f ? "Kampfrausch!" : "Kriegsruf", "G", cryLevel, growth.cryLeft, cryWait);
-        if (growth.cryActive > 0.f) hud.actions.back().chosen = true;
+        for (int i = 0; i < heroAbilities; ++i) { // nur, was sie kann
+            const auto& kind = abilityKinds[std::size_t(i)];
+            const auto which = HeroAbility(i);
+            if (!growth.knows(which)) continue;
+            const float left = growth.left[std::size_t(i)], active = growth.active[std::size_t(i)];
+            HudButton card{kind.id, kind.id, kind.name, kind.key};
+            card.enabled = alive;
+            card.chosen = active > 0.f;
+            if (left > 0.f) card.wait = left / growth.wait(which), card.badge = std::to_string(int(std::ceil(active > 0.f ? active : left)));
+            hud.actions.push_back(std::move(card));
+        }
+        // Können geht vor: Wer viel gelernt hat, geht mit einem Klick auf den Boden zurück.
+        if (!dungeon && hud.actions.size() < fuhgame::hud::HudStyle::mostCards) hud.actions.push_back({"home", "home", "Zur Basis", "", {}, "", alive});
+        if (hud.actions.size() < fuhgame::hud::HudStyle::mostCards) hud.actions.push_back({"halt", "halt", "Halt!", "", {}, "", alive});
     }
-    hud.corner.push_back({"hero-skills", "star", points > 0 ? "Können +" + std::to_string(points) : "Können", "K"});
+    hud.corner.push_back({"hero-skills", "star", points > 0 ? "Aspekte +" + std::to_string(points) : "Aspekte", "K"});
     hud.corner.back().chosen = points > 0;
     hud.corner.push_back({"gear", "gear-2", "Ausrüstung", "I"});
     const auto lairs = hudState<Lairs>(registry);
@@ -268,6 +247,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     hud.style = comicStyle();
     hud.damageNumbers = true;
     const Clock clock = currentClock(registry);
+    const auto waves = hudState<Waves>(registry);
     const bool dungeon = currentLevel(registry).dungeon, building = clock.build && !dungeon;
     if (building) buildHud(registry, hud);
     else heroHud(registry, hud);
@@ -283,10 +263,9 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     if (building && clock.phase != Phase::Day && std::any_of(towers.built.begin(), towers.built.end(), [](const auto& slot) { return slot.second.type == magicTower; }))
         hud.counters.back() = {"", std::floor(double(towers.mana)), {{0, "mana"}}, ""}; // nachts wichtiger als die Zahl der Mauern
     if (building) hud.counters.push_back({"game.skillpoints", 0, {{0, "star"}}, ""});
-    hud.counters.push_back({"game.lives", 0, {{0, "heart"}}, ""});
+    if (!dungeon) hud.counters.push_back({"", double(waves.lives), {{0, "heart"}}, ""});
 
     // Uhr: am Tag die Zeit bis zur Dämmerung, nachts die besiegten Gegner.
-    const auto waves = hudState<Waves>(registry);
     const char* skies[weatherCount] = {"sun", "cloudy", "overcast", "rain", "storm"};
     const auto weather = currentWeather(clock);
     const int horde = waveSize(clock.day);
@@ -294,7 +273,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     face.picture = clock.phase == Phase::Night && weather == WeatherKind::Sunny ? "moon" : skies[int(weather)];
     face.title = (clock.phase == Phase::Night ? "Nacht " : "Tag ") + std::to_string(clock.day);
     if (clock.phase == Phase::Day) {
-        face.text = std::to_string(int(clock.hour) % 24) + " Uhr" + (dungeon ? ", Gruft" : "");
+        face.text = std::to_string(int(clock.hour) % 24) + " Uhr" + (dungeon && !onTheWay(registry) ? ", Gruft" : "");
         face.progress = float(std::clamp(1.0 - clock.time / daySeconds, 0.0, 1.0));
     } else if (clock.phase == Phase::Dusk) {
         face.text = "Sie kommen!";
@@ -304,13 +283,17 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         face.text = "noch " + std::to_string(left) + (left == 1 ? " Untoter" : " Untote");
         face.progress = horde > 0 ? 1.f - float(std::min(left, horde)) / float(horde) : 0.f;
     }
+    const bool resting = heldHere(registry);
+    if (const int way = wayOf(currentLevel(registry).id); way >= 0) face.picture = "cave", face.title = ways[std::size_t(way)].name, face.text = "die Zeit steht", face.progress = -1.f;
+    if (resting) face.title = places[std::size_t(placeOf(currentLevel(registry).id))].name, face.text = "ist gehalten", face.progress = 1.f;
     hud.clock = std::move(face);
     if (!dungeon) {
         if (building) hud.corner.push_back({"skills", "star", "Skills", "K"});
-        if (clock.phase == Phase::Day) hud.corner.push_back({"night", "moon", "Nacht starten", "N"});
+        if (clock.phase == Phase::Day) hud.corner.push_back({"map", "map", "Karte", "M"});
+        if (clock.phase == Phase::Day && !resting) hud.corner.push_back({"night", "moon", "Nacht starten", "N"});
         // Mauer, König und Turm: was nachts am dringendsten ist.
         const auto walls = hudState<Walls>(registry);
-        if (waves.king >= 0.f) hud.warning = "König: " + std::to_string(int(std::ceil(100.f * waves.king / kingType.health))) + " %";
+        if (waves.king >= 0.f) hud.warning = "König: " + std::to_string(int(std::ceil(100.f * waves.king / (waves.tough * kingType.health)))) + " %";
         else if (waves.sieges > 0 && clock.phase == Phase::Night && std::fmod(waves.time, 8.0) < 4.0) hud.warning = "Zombie-Katapult! Schick Wilma hinaus"; // im Wechsel mit dem Angriff
         else if (!walls.attacked.empty())
             hud.warning = walls.stage.at(walls.attacked) > 0 ? "Angriff auf " + std::string(isGate(walls.attacked) ? "Tor " : "Mauer ") + std::to_string(numberOf(walls.attacked)) + "!" : "Durchbruch!";
@@ -320,10 +303,13 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         const int step = hudState<Tutorial>(registry).step;
         const auto& text = tutorialText(step);
         hud.guide = fuhgame::hud::HudGuide{text.picture, text.title, text.text, step, int(Tutorial::Count) - 1};
-        hud.counters.assign(1, {"game.lives", 0, {{0, "heart"}}, ""});
+        hud.counters.assign(1, {"", double(waves.lives), {{0, "heart"}}, ""});
         hud.corner.insert(hud.corner.begin(), {"tutorial-skip", "follow", "Überspringen"});
         if (step != Tutorial::Night) hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "night"; }), hud.corner.end());
+        hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "map"; }), hud.corner.end());
     }
+    if (!dungeon) journeyHud(registry, hud);
+    if (!building && !hud.board) aspectHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairText(registry); near.find("noch ") != std::string::npos) hud.warning = near;
     for (const auto& note : {hudState<Loot>(registry).message, lairs.message})
