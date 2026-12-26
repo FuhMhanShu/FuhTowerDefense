@@ -14,7 +14,7 @@
 | Seuchenträger | 2,3 m/s | 6 | 0,6 je s | 4 | – | 1 Leben |
 | Ritter | 2,1 m/s | 18 | 3 je s | 8 | – | 2 Leben |
 | Tank | 1,8 m/s | 50 | 8 je s | 20 | 2 | 5 Leben |
-| Zombie-Katapult | 1,4 m/s | 45 | 3 je s | 40 | 1 | 3 Leben |
+| Zombie-Katapult | 1,4 m/s | 45 | 3 je s | 40 | – | 3 Leben |
 | König | 1,4 m/s | 240 | 20 je s | 150 | 2 | 15 Leben |
 <!-- /zahlen -->
 
