@@ -6,7 +6,7 @@ Am Tag zwei Klicks zum Bauen, nachts löst **ein** Klick aus. Am Tag löst erst 
 | Falle | Kosten | Schaden | Umkreis |
 | --- | --- | --- | --- |
 | Rollstein | 4 Holz, 8 Stein | 30 | 1,3 m |
-| Pulverfass | 3 Holz, 1 Eisen | 20 | 6 m |
+| Ölfass | 3 Holz, 1 Eisen | 20 | 6 m |
 | Balkenfalle | 8 Holz, 2 Eisen | 8 | 4,6 m |
 <!-- /zahlen -->
 
@@ -19,9 +19,9 @@ Mauern, Gräben und Türmen zerbricht er, ohne sie zu beschädigen. Er wirkt ein
 
 ![Der Rollstein ist unterwegs zu den Fässern](../images/rollstein.jpg)
 
-## Pulverfass
+## Ölfass
 
-![Pulverfass](../images/handbuch/pulverfass.jpg)
+![Ölfass](../images/handbuch/oelfass.jpg)
 
 Explodiert kurz nach dem Klick und **schleudert den Pulk weg**. Gut gezündet räumt ein Fass zwölf Zombies auf einmal ab. Es geht auch hoch, wenn ein Rollstein oder Balken es trifft oder ein anderes Fass in der Nähe
 explodiert. So entstehen **Kettenreaktionen**: In jeder Karte liegen zwei Fässer an der Bahn des ersten Steins.
@@ -29,6 +29,28 @@ explodiert. So entstehen **Kettenreaktionen**: In jeder Karte liegen zwei Fässe
 ![Der Stein hat ein Fass gezündet](../images/explosion.jpg)
 
 ![Ein Fass mitten im Pulk: Die Zombies fliegen](../images/druckwelle.jpg)
+
+Danach brennt eine Pfütze weiter, und wer die Explosion überlebt, steht in Flammen: siehe [Öl und Feuer](#öl-und-feuer).
+
+## Öl und Feuer
+
+![Zwei Ölgräben brennen vor dem Tor](../images/feuer.jpg)
+
+Bau einen [Spießgraben](mauern.md#gräben) eine Stufe weiter aus, dann ist er ein **Ölgraben**. Nachts zündet ihn ein Klick an. Brennende Untote laufen
+weiter und stecken ihre Nachbarn an, deshalb lohnt sich Feuer am meisten im dichten Pulk vor dem Tor.
+
+<!-- zahlen:feuer -->
+| Was brennt | Dauer | Reichweite |
+| --- | --- | --- |
+| Ölgraben | 14 s, einmal je Nacht | 2 m um den Graben |
+| Pfütze eines Ölfasses | 6 s | 3,5 m |
+| Ein Untoter | 4 s nach der letzten Berührung, 2,5 Schaden je s | springt bis 1,7 m weit über, 3-mal nacheinander |
+<!-- /zahlen -->
+
+- **Zünden:** ein Klick, ein Ölfass in der Nähe, Wilmas Blitze oder ein brennender Untoter, der dem Graben zu nahe kommt.
+- **Regen** löscht: Bei Regen und Gewitter brennt alles deutlich kürzer.
+- **Morgens** ist jeder Ölgraben kostenlos wieder voll. Ölfässer musst du neu aufstellen.
+- **Ungefährlich** ist Feuer für Wilma, Mauern und Türme.
 
 ## Balkenfalle
 

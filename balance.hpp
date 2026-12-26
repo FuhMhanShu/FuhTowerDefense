@@ -93,7 +93,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "fire", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -236,7 +236,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         in.number(json, path, "stone", cost.stone, 0, 999);
         in.number(json, path, "iron", cost.iron, 0, 999);
     };
-    const auto& walls = in.object(root, "", "walls", {"acceptedDetour", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch"});
+    const auto& walls = in.object(root, "", "walls", {"acceptedDetour", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch"});
     in.number(walls, "walls", "acceptedDetour", acceptedDetour, 1, 1000);
     const auto stage = [&](WallStage& target, bool breakable) {
         const std::string path = std::string("walls.") + target.model;
@@ -248,7 +248,18 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     };
     for (std::size_t i = 1; i < wallStages.size(); ++i) stage(wallStages[i], true);
     for (std::size_t i = 1; i < gateStages.size(); ++i) stage(gateStages[i], true);
-    stage(ditchStages[1], false);
+    for (std::size_t i = 1; i < ditchStages.size(); ++i) stage(ditchStages[i], false);
+
+    const auto& fire = in.object(root, "", "fire", {"damage", "seconds", "spread", "chain", "ditchSeconds", "ditchReach", "puddleSeconds", "puddleRadius", "inRain"});
+    in.number(fire, "fire", "damage", burnDamage, 0, 1000);
+    in.number(fire, "fire", "seconds", burnSeconds, .1, 60);
+    in.number(fire, "fire", "spread", burnSpread, 0, 10);
+    in.number(fire, "fire", "chain", burnChain, 0, 20);
+    in.number(fire, "fire", "ditchSeconds", ditchSeconds, 1, 120);
+    in.number(fire, "fire", "ditchReach", ditchReach, 0, 6);
+    in.number(fire, "fire", "puddleSeconds", puddleSeconds, .5, 60);
+    in.number(fire, "fire", "puddleRadius", barrelPuddle, .5, 15);
+    in.number(fire, "fire", "inRain", fireInRain, .1, 1);
 
     const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "beamBrake", "boulder", "barrel", "beam"});
     in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);

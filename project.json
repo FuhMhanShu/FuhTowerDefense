@@ -173,6 +173,14 @@
       "path": "prefabs/enemies/maestro.json"
     },
     {
+      "id": "markneukirchen-heightmap",
+      "path": "assets/geo/markneukirchen.png"
+    },
+    {
+      "id": "markneukirchen-features",
+      "path": "assets/geo/markneukirchen_features.json"
+    },
+    {
       "id": "barrel-blast",
       "path": "effects/barrel-blast.vfx.json"
     },
@@ -197,6 +205,14 @@
       "path": "effects/frost-hit.vfx.json"
     },
     {
+      "id": "flames",
+      "path": "effects/flames.vfx.json"
+    },
+    {
+      "id": "oil-fire",
+      "path": "effects/oil-fire.vfx.json"
+    },
+    {
       "id": "sound-hit",
       "path": "effects/sound-hit.vfx.json"
     },
@@ -211,14 +227,6 @@
     {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
-    },
-    {
-      "id": "markneukirchen-heightmap",
-      "path": "assets/geo/markneukirchen.png"
-    },
-    {
-      "id": "markneukirchen-features",
-      "path": "assets/geo/markneukirchen_features.json"
     }
   ],
   "meshes": [

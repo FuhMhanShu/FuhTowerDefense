@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GEGNER = {"zombie": "Zombie", "crawler": "Kriecher", "runner": "Runner", "thrower": "Werfer", "plague": "Seuchenträger", "knight": "Ritter",
           "tank": "Tank", "siege": "Zombie-Katapult", "king": "König"}
 TUERME = {"archer": "Armbrust", "catapult": "Katapult", "frost": "Frost", "magic": "Magie"}
-MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "gate": "Holztor", "iron-gate": "Eisentor", "ditch": "Spießgraben"}
-FALLEN = {"boulder": "Rollstein", "barrel": "Pulverfass", "beam": "Balkenfalle"}
+MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "gate": "Holztor", "iron-gate": "Eisentor", "ditch": "Spießgraben", "oil-ditch": "Ölgraben"}
+FALLEN = {"boulder": "Rollstein", "barrel": "Ölfass", "beam": "Balkenfalle"}
 
 
 KAPELLE = {"fiddler": "Geiger", "drummer": "Trommler", "tubist": "Tubist", "maestro": "Kapellmeister"}
@@ -98,6 +98,11 @@ def tabellen():
         [n, material(w), zahl(w["health"]) if "health" in w else "unzerstörbar"] for i, n in MAUERN.items() for w in [b["walls"][i]]])
     out["fallen"] = tabelle(["Falle", "Kosten", "Schaden", "Umkreis"], [
         [n, material(t), zahl(t["damage"]), f"{zahl(t['radius'])} m"] for i, n in FALLEN.items() for t in [b["traps"][i]]])
+    f = b["fire"]
+    out["feuer"] = tabelle(["Was brennt", "Dauer", "Reichweite"], [
+        ["Ölgraben", f"{zahl(f['ditchSeconds'])} s, einmal je Nacht", f"{zahl(f['ditchReach'])} m um den Graben"],
+        ["Pfütze eines Ölfasses", f"{zahl(f['puddleSeconds'])} s", f"{zahl(f['puddleRadius'])} m"],
+        ["Ein Untoter", f"{zahl(f['seconds'])} s nach der letzten Berührung, {zahl(f['damage'])} Schaden je s", f"springt bis {zahl(f['spread'])} m weit über, {f['chain']}-mal nacheinander"]])
     h = b["hero"]
     out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
         [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])

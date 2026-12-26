@@ -33,12 +33,12 @@ def pictures():
         add(f"handbuch/turm-{name}", *[thing(-60 + 8 * n, 110, 10.5, 25, build, away=110) for n in range(3)], crop=.62, size=(1000, 540))
     # ---- Handbuch: Mauern ----
     rows = {"zaun": ("wall-1", 2, 60, 150), "palisade": ("wall-1", 3, 60, 150), "steinmauer": ("wall-1", 4, 60, 150),
-            "holztor": ("wall-3", 2, 74, 150), "eisentor": ("wall-3", 3, 74, 150), "graben": ("ditch-1", 2, 60, 153.5)}
+            "holztor": ("wall-3", 2, 74, 150), "eisentor": ("wall-3", 3, 74, 150), "graben": ("ditch-1", 2, 60, 153.5), "oelgraben": ("ditch-1", 3, 60, 153.5)}
     for name, (wall, clicks, x, z) in rows.items():
         add(f"handbuch/{name}", thing(x, z, 5.4, 25, twice(wall, times=clicks) + ",beam-2,", tilt=22, middle=.3), crop=1.5, size=(480, 320))
     add("handbuch/tor-offen", thing(74, 150, 5.4, 25, twice("wall-3") + ",key:t,beam-2,", tilt=22, middle=.3), crop=1.5, size=(480, 320))
     # ---- Handbuch: Fallen ----
-    for name, place, x, high in (("rollstein", "boulder-1", -120, 4), ("pulverfass", "barrel-1", -80, 2.6), ("balkenfalle", "beam-1", -30, 5.5)):
+    for name, place, x, high in (("rollstein", "boulder-1", -120, 4), ("oelfass", "barrel-1", -80, 2.6), ("balkenfalle", "beam-1", -30, 5.5)):
         add(f"handbuch/{name}", thing(x, 150, high, 70 if name == "balkenfalle" else 25, twice(place) + ",wall-10,", tilt=24, middle=.25), crop=1.5, size=(480, 320))
     # ---- Handbuch: Orte und Gebäude ----
     add("handbuch/basis", thing(200, 250, 13, 25, tilt=20, away=110, middle=.33), crop=1.5, size=(480, 320))
@@ -128,6 +128,8 @@ def pictures():
     add("horde", scene("adorf", ",".join(twice(f"wall-{i}", times=3) for i in range(1, 6)), "key:n", "wait:5400", "look:-34/0:34", "view:34/50/45", full=True), size=(1280, 720))
     add("zombie-katapult", scene("elsterberg", twice("wall-1", "wall-2", "wall-4", "wall-5", times=3), twice("wall-3"), twice("tower-slot-1", times=4), "key:n", "wait:3174",
                                  "look:14.5/67.5:25", "view:17/64/48", siege=True, extra=("--ticks", "1")), size=(1280, 720))
+    oil = ",".join(twice(f"ditch-{i}", times=3) for i in (1, 2, 4, 5)) + "," + ",".join(twice(f"wall-{i}") for i in range(1, 6)) + ",wall-3"
+    add("feuer", scene("adorf", oil, "key:n", "wait:3300", "ditch-2,ditch-4", "wait:75", "key:h", "look:-32/4:60", "view:30/262/15", full=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:26", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
     add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40"))
     add("graeber", scene("adorf", "wait:300", "key:h", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),

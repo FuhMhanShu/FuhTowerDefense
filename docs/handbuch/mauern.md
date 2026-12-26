@@ -14,6 +14,7 @@ ist Platz für einen Graben. Gebaut und repariert wird nur am Tag.
 | Holztor | 6 Holz, 1 Eisen | 160 |
 | Eisentor | 6 Stein, 3 Eisen | 700 |
 | Spießgraben | 8 Holz | unzerstörbar |
+| Ölgraben | 6 Holz, 2 Eisen | unzerstörbar |
 <!-- /zahlen -->
 
 Jede Stufe kostet ihren vollen Preis. Eine Palisade braucht also erst den Zaun, eine Steinmauer erst die Palisade.
@@ -46,5 +47,9 @@ stehen, und machst dann zu.
 
 Niemand kommt über einen Spießgraben, und niemand kann ihn zerstören. Weil vor dem Tor kein Graben möglich ist, lenken vier Gräben
 die ganze Horde zum Tor.
+
+![Ölgraben](../images/handbuch/oelgraben.jpg)
+
+Der **Ölgraben** ist die zweite Stufe. Er sperrt genauso und lässt sich einmal je Nacht [anzünden](fallen.md#öl-und-feuer).
 
 ![Oben Tor zu, unten Tor offen: Die Pfeile gehen hindurch](../images/tor-graben.jpg)

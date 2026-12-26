@@ -234,6 +234,12 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         for (const float x : {.24f, .42f, .60f, .78f}) p.polygon({{x - .06f, .80f}, {x + .05f, .24f + .1f * std::fabs(x - .5f)}, {x + .06f, .80f}}, plank);
     });
 
+    add("oil-ditch", [](auto& p) {
+        p.ellipse({.5f, .74f}, {.44f, .20f}, {.40f, .27f, .17f}).ellipse({.5f, .74f}, {.34f, .12f}, {.12f, .08f, .10f});
+        p.polygon({{.30f, .74f}, {.24f, .50f}, {.34f, .34f}, {.38f, .46f}, {.50f, .10f}, {.60f, .42f}, {.68f, .30f}, {.76f, .54f}, {.70f, .74f}}, fire, .01f);
+        p.polygon({{.40f, .74f}, {.38f, .60f}, {.50f, .36f}, {.60f, .58f}, {.58f, .74f}}, gold, .0f);
+    });
+
     // Fallen
     add("boulder", [](auto& p) {
         p.polygon({{.06f, .92f}, {.94f, .92f}, {.94f, .60f}}, plank, .01f);

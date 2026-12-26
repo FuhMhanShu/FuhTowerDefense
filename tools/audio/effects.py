@@ -652,3 +652,25 @@ def _(i):
 @effect('schall-treffer', 2, .9)
 def _(i):
     return mix(1.1, (boom(70, .7, 720 + i, 500, .16), 0, .8), (metal(330 + 40 * i, .8, 724 + i, .2), 0, .35), (rubble(.4, 10, 726 + i, .6), .04, .25))
+
+
+# ---- Öl und Feuer (fire.hpp) ----
+def crackle(length, seed, count):
+    r = rng(seed)
+    out = np.zeros(int(length * RATE))
+    for k in range(count):
+        t = seconds(r.uniform(.008, .035))
+        place(out, band(r.normal(0, 1, len(t)), 900, 6500) * np.exp(-t / r.uniform(.002, .008)), r.uniform(0, length - .05), r.uniform(.15, 1.) ** 2)
+    return out
+
+
+@effect('feuer-zuendet', 2, .95)
+def _(i):
+    flare = band(noise(2.2, 740 + i), 60, 1500) * curve(2.2, (0, 0), (.10, .35), (.22, 1), (.7, .55), (2.2, 0))
+    return mix(2.4, (whoosh(.5, 300, 2600, 742 + i, .7), 0, .5), (flare, .12, 1.), (boom(52, .8, 744 + i, 600, .22), .16, .7), (crackle(2., 746 + i, 60), .25, .5))
+
+
+@effect('feuer-brennt', 4, .8)
+def _(i):
+    roar = band(noise(1.9, 750 + i), 70, 700) * curve(1.9, (0, 0), (.35, 1), (1.3, .9), (1.9, 0)) * (1 + .25 * np.sin(2 * np.pi * (2.3 + .4 * i) * seconds(1.9)))
+    return mix(1.9, (roar, 0, .7), (crackle(1.85, 760 + i, 46), 0, .9))

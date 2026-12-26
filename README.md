@@ -55,7 +55,7 @@ Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |
-| Rollstein, Pulverfass, Balkenfalle | |
+| Rollstein, Ölfass, Balkenfalle | |
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
 | Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffen |

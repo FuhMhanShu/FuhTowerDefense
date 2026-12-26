@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "name": "Brennendes Öl",
+  "duration": 40,
+  "layers": [
+    {
+      "id": "1-qualm",
+      "kind": "particles",
+      "start": 0,
+      "end": 40,
+      "size": 3.6,
+      "color": [
+        0.34,
+        0.3,
+        0.29,
+        0.75
+      ],
+      "emitter": {
+        "spawnBox": [
+          1.4,
+          0.3,
+          1.0
+        ],
+        "direction": [
+          0,
+          0.9,
+          0
+        ],
+        "rate": 5,
+        "speed": 2.6,
+        "spread": 0.3,
+        "lifetime": 1.5,
+        "grow": 1.0,
+        "gravity": 2.0,
+        "wind": [
+          0.4,
+          0,
+          0.15
+        ],
+        "drag": 0.8,
+        "blend": "alpha",
+        "volume": 4,
+        "heat": 1.0
+      }
+    },
+    {
+      "id": "2-flammen",
+      "kind": "particles",
+      "start": 0,
+      "end": 40,
+      "size": 0.7,
+      "color": [
+        1,
+        0.27,
+        0.035,
+        0.5
+      ],
+      "emitter": {
+        "spawnBox": [
+          1.6,
+          0.1,
+          1.5
+        ],
+        "direction": [
+          0,
+          0.9,
+          0
+        ],
+        "rate": 26,
+        "speed": 4.4,
+        "spread": 0.35,
+        "lifetime": 0.75,
+        "grow": 0,
+        "gravity": 4.0,
+        "wind": [
+          0.4,
+          0,
+          0.15
+        ],
+        "drag": 0.8,
+        "blend": "additive",
+        "streak": 0.22
+      }
+    }
+  ]
+}

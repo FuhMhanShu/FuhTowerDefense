@@ -92,7 +92,8 @@ inline fuhgame::project::NativeSystem trapSystem() {
                 // Fässer, die ein Stein oder eine andere Explosion erreicht hat.
                 std::vector<entity::Entity> spent;
                 registry.each<runtime::Sensor>([&](entity::Entity entity, runtime::Sensor& sensor) {
-                    if (!traps.armed.count(sensor.at)) { spent.push_back(entity); return; }
+                    if (!sensor.fire && !traps.armed.count(sensor.at)) { spent.push_back(entity); return; } // die anderen gehören fire.hpp
+                    if (!traps.armed.count(sensor.at)) return;
                     if (sensor.hit) traps.fuses.emplace(sensor.at, fuseSeconds);
                 });
                 for (const auto& id : release) {
@@ -138,7 +139,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     fuse->second -= float(step.seconds);
                     if (fuse->second > 0.f) { ++fuse; continue; }
                     const auto& kind = *trapKind(fuse->first);
-                    registry.emplace<runtime::Blast>(registry.create(), runtime::Blast{fuse->first, kind.radius, kind.damage, "barrel-blast", {}, kind.push});
+                    registry.emplace<runtime::Blast>(registry.create(), runtime::Blast{fuse->first, kind.radius, kind.damage, "barrel-blast", {}, kind.push, {burnSeconds, burnDamage, burnSpread, burnChain, "flames"}});
                     traps.armed.erase(fuse->first);
                     ++traps.fired;
                     fuse = traps.fuses.erase(fuse);
@@ -162,7 +163,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                 }
                 for (const auto entity : spent) registry.destroy(entity);
                 std::set<std::string> watched;
-                registry.each<runtime::Sensor>([&](entity::Entity, runtime::Sensor& sensor) { watched.insert(sensor.at); });
+                registry.each<runtime::Sensor>([&](entity::Entity, runtime::Sensor& sensor) { if (!sensor.fire) watched.insert(sensor.at); });
                 for (const auto& id : traps.armed)
                     if (std::string(trapKind(id)->id) == "barrel" && !watched.count(id))
                         registry.emplace<runtime::Sensor>(registry.create(), runtime::Sensor{id, .6f});

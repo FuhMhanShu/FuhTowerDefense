@@ -1,4 +1,4 @@
-// M4: Rollstein auf seiner Rampe, Pulverfass, Explosion und Balkenfalle aus fuhgl::render::sculpt.
+// M4: Rollstein auf seiner Rampe, Ölfass, Explosion und Balkenfalle aus fuhgl::render::sculpt.
 #pragma once
 
 #include "kit.hpp"
@@ -149,6 +149,48 @@ inline Frames blast(float size, int count = 10) {
             m.add(sc::capsule(c, c + Vec3{.3f * std::sin(a + 7.f * ph), .25f * std::cos(9.f * ph + float(i)), .2f}, .07f, .05f), i % 3 ? stave : hoop);
         }
         frames.push_back(lighten(m.build(.11f), .0012f).mesh); // stärker vereinfacht zerreißen die Wolken
+    }
+    return frames;
+}
+
+/// Eine Flammenzunge als Tropfen: unten rund, oben spitz und im Wind gebogen. `phase` 0..1 läuft im Kreis.
+inline void tongue(Kit& m, const fuhgl::math::Vec3& foot, float wide, float high, float phase, float seed) {
+    using fuhgl::math::Vec3;
+    const float w = 6.2831853f * phase, lick = 1.f + .28f * std::sin(w + 2.1f * seed) + .14f * std::sin(2.f * w + 3.7f * seed);
+    const Vec3 tip{foot.x + .16f * high * std::sin(w + 1.3f * seed), foot.y + high * lick, foot.z + .12f * high * std::cos(w + 2.9f * seed)};
+    // Von unten nach oben: hellgelb, orange, rot. Außen deckt innen zu, deshalb wechselt die Farbe mit der Höhe.
+    const Vec3 a = foot + (tip - foot) * .24f + Vec3{-.05f * high * std::sin(w + seed), 0, .04f * high * std::cos(w + seed)}, b = foot + (tip - foot) * .55f + Vec3{-.06f * high * std::sin(w + .6f + seed), 0, .05f * high * std::cos(w + .6f + seed)};
+    m.add(kit::capsule(foot, a, wide * .62f, wide), {.95f, .62f, .12f});
+    m.add(kit::capsule(a, b, wide * .98f, wide * .66f), {.95f, .30f, .03f});
+    m.add(kit::capsule(b, tip, wide * .66f, .012f), {.80f, .12f, .02f});
+}
+/// Flammen am Körper eines Brennenden, einmal abgespielt: wachsen und vergehen.
+inline std::vector<fuhgl::render::MeshData> bodyFlames(int count = 9) {
+    std::vector<fuhgl::render::MeshData> frames;
+    for (int k = 0; k < count; ++k) {
+        const float t = (float(k) + .5f) / float(count), grow = std::sin(3.1415927f * t);
+        Kit m;
+        for (int i = 0; i < 5; ++i) {
+            const float a = 2.4f * float(i), r = .10f + .07f * float(i % 3);
+            tongue(m, {r * std::cos(a), .25f + .28f * float(i) + .5f * t, r * std::sin(a)}, (.13f + .02f * float(i % 2)) * grow + .02f, (.75f - .07f * float(i)) * grow + .05f, t, float(i));
+        }
+        frames.push_back(m.build().mesh);
+    }
+    return frames;
+}
+/// Brennende Fläche als Schleife: ein Streifen (`halfX`, `halfZ`) oder eine runde Pfütze (`halfZ` 0).
+inline std::vector<fuhgl::render::MeshData> burningGround(float halfX, float halfZ, int tongues, float high, int count = 10) {
+    std::vector<fuhgl::render::MeshData> frames;
+    for (int k = 0; k < count; ++k) {
+        Kit m;
+        if (halfZ <= 0.f) m.add(kit::ball({0, .02f, 0}, {halfX, .06f, halfX}), {.05f, .035f, .045f});
+        for (int i = 0; i < tongues; ++i) {
+            const float s = float(i), a = 2.4f * s, r = halfX * .88f * std::sqrt((s + .4f) / float(tongues));
+            const fuhgl::math::Vec3 foot = halfZ > 0.f ? fuhgl::math::Vec3{halfX * (2.f * (s + .5f) / float(tongues) - 1.f), .32f, halfZ * std::sin(2.6f * s)} : fuhgl::math::Vec3{r * std::cos(a), .05f, r * std::sin(a)};
+            const float size = .72f + .28f * std::sin(4.1f * s);
+            tongue(m, foot, .30f * size, high * size, float(k) / float(count), s);
+        }
+        frames.push_back(m.build().mesh);
     }
     return frames;
 }

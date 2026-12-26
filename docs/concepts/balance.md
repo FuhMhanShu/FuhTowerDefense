@@ -19,6 +19,8 @@ Ein neuer Build ist nicht nötig.
 | `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der vier Aspekte je Rang (`blade`, `storm`, `guard`, `scout`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |
 | `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
 | `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter |
+| `fire` | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer): Schaden, Dauer, Überspringen, Anteil bei Regen |
+| `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights` |
 | `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace` und `toughPerLevel` (so viel zäher werden Untote je gehaltenem Ort und je Stufe), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
 | `lairs`, `crypt`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 

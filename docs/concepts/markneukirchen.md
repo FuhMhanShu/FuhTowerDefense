@@ -14,7 +14,7 @@ Trommeln und Tuben hier erst Jahrhunderte später gebaut werden. Sie kämpfen ka
 
 | Ort | Aufgabe |
 | --- | --- |
-| Straße im Osten | hier kommt die Horde aus dem Riss, zwei Pulverfässer |
+| Straße im Osten | hier kommt die Horde aus dem Riss, zwei Ölfässer |
 | Riesengeige | sperrt mit den Abschnitten 1 bis 5 den Markt, dazu Rollstein 1, Balkenfalle 1 und zwei Fässer |
 | Pavillon | sperrt mit den Abschnitten 6 bis 10 den Markt, davor Balkenfalle 2, dahinter Rollstein 2 |
 | Kleine Burg vor der Kirche | Basis |

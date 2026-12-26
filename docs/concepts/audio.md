@@ -6,7 +6,7 @@ Alles, was im Spiel passiert, ist zu hören. Das Spiel liefert Dateien und Zuord
 | Wo | Was |
 | --- | --- |
 | `audio.json` | welcher Klang bei welchem Ereignis, Lautstärke, Reichweite, Mischung |
-| `assets/audio/` | 192 kurze Klänge und neun Musikstücke, OGG, zusammen rund 8 MB |
+| `assets/audio/` | 198 kurze Klänge und neun Musikstücke, OGG, zusammen rund 8 MB |
 | `audio.hpp` | meldet, was nur das Spiel weiß: Kiste, Tor, Stufe, Fund, Horn, König, Musikwechsel |
 | `tools/make_audio.py`, `tools/audio/` | erzeugt alle Dateien |
 
@@ -29,6 +29,8 @@ Alle Stücke sind eigene Kompositionen über dasselbe Motiv (d f g a), damit sie
 
 Schüsse, Einschläge, Schläge, Schritte, Verletzte und Besiegte erkennt die Engine an den Modellnamen, etwa `shot.frost-shot` oder `struck.palisade`.
 Für einen neuen Gegner reicht oft nichts: `death.hexe` fällt auf `death` zurück. Einen eigenen Klang bekommt er mit einem Eintrag in `audio.json`.
+
+Feuer: `fire.light` beim Zünden, `fire.burn` knistert, solange es brennt.
 
 Jeder häufige Klang hat zwei bis sechs Varianten und schwankt etwas in Höhe und Lautstärke.
 

@@ -263,7 +263,7 @@ jobs:
           grep -Eq "Native HUD: Besiegt: [4-8]" beams.log
           grep -q "Native HUD: Balkenfalle 1: leer, Fallen scharf: 0" beams.log
           run --pick key:n,barrel-1 | tee notrap.log
-          grep -q "Native HUD: Pulverfass 1: Bauen geht nur am Tag" notrap.log
+          grep -q "Native HUD: Ölfass 1: Bauen geht nur am Tag" notrap.log
           # Spielwerte ohne neuen Build ändern: eine Kiste gibt 77 statt 30 Gold. Ein Tippfehler stoppt den Start und nennt die Stelle.
           sed -i 's/"chest": {"gold": 30/"chest": {"gold": 77/' rich/balance.json
           timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick chest-1,until:wartet_auf_Befehle:3600 2>&1 | tee values.log
@@ -277,6 +277,22 @@ jobs:
           run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:12000 | tee thrown.log
           grep -q "ist gefallen" thrown.log
           grep -q "Native HUD: Türme: 0" thrown.log
+          # Öl und Feuer: Ein Klick zündet den Ölgraben, er brennt aus, am nächsten Tag ist er wieder voll.
+          O=ditch-2,ditch-2,ditch-2,ditch-4,ditch-4,ditch-4
+          timeout 400 build/fuh_tower_defense rich --quality standard --level adorf --pick $O,key:n,wait:900,ditch-2,until:Feuer:_1_brennen:60,until:Feuer:_0_brennen:1200,ditch-2,wait:5,until:Tag_2:9000,key:n,wait:900,ditch-2,ditch-4,until:3_gez:60 2>&1 | tee fire.log
+          if grep -Eq "Never shown|Unknown model|^No sound" fire.log; then exit 1; fi
+          grep -Eq "^Cues:.* fire.burn=[1-9].* fire.light=3" fire.log
+          # Markneukirchen: Neben Riesengeige und Pavillon sind die Reihen dicht, die Kapelle spielt, der Tubist schießt.
+          for row in 0 5; do
+            Y=$(for i in 1 2 3 4 5; do printf "wall-$((i + row)),wall-$((i + row)),wall-$((i + row)),"; done)
+            timeout 400 build/fuh_tower_defense rich --quality standard --level markneukirchen --pick ${Y}key:n,wait:4500 2>&1 | tee market.log
+            grep -Eq "durchgebrochen: 0" market.log
+            grep -Eq "^Cues:.* strike=[1-9]" market.log
+          done
+          timeout 400 build/fuh_tower_defense rich --quality standard --level markneukirchen --pick chest-1,chest-2,chest-3,until:Kisten_voll:_0:5000,tower-slot-1,tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,tower-slot-3,tower-slot-3,key:n,until:Tag_2:9000,key:n,until:Tag_3:9000 2>&1 | tee band.log
+          if grep -Eq "Never shown|found no way|Unknown model|^No sound" band.log; then exit 1; fi
+          grep -Eq "^Cues:.* hit.sound-hit=[1-9].* shot.sound-shot=[1-9].* voice.drummer=[1-9].* voice.fiddler=[1-9]" band.log
+          grep -q "^Track: tag" band.log
           # Drei Taktiken gewinnen: ausgebaute Armbrüste, Katapult mit Frost, dasselbe hinter Zäunen mit den meisten Leben.
           C=chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600
           T1=tower-slot-1,tower-slot-1
