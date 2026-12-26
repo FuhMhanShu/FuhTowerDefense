@@ -27,7 +27,7 @@ Das Spiel selbst prüft die CI nur unter Linux x64. Die Engine baut und testet s
 | --- | --- | --- | --- | --- |
 | Raspberry Pi 5 | L | GL/GLES 3.1 | Ziel, ungetestet | siehe unten |
 | Linux x64 | M/H | GL 3.3+ | CI-Smoke | CI |
-| macOS | M | GL 3.3+ | von Hand gestartet (MacBook Pro 2018, 25.12.2026): läuft, nachts ruckelte es. Danach verbessert, neue Messung fehlt | siehe unten |
+| macOS | M | GL 3.3+ | von Hand gestartet (MacBook Pro 2018, 25.12.2026): läuft, ruckelt aber. Danach in Adorf gut zwei Drittel weniger Zeichenaufrufe und eine Grenze für Retina-Bildpunkte, neue Messung fehlt | siehe unten |
 | Windows, Linux ARM64 | L–H | GL 3.1+ | Spiel ungetestet | – |
 | Browser (WebGL 2) | L/M | WASM | geplant (Engine W2) | – |
 
