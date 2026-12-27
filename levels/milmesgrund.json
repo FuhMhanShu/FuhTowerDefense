@@ -3021,177 +3021,9 @@
         },
         {
           "model": "hecke",
-          "x": 19.5,
-          "z": 41.5,
-          "turn": 276.0,
-          "size": 1.29
-        },
-        {
-          "model": "hecke",
-          "x": 41.5,
-          "z": 7.5,
-          "turn": 233.6,
-          "size": 1.35
-        },
-        {
-          "model": "hecke",
-          "x": 97.5,
-          "z": -85.5,
-          "turn": 233.3,
-          "size": 1.11
-        },
-        {
-          "model": "hecke",
-          "x": -96.5,
-          "z": 152.5,
-          "turn": 217.0,
-          "size": 1.25
-        },
-        {
-          "model": "hecke",
-          "x": -99.5,
-          "z": 155.5,
-          "turn": 229.2,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
-          "x": -102.5,
-          "z": 158.5,
-          "turn": 229.8,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
-          "x": 95.5,
-          "z": -82.5,
-          "turn": 241.1,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
-          "x": 105.5,
-          "z": -99.5,
-          "turn": 250.7,
-          "size": 0.73
-        },
-        {
-          "model": "hecke",
-          "x": 70.5,
-          "z": -23.5,
-          "turn": 286.5,
-          "size": 0.7
-        },
-        {
-          "model": "hecke",
-          "x": 84.5,
-          "z": -46.5,
-          "turn": 220.0,
-          "size": 1.05
-        },
-        {
-          "model": "hecke",
-          "x": 81.5,
-          "z": -41.5,
-          "turn": 293.2,
-          "size": 0.73
-        },
-        {
-          "model": "hecke",
-          "x": 38.5,
-          "z": 10.5,
-          "turn": 216.4,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
-          "x": 108.5,
-          "z": -105.5,
-          "turn": 236.6,
-          "size": 1.04
-        },
-        {
-          "model": "hecke",
-          "x": -41.5,
-          "z": 96.5,
-          "turn": 271.9,
-          "size": 0.97
-        },
-        {
-          "model": "hecke",
-          "x": -23.5,
-          "z": 79.5,
-          "turn": 212.8,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
-          "x": 83.5,
-          "z": -43.5,
-          "turn": 241.1,
-          "size": 0.7
-        },
-        {
-          "model": "hecke",
-          "x": -75.5,
-          "z": 117.5,
-          "turn": 299.2,
-          "size": 0.95
-        },
-        {
-          "model": "hecke",
-          "x": 106.5,
-          "z": -103.5,
-          "turn": 230.3,
-          "size": 0.75
-        },
-        {
-          "model": "hecke",
-          "x": 77.5,
-          "z": -55.5,
-          "turn": 308.9,
-          "size": 0.7
-        },
-        {
-          "model": "hecke",
-          "x": 78.5,
-          "z": -57.5,
-          "turn": 285.9,
-          "size": 1.37
-        },
-        {
-          "model": "hecke",
-          "x": 94.5,
-          "z": -84.5,
-          "turn": 208.6,
-          "size": 1.11
-        },
-        {
-          "model": "hecke",
-          "x": 19.5,
-          "z": 44.5,
-          "turn": 295.7,
-          "size": 0.73
-        },
-        {
-          "model": "hecke",
-          "x": -25.5,
-          "z": 82.5,
-          "turn": 290.7,
-          "size": 1.35
-        },
-        {
-          "model": "hecke",
-          "x": 119.5,
-          "z": -101.5,
-          "turn": 0.0,
-          "size": 0.95
-        },
-        {
-          "model": "hecke",
-          "x": 48.5,
-          "z": -8.5,
-          "turn": 137.0,
+          "x": 71.5,
+          "z": -21.5,
+          "turn": 218.5,
           "size": 0.7
         },
         {
@@ -3217,20 +3049,6 @@
         },
         {
           "model": "hecke",
-          "x": 71.5,
-          "z": -20.5,
-          "turn": 218.5,
-          "size": 0.7
-        },
-        {
-          "model": "hecke",
-          "x": -93.5,
-          "z": 153.5,
-          "turn": 274.8,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
           "x": -97.5,
           "z": 157.5,
           "turn": 164.3,
@@ -3245,10 +3063,10 @@
         },
         {
           "model": "hecke",
-          "x": 90.5,
-          "z": -79.5,
-          "turn": 135.0,
-          "size": 1.07
+          "x": 47.5,
+          "z": -8.5,
+          "turn": 137.0,
+          "size": 0.7
         },
         {
           "model": "hecke",
@@ -3259,10 +3077,17 @@
         },
         {
           "model": "hecke",
-          "x": 83.5,
-          "z": -39.5,
-          "turn": 310.6,
-          "size": 1.4
+          "x": -76.5,
+          "z": 115.5,
+          "turn": 143.5,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 93.5,
+          "z": -85.5,
+          "turn": 192.5,
+          "size": 1.09
         },
         {
           "model": "hecke",
@@ -3273,6 +3098,27 @@
         },
         {
           "model": "hecke",
+          "x": -93.5,
+          "z": 154.5,
+          "turn": 281.0,
+          "size": 0.93
+        },
+        {
+          "model": "hecke",
+          "x": 120.5,
+          "z": -100.5,
+          "turn": 171.0,
+          "size": 0.95
+        },
+        {
+          "model": "hecke",
+          "x": 84.5,
+          "z": -40.5,
+          "turn": 303.2,
+          "size": 0.75
+        },
+        {
+          "model": "hecke",
           "x": -98.5,
           "z": 159.5,
           "turn": 175.6,
@@ -3280,17 +3126,10 @@
         },
         {
           "model": "hecke",
-          "x": 122.5,
-          "z": -111.5,
-          "turn": 310.8,
-          "size": 0.71
-        },
-        {
-          "model": "hecke",
-          "x": 92.5,
-          "z": -85.5,
-          "turn": 188.3,
-          "size": 0.7
+          "x": 90.5,
+          "z": -81.5,
+          "turn": 308.3,
+          "size": 1.05
         },
         {
           "model": "hecke",
@@ -3329,13 +3168,6 @@
         },
         {
           "model": "hecke",
-          "x": -93.5,
-          "z": 156.5,
-          "turn": 259.9,
-          "size": 1.05
-        },
-        {
-          "model": "hecke",
           "x": -76.5,
           "z": 140.5,
           "turn": 226.6,
@@ -3350,17 +3182,17 @@
         },
         {
           "model": "hecke",
+          "x": -93.5,
+          "z": 157.5,
+          "turn": 263.7,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
           "x": -19.5,
           "z": 82.5,
           "turn": 272.2,
           "size": 1.21
-        },
-        {
-          "model": "hecke",
-          "x": 122.5,
-          "z": -114.5,
-          "turn": 288.4,
-          "size": 0.7
         },
         {
           "model": "hecke",
@@ -3434,13 +3266,6 @@
         },
         {
           "model": "hecke",
-          "x": 123.5,
-          "z": -117.5,
-          "turn": 230.9,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
           "x": 127.5,
           "z": -113.5,
           "turn": 240.0,
@@ -3504,13 +3329,6 @@
         },
         {
           "model": "hecke",
-          "x": 123.5,
-          "z": -121.5,
-          "turn": 279.5,
-          "size": 0.93
-        },
-        {
-          "model": "hecke",
           "x": 126.5,
           "z": -119.5,
           "turn": 289.8,
@@ -3539,24 +3357,17 @@
         },
         {
           "model": "hecke",
-          "x": 132.5,
-          "z": -100.5,
-          "turn": 195.0,
-          "size": 0.84
-        },
-        {
-          "model": "hecke",
-          "x": 125.5,
-          "z": -122.5,
-          "turn": 280.1,
-          "size": 0.7
-        },
-        {
-          "model": "hecke",
           "x": 113.5,
           "z": -67.5,
           "turn": 143.0,
           "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 126.5,
+          "z": -122.5,
+          "turn": 280.1,
+          "size": 0.87
         },
         {
           "model": "hecke",
@@ -3606,13 +3417,6 @@
           "z": -2.5,
           "turn": 188.9,
           "size": 1.23
-        },
-        {
-          "model": "hecke",
-          "x": 124.5,
-          "z": -125.5,
-          "turn": 255.5,
-          "size": 1.17
         },
         {
           "model": "hecke",
@@ -3917,13 +3721,6 @@
         },
         {
           "model": "hecke",
-          "x": -122.5,
-          "z": 188.5,
-          "turn": 285.2,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
           "x": -46.5,
           "z": 129.5,
           "turn": 138.8,
@@ -3973,13 +3770,6 @@
         },
         {
           "model": "hecke",
-          "x": -124.5,
-          "z": 188.5,
-          "turn": 136.0,
-          "size": 1.4
-        },
-        {
-          "model": "hecke",
           "x": 62.5,
           "z": -67.5,
           "turn": 248.9,
@@ -4026,13 +3816,6 @@
           "z": 43.5,
           "turn": 222.3,
           "size": 1.21
-        },
-        {
-          "model": "hecke",
-          "x": 140.5,
-          "z": -110.5,
-          "turn": 155.9,
-          "size": 0.89
         },
         {
           "model": "hecke",
@@ -4106,6 +3889,13 @@
         },
         {
           "model": "hecke",
+          "x": -124.5,
+          "z": 189.5,
+          "turn": 214.5,
+          "size": 1.29
+        },
+        {
+          "model": "hecke",
           "x": -98.5,
           "z": 112.5,
           "turn": 300.8,
@@ -4138,13 +3928,6 @@
           "z": -6.5,
           "turn": 275.1,
           "size": 0.97
-        },
-        {
-          "model": "hecke",
-          "x": -89.5,
-          "z": 176.5,
-          "turn": 176.3,
-          "size": 1.16
         },
         {
           "model": "hecke",
@@ -4348,6 +4131,222 @@
           "z": -41.5,
           "turn": 313.3,
           "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -60.5,
+          "z": 150.5,
+          "turn": 306.9,
+          "size": 1.07
+        },
+        {
+          "model": "hecke",
+          "x": 61.5,
+          "z": -71.5,
+          "turn": 208.2
+        },
+        {
+          "model": "hecke",
+          "x": 73.5,
+          "z": -91.5,
+          "turn": 152.4,
+          "size": 1.03
+        },
+        {
+          "model": "hecke",
+          "x": 19.5,
+          "z": -2.5,
+          "turn": 144.4,
+          "size": 0.9
+        },
+        {
+          "model": "hecke",
+          "x": 24.5,
+          "z": -10.5,
+          "turn": 246.9,
+          "size": 1.04
+        },
+        {
+          "model": "hecke",
+          "x": 36.5,
+          "z": -30.5,
+          "turn": 145.6,
+          "size": 0.99
+        },
+        {
+          "model": "hecke",
+          "x": -93.5,
+          "z": 103.5,
+          "turn": 212.7,
+          "size": 1.06
+        },
+        {
+          "model": "hecke",
+          "x": -16.5,
+          "z": 29.5,
+          "turn": 135.3,
+          "size": 1.11
+        },
+        {
+          "model": "hecke",
+          "x": 14.5,
+          "z": 77.5,
+          "turn": 234.3,
+          "size": 1.12
+        },
+        {
+          "model": "hecke",
+          "x": 58.5,
+          "z": -67.5,
+          "turn": 139.1,
+          "size": 0.84
+        },
+        {
+          "model": "hecke",
+          "x": -114.5,
+          "z": 124.5,
+          "turn": 177.6,
+          "size": 1.34
+        },
+        {
+          "model": "hecke",
+          "x": -108.5,
+          "z": 118.5,
+          "turn": 225.9,
+          "size": 1.26
+        },
+        {
+          "model": "hecke",
+          "x": 107.5,
+          "z": -38.5,
+          "turn": 266.7,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 80.5,
+          "z": -104.5,
+          "turn": 233.1,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -7.5,
+          "z": 21.5,
+          "turn": 312.3,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -58.5,
+          "z": 65.5,
+          "turn": 211.2,
+          "size": 1.04
+        },
+        {
+          "model": "hecke",
+          "x": 103.5,
+          "z": -31.5,
+          "turn": 234.2,
+          "size": 0.87
+        },
+        {
+          "model": "hecke",
+          "x": 10.5,
+          "z": 81.5,
+          "turn": 225.6,
+          "size": 1.1
+        },
+        {
+          "model": "hecke",
+          "x": -5.5,
+          "z": 19.5,
+          "turn": 147.3,
+          "size": 1.28
+        },
+        {
+          "model": "hecke",
+          "x": -121.5,
+          "z": 130.5,
+          "turn": 304.2,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -119.5,
+          "z": 128.5,
+          "turn": 258.3,
+          "size": 1.22
+        },
+        {
+          "model": "hecke",
+          "x": -11.5,
+          "z": 100.5,
+          "turn": 310.1,
+          "size": 0.71
+        },
+        {
+          "model": "hecke",
+          "x": 7.5,
+          "z": 84.5,
+          "turn": 221.9,
+          "size": 0.98
+        },
+        {
+          "model": "hecke",
+          "x": -55.5,
+          "z": 147.5,
+          "turn": 139.7,
+          "size": 0.87
+        },
+        {
+          "model": "hecke",
+          "x": 106.5,
+          "z": -35.5,
+          "turn": 240.4,
+          "size": 1.38
+        },
+        {
+          "model": "hecke",
+          "x": -128.5,
+          "z": 191.5,
+          "turn": 214.0,
+          "size": 1.14
+        },
+        {
+          "model": "hecke",
+          "x": 82.5,
+          "z": 4.5,
+          "turn": 301.8,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": -142.5,
+          "z": 153.5,
+          "turn": 197.3,
+          "size": 1.4
+        },
+        {
+          "model": "hecke",
+          "x": -61.5,
+          "z": 67.5,
+          "turn": 236.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 18.5,
+          "z": 75.5,
+          "turn": 140.0,
+          "size": 0.7
+        },
+        {
+          "model": "hecke",
+          "x": 87.5,
+          "z": -3.5,
+          "turn": 309.5,
+          "size": 1.08
         },
         {
           "model": "strassenlaterne",
@@ -5928,25 +5927,55 @@
           "turn": 60.1
         },
         {
-          "model": "auto-grau",
-          "x": 38.5,
-          "z": 23.6,
-          "turn": 138.3
+          "model": "auto-rot",
+          "x": 97.3,
+          "z": -71.2,
+          "turn": 149.0
+        },
+        {
+          "model": "auto-weiss",
+          "x": 78.3,
+          "z": -39.5,
+          "turn": 149.0
         },
         {
           "model": "auto-grau",
-          "x": -69.3,
-          "z": 124.4,
+          "x": 38.1,
+          "z": 23.2,
+          "turn": 138.3
+        },
+        {
+          "model": "auto-rot",
+          "x": 10.1,
+          "z": 48.0,
+          "turn": 130.1
+        },
+        {
+          "model": "auto-weiss",
+          "x": -22.0,
+          "z": 67.3,
+          "turn": 310.1
+        },
+        {
+          "model": "auto-blau",
+          "x": -49.4,
+          "z": 92.5,
+          "turn": 314.4
+        },
+        {
+          "model": "auto-grau",
+          "x": -69.8,
+          "z": 124.0,
           "turn": 139.5
         },
         {
           "model": "auto-rot",
-          "x": -95.7,
-          "z": 150.8,
+          "x": -96.1,
+          "z": 150.4,
           "turn": 134.1
         },
         {
-          "model": "sandkasten",
+          "model": "schaukel",
           "x": 29.0,
           "z": 65.8,
           "turn": 311.6
@@ -5958,73 +5987,73 @@
           "turn": 316.2
         },
         {
-          "model": "pool",
+          "model": "beet",
           "x": 22.0,
           "z": -20.7,
           "turn": 319.4
         },
         {
-          "model": "trampolin",
+          "model": "sitzgruppe",
           "x": 37.9,
           "z": 65.4,
           "turn": 320.6
         },
         {
-          "model": "gewaechshaus",
+          "model": "waescheleine",
           "x": -26.3,
           "z": 116.1,
           "turn": 325.1
         },
         {
-          "model": "schaukel",
+          "model": "beet",
           "x": -17.8,
           "z": 21.0,
           "turn": 310.4
         },
         {
-          "model": "beet",
+          "model": "sitzgruppe",
           "x": -6.9,
           "z": 99.2,
           "turn": 315.9
         },
         {
-          "model": "beet",
+          "model": "garden",
           "x": 101.9,
           "z": -21.7,
           "turn": 326.1
         },
         {
-          "model": "sitzgruppe",
+          "model": "sandkasten",
           "x": -33.9,
           "z": 34.6,
           "turn": 298.2
         },
         {
-          "model": "waescheleine",
+          "model": "beet",
           "x": -89.4,
           "z": 171.7,
           "turn": 305.3
         },
         {
-          "model": "beet",
+          "model": "pool",
           "x": 97.3,
           "z": -32.7,
           "turn": 338.4
         },
         {
-          "model": "sitzgruppe",
+          "model": "trampolin",
           "x": -19.5,
           "z": 113.0,
           "turn": 325.8
         },
         {
-          "model": "garden",
+          "model": "gewaechshaus",
           "x": 75.8,
           "z": 30.2,
           "turn": 320.5
         },
         {
-          "model": "sandkasten",
+          "model": "schaukel",
           "x": -7.0,
           "z": 105.8,
           "turn": 315.3
@@ -6036,112 +6065,100 @@
           "turn": 320.5
         },
         {
-          "model": "pool",
-          "x": 103.4,
-          "z": -37.2,
-          "turn": 327.3
+          "model": "beet",
+          "x": 4.4,
+          "z": 4.0,
+          "turn": 311.9
         },
         {
-          "model": "trampolin",
+          "model": "sitzgruppe",
           "x": -49.8,
           "z": 48.3,
           "turn": 305.9
         },
         {
-          "model": "gewaechshaus",
-          "x": 5.1,
-          "z": 4.8,
-          "turn": 316.3
+          "model": "waescheleine",
+          "x": -13.6,
+          "z": 15.2,
+          "turn": 307.3
         },
         {
-          "model": "schaukel",
+          "model": "beet",
           "x": -15.1,
           "z": 24.3,
           "turn": 307.8
         },
         {
-          "model": "beet",
+          "model": "sitzgruppe",
           "x": 59.9,
           "z": 19.4,
           "turn": 322.1
         },
         {
-          "model": "beet",
+          "model": "garden",
           "x": -73.8,
           "z": 67.6,
           "turn": 312.7
         },
         {
-          "model": "sitzgruppe",
+          "model": "sandkasten",
           "x": 48.2,
           "z": -62.2,
           "turn": 339.4
         },
         {
-          "model": "waescheleine",
-          "x": -10.2,
-          "z": 19.3,
-          "turn": 302.9
-        },
-        {
           "model": "beet",
-          "x": -46.8,
-          "z": 141.0,
-          "turn": 323.8
-        },
-        {
-          "model": "sitzgruppe",
           "x": 62.1,
           "z": 33.9,
           "turn": 319.7
         },
         {
-          "model": "garden",
+          "model": "pool",
           "x": 124.0,
           "z": -49.3,
           "turn": 331.4
         },
         {
-          "model": "sandkasten",
+          "model": "trampolin",
           "x": -33.1,
           "z": 119.2,
           "turn": 303.4
         },
         {
-          "model": "beet",
+          "model": "gewaechshaus",
           "x": -42.2,
           "z": 46.4,
           "turn": 316.7
         },
         {
-          "model": "pool",
+          "model": "schaukel",
           "x": 22.6,
           "z": 79.8,
           "turn": 313.3
         },
         {
-          "model": "trampolin",
+          "model": "beet",
           "x": -10.8,
           "z": 111.9,
           "turn": 304.7
         },
         {
-          "model": "gewaechshaus",
-          "x": -13.4,
-          "z": 15.5,
-          "turn": 305.6
+          "model": "beet",
+          "x": 26.0,
+          "z": -18.4,
+          "turn": 340.4
         },
         {
-          "model": "schaukel",
+          "model": "sitzgruppe",
           "x": 63.9,
           "z": 44.8,
           "turn": 322.6
         },
         {
-          "model": "beet",
-          "x": 43.3,
-          "z": -48.8,
-          "turn": 320.3
+          "model": "waescheleine",
+          "x": -46.2,
+          "z": 141.5,
+          "turn": 331.3
         },
         {
           "model": "beet",
@@ -6156,55 +6173,55 @@
           "turn": 313.5
         },
         {
-          "model": "waescheleine",
+          "model": "garden",
           "x": -76.7,
           "z": 74.6,
           "turn": 306.5
         },
         {
-          "model": "beet",
+          "model": "sandkasten",
           "x": -29.9,
           "z": 28.4,
           "turn": 313.1
         },
         {
-          "model": "sitzgruppe",
+          "model": "beet",
           "x": -1.7,
           "z": 94.5,
           "turn": 306.5
         },
         {
-          "model": "garden",
-          "x": -38.8,
-          "z": 39.7,
-          "turn": 305.8
+          "model": "pool",
+          "x": 43.3,
+          "z": -48.8,
+          "turn": 340.4
         },
         {
-          "model": "sandkasten",
+          "model": "trampolin",
           "x": 94.4,
           "z": -18.1,
           "turn": 336.8
         },
         {
-          "model": "beet",
+          "model": "gewaechshaus",
           "x": -63.4,
           "z": 158.3,
           "turn": 308.5
         },
         {
-          "model": "pool",
+          "model": "schaukel",
           "x": -67.0,
           "z": 74.5,
           "turn": 316.4
         },
         {
-          "model": "trampolin",
-          "x": 26.1,
-          "z": -18.3,
-          "turn": 336.6
+          "model": "beet",
+          "x": -38.7,
+          "z": 39.7,
+          "turn": 316.7
         },
         {
-          "model": "gewaechshaus",
+          "model": "beet",
           "x": 120.1,
           "z": -51.6,
           "turn": 339.5

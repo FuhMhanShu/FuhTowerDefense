@@ -44,13 +44,13 @@ inline void standing(fuhgame::project::ModelMesh& model) {
     const auto is = [&](std::initializer_list<const char*> names) {
         return std::any_of(names.begin(), names.end(), [&](const char* name) { return model.name.rfind(name, 0) == 0; });
     };
-    if (is({"farmhouse", "barn", "stable", "siedlung-"})) model.solid = ModelSolid::Mesh; // die Wände, nicht das Dach mit Überstand als Klotz
-    else if (is({"hedge", "hay-cart", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock"})) {
+    if (is({"farmhouse", "barn", "stable", "siedlung-", "castle-", "ruin-", "hunger-tower"})) model.solid = ModelSolid::Mesh; // die Wände, nicht das Dach mit Überstand als Klotz
+    else if (is({"hedge", "hay-cart", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock", "sitzgruppe"})) {
         model.solid = ModelSolid::Box;
         model.stand = ModelStand::Lean;
-    } else if (is({"haystack"})) model.solid = ModelSolid::Box;
+    } else if (is({"haystack", "wohnmobil"})) model.solid = ModelSolid::Box;
     else if (model.name == "windmill") model.solid = ModelSolid::Mesh;
-    else if (is({"field-tools", "sitzgruppe", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch",
+    else if (is({"field-tools", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch",
              "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
     else if (model.name == "lantern") model.stand = ModelStand::Follow; // steht neben dem Weg
 }

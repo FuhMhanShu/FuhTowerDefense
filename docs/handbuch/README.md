@@ -87,6 +87,8 @@ Im Startbildschirm oder in der Pause (**Esc**) führt **Grafik** zu Schaltern f�
 sofort zu sehen, die Wahl bleibt gespeichert. Mit `--quality high` gibt es andere Schalter als mit `--quality standard`. **Automatisch anpassen** lässt
 Teile weg, wenn das Bild ruckelt; ausgeschaltet bleibt alles, wie es gewählt ist.
 
+Mit **Auflösung** bestimmst du, wie fein das Bild gezeichnet wird: 100 % ist am schärfsten, 50 % am schnellsten, „automatisch“ passt es dem Rechner an.
+
 ![Grafikmenü im einfachen Bild](../images/grafikmenue.jpg)
 
 ## Anzeige

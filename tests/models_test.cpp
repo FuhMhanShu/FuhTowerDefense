@@ -224,5 +224,14 @@ int main() {
     const float full = towerdefense::kingType.health;
     ok &= towerdefense::kingPhase(full) == 0 && towerdefense::kingPhase(.6f * full) == 1 && towerdefense::kingPhase(.3f * full) == 2;
     ok &= towerdefense::kingRagePace > 1.f && towerdefense::kingRageStrength > towerdefense::kingType.strength;
+    // Durch Burgen, Ruinen und Häuser läuft niemand.
+    int solid = 0;
+    for (const auto& model : towerdefense::gameModels())
+        for (const char* wall : {"castle-", "ruin-", "hunger-tower", "farmhouse", "barn", "stable", "siedlung-", "windmill", "wohnmobil"})
+            if (model.name.rfind(wall, 0) == 0) {
+                ++solid;
+                if (model.solid == fuhgame::project::ModelSolid::No) std::cerr << model.name << " ist nicht fest\n", ok = false;
+            }
+    ok &= solid > 20;
     return ok ? 0 : 1;
 }
