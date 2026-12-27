@@ -9,9 +9,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          7.5,
+          0.14,
           0,
-          7.5
+          1.6
         ],
         "rotation-degrees": [
           0,
@@ -31,9 +31,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          0.0,
           0,
-          0.0
+          0,
+          0
         ],
         "rotation-degrees": [
           0,
@@ -53,9 +53,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          4.8,
+          -1.37,
           0,
-          6.6
+          -3.04
         ],
         "rotation-degrees": [
           0,
@@ -75,9 +75,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          6.9,
+          0.14,
           0,
-          9.0
+          1.6
         ],
         "rotation-degrees": [
           0,
@@ -97,13 +97,13 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -15.0,
+          -16.56,
           0,
-          15.0
+          -10.95
         ],
         "rotation-degrees": [
           0,
-          90,
+          0,
           0
         ],
         "scale": [
@@ -119,13 +119,13 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -7.5,
+          -22.45,
           0,
-          -22.5
+          11.32
         ],
         "rotation-degrees": [
           0,
-          0,
+          90,
           0
         ],
         "scale": [
@@ -141,13 +141,13 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          15.0,
+          11.12,
           0,
-          -24.3
+          -16.75
         ],
         "rotation-degrees": [
           0,
-          180,
+          0,
           0
         ],
         "scale": [
@@ -162,14 +162,20 @@
   "overrides": [],
   "world": {
     "kind": "dungeon",
-    "seed": 9,
+    "seed": 5,
     "era": "medieval",
-    "gridWidth": 4,
-    "gridDepth": 4,
-    "roomCount": 7,
+    "gridWidth": 5,
+    "gridDepth": 5,
+    "roomCount": 9,
     "loops": 1,
-    "largeRoomChance": 0.45,
-    "cellSize": 15,
+    "largeRoomChance": 0.35,
+    "cellSize": 11,
+    "grandRooms": 2,
+    "armories": 0.15,
+    "crypts": 0.2,
+    "kitchens": 0.15,
+    "crooked": 0.5,
+    "decay": 0.9,
     "doorChance": 0,
     "furnish": true,
     "ornate": true,

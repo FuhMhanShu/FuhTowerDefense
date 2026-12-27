@@ -72,6 +72,10 @@ EFFECTS = {
         steady("nebel", (.30, .20, .42, .62), 4.2, 5, .9, 3.2, spread=.7, gravity=.05, drag=.6, grow=.9, box=(1.7, .25, 1.1), volume=3, wind=(0, 0, 0), seconds=600),
         steady("giftschein", (.36, 1, .16, .16), 1.5, 9, .5, 1.6, spread=.5, gravity=.5, drag=.8, grow=.5, box=(1.2, 3.4, .3), wind=(0, 0, 0), seconds=600),
         steady("funken", (.55, 1, .25, .95), .30, 110, 1.5, 1.9, spread=1.5, gravity=1.4, drag=.5, grow=0, box=(1.5, 3.8, .35), streak=.05, wind=(0, 0, 0), seconds=600)]),
+    "gruft-schein": ("Schein aus dem Eingang der Gruft", [
+        steady("nebel", (.24, .42, .20, .55), 3.4, 5, .7, 3.4, spread=.8, gravity=-.02, drag=.6, grow=.9, box=(1.3, .2, 1.6), volume=3, wind=(0, 0, 0), seconds=600),
+        steady("saeule", (.30, 1, .20, .16), 2.8, 13, 8.5, 5.0, spread=.05, gravity=.2, drag=.10, grow=.30, box=(.8, .5, .8), wind=(0, 0, 0), seconds=600), # steigt über die Dächer, damit man den Ort von weitem findet
+        steady("funken", (.55, 1, .30, .95), .26, 34, 2.6, 3.0, spread=.30, gravity=.5, drag=.2, grow=0, box=(1.6, .6, 1.4), streak=.06, wind=(.1, 0, .05), seconds=600)]),
     "riss-wirbel": ("Wirbel um den Riss, grün", [
         steady("spur", (.45, 1, .22, .9), .55, 90, .3, 1.2, spread=.8, gravity=.1, drag=1.2, grow=0, box=(.05, .05, .05), wind=(0, 0, 0), seconds=600)]),
     "riss-wirbel-violett": ("Wirbel um den Riss, violett", [

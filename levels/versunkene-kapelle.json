@@ -9,9 +9,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -3.03,
+          5.43,
           0,
-          -3.03
+          7
         ],
         "rotation-degrees": [
           0,
@@ -31,9 +31,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -6.22,
+          5,
           0,
-          0.0
+          5
         ],
         "rotation-degrees": [
           0,
@@ -53,9 +53,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          1.24,
+          4.06,
           0,
-          2.49
+          2.32
         ],
         "rotation-degrees": [
           0,
@@ -75,9 +75,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -3.03,
+          5.43,
           0,
-          -3.03
+          7
         ],
         "rotation-degrees": [
           0,
@@ -97,13 +97,13 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -14.93,
+          16.75,
           0,
-          -2.64
+          17.6
         ],
         "rotation-degrees": [
           0,
-          90,
+          0,
           0
         ],
         "scale": [
@@ -119,9 +119,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          1.87,
+          -16.59,
           0,
-          -14.93
+          -10.93
         ],
         "rotation-degrees": [
           0,
@@ -141,9 +141,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -14.31,
+          5.23,
           0,
-          -14.62
+          -11
         ],
         "rotation-degrees": [
           0,
@@ -162,14 +162,19 @@
   "overrides": [],
   "world": {
     "kind": "dungeon",
-    "seed": 28,
+    "seed": 4,
     "era": "antique",
-    "gridWidth": 3,
-    "gridDepth": 3,
-    "roomCount": 4,
+    "gridWidth": 4,
+    "gridDepth": 4,
+    "roomCount": 6,
     "loops": 0,
     "largeRoomChance": 0.3,
-    "cellSize": 14,
+    "cellSize": 11,
+    "grandRooms": 1,
+    "libraries": 0.25,
+    "crypts": 0.25,
+    "crooked": 0.4,
+    "decay": 0.8,
     "doorChance": 0,
     "furnish": true,
     "ornate": true,

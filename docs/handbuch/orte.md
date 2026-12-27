@@ -71,7 +71,8 @@ desto besser die Beute:
 | --- | --- | --- |
 | ![Eingang](../images/handbuch/gruft-eingang.jpg) | ![Sarkophag](../images/handbuch/sarkophag.jpg) | ![Gruftherr](../images/handbuch/gruftherr.jpg) |
 
-Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Wilma geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
+Eine Säule aus grünem Licht und Nebel steigt über dem Eingang auf, nördlich der Basis hinter den Häusern am Markt. Sie ist über die Dächer
+hinweg zu sehen. Klick den Eingang an: Wilma geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
 
 <!-- zahlen:gruft -->
 | Fundort | Wächter | Beute | Skillpunkte |
@@ -81,6 +82,7 @@ Der Eingang steht in Adorf nördlich der Basis. Klick ihn an: Wilma geht hin und
 | Altar | Gruftherr (108 Leben), 3 Kriecher, 1 Ritter | 150 Gold, 30 Stein, 15 Eisen | 2 |
 <!-- /zahlen -->
 
+- **Unten ist es dunkel.** Es gibt eine große Kapelle, einen Speisesaal und Grabkammern. Balken stützen die schiefen Wände, überall liegt Schutt.
 - **Die Uhr läuft weiter.** Oben steht, wie viele Sekunden bis zur Dämmerung bleiben. Dann ruft die Glocke sie hinaus.
 - **Alles bleibt:** Türme, Mauern, Fallen und Vorräte warten oben unverändert.
 - **Jeden Tag neu** sind die beiden Sarkophage. Den **Gruftherrn** gibt es nur einmal. Er bewacht den Klöppel der geweihten Glocke, der

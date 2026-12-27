@@ -9,9 +9,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -0.7,
+          6.5,
           0,
-          -2.26
+          9
         ],
         "rotation-degrees": [
           0,
@@ -31,9 +31,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -6.22,
+          5,
           0,
-          0.0
+          5
         ],
         "rotation-degrees": [
           0,
@@ -53,9 +53,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          1.24,
+          4.46,
           0,
-          2.49
+          4.39
         ],
         "rotation-degrees": [
           0,
@@ -75,9 +75,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -0.7,
+          6.5,
           0,
-          -2.26
+          9
         ],
         "rotation-degrees": [
           0,
@@ -97,9 +97,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -2.64,
+          8.7,
           0,
-          -16.18
+          -3.5
         ],
         "rotation-degrees": [
           0,
@@ -119,13 +119,13 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -14.62,
+          18.39,
           0,
-          -2.64
+          4.6
         ],
         "rotation-degrees": [
           0,
-          90,
+          0,
           0
         ],
         "scale": [
@@ -141,9 +141,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -14.62,
+          -18.67,
           0,
-          14.0
+          0.27
         ],
         "rotation-degrees": [
           0,
@@ -162,14 +162,17 @@
   "overrides": [],
   "world": {
     "kind": "dungeon",
-    "seed": 23,
+    "seed": 3,
     "era": "medieval",
-    "gridWidth": 3,
-    "gridDepth": 3,
-    "roomCount": 4,
-    "loops": 0,
-    "largeRoomChance": 0.3,
-    "cellSize": 14,
+    "gridWidth": 4,
+    "gridDepth": 4,
+    "roomCount": 6,
+    "loops": 1,
+    "largeRoomChance": 0.7,
+    "cellSize": 12,
+    "armories": 0.2,
+    "crooked": 1,
+    "decay": 1,
     "doorChance": 0,
     "furnish": true,
     "ornate": true,

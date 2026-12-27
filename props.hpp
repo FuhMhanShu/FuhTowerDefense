@@ -285,6 +285,24 @@ inline fuhgl::render::MeshData cryptDoor() {
     for (const float s : {-.4f, .4f}) m.add(kit::ball({s, 1.25f, 2.42f}, .07f), lairGlow);
     return m.build().mesh;
 }
+/// Was am Eingang der Gruft leuchtet: das Tor von innen, Runen an den Pfeilern, Flammen in den Schalen darauf.
+inline fuhgl::render::MeshData cryptLight() {
+    Kit m;
+    const Vec3 bright{.72f, 1.f, .45f}, green{.35f, .95f, .22f};
+    for (int i = 0; i < 4; ++i) m.add(kit::box({0, 1.25f, 2.3f - .32f * float(i)}, {2.36f - .34f * float(i), 2.4f - .5f * float(i), .04f}), i > 1 ? bright : green);
+    for (int i = 1; i < 4; ++i) m.add(kit::box({0, .215f - .05f * float(i), -.76f + .75f * float(i)}, {2.3f, .03f, .06f}), green); // Kanten der Stufen
+    for (const float s : {-1.f, 1.f}) {
+        m.add(kit::ball({s * 1.55f, 3.36f, -.1f}, {.24f, .3f, .24f}), green);
+        m.add(kit::ball({s * 1.55f, 3.62f, -.1f}, {.13f, .34f, .13f}), bright);
+        for (int rune = 0; rune < 3; ++rune) {
+            const float y = .75f + .62f * float(rune), x = s * 1.55f;
+            m.add(kit::box({x, y, -.42f}, {.05f, .36f, .03f}), green);
+            m.add(kit::box({x + .08f * (rune % 2 ? 1.f : -1.f), y + .08f, -.42f}, {.18f, .05f, .03f}), green);
+            if (rune != 1) m.add(kit::box({x, y - .12f, -.42f}, {.2f, .05f, .03f}), green);
+        }
+    }
+    return m.build().mesh;
+}
 inline fuhgl::render::MeshData cryptCoffin(bool looted) {
     Kit m;
     m.add(kit::box({0, .12f, 0}, {1.7f, .24f, 2.9f}), stone);
