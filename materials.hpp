@@ -12,7 +12,7 @@ namespace towerdefense {
 
 inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string& model) {
     // Was leuchtet, fliegt oder zerplatzt, bleibt glatt.
-    for (const char* part : {"-shot", "-hit", "-blast", "oil-fire", "hail-arrow", "valkyrie", "frost-wave", "bonus-", "roller-"})
+    for (const char* part : {"-shot", "-hit", "-blast", "oil-fire", "hail-arrow", "valkyrie", "frost-wave", "bonus-", "roller-", "hail-piece"})
         if (model.find(part) != std::string::npos && model != "catapult-shot") return {};
     const auto is = [&](std::initializer_list<const char*> names) {
         for (const char* name : names)

@@ -257,6 +257,10 @@
       "path": "effects/hail-hit.vfx.json"
     },
     {
+      "id": "fire-hit",
+      "path": "effects/fire-hit.vfx.json"
+    },
+    {
       "id": "roller-hit",
       "path": "effects/roller-hit.vfx.json"
     },

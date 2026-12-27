@@ -173,6 +173,17 @@ def furious(folder, every=100000):
     (folder / "balance.json").write_text(json.dumps(balance))
 
 
+def built(folder, game, env, level, towers):
+    """Spielstand, in dem Türme beliebiger Stufe stehen und alle Baupläne gefunden sind; `load` holt ihn. towers: Platz -> (Art, Stufe ab 0, Richtung)."""
+    subprocess.run([str(game.resolve()), ".", "--level", level, "--quality", "standard", "--pick", "wait:5,save,wait:5", "--screenshot", str(folder / "leer.ppm")], cwd=folder, capture_output=True, env=env, check=True)
+    file = next(Path(env["XDG_DATA_HOME"]).rglob("quick.json"))
+    save = json.loads(file.read_text(encoding="utf-8"))
+    state = save["game"]["modules"]["native.tower-defense"]
+    state["plans"] = {plan: 1 for plan in ("volley", "sniper", "firebomb", "hail")}
+    state["towers"]["built"] = {slot: {"type": t, "level": n} | ({"path": p} if p >= 0 else {}) for slot, (t, n, p) in towers.items()}
+    file.write_text(json.dumps(save), encoding="utf-8")
+
+
 def fill(source, target):
     game = json.loads(source.read_text(encoding="utf-8"))
     for v in game["variables"]:
@@ -203,9 +214,9 @@ def model(name, high, turn=25, **more):
     return thing(*spot(name), high, turn, **more)
 
 
-def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, band=False, rage=False, loot=False, extra=()):
+def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, band=False, rage=False, loot=False, towers=None, extra=()):
     """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
-    return ("&" if loot else "$" if rage else "^" if band else "~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
+    return ("&" if loot else "$" if rage else "^" if band else "~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *([towers] if towers else []), *(["--pick", ",".join((["load,wait:3"] if towers else []) + list(steps))] if steps else [])]
 
 
 def main():
@@ -246,8 +257,14 @@ def main():
             shot = folder / f"{number}.ppm"
             where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade", "$": "furious", "&": "lucky"}[place[0]] if place[0] in "+!*%~^$&" else ROOT
             level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^$&")]
+            env = {**os.environ}
+            towers = [o for o in options if isinstance(o, dict)]
+            if towers:
+                options = [o for o in options if not isinstance(o, dict)]
+                env["XDG_DATA_HOME"] = str(folder / f"save-{number}")
+                built(where, args.spiel, env, place.strip("+!*%~^$&"), towers[0])
             run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
-                                 env={**os.environ})
+                                 env=env)
             if run.returncode or not shot.exists():
                 print(f"FEHLER {place} {options}\n{run.stdout[-600:]}{run.stderr[-600:]}", file=sys.stderr)
                 return None

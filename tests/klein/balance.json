@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "time": {"daySeconds": 150, "duskSeconds": 10, "spawnSeconds": 3},
   "towers": {
-    "health": [40, 65, 100],
+    "health": [40, 65, 100, 130, 170],
     "manaMax": 100,
     "manaPerSecond": 3,
     "archer": {
@@ -12,9 +12,17 @@
       "muzzle": 1.5,
       "push": 0,
       "levels": [
-        {"cost": 100, "damage": 1, "interval": 1, "range": 18, "splash": 0, "slow": 0, "slowSeconds": 0},
-        {"cost": 80, "damage": 1.5, "interval": 0.85, "range": 19, "splash": 0, "slow": 0, "slowSeconds": 0},
-        {"cost": 120, "damage": 2.2, "interval": 0.7, "range": 21, "splash": 0, "slow": 0, "slowSeconds": 0}
+        {"cost": 100, "crew": 1, "damage": 1, "interval": 1, "range": 18, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 80, "crew": 1, "damage": 1.5, "interval": 0.85, "range": 19, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 120, "crew": 1, "damage": 2.2, "interval": 0.7, "range": 21, "splash": 0, "slow": 0, "slowSeconds": 0}
+      ],
+      "volley": [
+        {"cost": 200, "iron": 6, "damage": 3.4, "interval": 0.95, "range": 22, "splash": 0, "slow": 0, "slowSeconds": 0, "crew": 5},
+        {"cost": 300, "iron": 12, "damage": 4.6, "interval": 0.9, "range": 23, "splash": 0, "slow": 0, "slowSeconds": 0, "crew": 5}
+      ],
+      "sniper": [
+        {"cost": 200, "iron": 6, "damage": 17, "interval": 1.15, "range": 27, "splash": 0, "slow": 0, "slowSeconds": 0, "pierce": 5},
+        {"cost": 300, "iron": 12, "damage": 26, "interval": 1.1, "range": 31, "splash": 0, "slow": 0, "slowSeconds": 0, "pierce": 7}
       ]
     },
     "catapult": {
@@ -27,6 +35,14 @@
         {"cost": 140, "damage": 3, "interval": 3.5, "range": 26, "splash": 2.6, "slow": 0, "slowSeconds": 0},
         {"cost": 110, "damage": 5, "interval": 3.3, "range": 28, "splash": 2.9, "slow": 0, "slowSeconds": 0},
         {"cost": 160, "damage": 8, "interval": 3, "range": 30, "splash": 3.3, "slow": 0, "slowSeconds": 0}
+      ],
+      "firebomb": [
+        {"cost": 240, "iron": 6, "damage": 15, "interval": 2.6, "range": 31, "splash": 4.3, "slow": 0, "slowSeconds": 0, "fireSeconds": 4},
+        {"cost": 340, "iron": 12, "damage": 20, "interval": 2.5, "range": 32, "splash": 4.8, "slow": 0, "slowSeconds": 0, "fireSeconds": 6}
+      ],
+      "hail": [
+        {"cost": 240, "iron": 6, "damage": 16, "interval": 2.6, "range": 31, "splash": 4.3, "slow": 0, "slowSeconds": 0, "pieces": 6},
+        {"cost": 340, "iron": 12, "damage": 22, "interval": 2.5, "range": 32, "splash": 4.6, "slow": 0, "slowSeconds": 0, "pieces": 8}
       ]
     },
     "frost": {

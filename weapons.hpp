@@ -16,12 +16,12 @@ namespace sc = fuhgl::render::sculpt;
 using Frames = std::vector<fuhgl::render::MeshData>;
 
 const Vec3 wood{.34f, .20f, .10f}, beam{.46f, .30f, .16f}, iron{.22f, .23f, .26f}, rope{.62f, .52f, .33f}, rock{.40f, .38f, .36f},
-    ice{.42f, .78f, .95f}, frost{.80f, .95f, 1.f}, dust{.52f, .45f, .36f}, spark{1.f, .82f, .35f}, feather{.60f, .10f, .08f};
+    ice{.42f, .78f, .95f}, frost{.80f, .95f, 1.f}, dust{.52f, .45f, .36f}, spark{1.f, .82f, .35f}, pitch{.12f, .07f, .05f}, flame{1.f, .78f, .15f}, ember{1.f, .62f, .08f}, feather{.60f, .10f, .08f};
 
 inline float vary(int i, float k) { return std::sin(float(i) * k + .7f); }
 
 /// Ein Schuss: Der Arm schnellt hoch und wird wieder gespannt. Bild 0 ist geladen.
-inline Frames catapultFrames(int count) {
+inline Frames catapultFrames(int count, bool fire = false) {
     Frames frames;
     for (int k = 0; k < count; ++k) {
         const float ph = float(k) / float(count);
@@ -43,7 +43,18 @@ inline Frames catapultFrames(int count) {
         const Vec3 tip = root + along * 1.5f, up{0, along.z, -along.y};
         m.add(kit::capsule(root, tip, .085f, .065f), beam);
         m.add(kit::ball(tip, {.24f, .15f, .24f}), wood);
-        if (ph == 0.f || ph > .75f) m.add(kit::ball(tip + up * .2f, {.21f, .2f, .21f}), rock);
+        if (ph == 0.f || ph > .75f) {
+            m.add(kit::ball(tip + up * .2f, {.21f, .2f, .21f}), fire ? pitch : rock);
+            for (int i = 0; fire && i < 5; ++i) { // brennendes Pech
+                const float b = 1.2566f * float(i) + float(k);
+                const Vec3 at = tip + up * .3f + Vec3{.13f * std::cos(b), 0, .13f * std::sin(b)};
+                m.add(kit::capsule(at, at + Vec3{0, .3f + .1f * vary(i + k, 2.1f), 0}, .07f, .012f), i % 2 ? flame : ember);
+            }
+        }
+        if (fire) for (const float s : {-1.f, 1.f}) { // Feuerkörbe am Rahmen
+            m.add(kit::capsule({s * .72f, .3f, .85f}, {s * .72f, .75f, .85f}, .05f, .13f), iron);
+            m.add(kit::capsule({s * .72f, .78f, .85f}, {s * .72f, 1.12f + .08f * vary(k, 1.9f), .85f}, .1f, .015f), k % 2 ? flame : ember);
+        }
         frames.push_back(lighten(m.build(.04f), .002f).mesh);
     }
     return frames;
@@ -103,6 +114,34 @@ inline Frames boulder() {
             m.add(sc::ball({.14f * vary(i, 2.3f), .16f * std::sin(b), .16f * std::cos(b)}, {.2f, .19f + .03f * vary(i, 1.3f), .2f}), i % 2 ? rock : dust);
         }
         frames.push_back(lighten(m.build(.07f), .004f).mesh);
+    }
+    return frames;
+}
+
+/// Schwerer Bolzen mit Leuchtspur: Man sieht, wie er durch die Reihe geht.
+inline Frames longBolt() {
+    Kit m;
+    m.add(kit::capsule({0, 0, .8f}, {0, 0, -.8f}, .06f, .06f), beam);
+    m.add(kit::capsule({0, 0, -.75f}, {0, 0, -1.25f}, .14f, .01f), iron);
+    for (const float s : {-1.f, 1.f}) {
+        m.add(kit::box({s * .11f, 0, .7f}, {.18f, .035f, .34f}, .01f), Vec3{.10f, .16f, .34f});
+        m.add(kit::box({0, s * .11f, .7f}, {.035f, .18f, .34f}, .01f), Vec3{.10f, .16f, .34f});
+    }
+    m.add(kit::capsule({0, 0, .9f}, {0, 0, 3.8f}, .05f, .006f), spark);
+    return {lighten(m.build(.032f), .003f).mesh};
+}
+
+/// Pechkugel: dunkler Kern, Flammen wehen nach hinten.
+inline Frames fireBall() {
+    Frames frames;
+    for (int k = 0; k < 4; ++k) {
+        sc::Sculpt m;
+        m.add(sc::ball({0, 0, 0}, .3f), pitch);
+        for (int i = 0; i < 9; ++i) {
+            const float a = 2.4f * float(i) + .8f * float(k), r = .1f + .2f * float(i % 3) / 2.f, far = .7f + .45f * vary(i + 2 * k, 1.7f);
+            m.add(sc::capsule({r * std::cos(a), r * std::sin(a), -.12f}, {.6f * r * std::cos(a), .6f * r * std::sin(a), far}, .15f, .02f), i % 2 ? flame : ember);
+        }
+        frames.push_back(lighten(m.build(.05f), .003f).mesh);
     }
     return frames;
 }

@@ -110,29 +110,45 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     for (auto& type : towerTypes) {
         const bool magic = &type == &towerTypes[magicTower];
         const std::string path = std::string("towers.") + type.id;
-        const auto& json = in.object(towers, "towers", type.id, {"minRange", "speed", "arc", "muzzle", "push", "levels"});
+        std::set<std::string> parts{"minRange", "speed", "arc", "muzzle", "push", "levels"};
+        if (type.splits()) for (const auto& way : type.paths) parts.insert(way.id);
+        const auto& json = in.object(towers, "towers", type.id, parts);
         in.number(json, path, "minRange", type.minRange, 0, 100);
         in.number(json, path, "speed", type.speed, 1, 200);
         in.number(json, path, "arc", type.arc, 0, 2);
         in.number(json, path, "muzzle", type.muzzle, 0, 10);
         in.number(json, path, "push", type.push, 0, 20);
-        const auto& levels = in.list(json, path, "levels", type.levels.size());
-        for (std::size_t i = 0; in.ok() && i < type.levels.size(); ++i) {
-            auto& level = type.levels[i];
-            const std::string here = path + ".levels[" + std::to_string(i) + "]";
+        const auto read = [&](const Json& from, const std::string& here, TowerLevel& level, const std::string& special, bool high) {
             std::set<std::string> keys{"cost", "damage", "interval", "range", "splash", "slow", "slowSeconds"};
             if (magic) keys.insert("mana");
-            const auto& row = in.object(levels[i], here, "", keys);
+            if (high) keys.insert("iron");
+            if (!special.empty()) keys.insert(special);
+            const auto& row = in.object(from, here, "", keys);
             if (magic) in.number(row, here, "mana", level.mana, 0, 1e5);
             if (level.mana > manaMax) in.fail(here + ".mana", "ist größer als manaMax, der Turm könnte nie schießen");
             in.number(row, here, "cost", level.cost, 0, 99999);
+            if (high) in.number(row, here, "iron", level.iron, 0, 999);
             in.number(row, here, "damage", level.damage, 0, 1e5);
             in.number(row, here, "interval", level.interval, .05, 60);
             in.number(row, here, "range", level.range, 1, 200);
             in.number(row, here, "splash", level.splash, 0, 50);
             in.number(row, here, "slow", level.slow, 0, .8);
             in.number(row, here, "slowSeconds", level.slowSeconds, 0, 60);
+            if (special == "crew") in.number(row, here, "crew", level.crew, 1, 5);
+            if (special == "pierce") in.number(row, here, "pierce", level.pierce, 0, 50);
+            if (special == "pieces") in.number(row, here, "pieces", level.pieces, 0, 12);
+            if (special == "fireSeconds") in.number(row, here, "fireSeconds", level.fireSeconds, 0, 30);
             if (level.range <= type.minRange) in.fail(here + ".range", "muss größer als minRange sein");
+        };
+        const bool archer = &type == &towerTypes[0];
+        const auto& levels = in.list(json, path, "levels", type.levels.size());
+        for (std::size_t i = 0; in.ok() && i < type.levels.size(); ++i) read(levels[i], path + ".levels[" + std::to_string(i) + "]", type.levels[i], archer ? "crew" : "", false);
+        for (auto& way : type.paths) {
+            if (!way.id) continue;
+            const std::string id = way.id;
+            const auto& list = in.list(json, path, way.id, way.levels.size());
+            for (std::size_t i = 0; in.ok() && i < way.levels.size(); ++i)
+                read(list[i], path + "." + id + "[" + std::to_string(i) + "]", way.levels[i], id == "volley" ? "crew" : id == "sniper" ? "pierce" : id == "hail" ? "pieces" : "fireSeconds", true);
         }
     }
 

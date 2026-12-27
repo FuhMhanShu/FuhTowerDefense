@@ -50,11 +50,14 @@ inline std::string shortNumber(float value) { // "2,5", "3"
     const int tenths = int(std::lround(value * 10.f));
     return std::to_string(tenths / 10) + (tenths % 10 ? "," + std::to_string(tenths % 10) : "");
 }
-inline std::string towerValues(int type, int level, const Skills& skills) {
-    const auto values = withSkills(type, towerTypes[std::size_t(type)].levels[std::size_t(level)], skills);
-    std::string text = "Schaden " + shortNumber(values.damage) + " alle " + shortNumber(values.interval) + " s, Reichweite " + shortNumber(values.range) + " m";
+inline std::string towerValues(int type, int level, int path, const Skills& skills) {
+    const auto values = withSkills(type, levelOf(type, level, path), skills);
+    std::string text = (values.crew > 1 ? std::to_string(values.crew) + " Schützen, je " : std::string()) + (values.crew > 1 ? "" : "Schaden ") + shortNumber(values.damage) + " alle " + shortNumber(values.interval) + " s, Reichweite " + shortNumber(values.range) + " m";
     if (values.slow > 0.f) text += ", bremst";
     if (values.splash > 0.f) text += ", trifft Gruppen";
+    if (values.pierce > 0) text += ", durchschlägt " + std::to_string(values.pierce);
+    if (values.pieces > 0) text += ", " + std::to_string(values.pieces) + " Brocken";
+    if (values.fireSeconds > 0.f) text += ", Boden brennt " + shortNumber(values.fireSeconds) + " s";
     if (values.mana > 0.f) text += ", " + shortNumber(values.mana) + " Mana";
     return text;
 }
@@ -119,14 +122,34 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             towerCards(true);
         } else {
             const auto& type = towerTypes[std::size_t(found->second.type)];
-            const int level = found->second.level;
+            const int level = found->second.level, way = found->second.path;
             const float full = towerHealth[std::size_t(level)];
-            info = {type.id, std::string(type.name) + ", Stufe " + std::to_string(level + 1), towerValues(found->second.type, level, towers.skills), found->second.health / full,
+            info = {type.id, std::string(way >= 0 && level >= towerLevels ? type.paths[std::size_t(way)].name : type.name) + ", Stufe " + std::to_string(level + 1),
+                    towerValues(found->second.type, level, way, towers.skills), found->second.health / full,
                     std::to_string(int(std::ceil(found->second.health))) + "/" + std::to_string(int(full))};
-            HudButton card{"upgrade", "up", level + 1 < towerLevels ? "Stufe " + std::to_string(level + 2) : "Voll ausgebaut"};
-            card.enabled = level + 1 < towerLevels;
-            if (card.enabled) card.cost = goldCost(type.levels[std::size_t(level + 1)].cost);
-            hud.actions.push_back(std::move(card));
+            const auto price = [&](const TowerLevel& next) {
+                auto cost = goldCost(next.cost);
+                if (next.iron > 0) cost.push_back({"game.iron", "iron-1", double(next.iron)});
+                return cost;
+            };
+            if (level + 1 == towerLevels && type.splits()) { // zwei Richtungen, je mit Bauplan
+                const Plans plans = currentPlans(registry);
+                for (int i = 0; i < 2; ++i) {
+                    const auto& path = type.paths[std::size_t(i)];
+                    HudButton card{"upgrade-" + std::to_string(i), std::string("path-") + path.id, path.name};
+                    card.enabled = plans.has(path.id);
+                    if (card.enabled) card.cost = price(path.levels[0]);
+                    hud.actions.push_back(std::move(card));
+                    hud.details.push_back(std::string(path.name) + ": " + path.text);
+                    hud.details.push_back(plans.has(path.id) ? "   " + towerValues(found->second.type, level + 1, i, towers.skills) : std::string("   Bauplan fehlt, er liegt hier: ") + planPlace(path.id));
+                }
+            } else {
+                const bool more = level + 1 < topLevel(found->second.type);
+                HudButton card{"upgrade", "up", more ? "Stufe " + std::to_string(level + 2) : "Voll ausgebaut"};
+                card.enabled = more;
+                if (more) card.cost = price(levelOf(found->second.type, level + 1, way));
+                hud.actions.push_back(std::move(card));
+            }
             hud.actions.push_back({"remove", "close", "Abreißen"});
             hud.actions.back().enabled = day;
         }
@@ -235,7 +258,8 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     HudStock wall{"", double(built), {{0, "stone-wall"}}, "/" + std::to_string(sectionIds().size() + std::size_t(moreSections))};
     hud.counters = {std::move(tower), std::move(wall)};
     if (places.active() && !places.message.empty() && startsWith(places.message, {"Hier", "Mehr"})) hud.notes.push_back(places.message + "!");
-    if (towers.message == "Zu wenig Gold") hud.notes.push_back("Zu wenig Gold!");
+    if (towers.message == "Zu wenig Gold") hud.notes.push_back("Das reicht noch nicht!");
+    if (startsWith(towers.message, {"Bauplan fehlt"})) hud.notes.push_back(towers.message);
     if (walls.message == "Zu wenig Material" || traps.message == "Zu wenig Material") hud.notes.push_back("Zu wenig Material!");
 }
 
@@ -424,6 +448,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     if (!building && !hud.board) aspectHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairText(registry); near.find("noch ") != std::string::npos) hud.warning = near;
+    if (const auto plans = hudState<Plans>(registry); !plans.message.empty()) hud.notes.push_back(plans.message + "!");
     for (const auto& note : {hudState<Loot>(registry).message, lairs.message})
         if (!note.empty() && !(dungeon && note == hudState<Loot>(registry).message)) hud.notes.push_back(note);
     return hud;

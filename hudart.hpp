@@ -203,6 +203,23 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         for (const float x : {.16f, .5f, .84f}) stake(p, x, x == .5f ? .50f : .36f, x == .5f ? .90f : .72f, .035f, plank);
         p.stroke({.16f, .46f}, {.5f, .62f}, .025f, red).stroke({.5f, .62f}, {.84f, .46f}, .025f, red);
     });
+    // Richtungen der Türme ab Stufe 4 (towers.hpp)
+    const auto dart = [](auto& p, float x, float y, float dx, float dy, Vec3 colour) {
+        p.capsule({x, y}, {x + dx, y + dy}, .035f, .035f, plank);
+        const float n = std::hypot(dx, dy), ux = dx / n, uy = dy / n;
+        p.polygon({{x + dx + .17f * ux, y + dy + .17f * uy}, {x + dx - .08f * uy, y + dy + .08f * ux}, {x + dx + .08f * uy, y + dy - .08f * ux}}, colour, .005f);
+        p.stroke({x - .06f * uy, y + .06f * ux}, {x + .10f * ux, y + .10f * uy}, .035f, red).stroke({x + .06f * uy, y - .06f * ux}, {x + .10f * ux, y + .10f * uy}, .035f, red);
+    };
+    add("path-volley", [dart](auto& p) { for (int i = 0; i < 5; ++i) { const float a = -2.36f + .39f * float(i); dart(p, .5f + .16f * std::cos(a), .90f + .16f * std::sin(a), .48f * std::cos(a), .48f * std::sin(a), steel); } });
+    add("path-sniper", [dart](auto& p) {
+        for (const float x : {.36f, .60f}) p.ellipse({x, .42f}, {.10f, .11f}, green).capsule({x, .56f}, {x, .76f}, .10f, .12f, green);
+        dart(p, .06f, .54f, .72f, 0.f, steel);
+    });
+    add("path-firebomb", [](auto& p) {
+        p.polygon({{.12f, .66f}, {.10f, .30f}, {.28f, .40f}, {.36f, .08f}, {.54f, .30f}, {.70f, .06f}, {.76f, .36f}, {.92f, .32f}, {.86f, .68f}}, fire, .02f);
+        p.ellipse({.5f, .66f}, {.30f, .28f}, dark).dot({.40f, .56f}, {.06f, .05f}, fire).stroke({.42f, .78f}, {.62f, .70f}, .04f, red);
+    });
+    add("path-hail", [](auto& p) { rock(p, .5f, .44f, .24f); for (const auto& [x, y] : {std::pair{.14f, .28f}, {.86f, .26f}, {.16f, .74f}, {.84f, .74f}, {.5f, .88f}}) rock(p, x, y, .10f); });
     add("up", [](auto& p) { p.polygon({{.5f, .10f}, {.86f, .48f}, {.65f, .48f}, {.65f, .88f}, {.35f, .88f}, {.35f, .48f}, {.14f, .48f}}, green, .015f); });
 
     // Mauern

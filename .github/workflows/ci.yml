@@ -25,7 +25,7 @@ jobs:
 
   engine-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -359,6 +359,18 @@ jobs:
           grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde5.log
           for n in 2 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
           grep -Eq "Spawned (4[0-9][0-9]), removed \1," horde2.log # 380, zwanzig ruft der König, der Rest flog über die Mauer
+          # Bauplan: Die Höhle bei Adorf gibt die Salve frei; vorher geht Stufe 4 nicht. Fünf Schützen schießen, der Spielstand behält Plan und Richtung.
+          ausbau() { XDG_DATA_HOME="$PWD/saves-turm" timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
+          U=tower-slot-3,tower-slot-3,tower-slot-3,tower-slot-3,wait:5
+          mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets effects voll/ && cp rich/game.json voll/
+          ausbau key:b,$U,hud:upgrade-0,wait:5 | tee plan1.log
+          grep -q "Native HUD: Bauplan fehlt: Höhle bei Adorf" plan1.log
+          ausbau lair-3,until:Baupläne_1/4:6000,key:b,$U,hud:upgrade-0,wait:5,hud:upgrade,wait:5,save,wait:5 | tee plan2.log
+          grep -q "Native HUD: Ausgebaut. Armbrust fertig ausgebaut" plan2.log
+          grep -q "Model tower-5:" plan2.log
+          ausbau load,wait:5,key:n,wait:4500 | tee plan3.log
+          grep -Eq "^Cues:.* shot.archer-shot=[1-9][0-9]" plan3.log
+          grep -q "Baupläne 1/4" plan3.log
           # Wut und Boni: Mit kleiner Leiste zünden alle drei Superkräfte, Wilma holt einen Bonus; im Tutorial gibt es beides nicht.
           mkdir wut && cp -r project.json audio.json levels prefabs assets effects wut/ && cp rich/game.json wut/
           python3 -c "import json; b = json.load(open('balance.json')); b['rage']['need'] = 3; b['bonus']['every'] = 2; json.dump(b, open('wut/balance.json', 'w'))"
@@ -383,7 +395,6 @@ jobs:
           grep -q "Native HUD: Türme: 1" siege2.log
           if grep -E "Cannot (spawn|remove)|Unknown model" siege?.log; then exit 1; fi
           if grep -hE "Cannot (spawn|remove)" horde?.log; then exit 1; fi
-          mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets effects voll/ && cp rich/game.json voll/
           timeout 150 build/fuh_tower_defense voll --quality standard --level adorf --pick barrel-3,barrel-3,barrel-4,barrel-4,key:n,wait:2690,barrel-3,wait:90 2>&1 | tee blast.log
           grep -Eq "Native HUD: Besiegt: (8|9|[1-9][0-9])" blast.log
           # Freies Bauen: Türme und Fallen neben den Bauplätzen, belegter Boden abgelehnt, höchstens acht Türme, Speichern und Laden, eine Nacht damit.

@@ -98,6 +98,10 @@ EFFECTS = {
     "hero-gold": ("Goldrausch", [burst("glanz", GOLD, .55, 70, 5, 1.1, gravity=-6, drag=.6, spread=.9, box=(1.2, .1, 1.2), over=.3)]),
     "hail-hit": ("Glühender Pfeil schlägt ein", [
         burst("funken", (1, .62, .18, .95), .38, 16, 6, .4, gravity=-9, drag=1.0, spread=1.4, streak=.03, over=.05)]),
+    "fire-hit": ("Feuerkugel zerplatzt", [
+        burst("feuer", (.42, .36, .32, .95), 10, 14, 7, 1.0, gravity=3, drag=2.6, grow=1.0, alpha=True, volume=6, hot=1.15, box=(.8, .3, .8)),
+        burst("glut", EMBER, .45, 54, 10, .9, gravity=-9, drag=.8, spread=1.5, streak=.035),
+        flash((1, .52, .16), 5, 2.6, .4)]),
     "roller-hit": ("Feuerwalze rollt darüber", [
         burst("feuer", (.42, .36, .32, .95), 8, 9, 6, .9, gravity=3, drag=2.4, grow=1.0, alpha=True, volume=5, hot=1.15, box=(.7, .2, .7)),
         burst("glut", EMBER, .42, 34, 9, .8, gravity=-7, drag=.8, spread=1.4, streak=.035)]),

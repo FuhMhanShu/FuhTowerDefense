@@ -1,4 +1,9 @@
 #include "../balance.hpp"
+#include "../plans.hpp"
+#include "../slots.hpp"
+
+#include <fstream>
+#include <iterator>
 
 #include <iostream>
 
@@ -15,6 +20,41 @@ int main() {
             check(after.splash >= before.splash && after.slow >= before.slow && after.slowSeconds >= before.slowSeconds, "nichts wird schlechter");
             check(after.cost > 0 && after.slow < 1.f, "Preis, und niemand bleibt ganz stehen");
         }
+    // Stufe 4 und 5: Jede Richtung schlägt Stufe 3, Stufe 5 schlägt Stufe 4, und zu jeder gibt es genau einen Bauplan an einem Ort, den es gibt.
+    for (int type = 0; type < int(towerTypes.size()); ++type) {
+        check(topLevel(type) == (towerTypes[std::size_t(type)].splits() ? 5 : 3), "Zahl der Stufen");
+        for (int path = 0; path < 2 && towerTypes[std::size_t(type)].splits(); ++path) {
+            const auto& way = towerTypes[std::size_t(type)].paths[std::size_t(path)];
+            for (int level = towerLevels; level < topLevel(type); ++level) {
+                const auto &before = levelOf(type, level - 1, path), &after = levelOf(type, level, path);
+                check(damagePerSecond(after) * float(1 + after.pierce) > damagePerSecond(before) * float(1 + before.pierce) && after.range > before.range && after.splash >= before.splash, "jede Stufe einer Richtung ist besser");
+                check(after.cost > towerTypes[std::size_t(type)].levels[2].cost && after.iron > before.iron, "und kostet mehr, dazu Eisen");
+                check(after.crew > 1 || after.pierce > 0 || after.pieces > 0 || after.fireSeconds > 0.f, "mit einer eigenen Fähigkeit");
+            }
+            int plans = 0;
+            for (const auto& kind : planKinds) plans += std::string(kind.id) == way.id && std::ifstream(std::string("levels/") + kind.level + ".json").good();
+            check(plans == 1 && planName(way.id).find(way.name) != std::string::npos, "ein Bauplan mit Fundort");
+        }
+    }
+    check(towerHealth[4] > towerHealth[3] && towerHealth[3] > towerHealth[2], "hohe Stufen halten mehr aus");
+    check(crewPlaces(1).empty() && crewPlaces(3).size() == 3 && towerTypes[0].levels[1].crew == 2, "Schützen auf der Plattform");
+    {
+        // Spielstand: Richtung und Pläne bleiben, ein alter ohne Richtung behält Stufe 3.
+        BuildSelection built;
+        built.built["tower-slot-1"].level = 4, built.built["tower-slot-1"].path = 1;
+        built.built["tower-slot-2"].level = 2;
+        BuildSelection loaded;
+        readKept(writeKept(built), loaded);
+        check(loaded.built["tower-slot-1"].level == 4 && loaded.built["tower-slot-1"].path == 1 && loaded.built["tower-slot-2"].level == 2 && loaded.built["tower-slot-2"].path == -1, "Stufen im Spielstand");
+        built.built["tower-slot-2"].level = 4; // kaputt: Stufe 5 ohne Richtung
+        readKept(writeKept(built), loaded);
+        check(loaded.built["tower-slot-2"].level == 2, "ohne Richtung höchstens Stufe 3");
+        Plans plans, back;
+        plans.found.insert("hail");
+        readKept(writeKept(plans), back);
+        check(back.has("hail") && !back.has("volley"), "Baupläne im Spielstand");
+        check(attackerOf("tower-slot-1", loaded.built["tower-slot-1"], 0.f, {}).pierce > 0, "Scharfschütze durchschlägt");
+    }
     const auto &archer = towerTypes[0].levels[0], &catapult = towerTypes[1].levels[0], &frost = towerTypes[2].levels[0];
     // Freies Bauen: Die ersten fünf kosten überall gleich viel, jeder weitere mehr, und irgendwann ist Schluss.
     check(towerPrice(0, 0) == archer.cost && towerPrice(0, towerSlots - 1) == archer.cost, "die üblichen Türme zum Grundpreis");
@@ -101,8 +141,8 @@ int main() {
         const bool read = fuhglgraphics::io::parseJson(broken, root, &problem) && readBalance(root, problem);
         if (read || problem.find(where) == std::string::npos) { std::cerr << "  erwartet \"" << where << "\", gemeldet \"" << problem << "\"\n"; check(false, "Fehler in balance.json erkannt"); }
     };
-    rejects("\"damage\": 3, \"interval\": 0.55", "\"damage\": -1, \"interval\": 0.55", "towers.archer.levels[1].damage");
-    rejects("\"damage\": 3, \"interval\": 0.55", "\"dmg\": 3, \"interval\": 0.55", "towers.archer.levels[1].dmg");
+    rejects("\"damage\": 2.2, \"interval\": 0.8", "\"damage\": -1, \"interval\": 0.8", "towers.archer.levels[1].damage");
+    rejects("\"damage\": 2.2, \"interval\": 0.8", "\"dmg\": 2.2, \"interval\": 0.8", "towers.archer.levels[1].dmg");
     rejects("\"cost\": 100, ", "", "towers.archer.levels[0].cost");
     rejects("\"cost\": 100", "\"cost\": 99.5", "ganze Zahl");
     rejects("\"king\": 1}", "\"king\": 2}", "nights[2]");

@@ -107,6 +107,7 @@ int main(int argc, char** argv) {
         const auto skill = towerdefense::skillText(registry), trap = towerdefense::trapText(registry);
         lines.push_back(!skill.empty() ? skill : !trap.empty() ? trap : towerdefense::wallText(registry));
         lines.push_back(towerdefense::defeatedText(registry) + ", " + towerdefense::arrivedText(registry));
+        if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) lines.back() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size());
         lines.back() += ", " + towerdefense::lairText(registry);
         lines.push_back(towerdefense::heroText(registry));
         if (const auto placing = towerdefense::placingText(registry); !placing.empty()) lines.push_back(placing);

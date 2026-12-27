@@ -9,7 +9,7 @@ Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story
 | [Reise](reise.md) | Karte des Vogtlands, Hilferufe, Dungeons am Weg, gehaltene und gefallene Orte |
 | [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
-| [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
+| [Türme und Skills](tuerme.md) | vier Waffen, bis zu fünf Stufen, Baupläne, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Ölfass, Balkenfalle |
 | [Wut, Superkräfte und Boni](wut.md) | Pfeilhagel, Feuerwalze, Walkürensturm und was Besiegte fallen lassen |

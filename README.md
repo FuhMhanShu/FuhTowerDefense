@@ -53,7 +53,7 @@ Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 | Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, drei Dungeons am Weg, Speichern am Tag | Drachenhöhle Syrau, Finale in Plauen, freies Umland |
 | [Klänge und Musik](docs/concepts/audio.md): 86 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
-| Armbrust, Katapult, Frost, Magie mit je drei Stufen, Skillbaum | Türme der anderen Epochen |
+| Armbrust, Katapult, Frost, Magie mit bis zu fünf Stufen, Baupläne als Beute, Skillbaum | Türme der anderen Epochen |
 | Zaun, Palisade, Steinmauer, Tore, Gräben, freie Wegsuche der Horde | |
 | Rollstein, Ölfass, Balkenfalle | |
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |

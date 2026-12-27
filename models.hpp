@@ -71,6 +71,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames8 = job([] { return horde_models::kingAttack(); });
     auto frames9 = job([] { return tower::shootFrames(12); });
     auto frames10 = job([] { return weapons::catapultFrames(10); });
+    auto snipers = job([] { return tower::shootFrames(12, .016f, true); });
+    auto burners = job([] { return weapons::catapultFrames(10, true); });
     auto frames11 = job([] { return weapons::frostFrames(10); });
     auto frames12 = job([] { return weapons::magicFrames(12); });
     auto frames13 = job([] { return props::chestFrames(); });
@@ -78,7 +80,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
     auto figures = job(undead::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
     auto homes = job(siedlung::groups);
-    const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2);
+    const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2), keep4 = tower::mesh(3), keep5 = tower::mesh(4);
     const auto castle = props::baseParts();
     const auto bergfried = osterburg::bergfried(), ring = osterburg::ringWall(), turret = osterburg::wallTower();
     const auto oldPalace = osterburg::oldPalace(), newPalace = osterburg::newPalace();
@@ -87,6 +89,17 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
     const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
+    const auto glowing = [](const char* name, std::vector<fuhgl::render::MeshData> frames, fuhgl::math::Vec3 light) {
+        Model model{name, std::move(frames), 0.f};
+        model.shine[0] = light.x, model.shine[1] = light.y, model.shine[2] = light.z;
+        return model;
+    };
+    const auto halved = [](std::vector<fuhgl::render::MeshData> frames) {
+        for (auto& frame : frames)
+            for (std::size_t v = 0; v < frame.vertexCount(); ++v)
+                for (int k = 0; k < 3; ++k) frame.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + std::size_t(k)] *= .6f;
+        return frames;
+    };
     std::vector<Model> models{Model{"zombie", frames0.get(), 1.1f},
             Model{"zombie-death", frames1.get(), 0.f},
             Model{"zombie-attack", frames2.get(), 0.f},
@@ -109,6 +122,14 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
             Model{"tower-3", {keep3.rest}, 0.f, keep3.surface, "stone"},
+            Model{"tower-4", {keep4.rest}, 0.f, keep4.surface, "stone"},
+            Model{"tower-5", {keep5.rest}, 0.f, keep5.surface, "stone"},
+            Model{"sniper", snipers.get(), 0.f},
+            Model{"sniper-shot", weapons::longBolt(), 0.f},
+            Model{"catapult-fire", burners.get(), 0.f},
+            glowing("fire-shot", weapons::fireBall(), {.5f, .2f, .03f}),
+            Model{"fire-hit", puffModel({1.f, .45f, .08f}, 2.4f), 0.f},
+            Model{"hail-piece", halved(weapons::boulder()), 0.f},
             Model{"archer", frames9.get(), 0.f},
             Model{"archer-shot", weapons::bolt(), 0.f},
             Model{"archer-hit", weapons::boltHit(), 0.f},

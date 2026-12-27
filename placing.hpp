@@ -119,7 +119,7 @@ inline Materials sectionWorth(const std::string& id, int stage, float health) {
 }
 inline int towerWorth(const Tower& tower) {
     int paid = 0;
-    for (int i = 0; i <= tower.level; ++i) paid += towerTypes[std::size_t(tower.type)].levels[std::size_t(i)].cost;
+    for (int i = 0; i <= tower.level; ++i) paid += levelOf(tower.type, i, tower.path).cost;
     return int(float(paid) * refund);
 }
 
