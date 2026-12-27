@@ -230,6 +230,19 @@
         {"at": 116, "zombie": 24, "runner": 14, "tubist": 2, "fiddler": 2},
         {"at": 136, "zombie": 30, "knight": 4, "tank": 1, "drummer": 2, "maestro": 1, "king": 1}
       ]
+    ],
+    "nacht-der-glocke": [
+      [
+        {"at": 0, "zombie": 34, "crawler": 14},
+        {"at": 13, "runner": 34, "knight": 6},
+        {"at": 28, "zombie": 36, "thrower": 5, "tank": 2, "siege": 1},
+        {"at": 46, "zombie": 24, "plague": 14, "fiddler": 2, "drummer": 2},
+        {"at": 64, "runner": 36, "crawler": 14},
+        {"at": 80, "zombie": 36, "tank": 3, "thrower": 4, "siege": 1},
+        {"at": 98, "knight": 16, "zombie": 24, "plague": 8},
+        {"at": 116, "zombie": 30, "runner": 24, "tubist": 3, "maestro": 1},
+        {"at": 136, "zombie": 48, "knight": 8, "tank": 2, "king": 1}
+      ]
     ]
   },
   "tutorialNight": [{"at": 0, "zombie": 5}, {"at": 10, "zombie": 7}, {"at": 22, "zombie": 6, "runner": 2}],
@@ -267,6 +280,7 @@
     "valkyries": {"seconds": 5, "beat": 0.45, "damage": 45, "radius": 2.6, "push": 4, "heal": 0.5}
   },
   "bonus": {"every": 24, "seconds": 20, "gold": 40, "doubleSeconds": 10, "doubleFactor": 2, "frostSeconds": 6, "frostSlow": 0.7},
+  "story": {"kingHealth": 2.5, "bellDamage": 14, "bellPush": 4, "bellStrokes": 3, "bellBeat": 1.4, "vineRadius": 11, "vineSlow": 0.45, "vineEvery": 22, "vineSeconds": 5},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,

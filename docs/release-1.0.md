@@ -7,14 +7,15 @@ Stand: 27.12.2026. Diese Übersicht trennt den spielbaren Entwicklungsstand vom 
 | Bereich | Vorhanden |
 | --- | --- |
 | Einstieg | Tutorial und Riss im heutigen Plauen (Am Milmesgrund) |
-| Mittelalter-Reise | Adorf, Elsterberg, Osterburg (Weida), Markneukirchen; fünf Nächte pro Ort, Hilferufe, Nachschub, Rückeroberung |
-| Dungeons | Gruft unter Adorf, Raubritterkeller, Versunkene Kapelle, Alter Stollen; Dunkelheit, Fackeln, Wilmas Laterne, Wächter und Anführer |
+| Kampagne | Gespräche und Bildtafeln, fünf Glockenteile, Nacht der Glocke, Finale in Plauen, zwei Enden, Epilog, Abspann; Nebenaufgabe Moosmann |
+| Mittelalter-Reise | Adorf, Syrau, Osterburg (Weida), Elsterberg, Markneukirchen, Greiz, Voigtsberg, Mylau, Pöhl und Plauen; fünf Nächte pro Ort, Hilferufe, Nachschub, Rückeroberung |
+| Dungeons | Gruft unter Adorf, Drachenhöhle unter Syrau, Raubritterkeller, Versunkene Kapelle, Alter Stollen; Dunkelheit, Fackeln, Wilmas Laterne, Wächter und Anführer |
 | Rollenspiel | Wilma, vier Aspekte mit acht Fähigkeiten, Stufen, Ausrüstung, Beute |
 | Verteidigung | vier Turmarten, freies Platzieren von Türmen und Fallen, Mauern und Tore, Gräben, Wut, drei Superkräfte und Boni |
 | Progression | Armbrust und Katapult mit fünf Stufen und zwei Ausbaurichtungen, Baupläne als Beute |
 | Technik | Reisekarte, Spielstände am Tag, Grafikoptionen, Klänge und Musik, automatisierte Prüfungen unter Linux x64 |
 
-Die heutige Reise endet, wenn alle vier Verteidigungsorte gehalten sind. Das ist noch nicht das Ende der erzählten Kampagne.
+Die Kampagne lässt sich vom Prolog bis zum Abspann spielen: Glocke gießen, Plauen halten, eines von zwei Enden wählen. Die Haken unten folgen erst nach Spieltests ohne Entwicklerhilfe.
 
 Als Regie- und Stilreferenz ist der [erste Trailer-Prototyp für das Spielintro](concepts/spielintro.md) vorhanden. Die Integration, Qualitätsabnahme und der finale Store-Trailer sind weiterhin offen.
 

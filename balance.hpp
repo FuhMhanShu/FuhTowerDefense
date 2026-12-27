@@ -6,6 +6,7 @@
 #include "enemies.hpp"
 #include "held.hpp"
 #include "journey.hpp"
+#include "story.hpp"
 #include "gear.hpp"
 #include "lairs.hpp"
 #include "sky.hpp"
@@ -94,7 +95,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "story", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -309,6 +310,19 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(prize, "bonus", "doubleFactor", doubleFactor, 1, 20);
     in.number(prize, "bonus", "frostSeconds", frostSeconds, 0, 300);
     in.number(prize, "bonus", "frostSlow", frostSlow, 0, .95);
+
+    const auto& tale = in.object(root, "", "story", {"kingHealth", "bellDamage", "bellPush", "bellStrokes", "bellBeat", "vineRadius", "vineSlow", "vineEvery", "vineSeconds"});
+    in.number(tale, "story", "kingHealth", finalKingHealth, 1, 100);
+    in.number(tale, "story", "bellDamage", bellDamage, 0, 1e5);
+    in.number(tale, "story", "bellPush", bellPush, 0, 20);
+    in.number(tale, "story", "bellStrokes", bellStrokes, 1, 12);
+    in.number(tale, "story", "bellBeat", bellBeat, .2, 10);
+    in.number(tale, "story", "vineRadius", vineRadius, 1, 40);
+    in.number(tale, "story", "vineSlow", vineSlow, 0, .95);
+    in.number(tale, "story", "vineEvery", vineEvery, 1, 600);
+    in.number(tale, "story", "vineSeconds", vineSeconds, 0, 60);
+    if (in.ok() && !placeNights.count(bellNight)) in.fail(std::string("placeNights.") + bellNight, "fehlt: die Nacht, in der die Glocke gegossen wird");
+    if (in.ok() && placeNights.at(bellNight).size() != 1) in.fail(std::string("placeNights.") + bellNight, "braucht genau eine Nacht");
 
     const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "beamBrake", "boulder", "barrel", "beam"});
     in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);
@@ -544,6 +558,73 @@ bool readJourney(const fuhglgraphics::io::Json& root, const Exists& exists, std:
     return true;
 }
 
+/// assets/geschichte.json: Personen, Szenen und Abspann.
+inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
+    using Json = fuhglgraphics::io::Json;
+    BalanceReader in;
+    in.object(root, "geschichte.json", "", {"formatVersion", "people", "scenes", "credits"});
+    for (const char* key : {"people", "scenes", "credits"}) if (!root.at(key).isArray()) in.fail(key, "fehlt oder ist keine Liste");
+    if (!in.ok()) { error = in.error; return false; }
+    std::vector<Person> newPeople;
+    std::vector<Scene> newScenes;
+    std::vector<std::string> newCredits;
+    std::set<std::string> known;
+    const auto allowed = [&](const Json& json, const std::string& path, const std::set<std::string>& keys) {
+        if (!json.isObject()) { in.fail(path, "ist kein Objekt"); return; }
+        for (const auto& [name, value] : json.obj) if (!keys.count(name)) in.fail(path + "." + name, "unbekannt (Tippfehler?)");
+    };
+    for (std::size_t i = 0; in.ok() && i < root.at("people").arr.size(); ++i) {
+        const Json& json = root.at("people").arr[i];
+        const std::string path = "people[" + std::to_string(i) + "]";
+        allowed(json, path, {"id", "name", "picture"});
+        newPeople.push_back({in.line(json, path, "id", 40), in.line(json, path, "name", 40), in.line(json, path, "picture", 40)});
+        if (!known.insert(newPeople.back().id).second) in.fail(path + ".id", "gibt es schon");
+    }
+    known.clear();
+    std::set<std::string> found;
+    for (std::size_t i = 0; in.ok() && i < root.at("scenes").arr.size(); ++i) {
+        const Json& json = root.at("scenes").arr[i];
+        const std::string path = "scenes[" + std::to_string(i) + "]";
+        allowed(json, path, {"id", "when", "place", "title", "picture", "part", "choice", "lines"});
+        Scene scene;
+        scene.id = in.line(json, path, "id", 40);
+        scene.when = in.line(json, path, "when", 40);
+        if (!known.insert(scene.id).second) in.fail(path + ".id", scene.id + " gibt es schon");
+        if (in.ok() && std::find(sceneTriggers.begin(), sceneTriggers.end(), scene.when) == sceneTriggers.end()) in.fail(path + ".when", "kein bekannter Auslöser");
+        if (json.isObject() && json.contains("place")) scene.place = in.line(json, path, "place", 40);
+        if (in.ok() && json.contains("picture")) scene.picture = in.line(json, path, "picture", 40), scene.title = in.line(json, path, "title", 60);
+        if (in.ok() && json.contains("part")) {
+            scene.part = in.line(json, path, "part", 40);
+            if (std::none_of(bellParts.begin(), bellParts.end(), [&](const BellPart& part) { return scene.part == part.id; })) in.fail(path + ".part", "kein Teil der Glocke");
+            found.insert(scene.part);
+        }
+        scene.choice = in.ok() && json.contains("choice") && json.at("choice").boolean;
+        if (in.ok() && (!json.at("lines").isArray() || json.at("lines").arr.empty())) in.fail(path + ".lines", "braucht mindestens eine Zeile");
+        if (in.ok())
+            for (std::size_t k = 0; in.ok() && k < json.at("lines").arr.size(); ++k) {
+                const Json& line = json.at("lines").arr[k];
+                const std::string here = path + ".lines[" + std::to_string(k) + "]";
+                if (!line.isArray() || line.arr.size() != 2 || !line.arr[0].isString() || !line.arr[1].isString() || line.arr[1].str.empty()) { in.fail(here, "braucht Person und Text"); break; }
+                StoryLine text{-1, line.arr[1].str};
+                for (std::size_t p = 0; p < newPeople.size(); ++p) if (newPeople[p].id == line.arr[0].str) text.who = int(p);
+                if (text.who < 0 && !line.arr[0].str.empty()) in.fail(here, line.arr[0].str + " steht nicht in people");
+                if (text.text.size() > 260) in.fail(here, "ist länger als 260 Zeichen");
+                scene.lines.push_back(std::move(text));
+            }
+        newScenes.push_back(std::move(scene));
+    }
+    for (const auto& part : bellParts) if (in.ok() && !found.count(part.id)) in.fail("scenes", std::string("keine Szene bringt das Teil ") + part.id);
+    for (std::size_t i = 0; in.ok() && i < root.at("credits").arr.size(); ++i) {
+        if (!root.at("credits").arr[i].isString()) in.fail("credits[" + std::to_string(i) + "]", "ist kein Text");
+        else newCredits.push_back(root.at("credits").arr[i].str);
+    }
+    if (!in.ok()) { error = in.error; return false; }
+    people = std::move(newPeople);
+    scenes = std::move(newScenes);
+    storyCredits = std::move(newCredits);
+    return true;
+}
+
 inline bool loadBalance(const std::string& path, std::string& error) {
     std::ifstream file(path, std::ios::binary);
     if (!file) { error = path + " fehlt oder ist nicht lesbar"; return false; }
@@ -559,6 +640,12 @@ inline bool loadBalance(const std::string& path, std::string& error) {
     fuhglgraphics::io::Json journey;
     const auto exists = [&](const std::string& id) { return std::filesystem::exists(folder / "levels" / (id + ".json")); };
     if (!fuhglgraphics::io::parseJson(journeyText, journey, &error) || !readJourney(journey, exists, error)) { error = journeyPath.string() + ": " + error; return false; }
+    const auto storyPath = folder / "assets" / "geschichte.json";
+    std::ifstream storyFile(storyPath, std::ios::binary);
+    if (!storyFile) { error = storyPath.string() + " fehlt oder ist nicht lesbar"; return false; }
+    const std::string storyText{std::istreambuf_iterator<char>(storyFile), {}};
+    fuhglgraphics::io::Json story;
+    if (!fuhglgraphics::io::parseJson(storyText, story, &error) || !readStory(story, error)) { error = storyPath.string() + ": " + error; return false; }
     return true;
 }
 

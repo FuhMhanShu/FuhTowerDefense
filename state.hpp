@@ -10,6 +10,7 @@
 #include "rage.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
+#include "story.hpp"
 #include "traps.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
@@ -40,6 +41,7 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& value) { out.obj["hero"] = writeKept(value); });
                 registry.each<Growth>([&](entity::Entity, const Growth& value) { out.obj["growth"] = writeKept(value); });
                 registry.each<Rage>([&](entity::Entity, const Rage& value) { out.obj["rage"] = writeKept(value); });
+                registry.each<Story>([&](entity::Entity, const Story& value) { out.obj["story"] = writeKept(value); });
                 registry.each<Plans>([&](entity::Entity, const Plans& value) { out.obj["plans"] = writeKept(value); });
                 registry.each<Waves>([&](entity::Entity, const Waves& value) { out.obj["waves"] = writeKept(value); });
                 registry.each<Loot>([&](entity::Entity, const Loot& value) { out.obj["loot"] = writeKept(value); });

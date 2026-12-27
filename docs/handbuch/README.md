@@ -9,6 +9,7 @@ Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den v
 | Kapitel | Inhalt |
 | --- | --- |
 | [Reise](reise.md) | Karte des Vogtlands, Hilferufe, Dungeons am Weg, gehaltene und gefallene Orte |
+| [Geschichte](geschichte.md) | Gespräche, die Teile der Glocke, der Moosmann, das Ende |
 | [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, bis zu fünf Stufen, Baupläne, Skillbaum |
@@ -35,7 +36,7 @@ Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspr
 
 - **N** startet die Nacht sofort.
 - **Verloren** ist ein Ort, wenn alle 40 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben. Du kannst ihn [zurückerobern](reise.md#ein-ort-fällt).
-- **Gehalten** ist er nach der fünften Nacht. Wer alle vier derzeit spielbaren Verteidigungsorte hält, hat die aktuelle Reise gewonnen. Das geplante Kampagnenfinale folgt erst mit der weiteren Entwicklung.
+- **Gehalten** ist er nach der fünften Nacht. Die Kampagne endet in Plauen, sobald die [Glocke](geschichte.md) gegossen und die Stadt gehalten ist.
 
 ![Morgen, Mittag, Nacht und Gewitter](../images/himmel-wetter.jpg)
 

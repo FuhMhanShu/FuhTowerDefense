@@ -3,6 +3,7 @@
 
 #include "enemies.hpp"
 #include "journey.hpp"
+#include "story.hpp"
 #include "sky.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -74,7 +75,7 @@ inline bool startsWith(const std::string& id, std::initializer_list<const char*>
     return std::any_of(parts.begin(), parts.end(), [&](const char* part) { return id.rfind(part, 0) == 0; });
 }
 inline bool isBuildPlace(const std::string& id) { return startsWith(id, {"tower-slot-", "wall-", "gate-", "ditch-", "boulder-", "barrel-", "beam-"}); }
-inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe", "riss"}); }
+inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe", "riss", "stumpf"}); }
 
 inline WeatherKind currentWeather(const Clock& clock) {
     return clock.preview >= 0 ? WeatherKind(clock.preview) : plannedWeather(clock.day, clock.phase, clock.time);
@@ -97,7 +98,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     registry.emplace<runtime::Daylight>(state, sky);
                 }
                 Clock clock = *registry.get<Clock>(state);
-                const bool resting = heldHere(registry), reading = mapOpen(registry) || onTheWay(registry) || clock.reading;
+                const bool resting = heldHere(registry), reading = mapOpen(registry) || storyOpen(registry) || onTheWay(registry) || clock.reading;
                 if (!(clock.phase == Phase::Day && (resting || reading))) clock.time += step.seconds; // über der Karte und in Sicherheit steht die Zeit
 
                 // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore, B: Turmart, K und L: Skillbaum.
@@ -114,7 +115,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     clock.skillOrders += command.name == "key.k" && clock.build && !currentLevel(registry).dungeon; // beim Helden: sein Können, growth.hpp
                     if (command.name == "key.k" && (!clock.build || currentLevel(registry).dungeon)) clock.pressed.push_back("hero-skills");
                     for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.x", "bladestorm"}, {"key.q", "bolt"}, {"key.j", "thunder"}, {"key.g", "cry"}, {"key.p", "circle"},
-                                                     {"key.r", "place-turn"}, {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}, {"key.y", "power"}, {"key.z", "power"}})
+                                                     {"key.r", "place-turn"}, {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}, {"key.y", "power"}, {"key.z", "power"}, {"key.c", "story-next"}})
                         if (command.name == key) clock.pressed.push_back(button);
                     if (command.name == "key.i") clock.build = false;
                     if (command.name.rfind("hud.", 0) == 0) clock.pressed.push_back(command.name.substr(4));
@@ -128,10 +129,16 @@ inline fuhgame::project::NativeSystem daySystem() {
                     if (isBuildPlace(picked.id)) clock.build = true;
                     else if (isHeroPlace(picked.id)) clock.build = false;
                 });
-                registry.each<runtime::PickTarget>([&](entity::Entity, runtime::PickTarget& target) { target.active = clock.build || !isBuildPlace(target.id); });
+                const bool marked = currentStory(registry).stumps.count(currentLevel(registry).id) > 0;
+                registry.each<runtime::PickTarget>([&](entity::Entity, runtime::PickTarget& target) {
+                    target.active = target.id == stump ? !marked : clock.build || !isBuildPlace(target.id); // ein gezeichneter Stumpf braucht keinen Klick mehr
+                });
 
                 tutorialNights = onTutorial(registry);
-                if (!currentLevel(registry).dungeon) nightPlace = currentLevel(registry).id;
+                if (!currentLevel(registry).dungeon) {
+                    nightPlace = currentLevel(registry).id;
+                    registry.each<Journey>([&](entity::Entity, const Journey& journey) { if (journey.calling) nightPlace = bellNight; });
+                }
                 if (tutorialNights) { // schönes Wetter; der Tag wartet, bis der Spieler so weit ist
                     clock.preview = int(WeatherKind::Sunny);
                     if (clock.phase == Phase::Day) clock.time = std::min(clock.time, daySeconds * .35);

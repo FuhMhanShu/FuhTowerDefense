@@ -140,12 +140,40 @@ def write_level(name, objects, seed, landscape, messages, ambience, look, size=S
         "logic": {"variables": [], "timers": [], "rules": [
             {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome()]},
         "ambience": ambience}
+    story_places(level)
     register(name)
     farm(level, seed, look, **fields)
     level["world"]["landscape"]["scenery"] += [{"model": m, "x": x, "z": z, "turn": t} for m, x, z, t in scenery]
     level_ground(level)
     (ROOT / f"levels/{name}.json").write_text(json.dumps(level, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(objects), "Platzierungen")
+
+
+def story_places(level):
+    """Der Baumstumpf des Moosmanns in jedem Ort, dazu der Platz der Glocke in Adorf und Plauen: neben einer Kiste, dort kommt Wilma sicher hin."""
+    objects = level["authored"]
+    at = {o["id"]: o["transform"]["translation"] for o in objects}
+    pattern = next(o for o in objects if o["id"] == "waypoint-2")
+    wanted = {"stumpf": "chest-1", **({"glocke": "chest-2"} if level["id"] in ("adorf", "plauen") else {})}
+    level["authored"] = objects = [o for o in objects if o["id"] not in wanted]
+    route = [at[k] for k in ("zombie-spawn", "waypoint-1", "waypoint-2", "waypoint-3", "waypoint-4", "base") if k in at]
+    for name, beside in wanted.items():
+        x, y, z = at[beside]
+        near = min(((ax, az, bx, bz) for (ax, _, az), (bx, _, bz) in zip(route, route[1:])), key=lambda s: segment(x, z, *s))
+        dx, dz = near[2] - near[0], near[3] - near[1]
+        n = math.hypot(dx, dz)
+        x, z = round(x + 4.5 * dx / n, 1), round(z + 4.5 * dz / n, 1)  # längs des Weges, dann bleibt der Abstand zur Straße
+        place = json.loads(json.dumps(pattern))
+        place["id"] = name
+        place["transform"]["translation"] = [x, y, z]
+        place["transform"]["rotation-degrees"] = [0, round(math.degrees(math.atan2(near[0] - x + dx / 2, near[1] - z + dz / 2)) % 360, 1), 0]
+        objects.append(place)
+
+
+def segment(x, z, ax, az, bx, bz):
+    dx, dz = bx - ax, bz - az
+    t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / max(dx * dx + dz * dz, 1e-9)))
+    return math.hypot(ax + t * dx - x, az + t * dz - z)
 
 
 def register(name):
@@ -167,3 +195,13 @@ def outcome():
     """Ob ein Ort gehalten oder gefallen ist, entscheidet das Spielmodul (journeymap.hpp); hier steht nur das Ende der Reise."""
     return [{"id": "win", "when": {"event": "variable", "source": "game.journey"}, "if": [{"variable": "game.journey", "compare": ">=", "value": 1}],
              "then": [{"do": "win", "text": "Das Horn schweigt. Das Vogtland atmet auf!"}]}]
+
+
+if __name__ == "__main__":  # setzt die Plätze der Geschichte in schon gebaute Level
+    for place in json.loads((ROOT / "assets/reise.json").read_text(encoding="utf-8"))["places"]:
+        path = ROOT / f"levels/{place['id']}.json"
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            story_places(data)
+            path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(place["id"], [o["transform"]["translation"] for o in data["authored"] if o["id"] in ("stumpf", "glocke")])

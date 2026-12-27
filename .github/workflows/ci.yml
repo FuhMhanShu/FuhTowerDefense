@@ -38,7 +38,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test story_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/story_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -85,8 +85,8 @@ jobs:
           grep -q "Native HUD: Kiste: +30 Gold" day.log
           grep -q "Native HUD: Kisten voll: 2" day.log
           # Gezeichnete Anzeige: Karten bauen und lernen, der Klick auf den Boden bewegt den Helden nur in seiner Betriebsart.
-          run --pick hud:tower-2,hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
-          test "$(grep -c "HUD button .*: pressed" hud.log)" = 6
+          run --pick hud:story-skip,wait:5,hud:tower-2,hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
+          test "$(grep -c "HUD button .*: pressed" hud.log)" = 7
           grep -q "Native HUD: Türme: 1" hud.log
           grep -q "Native HUD: Zu wenig Punkte. Schaden 0/3" hud.log
           run --pick tower-slot-1,go:-40/7,wait:5,hud:halt | tee hudbuild.log
@@ -456,6 +456,28 @@ jobs:
           setzen hud:group-2,hud:place-ditch,site:-33.6/4.1,site:-32.1/10.9,hud:place-stop,ditch-1,ditch-1,ditch-2,ditch-2,ditch-4,ditch-4,ditch-5,ditch-5,key:n,until:ist_gefallen:14000 | tee ziehen4.log
           if grep -q "Never shown" ziehen4.log; then exit 1; fi
           grep -q "NPC steps into water or walls: 0" ziehen4.log
+          # Die Geschichte: Stumpf des Moosmanns, Nacht der Glocke, Finale mit beiden Enden.
+          story() { FUHGAME_SAVE_DIR=$PWD/geschichte timeout 300 build/fuh_tower_defense klein --quality standard --level "$1" --pick "$2" 2>&1; }
+          HELD='"adorf": 1, "syrau": 1, "osterburg": 1, "elsterberg": 1, "markneukirchen": 1'
+          PARTS='"parts": {"kloeppel": 1, "erz": 1, "krone": 1, "form": 1, "ton": 1}'
+          story adorf stumpf,until:Stümpfe_1:3000,hud:story-skip,wait:5,save | tee moos.log
+          grep -Eq "^Cues:.* moss.mark=1" moos.log
+          python3 tests/spielstand.py geschichte "{\"journey\": {\"held\": {$HELD}, \"visited\": {$HELD}}, \"story\": {$PARTS}, \"clock\": {\"day\": 3}, \"waves\": {\"day\": 3, \"nights\": 3}}"
+          story adorf load,wait:30,hud:cast,until:Szene_nacht-der-glocke:12000 | tee glocke.log
+          if grep -Eq "Never shown|not there" glocke.log; then exit 1; fi
+          grep -Eq "^Cues: bell.ring=1 .*king.comes=1 .*story.board=1" glocke.log
+          grep -q "Glocke gegossen" glocke.log
+          story plauen wait:30,save > /dev/null
+          python3 tests/spielstand.py geschichte "{\"journey\": {\"bell\": 1, \"held\": {$HELD}, \"visited\": {$HELD, \"plauen\": 1}}, \"story\": {$PARTS, \"stumps\": {\"adorf\": 1, \"greiz\": 1, \"syrau\": 1}}, \"clock\": {\"day\": 3}, \"waves\": {\"day\": 2, \"nights\": 2, \"lives\": 40}}"
+          story plauen load,wait:30,key:n,wait:1500,hud:bell,until:Szene_enthuellung:16000,save | tee finale.log
+          if grep -Eq "Never shown|not there" finale.log; then exit 1; fi
+          grep -Eq "^Cues:.* bell.ring=3 .*king.comes=1 .*moss.vines=[1-9]" finale.log
+          SKIP=hud:story-skip,wait:5
+          story plauen load,wait:5,$SKIP,hud:ending-release,wait:5,$SKIP,$SKIP,hud:story-on,wait:5 | tee ende1.log
+          if grep -Eq "not there|Game won" ende1.log; then exit 1; fi
+          grep -q "Ende release" ende1.log
+          story plauen load,wait:5,$SKIP,hud:ending-horn,wait:5,$SKIP,$SKIP,hud:story-end,wait:5 | tee ende2.log
+          grep -q "Game won" ende2.log
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

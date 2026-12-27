@@ -93,7 +93,9 @@ struct Journey {
     std::set<std::string> held, lost, visited;
     std::set<std::string> explored;     ///< Dungeons am Weg, in denen nichts mehr zu holen ist
     std::string next;                   ///< dorthin führt die Treppe eines Dungeons am Weg
+    bool bell = false;                  ///< die geweihte Glocke ist gegossen; vorher ruft der letzte Ort nicht
     // Nur für die Anzeige:
+    bool calling = false;               ///< die Nacht der Glocke läuft: Der gehaltene Ort wird noch einmal angegriffen
     bool open = false, forced = false;  ///< Karte; `forced`: Der Ort ist gefallen, es bleibt nur die Reise
     bool leaving = false;
     bool gift = false;                  ///< Ankunft in einem neuen Ort: Die Leute legen zusammen
@@ -108,7 +110,10 @@ struct Journey {
         if (held.count(level)) return Held;
         if (lost.count(level)) return Lost;
         const int at = placeOf(level);
-        return at >= 0 && (level == here || visited.count(level) || int(held.size()) >= places[std::size_t(at)].needs) ? Called : Waiting;
+        if (at < 0) return Waiting;
+        if (level == here || visited.count(level)) return Called;
+        const auto& place = places[std::size_t(at)];
+        return int(held.size()) >= place.needs && (bell || !place.finale) ? Called : Waiting;
     }
 };
 
@@ -123,6 +128,7 @@ inline Json writeKept(const Journey& journey) {
     out.obj["explored"] = json(journey.explored);
     out.obj["next"] = json(journey.next);
     out.obj["gift"] = json(journey.gift ? 1.0 : 0.0);
+    out.obj["bell"] = json(journey.bell ? 1.0 : 0.0);
     return out;
 }
 inline void readKept(const Json& from, Journey& journey) {
@@ -137,6 +143,9 @@ inline void readKept(const Json& from, Journey& journey) {
     int gift = 0;
     readNumber(from, "gift", gift);
     journey.gift = gift != 0;
+    int bell = 0;
+    readNumber(from, "bell", bell);
+    journey.bell = bell != 0;
 }
 
 inline Journey currentJourney(const fuhgame::entity::Registry& registry) {
@@ -151,11 +160,16 @@ inline bool allHeld(const Journey& journey) {
     for (const auto& place : places) if (!place.level.empty() && !journey.held.count(place.level)) return false;
     return true;
 }
+/// Im letzten Ort der Reise.
+inline bool finaleHere(const fuhgame::entity::Registry& registry) {
+    const int at = placeOf(currentLevel(registry).id);
+    return at >= 0 && places[std::size_t(at)].finale;
+}
 /// Hier ist Ruhe eingekehrt: Die Uhr steht, es kommt keine Nacht mehr.
 inline bool heldHere(const fuhgame::entity::Registry& registry) {
     const auto level = currentLevel(registry);
     bool held = false;
-    registry.each<Journey>([&](fuhgame::entity::Entity, const Journey& journey) { held = journey.held.count(level.id) > 0; });
+    registry.each<Journey>([&](fuhgame::entity::Entity, const Journey& journey) { held = journey.held.count(level.id) > 0 && !journey.calling; });
     return held && !level.dungeon;
 }
 

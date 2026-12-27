@@ -60,7 +60,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                 const Place& place = places[std::size_t(placeOf(level))];
 
                 if (now.nights < 0) now.nights = waves.nights;
-                if (waves.nights > now.nights) { // ein neuer Morgen
+                if (waves.nights > now.nights && !now.calling) { // ein neuer Morgen
                     now.nights = waves.nights;
                     Supply all;
                     for (const auto& other : now.held) {
@@ -80,11 +80,10 @@ inline fuhgame::project::NativeSystem journeySystem() {
                         now.message = std::string(place.name) + " ist gehalten!";
                         now.chosen.clear();
                         now.time = 0.0;
-                        if (allHeld(now)) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.journey", 1.0}); // Regel "win"
                     }
                 }
                 const bool held = now.held.count(level) > 0;
-                if (held && !now.open && now.nights >= 0 && now.time >= 5.0 && now.time - step.seconds < 5.0 && !now.message.empty()) now.open = true; // wohin jetzt?
+                if (held && !now.open && !storyOpen(registry) && !finaleHere(registry) && now.nights >= 0 && now.time >= 5.0 && now.time - step.seconds < 5.0 && !now.message.empty()) now.open = true; // wohin jetzt?
                 if (waves.fallen && now.lost.insert(level).second) {
                     now.message = std::string(place.name) + " ist gefallen";
                     now.open = now.forced = true;
@@ -210,7 +209,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     if (isHere) there = waves;
     else if (const auto found = now.stored.find(place.level); found != now.stored.end() && found->second.contains("waves")) readKept(found->second.at("waves"), there);
     const std::string text = status == Journey::Held ? place.thanks : status == Journey::Lost ? "Die Untoten haben den Ort überrannt, von Türmen und Mauern ist nichts geblieben. Die Leute warten im Wald auf dich: Hol ihn zurück!"
-                             : playable && status == Journey::Waiting ? "Noch ist es dort ruhig. Halte zuerst " + (place.needs == 1 ? places.front().name : std::to_string(place.needs) + " Orte") + "." : place.call;
+                             : playable && status == Journey::Waiting ? place.finale && int(now.held.size()) >= place.needs ? std::string("Erst muss die geweihte Glocke klingen. Was noch fehlt, steht in Anselms Chronik.") : "Noch ist es dort ruhig. Halte zuerst " + (place.needs == 1 ? places.front().name : std::to_string(place.needs) + " Orte") + "." : place.call;
     board.info = fuhgame::hud::HudInfo{place.picture, place.name, text, -1.f, ""};
     if (status == Journey::Called || status == Journey::Held) {
         board.info->bar = float(there.nights) / float(nightCount(place.level));

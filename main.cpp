@@ -18,6 +18,7 @@
 #include "skills.hpp"
 #include "slots.hpp"
 #include "state.hpp"
+#include "storyline.hpp"
 #include "traps.hpp"
 #include "tutorial.hpp"
 #include "walls.hpp"
@@ -71,6 +72,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(outdoors(towerdefense::mendSystem()));
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
     module.systems.push_back(outdoors(towerdefense::powerSystem())); // gleich danach: schickt sie zum Bonus
+    module.systems.push_back(towerdefense::storySystem());
     module.systems.push_back(towerdefense::lairSystem());
     module.systems.push_back(towerdefense::cryptSystem());
     module.systems.push_back(towerdefense::tutorialSystem());
@@ -112,6 +114,7 @@ int main(int argc, char** argv) {
         if (const auto placing = towerdefense::placingText(registry); !placing.empty()) lines.push_back(placing);
         if (const auto fire = towerdefense::fireText(registry); !fire.empty()) lines.push_back(fire);
         if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
+        if (const auto story = towerdefense::storyText(registry); !story.empty()) lines.push_back(story);
         auto loot = towerdefense::lootText(registry);
         if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size());
         if (const auto rage = towerdefense::rageText(registry); !rage.empty()) loot.front() += ", " + rage;
@@ -129,7 +132,8 @@ int main(int argc, char** argv) {
     module.hudPictures = [art = folder / "assets/hud"] {
         auto all = towerdefense::hudart::pictures();
         towerdefense::hudart::itemPictures(all);
-        for (const char* name : {"reisekarte", "aspekte", "wilma"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
+        towerdefense::storyart::pictures(all);
+        for (const char* name : {"reisekarte", "aspekte", "wilma", "tafel-chronik", "tafel-glocke", "tafel-enthuellung", "tafel-wahl", "tafel-entlassen", "tafel-horn", "tafel-epilog"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
             if (auto picture = hud::loadHudPicture((art / (std::string(name) + ".png")).string(), name)) all.push_back(std::move(*picture));
             else std::cerr << "assets/hud/" << name << ".png fehlt, die Tafel bleibt leer\n";
         return all;

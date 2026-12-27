@@ -1102,6 +1102,28 @@
           1
         ]
       }
+    },
+    {
+      "id": "stumpf",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          15.5,
+          16.9,
+          -20.4
+        ],
+        "rotation-degrees": [
+          0,
+          27.4,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "generator": null,

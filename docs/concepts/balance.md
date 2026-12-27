@@ -23,7 +23,8 @@ Ein neuer Build ist nicht nötig.
 | `fire` | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer): Schaden, Dauer, Überspringen, Anteil bei Regen |
 | `rage` | [Wut](../handbuch/wut.md): `need` Punkte bis voll; Serie: Pause in Sekunden, alle `seriesStep` Besiegte `seriesBonus` mehr, höchstens `seriesMost`-mal; je Superkraft Dauer, Takt oder Tempo, Schaden, Umkreis, Stoß, `heal` |
 | `bonus` | `every`: ungefähr nach so vielen Besiegten einer, `seconds`: so lange liegt er, dazu Gold, Dauer und Stärke von doppeltem Schaden und Frost |
-| `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights` |
+| `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights`; `nacht-der-glocke` ist die eine Nacht, in der Marga gießt |
+| `story` | [Geschichte](story.md): `kingHealth` (so vielfaches Leben hat der König im Finale), `bell…` (Schaden, Rückstoß, Schläge und Takt der Glocke), `vine…` (Ranken des Moosmanns: Umkreis, Bremse, Takt und Dauer in den großen Nächten) |
 | `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace`, `toughPerLevel` und `toughPerNight` (so viel zäher werden Untote je gehaltenem Ort, je Stufe und je Nacht), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
 | `lairs`, `crypt`, `cave`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; zwei Knochenlager und Hort der Drachenhöhle; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 

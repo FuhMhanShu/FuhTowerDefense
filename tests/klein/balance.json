@@ -152,6 +152,12 @@
       [
         {"at": 0, "zombie": 4, "fiddler": 1, "drummer": 1, "maestro": 1, "king": 1}
       ]
+    ],
+    "nacht-der-glocke": [
+      [
+        {"at": 0, "zombie": 4, "runner": 2},
+        {"at": 12, "zombie": 4, "king": 1}
+      ]
     ]
   },
   "tutorialNight": [{"at": 0, "zombie": 1}, {"at": 3, "zombie": 1}, {"at": 6, "zombie": 1}, {"at": 9, "zombie": 1}, {"at": 12, "zombie": 1}, {"at": 15, "runner": 1}],
@@ -189,6 +195,7 @@
     "valkyries": {"seconds": 5, "beat": 0.45, "damage": 45, "radius": 2.6, "push": 4, "heal": 0.5}
   },
   "bonus": {"every": 1000, "seconds": 20, "gold": 40, "doubleSeconds": 10, "doubleFactor": 2, "frostSeconds": 6, "frostSlow": 0.7},
+  "story": {"kingHealth": 1.5, "bellDamage": 4, "bellPush": 4, "bellStrokes": 3, "bellBeat": 1.4, "vineRadius": 11, "vineSlow": 0.45, "vineEvery": 22, "vineSeconds": 5},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,
