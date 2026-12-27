@@ -107,9 +107,9 @@ Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
 ### 4. Zeitreise durch die Epochen
 
-Prolog in der Jetztzeit: In Plauen geht ein Riss auf, und **Wilma** gerät hinein.
+Prolog in der Jetztzeit: In Plauen geht ein Riss auf. **Wilma** hört die Stimmen ihrer Ahnen und entscheidet sich, ihnen zu folgen.
 
-Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Dämonen sind erst Vorboten für spätere Kampagnen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
+Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Handlungen hinterlassen Spuren in einer geschlossenen Zeitlinie; Entscheidungen verändern das persönliche Schicksal der Figuren, nicht die bekannten historischen Eckpunkte. Dämonen sind erst Vorboten für spätere Kampagnen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
 
 ![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 

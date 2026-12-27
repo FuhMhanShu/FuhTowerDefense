@@ -14,6 +14,10 @@ stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über 
 
 *Konzeptgrafik, keine Spielszene.*
 
+## Persönlichkeit und Herkunft
+
+Wilma ist 19, frech, geschickt und stur. Die Sagen, Burgen und Geschichte ihrer Heimat faszinieren sie seit der Kindheit. Sie baut ihre Belagerungsmaschinen selbst und glaubt zunächst, jedes Problem mit Technik lösen zu können. Im Prolog folgt sie einer Erscheinung ihrer Ahnen freiwillig durch den Riss. Ihre Reise lehrt sie, Schutz nicht mit Kontrolle zu verwechseln und Verantwortung zu teilen. Die Erklärung ihrer ungewöhnlichen Rückkehr nach einer Niederlage bleibt bis zum Finale verborgen; siehe [Story (Spoiler)](story.md#wilma-und-das-erbe-der-ahnen).
+
 ## Aussehen
 
 Vorbild sind die **Walküren und Schildmaiden** der nordischen Sagen, etwa Brünhild. Wilma trägt das als Kostüm vom Mittelaltermarkt, und man sieht

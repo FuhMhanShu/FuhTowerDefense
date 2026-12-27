@@ -3,8 +3,7 @@
 Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
 mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
 
-**Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor. Dann geht in ihrer Straße in Plauen ein Riss auf, und sie landet im echten
-Jahr 1354. Wie es weitergeht: [Story](docs/concepts/story.md).
+**Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor und kennt die Sagen ihrer Heimat seit ihrer Kindheit. Als in ihrer Straße in Plauen ein Riss aufgeht, folgt sie den Stimmen ihrer Ahnen ins Jahr 1354. Ein unheimlicher Hornruf verfolgt sie durch die Zeiten. Wie es weitergeht: [Story (Spoiler)](docs/concepts/story.md).
 
 ![Adorf am Vormittag](docs/images/adorf.jpg)
 

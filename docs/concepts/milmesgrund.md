@@ -31,6 +31,10 @@ Luft auf. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Z
 Der Riss besteht aus drei Modellen an einer Stelle (`riftModel`: dunkler Grund, giftgrünes Licht, violetter Strudel), einem flackernden Licht und
 [Partikeln](effekte.md). Zwei Wirbel umkreisen ihn und ziehen Spuren. Beim Aufbrechen gibt es Wolke, Blitze und Donner (`rift.opens`).
 
+## Geplante Erzählung (noch nicht im Spiel)
+
+Wilma hat eine persönliche Verbindung zur Geschichte des Vogtlands. Im Morgenlicht erscheint im Riss eine ihr aus einem Familienbild vertraute Frau, weitere Stimmen und kurz eine fremde Silhouette. Sie hört einen Hilferuf und entscheidet sich, den Menschen jenseits des Risses zu helfen und die Ursache der Gefahr für ihre Straße zu finden. Die sieben Tutorialschritte bleiben gleich; kurze Sprechblasen und eine überspringbare Bildtafel ergänzen den siebten Schritt. Weder die Identität des Königs noch Wilmas wahre Herkunft werden vorweggenommen. Siehe [Story (Spoiler)](story.md#prolog-plauen-heute).
+
 ## Was echt ist und was nicht
 
 - **Echt:** Straßenverlauf, Gelände, Lage und Form von 463 Gebäuden mit ihren Dachflächen, Dachfarbe (rot oder grau), Bäume und Hecken
