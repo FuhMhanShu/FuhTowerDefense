@@ -1,6 +1,8 @@
 # Story
 
-> Status: **Handlung steht** (dritte Fassung, 27.12.2026), Texte im Spiel fehlen noch. Spielbar sind der Prolog und vier Orte aus Akt I, diese noch ohne Erzählung.
+> Status: **Handlung des eigenständigen Mittelalter-Hauptspiels geplant** (vierte Fassung, 27.12.2026). Der kurze Gegenwartsprolog und vier mittelalterliche Orte sind spielbar, die Erzählung und das Finale fehlen noch.
+>
+> **Release 1.0:** vollständiges kostenpflichtiges Spiel im Jahr 1354 mit Anfang, Ende, Abspann und optionalen Abenteuern. Keine Demo, kein notwendiger DLC. Bronzezeit und Zukunft werden nur nach wirtschaftlichem Erfolg als Erweiterungen oder Fortsetzungen erwogen. Siehe [Fortsetzungen](fortsetzungen.md).
 >
 > **Achtung:** Entwicklerdokument mit vollständigen Spoilern. Die öffentliche Beschreibung verrät weder die Identität des Königs noch Wilmas wahre Natur.
 
@@ -8,13 +10,13 @@
 
 1. Wilma, eine junge Belagerungsmaschinenbauerin aus Plauen, hört am Riss Stimmen ihrer Ahnen und folgt einer Erscheinung ins Jahr 1354.
 2. Dort hilft ihr Vogt Heinrich, der im Krieg Burg um Burg verliert; gemeinsam schützen sie Menschen, die zwischen die Fronten geraten.
-3. Wilma versucht, die Wunde zwischen den Zeiten mit Glocke und Donnerstein zu schließen, und begreift erst in der Zukunft, dass sie selbst Teil der Geschichte ist, die sie zu verhindern glaubte.
-4. Überall ruft ein gekrönter Toter seine Horde mit einem Horn. Erst auf dem Schlossberg fällt sein Helm: **Der Untotenkönig ist Heinrich.** Wilma erfährt zugleich, weshalb sie anders als er nicht untot geworden ist.
-5. Mit dem Wissen der Lebenden und Toten kann sie den Schwur lösen oder ihn freiwillig übernehmen.
+3. Wilma sammelt die Teile einer geweihten Glocke, hält das Vogtland gegen die Untoten und erkennt, dass sie selbst Teil der bekannten Geschichte ihrer Heimat ist.
+4. Überall ruft ein gekrönter Toter seine Horde mit einem Horn. Erst beim mittelalterlichen Finale auf dem Plauener Schlossberg fällt sein Helm: **Der Untotenkönig ist Heinrich.** Wilma erfährt zugleich, weshalb sie anders als er nicht untot geworden ist.
+5. Mit dem Gegenruf der Glocke löst Wilma Heinrichs Schwur oder übernimmt das Horn selbst. Das Land ist gerettet, ihre Heimkehr beschließt die eigenständige Geschichte.
 
 ## Der Kern: der Ruf des Vogts
 
-**Leitfrage:** Wann wird ein Beschützer selbst zur Bedrohung? Heinrich, Aru, die Menschen der Zukunft und Wilma wollen alle etwas bewahren. Jeder muss auf andere hören, statt Schutz mit Kontrolle zu verwechseln.
+**Leitfrage:** Wann wird ein Beschützer selbst zur Bedrohung? Heinrich und Wilma wollen beide etwas bewahren; Aru und die Menschen der Zukunft können dieses Thema in späteren eigenständigen Geschichten vertiefen. Jeder muss auf andere hören, statt Schutz mit Kontrolle zu verwechseln.
 
 - **Was ein Vogt ist:** ein Schutzherr. Ruft er sein Aufgebot, muss jeder kommen, der unter seinem Schutz steht. Das Vogtland trägt seinen Namen.
 - **Das Vogtshorn:** ein dunkles Horn aus einer alten Stein- und Bronzeverbindung, von dessen Herkunft nur Bruchstücke überliefert sind. Es trägt Material des Siegels vor der Tiefe. Sein Ruf versammelt die Lebenden; beim offenen Riss erreicht er auch die Toten. Ein Gegenruf kann sie wieder entlassen. Heinrich kennt nur den Ruf.
@@ -22,7 +24,7 @@
 - **Der Sturz:** Der Krieg nimmt ihm fast alles. Er sucht jenseits des Risses verzweifelt Hilfe und bläst das Horn. Es antworten alle, die je in diesem Land begraben wurden. Der Riss hält ihn zwischen Leben und Tod fest; mit der Zeit verliert er Erinnerungen, nicht aber seinen Schwur. Die Rückkehr wird zum Fluch.
 - **Warum er angreift:** Er will die Orte zurückgewinnen, die man ihm genommen hat, Adorf zuerst. Lebende Bürger hält er zunehmend für Besatzer. Seine Gewalt widerspricht dem Schutz, den er versprochen hat.
 
-**Der Riss** ist eine Wunde zwischen Zeiten und der Tiefe: Bergleute der Bronzezeit brechen zuerst den Stein, der die Tiefe verschließt. Gewalt gegen den offenen Riss verlagert seine Spannung in andere Zeiten, statt sie zu heilen. Die Glocke von 1354 ist der Grund dafür, dass er 2026 am Milmesgrund aufbricht: **Wilma hat ihre eigene Reise ausgelöst.** Die Heilung braucht alle drei Relikte, den Gegenruf und das Ende des bindenden Schwurs.
+**Der Riss** ist eine Wunde zwischen Zeiten und der Tiefe: Bergleute der Bronzezeit brechen zuerst den Stein, der die Tiefe verschließt. Gewalt gegen den offenen Riss verlagert seine Spannung in andere Zeiten, statt sie zu heilen. Die Glocke von 1354 ist der Grund dafür, dass er 2026 am Milmesgrund aufbricht: **Wilma hat ihre eigene Reise ausgelöst.** In Version 1.0 genügt die geweihte Glocke mit dem Gegenruf und dem Ende von Heinrichs bindendem Schwur, um den Angriff endgültig zu beenden und die Öffnung von 1354 zu versiegeln. Die tiefer liegende Narbe ist keine fortdauernde Bedrohung im Hauptspiel. Sollte es Fortsetzungen geben, können sie ihren Ursprung und ihre mögliche Heilung untersuchen.
 
 ### Wilma und das Erbe der Ahnen
 
@@ -40,13 +42,12 @@ Es gibt **eine geschlossene Zeitlinie**, keine umgeschriebene Geschichte und kei
 
 | Ereignis | Ursache und Folge in der festen Zeitlinie |
 | --- | --- |
-| Bronzezeit | Bergleute brechen das Siegel. Aru tritt in den Riss. Wilmas Schlag mit dem Donnerstein verlagert einen Teil der Wunde nach 1354 und bindet Aru als Wächter an die Tiefe |
-| 1354 | Heinrich nutzt den Riss, schwört auf das Horn und wird darin gebunden. Wilmas Glockenschlag verlagert die Wunde bis 2026; die verheilende Wunde hinterlässt eine später erschließbare Narbe |
-| 2026, Prolog | Der Glockenschlag aus 1354 lässt den Riss am Milmesgrund aufbrechen. Wilma folgt den Ahnen, erreicht 1354 und erfüllt damit den bereits bestehenden Kreis |
-| 2354 | Die Stadt hat die alte, nach 2026 versiegelte Wunde erneut erschlossen und nutzt sie als Energiequelle. Wilma erkennt die Zusammenhänge und baut den Kern des Kollapsors aus, statt erneut zu schlagen |
-| 2026, Finale | Wilma tritt aus der Zukunft wieder in ihre eigene Gegenwart ein, löst oder übernimmt Heinrichs Schwur und beendet den Angriff. Die Reise bleibt geschehen |
+| Bronzezeit (Hintergrund, kein spielbarer Teil von 1.0) | Bergleute brechen ein altes Siegel. Die Ursache bleibt Wilma im Hauptspiel unbekannt |
+| 1354 | Heinrich benutzt das Horn und wird an seinen Schwur gebunden. Wilma gießt die Glocke und schlägt sie im Finale an: Ihr Klang erreicht 2026. Der Gegenruf beendet Heinrichs Fluch und versiegelt die akute Öffnung |
+| 2026, Prolog | Der zeitversetzte Glockenschlag lässt den Riss am Milmesgrund aufbrechen. Wilma folgt den Ahnen nach 1354 und erfüllt damit den bereits bestehenden Kreis |
+| 2026, Epilog | Wilma tritt durch den letzten, bereits zum Kreis gehörenden Rückweg in ihre Gegenwart. Die Öffnung schließt sich. Keine weiteren Untoten bedrohen die Straße; die Geschichte endet |
 
-Zeit vergeht im Riss nicht gleichmäßig. Darum liegen für Wilma zwischen Abreise und Rückkehr viele Erlebnisse, für Jana aber nur Minuten. Die bereits erlebte Zukunft wird durch das Ende nicht gelöscht: Die versiegelte Wunde kann in späteren Jahrhunderten wieder erschlossen werden, ohne dass Heinrichs Ruf zurückkehrt. Das Hauptspiel beendet den Konflikt mit Heinrich; eine spätere Entdeckung in der Tiefe bleibt möglich.
+Zeit vergeht im Riss nicht gleichmäßig. Für Jana sind zwischen Wilmas Abreise und Rückkehr nur Minuten vergangen. Das Hauptspiel erklärt den geschlossenen Kreis vollständig. Eine spätere Kampagne dürfte eine neue, eigenständige Öffnung der Narbe untersuchen, ohne die geretteten Orte, Heinrichs Erlösung oder die bekannte Vergangenheit rückgängig zu machen. Die beiden Enden unterscheiden Wilmas persönliches Schicksal, nicht die historischen Eckpunkte.
 
 **Sichtbare Spuren:** ein Bauplan in Anselms Chronik, eine Zeichnung des Wohnmobils, ein Mauerrest, eine alte Glockenform, Veits überlieferte Melodie. Kein notwendiges Artefakt entsteht aus dem Nichts: Wilma bringt Wissen mit, die Handwerker entwickeln es weiter. Spielerentscheidungen bestimmen, welche persönlichen Geschichten und optionalen Spuren er im eigenen Durchlauf erlebt, nicht ob die historische Zeitlinie umgeschrieben wird.
 
@@ -72,22 +73,22 @@ Jede Spur besitzt mindestens zwei plausible Deutungen. Keine Pflichtszene vor de
 | Osterburg | Heinrich sagt nach dem Kampf: „Man zählt seine Leute.“ | Für einen Heerführer selbstverständlich; er nennt keine unmöglichen Zahlen |
 | Elsterberg | Anselms Chronik erwähnt einen namenlosen Herrn und einen verschwundenen Boten | Viele Herren und Boten verschwinden im Krieg |
 | Neukirchen | Der Kapellmeister reagiert auf einen Gegenklang | Musik beeinflusst Untote generell |
-| Bronzezeit | Ein gekrönter Schatten und Arus Visionen erscheinen aus derselben Richtung | Aru könnte selbst zum König werden oder ihn bekämpfen |
-| Zukunft | Ein beschädigter Eintrag dokumentiert zwei Signaturen aus derselben Wunde | Mehrere Reisende oder zwei Öffnungen; kein Name des Königs |
+| Syrau / optionale Visionen | Ein fremder rußgeschwärzter Mann erscheint neben einem Torzeichen | Ein alter Bergmann, ein Wächter oder der gekrönte Schatten; keine Namensnennung |
+| Plauen, vor dem Schlusskampf | Eine beschädigte Chronik enthält verschiedene Namen und einen verlorenen Schwur | Mehrere Herren könnten gemeint sein; der entscheidende Hinweis kommt erst im Kampf |
 
-**Falsche Fährte:** Der Spieler sieht Aru bereits vorher als undeutlichen Schatten. Nachdem Aru in den Riss geht, liegt es nahe, ihn für den Untotenkönig zu halten. Es gibt aber auch Gründe, an diese Vermutung zu zweifeln. Seine wahre Rolle als Wächter wird erst am Ende bestätigt.
+**Falsche Fährte:** Der Spieler sieht Aru als undeutlichen, namenlosen Schatten. Seine Erscheinungen können mit der des Königs verwechselt werden; eine Stimme warnt aber auch vor ihm. Beim Finale wird klar, dass der Schatten nicht der König ist. Arus Name, seine Tochter und seine wahre Rolle als Wächter bleiben Stoff für eine spätere Bronzezeit-Geschichte.
 
-**Regie:** Heinrich ist ein glaubwürdiger Verbündeter mit einem eigenen Konflikt; er verschwindet in einer Kriegsmission, nicht im selben Moment, in dem der König auftaucht. Der König sagt vor der Enthüllung keinen Namen. Der Enthüllungsmoment soll im Rückblick plausibel, beim ersten Spielen aber nicht zwingend vorhersehbar sein. In Spieltests gezielt abfragen, wen Spieler nach jedem Akt verdächtigen und warum.
+**Regie:** Heinrich ist ein glaubwürdiger Verbündeter mit einem eigenen Konflikt; er verschwindet in einer Kriegsmission, nicht im selben Moment, in dem der König auftaucht. Der König sagt vor der Enthüllung keinen Namen. Der Enthüllungsmoment soll im Rückblick plausibel, beim ersten Spielen aber nicht zwingend vorhersehbar sein. In Spieltests gezielt abfragen, wen Spieler nach jedem Kapitel verdächtigen und warum.
 
 ## Figuren
 
-Alle Figuren sind erfunden. Historische Vorbilder und tatsächliche Ereignisse sind unten getrennt aufgeführt.
+Aru erscheint in 1.0 ausschließlich als Vision, seine Tochter und Lotte gehören zu möglichen Fortsetzungen. Alle Figuren sind erfunden. Historische Vorbilder und tatsächliche Ereignisse sind unten getrennt aufgeführt.
 
 | Figur | Zeit | Rolle |
 | --- | --- | --- |
 | **Wilma** | 2026 | 19, frech, geschickt und stur. Heimatverbunden, geprägt von den Geschichten der Familie. Baut Armbrust, Katapult und Palisade für Zuschauer nach; ihr Walkürenkostüm stammt aus dem Verleih ([Aussehen](held.md#aussehen)). Will zunächst alles allein lösen. Lernt, Verantwortung zu teilen |
 | **Die Ahnen** | jenseits des Risses | Erinnerungen und Stimmen wirklicher Vorfahren Wilmas. Führen sie mit Bruchstücken von Sagen, nicht mit vollständigen Antworten. Im Finale erklären sie den göttlichen Funken |
-| **Jana** | 2026 | Nachbarin und Erdbebenforscherin. Begleitet das Tutorial und das Finale; vertraut der Technik, bleibt aber offen für das, was ihre Geräte nicht erklären |
+| **Jana** | 2026 | Nachbarin und Erdbebenforscherin. Begleitet das Tutorial und den kurzen Epilog; vertraut der Technik, bleibt aber offen für das, was ihre Geräte nicht erklären |
 | **Marga** | 1354 | Glockengießerin in Adorf, trocken und furchtlos. Glaubt Wilma wegen ihres Könnens, nicht wegen einer Prophezeiung. Wird ihre Freundin und lehrt sie, zuzuhören |
 | **Vogt Heinrich** | 1354 | Vogt von Plauen, vertrieben, zu Gast bei seinen Vettern auf der Osterburg. Tapfer, eitel und warmherzig. Er lehrt Wilma, ein Aufgebot zu führen; seine Angst vor dem Verlust seines Landes lässt ihn zu weit gehen. **Der Untotenkönig** |
 | **Bruder Anselm** | 1354 | Mönch in Elsterberg, schreibt alles auf. Seine Chronik liegt 2026 im Museum und enthält eine Zeichnung von einem Wohnmobil |
@@ -99,17 +100,17 @@ Alle Figuren sind erfunden. Historische Vorbilder und tatsächliche Ereignisse s
 
 ### Wilmas Entwicklung
 
-| Akt | Wilmas Haltung | Was sie lernt |
+| Kapitel | Wilmas Haltung | Was sie lernt |
 | --- | --- | --- |
 | Prolog | Heimat ist Abenteuer, Geschichte ein Hobby | Ihr Wissen verpflichtet sie zu nichts, doch sie entscheidet sich zu helfen |
-| Mittelalter | Jede Bedrohung lässt sich mit einer besseren Maschine bezwingen | Menschen und Vertrauen sind wichtiger als eine perfekte Mauer |
-| Bronzezeit | Sie will um jeden Preis ihre bisherigen Fehler korrigieren | Hilfe kann Schaden anrichten; Arus Entscheidung gehört ihm |
-| Zukunft | Sie sucht die stärkste verfügbare Waffe | Nicht jedes Problem lässt sich mit Macht lösen; ein bewusster Verzicht kann mutiger sein |
+| Adorf und Syrau | Jede Bedrohung lässt sich mit einer besseren Maschine bezwingen | Menschen und Vertrauen sind wichtiger als eine perfekte Mauer |
+| Osterburg und weitere Orte | Sie will alles allein lösen | Hilfe muss freiwillig sein; selbst gegnerische Einwohner verdienen Schutz |
+| Nacht der Glocke | Sie sucht die stärkste verfügbare Waffe | Nicht jedes Problem lässt sich mit Gewalt lösen; der Klang allein genügt nicht |
 | Finale | Sie könnte Heinrich ersetzen oder seinen Schwur lösen | Heimat schützen bedeutet auch, Verantwortung weiterzugeben und loszulassen |
 
 ## Ablauf
 
-Gespielt wird **Mittelalter, Bronzezeit, Zukunft, Gegenwart**. Wilma sucht mit jedem Akt tiefer nach der Ursache, die sie am Ende nicht ändern, aber verstehen und zu Ende führen kann.
+Gespielt wird im Grundspiel **das Mittelalter im Jahr 1354**, eingerahmt vom kurzen bestehenden Gegenwartsprolog und einem kurzen Epilog. Bronzezeit, Zukunft und eine ausgedehnte Gegenwartskampagne gehören nicht zum ersten Release. Wilma kann den eigenen Zeitreisekreis und Heinrichs Geschichte im Grundspiel vollständig lösen.
 
 ### Prolog: Plauen, heute
 
@@ -122,6 +123,8 @@ Am Morgen läutet von drüben eine Glocke. Im Dunst sieht Wilma die Frau aus dem
 
 ### Akt I: Mittelalter, 1354
 
+Akt I bezeichnet hier die komplette Hauptkampagne von Call of the Vogt 1.0, nicht den ersten Teil eines unvollständigen Spiels.
+
 Krieg im Vogtland, Burgen brennen, niemand hat Zeit für Gespenster. Marga kennt eine alte Regel: Eine Glocke aus dem richtigen Erz treibt die Toten zurück. Nach Adorf wählt der Spieler die Reihenfolge der vier Orte selbst; die notwendigen Teile werden in beliebiger Reihenfolge gesammelt.
 
 | Kapitel | Thema und Handlung | Teil der Glocke |
@@ -133,108 +136,70 @@ Krieg im Vogtland, Burgen brennen, niemand hat Zeit für Gespenster. Marga kennt
 | 2d. **[Neukirchen](markneukirchen.md)** | Erinnerung. Der Riss spuckt Musikanten aus, deren Geigen hier erst Jahrhunderte später gebaut werden. Veit entdeckt einen Ton, bei dem der Kapellmeister kurz die Totenruhe sucht | Stimmton |
 | 3. **Die Nacht der Glocke** | Während die größte Horde angreift, wird die Glocke gegossen und auf Veits Ton gestimmt. Die Glocke fegt die Horde fort; der König zieht sich wortlos zurück. Heinrich ist zuvor zu einer Hilfsmission aufgebrochen | ganze Glocke |
 
-**Ende:** Der Riss schlägt zu und reißt Wilma mit. Sie nimmt den Klöppel mit, Marga behält den Bauplan des Katapults. Der Klang erreicht Wilmas Straße im Jahr 2026. Dass sie damit ihren eigenen Aufbruch verursacht, erkennt sie erst in Akt III.
+**Wendepunkt:** Der Schlag der Glocke vertreibt die Horde aus Adorf, aber der Ruf des Königs kommt von Plauen zurück. Wilma erkennt, dass die Glocke den Gegenruf erst am Ursprung des Schwurs vollenden kann. Der Klang erreicht ihre Straße im Jahr 2026; sie erkennt im Wiederhall die Melodie aus dem Prolog. Marga behält den Bauplan des Katapults. Die Reise geht nicht in eine andere Epoche, sondern führt weiter nach Plauen.
 
-### Optionale Kapitel und Orte in Akt I
+### Optionale Kapitel und Orte im Mittelalter
 
 Die Hauptkapitel und Glockenteile bleiben unverändert. [Weitere Schauplätze](schauplaetze.md) ergänzen sie mit freiwilligen Missionen:
 
 - **Greiz:** Wilma lernt, was das Schutzamt gegenüber der Bevölkerung bedeutet; Burg- und Flussverteidigung.
 - **Oelsnitz / Voigtsberg:** Festungsverteidigung und eine fiktive Ahnen-Gruft.
 - **Mylau:** Boten und Einwohner auf der Gegenseite des Krieges machen Heinrichs Konflikt differenzierter.
-- **Pöhl:** Wilma rettet eine Familie im noch nicht überfluteten Dorf. Deren hinterlassene Erinnerung wartet in der Gegenwart.
+- **Pöhl:** Wilma rettet eine Familie im noch nicht überfluteten Dorf. Die Familie hinterlässt Wilma eine Erinnerung, die schon in der mittelalterlichen Kampagne Bedeutung hat. Ein optionaler späterer Besuch des versunkenen Dorfes kann daran anknüpfen.
 
 Die Nebenmissionen können freiwillige Hilfe und Belege für das Finale liefern. Sie verraten weder Heinrichs Identität noch Wilmas göttliches Erbe. Die Hauptgeschichte funktioniert vollständig ohne sie.
 
-### Akt II: Bronzezeit, rund 3000 Jahre vor heute
+### Finale: Plauen, 1354 – Der letzte Ruf
 
-Wald, Rauch, Siedlung und Stollen. Aru nimmt Wilma auf, obwohl der Winter hart ist und jeder Esser zählt. Sie erkennt in ihm langsam die Vision aus dem Prolog; er kennt sie nicht aus früheren Begegnungen. Seine Träume sind andere Echos derselben Wunde.
+Die mittelalterliche Stadt wird zum Schauplatz der letzten fünf Nächte und des Schlusskampfs. Es geht nicht darum, den historischen Krieg umzuschreiben, sondern die Bewohner vor der erfundenen Untotenbedrohung zu retten.
 
-| Kapitel | Handlung |
-| --- | --- |
-| 1. **Die Siedlung über der Elster** | Wilma lernt, mit Holz, Stein und Bronze zu bauen. Aru erzählt von seiner verstorbenen Tochter; Wilma findet ihre geschnitzte Tierfigur und erlebt ein kurzes Erinnerungsbild |
-| 2. **Der Stollen** | Die Bergleute finden Erz hinter einem beschrifteten Siegel. Wilma warnt, aber Arus Volk hungert, und Erz bedeutet Korn. Der Stein bricht; Wilma erkennt das Zeichen aus Syrau |
-| 3. **Der erste Riss** | Unter den Toten erscheint die Tochter. Aru tritt freiwillig hinein, um sie zu holen. Wilma hält den Donnerstein zurück, bis Aru sie bittet, den Durchgang zur Siedlung zu versperren. Ihr Schlag verlagert die Wunde |
-
-Optional erkundet Wilma einen fiktiven Stollen in der Landschaft bei Schneckenstein. Ein Echo der Tiefe und eine Vision Arus ergänzen die Hauptgeschichte; das heutige Bergwerk Grube Tannenberg wird nicht in die Bronzezeit versetzt.
-
-**Ende:** Aru ist fort. Weitere Visionen zeigen nur Silhouetten. Wilma fürchtet, durch ihren Schlag Aru zum König gemacht zu haben. Tatsächlich hat er als Wächter die Menschen vor einer weiteren Macht geschützt; diese Wahrheit bleibt zunächst verborgen. **Relikt:** Splitter des Donnersteins.
-
-### Akt III: Zukunft, 2354
-
-Tausend Jahre nach der Glocke von 1354, 328 Jahre nach Wilmas Gegenwart. Die Stadt hat die alte, nach 2026 versiegelte Wunde als Energiequelle erneut geöffnet und bezahlt dafür mit nächtlichen Angriffen.
-
-| Kapitel | Handlung |
-| --- | --- |
-| 1. **Milmesgrund, 2354** | Wilma erkennt ihre Straße, trifft Lotte und findet ein erhaltenes Bild aus Anselms Chronik. Das Wohnmobil auf dem Bild ist ihres. Andere Spuren früherer Begegnungen können optional entdeckt werden |
-| 2. **Die Elstertalbrücke** | Verteidigung auf mehreren Ebenen mit Lasern und Drohnen. Lotte hält trotz stillgelegter Bahn an ihrem alten Auftrag fest. Gemeinsam retten sie Menschen, statt eine leere Anlage zu verteidigen |
-| 3. **Der Kollapsor** | Die Waffe wäre stark genug. Lottes Aufzeichnungen zeigen, dass der Donnerstein und die Glocke keine Wunde geheilt, sondern ihre Spannung in andere Zeiten geleitet haben. Wilma erkennt: Sie hat die Geschichte nicht verändert, sondern ihren bekannten Lauf ermöglicht |
-
-Optional verteidigt Wilma die Göltzschtalbrücke auf mehreren Höhenebenen und ein fiktives Energie-Relais. Sie kann auch an der Talsperre Pöhl die Wasser- und Energieversorgung sichern. Lottes Auftrag an der Elstertalbrücke bleibt Teil der Hauptgeschichte.
-
-**Ende:** Wilma baut den Kern aus, statt zu feuern. Sie betritt freiwillig den Riss und kehrt in ihre Gegenwart zurück. **Relikt:** Kern des Kollapsors.
-
-### Finale: Plauen, heute
-
-Zu Hause sind nur Minuten vergangen; der Kaffee im Wohnmobil ist noch warm. Untote aus drei Zeiten erscheinen, dazu die ersten Dämonen. Plauen ist die letzte Stadt auf der Liste des Königs.
-
-Vor dem Schlusskampf kann Wilma optional das versunkene Pöhl als begehbares Riss-Echo besuchen und die Erinnerung der Familie aus 1354 wiederfinden. In den später errichteten Burgsteinkirchen erlebt sie weitere mehrdeutige Ahnenvisionen; eine Erklärung ihrer Herkunft gibt es erst im Finale. Solche Abstecher bleiben vor der Schlusssequenz erreichbar, aber nicht erforderlich. Sie ändern die bekannte Zeitlinie nicht.
-
-1. **Milmesgrund:** dieselbe Straße wie im Tutorial, diesmal mit allem, was der Spieler gelernt hat. Jana erkennt, dass Wilma verändert zurückkommt, ohne den Grund zu kennen.
-2. **Altstadt:** Jede Zeit schickt Hilfe durch den Riss. Gehaltene Orte, gerettete Menschen und deren freiwillige Hilfe haben Einfluss auf Besatzung und Nachschub.
-3. **Schlossberg, Blutmond:** Der König bläst zum letzten Mal. Wilma ruft Aru beim Namen; die Stimme antwortet aus der Tiefe, während der König weiterkämpft. Erst jetzt bricht sein Helm. Darunter ist Heinrich. Mit jeder Phase erkennt er mehr: zuerst seine Stadt, dann Wilma, schließlich den Schaden, den er angerichtet hat.
-4. **Offenbarung:** Die Ahnen erscheinen noch einmal. Wilma begreift, dass der göttliche Funke sie nicht zur Herrschaft bestimmt, sondern ihre Seele vor dem Untotsein bewahrt hat. Sie kann den Gegenruf vollenden, doch Heinrich muss seine Leute selbst entlassen oder ihr Amt freiwillig übertragen.
+1. **Ankunft und Altstadt:** Hilferufe aus Stadt und Umland, Aufbau der Verteidigung, Evakuierung gefährdeter Bewohner. Gehaltene Orte und freiwillige Verbündete liefern Besatzung und Nachschub.
+2. **Schlossberg:** An der damaligen Burg der Vögte entscheidet sich der Angriff. Wilma schützt Marga und Veit beim Aufbau der Glocke und hält die letzten Horden mit den erlernten Türmen, Mauern, Fallen und Fähigkeiten zurück.
+3. **Blutmond:** Der König bläst zum letzten Mal. Der fremde Schatten erscheint gleichzeitig weit entfernt, womit die Fährte eines anderen Königs widerlegt wird. Erst im Bosskampf bricht der Helm. Darunter ist Heinrich. Mit jeder Phase erkennt er mehr: zuerst seine Stadt, dann Wilma, schließlich den Schaden, den er angerichtet hat.
+4. **Offenbarung:** Die Ahnen erscheinen. Wilma begreift, dass der göttliche Funke sie nicht zur Herrschaft bestimmt, sondern ihre Seele vor dem Untotsein bewahrt hat. Der Gegenruf der Glocke kann den Schwur lösen, doch Heinrich muss seine Leute selbst entlassen oder ihr Amt freiwillig übertragen.
 
 > **Heinrich:** Ich habe geschworen, dieses Land zu schützen. Wann sind meine Leute zu Feinden geworden?\
 > **Wilma:** Als dir das Land wichtiger wurde als die Menschen darin.
 
-**Die Entscheidung:** Klöppel, Splitter und Kern bilden das Riss-Siegel. Die Glockenmelodie, die Veit überliefert hat und die Wilma aus ihrer Familie kennt, ergänzt den Ruf des Horns um den Gegenruf.
+**Die Entscheidung:** Die vollständige geweihte Glocke und Veits überlieferte Melodie ergänzen den Ruf des Horns um den Gegenruf. Sämtliche dafür notwendigen Bestandteile und Beweise sind im mittelalterlichen Grundspiel vorhanden. Donnerstein und Kollapsor sind nicht erforderlich.
 
-| Wahl | Ende |
+| Wahl | Ende des Grundspiels |
 | --- | --- |
-| **Heinrich entlassen** | Wilma zeigt ihm, dass die Menschen sich gegenseitig schützen können. Heinrich nimmt den Helm ab, zählt ein letztes Mal seine Leute und schickt sie heim. Der Riss schließt sich; die Bindung an ihn endet, Wilma ist wieder sterblich, der Funke bleibt als Teil ihres Wesens. Sie trinkt den Kaffee |
-| **Das Horn nehmen** | Wilma schwört freiwillig an seiner Stelle und beendet den erzwungenen Ruf. Heinrich darf ruhen. Wilma wird zur Vögtin; die Bindung an das Horn bewahrt ihre Unsterblichkeit, der Funke schützt sie vor dem Untotsein. Ob ihr dieses Amt gut tut, bleibt offen |
+| **Heinrich entlassen** | Wilma zeigt ihm, dass die Menschen einander schützen können. Heinrich nimmt den Helm ab, zählt ein letztes Mal seine Leute und schickt sie heim. Die Untoten kehren zur Ruhe zurück, der Riss von 1354 schließt sich. Die Bindung endet; Wilma ist wieder sterblich, trägt den Funken aber weiter in sich |
+| **Das Horn nehmen** | Wilma übernimmt das Schutzamt freiwillig, beendet den erzwungenen Ruf und entlässt die Toten. Heinrich darf ruhen. Wilma wird Vögtin; die an das Horn gebundene Unsterblichkeit bleibt, der Funke schützt sie vor dem Untotsein. Das Land ist auch in diesem Ende sicher |
 
-Das Erlösungsende benötigt drei Belege, die über unterschiedliche Wege erreichbar sind: ausreichende gegenseitige Hilfe der Orte, Erinnerungen oder Zeugnisse aus Anselms Chronik und Informationen über den Riss beziehungsweise den Gegenruf. Die Pflichtgeschichte liefert alle nötigen Informationen; optionale Rettungen und Erinnerungsfunde können fehlende Belege ersetzen. Kein versteckter Einzelgegenstand macht ein Ende unwiderruflich unmöglich. Vor der Wahl wird angezeigt, welche Belege noch fehlen; Rückkehr bleibt möglich.
+Drei Belege für das Erlösungsende sind über die Pflichtkapitel erreichbar: gegenseitige Hilfe der Orte, Anselms Zeugnis und Veits Gegenruf. Optionale Rettungen und Erinnerungsfunde können fehlende Belege ersetzen. Kein versteckter Einzelgegenstand macht ein Ende unwiderruflich unmöglich. Vor der Schlusswahl wird angezeigt, welche Belege noch fehlen; Rückkehr bleibt möglich.
 
-**Option für eine spätere Erweiterung, nicht für den ersten Release festgelegt:** Das Horn zerstören. Ein solches Ende bräuchte eine in Dungeons vorbereitete Alternative zum Siegel und würde den Wächter der Tiefe gefährden. Es dürfte kein drittes historisches Zeitmodell eröffnen. Die zwei Hauptenden bleiben verbindlich.
+### Epilog: Plauen, heute
+
+Wilma tritt durch den letzten Rückweg in ihre Gegenwart. Für Jana sind nur Minuten vergangen, der Kaffee im Wohnmobil ist noch warm. Die Straße ist sicher. Wilma erkennt in einer Chronik Anselms Zeichnung ihres Wohnmobils und die überlieferte Melodie ihrer Familie: **Sie hat die Geschichte nicht verändert, sondern ihren bekannten Lauf ermöglicht.**
+
+Im Erlösungsende kehrt sie sterblich nach Hause zurück. Als Vögtin kehrt sie mit dem schweigenden Horn und der Verantwortung dafür zurück. Beide Enden haben einen Abspann und einen abgeschlossenen Sieg. Der Spielstand kann für freies Spielen, Wiedereroberung, neue Builds und freiwillige mittelalterliche Abenteuer weiter genutzt werden; nach dem Sieg wird kein neuer Angriff als Pflicht vorgegeben.
 
 ### Ausblick: spätere Kampagnen
 
-Beide Enden schließen Heinrichs Geschichte ab. Nach dem Abspann schlägt in Adorf eine Glocke, obwohl niemand am Seil zieht.
+Bronzezeit und Zukunft werden **nur nach einem ersten wirtschaftlichen Erfolg** als kostenpflichtige DLCs oder eigenständige Fortsetzungen erwogen. Die genaue Entscheidung fällt erst anhand von Nachfrage, Spielerfeedback und Budget. Das Grundspiel benötigt keine davon, um zu enden. Der optionale dezente Hinweis auf den fremden Schatten oder eine noch nicht verstandene Inschrift verrät lediglich, dass die Welt weitere Geschichten hat.
 
-| Ende | Letzte Szene |
-| --- | --- |
-| Entlassen | Nachts klopft es von innen an den Milmesgrund, dreimal. Arus Stimme: „Sein Horn hat sie nicht nur gerufen. Es hat sie von hier unten weggeholt. Jetzt ist wieder Platz.“ |
-| Vögtin | Wilma zählt ihre Leute. Es fehlt keiner, es ist einer zu viel. Oben lädt Jana Werkzeug ins Wohnmobil: „Ich hol sie da raus.“ |
+- **Bronzezeit:** Arus Herkunft, seine Tochter, der Ursprung des Risses und der Donnerstein.
+- **Zukunft:** Lotte, die Brücken, eine spätere Nutzung der alten Narbe und der Riss-Kollapsor.
+- **Weitere Ideen:** Die Tiefe, die sechzig Burgen, der Russe, Egerland und gegebenenfalls eine separate Gegenwartskampagne.
 
-Der Spielstand merkt sich Ende, gehaltene Orte, Erinnerungen und Ausrüstung. Jede Erweiterung ist ein eigenes Land auf der Karte und braucht die anderen nicht:
-
-| Idee | Worum es geht | Neues im Spiel |
-| --- | --- | --- |
-| **Die Tiefe** | Hinter dem Riss leben Dämonen. Wilma, Jana und Aru steigen hinab; das Erbe der Ahnen kann weiter untersucht werden | Dämonen, Dungeons mit mehreren Ebenen |
-| **Die sechzig Burgen** | Heinrichs Gegner haben auch Tote: Das Heer von 1354 zieht noch immer von Burg zu Burg | Belagern statt verteidigen, neue Burgen |
-| **Der Russe** | Ein Vetter mit dem Beinamen Reuß bringt aus dem Osten ein zweites Horn mit | Reiterhorden, Winter |
-| **Egerland** | Jenseits der böhmischen Grenze ruft ein anderer Schutzherr | neues Gebiet im Süden, neue Türme |
-
-Weitere Erweiterungsorte: Schöneck mit Alter Söll, Klingenthal mit Bergpässen und einer späteren Arena, weitere historische Burgen und böhmische Grenzregionen. Eine Übersicht mit Quellen und Levelideen steht in [Schauplätze](schauplaetze.md).
-
-- **Vorboten im Hauptspiel:** Dämonen im Finale, Arus Stein zeigt zwei Tore statt eines, in der Gruft liegt eine leere Nische für ein zweites Horn.
+Details und die erhaltenen Ideen aus dem früheren Mehr-Epochen-Entwurf: [Fortsetzungen](fortsetzungen.md). Beide Hauptenden bleiben respektiert; Heinrich wird nicht erneut als Bösewicht eingesetzt.
 
 ## Superwaffen
 
-| Epoche | Superwaffe | Wirkung | Relikt fürs Finale |
+| Epoche | Superwaffe | Wirkung | Verfügbarkeit |
 | --- | --- | --- | --- |
-| Mittelalter | Geweihte Glocke: Klöppel, Erz, Krone, Form und der richtige Ton | Schallwellen vernichten Untote | Klöppel |
-| Bronzezeit | Donnerstein | Kettenblitze über das Schlachtfeld | Splitter |
-| Zukunft | Riss-Kollapsor | Strahl aus dem Orbit | Kern |
+| Mittelalter | Geweihte Glocke: Klöppel, Erz, Krone, Form und der richtige Ton | Schallwellen vertreiben Untote und der Gegenruf löst den Schwur | Grundspiel 1.0 |
+| Bronzezeit | Donnerstein | Kettenblitze über das Schlachtfeld | mögliche Fortsetzung |
+| Zukunft | Riss-Kollapsor | Strahl aus dem Orbit | mögliche Fortsetzung |
 
 ![Geweihte Glocke](../images/vision/konzept-waffe-mittelalter.png)
 ![Donnerstein](../images/vision/konzept-waffe-antike.png)
 ![Riss-Kollapsor](../images/vision/konzept-waffe-zukunft.png)
 ![Finale in der Jetztzeit](../images/vision/konzept-finale-jetztzeit.png)
 
-*Konzeptbilder aus der ersten Fassung, keine Spielszenen.*
+*Konzeptbilder aus der ersten Fassung, keine Spielszenen. Nur die mittelalterliche Glocke ist Releaseumfang; die anderen Bilder sind Ausblick.*
 
 ## Ton und Erzählweise
 
@@ -298,7 +263,7 @@ Darum **Bronzezeit statt Antike**: Sie ist hier belegt, passt zum Erz und zu den
 ## Entschieden am 25.12.2026
 
 - Die Heldin heißt **Wilma**.
-- Akt II spielt in der **Bronzezeit** statt in der Antike.
+- Eine mögliche spätere Kampagne spielt in der **Bronzezeit** statt in der Antike.
 - **Zwei Enden**, beide mit Ausblick auf Teil 2.
 
 ## Entschieden am 27.12.2026
@@ -307,11 +272,12 @@ Darum **Bronzezeit statt Antike**: Sie ist hier belegt, passt zum Erz und zu den
 - Der Untotenkönig ist der **Vogt des Vogtlands**. Aru wird vom König zum Wächter.
 - Das Ende lässt Raum für **spätere Kampagnen**.
 - Dritte Fassung: Wilmas Verbindung zu den Ahnen, der göttliche Funke als spätes Geheimnis, Aru als Vision und Wächter, geschlossene Zeitlinie, dosierte Enthüllung Heinrichs und Belege für das Finale. Zwei Hauptenden bleiben gesetzt.
+- Vierte Fassung: **Version 1.0 ist ein eigenständiges Mittelalter-Vollspiel**, mit Finale in Plauen 1354 und kurzem Gegenwartsepilog. Bronzezeit und Zukunft sind nur nach Verkaufserfolg mögliche DLCs/Fortsetzungen.
 
 ## Umsetzung
 
 1. ✅ Aus dem Helden wird [Wilma](held.md): Figur, Porträt, Stimme und Texte im Spiel und im Handbuch.
 2. Prolog und Adorf bekommen Sprechblasen, Ahnenerscheinung und eine Bildtafel (GE-08). Die sieben Tutorialschritte bleiben unverändert.
-3. Danach die Orte aus Akt I, beginnend mit der Drachenhöhle ([Roadmap](../roadmap.md)). Dialoge müssen unabhängig von der gewählten Reihenfolge funktionieren.
-4. Pro Akt wenige kurze Visionen, optionale Erinnerungsfunde und sichtbare Spuren; keine verzweigte historische Simulation. Erzählzustände im Spielstand merken und bei Neustart/Laden testen.
+3. Danach die Mittelalter-Kapitel, beginnend mit der Drachenhöhle ([Roadmap](../roadmap.md)), sowie Nacht der Glocke und eigenständiges Plauen-Finale. Dialoge müssen unabhängig von der gewählten Reihenfolge funktionieren.
+4. Pro Kapitel wenige kurze Visionen, optionale Erinnerungsfunde und sichtbare Spuren; keine verzweigte historische Simulation. Erzählzustände im Spielstand merken und bei Neustart/Laden testen.
 5. Vor dem Release mit unvorbereiteten Spielern prüfen: verständlicher Zeitreisekreis, nachvollziehbare Motivation, faire Schlusswahl und keine vorzeitige Gewissheit über Heinrich oder Wilmas Funke.

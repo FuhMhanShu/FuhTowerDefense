@@ -10,8 +10,8 @@
 2. In der **Nacht** verteidigt sie einen echten Ort mit Türmen, Mauern und Fallen gegen die Horde.
 3. **Beute macht beides stärker:** Rüstung für Wilma, Baupläne für bessere Türme und Fallen.
 4. Jeder gehaltene Ort muss **auf Dauer** gehalten werden. Er verteidigt sich selbst, so gut er ausgebaut ist, und Wilma kann jederzeit zurück.
-5. Die Geschichte führt durch einen Riss in drei Zeiten und endet in **Plauen**, wo der Untotenkönig sein Gesicht zeigt.
-6. Danach ist das Hauptspiel fertig, das Land aber nicht: Spätere Kampagnen bringen neue Gebiete.
+5. Die Geschichte führt Wilma durch einen Riss ins **Mittelalter (1354)** und endet in Plauen, wo der Untotenkönig sein Gesicht zeigt. Ein kurzer Gegenwartsprolog und Epilog rahmen die Handlung.
+6. Version 1.0 ist ein eigenständiges, kostenpflichtiges Vollspiel. Bronzezeit, Zukunft und weitere Kampagnen werden erst nach Verkaufserfolg als DLCs oder Fortsetzungen erwogen.
 
 ![Kreislauf aus Abenteuer, Beute, Verteidigung und neuen Orten](images/vision/konzept-spielkreislauf.jpg)
 
@@ -83,20 +83,20 @@ Reise und Dungeons am Weg [sind im Spiel](handbuch/reise.md), das freie Umland f
 | **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | [Marktstadt](concepts/landschaft.md): Mittelalter, spielbar |
 | **Weida** | Osterburg, Stammsitz der Vögte | [Burg-Level](concepts/osterburg.md): Mittelalter, spielbar |
 | **Mylau / Reichenbach** | mittelalterliche Burg über der Göltzsch | optionales Kapitel zur Gegenseite des Krieges |
-| **Netzschkau / Mylau** | Göltzschtalbrücke | optionaler Zukunftskampf auf mehreren Ebenen |
+| **Netzschkau / Mylau** | Göltzschtalbrücke | möglicher Zukunftskampf in einer Fortsetzung |
 | **Greiz** | Oberes Schloss, Elstertal | optionaler Burgkampf und Zeugnis der Vögte |
 | **Oelsnitz** | Schloss Voigtsberg | optionale Festungsverteidigung und Ahnen-Gruft |
-| **Pöhl** | versunkenes Dorf, Talsperre | optionales Abenteuer über zwei Epochen |
-| **Schneckenstein** | Topasfelsen, Grube Tannenberg in der Nähe | optionaler Kristall- und Bergwerksdungeon |
-| **Burgstein** | Wallfahrtskirchen als Ruinen | optionale Ahnenvisionen in der Gegenwart |
+| **Pöhl** | altes Dorf, später Talsperre | optionales mittelalterliches Abenteuer; versunkenes Dorf als mögliche Fortsetzung |
+| **Schneckenstein** | Topasfelsen, Grube Tannenberg in der Nähe | möglicher Kristall- und Bergwerksdungeon einer Fortsetzung |
+| **Burgstein** | Wallfahrtskirchen als Ruinen | mögliche Ahnenvisionen in einer späteren Gegenwartskampagne |
 | **Schöneck** | Alter Söll, Höhenlage | Höhenfestung und Schnee (spätere Kampagne) |
 | **Markneukirchen** | Stadt des Musikinstrumentenbaus | [Musik-Level](concepts/markneukirchen.md): Mittelalter mit Totenkapelle, spielbar |
 | **Klingenthal** | Musikwinkel, Berge, moderne Arena | Bergpass- und Zukunftslevel (spätere Kampagne) |
-| **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | [Am Milmesgrund](concepts/milmesgrund.md): Tutorial, spielbar. Finale: Altstadt und Brücke |
+| **Plauen** | historischer Schlossberg und Altstadt | [Am Milmesgrund](concepts/milmesgrund.md): kurzer Prolog. Finale: mittelalterliche Altstadt und Schlossberg |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
 | **Syrau** | Drachenhöhle mit Tropfsteinen und Seen | [Dungeon](concepts/dungeons.md#drachenhöhle-syrau) mit Drachen |
 
-Die [Schauplätze](concepts/schauplaetze.md) enthalten Epochen, Levelideen, Prioritäten und Quellen. Neue Orte werden nicht zu zusätzlichen Pflichtkapiteln; zuerst wird die Demo fertiggestellt.
+Die [Schauplätze](concepts/schauplaetze.md) enthalten Epochen, Levelideen, Prioritäten und Quellen. Neue mittelalterliche Orte ergänzen das vollständige Hauptspiel. Neuzeitliche und zukünftige Abenteuer sind mögliche spätere Produktionen.
 
 - Import via `geo_import` (Overpass API + Terrain Tiles)
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant
@@ -114,23 +114,15 @@ Die [Schauplätze](concepts/schauplaetze.md) enthalten Epochen, Levelideen, Prio
 
 Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
-### 4. Zeitreise durch die Epochen
+### 4. Mittelalter als vollständiges erstes Spiel
 
-Prolog in der Jetztzeit: In Plauen geht ein Riss auf. **Wilma** hört die Stimmen ihrer Ahnen und entscheidet sich, ihnen zu folgen.
-
-Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Handlungen hinterlassen Spuren in einer geschlossenen Zeitlinie; Entscheidungen verändern das persönliche Schicksal der Figuren, nicht die bekannten historischen Eckpunkte. Dämonen sind erst Vorboten für spätere Kampagnen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
+Prolog in der Jetztzeit: Wilma folgt ihren Ahnen durch einen Riss in das Jahr 1354. Die Hauptkampagne findet im mittelalterlichen Vogtland statt, ebenso das Finale in Plauen. Die geweihte Glocke ist die Superwaffe; der Schwur wird vollständig aufgelöst oder freiwillig übernommen. Ein kurzer Gegenwartsepilog schließt die Zeitreiseschleife.
 
 ![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 
-Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit** mit zwei Enden.
+**Weitere Epochen erst nach Verkaufserfolg:** Bronzezeit, Zukunft und größere Gegenwartsabenteuer stehen als [unverbindliche Fortsetzungsideen](concepts/fortsetzungen.md) zur Verfügung. Sie sind kein notwendiger Kauf und kein Releaseblocker für das Grundspiel.
 
-**Superwaffen:** Jede Epoche hat eine, auf die man durch Looten hinarbeitet
-([Story](concepts/story.md#superwaffen)).
-
-![Finale in der Jetztzeit](images/vision/konzept-finale-jetztzeit.png)
-
-**Aufbaustrategie:** Ortschaften mit Zäunen, Palisaden, Mauern und Toren abriegeln
-([Aufbau](concepts/aufbau.md)).
+**Aufbaustrategie:** Ortschaften mit Zäunen, Palisaden, Mauern und Toren abriegeln ([Aufbau](concepts/aufbau.md)).
 
 ![Belagerungsplan](images/vision/konzept-bau-plan.png)
 
@@ -161,7 +153,7 @@ Status je Plattform: [Plattform-Tests](tests.md).
 | ![Nacht und Gewitter](images/vision/konzept-nacht-gewitter.png) | Nacht und Gewitter |
 | ![Zeitreise](images/vision/konzept-zeitreise-epochen.png) | Zeitreise |
 | ![Kampf mit Physik-Fallen](images/vision/konzept-kampf-physikfallen.png) | Kampf mit Physik-Fallen |
-| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.png) | Boss-Finale Plauen |
+| ![Boss-Finale Plauen](images/vision/konzept-plauen-bossfinale.png) | Älterer Konzeptentwurf, Gegenwart (mögliche Fortsetzung) |
 | ![HUD-Konzept](images/vision/konzept-hud-ui.png) | HUD-Konzept |
 
 ## Technische Basis

@@ -10,15 +10,15 @@ Call of the Vogt nutzt das historische Vogtland über die heutigen sächsischen 
 | --- | --- | --- | --- |
 | Greiz, Oberes Schloss und Elstertal | 1354 | Optionaler Burg- und Flussverteidigungsschauplatz, politische Geschichte der Vögte | sehr hoch |
 | Oelsnitz, Schloss Voigtsberg | 1354 | Optionale Festungsverteidigung und Ahnen-Gruft | sehr hoch |
-| Pöhl, altes Dorf und Talsperre | 1354 und 2026 | Zweiteiliges, optionales Zeitreise-Abenteuer | sehr hoch |
+| Pöhl, altes Dorf | 1354 | Optionales Mittelalter-Abenteuer; Rückkehr zum versunkenen Dorf erst als Fortsetzung | sehr hoch |
 | Mylau, Burg | 1354 | Optionales Kapitel über die Gegenseite im Vogtländischen Krieg | hoch |
-| Göltzschtalbrücke bei Mylau/Netzschkau | 2354 | Optionales Zukunftslevel, vertikale Verteidigung | hoch |
-| Schneckenstein und Grube Tannenberg | Bronzezeit als fiktiver Vorläufer, späteres Bergwerk ab Gegenwart | Optionaler Dungeon, Ursprung des Risses und Loot; Ausbau in „Die Tiefe“ möglich | hoch |
-| Burgstein zwischen Krebes und Ruderitz | 2026 | Optionale Ahnenvisionen und Rätsel | hoch |
+| Göltzschtalbrücke bei Mylau/Netzschkau | 2354 | Mögliche Fortsetzung, vertikale Verteidigung | später |
+| Schneckenstein und Grube Tannenberg | Bronzezeit als fiktiver Vorläufer, späteres Bergwerk ab Gegenwart | Mögliche Fortsetzung, Dungeon und Ursprung des Risses | später |
+| Burgstein zwischen Krebes und Ruderitz | 2026 | Mögliche Fortsetzung, Ahnenvisionen und Rätsel | später |
 | Schöneck, Alter Söll | Mittelalter bzw. spätere Epochen | Erweiterung: Höhenfestung, Schnee und Bergpässe | später |
 | Klingenthal, Berge und Vogtland Arena | 2026/2354 | Erweiterung: Bergpass, vertikaler Kampf an der Schanze | später |
 
-Die zuerst genannten Orte sind Kandidaten für das Hauptspiel, nicht zusätzliche Pflichtkapitel. M6 (Demo) und der Abschluss der Handlung haben Vorrang. Die Kernhandlung muss ohne optionale Schauplätze spielbar bleiben. Freiwillige Missionen können Belege und Nachschub liefern, jedoch keinen unverzichtbaren Teil der Glocke oder des Riss-Siegels ersetzen.
+Greiz, Oelsnitz, das alte Pöhl und Mylau sind Kandidaten für das eigenständige Mittelalter-Vollspiel 1.0 (M6). Die Kernhandlung muss ohne optionale Schauplätze spielbar bleiben. Freiwillige Missionen können Belege und Nachschub liefern, jedoch keinen unverzichtbaren Teil der Glocke ersetzen. Göltzschtalbrücke, versunkenes Pöhl, Schneckenstein und Burgstein bleiben mögliche spätere Produktionen nach Verkaufserfolg. Siehe [Fortsetzungen](fortsetzungen.md).
 
 ## Greiz – Das Erbe der Vögte
 
@@ -46,11 +46,11 @@ Quelle: [Stadt Oelsnitz – Schloss Voigtsberg](https://www.oelsnitz.de/tourismu
 
 **Kapitel A, 1354:** Pöhl liegt noch im Tal. Wilma verteidigt Höfe und Mühle, rettet eine Familie und hilft ihr, eine kleine Erinnerung an einem sicheren Ort zu bewahren. Die Begegnung ist fiktiv, die damalige Siedlung wird anhand verfügbarer historischer Quellen vereinfacht rekonstruiert.
 
-**Kapitel B, 2026:** Das Tal ist überflutet. Durch den Riss lässt sich ein Teil der alten Siedlung als mystisches, begehbares Echo erkunden, mit freigelegten Grundmauern, Schatten der versunkenen Gebäude und ertrunkenen Untoten. In einem fiktiven Keller entdeckt Wilma die Erinnerung wieder. Sie begreift, dass ihre Hilfe immer schon zum Leben der Familie gehörte. Es entsteht keine alternative Vergangenheit.
+**Mögliche spätere Kampagne, Kapitel B, 2026:** Das Tal ist überflutet. Durch den Riss lässt sich ein Teil der alten Siedlung als mystisches, begehbares Echo erkunden, mit freigelegten Grundmauern, Schatten der versunkenen Gebäude und ertrunkenen Untoten. In einem fiktiven Keller entdeckt Wilma die Erinnerung wieder. Sie begreift, dass ihre Hilfe immer schon zum Leben der Familie gehörte. Es entsteht keine alternative Vergangenheit.
 
-**Mechanik:** Zunächst ein trockenes, vom Riss zugängliches Dungeon-Echo; später optional wechselnde Wasserstände, überflutete Pfade und ein Unterwasserkampf. Die Staumauer kann in einer separaten Zukunftsmission zur Verteidigung der Wasser- oder Energieversorgung dienen. Bergung realer Fundstücke wird nicht als tatsächliche Geschichte dargestellt.
+**Mechanik:** Zunächst ein trockenes, vom Riss zugängliches Dungeon-Echo; später optional wechselnde Wasserstände, überflutete Pfade und ein Unterwasserkampf. Die Staumauer kann in einer späteren Zukunfts-Fortsetzung zur Verteidigung der Wasser- oder Energieversorgung dienen. Bergung realer Fundstücke wird nicht als tatsächliche Geschichte dargestellt.
 
-**Belohnung:** Zeugnis für das Erlösungsende, seltene Ausrüstung, ein Wasser- oder Frostfallen-Bauplan. Das Abenteuer muss auch bei übersprungenem Kapitel A sinnvoll bleiben (die Erinnerung führt dann zu einer unbekannten Familie).
+**Belohnung:** Kapitel A liefert ein Zeugnis für das Erlösungsende und seltene Ausrüstung bereits im Mittelalter-Grundspiel. Eine spätere Kampagne mit Kapitel B kann darauf aufbauen, liefert eigene Belohnungen und muss ohne Kapitel A verständlich sein.
 
 Quellen: [Talsperre Pöhl – Versunkenes Dorf](https://talsperre-poehl.de/talsperre-poehl/region/geschichte), [Sachsen Tourismus – Talsperrenrundweg](https://www.sachsen-tourismus.de/tour/talsperrenrundweg-talsperre-poehl).
 
@@ -62,11 +62,11 @@ Quellen: [Talsperre Pöhl – Versunkenes Dorf](https://talsperre-poehl.de/talsp
 
 **Mechanik:** Burg an einem Felssporn, Verteidigung einer vorgelagerten Siedlung und einer engen Zufahrt, wahlweise Eskortierung von Bewohnern. Keine historische Schlacht wird als exakt nachgespielt behauptet.
 
-**Belohnung:** Ressourcen, optionales Zeugnis und Zugang zur Umgebung; in der Zukunft folgt die Göltzschtalbrücke.
+**Belohnung:** Ressourcen, optionales Zeugnis und Zugang zur Umgebung; in einer möglichen Zukunfts-Fortsetzung folgt die Göltzschtalbrücke.
 
 Quelle: [Stadt Reichenbach – Geschichte Mylaus](https://www.reichenbach-vogtland.de/stadt-buerger/stadtportrait/stadtgeschichte/).
 
-## Göltzschtalbrücke – Die Brücke zwischen den Zeiten
+## Göltzschtalbrücke – Die Brücke zwischen den Zeiten (mögliche Fortsetzung)
 
 **Real:** Das monumentale Ziegelsteinviadukt wurde 1851 fertiggestellt. Es darf 1354 nicht sichtbar sein; im Mittelalter lässt sich lediglich das Tal zeigen.
 
@@ -74,11 +74,11 @@ Quelle: [Stadt Reichenbach – Geschichte Mylaus](https://www.reichenbach-vogtla
 
 **Mechanik:** Höhenebenen, schmale Laufwege und alternative Routen. Zuerst eine vereinfachte Verteidigung mit bestehenden Mechaniken, später echte vertikale Gegner und Netzverbindungen.
 
-**Belohnung:** Zukunfts-Baupläne, Ausrüstung oder Unterstützung für das Finale. Die Elstertalbrücke bleibt der Schauplatz des Hauptstrangs mit Lotte; die Göltzschtalbrücke ergänzt ihn, ersetzt ihn nicht.
+**Belohnung:** Zukunfts-Baupläne, Ausrüstung oder Unterstützung für ein eigenständiges Zukunftsfinale. Die Elstertalbrücke bleibt ein Schauplatz der späteren Kampagne mit Lotte; die Göltzschtalbrücke ergänzt ihn.
 
 Quelle: [Göltzschtalbrücke – Das Vogtland erleben](https://goeltzschtalbruecke.eu/das-vogtland-erleben/erleben-entdecken).
 
-## Schneckenstein und Grube Tannenberg – Die Tiefe
+## Schneckenstein und Grube Tannenberg – Die Tiefe (mögliche Fortsetzung)
 
 **Real:** Der Topasfelsen Schneckenstein liegt nahe dem heutigen Besucherbergwerk Grube Tannenberg. Das reale Bergwerk wird nicht in die Bronzezeit zurückdatiert.
 
@@ -88,11 +88,11 @@ Quelle: [Göltzschtalbrücke – Das Vogtland erleben](https://goeltzschtalbruec
 
 Quelle: [Stadt Klingenthal – Topasfelsen Schneckenstein](https://www.klingenthal.de/DE/Gaesteservice/Ausflugs-Tipps/Schneckenstein/Topasfelsen_Schneckenstein.html).
 
-## Burgstein – Das Geheimnis der Ahnen
+## Burgstein – Das Geheimnis der Ahnen (mögliche Fortsetzung)
 
 **Real:** Die beiden ehemaligen Wallfahrtskirchen zwischen Krebes und Ruderitz entstanden im 15. Jahrhundert. Sie stehen 1354 noch nicht.
 
-**Spiel, 2026:** Die Ruinen werden zu einem Ort der Stille zwischen den Kämpfen. Wilma erkennt Fragmente alter Familienerzählungen, hört Stimmen und entdeckt eine überlieferte Melodie. Ein optionales Rätsel mit Licht und Klang öffnet eine fiktive Kammer. Die Vision bleibt bis zur Enthüllung im Finale mehrdeutig: Keine Figur erklärt Wilma hier zur göttlichen Auserwählten.
+**Spiel, 2026:** Die Ruinen werden zu einem Ort der Stille zwischen den Kämpfen. Wilma erkennt Fragmente alter Familienerzählungen, hört Stimmen und entdeckt eine überlieferte Melodie. Ein optionales Rätsel mit Licht und Klang öffnet eine fiktive Kammer. Die Vision kann nach dem Mittelalter-Finale das bereits enthüllte Erbe vertiefen, ohne Wilma zur göttlichen Herrscherin zu erklären.
 
 Quelle: [Burgsteinruinen](https://www.erzgebirge.de/freizeit/burgruinen-burgstein-krebes-freizeit2118).
 
@@ -110,9 +110,9 @@ Quellen: [Alter Söll – Schöneck Tourismus](https://www.mulderadweg.de/poi/au
 
 ## Umsetzung und Abnahme
 
-1. Bestehende Level und Demo fertigstellen; keine neuen Pflichtkapitel.
+1. Bestehende Level und eigenständiges Mittelalter-Vollspiel mit Finale fertigen; keine weiteren Epochen als Voraussetzung.
 2. Greiz, Voigtsberg und das mittelalterliche Pöhl als kleine Vorlagen mit der vorhandenen Geodaten- und Level-Pipeline prüfen.
 3. Je Ort historische Epoche recherchieren, Quellen und Lizenz in [CREDITS](../../CREDITS.md) ergänzen, erfundene Ergänzungen kenntlich machen. Reale heutige Bauformen sind keine Vorlage für unverändertes 1354.
 4. Eine neue Kernmechanik je Ort bevorzugen; zunächst mit bestehenden Türmen, Wegsuche und Dungeon-Regeln arbeiten. Wasserstand, vertikale Navigation und Luftgegner erst nach separater Machbarkeitsprüfung.
 5. Level in Reise, Spielstand und optionale Story-Belege integrieren. Tests prüfen Erreichbarkeit, beide Enden ohne Nebenquests, Quellenangaben, Levelwechsel, Speichern/Laden und Performance. Bei fehlenden Nebenquests bleiben die zwei Hauptenden erreichbar.
-6. Erst nach Spieltests entscheiden, welche optionalen Orte in Version 1.0 enthalten sind und welche als spätere Kampagnen erscheinen.
+6. Nach Spieltests entscheiden, welche mittelalterlichen Nebenorte in Version 1.0 enthalten sind. Nach Verkaufserfolg separat über jede weitere Kampagne entscheiden.

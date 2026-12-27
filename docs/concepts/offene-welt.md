@@ -18,7 +18,7 @@ am Ende der Reise steht **Plauen**.
 - **Gehaltene Orte müssen gehalten bleiben,** auch ohne Wilma: [Orte halten](orte-halten.md).
 - **Rückkehr ist immer möglich,** um auszubauen.
 - **Gehaltene Orte sind Stützpunkte:** Sie dienen als Lager, Händler und Startpunkt für weitere Wege.
-- **Ziel Plauen:** Die größte Stadt mit Altstadt und Elstertalbrücke ist das Finale. Wer mehr Orte gehalten hat, kommt stärker an.
+- **Ziel Plauen:** Die mittelalterliche Altstadt und der Schlossberg bilden das Finale des Grundspiels 1354. Wer mehr Orte gehalten hat, kommt stärker an.
 
 ## Anlaufstellen
 
@@ -32,13 +32,13 @@ am Ende der Reise steht **Plauen**.
 | Syrau | Windmühle, Drachenhöhle als [Dungeon](dungeons.md#drachenhöhle-syrau) | Idee |
 | Greiz | Oberes Schloss, Elstertal, Flussübergang | Idee, optional |
 | Oelsnitz | Schloss Voigtsberg, Ahnen-Gruft | Idee, optional |
-| Pöhl | Mittelalterdorf, versunkenes Dorf (2026), Talsperre (spätere Epoche) | Idee, optional |
+| Pöhl | Mittelalterdorf; versunkenes Dorf und Talsperre erst später | Idee, optional im Grundspiel / Fortsetzung |
 | Mylau / Reichenbach | Burg Mylau, Gegenseite des Krieges | Idee, optional |
-| Netzschkau / Mylau | Göltzschtalbrücke (2354) | Idee, optional |
-| Schneckenstein / Grube Tannenberg | fiktiver alter Stollen, späterer Bergwerksdungeon | Idee, optional |
-| Burgstein | Ruinen der Wallfahrtskirchen (2026), Ahnenrätsel | Idee, optional |
+| Netzschkau / Mylau | Göltzschtalbrücke (2354) | mögliche Fortsetzung |
+| Schneckenstein / Grube Tannenberg | fiktiver alter Stollen, späterer Bergwerksdungeon | möglicher DLC/Fortsetzung |
+| Burgstein | Ruinen der Wallfahrtskirchen (2026), Ahnenrätsel | mögliche Fortsetzung |
 | Schöneck / Klingenthal | Höhenfestung, Bergpass, Arena in späterer Epoche | Idee, spätere Kampagnen |
-| Plauen | Altstadt und Elstertalbrücke, Finale | Idee |
+| Plauen | mittelalterliche Altstadt und Schlossberg, Finale des Grundspiels | geplant |
 
 Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vorbereiten. [Schauplätze](schauplaetze.md) beschreibt Prioritäten, historische Quellen, Epochen und individuelle Mechaniken. Neue Orte sind zunächst optionale Angebote; die Hauptgeschichte bleibt unabhängig davon abschließbar.
 
@@ -77,4 +77,4 @@ Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: A
 
 - **Maßstab:** Orte bleiben 1 : 1 ([ADR-005](../adr/005-kartenmassstab.md)). Die Strecken dazwischen müssen kürzer sein als in echt, sonst dauert
   jede Reise Stunden.
-- **Epochen:** Entschieden: Mittelalter, Bronzezeit, Zukunft, dann die Gegenwart ([Story](story.md#ablauf)). Vorschlag: In jeder [Epoche](epochen.md) dieselbe Karte mit anderem Aussehen, das Finale in Plauen spielt in der Jetztzeit.
+- **Epochen:** Grundspiel mit Mittelalter 1354, kurzem Prolog und Epilog in der Gegenwart ([Story](story.md#ablauf)). Bronzezeit und Zukunft sind mögliche [Fortsetzungen](fortsetzungen.md) nach Verkaufserfolg. Spätere Epochen können dieselbe Landschaft mit anderen Bauwerken nutzen.

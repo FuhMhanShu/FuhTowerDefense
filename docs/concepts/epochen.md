@@ -1,17 +1,16 @@
 # Epochen / Zeitreise
 
-> Status: Prolog und Mittelalter sind **im Spiel**, die anderen Epochen sind geplant.
+> Status: Gegenwartsprolog und Mittelalter-Mechaniken sind im Spiel. Version 1.0 ist ein eigenständiges, kostenpflichtiges Mittelalter-Spiel. Andere Epochen sind unverbindliche spätere Ideen.
 
-Reihenfolge nach der [Story](story.md):
-
-| Akt | Epoche | `era` | Besonderheiten |
+| Inhalt | Epoche | `era` | Umfang |
 | --- | --- | --- | --- |
-| Prolog | Jetztzeit | `modern` | [Am Milmesgrund](milmesgrund.md), spielbar |
-| I | Mittelalter | `medieval` | Burgen, Fachwerk, Katapulte |
-| II | Bronzezeit | fehlt in der Engine (`antique` zeigt Säulentempel) | Siedlung, Stollen, erster Riss, Streitwagen |
-| III | Zukunft | `future` (fehlt in der Engine) | Laser, Drohnen |
-| Finale | Jetztzeit | `modern` | Milmesgrund, Altstadt, Elstertalbrücke, zwei Enden |
+| Kurzer Prolog | Jetztzeit | `modern` | [Am Milmesgrund](milmesgrund.md), spielbar |
+| Hauptkampagne | Mittelalter (1354) | `medieval` | Burgen, Fachwerk, Katapulte, Glocke, vollständiges Finale in Plauen |
+| Kurzer Epilog | Jetztzeit | `modern` | Rückkehr nach Hause, geschlossener Zeitkreis, Abspann |
+| Möglicher DLC/Nachfolger | Bronzezeit | fehlt in der Engine | Aru, Siedlung, Stollen, Donnerstein |
+| Möglicher DLC/Nachfolger | Zukunft (2354) | fehlt in der Engine | Laser, Drohnen, Brücken, Kollapsor |
+| Weitere mögliche Kampagne | Jetztzeit | `modern` | versunkenes Pöhl, Burgstein, weitere Stadtmissionen |
 
-**Optionale Epochenpaare:** Pöhl als lebendiges Dorf 1354 und versunkenes Dorf 2026; Tal von Mylau im Mittelalter und Göltzschtalbrücke 2354; alte fiktive Stollenlandschaft am Schneckenstein und spätere Grube Tannenberg. Burgsteinkirchen und moderne Talsperren erscheinen erst in passenden späteren Epochen. Siehe [Schauplätze](schauplaetze.md).
+Erst nach erfolgreichem Verkauf des Grundspiels wird über [Fortsetzungen](fortsetzungen.md) entschieden. Kein zusätzlicher Inhalt ist notwendig, um Version 1.0 abzuschließen.
 
-Gleicher Ort, andere Zeit: Architektur, Props und Türme wechseln. Die Zeitlinie ist geschlossen: Wilmas Handlungen waren immer schon Teil der Geschichte. Sichtbare Spuren (Chronik, Bauplan, Mauerreste) verbinden die Akte, ohne eine umgeschriebene Vergangenheit zu erfordern. 2354 liegt 1000 Jahre nach Akt I und 328 Jahre nach dem Prolog. Die [Zeitreiseregeln](story.md#regeln-der-zeitreise) enthalten Spoiler.
+Die [Zeitreiseregeln](story.md#regeln-der-zeitreise) bleiben geschlossen. Spuren verbinden Epochen, ohne Geschichte umzuschreiben. 2354 liegt 1000 Jahre nach 1354 und 328 Jahre nach dem Prolog. Siehe [Schauplätze](schauplaetze.md) für historische Einordnung.

@@ -3,7 +3,9 @@
 Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
 mit Türmen, Mauern und Fallen hältst du fünf Nächte durch.
 
-**Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor und kennt die Sagen ihrer Heimat seit ihrer Kindheit. Als in ihrer Straße in Plauen ein Riss aufgeht, folgt sie den Stimmen ihrer Ahnen ins Jahr 1354. Ein unheimlicher Hornruf verfolgt sie durch die Zeiten. Wie es weitergeht: [Story (Spoiler)](docs/concepts/story.md).
+**Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor und kennt die Sagen ihrer Heimat seit ihrer Kindheit. Als in ihrer Straße in Plauen ein Riss aufgeht, folgt sie den Stimmen ihrer Ahnen ins Jahr 1354. Ein unheimlicher Hornruf verfolgt sie durch das mittelalterliche Vogtland. Wie es weitergeht: [Story (Spoiler)](docs/concepts/story.md).
+
+**Veröffentlichungsziel:** ein eigenständiges, kostenpflichtiges Mittelalter-Spiel (1354) mit abgeschlossener Kampagne und Finale in Plauen. Der kurze Gegenwartsprolog und Epilog rahmen die Geschichte. Bronzezeit und Zukunft werden erst nach einem erfolgreichen Verkauf als DLCs oder Fortsetzungen erwogen; sie gehören nicht zu Version 1.0. [Fortsetzungsplanung](docs/concepts/fortsetzungen.md).
 
 ![Adorf am Vormittag](docs/images/adorf.jpg)
 
@@ -59,7 +61,7 @@ Es fehlen die erzählte Kampagne und ein fertiges Installationspaket.
 | Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | Superwaffen |
 
-**Das Ziel:** Tower Defense trifft Action-Rollenspiel, im ganzen Vogtland frei erkundbar, mit Dungeons und dem Finale in Plauen.
+**Das Ziel:** Tower Defense trifft Action-Rollenspiel im mittelalterlichen Vogtland, mit Dungeons, freier Erkundung und einem eigenständigen Finale in Plauen 1354.
 
 ![Konzeptgrafik: Kreislauf aus Abenteuer und Verteidigung](docs/images/vision/konzept-spielkreislauf.jpg)
 

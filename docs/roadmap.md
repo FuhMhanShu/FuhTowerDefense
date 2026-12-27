@@ -15,11 +15,11 @@ Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
 | M3 ✅ | Aufbaustrategie: Adorf abriegeln | L | TD-04 Ausbaustufe |
 | M4 ✅ | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
 | **M5** | Wilma, Looten, Dungeons, Superwaffe, Spielstand | XL | Engine M8, M9 |
-| M6 | **Demo:** Prolog + Mittelalter als exportiertes Spiel | L | Engine M10 |
-| M7 | Akt II: Bronzezeit | L | GL Epoche |
-| M8 | Akt III: Zukunft | XL | GL neue Epoche |
-| M9 | Finale in der Jetztzeit, Dämonen | L | GL Dämonen |
-| M10 | Release 1.0 | L | Engine M10 |
+| M6 | **Release 1.0 – eigenständiges Mittelalter-Vollspiel** | XL | Engine-Export, Mittelalter-Finale, Qualitätssicherung |
+| M7 (optional) | Bronzezeit als DLC oder Fortsetzung | L/XL | erst nach Verkaufserfolg, GL Epoche |
+| M8 (optional) | Zukunft als DLC oder Fortsetzung | XL | erst nach Verkaufserfolg, GL neue Epoche |
+| M9 (optional) | weitere Kampagnen (Tiefe, Gegenwart, Egerland) | offen | separate Produktionsentscheidung |
+| M10 | entfällt als Releaseblocker: Release 1.0 ist M6 | – | – |
 | Optional | Browser-Version, Gamepad | L | W0–W4 |
 
 M3, M4 und M5 bauen auf M2 auf, ihre Reihenfolge kann nach Spieltests getauscht werden.
@@ -127,50 +127,45 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 
 **Abnahme:** Spielstand laden ergibt dieselbe Nacht; die Glocke ist in einem Durchlauf erreichbar.
 
-## M6 · Demo (Prolog + Mittelalter)
+## M6 · Release 1.0 – vollständiges Mittelalter-Spiel
 
-- Prolog in der Jetztzeit und ganzer Akt I mit der Nacht der Glocke
-- Hauptmenü, Einstellungen, Zwischensequenzen als Bildtafeln (GE-08)
-- Export als fertiges Spiel für Windows und Linux (GE-09)
+Ziel ist ein eigenständiges, kostenpflichtiges Action-RPG mit Tower Defense im Jahr 1354. Keine Demo und kein Early-Access-Zwang; die Käufer erhalten eine vollständige Geschichte mit eigenem Ende und Abspann.
 
-**Abnahme:** Fremde Person installiert und spielt durch, ohne Hilfe. Erst danach weitere Epochen.
+| Paket | Umfang / Abnahme |
+| --- | --- |
+| 6A · Kampagne | kurzer Gegenwartsprolog, Adorf, Syrau, Osterburg, Elsterberg, Neukirchen, Nacht der Glocke; alle notwendigen Teile sammeln und die Handlungsfolge verstehen |
+| 6B · Eigenständiges Finale | Plauen 1354 (Altstadt, mittelalterlicher Schlossberg), letzte Verteidigung, Heinrich als Endgegner, Offenbarung der Ahnen, zwei vollständig erreichbare Enden; kurzer Epilog und Abspann |
+| 6C · Inhalt und Wiederbespielbarkeit | freiwillige mittelalterliche Abenteuer (Greiz, Voigtsberg, Pöhl, Mylau nach Auswahl), Dungeons, Ausrüstung, Ausbau, Schwierigkeit und freies Spielen; keine zwingende Abhängigkeit von späteren Epochen |
+| 6D · Bedienung und Technik | Hauptmenü, Einstellungen, Bildtafeln und Dialoge (GE-08), Export Windows/Linux (GE-09), Deutsch/Englisch (GE-10), Riss-Effekte für Finale, barrierearme Optionen, stabile Spielstände |
+| 6E · Releasequalität | Balancing, Hardwaremessungen, reproduzierbarer Build, Lizenz-Checkliste, externe Spieltests, Trailer, Store-Seite und Veröffentlichung |
 
-## M7 · Bronzezeit (Akt II)
+**Abnahme:** Fremde Personen können das Spiel ohne Hilfe installieren, die Kampagne vollständig spielen und ein verständliches, abgeschlossenes Ende erreichen. Kein Hinweis auf fehlende Inhalte oder Bedarf an Bronzezeit/Zukunft, um zu gewinnen. Umfang und Preis werden anhand des fertigen Inhalts und externer Spieltests bestimmt. Eine optionale Marketingdemo kann separat aus dem fertigen Spiel geschnitten werden, ist aber kein eigener Produktmeilenstein und ersetzt niemals die Vollversion.
 
-Siedlung und Stollen über der Elster, eigene Gegner und Türme (eigene Modelle), Streitwagen, Donnerstein.
-Braucht GL-05. **Abnahme:** Neuer Akt entsteht ohne Änderung an der Spiellogik aus M1–M5.
+## Nach Verkaufsstart: Entscheidung über DLCs oder Fortsetzungen
 
-## M8 · Zukunft (Akt III)
+Die Entwicklung weiterer Epochen setzt ersten wirtschaftlichen Erfolg voraus. Verkäufe, Rezensionen, Community-Nachfrage, Supportaufwand, verfügbare Zeit und Budget werden geprüft. Ob DLC oder eigenständiges Spiel, wird dann entschieden; kein Umfang oder Datum ist zugesagt.
 
-Laser, Drohnen, Riss-Kollapsor. Die Epoche `future` gibt es noch nicht (GL-06).
+- **M7 – mögliche Bronzezeit:** Arus Geschichte, Siedlung und Stollen, eigene Gegner, Türme, Streitwagen, Donnerstein. GL-05 erst bei Freigabe.
+- **M8 – mögliche Zukunft:** Laser, Drohnen, Riss-Kollapsor, Brückenkämpfe. GL-06 erst bei Freigabe.
+- **M9 – weitere mögliche Kampagnen:** Gegenwart, Tiefe, Dämonen und zusätzliche Gebiete. Kein unverzichtbares Finale der ursprünglichen Mittelalter-Handlung.
+- **M10:** Die früher dort vorgesehenen Release- und Qualitätsanforderungen wurden zu M6 vorgezogen. Keine zusätzliche Voraussetzung für den ersten Verkauf.
 
-## M9 · Finale in der Jetztzeit
-
-Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, erste Dämonen (eigene Modelle), der Vogt als Boss mit Phasen (GL-07), zwei Enden und Ausblick auf [spätere Kampagnen](concepts/story.md#ausblick-spätere-kampagnen).
-
-## M10 · Release 1.0
-
-Balancing, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
-(GE-10), [Lizenz-Checkliste](../CREDITS.md#vor-einer-veröffentlichung) abarbeiten, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
+Siehe [Fortsetzungen](concepts/fortsetzungen.md).
 
 ## Offene Welt
 
 Das ganze Vogtland als Sandkasten, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reise gibt es seit M5,
-das Umland beginnt mit Adorf (5.8), die zusammenhängende Welt folgt nach der Demo (M6). **Abnahme je Stufe:** für sich spielbar.
+das Umland beginnt mit Adorf (5.8), die zusammenhängende Welt wird als Teil des Mittelalter-Spiels in sinnvoller Ausbaustufe angestrebt; sie blockiert den Release nicht, wenn die Reisekarte eine vollständige und abwechslungsreiche Kampagne ermöglicht. **Abnahme je Stufe:** für sich spielbar.
 
 **Reihenfolge ab 27.12.2026:** 5.10 Türme, 5.11 Fallen, 5.12 Ausrüstung, 5.13 Orte halten, 5.8 Umland, dazwischen die Kapitel der Story. Erst wenn Beute sich lohnt, lohnt sich mehr Land.
 
 ## Optionale Schauplätze
 
-Die [Schauplatzplanung](concepts/schauplaetze.md) priorisiert weitere Orte im historischen Vogtland, ohne die Pflichtgeschichte oder M6 zu erweitern.
+Die [Schauplatzplanung](concepts/schauplaetze.md) priorisiert weitere Orte im historischen Vogtland. Zuerst wird die Mittelalter-Kernkampagne samt Finale fertiggestellt. Greiz (Burg und Flussübergang), Oelsnitz (Voigtsberg), das alte Pöhl und Mylau sind Kandidaten für Version 1.0; Auswahl nach Umfang und Spieltests.
 
-- **Nach der Demo, Mittelalter:** Greiz (Burg und Flussübergang), Oelsnitz (Voigtsberg), Pöhl (altes Dorf), Mylau (Gegenseite des Krieges). Zuerst Prototypen mit vorhandener Level-Pipeline, dann Spieltest und Auswahl.
-- **M7 / Bronzezeit:** fiktiver Vorläuferstollen am Schneckenstein als freiwilliger Dungeon; Arus Haupthandlung bleibt an der Elster.
-- **M8 / Zukunft:** optional Göltzschtalbrücke, Pöhl-Staumauer; vertikale Gegner und Energieversorgung erst nach Machbarkeitsprüfung.
-- **M9 / Gegenwart:** optionales Riss-Echo des versunkenen Pöhl und Ahnenrätsel am Burgstein, ohne vorzeitige Enthüllung.
-- **Spätere Kampagnen:** Schöneck, Klingenthal, weitere Burgen, Grenzregionen, Egerland und tiefere Dungeons. Auswahl erst nach M10.
+Schneckenstein (Bronzezeit), Göltzschtalbrücke und Pöhl-Staumauer (Zukunft), versunkenes Pöhl und Burgstein (Gegenwart) sowie Schöneck, Klingenthal, Egerland und weitere Burgen gehören in mögliche spätere Kampagnen.
 
-**Abnahme:** Jeder neue Ort hat eine eigene spielerische Funktion, historisch passende Geometrie, Quellen und Lizenzvermerke, funktionierenden Spielstand und keine zwingende Abhängigkeit der Hauptstory. Die zwei Hauptenden bleiben ohne alle neuen Nebenorte erreichbar.
+**Abnahme:** Jeder neue Ort hat eine eigene spielerische Funktion, historisch passende Geometrie, Quellen und Lizenzvermerke, funktionierenden Spielstand und keine zwingende Abhängigkeit der Hauptstory. Beide Hauptenden bleiben ohne alle neuen Nebenorte erreichbar.
 
 ## Optional
 
@@ -182,6 +177,6 @@ Browser-Version (Engine-Stufen W0–W4), Gamepad (CO-01), weitere Vogtland-Orte.
 | --- | --- | --- |
 | Viele animierte Zombies auf Pi 5 (heute höchstens 16 Menschen) | Keine Horde | Früh in M1 eine Lastszene messen (GE-03) |
 | Engine und Spiel ändern sich gleichzeitig | Spiel bricht | Commit festpinnen, Update als eigener PR |
-| Vier Epochen sind sehr viel Inhalt | Kein fertiges Spiel | Demo (M6) zuerst, danach neu entscheiden |
+| Vier Epochen sind sehr viel Inhalt | Kein fertiges Spiel | Vollwertiges Mittelalter-Spiel 1.0 zuerst; weitere Epochen nur nach Verkaufserfolg |
 | Mauern und Wegfindung | Zombies bleiben hängen | Feste Bauabschnitte, Headless-Tests je Kombination |
 | Comic-Look auf Pi 5 zu teuer | Stil nicht haltbar | GE-12 früh messen |

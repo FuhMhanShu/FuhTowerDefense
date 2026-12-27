@@ -14,9 +14,9 @@ Unter dem Vogtland liegen Höhlen, Grüfte und Stollen. [Wilma](held.md) findet 
 | Gewölbe unter der Osterburg | fiktiv | Kerker, untote Ritter |
 | Verlassener Bergstollen | fiktiv | Eisen und Stein, Einsturz als Falle |
 | Gruft unter Voigtsberg | fiktiv, reale Burg als Rahmen | Erinnerungsstück, untote Burgwächter |
-| Versunkenes Pöhl | fiktives Riss-Echo des realen Dorfes | Erinnerung aus 1354, Wasserpfade optional |
-| Schneckenstein / Grube Tannenberg | reale Landschaft, fiktiver Dungeon | Kristalle, seltene Beute, mehrere Ebenen |
-| Burgstein-Kammer | fiktiv, reale Kirchenruinen als Rahmen | Klangrätsel, Ahnenvision ohne Enthüllung |
+| Versunkenes Pöhl (mögliche Fortsetzung) | fiktives Riss-Echo des realen Dorfes | Erinnerung aus 1354, Wasserpfade optional |
+| Schneckenstein / Grube Tannenberg (mögliche Fortsetzung) | reale Landschaft, fiktiver Dungeon | Kristalle, seltene Beute, mehrere Ebenen |
+| Burgstein-Kammer (mögliche Fortsetzung) | fiktiv, reale Kirchenruinen als Rahmen | Klangrätsel, Ahnenvision ohne Enthüllung |
 
 Weitere echte und erfundene Orte können folgen. Die geplanten Dungeons sind freiwillig; Details zu Epochen und Quellen stehen in [Schauplätze](schauplaetze.md). Wasser- und Mehr-Ebenen-Mechaniken benötigen gesonderte Machbarkeitsprüfung.
 
