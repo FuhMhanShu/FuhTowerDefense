@@ -66,11 +66,12 @@
       "lon": 12.14,
       "lat": 50.495,
       "label": "right",
-      "picture": "rift",
-      "needs": 4,
-      "call": "Über der Stadt steht der Riss. Noch bist du nicht stark genug.",
-      "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
-      "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
+      "picture": "castle",
+      "needs": 5,
+      "finale": true,
+      "call": "Über der Stadt steht der Riss, und auf dem Schlossberg bläst der König sein Horn. Kommt, sobald euch fünf Orte folgen. Das ist die letzte Schlacht!",
+      "thanks": "Das Horn schweigt. Die Toten gehen heim, und auf den Mauern stehen wieder Leute aus Plauen.",
+      "supply": {"gold": 40, "wood": 6, "stone": 6, "iron": 4}
     },
     {
       "id": "markneukirchen",
@@ -85,6 +86,58 @@
       "thanks": "Endlich Stille. Die Leute spielen die liegen gebliebenen Geigen selbst und schicken dir jeden Morgen, was die Zuhörer geben.",
       "supply": {"gold": 25, "wood": 6, "stone": 0, "iron": 0},
       "music": "totentanz"
+    },
+    {
+      "id": "greiz",
+      "name": "Greiz",
+      "about": "Oberes Schloss",
+      "lon": 12.199,
+      "lat": 50.655,
+      "label": "right",
+      "picture": "castle",
+      "needs": 2,
+      "call": "Sie kommen am Fluss entlang, und auf dem Schloss ist kein Vogt mehr. Wer schützt uns jetzt? Haltet fünf Nächte!",
+      "thanks": "In der Kapelle steht es geschrieben: Schutz ist ein Amt, kein Besitz. Greiz schickt dir Stein für deine Mauern.",
+      "supply": {"gold": 10, "wood": 0, "stone": 10, "iron": 0}
+    },
+    {
+      "id": "voigtsberg",
+      "name": "Voigtsberg",
+      "about": "Festung bei Oelsnitz",
+      "lon": 12.174,
+      "lat": 50.419,
+      "label": "left",
+      "picture": "castle",
+      "needs": 1,
+      "call": "Die Burg hat dicke Mauern und zu wenig Leute. Die Toten klopfen schon ans Tor. Fünf Nächte, dann ist Ablösung da!",
+      "thanks": "Der Burgweg ist frei. Unsere Schmiede arbeitet jetzt für dich.",
+      "supply": {"gold": 0, "wood": 0, "stone": 4, "iron": 6}
+    },
+    {
+      "id": "mylau",
+      "name": "Mylau",
+      "about": "Die Gegenseite",
+      "lon": 12.265,
+      "lat": 50.617,
+      "label": "right",
+      "picture": "castle",
+      "needs": 2,
+      "call": "Wir stehen auf der anderen Seite dieses Krieges. Den Toten ist das gleich. Helft ihr uns trotzdem, fünf Nächte lang?",
+      "thanks": "Wir haben euch für Feinde gehalten. Nehmt Eisen aus unserer Rüstkammer, und erzählt den anderen davon.",
+      "supply": {"gold": 10, "wood": 0, "stone": 0, "iron": 6}
+    },
+    {
+      "id": "poehl",
+      "name": "Pöhl",
+      "about": "Dorf im Tal",
+      "lon": 12.196,
+      "lat": 50.538,
+      "label": "right",
+      "picture": "home",
+      "needs": 1,
+      "call": "Wir sind nur Bauern und eine Mühle. Bitte, haltet die Toten fünf Nächte vom Dorf fern!",
+      "thanks": "Das Dorf steht noch. Wer weiß, was hier in tausend Jahren ist. Holz haben wir genug, nehmt!",
+      "supply": {"gold": 0, "wood": 14, "stone": 0, "iron": 0}
     }
   ],
   "roads": [
@@ -92,7 +145,13 @@
     ["plauen", "syrau"],
     ["syrau", "elsterberg"],
     ["elsterberg", "osterburg"],
-    ["adorf", "markneukirchen"]
+    ["adorf", "markneukirchen"],
+    ["elsterberg", "greiz"],
+    ["adorf", "voigtsberg"],
+    ["voigtsberg", "plauen"],
+    ["greiz", "mylau"],
+    ["elsterberg", "mylau"],
+    ["plauen", "poehl"]
   ],
   "ways": [
     {

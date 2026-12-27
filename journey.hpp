@@ -25,6 +25,7 @@ struct Place {
     float x = 0.f, y = 0.f;           ///< auf assets/hud/reisekarte.png, 0..1
     int needs = 0;                    ///< so viele gehaltene Orte, bis der Hilferuf kommt
     bool left = false;                ///< Beschriftung links
+    bool finale = false;              ///< wer diesen Ort hält, hat gewonnen; gibt es keinen, zählt jeder spielbare Ort
     Supply supply;                    ///< schickt der gehaltene Ort jeden Morgen
 };
 /// Kleiner Dungeon an einer Straße: einmal zu erkunden, die Uhr steht so lange. Gebaut von tools/make_ways.py.
@@ -144,8 +145,9 @@ inline Journey currentJourney(const fuhgame::entity::Registry& registry) {
     registry.each<Journey>([&](fuhgame::entity::Entity, const Journey& value) { journey = value; found = true; });
     return found ? journey : kept<Journey>(registry, "journey"); // in der Gruft und im allerersten Schritt
 }
-/// Ist jeder spielbare Ort gehalten? Dann ist die Reise geschafft.
+/// Ist die Reise geschafft? Das Finale entscheidet, ohne Finale jeder spielbare Ort.
 inline bool allHeld(const Journey& journey) {
+    for (const auto& place : places) if (place.finale && !place.level.empty()) return journey.held.count(place.level) > 0;
     for (const auto& place : places) if (!place.level.empty() && !journey.held.count(place.level)) return false;
     return true;
 }

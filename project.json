@@ -14,7 +14,12 @@
     "levels/alter-stollen.json",
     "levels/markneukirchen.json",
     "levels/syrau.json",
-    "levels/drachenhoehle.json"
+    "levels/drachenhoehle.json",
+    "levels/plauen.json",
+    "levels/greiz.json",
+    "levels/voigtsberg.json",
+    "levels/mylau.json",
+    "levels/poehl.json"
   ],
   "game": "game.json",
   "audio": "audio.json",
@@ -297,6 +302,46 @@
     {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
+    },
+    {
+      "id": "plauen-heightmap",
+      "path": "assets/geo/plauen.png"
+    },
+    {
+      "id": "plauen-features",
+      "path": "assets/geo/plauen_features.json"
+    },
+    {
+      "id": "greiz-heightmap",
+      "path": "assets/geo/greiz.png"
+    },
+    {
+      "id": "greiz-features",
+      "path": "assets/geo/greiz_features.json"
+    },
+    {
+      "id": "voigtsberg-heightmap",
+      "path": "assets/geo/voigtsberg.png"
+    },
+    {
+      "id": "voigtsberg-features",
+      "path": "assets/geo/voigtsberg_features.json"
+    },
+    {
+      "id": "mylau-heightmap",
+      "path": "assets/geo/mylau.png"
+    },
+    {
+      "id": "mylau-features",
+      "path": "assets/geo/mylau_features.json"
+    },
+    {
+      "id": "poehl-heightmap",
+      "path": "assets/geo/poehl.png"
+    },
+    {
+      "id": "poehl-features",
+      "path": "assets/geo/poehl_features.json"
     }
   ],
   "meshes": [
