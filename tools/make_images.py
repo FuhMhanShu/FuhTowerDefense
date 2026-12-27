@@ -164,6 +164,15 @@ def parade(folder):
     (folder / "balance.json").write_text(json.dumps(balance))
 
 
+def furious(folder, every=100000):
+    """Volle Vorräte, die Wut ist nach einem Besiegten voll; einer von `every` lässt einen Bonus fallen."""
+    rich(folder)
+    balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
+    balance["rage"]["need"] = 1
+    balance["bonus"]["every"] = every
+    (folder / "balance.json").write_text(json.dumps(balance))
+
+
 def fill(source, target):
     game = json.loads(source.read_text(encoding="utf-8"))
     for v in game["variables"]:
@@ -194,9 +203,9 @@ def model(name, high, turn=25, **more):
     return thing(*spot(name), high, turn, **more)
 
 
-def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, band=False, extra=()):
+def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, band=False, rage=False, loot=False, extra=()):
     """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
-    return ("^" if band else "~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
+    return ("&" if loot else "$" if rage else "^" if band else "~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *(["--pick", ",".join(steps)] if steps else [])]
 
 
 def main():
@@ -227,12 +236,16 @@ def main():
         quiet(folder / "quiet")
         (folder / "parade").mkdir()
         parade(folder / "parade")
+        (folder / "furious").mkdir()
+        furious(folder / "furious")
+        (folder / "lucky").mkdir()
+        furious(folder / "lucky", 2)
 
         def render(job):
             number, (place, options) = job
             shot = folder / f"{number}.ppm"
-            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade"}[place[0]] if place[0] in "+!*%~^" else ROOT
-            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^")]
+            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade", "$": "furious", "&": "lucky"}[place[0]] if place[0] in "+!*%~^$&" else ROOT
+            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^$&")]
             run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
                                  env={**os.environ})
             if run.returncode or not shot.exists():

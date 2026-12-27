@@ -359,6 +359,19 @@ jobs:
           grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde5.log
           for n in 2 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
           grep -Eq "Spawned (4[0-9][0-9]), removed \1," horde2.log # 380, zwanzig ruft der König, der Rest flog über die Mauer
+          # Wut und Boni: Mit kleiner Leiste zünden alle drei Superkräfte, Wilma holt einen Bonus; im Tutorial gibt es beides nicht.
+          mkdir wut && cp -r project.json audio.json levels prefabs assets effects wut/ && cp rich/game.json wut/
+          python3 -c "import json; b = json.load(open('balance.json')); b['rage']['need'] = 3; b['bonus']['every'] = 2; json.dump(b, open('wut/balance.json', 'w'))"
+          wut() { timeout 200 build/fuh_tower_defense wut --quality standard --level adorf --pick "$1" 2>&1; }
+          wut tower-slot-2,hud:tower-0,key:n,until:Wut_3/3:6000,hud:power-valkyries,wait:320,until:Wut_3/3:4000,hud:power-roller,wait:520,until:Wut_3/3:4000,hud:power-arrows,wait:60 | tee wut1.log
+          test "$(grep -c "HUD button power-.*: pressed" wut1.log)" = 3
+          grep -Eq "^Cues:.* hit.hail-hit=[1-9].* hit.valkyrie-hit=[1-9].* power.arrows=1 power.roller=1 power.valkyries=1" wut1.log
+          grep -q "Superkräfte 3 (Pfeilhagel)" wut1.log
+          wut tower-slot-2,hud:tower-0,key:n,until:Boni_0/1:6000,hud:fetch,until:Boni_1/:3000 | tee wut2.log
+          grep -Eq "^Cues:.* bonus.drops=[1-9].* bonus.taken=[1-9]" wut2.log
+          if grep -E "Unknown model|not there|Never shown" wut?.log; then exit 1; fi
+          timeout 200 build/fuh_tower_defense wut --quality standard --level milmesgrund --pick wait:200 2>&1 | tee wut3.log
+          if grep -q "Wut [0-9]" wut3.log; then exit 1; fi
           # Zombie-Katapult allein: bewirft den Turm von außerhalb seiner Reichweite und schleudert Zombies; Wilma schaltet es aus.
           mkdir belagert && cp -r project.json audio.json levels prefabs assets effects belagert/ && cp rich/game.json belagert/
           python3 -c "import json; b = json.load(open('balance.json')); b['nights'][0] = [{'at': 0, 'siege': 1}]; json.dump(b, open('belagert/balance.json', 'w'))"

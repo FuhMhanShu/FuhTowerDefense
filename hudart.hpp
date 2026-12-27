@@ -337,6 +337,43 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         for (const auto& [y, x] : {std::pair{.28f, .10f}, {.50f, .04f}, {.72f, .14f}}) p.stroke({x, y}, {.46f, y}, .05f, ice);
         p.polygon({{.44f, .14f}, {.90f, .50f}, {.44f, .86f}, {.56f, .50f}}, green, .015f);
     });
+    // Wut, Superkräfte und Boni (rage.hpp)
+    add("rage", [](auto& p) {
+        p.polygon({{.50f, .03f}, {.62f, .24f}, {.76f, .14f}, {.80f, .38f}, {.94f, .52f}, {.84f, .78f}, {.62f, .95f}, {.36f, .95f}, {.14f, .78f}, {.07f, .52f}, {.20f, .40f}, {.24f, .18f}, {.38f, .26f}}, red, .02f);
+        p.polygon({{.50f, .30f}, {.62f, .48f}, {.74f, .54f}, {.70f, .78f}, {.50f, .90f}, {.30f, .78f}, {.27f, .56f}, {.40f, .48f}}, fire, .02f);
+        p.stroke({.36f, .58f}, {.46f, .64f}, .045f, dark).stroke({.64f, .58f}, {.54f, .64f}, .045f, dark).stroke({.42f, .79f}, {.58f, .79f}, .05f, dark);
+    });
+    add("power-arrows", [](auto& p) {
+        for (const auto& [x, y] : {std::pair{.22f, .30f}, {.52f, .16f}, {.80f, .34f}}) {
+            p.stroke({x + .12f, y - .12f}, {x - .06f, y + .42f}, .05f, plank);
+            p.polygon({{x - .15f, y + .36f}, {x + .05f, y + .43f}, {x - .11f, y + .62f}}, steel, .008f);
+            p.polygon({{x + .02f, y - .10f}, {x + .10f, y - .22f}, {x + .22f, y - .16f}, {x + .15f, y + .02f}}, red, .008f);
+        }
+    });
+    add("power-roller", [](auto& p) {
+        p.polygon({{.10f, .50f}, {.16f, .16f}, {.32f, .32f}, {.48f, .04f}, {.62f, .28f}, {.80f, .12f}, {.92f, .50f}, {.86f, .80f}, {.14f, .80f}}, fire, .02f);
+        p.capsule({.20f, .74f}, {.80f, .74f}, .17f, .17f, bark).ellipse({.80f, .74f}, {.11f, .17f}, plank).dot({.80f, .74f}, {.05f, .08f}, bark);
+        p.stroke({.24f, .68f}, {.64f, .68f}, .03f, red).stroke({.28f, .80f}, {.60f, .80f}, .03f, fire);
+    });
+    add("power-valkyries", [](auto& p) {
+        for (const float s : {-1.f, 1.f})
+            for (int i = 0; i < 4; ++i) p.polygon({{.5f + s * .08f, .34f + .08f * float(i)}, {.5f + s * (.46f - .04f * float(i)), .10f + .17f * float(i)}, {.5f + s * (.40f - .05f * float(i)), .30f + .15f * float(i)}, {.5f + s * .08f, .50f + .06f * float(i)}}, cream, .012f);
+        p.polygon({{.5f, .40f}, {.62f, .52f}, {.68f, .94f}, {.32f, .94f}, {.38f, .52f}}, blue, .02f).ellipse({.5f, .30f}, {.13f, .14f}, {.98f, .80f, .64f});
+        p.polygon({{.35f, .27f}, {.40f, .13f}, {.5f, .09f}, {.60f, .13f}, {.65f, .27f}}, fire, .015f);
+    });
+    add("bonus-double", [](auto& p) { star(p, .5f, .5f, .48f, red, 9, .72f); sword(p, .24f, .78f, .76f, .20f); sword(p, .76f, .78f, .24f, .20f); });
+    add("bonus-frost", [](auto& p) {
+        p.ellipse({.5f, .5f}, {.44f, .44f}, {.20f, .46f, .78f});
+        for (int i = 0; i < 6; ++i) {
+            const float a = 1.0472f * float(i) + .5236f;
+            const auto at = [&](float r, float turn = 0.f) { return P{.5f + r * std::cos(a + turn), .5f + r * std::sin(a + turn)}; };
+            p.stroke({.5f, .5f}, at(.37f), .045f, cream).stroke(at(.20f), at(.31f, .38f), .035f, cream).stroke(at(.20f), at(.31f, -.38f), .035f, cream);
+        }
+    });
+    add("bonus-gold", [](auto& p) {
+        p.ellipse({.46f, .60f}, {.35f, .32f}, plank).polygon({{.32f, .30f}, {.24f, .08f}, {.46f, .17f}, {.68f, .08f}, {.60f, .30f}}, plank, .01f).stroke({.32f, .31f}, {.60f, .31f}, .055f, straw);
+        coin(p, .46f, .60f, .17f); coin(p, .80f, .80f, .15f);
+    });
     add("haul", [](auto& p) { star(p, .5f, .5f, .46f, fire, 10, .72f); coin(p, .5f, .5f, .27f); });
     add("learn-0", [](auto& p) { sword(p, .16f, .84f, .84f, .14f); sword(p, .84f, .84f, .16f, .14f); });
     add("learn-1", [](auto& p) { // Stiefel mit Flügel

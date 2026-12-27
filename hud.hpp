@@ -11,6 +11,7 @@
 #include "lairs.hpp"
 #include "loot.hpp"
 #include "placing.hpp"
+#include "powers.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "traps.hpp"
@@ -311,6 +312,47 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     if (!growth.message.empty()) hud.notes.push_back(growth.message);
 }
 
+/// Links oben, in beiden Betriebsarten: Wut mit den drei Superkräften, laufende und liegende Boni.
+inline void rageHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
+    const Rage rage = hudState<Rage>(registry);
+    if (!rage.on) return;
+    const auto whole = [](float seconds) { return std::to_string(int(std::ceil(seconds))) + " s"; };
+    if (rage.value > 0.f || rage.power >= 0 || currentClock(registry).phase != Phase::Day) {
+        fuhgame::hud::HudMeter meter;
+        meter.picture = rage.power >= 0 ? std::string("power-") + powerKinds[std::size_t(rage.power)].id : "rage";
+        meter.tint = fuhgl::math::Vec3{.92f, .30f, .14f};
+        if (rage.power >= 0) {
+            meter.title = powerKinds[std::size_t(rage.power)].name;
+            meter.value = std::clamp(rage.left / powerValues[std::size_t(rage.power)].seconds, 0.f, .99f);
+        } else {
+            meter.title = rage.full() ? "Wähle eine Superkraft!" : rage.series >= seriesStep ? "Wut, Serie " + std::to_string(rage.series) + "!" : "Wut";
+            meter.value = rage.share();
+            meter.text = std::to_string(int(rage.value)) + "/" + std::to_string(int(rageNeed));
+            if (rage.full())
+                for (int i = 0; i < powerCount; ++i) {
+                    const auto& kind = powerKinds[std::size_t(i)];
+                    HudButton button{std::string("power-") + kind.id, std::string("power-") + kind.id, kind.name, i == rage.chosen ? "Y" : ""};
+                    button.chosen = i == rage.chosen;
+                    meter.buttons.push_back(std::move(button));
+                }
+        }
+        hud.meters.push_back(std::move(meter));
+    }
+    if (rage.doubled > 0.f) hud.meters.push_back({"bonus-double", bonusKinds[DoubleDamage].name, whole(rage.doubled), std::min(.99f, rage.doubled / doubleSeconds), fuhgl::math::Vec3{.98f, .62f, .12f}, {}});
+    if (rage.frost > 0.f) hud.meters.push_back({"bonus-frost", bonusKinds[FrostForAll].name, whole(rage.frost), std::min(.99f, rage.frost / frostSeconds), fuhgl::math::Vec3{.36f, .70f, .98f}, {}});
+    const fuhgame::runtime::Pickup* oldest = nullptr;
+    registry.each<fuhgame::runtime::Pickup>([&](fuhgame::entity::Entity, const fuhgame::runtime::Pickup& pickup) { if (!oldest || pickup.age > oldest->age) oldest = &pickup; });
+    if (oldest) {
+        std::string name = "Bonus";
+        for (const auto& kind : bonusKinds) if (oldest->id == kind.id) name = kind.name;
+        const float left = oldest->seconds - oldest->age;
+        fuhgame::hud::HudMeter meter{oldest->model, name, "liegt noch " + whole(left), std::clamp(left / oldest->seconds, 0.f, .99f), fuhgl::math::Vec3{.46f, .74f, .34f}, {}};
+        meter.buttons.push_back({"fetch", "hero", "Hol es, Wilma!", "", {}, "", hudState<fuhgame::runtime::Hero>(registry).health > 0.f});
+        hud.meters.push_back(std::move(meter));
+    }
+    if (!rage.message.empty()) hud.notes.push_back(rage.message);
+}
+
 inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     GameHud hud;
     hud.style = comicStyle();
@@ -377,6 +419,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         if (step != Tutorial::Night) hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "night"; }), hud.corner.end());
         hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "map"; }), hud.corner.end());
     }
+    if (!dungeon) rageHud(registry, hud);
     if (!dungeon) journeyHud(registry, hud);
     if (!building && !hud.board) aspectHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);

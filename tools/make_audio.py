@@ -40,8 +40,8 @@ LOOPS = {'rollstein', 'balken-kreist'}
 
 # Klangbild je Art: Anteil über 2 kHz, davon Rauschen. Sonst klingt es auf Laptop-Lautsprechern wie hinter einer Wand.
 VOICES = ('zombie', 'dorf', 'gruss', 'wilma', 'koloss', 'ritter-knurren', 'laeufer', 'koenig', 'kriegsruf', 'kuh', 'schaf', 'hund', 'gruft')
-TUNES = ('morgen', 'horn', 'gelernt', 'aufstieg', 'ort-', 'tubist', 'geiger', 'kapellmeister', 'schall', 'runenkreis', 'nein', 'klick')
-BOOMS = ('fass', 'basis', 'katapult', 'seuche', 'feuer', 'riss', 'trommler', 'erdpuff')
+TUNES = ('morgen', 'horn', 'gelernt', 'aufstieg', 'ort-', 'tubist', 'geiger', 'kapellmeister', 'schall', 'runenkreis', 'nein', 'klick', 'wut', 'walkuerensturm', 'bonus')
+BOOMS = ('fass', 'basis', 'katapult', 'seuche', 'feuer', 'riss', 'trommler', 'erdpuff', 'feuerwalze')
 
 
 def clear(name, samples, seed):

@@ -21,7 +21,7 @@ Der automatische Test spielt jede Taktik auf drei Karten über drei Nächte. So 
 
 \* nur wenn Wilma nachts hinausgeht und die Zombie-Katapulte ausschaltet, sonst verloren.
 
-Die Testläufe lernen keine Skills und stellen keine Fallen auf. Ohne Stern plündert Wilma nur Kisten, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren in Nacht 3:
+Die Testläufe lernen keine Skills und stellen keine Fallen auf und nutzen keine Superkraft. Ohne Stern plündert Wilma nur Kisten, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren in Nacht 3:
 So viele Zombies schaffen sie nicht.
 
 ## Tipps
@@ -31,6 +31,7 @@ So viele Zombies schaffen sie nicht.
 - **Werfer zuerst.** Ein Stein nach dem anderen bringt jeden Turm zu Fall.
 - **Wilma gegen das Zombie-Katapult.** Steht oben „Zombie-Katapult!“, sofort hinausschicken. Am besten wartet sie schon draußen, abseits der Straße.
 - **Seuchenträger abseits der Mauer erledigen,** am besten mitten unter Zombies.
+- **Die Wut für den großen Pulk aufheben.** In Nacht 1 reicht sie einmal, in Nacht 3 mindestens dreimal ([Wut](wut.md)).
 - **Ein Zweig statt drei.** Vier Skillpunkte reichen für einen fertigen Zweig.
 - **Für den König aufheben:** volles Mana, ein Rollstein, die Balkenfalle.
 - **Tor als Schleuse:** nachts offen lassen, bis die Horde davor steht, dann mit **T** schließen.

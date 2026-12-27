@@ -21,6 +21,8 @@ Ein neuer Build ist nicht nötig.
 | `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
 | `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter |
 | `fire` | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer): Schaden, Dauer, Überspringen, Anteil bei Regen |
+| `rage` | [Wut](../handbuch/wut.md): `need` Punkte bis voll; Serie: Pause in Sekunden, alle `seriesStep` Besiegte `seriesBonus` mehr, höchstens `seriesMost`-mal; je Superkraft Dauer, Takt oder Tempo, Schaden, Umkreis, Stoß, `heal` |
+| `bonus` | `every`: ungefähr nach so vielen Besiegten einer, `seconds`: so lange liegt er, dazu Gold, Dauer und Stärke von doppeltem Schaden und Frost |
 | `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights` |
 | `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace` und `toughPerLevel` (so viel zäher werden Untote je gehaltenem Ort und je Stufe), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
 | `lairs`, `crypt`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |

@@ -13,6 +13,7 @@
 #include "horde.hpp"
 #include "musikstadt.hpp"
 #include "osterburg.hpp"
+#include "powermodels.hpp"
 #include "props.hpp"
 #include "siedlung.hpp"
 #include "siege.hpp"
@@ -98,6 +99,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"plopp", puffModel({1.f, .97f, .86f}, 1.1f), 0.f},
             Model{"sternchen", puffModel({1.f, .78f, .15f}, .9f), 0.f},
             Model{"erdpuff", puffModel({.42f, .32f, .22f}, .8f), 0.f},
+            // Ohne Partikel (Schalter im Menü oder zu viele auf einmal) zeigt eine kleine Wolke denselben Einschlag.
+            Model{"hail-hit", puffModel({.95f, .55f, .14f}, .5f), 0.f},
+            Model{"roller-hit", puffModel({1.f, .42f, .08f}, 1.6f), 0.f},
+            Model{"roller-fire", puffModel({1.f, .50f, .10f}, 1.3f), 0.f},
+            Model{"valkyrie-hit", puffModel({.55f, .82f, 1.f}, 2.f), 0.f},
+            Model{"bonus-glanz", puffModel({1.f, .86f, .40f}, 1.2f), 0.f},
             Model{"stone-hit", weapons::rockHit(1.1f), 0.f},
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
@@ -203,6 +210,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     for (auto& model : musikstadt::models()) models.push_back(std::move(model));
     for (auto& model : players.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
+    for (auto& model : powermodels::models()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));
     // Siedlung von heute (Level „Am Milmesgrund“), siehe siedlung.hpp und vorstadt.hpp
     for (auto& group : homes.get()) {

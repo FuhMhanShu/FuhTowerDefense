@@ -2,6 +2,7 @@
 // unsinnig, startet das Spiel nicht und nennt die Stelle, z. B. "towers.archer.levels[1].damage".
 #pragma once
 
+#include "rage.hpp"
 #include "enemies.hpp"
 #include "held.hpp"
 #include "journey.hpp"
@@ -93,7 +94,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -261,6 +262,36 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(fire, "fire", "puddleSeconds", puddleSeconds, .5, 60);
     in.number(fire, "fire", "puddleRadius", barrelPuddle, .5, 15);
     in.number(fire, "fire", "inRain", fireInRain, .1, 1);
+
+    const auto& rage = in.object(root, "", "rage", {"need", "seriesSeconds", "seriesStep", "seriesBonus", "seriesMost", "arrows", "roller", "valkyries"});
+    in.number(rage, "rage", "need", rageNeed, 1, 10000);
+    in.number(rage, "rage", "seriesSeconds", seriesSeconds, .1, 60);
+    in.number(rage, "rage", "seriesStep", seriesStep, 1, 1000);
+    in.number(rage, "rage", "seriesBonus", seriesBonus, 0, 10);
+    in.number(rage, "rage", "seriesMost", seriesMost, 0, 100);
+    for (int i = 0; i < powerCount; ++i) {
+        const std::string id = powerKinds[std::size_t(i)].id, path = "rage." + id;
+        auto& values = powerValues[std::size_t(i)];
+        std::set<std::string> keys{"seconds", "damage", "radius", "push"};
+        keys.insert(i == FireRoller ? "speed" : "beat");
+        if (i == ValkyrieStorm) keys.insert("heal");
+        const auto& json = in.object(rage, "rage", id, keys);
+        in.number(json, path, "seconds", values.seconds, .1, 60);
+        in.number(json, path, "damage", values.damage, 0, 1e5);
+        in.number(json, path, "radius", values.radius, .1, 20);
+        in.number(json, path, "push", values.push, 0, 20);
+        if (i == FireRoller) in.number(json, path, "speed", values.speed, 1, 60);
+        else in.number(json, path, "beat", values.beat, .02, 10);
+        if (i == ValkyrieStorm) in.number(json, path, "heal", values.heal, 0, 1);
+    }
+    const auto& prize = in.object(root, "", "bonus", {"every", "seconds", "gold", "doubleSeconds", "doubleFactor", "frostSeconds", "frostSlow"});
+    in.number(prize, "bonus", "every", bonusEvery, 2, 100000);
+    in.number(prize, "bonus", "seconds", bonusSeconds, 3, 300);
+    in.number(prize, "bonus", "gold", bonusGold, 0, 99999);
+    in.number(prize, "bonus", "doubleSeconds", doubleSeconds, 0, 300);
+    in.number(prize, "bonus", "doubleFactor", doubleFactor, 1, 20);
+    in.number(prize, "bonus", "frostSeconds", frostSeconds, 0, 300);
+    in.number(prize, "bonus", "frostSlow", frostSlow, 0, .95);
 
     const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "beamBrake", "boulder", "barrel", "beam"});
     in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);

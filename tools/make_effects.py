@@ -96,6 +96,21 @@ EFFECTS = {
         burst("funken", STORM, .45, 46, 8, .45, gravity=-10, drag=.8, spread=1.5, streak=.03, over=.06),
         flash((.5, .85, 1), 7, 2.4, .25)]),
     "hero-gold": ("Goldrausch", [burst("glanz", GOLD, .55, 70, 5, 1.1, gravity=-6, drag=.6, spread=.9, box=(1.2, .1, 1.2), over=.3)]),
+    "hail-hit": ("Glühender Pfeil schlägt ein", [
+        burst("funken", (1, .62, .18, .95), .38, 16, 6, .4, gravity=-9, drag=1.0, spread=1.4, streak=.03, over=.05)]),
+    "roller-hit": ("Feuerwalze rollt darüber", [
+        burst("feuer", (.42, .36, .32, .95), 8, 9, 6, .9, gravity=3, drag=2.4, grow=1.0, alpha=True, volume=5, hot=1.15, box=(.7, .2, .7)),
+        burst("glut", EMBER, .42, 34, 9, .8, gravity=-7, drag=.8, spread=1.4, streak=.035)]),
+    "roller-fire": ("Spur der Feuerwalze", [
+        steady("qualm", (.34, .30, .29, .7), 3.0, 4, 2.8, 1.1, spread=.3, gravity=2.0, drag=.8, grow=1.0, box=(1.0, .3, 1.0), volume=4, heat=1.0),
+        steady("flammen", (1, .27, .035, .50), .75, 30, 5.0, .7, spread=.35, gravity=4.5, drag=.8, grow=0, box=(1.4, .1, 1.4), streak=.22)]),
+    "valkyrie-hit": ("Walküre schlägt zu", [
+        burst("licht", (.35, .65, 1, .16), 2.2, 16, 7, .4, gravity=0, drag=3, grow=1.0, spread=1.7),
+        burst("federn", (.70, .86, 1, .85), .34, 44, 5, 1.1, gravity=-1.5, drag=1.8, spread=1.7, over=.08),
+        flash((.6, .88, 1), 7, 3.0, .35)]),
+    "bonus-glanz": ("Bonus aufgehoben", [
+        burst("glanz", (1, .94, .62, .95), .42, 60, 6, .8, gravity=-2, drag=1.4, spread=1.7, streak=.04, box=(.4, .6, .4)),
+        flash((1, .9, .5), 5, 2.2, .3)]),
     "hero-wind": ("Windschritt", [burst("luft", (.80, .92, 1, .22), 2.2, 30, 4, .6, gravity=.4, drag=1.8, grow=.8, alpha=True, box=(.7, .3, .7), spread=1.3)]),
 }
 

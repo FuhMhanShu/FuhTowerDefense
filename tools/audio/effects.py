@@ -701,3 +701,73 @@ def _(i):
 def _(i):
     tear = band(noise(1.7, 850), 300, 6500) * curve(1.7, (0, 0), (.25, .35), (.42, 1), (.6, .4), (1.7, 0)) * (1 + .6 * np.sign(np.sin(2 * np.pi * 31 * seconds(1.7))))
     return mix(2.6, (whoosh(.6, 200, 3000, 851, .9), 0, .5), (tear, 0, .7), (boom(41, 1.6, 852, 500, .5), .42, 1.), (metal(520, 1.6, 853, .6), .45, .3))
+
+
+# ---- Wut, Superkräfte, Boni (rage.hpp) ----
+@effect('wut-voll', 1, .95)
+def _(i):
+    out = np.zeros(int(2.4 * RATE))
+    for k, at in enumerate((0, .16, .32)): place(out, drum(62, .7, 1.7, .25, 860 + k), at, .8)
+    for k, n in enumerate(('d3', 'a3', 'd4', 'f#4')): place(out, brass(hertz(note(n)), 1.2, k, 1.2), .46, .32)
+    return mono(reverb(out, .3, size=2.2, dark=5000))
+
+
+@effect('pfeilhagel', 1, .95)
+def _(i):
+    r, out = rng(870), np.zeros(int(4.6 * RATE))
+    for k in range(70):  # erst die Sehnen, dann pfeift und prasselt es
+        at = r.uniform(0, 3.7)
+        place(out, whoosh(r.uniform(.25, .45), 1500, r.uniform(3500, 6500), 871 + k, .6), at, r.uniform(.12, .35))
+        place(out, wood(r.uniform(1., 1.8), .1, 960 + k), at + .42, r.uniform(.1, .3))
+    for k in range(9): place(out, pluck(hertz(43 + k % 4), .3, .7, .985, 880 + k), .03 * k, .5)
+    return mono(reverb(out, .2, size=2., dark=6000))
+
+
+@effect('feuerwalze', 1, .95)
+def _(i):
+    roar = band(noise(5., 890), 60, 1100) * curve(5., (0, 0), (.3, 1), (3., .8), (5., 0)) * (1 + .35 * np.sin(2 * np.pi * 3.1 * seconds(5.)))
+    return mix(5.2, (whoosh(.7, 200, 2800, 891, .8), 0, .6), (roar, .1, 1.), (boom(44, 1.2, 892, 600, .35), .2, .9), (crackle(4.6, 893, 190), .3, .9))
+
+
+@effect('walkuerensturm', 1, .95)
+def _(i):
+    out = np.zeros(int(5. * RATE))  # Hornruf im Dreiertakt, Frauenstimmen darüber, Schwingen
+    for n, at, length in (('d4', 0, .5), ('a4', .42, .22), ('d5', .62, 1.1), ('f#4', 1.7, .5), ('d5', 2.12, .22), ('f#5', 2.32, 1.5)):
+        for k, d in enumerate((0, .07)): place(out, brass(hertz(note(n) - 12 + d), length, k, 1.3), at + .015 * k, .4)
+    for k, n in enumerate(('d5', 'f#5', 'a5')):
+        f = hertz(note(n))
+        place(out, voice(3.6, ((0, f * .97), (.4, f), (3.6, f * 1.01)), ['a', 'o', 'a'], 895 + k, .05, .2, 1.18, ((0, 0), (.7, .8), (2.6, .8), (3.6, 0))), .6 + .05 * k, .22)
+    for k in range(7): place(out, whoosh(.5, 250, 1900, 900 + k, .7), .35 + .55 * k, .35)
+    return mono(reverb(out, .4, size=2.8, dark=5500))
+
+
+@effect('walkuere-treffer', 3, .85)
+def _(i):
+    return mix(1.2, (metal(720 + 90 * i, .9, 905 + i, .25), 0, .5), (boom(66, .6, 908 + i, 700, .14), 0, .8), (whoosh(.35, 600, 4200, 911 + i, .2), 0, .4))
+
+
+@effect('pfeil-boden', 3, .6)
+def _(i):
+    return mix(.3, (wood(1.3 + .25 * i, .12, 915 + i), 0, .9), (whoosh(.12, 1800, 5200, 918 + i, .8), 0, .3))
+
+
+@effect('bonus-faellt', 1, .8)
+def _(i):
+    out = np.zeros(int(1.5 * RATE))
+    for k, n in enumerate(('a5', 'c#6', 'e6')): place(out, bell(hertz(note(n)), .9, k), .08 * k, .4)
+    return mono(reverb(out, .3, size=1.2, dark=7000))
+
+
+@effect('bonus-geholt', 1, .85)
+def _(i):
+    out = np.zeros(int(1.6 * RATE))
+    for k, n in enumerate(('d5', 'f#5', 'a5', 'd6')): place(out, bell(hertz(note(n)), 1., 5 + k), .055 * k, .4)
+    place(out, whoosh(.4, 700, 5000, 922, .8), 0, .35)
+    return mono(reverb(out, .28, size=1.3, dark=7000))
+
+
+@effect('frostwelle', 1, .9)
+def _(i):
+    ice = band(noise(1.8, 925), 1800, 8000) * curve(1.8, (0, 0), (.12, 1), (.6, .45), (1.8, 0))
+    parts = [(metal(2100 + 330 * k, .8, 926 + k, .2), .08 + .11 * k, .3) for k in range(7)]
+    return mix(2.2, (whoosh(1.2, 300, 5200, 924, .3), 0, .6), (ice, 0, .45), *parts)

@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "name": "Glühender Pfeil schlägt ein",
+  "duration": 0.65,
+  "layers": [
+    {
+      "id": "1-funken",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.65,
+      "size": 0.38,
+      "color": [
+        1,
+        0.62,
+        0.18,
+        0.95
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 320,
+        "speed": 6,
+        "spread": 1.4,
+        "lifetime": 0.4,
+        "grow": 0.0,
+        "gravity": -9,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 1.0,
+        "blend": "additive",
+        "streak": 0.03
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.0769,
+          1
+        ],
+        [
+          0.0789,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

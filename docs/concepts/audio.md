@@ -32,6 +32,8 @@ Für einen neuen Gegner reicht oft nichts: `death.hexe` fällt auf `death` zurü
 
 Feuer: `fire.light` beim Zünden, `fire.burn` knistert, solange es brennt.
 
+Wut: `rage.full` (Trommeln und Horn), `power.arrows`, `power.roller`, `power.valkyries`; Boni: `bonus.drops`, `bonus.taken`.
+
 Jeder häufige Klang hat zwei bis sechs Varianten und schwankt etwas in Höhe und Lautstärke.
 
 ## Stimmen

@@ -103,6 +103,15 @@ def tabellen():
         ["Ölgraben", f"{zahl(f['ditchSeconds'])} s, einmal je Nacht", f"{zahl(f['ditchReach'])} m um den Graben"],
         ["Pfütze eines Ölfasses", f"{zahl(f['puddleSeconds'])} s", f"{zahl(f['puddleRadius'])} m"],
         ["Ein Untoter", f"{zahl(f['seconds'])} s nach der letzten Berührung, {zahl(f['damage'])} Schaden je s", f"springt bis {zahl(f['spread'])} m weit über, {f['chain']}-mal nacheinander"]])
+    w, k = b["rage"], b["bonus"]
+    out["wut"] = tabelle(["Superkraft", "Wirkung", "Gut gegen"], [
+        ["Pfeilhagel", f"{zahl(w['arrows']['seconds'])} s lang {zahl(round(1 / w['arrows']['beat']))} Pfeile je Sekunde, je {zahl(w['arrows']['damage'])} Schaden auf {zahl(w['arrows']['radius'])} m", "viele Schwache"],
+        ["Feuerwalze", f"rollt mit {zahl(w['roller']['speed'])} m/s vom Ort die Horde entlang, {zahl(w['roller']['damage'])} Schaden, wer überlebt, brennt weiter", "lange, dichte Pulks"],
+        ["Walkürensturm", f"{zahl(round(w['valkyries']['seconds'] / w['valkyries']['beat']))} Walküren stürzen sich auf die Zähesten, je {zahl(w['valkyries']['damage'])} Schaden auf {zahl(w['valkyries']['radius'])} m; Wilma bekommt {zahl(100 * w['valkyries']['heal'])} % ihrer Leben zurück, auch wenn sie gefallen ist", "Kolosse, Katapulte, den König"]])
+    out["boni"] = tabelle(["Bonus", "Wirkung"], [
+        ["Doppelter Schaden", f"Türme und Wilma machen {zahl(k['doubleSeconds'])} s lang {zahl(k['doubleFactor'])}-mal so viel Schaden"],
+        ["Frost für alle", f"alle Untoten gehen {zahl(k['frostSeconds'])} s lang um {zahl(round(100 * k['frostSlow']))} % langsamer"],
+        ["Goldbeutel", f"+{zahl(k['gold'])} Gold"]])
     h = b["hero"]
     out["held"] = tabelle(["Leben", "Schaden", "Schlag alle", "Tempo", "Erholung am Tag", "Bewacht"], [
         [zahl(h["health"]), zahl(h["damage"]), f"{zahl(h['interval'])} s", f"{zahl(h['speed'])} m/s", f"{zahl(h['restPerSecond'])} Leben je s", f"{zahl(h['guard'])} m Umkreis"]])
