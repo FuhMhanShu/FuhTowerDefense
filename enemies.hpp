@@ -2,6 +2,7 @@
 // die Modelle von Runner und Tank in project.json unter "meshes" (Editor: Reiter „Meshes“).
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <map>
 #include <string>
@@ -50,14 +51,13 @@ inline int kingPhase(float health) {
     return health <= kingType.health / 3.f ? 2 : health <= kingType.health * 2.f / 3.f ? 1 : 0;
 }
 
-constexpr int lastDay = 3; // die Regel "win" in game.json zählt genauso weit
 /// Ein Gegner einer Nacht und wann er kommt, in Sekunden ab der Dämmerung.
 struct Arrival {
     const EnemyType* type = nullptr;
     double at = 0.0;
 };
 using Night = std::vector<Arrival>;
-using Nights = std::array<Night, lastDay>;
+using Nights = std::vector<Night>;        // so viele, wie balance.json nennt; danach ist der Ort gehalten
 inline Nights nights;                     // in der Reihenfolge, in der sie kommen
 inline std::map<std::string, Nights> placeNights; // Orte mit eigenen Nächten, Level-ID als Schlüssel
 inline std::string nightPlace;            // hier wird gespielt; setzt daycycle.hpp in jedem Schritt
@@ -65,10 +65,16 @@ inline double spawnSeconds = 1.0;         // Abstand zwischen zweien im selben P
 
 inline Night tutorialNight;               // die eine Nacht im Tutorial
 inline bool tutorialNights = false;                               // setzt daycycle.hpp in jedem Schritt
+inline const Nights& nightsOf(const std::string& place) {
+    const auto own = placeNights.find(place);
+    return own == placeNights.end() ? nights : own->second;
+}
+inline int nightCount(const std::string& place) { return int(nightsOf(place).size()); } // so viele hat dieser Ort
+inline int lastDay() { return nightCount(nightPlace); } // im Tutorial egal, dort endet es mit dem Riss
 inline const Night& nightOf(int day) {
     if (tutorialNights) return tutorialNight;
-    const auto own = placeNights.find(nightPlace);
-    return (own == placeNights.end() ? nights : own->second)[std::size_t(day - 1)];
+    const auto& all = nightsOf(nightPlace);
+    return all[std::size_t(std::clamp(day, 1, int(all.size())) - 1)];
 }
 
 inline int waveSize(int day) { return int(nightOf(day).size()); }

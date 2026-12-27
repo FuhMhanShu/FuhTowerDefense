@@ -36,8 +36,8 @@ Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten u
 <!-- zahlen:held-koennen -->
 | Aspekt | Dauerhaft, Rang 1 bis 5 | Fähigkeiten (Rang 1, Rang 3) | Meisterschaft (Rang 5) |
 | --- | --- | --- | --- |
-| **Klinge** | +10 / 20 / 32 / 45 / 60 % Schaden | Rundumschlag, Klingensturm | Blutdurst: Jeder Treffer heilt 1,5 Leben |
-| **Sturm** | Hiebe springen auf Nachbarn über: 25 / 35 / 45 / 55 / 70 % Schaden | Blitzschlag, Donnerwetter | Gewitterherz: 20 % kürzere Wartezeiten |
+| **Klinge** | +8 / 16 / 26 / 36 / 48 % Schaden | Rundumschlag, Klingensturm | Blutdurst: Jeder Treffer heilt 1,5 Leben |
+| **Sturm** | Hiebe springen auf Nachbarn über: 20 / 28 / 36 / 45 / 55 % Schaden | Blitzschlag, Donnerwetter | Gewitterherz: 20 % kürzere Wartezeiten |
 | **Hüterin** | +8 / 16 / 26 / 38 / 52 Leben, +3 / 6 / 10 / 14 / 18 % Schutz | Kriegsruf, Runenkreis | Walküre: Einmal am Tag steht sie mit 50 % Leben wieder auf |
 | **Spürnase** | +6 / 12 / 18 / 24 / 30 % Tempo, +30 / 60 / 100 / 140 / 180 % Erholung, +10 / 20 / 32 / 45 / 60 % Beute | Windschritt, Goldrausch | Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung |
 <!-- /zahlen -->
@@ -48,10 +48,10 @@ Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten u
 <!-- zahlen:held-stufen -->
 | Stufe | Erfahrung insgesamt |
 | --- | --- |
-| 2 bis 6 | 20 / 50 / 95 / 150 / 215 |
-| 7 bis 11 | 290 / 375 / 475 / 590 / 720 |
-| 12 bis 16 | 870 / 1040 / 1230 / 1440 / 1670 |
-| 17 bis 20 | 1920 / 2190 / 2480 / 2800 |
+| 2 bis 6 | 30 / 80 / 155 / 255 / 380 |
+| 7 bis 11 | 530 / 700 / 900 / 1130 / 1390 |
+| 12 bis 16 | 1680 / 2000 / 2350 / 2730 / 3140 |
+| 17 bis 20 | 3580 / 4050 / 4550 / 5100 |
 <!-- /zahlen -->
 
 ## Fähigkeiten

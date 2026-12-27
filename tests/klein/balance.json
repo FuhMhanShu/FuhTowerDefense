@@ -251,6 +251,7 @@
     "lives": 20,
     "toughPerPlace": 0,
     "toughPerLevel": 0,
+    "toughPerNight": 0,
     "toughPlaces": 3,
     "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }

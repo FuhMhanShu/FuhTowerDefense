@@ -24,7 +24,7 @@
 - **Seuchenträger:** `burstRadius` und `burstDamage` gehen als `SpawnRequest::burst` an die Engine.
 - **Totenkapelle:** `aura` in `balance.json` (Umkreis, Tempo, Schlagkraft, Schutz) geht als `SpawnRequest::aura` an die Engine. Mehrere Musikanten
   verstärken sich nicht, je Wert zählt der beste. Der Tubist wirft Schall wie der Werfer Steine, auch auf Mauern. Die Noten über den Köpfen stecken in den Bildern des Laufs.
-- **Eigene Nächte:** `placeNights` nennt je Ort drei Nächte, sonst gilt `nights`.
+- **Eigene Nächte:** `placeNights` nennt je Ort eigene Nächte, so viele er haben soll, sonst gilt `nights`.
 - **König:** Phasen in `kingPhase`, Helfer und Raserei in `balance.json`.
 - **Nachts lesbar:** Augen und Beulen haben das leuchtende Material `glow` (`materials.hpp`). Die Engine zeichnet Figuren mit weniger
   Tusche und einem hellen Rand.

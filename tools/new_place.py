@@ -57,7 +57,7 @@ def main():
         if not (area["west"] < a.lon < area["east"] and area["south"] < a.lat < area["north"]):
             p.error(f"liegt nicht auf der Karte ({area['west']} bis {area['east']} Ost, {area['south']} bis {area['north']} Nord)")
         places[a.id] = {"id": a.id, "name": a.name, "about": a.about, "lon": a.lon, "lat": a.lat, "label": "right", "picture": "home", "needs": a.needs,
-                        "call": "Die Untoten stehen vor unserem Dorf. Haltet mit uns drei Nächte aus!",
+                        "call": "Die Untoten stehen vor unserem Dorf. Haltet mit uns fünf Nächte aus!",
                         "thanks": "Das Dorf ist sicher. Jeden Morgen schicken wir euch, was wir entbehren können.",
                         "supply": {"gold": 20, "wood": 4, "stone": 0, "iron": 0}}
         journey["places"].append(places[a.id])

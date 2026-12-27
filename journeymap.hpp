@@ -76,7 +76,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                         pay(all.gold, all.stock);
                         now.message = "Nachschub: " + goodsText(all.gold, all.stock);
                     }
-                    if (waves.nights >= lastDay && now.held.insert(level).second) {
+                    if (waves.nights >= lastDay() && now.held.insert(level).second) {
                         now.message = std::string(place.name) + " ist gehalten!";
                         now.chosen.clear();
                         now.time = 0.0;
@@ -137,7 +137,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     if (!now.message.empty()) hud.notes.push_back(now.message);
     const Place& here = places[std::size_t(placeOf(level))];
     if (clock.phase == Phase::Day && now.time < 14.0 && waves.nights == 0 && !now.held.count(level))
-        hud.guide = fuhgame::hud::HudGuide{"map", "Hilferuf aus " + here.name, here.call, waves.nights, lastDay};
+        hud.guide = fuhgame::hud::HudGuide{"map", "Hilferuf aus " + here.name, here.call, waves.nights, lastDay()};
     if (!now.open) return;
 
     using fuhgl::math::Vec3;
@@ -213,13 +213,13 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
                              : playable && status == Journey::Waiting ? "Noch ist es dort ruhig. Halte zuerst " + (place.needs == 1 ? places.front().name : std::to_string(place.needs) + " Orte") + "." : place.call;
     board.info = fuhgame::hud::HudInfo{place.picture, place.name, text, -1.f, ""};
     if (status == Journey::Called || status == Journey::Held) {
-        board.info->bar = float(there.nights) / float(lastDay);
-        board.info->barText = status == Journey::Held ? "gehalten" : "Nacht " + std::to_string(there.nights) + " von " + std::to_string(lastDay);
+        board.info->bar = float(there.nights) / float(nightCount(place.level));
+        board.info->barText = status == Journey::Held ? "gehalten" : "Nacht " + std::to_string(there.nights) + " von " + std::to_string(nightCount(place.level));
     }
     if (playable && status != Journey::Waiting) {
         if (status == Journey::Called) board.details.push_back("Leben des Ortes: " + std::to_string(there.lives));
         if (status != Journey::Held) {
-            const int more = int(std::lround(100.f * (toughness(registry) - 1.f)));
+            const int more = int(std::lround(100.f * (toughness(registry, 1) - 1.f)));
             board.details.push_back(more > 0 ? "Untote: " + std::to_string(more) + " % zäher als am Anfang" : "Untote: noch schwach");
             if (!isHere && !now.visited.count(place.level)) board.details.push_back("Zur Ankunft: " + goodsText(arrivalGold, arrivalStock));
         }

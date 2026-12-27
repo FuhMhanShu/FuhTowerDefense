@@ -116,7 +116,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
                 }
 
                 std::vector<std::string> nearby;
-                const float tough = toughness(registry);
+                const float tough = toughness(registry, 1);
                 registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& hero) { nearby = hero.nearby; });
                 if (way >= 0) lairs.day = clock.day; // dort kommt nichts wieder
                 if (clock.day != lairs.day || !day) { // zur Dämmerung kriechen die Wächter zurück, am Morgen ist alles wie neu

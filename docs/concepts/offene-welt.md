@@ -46,7 +46,7 @@ Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vor
 
 1. **Hilferuf:** Ein Ort bittet um Hilfe. Mehrere rufen zugleich, der Spieler wählt.
 2. **Weg:** Unterwegs liegen kleine Dungeons, später freies Land.
-3. **Verteidigung:** Drei Nächte Tower Defense mit eigenem Zustand je Ort.
+3. **Verteidigung:** Fünf Nächte Tower Defense mit eigenem Zustand je Ort.
 4. **Folge:** Gehaltene Orte schicken Nachschub, gefallene lassen sich zurückerobern. Die Untoten werden mit jedem Ort und jeder Stufe von Wilma zäher.
 
 ## Umsetzung in Stufen

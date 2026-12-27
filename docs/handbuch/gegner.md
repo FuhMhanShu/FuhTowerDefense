@@ -7,15 +7,15 @@
 <!-- zahlen:gegner -->
 | Gegner | Tempo | Leben | Schaden an Mauern | Gold | Skillpunkte | Durchbruch kostet |
 | --- | --- | --- | --- | --- | --- | --- |
-| Zombie | 3 m/s | 5 | 0,6 je s | 3 | – | 1 Leben |
-| Kriecher | 2,6 m/s | 3 | 0,7 je s | 2 | – | 1 Leben |
-| Runner | 4,5 m/s | 2 | 0,4 je s | 2 | – | 1 Leben |
-| Werfer | 2,2 m/s | 8 | 0,7 je s | 8 | – | 1 Leben |
-| Seuchenträger | 2,3 m/s | 6 | 0,6 je s | 4 | – | 1 Leben |
-| Ritter | 2,1 m/s | 18 | 3 je s | 8 | – | 2 Leben |
-| Tank | 1,8 m/s | 50 | 8 je s | 20 | 2 | 5 Leben |
-| Zombie-Katapult | 1,4 m/s | 45 | 3 je s | 40 | – | 3 Leben |
-| König | 1,4 m/s | 240 | 20 je s | 150 | 2 | 15 Leben |
+| Zombie | 3 m/s | 5 | 0,6 je s | 2 | – | 1 Leben |
+| Kriecher | 2,6 m/s | 3 | 0,7 je s | 1 | – | 1 Leben |
+| Runner | 4,5 m/s | 2 | 0,4 je s | 1 | – | 1 Leben |
+| Werfer | 2,2 m/s | 8 | 0,7 je s | 5 | – | 1 Leben |
+| Seuchenträger | 2,3 m/s | 6 | 0,6 je s | 3 | – | 1 Leben |
+| Ritter | 2,1 m/s | 18 | 3 je s | 6 | – | 2 Leben |
+| Tank | 1,8 m/s | 50 | 8 je s | 14 | – | 5 Leben |
+| Zombie-Katapult | 1,4 m/s | 45 | 3 je s | 25 | – | 3 Leben |
+| König | 1,4 m/s | 240 | 20 je s | 100 | 2 | 15 Leben |
 <!-- /zahlen -->
 
 Wer besiegt ist, bleibt kurz liegen und verschwindet dann auf seine eigene Art, etwa als Ballon oder Rakete ([Bilder](../concepts/gegner.md#abgang)).
@@ -25,9 +25,11 @@ Skillpunkte und Gold gibt es nur für besiegte Gegner, nicht für durchgebrochen
 <!-- zahlen:naechte -->
 | Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | Zombie-Katapult | König | zusammen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 5 | 60 | – | – | – | – | – | – | – | – | 60 |
-| 2 | 6 | 77 | 10 | 24 | 4 | 4 | – | – | 1 | – | 120 |
-| 3 | 8 | 129 | 14 | 34 | 5 | 6 | 6 | 3 | 2 | 1 | 200 |
+| 1 | 5 | 72 | – | – | – | – | – | – | – | – | 72 |
+| 2 | 6 | 89 | 10 | 30 | 4 | 4 | – | – | 1 | – | 138 |
+| 3 | 7 | 131 | 18 | 43 | 5 | 6 | 7 | 2 | 2 | – | 214 |
+| 4 | 8 | 157 | 20 | 45 | 8 | 10 | 13 | 4 | 2 | – | 259 |
+| 5 | 9 | 219 | 22 | 84 | 8 | 18 | 26 | 6 | 2 | 1 | 386 |
 <!-- /zahlen -->
 
 Sie kommen in **Pulks** von 8 bis 32 dicht hintereinander, etwa alle 15 Sekunden einer. Dazu ruft der König bis zu zwanzig Zombies.
@@ -119,10 +121,10 @@ Nur in [Markneukirchen](orte.md#markneukirchen). Musikanten sind selbst harmlos,
 <!-- zahlen:kapelle -->
 | Musikant | Tempo | Leben | Gold | Durchbruch kostet | Wirkung |
 | --- | --- | --- | --- | --- | --- |
-| Geiger | 2,3 m/s | 9 | 9 | 1 Leben | alle im Umkreis von 7 m: 35 % schneller |
-| Trommler | 2,2 m/s | 14 | 10 | 1 Leben | alle im Umkreis von 7 m: schlagen 2-mal so stark |
-| Tubist | 2 m/s | 20 | 14 | 2 Leben | bläst alle 3 s auf Türme und Mauern, 15 m weit, 6 Schaden |
-| Kapellmeister | 1,9 m/s | 110 | 60 | 6 Leben | alle im Umkreis von 10 m: 25 % schneller, schlagen 1,6-mal so stark, nehmen 35 % weniger Schaden |
+| Geiger | 2,3 m/s | 9 | 6 | 1 Leben | alle im Umkreis von 7 m: 35 % schneller |
+| Trommler | 2,2 m/s | 14 | 7 | 1 Leben | alle im Umkreis von 7 m: schlagen 2-mal so stark |
+| Tubist | 2 m/s | 20 | 9 | 2 Leben | bläst alle 3 s auf Türme und Mauern, 15 m weit, 6 Schaden |
+| Kapellmeister | 1,9 m/s | 110 | 40 | 6 Leben | alle im Umkreis von 10 m: 25 % schneller, schlagen 1,6-mal so stark, nehmen 35 % weniger Schaden |
 <!-- /zahlen -->
 
 Zwei Geiger machen niemanden doppelt so schnell, es zählt immer der stärkste.
@@ -133,16 +135,18 @@ Den Kapellmeister hebst du dir für Rollstein und Fässer auf: Um ihn herum stec
 <!-- zahlen:naechte-markneukirchen -->
 | Nacht | Pulks | Zombie | Kriecher | Runner | Seuchenträger | Ritter | Tank | König | Geiger | Trommler | Tubist | Kapellmeister | zusammen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 5 | 51 | – | 8 | – | – | – | – | 3 | 2 | – | – | 64 |
-| 2 | 6 | 68 | 4 | 22 | 4 | – | – | – | 4 | 3 | 3 | 1 | 109 |
-| 3 | 8 | 108 | 6 | 32 | 6 | 5 | 1 | 1 | 7 | 6 | 5 | 1 | 178 |
+| 1 | 5 | 59 | – | 8 | – | – | – | – | 3 | 2 | – | – | 72 |
+| 2 | 6 | 76 | 4 | 26 | 4 | – | – | – | 4 | 3 | 3 | – | 120 |
+| 3 | 7 | 93 | 6 | 34 | 6 | 5 | 1 | – | 7 | 4 | 4 | 1 | 161 |
+| 4 | 8 | 135 | 18 | 25 | 10 | 10 | 3 | – | 8 | 6 | 7 | 1 | 223 |
+| 5 | 9 | 168 | 18 | 66 | 12 | 16 | 4 | 1 | 8 | 8 | 8 | 2 | 311 |
 <!-- /zahlen -->
 
 ## König
 
 ![König](../images/handbuch/king.jpg)
 
-Der Boss kommt als Letzter in Nacht 3. Bei zwei und bei einem Drittel seines Lebens ruft er je zehn Zombies. Danach rast er: 60 % schneller und fast doppelt so stark gegen Mauern.
+Der Boss kommt als Letzter in Nacht 5. Bei zwei und bei einem Drittel seines Lebens ruft er je zehn Zombies. Danach rast er: 60 % schneller und fast doppelt so stark gegen Mauern.
 
 **Dagegen hilft:** Mana und Fallen für ihn aufheben. Frost bremst ihn auch in Raserei.
 

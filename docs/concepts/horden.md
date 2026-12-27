@@ -13,7 +13,7 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 | Schritt | Inhalt | Stand |
 | --- | --- | --- |
 | 1 | Messen, Engine schneller machen, Schwarmverhalten | fertig |
-| 2 | Nächte mit 60, 120 und 200 Gegnern in Pulks, Druckwellen, stärkere Flächenwaffen, neue Balance | fertig |
+| 2 | Fünf Nächte mit 72, 138, 214, 259 und 386 Gegnern in Pulks, Druckwellen, stärkere Flächenwaffen, neue Balance | fertig |
 | 2b | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer), das Feuer springt über | fertig |
 | 3 | Zombie-Katapult | fertig |
 | 4 | Wutleiste, Superkräfte, Boni | fertig |
@@ -22,7 +22,7 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 
 - **Schwärme:** Die meisten sind schwach und kommen in dichten Pulks. Tanks, Ritter und Werfer bleiben selten und gefährlich.
 - **Zombie-Katapult (im Spiel):** beschießt Mauern und Türme von weit hinten und schleudert Zombies über die Mauer. Wilma muss hinaus und es
-  ausschalten. Eines kommt in Nacht 2, zwei in Nacht 3.
+  ausschalten. Eines kommt in Nacht 2, danach zwei je Nacht.
 - **Später:** ein Rammbock fürs Tor, Zombies, die sich an der Mauer auftürmen.
 
 ## Massenvernichtung
@@ -50,8 +50,8 @@ Für Spieler erklärt im [Handbuch](../handbuch/wut.md), Zahlen in [`balance.jso
 
 Wer wo steht, liefert die Engine (`runtime::Lookout`), Boni sind `runtime::Pickup`. Das System heißt `powerSystem()` in `powers.hpp`.
 
-**Gemessen** in Adorf, der Spieler löst immer sofort aus: eine Superkraft in Nacht 1, zwei bis drei in Nacht 2. Zwei Armbrüste ohne Ausbau verlieren
-Nacht 3 weiterhin, besiegen mit drei Pfeilhageln aber 353 statt 262 Untote. Wut ersetzt also keine Verteidigung.
+**Gemessen** in Adorf, der Spieler löst immer sofort aus: sieben bis acht Superkräfte in fünf Nächten. Mit halb so teurer Leiste gewann dieselbe
+Aufstellung ohne einen einzigen Durchbruch, deshalb kostet eine Superkraft 150 Punkte. Wut ersetzt keine Verteidigung.
 
 **Noch offen:** nach jeder Nacht eine von drei Belohnungen.
 

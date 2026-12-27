@@ -57,10 +57,11 @@ inline void readKept(const Json& from, Waves& waves) {
     readNumber(from, "nights", waves.nights);
 }
 
-/// Die Untoten wachsen mit: je gehaltenem Ort und je Stufe Wilmas. Im Tutorial nicht.
-inline float toughness(const fuhgame::entity::Registry& registry) {
+/// Die Untoten wachsen mit: je gehaltenem Ort, je Stufe Wilmas und von Nacht zu Nacht. Im Tutorial nicht.
+inline float toughness(const fuhgame::entity::Registry& registry, int day) {
     if (onTutorial(registry)) return 1.f;
-    return 1.f + toughPerPlace * float(std::min(heldPlaces(registry), toughPlaces)) + toughPerLevel * float(currentGrowth(registry).level() - 1);
+    return 1.f + toughPerPlace * float(std::min(heldPlaces(registry), toughPlaces)) + toughPerLevel * float(currentGrowth(registry).level() - 1) +
+           toughPerNight * float(day - 1);
 }
 
 inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number, float tough) {
@@ -195,13 +196,13 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     waves.day = clock.day;
                     waves.left = waveSize(clock.day);
                     waves.begun = waves.time;
-                    waves.tough = toughness(registry);
+                    waves.tough = toughness(registry, clock.day);
                 }
                 // Alle Gegner weg: nächster Tag.
                 if (!waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
                     waves.number == waves.arrived + waves.defeated) {
                     // Nach der letzten Nacht bleibt der Tag stehen; der Ort ist gehalten.
-                    const int day = std::min(clock.day + 1, lastDay);
+                    const int day = std::min(clock.day + 1, lastDay());
                     registry.each<Clock>([&](entity::Entity, Clock& value) {
                         value.day = day; // die gezählten Tastendrücke bleiben
                         value.phase = Phase::Day;

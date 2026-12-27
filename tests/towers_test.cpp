@@ -107,7 +107,7 @@ int main() {
         check(shots == 4, "nach dem Aufladen wieder einer");
     }
     // Nächte kommen in Pulks: in der richtigen Reihenfolge, dicht beieinander, dazwischen Luft; jede Nacht größer als die davor.
-    for (int day = 1; day <= 3; ++day) {
+    for (int day = 1; day <= lastDay(); ++day) {
         int gaps = 0;
         for (int i = 1; i < waveSize(day); ++i) {
             check(arrivalAt(day, i) >= arrivalAt(day, i - 1), "Ankunft der Reihe nach");
@@ -117,12 +117,12 @@ int main() {
         check(day == 1 || waveSize(day) > waveSize(day - 1), "jede Nacht mehr");
         std::cout << "Nacht " << day << ": " << waveSize(day) << " Gegner in " << gaps + 1 << " Pulks\n";
     }
-    check(&enemyAt(3, waveSize(3) - 1) == &kingType, "der König kommt zuletzt");
+    check(&enemyAt(lastDay(), waveSize(lastDay()) - 1) == &kingType, "der König kommt zuletzt");
     const auto same = withSkills(0, archer, Skills{});
     check(same.damage == archer.damage && same.range == archer.range && same.interval == archer.interval, "ungelernt ändert nichts");
     // Die Punkte reichen nicht für alles: Man muss sich entscheiden.
-    int points = 2 * nightPoints, price = 0; // nach der dritten Nacht ist Schluss
-    for (int day = 1; day <= 3; ++day)
+    int points = (lastDay() - 1) * nightPoints, price = 0; // nach der letzten Nacht ist Schluss
+    for (int day = 1; day <= lastDay(); ++day)
         for (int i = 0; i < waveSize(day); ++i) points += enemyAt(day, i).points;
     for (const int cost : skillCost) price += skillBranches * cost;
     check(points < price && points >= price / skillBranches, "Punkte für mindestens einen Zweig, nicht für alle");
@@ -145,8 +145,8 @@ int main() {
     rejects("\"damage\": 2.2, \"interval\": 0.8", "\"dmg\": 2.2, \"interval\": 0.8", "towers.archer.levels[1].dmg");
     rejects("\"cost\": 100, ", "", "towers.archer.levels[0].cost");
     rejects("\"cost\": 100", "\"cost\": 99.5", "ganze Zahl");
-    rejects("\"king\": 1}", "\"king\": 2}", "nights[2]");
-    rejects("{\"at\": 0, \"zombie\": 14}", "{\"at\": 0, \"zombi\": 14}", "nights[1][0].zombi");
+    rejects("\"king\": 1}", "\"king\": 2}", "nights[4]");
+    rejects("{\"at\": 0, \"zombie\": 17}", "{\"at\": 0, \"zombi\": 17}", "nights[1][0].zombi");
     rejects("\"health\": 240}", "\"health\": 0}", "walls.palisade.health");
     check(loadBalance("balance.json", error), "danach wieder die richtigen Werte");
     if (failures == 0) std::cout << "Türme: ok\n";
