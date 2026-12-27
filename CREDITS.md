@@ -8,7 +8,7 @@ Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)
 (`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Arbeit aus `tools/make_audio.py`, keine fremden Aufnahmen) und die Bilder (`docs/images/`). Die Bilder im Handbuch
 und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
-**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen und Plauen (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
+**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen, Syrau und Plauen (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/syrau*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
@@ -29,6 +29,9 @@ siehe [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). St
 
 `assets/geo/markneukirchen.png` mit `markneukirchen.json` (Höhen) und `assets/geo/markneukirchen_features.json` (Gebäude, Straßen, Gewässer, Landnutzung) haben dieselben
 Quellen und Lizenzen wie bei Adorf: Terrain Tiles und © OpenStreetMap contributors (ODbL). Stand: 26.12.2026, zwei Gebäude auf dem Markt entfernt.
+
+`assets/geo/syrau.png` mit `syrau.json` (Höhen) und `assets/geo/syrau_features.json` haben ebenfalls diese Quellen und Lizenzen: Terrain Tiles und © OpenStreetMap contributors
+(ODbL). Stand: 27.12.2026, verändert mit `tools/make_syrau.py`: zwei erfundene Kalkrippen, Neubauten und kleine Wege weggelassen, ein Fahrweg ergänzt.
 
 `assets/geo/milmesgrund.png`, `milmesgrund.json`, `assets/geo/milmesgrund_features.json` und `milmesgrund_haeuser.json` (Straße „Am Milmesgrund“, Plauen)
 baut `tools/make_milmesgrund.py` aus zwei Quellen, geladen mit `tools/fetch_street_geo.py` am 25.12.2026:

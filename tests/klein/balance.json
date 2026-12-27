@@ -212,6 +212,11 @@
     {"guards": ["crawler", "crawler", "plague", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
     {"guards": ["knight", "crawler"], "boss": 2, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
   ],
+  "cave": [
+    {"guards": ["crawler", "crawler", "zombie"], "boss": 1, "gold": 70, "wood": 0, "stone": 20, "iron": 8, "points": 0},
+    {"guards": ["plague", "crawler", "crawler"], "boss": 1, "gold": 95, "wood": 0, "stone": 25, "iron": 12, "points": 0},
+    {"guards": ["knight"], "boss": 2, "gold": 220, "wood": 0, "stone": 20, "iron": 40, "points": 2}
+  ],
   "ways": [
     {"guards": ["zombie", "zombie", "runner"], "boss": 1, "gold": 45, "wood": 8, "stone": 6, "iron": 3, "points": 0},
     {"guards": ["zombie", "crawler", "crawler", "plague"], "boss": 1, "gold": 55, "wood": 8, "stone": 10, "iron": 4, "points": 0},

@@ -52,7 +52,7 @@ Die vollständige erzählte Kampagne, das Finale in Plauen, der eigenständige E
 | [Tutorial](docs/concepts/milmesgrund.md) mit Anleitung Schritt für Schritt | Dialoge und Bildtafeln der [Story](docs/concepts/story.md) |
 | Adorf, Markneukirchen und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
 | Wilma als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu vier Aspekte mit acht Fähigkeiten und Ausrüstung | Drachen und Einzelstücke |
-| Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, drei Dungeons am Weg, Speichern am Tag | Drachenhöhle Syrau, Finale in Plauen, freies Umland |
+| Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, Drachenhöhle unter Syrau, drei Dungeons am Weg, Speichern am Tag | Finale in Plauen, freies Umland |
 | [Klänge und Musik](docs/concepts/audio.md): 86 Ereignisse, acht Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |

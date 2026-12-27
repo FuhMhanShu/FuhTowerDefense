@@ -48,6 +48,9 @@ def pictures():
     add("handbuch/gruft-eingang", scene("adorf", "wait:300", "look:gruft:17", "view:28/160/45"), crop=1.5, size=(480, 320))
     add("handbuch/sarkophag", scene("gruft", "wait:60", "look:-16.6/-11:9", "view:46/-35/40"), crop=1.5, size=(480, 320))
     add("handbuch/gruftherr", scene("gruft", "lair-3", "until:Gruftherr:_noch:3000", "wait:75", "look:11.1/-16.8:9", "view:38/20/40"), crop=1.5, size=(480, 320))
+    add("handbuch/hoehlen-eingang", scene("syrau", "wait:300", "look:gruft:15", "view:24/-4/45"), crop=1.5, size=(480, 320))
+    add("handbuch/knochenlager", scene("drachenhoehle", "wait:60", "look:-20.5/.5:9", "view:40/30/40"), crop=1.5, size=(480, 320))
+    add("handbuch/drache", scene("drachenhoehle", "lair-3", "until:Drache:_noch:4000", "wait:95", "look:67/-12:15", "view:28/-40/45"), crop=1.5, size=(480, 320))
     add("handbuch/bauplatz", thing(-28, 110, 4.5, 25, tilt=28, middle=.1), crop=1.5, size=(480, 320))
     for name, source, high, turn in (("laterne", "lantern", 3, 25), ("fackel", "torch", 2.8, 25), ("bauernhaus", "farmhouse", 13, 25), ("scheune", "barn", 15, 25),
                                      ("stall", "stable", 12, 25), ("windmuehle", "windmill", 20, 25), ("bergfried", "castle-keep", 88, 25),
@@ -152,5 +155,8 @@ def pictures():
         scene("osterburg", "wait:300", "key:h", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))
     add("gruft", scene("gruft", "wait:60", "key:h", "wait:150", "look:-6/-4:58", "view:58/0/45"),
         scene("gruft", "lair-3", "until:Gruftherr:_noch:3000", "wait:75", "look:11/-16.5:17", "view:46/0/45"), columns=1, size=(1000, 1200))
+    add("drachenhoehle", scene("drachenhoehle", "lair-3", "until:Drache:_noch:4000", "wait:95", "look:67/-12:20", "view:32/-40/45"),
+        scene("drachenhoehle", "wait:60", "look:32/0:58", "view:55/0/45"), columns=1, size=(1000, 1200))
+    add("syrau", scene("syrau", "wait:2500", "look:0/-128:62", "view:20/88/50"), scene("syrau", "key:n", "wait:3000", "look:0/-128:62", "view:20/88/50"), columns=1, size=(1280, 1450))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "until:Tag_2:16000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))
     return p

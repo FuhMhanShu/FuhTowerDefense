@@ -4,6 +4,7 @@
 #include "abgang.hpp"
 #include "materials.hpp"
 #include "folk.hpp"
+#include "dragon.hpp"
 #include "heromodel.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
@@ -147,7 +148,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"tower-footing", {props::towerFooting()}, 0.f},
             Model{"graves", {props::graves()}, 0.f},
             Model{"lair-grave", {props::lairGrave(false), props::lairGrave(true)}, 0.f},
-            Model{"crypt-door", {props::cryptDoor()}, 0.f},
+            Model{"crypt-door", {props::cryptDoor()}, 0.f}, Model{"cave-door", {props::caveDoor()}, 0.f},
             Model{"crypt-coffin", {props::cryptCoffin(false), props::cryptCoffin(true)}, 0.f},
             Model{"crypt-altar", {props::cryptAltar(false), props::cryptAltar(true)}, 0.f},
             Model{"lair-treasure", {props::lairTreasure(false), props::lairTreasure(true)}, 0.f},
@@ -247,6 +248,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     { // Schein aus dem Eingang der Gruft, siehe crypt.hpp
         Model glow{"crypt-light", {props::cryptLight()}, 0.f};
         for (const auto [i, value] : {std::pair{0, .10f}, {1, .42f}, {2, .05f}}) glow.shine[i] = value;
+        models.push_back(std::move(glow));
+    }
+    for (auto& model : dragon::models()) models.push_back(std::move(model));
+    { // Glut aus dem Eingang der Drachenhöhle
+        Model glow{"cave-light", {props::caveLight()}, 0.f};
+        for (const auto [i, value] : {std::pair{0, .55f}, {1, .20f}, {2, .03f}}) glow.shine[i] = value;
         models.push_back(std::move(glow));
     }
     models.push_back(Model{"zeiger", tutorialart::arrowModel(), 0.f});

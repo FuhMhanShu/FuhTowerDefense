@@ -128,7 +128,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe" || click.id == "riss";
                     if (!chest && !lair && !door && (heroMode(registry) ? click.npc.empty() && !click.ground : true)) continue; // Boden und Gegner nur in der Betriebsart Held
                     if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis"; continue; }
-                    orders.message = door && !day ? click.id == "riss" ? "Dort kommen sie heraus!" : "Die Gruft bleibt nachts zu" : "";
+                    orders.message = door && !day ? click.id == "riss" ? "Dort kommen sie heraus!" : cellars[std::size_t(std::max(0, cellarOf(currentLevel(registry).id)))].shut : "";
                     if (!chest) {
                         orders.chests.clear();
                         orders.door = door ? click.id : std::string();

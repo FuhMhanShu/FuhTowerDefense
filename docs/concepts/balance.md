@@ -25,7 +25,7 @@ Ein neuer Build ist nicht nötig.
 | `bonus` | `every`: ungefähr nach so vielen Besiegten einer, `seconds`: so lange liegt er, dazu Gold, Dauer und Stärke von doppeltem Schaden und Frost |
 | `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights` |
 | `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace`, `toughPerLevel` und `toughPerNight` (so viel zäher werden Untote je gehaltenem Ort, je Stufe und je Nacht), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
-| `lairs`, `crypt`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
+| `lairs`, `crypt`, `cave`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; zwei Knochenlager und Hort der Drachenhöhle; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
 **Nicht hier:** Startvorräte stehen in `game.json`, Partikeleffekte in [`effects/`](effekte.md), Tempo und Größe der Gegner in `prefabs/enemies/`.
 

@@ -17,10 +17,11 @@ solange sie offen ist, steht die Zeit.
 | Adorf | 40 Gold |
 | Elsterberg | 12 Holz |
 | Osterburg | 10 Stein, 2 Eisen |
+| Syrau | 6 Stein, 4 Eisen |
 | Markneukirchen | 25 Gold, 6 Holz |
 <!-- /zahlen -->
 
-**Alle vier Orte gehalten** heißt: Die aktuell spielbare Reise ist gewonnen. Syrau und das mittelalterliche Plauen stehen schon auf der Karte, sind aber noch nicht spielbar. Das Tutorial im heutigen Plauen ist davon unabhängig. Das endgültige Kampagnenfinale und der separate [Endlosmodus](../concepts/endlosmodus.md) sind noch in Planung.
+**Alle fünf Orte gehalten** heißt: Die aktuell spielbare Reise ist gewonnen. Das mittelalterliche Plauen steht schon auf der Karte, ist aber noch nicht spielbar. Das Tutorial im heutigen Plauen ist davon unabhängig. Das endgültige Kampagnenfinale und der separate [Endlosmodus](../concepts/endlosmodus.md) sind noch in Planung.
 
 | Farbe | Bedeutung |
 | --- | --- |

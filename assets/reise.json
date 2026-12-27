@@ -54,10 +54,10 @@
       "lat": 50.54,
       "label": "left",
       "picture": "cave",
-      "needs": 4,
-      "call": "Aus der Tiefe grollt es. Der Weg hinab ist noch verschüttet.",
-      "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
-      "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
+      "needs": 1,
+      "call": "Nachts kommen sie durch die Hohle, und unter uns grollt es. In der Höhle schläft einer auf dem Erz, das ihr braucht. Helft uns fünf Nächte!",
+      "thanks": "Syrau schläft wieder, und der Berg auch. Die Bergleute schicken jeden Morgen Eisen und Stein.",
+      "supply": {"gold": 0, "wood": 0, "stone": 6, "iron": 4}
     },
     {
       "id": "plauen",

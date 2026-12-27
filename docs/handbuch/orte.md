@@ -57,6 +57,7 @@ desto besser die Beute:
 | Adorf | nördlich des Marktes | noch weiter nördlich | ganz im Westen |
 | Osterburg | südwestlich unter dem Berg | südöstlich vor der Burg | weit im Südwesten an der Straße |
 | Elsterberg | südöstlich unter der Burg | südwestlich im Tal | im Osten |
+| Syrau | nördlich der Burg | südlich hinter der Kalkrippe | im Norden hinter der Rippe |
 | Markneukirchen | nördlich in der Seitenstraße | südlich in der Hohen Gasse | südwestlich hinter der Breiten Straße |
 
 - **Wecken:** Kommt [Wilma](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihr nach und sie entkommt, kehren sie um.
@@ -92,6 +93,31 @@ hinweg zu sehen. Klick den Eingang an: Wilma geht hin und steigt hinab. Die Trep
 Die Gruft ist erfunden.
 
 ![Die Gruft von oben und der Kampf mit dem Gruftherrn](../images/gruft.jpg)
+
+## Drachenhöhle unter Syrau
+
+| Eingang | Knochenlager | Drache |
+| --- | --- | --- |
+| ![Eingang](../images/handbuch/hoehlen-eingang.jpg) | ![Knochenlager](../images/handbuch/knochenlager.jpg) | ![Drache](../images/handbuch/drache.jpg) |
+
+Südlich der Burg von Syrau steigen Rauch und Glut aus einem Felsspalt. Unten liegen eine Halle mit einem See, Kammern mit leuchtenden Kristallen
+und ganz hinten der Hort: Dort schläft der Drache auf Kupfer und Zinn, dem Erz für die geweihte Glocke.
+
+<!-- zahlen:drachenhoehle -->
+| Fundort | Wächter | Beute | Skillpunkte |
+| --- | --- | --- | --- |
+| Knochenlager 1 | 4 Kriecher, 2 Runner | 70 Gold, 20 Stein, 8 Eisen | – |
+| Knochenlager 2 | 3 Kriecher, 2 Seuchenträger, 1 Ritter | 95 Gold, 25 Stein, 12 Eisen | – |
+| Hort | Drache (288 Leben) | 220 Gold, 20 Stein, 40 Eisen | 2 |
+<!-- /zahlen -->
+
+- **Er schläft fest,** bis Wilma nahe herankommt. Dann richtet er sich auf und speit Feuer.
+- **Komm nicht zu früh.** Er beißt fast doppelt so stark wie ein Ritter. Ohne Ausrüstung und ein paar Stufen verliert Wilma.
+- **Uhr, Dämmerung und Rückweg** sind wie in der Gruft. Den Drachen gibt es nur einmal.
+
+Die Höhle gibt es wirklich, sie wurde 1928 entdeckt. Verlauf, Eingang und Drache im Spiel sind erfunden.
+
+![Der Drache und die Halle mit dem See](../images/drachenhoehle.jpg)
 
 ## Licht
 

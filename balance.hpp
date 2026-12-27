@@ -94,7 +94,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "chest", "hero", "lairs", "crypt", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -368,6 +368,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     };
     finds("lairs", lairKinds);
     finds("crypt", cryptKinds);
+    finds("cave", caveKinds);
     finds("ways", wayKinds);
 
     const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "blade", "storm", "guard", "scout", "betterPerRank", "abilities"});
