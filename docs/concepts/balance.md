@@ -12,7 +12,7 @@ Ein neuer Build ist nicht nötig.
 | `skills` | Preis je Stufe, Punkte je Nacht, Bonus je Zweig (0.2 = 20 %) |
 | `enemies` | Leben, verlorene Leben beim Durchbruch, Gold, Skillpunkte, Stärke gegen Mauern; Extras für Werfer, Zombie-Katapult, Seuchenträger und König |
 | `tutorialNight` | dasselbe für die eine Nacht im [Tutorial](milmesgrund.md) |
-| `nights` | jede Nacht als Liste von [Pulks](horden.md#technik): Zeit und Anzahl je Gegnerart |
+| `nights` | jede Nacht (1 bis 14, der Ort ist nach der letzten gehalten) als Liste von [Pulks](horden.md#technik): Zeit und Anzahl je Gegnerart |
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
 | `free` | [freies Bauen](freies-bauen.md): `towers`, `traps` und `sections` (Mauerstücke), so viele mehr als vorbereitete Plätze; `rise`: Aufschlag je weiterem Bau |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens, `beamBrake`: Schwung je Treffer, `push`: Flugweite |
@@ -24,7 +24,7 @@ Ein neuer Build ist nicht nötig.
 | `rage` | [Wut](../handbuch/wut.md): `need` Punkte bis voll; Serie: Pause in Sekunden, alle `seriesStep` Besiegte `seriesBonus` mehr, höchstens `seriesMost`-mal; je Superkraft Dauer, Takt oder Tempo, Schaden, Umkreis, Stoß, `heal` |
 | `bonus` | `every`: ungefähr nach so vielen Besiegten einer, `seconds`: so lange liegt er, dazu Gold, Dauer und Stärke von doppeltem Schaden und Frost |
 | `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights` |
-| `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace` und `toughPerLevel` (so viel zäher werden Untote je gehaltenem Ort und je Stufe), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
+| `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace`, `toughPerLevel` und `toughPerNight` (so viel zäher werden Untote je gehaltenem Ort, je Stufe und je Nacht), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
 | `lairs`, `crypt`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
 **Nicht hier:** Startvorräte stehen in `game.json`, Partikeleffekte in [`effects/`](effekte.md), Tempo und Größe der Gegner in `prefabs/enemies/`.
@@ -46,6 +46,6 @@ build/towers_test && build/sections_test && build/growth_test && build/journey_t
 **Handbuch:** `python3 tools/handbuch_zahlen.py` schreibt die Tabellen im [Handbuch](../handbuch/README.md) neu. Die CI meldet veraltete Tabellen.
 
 Die Tests lesen dieselbe Datei und prüfen die Spielidee: Jede Stufe ist besser als die davor, jeder Turm behält seine Rolle, die
-Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI vier Taktiken gegen die Horden durch, bis der Ort gehalten ist.
+Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI schwache und starke Taktiken über alle fünf Nächte: Die schwachen müssen verlieren, die starken gewinnen.
 
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.

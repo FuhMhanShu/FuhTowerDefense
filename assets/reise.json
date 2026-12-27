@@ -16,7 +16,7 @@
       "label": "left",
       "picture": "home",
       "needs": 0,
-      "call": "Die Toten steigen aus der Gruft unter dem Markt! Haltet unser Tor drei Nächte lang, dann öffnen wir euch unsere Speicher.",
+      "call": "Die Toten steigen aus der Gruft unter dem Markt! Haltet unser Tor fünf Nächte lang, dann öffnen wir euch unsere Speicher.",
       "thanks": "Der Markt lebt wieder. Jeden Morgen schicken die Händler Gold, wohin ihr auch zieht.",
       "supply": {"gold": 40, "wood": 0, "stone": 0, "iron": 0}
     },
@@ -29,7 +29,7 @@
       "label": "right",
       "picture": "stone-wall",
       "needs": 1,
-      "call": "In unserer Ruine brennt wieder Licht, und das lockt sie an. Die Mauern haben Lücken, wir haben Holz. Helft uns drei Nächte!",
+      "call": "In unserer Ruine brennt wieder Licht, und das lockt sie an. Die Mauern haben Lücken, wir haben Holz. Helft uns fünf Nächte!",
       "thanks": "Aus der Ruine wird wieder eine Burg. Die Holzfäller schicken jeden Morgen Stämme.",
       "supply": {"gold": 0, "wood": 12, "stone": 0, "iron": 0}
     },
@@ -42,7 +42,7 @@
       "label": "left",
       "picture": "castle",
       "needs": 1,
-      "call": "Der Vogt ruft alle Schwerter nach Weida. Der Bergfried steht, doch der Hang wimmelt von Untoten. Haltet ihn drei Nächte!",
+      "call": "Der Vogt ruft alle Schwerter nach Weida. Der Bergfried steht, doch der Hang wimmelt von Untoten. Haltet ihn fünf Nächte!",
       "thanks": "Die Wiege des Vogtlands ist sicher. Steinmetz und Schmied arbeiten jetzt für euch.",
       "supply": {"gold": 0, "wood": 0, "stone": 10, "iron": 2}
     },
@@ -81,7 +81,7 @@
       "label": "right",
       "picture": "violin",
       "needs": 1,
-      "call": "Nachts fiedelt es vor dem Tor, und wer hinhört, dem zucken die Beine. Die Toten marschieren im Takt! Helft uns drei Nächte!",
+      "call": "Nachts fiedelt es vor dem Tor, und wer hinhört, dem zucken die Beine. Die Toten marschieren im Takt! Helft uns fünf Nächte!",
       "thanks": "Endlich Stille. Die Leute spielen die liegen gebliebenen Geigen selbst und schicken dir jeden Morgen, was die Zuhörer geben.",
       "supply": {"gold": 25, "wood": 6, "stone": 0, "iron": 0},
       "music": "totentanz"

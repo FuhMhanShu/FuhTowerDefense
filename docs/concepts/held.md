@@ -8,7 +8,7 @@ Wilma ist die Figur des Spielers ([Story](story.md#figuren)). Sie befehligt die 
 erkundet sie das [ganze Vogtland](offene-welt.md).
 
 **Leitidee:** Tower Defense trifft Action-Rollenspiel im Stil von Diablo. Am Tag kämpft sie sich durch Horden und Dungeons und wird
-stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über viele Stunden etwas zu erreichen, nicht nur drei Nächte.
+stärker, in der Nacht zahlt sich das in der Verteidigung aus. So gibt es über viele Stunden etwas zu erreichen, nicht nur fünf Nächte.
 
 ![Held mitten in einer Horde](../images/vision/konzept-held-abenteuer.jpg)
 

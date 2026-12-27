@@ -81,13 +81,13 @@
     "mana": [0.15, 0.3, 0.45]
   },
   "enemies": {
-    "zombie": {"health": 5, "lives": 1, "gold": 3, "points": 0, "arriveDistance": 2.9, "strength": 0.6},
-    "runner": {"health": 2, "lives": 1, "gold": 2, "points": 0, "arriveDistance": 2.9, "strength": 0.4},
-    "tank": {"health": 50, "lives": 5, "gold": 20, "points": 2, "arriveDistance": 3.2, "strength": 8},
+    "zombie": {"health": 5, "lives": 1, "gold": 2, "points": 0, "arriveDistance": 2.9, "strength": 0.6},
+    "runner": {"health": 2, "lives": 1, "gold": 1, "points": 0, "arriveDistance": 2.9, "strength": 0.4},
+    "tank": {"health": 50, "lives": 5, "gold": 14, "points": 0, "arriveDistance": 3.2, "strength": 8},
     "thrower": {
       "health": 8,
       "lives": 1,
-      "gold": 8,
+      "gold": 5,
       "points": 0,
       "arriveDistance": 2.9,
       "strength": 0.7,
@@ -95,22 +95,22 @@
       "throwDamage": 5,
       "throwInterval": 2.4
     },
-    "crawler": {"health": 3, "lives": 1, "gold": 2, "points": 0, "arriveDistance": 2.9, "strength": 0.7},
+    "crawler": {"health": 3, "lives": 1, "gold": 1, "points": 0, "arriveDistance": 2.9, "strength": 0.7},
     "plague": {
       "health": 6,
       "lives": 1,
-      "gold": 4,
+      "gold": 3,
       "points": 0,
       "arriveDistance": 2.9,
       "strength": 0.6,
       "burstRadius": 3.2,
       "burstDamage": 5
     },
-    "knight": {"health": 18, "lives": 2, "gold": 8, "points": 0, "arriveDistance": 3, "strength": 3},
+    "knight": {"health": 18, "lives": 2, "gold": 6, "points": 0, "arriveDistance": 3, "strength": 3},
     "siege": {
       "health": 45,
       "lives": 3,
-      "gold": 40,
+      "gold": 25,
       "points": 0,
       "arriveDistance": 5,
       "strength": 3,
@@ -120,14 +120,14 @@
       "rounds": 10,
       "cargoEvery": 2
     },
-    "fiddler": {"health": 9, "lives": 1, "gold": 9, "points": 0, "arriveDistance": 2.9, "strength": 0.6, "aura": {"radius": 7, "speed": 1.35, "strength": 1, "armour": 0}},
-    "drummer": {"health": 14, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 0.8, "aura": {"radius": 7, "speed": 1, "strength": 2, "armour": 0}},
-    "tubist": {"health": 20, "lives": 2, "gold": 14, "points": 0, "arriveDistance": 3, "strength": 1.5, "throwRange": 15, "throwDamage": 6, "throwInterval": 3},
-    "maestro": {"health": 110, "lives": 6, "gold": 60, "points": 1, "arriveDistance": 3.3, "strength": 7, "aura": {"radius": 10, "speed": 1.25, "strength": 1.6, "armour": 0.35}},
+    "fiddler": {"health": 9, "lives": 1, "gold": 6, "points": 0, "arriveDistance": 2.9, "strength": 0.6, "aura": {"radius": 7, "speed": 1.35, "strength": 1, "armour": 0}},
+    "drummer": {"health": 14, "lives": 1, "gold": 7, "points": 0, "arriveDistance": 2.9, "strength": 0.8, "aura": {"radius": 7, "speed": 1, "strength": 2, "armour": 0}},
+    "tubist": {"health": 20, "lives": 2, "gold": 9, "points": 0, "arriveDistance": 3, "strength": 1.5, "throwRange": 15, "throwDamage": 6, "throwInterval": 3},
+    "maestro": {"health": 110, "lives": 6, "gold": 40, "points": 1, "arriveDistance": 3.3, "strength": 7, "aura": {"radius": 10, "speed": 1.25, "strength": 1.6, "armour": 0.35}},
     "king": {
       "health": 240,
       "lives": 15,
-      "gold": 150,
+      "gold": 100,
       "points": 2,
       "arriveDistance": 3.8,
       "strength": 20,
@@ -138,57 +138,97 @@
   },
   "nights": [
     [
-      {"at": 0, "zombie": 8},
-      {"at": 14, "zombie": 12},
-      {"at": 32, "zombie": 14},
-      {"at": 50, "zombie": 12},
-      {"at": 68, "zombie": 14}
+      {"at": 0, "zombie": 10},
+      {"at": 14, "zombie": 14},
+      {"at": 32, "zombie": 16},
+      {"at": 50, "zombie": 16},
+      {"at": 68, "zombie": 16}
     ],
     [
-      {"at": 0, "zombie": 14},
-      {"at": 14, "runner": 10, "crawler": 4},
-      {"at": 30, "zombie": 18, "thrower": 2},
-      {"at": 48, "zombie": 15, "plague": 4, "siege": 1},
-      {"at": 64, "runner": 14, "zombie": 6},
-      {"at": 82, "zombie": 24, "thrower": 2, "crawler": 6}
+      {"at": 0, "zombie": 17},
+      {"at": 14, "runner": 13, "crawler": 4},
+      {"at": 30, "zombie": 21, "thrower": 2},
+      {"at": 48, "zombie": 18, "plague": 4, "siege": 1},
+      {"at": 64, "runner": 17, "zombie": 6},
+      {"at": 82, "zombie": 27, "thrower": 2, "crawler": 6}
     ],
     [
-      {"at": 0, "zombie": 20},
-      {"at": 12, "runner": 14, "crawler": 6},
-      {"at": 28, "zombie": 22, "tank": 1, "thrower": 2},
-      {"at": 46, "zombie": 19, "plague": 6, "knight": 2, "siege": 1},
-      {"at": 62, "runner": 20},
-      {"at": 76, "zombie": 24, "tank": 1, "thrower": 3},
-      {"at": 94, "zombie": 19, "knight": 4, "crawler": 8, "siege": 1},
-      {"at": 112, "zombie": 25, "tank": 1, "king": 1}
+      {"at": 0, "zombie": 25},
+      {"at": 12, "runner": 18, "crawler": 8},
+      {"at": 28, "zombie": 28, "tank": 1, "thrower": 2},
+      {"at": 46, "zombie": 24, "plague": 6, "knight": 2, "siege": 1},
+      {"at": 62, "runner": 25},
+      {"at": 76, "zombie": 30, "tank": 1, "thrower": 3},
+      {"at": 94, "zombie": 24, "knight": 5, "crawler": 10, "siege": 1}
+    ],
+    [
+      {"at": 0, "zombie": 27, "runner": 7},
+      {"at": 13, "knight": 6, "crawler": 11},
+      {"at": 28, "zombie": 29, "thrower": 4, "tank": 1},
+      {"at": 46, "runner": 29},
+      {"at": 60, "zombie": 27, "plague": 10, "siege": 1},
+      {"at": 78, "knight": 7, "zombie": 18, "tank": 1},
+      {"at": 94, "zombie": 29, "thrower": 4, "crawler": 9},
+      {"at": 112, "zombie": 27, "tank": 2, "siege": 1, "runner": 9}
+    ],
+    [
+      {"at": 0, "zombie": 31, "crawler": 10},
+      {"at": 12, "runner": 31, "knight": 4},
+      {"at": 27, "zombie": 34, "thrower": 4, "tank": 1, "siege": 1},
+      {"at": 44, "zombie": 26, "plague": 12, "knight": 6},
+      {"at": 60, "runner": 34, "crawler": 12},
+      {"at": 74, "zombie": 34, "tank": 2, "thrower": 4, "siege": 1},
+      {"at": 92, "knight": 11, "zombie": 22, "plague": 6},
+      {"at": 110, "zombie": 31, "runner": 19, "tank": 2},
+      {"at": 130, "zombie": 41, "knight": 5, "tank": 1, "king": 1}
     ]
   ],
   "placeNights": {
     "markneukirchen": [
       [
-        {"at": 0, "zombie": 9, "fiddler": 1},
-        {"at": 16, "zombie": 12, "drummer": 1},
-        {"at": 34, "zombie": 13, "fiddler": 1},
-        {"at": 52, "runner": 8, "zombie": 5},
-        {"at": 68, "zombie": 12, "drummer": 1, "fiddler": 1}
+        {"at": 0, "zombie": 11, "fiddler": 1},
+        {"at": 16, "zombie": 14, "drummer": 1},
+        {"at": 34, "zombie": 15, "fiddler": 1},
+        {"at": 52, "runner": 8, "zombie": 6},
+        {"at": 68, "zombie": 13, "drummer": 1, "fiddler": 1}
       ],
       [
-        {"at": 0, "zombie": 13, "fiddler": 1},
-        {"at": 15, "runner": 10, "crawler": 4, "drummer": 1},
-        {"at": 32, "zombie": 17, "tubist": 1, "fiddler": 1},
-        {"at": 50, "zombie": 14, "plague": 4, "drummer": 1},
-        {"at": 68, "runner": 12, "zombie": 6, "fiddler": 2},
-        {"at": 86, "zombie": 18, "tubist": 2, "drummer": 1, "maestro": 1}
+        {"at": 0, "zombie": 15, "fiddler": 1},
+        {"at": 15, "runner": 12, "crawler": 4, "drummer": 1},
+        {"at": 32, "zombie": 19, "tubist": 1, "fiddler": 1},
+        {"at": 50, "zombie": 16, "plague": 4, "drummer": 1},
+        {"at": 68, "runner": 14, "zombie": 6, "fiddler": 2},
+        {"at": 86, "zombie": 20, "tubist": 2, "drummer": 1}
       ],
       [
-        {"at": 0, "zombie": 17, "fiddler": 2},
-        {"at": 14, "runner": 14, "crawler": 6, "drummer": 1},
-        {"at": 30, "zombie": 19, "tubist": 2, "fiddler": 1},
-        {"at": 48, "zombie": 16, "plague": 6, "knight": 2, "drummer": 2},
-        {"at": 66, "runner": 18, "fiddler": 2},
-        {"at": 82, "zombie": 20, "tank": 1, "tubist": 2, "drummer": 1},
-        {"at": 100, "zombie": 16, "knight": 3, "fiddler": 2, "maestro": 1},
-        {"at": 120, "zombie": 20, "drummer": 2, "tubist": 1, "king": 1}
+        {"at": 0, "zombie": 18, "fiddler": 2},
+        {"at": 14, "runner": 15, "crawler": 6, "drummer": 1},
+        {"at": 30, "zombie": 20, "tubist": 2, "fiddler": 1},
+        {"at": 48, "zombie": 17, "plague": 6, "knight": 2, "drummer": 2},
+        {"at": 66, "runner": 19, "fiddler": 2},
+        {"at": 82, "zombie": 21, "tank": 1, "tubist": 2, "drummer": 1},
+        {"at": 100, "zombie": 17, "knight": 3, "fiddler": 2, "maestro": 1}
+      ],
+      [
+        {"at": 0, "zombie": 23, "fiddler": 2, "drummer": 1},
+        {"at": 14, "knight": 5, "crawler": 10, "drummer": 1},
+        {"at": 30, "zombie": 24, "tubist": 3, "fiddler": 2},
+        {"at": 48, "runner": 25, "fiddler": 2},
+        {"at": 64, "zombie": 23, "plague": 10, "drummer": 2},
+        {"at": 82, "zombie": 17, "knight": 5, "tank": 1, "tubist": 2},
+        {"at": 100, "zombie": 25, "crawler": 8, "fiddler": 2, "maestro": 1},
+        {"at": 118, "zombie": 23, "tank": 2, "tubist": 2, "drummer": 2}
+      ],
+      [
+        {"at": 0, "zombie": 24, "crawler": 8, "fiddler": 2},
+        {"at": 13, "runner": 26, "drummer": 2},
+        {"at": 28, "zombie": 26, "tubist": 3, "tank": 1, "fiddler": 1},
+        {"at": 46, "zombie": 20, "plague": 12, "knight": 4, "drummer": 2},
+        {"at": 62, "runner": 26, "crawler": 10, "fiddler": 3},
+        {"at": 78, "zombie": 26, "tank": 2, "tubist": 3, "maestro": 1},
+        {"at": 98, "knight": 8, "zombie": 18, "drummer": 2},
+        {"at": 116, "zombie": 24, "runner": 14, "tubist": 2, "fiddler": 2},
+        {"at": 136, "zombie": 30, "knight": 4, "tank": 1, "drummer": 2, "maestro": 1, "king": 1}
       ]
     ]
   },
@@ -217,7 +257,7 @@
   },
   "free": {"towers": 3, "traps": 6, "sections": 30, "rise": 0.4},
   "rage": {
-    "need": 45,
+    "need": 150,
     "seriesSeconds": 2.5,
     "seriesStep": 10,
     "seriesBonus": 0.5,
@@ -256,12 +296,12 @@
     {"guards": ["knight", "zombie", "zombie"], "boss": 1.6, "gold": 100, "wood": 10, "stone": 15, "iron": 8, "points": 1}
   ],
   "growth": {
-    "levels": [20, 50, 95, 150, 215, 290, 375, 475, 590, 720, 870, 1040, 1230, 1440, 1670, 1920, 2190, 2480, 2800],
+    "levels": [30, 80, 155, 255, 380, 530, 700, 900, 1130, 1390, 1680, 2000, 2350, 2730, 3140, 3580, 4050, 4550, 5100],
     "xpPerGold": 1,
     "chestXp": 3,
     "findXp": 10,
-    "blade": {"damage": [0.1, 0.2, 0.32, 0.45, 0.6], "leech": 1.5},
-    "storm": {"spark": [0.25, 0.35, 0.45, 0.55, 0.7], "quicker": 0.2},
+    "blade": {"damage": [0.08, 0.16, 0.26, 0.36, 0.48], "leech": 1.5},
+    "storm": {"spark": [0.2, 0.28, 0.36, 0.45, 0.55], "quicker": 0.2},
     "guard": {"health": [8, 16, 26, 38, 52], "armour": [0.03, 0.06, 0.1, 0.14, 0.18], "rise": 0.5},
     "scout": {"speed": [0.06, 0.12, 0.18, 0.24, 0.3], "rest": [0.3, 0.6, 1, 1.4, 1.8], "loot": [0.1, 0.2, 0.32, 0.45, 0.6]},
     "betterPerRank": 0.12,
@@ -277,7 +317,7 @@
     }
   },
   "gear": {
-    "chance": [0.5, 0.75, 1],
+    "chance": [0.35, 0.6, 0.9],
     "mostArmour": 0.65,
     "damage": [0.1, 0.18, 0.3, 0.45],
     "health": [4, 8, 14, 22],
@@ -286,9 +326,10 @@
     "loot": [0.1, 0.18, 0.28, 0.4]
   },
   "journey": {
-    "lives": 50,
-    "toughPerPlace": 0.7,
+    "lives": 40,
+    "toughPerPlace": 0.2,
     "toughPerLevel": 0.03,
+    "toughPerNight": 0.14,
     "toughPlaces": 2,
     "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }

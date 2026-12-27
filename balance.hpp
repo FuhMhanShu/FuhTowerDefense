@@ -236,16 +236,17 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         if (in.ok() && night.size() > 500) in.fail(here, "hat mehr als 500 Gegner");
         if (in.ok() && kings > 1) in.fail(here, "höchstens ein König je Nacht");
     };
-    const auto& waves = in.list(root, "", "nights", nights.size());
-    for (std::size_t day = 0; in.ok() && day < nights.size(); ++day) readNight(waves[day], "nights[" + std::to_string(day) + "]", nights[day]);
+    const auto readNights = [&](const Json& list, const std::string& path, Nights& all) { // die Zahl der Nächte steht in der Datei
+        if (!list.isArray() || list.arr.empty() || list.arr.size() > 14) { in.fail(path, "braucht 1 bis 14 Nächte"); return; }
+        all.assign(list.arr.size(), {});
+        for (std::size_t day = 0; in.ok() && day < all.size(); ++day) readNight(list[day], path + "[" + std::to_string(day) + "]", all[day]);
+    };
+    readNights(root.at("nights"), "nights", nights);
     // Orte mit eigenen Nächten, zum Beispiel mit der Totenkapelle.
     placeNights.clear();
     if (!root.at("placeNights").isObject()) in.fail("placeNights", "fehlt oder ist kein Objekt");
     else
-        for (const auto& [place, own] : root.at("placeNights").obj) {
-            const auto& list = in.list(root.at("placeNights"), "placeNights", place, lastDay);
-            for (std::size_t day = 0; in.ok() && day < lastDay; ++day) readNight(list[day], "placeNights." + place + "[" + std::to_string(day) + "]", placeNights[place][day]);
-        }
+        for (const auto& [place, own] : root.at("placeNights").obj) readNights(own, "placeNights." + place, placeNights[place]);
     if (in.ok()) readNight(root.at("tutorialNight"), "tutorialNight", tutorialNight);
 
     const auto materials = [&](const fuhglgraphics::io::Json& json, const std::string& path, Materials& cost) {
@@ -426,10 +427,11 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     constexpr const char* values[gearStats] = {"damage", "health", "armour", "speed", "loot"};
     for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", values[stat], gearValues[std::size_t(stat)].data(), rarities, 0, stat == HealthStat ? 1e4 : 10);
 
-    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPlaces", "arrival"});
+    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPerNight", "toughPlaces", "arrival"});
     in.number(journey, "journey", "lives", placeLives, 1, 999);
     in.number(journey, "journey", "toughPerPlace", toughPerPlace, 0, 5);
     in.number(journey, "journey", "toughPerLevel", toughPerLevel, 0, 2);
+    in.number(journey, "journey", "toughPerNight", toughPerNight, 0, 2);
     in.number(journey, "journey", "toughPlaces", toughPlaces, 0, 99);
     in.goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
 

@@ -57,7 +57,7 @@ jobs:
           mkdir klein && cp -r project.json game.json audio.json levels prefabs assets effects klein/ && cp tests/klein/balance.json klein/
           # Adorf ist der Prüfstand; ohne --level beginnt das Spiel mit dem Tutorial.
           run() { timeout 150 build/fuh_tower_defense klein --quality standard --level adorf "$@" 2>&1; }
-          horde() { timeout 240 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
+          horde() { timeout 400 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
           # Am Tag keine Zombies.
           run --ticks 900 | tee calm.log
           grep -q "Spawned 0, removed 0" calm.log
@@ -142,7 +142,7 @@ jobs:
           grep -q "^Level milmesgrund" tutorial.log
           grep -q "Travel: adorf" tutorial.log
           grep -Eq "^Cues:.* hit\.(plopp|sternchen|erdpuff)=[1-9].* rift.opens=1" tutorial.log # der Riss bricht auf, Besiegte verabschieden sich
-          grep -Eq "Native HUD: Besiegt.* Leben 50," tutorial.log
+          grep -Eq "Native HUD: Besiegt.* Leben 40," tutorial.log
           grep -q "Native HUD: Türme: 0" tutorial.log
           grep -q "Native HUD: Tag 1 " tutorial.log
           if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then exit 1; fi
@@ -340,25 +340,35 @@ jobs:
           grep -q "Model king:" won.log
           grep -q "Model thrower-attack:" won.log
           if grep -Eq "Unknown model|Cannot" won.log; then exit 1; fi
-          # Horden mit den echten Werten: 60, 120 und 200 Gegner in Pulks. Ohne Türme ist in Nacht 1 Schluss, zwei Türme ohne Ausbau
-          # reichen nicht, jede der vier Taktiken gewinnt. Ein Fass mitten im Pulk räumt mindestens acht ab.
-          N2=key:n,until:Tag_2:16000
-          N3=key:n,until:Tag_3:16000
+          # Fünf Nächte mit den echten Werten: 72 bis 386 Gegner. Ohne Türme ist in Nacht 1 Schluss, zwei Türme reichen nicht, vier
+          # ausgebaute Armbrüste allein auch nicht. Gemischt mit Zäunen, Skills und Pfeilhagel hält Adorf, mit Fallen und dem fünften Turm
+          # auch Osterburg und Markneukirchen. Ein Fass mitten im Pulk räumt mindestens acht ab.
+          s() { echo "tower-slot-$1,tower-slot-$1"; }
+          n() { echo "key:n,$P,until:Tag_$1:16000"; }
+          f() { echo "key:n,wait:2400,barrel-1,wait:900,barrel-2,wait:600,boulder-1,$P,$P,$1"; }
+          L=key:k,key:l,key:k
+          P=until:Wut_150/150:7000,hud:power-arrows
+          D=barrel-1,barrel-1,barrel-2,barrel-2,boulder-1,boulder-1
+          N=key:n,until:Tag
           horde --pick key:n,wait:16000 | tee horde0.log
           grep -q "ist gefallen" horde0.log
           grep -q "Native HUD: Nacht 1 " horde0.log
-          horde --pick $T1,$K,$N2,$N3,key:n,wait:16000 | tee horde1.log
+          horde --pick $T1,$K,${N}_2:16000,${N}_3:16000,${N}_4:16000,key:n,wait:16000 | tee horde1.log
           grep -q "ist gefallen" horde1.log
-          horde --pick $C,$T1,$K,$N2,$C,$K,$T3,$N3,$C,$T1,$T4,$K,key:n,wait:16000 | tee horde2.log
-          horde --level osterburg --pick $C,key:b,key:b,$K,tower-slot-4,key:b,tower-slot-4,$N2,$C,$K,$N3,$C,$K,$T4,key:n,wait:16000 | tee horde3.log
-          horde --level elsterberg --pick $C,$F,key:b,$K,tower-slot-4,key:b,tower-slot-4,$N2,$C,$F,$K,$N3,$C,$F,$K,$T4,key:n,wait:16000 | tee horde4.log
-          # Magie auf Adorf braucht Wilma: Sie geht jede Nacht hinaus und schaltet die Zombie-Katapulte aus.
+          horde --pick $C,$T1,$K,${N}_2:16000,$C,$K,$T3,${N}_3:16000,$C,$T1,$T4,$K,${N}_4:16000,$C,$T3,$T4,$T1,${N}_5:16000,$C,$T1,$K,$T3,$T4,key:n,wait:30000 | tee horde2.log
+          grep -q "ist gefallen" horde2.log
+          horde --pick $C,$T1,key:b,$K,$F,$(n 2),$C,$L,$F,$T1,key:b,$T4,key:n,$P,$P,until:Tag_3:16000,$C,$L,$F,$K,$T4,$T3,key:n,$P,$P,until:Tag_4:16000,$C,$L,$F,$T1,$K,$T3,$T4,key:n,$P,$P,until:Tag_5:16000,$C,$L,$F,$T1,$K,$T3,$T4,$T1,$K,key:n,$P,$P,$P,$P,wait:14000 | tee horde3.log
+          X=$C,$T1,key:b,$K,$F,$D,$(n 2),$C,$L,$F,$D,$T1,key:b,$T4,$(f until:Tag_3:16000),$C,$L,$F,$D,$K,$T4,$T3,$(f until:Tag_4:16000)
+          X=$X,$C,$L,$F,$D,$T1,$K,$T3,$T4,$(s 5),$(f until:Tag_5:16000),$C,$L,$F,$D,$T1,$K,$T3,$T4,$(s 5),$T1,$K,$(s 5),$(f $P,$P,wait:14000)
+          horde --level osterburg --pick $X | tee horde4.log
+          horde --level markneukirchen --pick $X | tee horde5.log
+          for n in 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
+          grep -Eq "Spawned 1[01][0-9][0-9], removed 1" horde3.log # alle fünf Nächte zusammen
+          # Magie mit Wilma draußen: Sie schaltet in Nacht 2 das Zombie-Katapult aus.
           H=wait:4200,key:h,go:-66/-18
-          horde --pick $C,$T1,tower-slot-2,$M,tower-slot-2,key:n,$H,until:Tag_2:14000,key:b,$C,$K,key:n,$H,wait:40000 | tee horde5.log
-          grep -Eq "^Cues:.* death.siege=3" horde5.log
-          grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde5.log
-          for n in 2 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
-          grep -Eq "Spawned (4[0-9][0-9]), removed \1," horde2.log # 380, zwanzig ruft der König, der Rest flog über die Mauer
+          horde --pick $C,$T1,tower-slot-2,$M,tower-slot-2,key:n,$H,until:Tag_2:14000,key:b,$C,$K,key:n,$H,until:Tag_3:14000,wait:10 | tee horde6.log
+          grep -Eq "^Cues:.* death.siege=1" horde6.log
+          grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde6.log
           # Bauplan: Die Höhle bei Adorf gibt die Salve frei; vorher geht Stufe 4 nicht. Fünf Schützen schießen, der Spielstand behält Plan und Richtung.
           ausbau() { XDG_DATA_HOME="$PWD/saves-turm" timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
           U=tower-slot-3,tower-slot-3,tower-slot-3,tower-slot-3,wait:5

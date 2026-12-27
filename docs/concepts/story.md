@@ -55,7 +55,7 @@ Zeit vergeht im Riss nicht gleichmäßig. Darum liegen für Wilma zwischen Abrei
 | Regel | Grund |
 | --- | --- |
 | Die Horde kommt nur nachts | Tageslicht schließt den Riss fast ganz |
-| Drei Nächte je Ort | Der Mond färbt sich jede Nacht röter; beim Blutmond ist der Riss am weitesten offen, danach verlagert sich der Hauptangriff |
+| Fünf Nächte je Ort | Der Mond färbt sich jede Nacht röter; beim Blutmond ist der Riss am weitesten offen, danach verlagert sich der Hauptangriff |
 | Gehaltene Orte können wieder angegriffen werden | Der Vogt gibt keinen Ort auf, der ihm gehört hat. Die Fernverteidigung ist [geplant](orte-halten.md) |
 | Der König kommt wieder | Der Riss bindet ihn an das Horn und seinen Schwur |
 | Die gefallene Wilma steht am Morgen wieder da | Ihr Funke schützt sie vor dem Untotsein. Das ist bis zum Finale ein Rätsel; Beuteverluste und Niederlagen bleiben wirksam |
@@ -126,7 +126,7 @@ Krieg im Vogtland, Burgen brennen, niemand hat Zeit für Gespenster. Marga kennt
 
 | Kapitel | Thema und Handlung | Teil der Glocke |
 | --- | --- | --- |
-| 1. **Adorf** | Hoffnung. Wilma hält den Markt drei Nächte, rettet Marga und Bürger. In der Gruft hütet der Gruftherr den Klöppel. Marga erzählt von einem alten Gegenklang | Klöppel |
+| 1. **Adorf** | Hoffnung. Wilma hält den Markt fünf Nächte, rettet Marga und Bürger. In der Gruft hütet der Gruftherr den Klöppel. Marga erzählt von einem alten Gegenklang | Klöppel |
 | 2a. **Syrau** | Ursprung. Der Drache schläft auf Kupfer und Zinn aus der Bronzezeit. In der Höhle zeigt ein Stein zwei Tore und der fremde Mann erscheint kurz als Vision | Erz |
 | 2b. **Osterburg** | Loyalität. Heinrich nimmt Wilma als „Ritter Wilm vom Milmesgrund“ auf. Beide halten die Mauer; er gibt ihr seine Krone für den Guss. Wilma sieht seine Hilfsbereitschaft und seine Furcht vor der Niederlage | Krone |
 | 2c. **Elsterberg** | Wahrheit. Wilma rettet Bruder Anselm und die Gussform. Er zeichnet ihr Wohnmobil nach ihrer Beschreibung und hält sowohl den Mut als auch die Härte der Kriegsherren fest | Form |

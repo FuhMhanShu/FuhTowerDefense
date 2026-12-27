@@ -6,23 +6,23 @@
 2. Zwei Armbrüste bauen, am besten am ersten Bauplatz und am Markt.
 3. Eine davon ausbauen.
 4. Bleibt Zeit, das nahe Grab plündern. Die Höhle bringt am meisten, kostet aber ein Viertel von Wilmas Leben.
-5. **N** drücken. In Nacht 1 kommen nur einfache Zombies, aber sechzig davon.
+5. **N** drücken. In Nacht 1 kommen nur einfache Zombies, aber über siebzig davon.
 
-## Vier Wege zum Sieg
+## Was hält, was nicht
 
-Der automatische Test spielt jede Taktik auf drei Karten über drei Nächte. So viele der 50 Leben bleiben übrig:
+Der automatische Test spielt jede Aufstellung über fünf Nächte. So viele der 40 Leben bleiben übrig:
 
-| Taktik | Adorf | Osterburg | Elsterberg |
-| --- | --- | --- | --- |
-| Vier Armbrüste, zwei ausgebaut, keine Mauern | 37 | 45 | 25 |
-| Katapult und Frost ohne Mauern | 5 * | 29 | 43 |
-| Katapult und Frost hinter einer Reihe Zäune | 27 | 40 | 29 |
-| Ausgebaute Magie mit Armbrust, keine Mauern | 19 * | 49 | 30 |
+| Taktik | Ort | Ergebnis |
+| --- | --- | --- |
+| Zwei Türme, nie weitergebaut | Adorf | verloren in Nacht 2 |
+| Vier ausgebaute Armbrüste, sonst nichts | Adorf | verloren in Nacht 5 |
+| Katapult und Frost hinter einer Reihe Zäune | Adorf | verloren in Nacht 5 |
+| Armbrust, Katapult und Frost gemischt, Zäune, Skills und Pfeilhagel | Adorf | 34 |
+| dazu Fässer, Rollstein und ein fünfter Turm | Osterburg | 13 |
+| dieselbe | Elsterberg | 8 |
+| dieselbe | Markneukirchen | 25 |
 
-\* nur wenn Wilma nachts hinausgeht und die Zombie-Katapulte ausschaltet, sonst verloren.
-
-Die Testläufe lernen keine Skills und stellen keine Fallen auf und nutzen keine Superkraft. Ohne Stern plündert Wilma nur Kisten, da ist also Luft nach oben. Zwei Armbrüste ohne Ausbau verlieren in Nacht 3:
-So viele Zombies schaffen sie nicht.
+Wilma plündert dabei nur Kisten, lernt keine Aspekte und findet keine Baupläne. Da ist also Luft nach oben.
 
 ## Tipps
 
@@ -31,7 +31,8 @@ So viele Zombies schaffen sie nicht.
 - **Werfer zuerst.** Ein Stein nach dem anderen bringt jeden Turm zu Fall.
 - **Wilma gegen das Zombie-Katapult.** Steht oben „Zombie-Katapult!“, sofort hinausschicken. Am besten wartet sie schon draußen, abseits der Straße.
 - **Seuchenträger abseits der Mauer erledigen,** am besten mitten unter Zombies.
-- **Die Wut für den großen Pulk aufheben.** In Nacht 1 reicht sie einmal, in Nacht 3 mindestens dreimal ([Wut](wut.md)).
+- **Die Wut für den großen Pulk aufheben.** In fünf Nächten reicht sie sieben- bis achtmal ([Wut](wut.md)).
+- **Mischen.** Eine Turmart allein hält die letzten Nächte nicht: Armbrust für einzelne Zähe, Katapult für den Pulk, Frost bremst beide.
 - **Ein Zweig statt drei.** Vier Skillpunkte reichen für einen fertigen Zweig.
 - **Für den König aufheben:** volles Mana, ein Rollstein, die Balkenfalle.
 - **Tor als Schleuse:** nachts offen lassen, bis die Horde davor steht, dann mit **T** schließen.

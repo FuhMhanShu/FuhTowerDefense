@@ -115,6 +115,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4h ✅ | [Öl und Feuer](handbuch/fallen.md#öl-und-feuer): Ölgräben, brennende Pfützen, Feuer springt im Pulk über (26.12.2026) | TD-08 | Ein Ölgraben im dichten Pulk ersetzt einen ausgebauten Turm |
 | 5.9a ✅ | [Freies Bauen](concepts/freies-bauen.md), Teil 1: Türme und Fallen beliebig setzen | GE-06 | Türme und Fallen stehen, wo der Spieler will |
 | 5.9b ✅ | [Freies Bauen](concepts/freies-bauen.md#mauern-ziehen), Teil 2: Mauern, Tore und Gräben ziehen | GE-06 | Jede Karte ist ohne feste Bauplätze zu halten |
+| 5.9b ✅ | [Fünf Nächte je Ort](concepts/horden.md) mit 72 bis 386 Untoten, Wilma steigt halb so schnell auf, 40 statt 50 Leben (27.12.2026) | Spiel | Eine Turmart allein verliert, gemischt gewinnt |
 | 5.10 ◐ | (Armbrust, Katapult und Baupläne fertig, 27.12.2026) [Türme](concepts/beute-ausbau.md#türme-fünf-stufen) in fünf Stufen mit zwei Richtungen: mehrere Schützen, Feuerkugeln; Baupläne als Beute | TD-08 | Ein Bauplan verändert messbar, wie ein Ort zu halten ist |
 | 5.11 | [Fallen](concepts/beute-ausbau.md#fallen-drei-stufen) in drei Stufen | TD-08 | Jede Stufe räumt mehr ab |
 | 5.12 | [Ausrüstung](concepts/beute-ausbau.md#wilmas-ausrüstung) mit acht Plätzen, Sets, sichtbar an Wilma | GE-07 | Beute aus jeder Gegend lohnt sich |

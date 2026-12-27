@@ -1,7 +1,7 @@
 # Call of the Vogt
 
 Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
-mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
+mit Türmen, Mauern und Fallen hältst du fünf Nächte durch.
 
 **Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor und kennt die Sagen ihrer Heimat seit ihrer Kindheit. Als in ihrer Straße in Plauen ein Riss aufgeht, folgt sie den Stimmen ihrer Ahnen ins Jahr 1354. Ein unheimlicher Hornruf verfolgt sie durch die Zeiten. Wie es weitergeht: [Story (Spoiler)](docs/concepts/story.md).
 
@@ -33,8 +33,8 @@ build/fuh_tower_defense . --benchmark-stages all # Bildzeit in sechs Grafikstufe
 build/fuh_tower_defense . --editor               # Editor
 ```
 
-Ruckelt es, spart das Spiel nach wenigen Sekunden von selbst Schatten, Lampen und Bildpunkte. Reicht das nicht: `--savings 3` beginnt gleich
-sparsam, `--megapixels 1.3` zeichnet weniger Bildpunkte (sonst höchstens 2,3 Millionen), `--quality standard` nimmt die einfache Grafik. Der erste Start nach jedem Bauen lädt länger, weil er die Modelle berechnet.
+Ruckelt es, spart das Spiel nach wenigen Sekunden von selbst Schatten, Lampen und Bildpunkte. Reicht das nicht: im Menü **Grafik → Einfache Grafik
+(schneller)** einschalten, das ist die Darstellung wie auf dem Raspberry Pi. `--savings 4` beginnt gleich sparsam, `--megapixels 1.3` zeichnet weniger Bildpunkte (sonst höchstens 2,3 Millionen), `--quality standard` nimmt die einfache Grafik. Der erste Start nach jedem Bauen lädt länger, weil er die Modelle berechnet.
 
 Die wichtigsten Tasten: **B** und **H** wechseln zwischen Bauen und Wilma, **Linksklick** wählt, baut und schickt Wilma, **T** öffnet Tore, **K** und **L** sind der Skillbaum, **N** startet
 die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).

@@ -184,8 +184,8 @@ int main() {
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);
     const auto light = towerdefense::lighten(raw, .001f);
     ok &= light.mesh.indices.size() * 3 < raw.mesh.indices.size() && light.joints.size() == light.mesh.vertexCount() * 4;
-    // Mischung je Nacht: erst Zombies, ab Nacht 2 Runner, Werfer, Kriecher und Seuchenträger, dazu das Zombie-Katapult, in Nacht 3 Tanks, Ritter und der König; der Name verrät den Typ.
-    for (int day = 1; day <= 3; ++day) {
+    // Mischung je Nacht: erst Zombies, ab Nacht 2 Runner, Werfer, Kriecher und Seuchenträger, dazu das Zombie-Katapult, ab Nacht 3 Tanks und Ritter, zuletzt der König; der Name verrät den Typ.
+    for (int day = 1; day <= towerdefense::lastDay(); ++day) {
         int runners = 0, tanks = 0, throwers = 0, crawlers = 0, plagues = 0, knights = 0, sieges = 0, kings = 0;
         for (int i = 0; i < towerdefense::waveSize(day); ++i) {
             const auto& type = towerdefense::enemyAt(day, i);
@@ -202,7 +202,7 @@ int main() {
         std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << crawlers << " Kriecher, "
                   << plagues << " Seuchenträger, " << knights << " Ritter, " << sieges << " Katapulte, " << kings << " König\n";
         ok &= (runners > 0) == (day >= 2) && (tanks > 0) == (day >= 3) && (throwers > 0) == (day >= 2) &&
-              (crawlers > 0) == (day >= 2) && (plagues > 0) == (day >= 2) && (knights > 0) == (day >= 3) && sieges == day - 1 && kings == (day == 3);
+              (crawlers > 0) == (day >= 2) && (plagues > 0) == (day >= 2) && (knights > 0) == (day >= 3) && (sieges > 0) == (day >= 2) && kings == (day == towerdefense::lastDay());
     }
     // Der König wird nach und nach gefährlicher, seine Phasen kommen in Reihenfolge.
     const float full = towerdefense::kingType.health;

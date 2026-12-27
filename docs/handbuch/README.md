@@ -2,7 +2,7 @@
 
 ![Adorf am Vormittag](../images/adorf.jpg)
 
-Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte drei Nächte lang die Basis, dann ist der Ort gerettet und der nächste ruft um Hilfe.
+Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte fünf Nächte lang die Basis, dann ist der Ort gerettet und der nächste ruft um Hilfe.
 
 | Kapitel | Inhalt |
 | --- | --- |
@@ -32,12 +32,12 @@ Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspr
 | **Nacht** | bis der letzte Gegner weg ist | Türme bauen und ausbauen geht weiter, dazu Tore öffnen und Fallen auslösen |
 
 - **N** startet die Nacht sofort.
-- **Verloren** ist ein Ort, wenn alle 50 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben. Du kannst ihn [zurückerobern](reise.md#ein-ort-fällt).
-- **Gehalten** ist er nach der dritten Nacht. Wer alle Orte hält, hat gewonnen.
+- **Verloren** ist ein Ort, wenn alle 40 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben. Du kannst ihn [zurückerobern](reise.md#ein-ort-fällt).
+- **Gehalten** ist er nach der fünften Nacht. Wer alle Orte hält, hat gewonnen.
 
 ![Morgen, Mittag, Nacht und Gewitter](../images/himmel-wetter.jpg)
 
-Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter ändert nur das Bild, keine Werte.
+Tag 1 ist schön, in Nacht 2 regnet es, ab Nacht 3 kommen Gewitter. Das Wetter ändert nur das Bild, keine Werte.
 
 ## Zwei Betriebsarten
 
