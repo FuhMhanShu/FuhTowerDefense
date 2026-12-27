@@ -5,6 +5,7 @@
 #include "enemies.hpp"
 #include "held.hpp"
 #include "loot.hpp"
+#include "plans.hpp"
 #include "sections.hpp"
 #include "waves.hpp"
 
@@ -72,6 +73,9 @@ inline fuhgame::project::NativeSystem lairSystem() {
                 if (!found) {
                     state = registry.create();
                     registry.emplace<Lairs>(state, kept<Lairs>(registry, lairPart(registry).c_str()));
+                    Plans plans = kept<Plans>(registry, "plans");
+                    for (const auto& kind : planKinds) if (currentJourney(registry).explored.count(kind.level)) plans.found.insert(kind.id);
+                    registry.emplace<Plans>(state, std::move(plans));
                     for (int i = 1; i <= lairCount; ++i) {
                         const auto place = registry.create();
                         const std::string at = "lair-" + std::to_string(i);
@@ -172,6 +176,12 @@ inline fuhgame::project::NativeSystem lairSystem() {
                         pay("game.skillpoints", kind.points);
                     }
                 }
+                // Der Bauplan liegt beim stärksten Wächter; auch in alten Spielständen, in denen der Ort schon leer ist.
+                registry.each<Plans>([&](entity::Entity, Plans& plans) {
+                    if (!onTutorial(registry) && lairs.places.back().looted)
+                        for (const auto& kind : planKinds)
+                            if (currentLevel(registry).id == kind.level && plans.found.insert(kind.id).second) plans.message = "Bauplan gefunden: " + planName(kind.id);
+                });
                 registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
                     if (prop.at == "lair-rock") prop.frame = lairs.places.back().looted ? 1 : 0;
                     else if (prop.at.rfind("lair-", 0) == 0) prop.frame = lairs.places[std::size_t(prop.at.back() - '1')].looted ? 1 : 0;

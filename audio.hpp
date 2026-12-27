@@ -24,6 +24,7 @@ struct Heard {
     int arrived = 0, defeated = 0, kingPhase = 0, sieges = 0;
     bool king = false, map = false;
     std::size_t held = 0, lost = 0; ///< Orte
+    std::size_t plans = 0;
 };
 
 inline Heard listen(const fuhgame::entity::Registry& registry) {
@@ -41,6 +42,7 @@ inline Heard listen(const fuhgame::entity::Registry& registry) {
         now.kingPhase = waves.kingPhase;
         now.sieges = waves.sieges;
     });
+    registry.each<Plans>([&](Entity, const Plans& plans) { now.plans = plans.found.size(); });
     registry.each<Journey>([&](Entity, const Journey& journey) { now.map = journey.open; now.held = journey.held.size(); now.lost = journey.lost.size(); });
     return now;
 }
@@ -93,6 +95,7 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 if (grown.level() > before.growth.level()) play("hero.level");
                 else if (grown.message != before.growth.message && grown.message.rfind("Gefunden", 0) == 0) play("gear.found");
                 if (grown.learned != before.growth.learned) play("hero.learned");
+                if (now.plans > before.plans) play("gear.found"), play("hero.learned");
                 const auto worn = [](const Growth& growth) { std::string all; for (const auto& piece : growth.worn) all += piece.name() + std::to_string(piece.rarity) + ' '; return all; };
                 if (worn(grown) != worn(before.growth)) play("gear.worn");
 

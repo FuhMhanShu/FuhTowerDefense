@@ -4,6 +4,7 @@
 
 #include "daycycle.hpp"
 #include "journey.hpp"
+#include "plans.hpp"
 #include "slots.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
@@ -189,6 +190,8 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
         const bool open = now.canExplore(way);
         if (!done && !open) board.info->text += " Doch erst muss " + places.front().name + " sicher sein.";
         board.details = {done ? "Hier ist nichts mehr zu holen." : "Drei Kammern, ganz hinten: " + ways[std::size_t(way)].keeper, "Die Uhr steht, solange Wilma unten ist."};
+        for (const auto& kind : planKinds) // was sich dort lohnt
+            if (now.chosen == kind.level) board.details.push_back((currentPlans(registry).has(kind.id) ? "Bauplan gefunden: " : "Dort liegt ein Bauplan: ") + planName(kind.id));
         if (open && !now.forced && !now.leaving) {
             fuhgame::hud::HudButton go{"explore-" + now.chosen, "cave", "Hingehen und erkunden"};
             go.chosen = true;

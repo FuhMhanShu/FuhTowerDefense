@@ -3,9 +3,11 @@
 
 #include "rage.hpp"
 #include "daycycle.hpp"
+#include "plans.hpp"
 #include "skills.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
+#include "trapkinds.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/combat.hpp>
@@ -20,7 +22,7 @@
 
 namespace towerdefense {
 
-struct Tower { int type = 0, level = 0; float health = 0.f; float before = 0.f; /* siehe ManaUser */ };
+struct Tower { int type = 0, level = 0; float health = 0.f; float before = 0.f; /* siehe ManaUser */ int path = -1; /* Richtung ab Stufe 4 */ };
 
 struct BuildSelection {
     std::string slot;                   // leer: nichts gewählt
@@ -46,14 +48,26 @@ inline std::string towerOffer(const BuildSelection& selection, const std::string
     }
     const auto& type = towerTypes[std::size_t(found->second.type)];
     const int level = found->second.level;
-    if (level + 1 >= towerLevels) return std::string(type.name) + " fertig ausgebaut";
-    return std::string(type.name) + levelText(level) + ", nochmal klicken: Stufe " + std::to_string(level + 2) + price(type.levels[std::size_t(level + 1)].cost);
+    if (level + 1 >= topLevel(found->second.type)) return std::string(type.name) + " fertig ausgebaut";
+    if (level + 1 == towerLevels) return std::string(type.name) + levelText(level) + ", wähle eine Richtung";
+    return std::string(type.name) + levelText(level) + ", nochmal klicken: Stufe " + std::to_string(level + 2) + price(levelOf(found->second.type, level + 1, found->second.path).cost);
+}
+
+/// Wo die Schützen auf der Plattform stehen.
+inline std::vector<fuhgl::math::Vec3> crewPlaces(int crew) {
+    std::vector<fuhgl::math::Vec3> places;
+    const float r = crew == 2 ? .75f : crew == 3 ? .9f : 1.1f;
+    for (int i = 0; crew > 1 && i < crew; ++i) {
+        const float a = 6.2831853f * float(i) / float(crew) + .4f;
+        places.push_back({r * std::cos(a), 0.f, r * std::sin(a)});
+    }
+    return places;
 }
 
 /// Werte des Turms für die Engine; beim Ausbau bleibt die Wartezeit bis zum nächsten Schuss.
 inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Tower& tower, float cooldown, const Skills& skills) {
     const auto& type = towerTypes[std::size_t(tower.type)];
-    const auto level = withSkills(tower.type, type.levels[std::size_t(tower.level)], skills);
+    const auto level = withSkills(tower.type, levelOf(tower.type, tower.level, tower.path), skills);
     fuhgame::runtime::Attacker attacker;
     attacker.at = slot;
     attacker.range = level.range;
@@ -74,6 +88,16 @@ inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Towe
     attacker.strongest = tower.type == magicTower;
     attacker.projectile = std::string(type.id) + "-shot";
     attacker.impact = std::string(type.id) + "-hit";
+    attacker.crew = crewPlaces(level.crew);
+    attacker.pierce = level.pierce;
+    if (level.pierce > 0) attacker.turret = "sniper", attacker.projectile = "sniper-shot", attacker.speed = 1.5f * type.speed, attacker.pierceReach = 9.f;
+    if (level.pieces > 0) attacker.pieces = level.pieces, attacker.pieceReach = .9f * level.splash, attacker.pieceSplash = 1.6f, attacker.pieceShare = .5f, attacker.piece = "hail-piece", attacker.pieceImpact = "stone-hit";
+    if (level.fireSeconds > 0.f) {
+        attacker.turret = "catapult-fire", attacker.projectile = "fire-shot", attacker.impact = "fire-hit";
+        attacker.flames = {burnSeconds, burnDamage, burnSpread, burnChain, "flames"};
+        attacker.fireSeconds = level.fireSeconds;
+        attacker.fireModel = "oil-fire";
+    }
     return attacker;
 }
 
@@ -86,6 +110,7 @@ inline Json writeKept(const BuildSelection& selection) {
         Json one = jsonObject();
         one.obj["type"] = json(tower.type);
         one.obj["level"] = json(tower.level);
+        if (tower.path >= 0) one.obj["path"] = json(tower.path);
         built.obj[slot] = std::move(one);
     }
     out.obj["built"] = std::move(built);
@@ -101,7 +126,9 @@ inline void readKept(const Json& from, BuildSelection& selection) {
         readNumber(json, "type", tower.type);
         readNumber(json, "level", tower.level);
         tower.type = std::clamp(tower.type, 0, int(towerTypes.size()) - 1);
-        tower.level = std::clamp(tower.level, 0, towerLevels - 1);
+        readNumber(json, "path", tower.path);
+        tower.path = std::clamp(tower.path, -1, 1);
+        tower.level = std::clamp(tower.level, 0, tower.path < 0 ? towerLevels - 1 : topLevel(tower.type) - 1);
         tower.health = towerHealth[std::size_t(tower.level)]; // am Tag sind alle heil
         selection.built[slot] = tower;
     }
@@ -184,7 +211,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 registry.each<runtime::Attacker>([&](entity::Entity, runtime::Attacker& attacker) {
                     const auto built = selection.built.find(attacker.at);
                     if (built == selection.built.end() || built->second.type != magicTower) return;
-                    const auto& level = towerTypes[magicTower].levels[std::size_t(built->second.level)];
+                    const auto& level = levelOf(magicTower, built->second.level, built->second.path);
                     users.push_back({attacker.cooldown, built->second.before, withSkills(magicTower, level, selection.skills).mana});
                     mages.emplace_back(&attacker, &built->second);
                 });
@@ -202,9 +229,14 @@ inline fuhgame::project::NativeSystem slotSystem() {
 
                 // Bonus „Doppelter Schaden“ (powers.hpp)
                 const float boost = currentRage(registry).boost();
+                float rain = 0.f;
+                registry.each<runtime::Daylight>([&](entity::Entity, runtime::Daylight& sky) { rain = sky.rain; });
                 registry.each<runtime::Attacker>([&](entity::Entity, runtime::Attacker& attacker) {
-                    if (const auto built = selection.built.find(attacker.at); built != selection.built.end())
-                        attacker.damage = withSkills(built->second.type, towerTypes[std::size_t(built->second.type)].levels[std::size_t(built->second.level)], selection.skills).damage * boost;
+                    const auto built = selection.built.find(attacker.at);
+                    if (built == selection.built.end()) return;
+                    const auto level = levelOf(built->second.type, built->second.level, built->second.path);
+                    attacker.damage = withSkills(built->second.type, level, selection.skills).damage * boost;
+                    attacker.fireSeconds = level.fireSeconds * (1.f - (1.f - fireInRain) * std::min(1.f, 1.4f * rain)); // wie Ölgräben
                 });
 
                 for (const auto& slot : paid) {
@@ -224,7 +256,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 }
                 if (!refused.empty()) {
                     selection.pending.clear();
-                    selection.message = "Zu wenig Gold";
+                    selection.message = "Zu wenig Gold"; // oder Eisen, die Karte zeigt es rot
                 }
                 // B: nächste Turmart, solange der gewählte Platz leer ist.
                 const int orders = currentClock(registry).towerOrders;
@@ -243,6 +275,15 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     else if (!selection.built.count(selection.slot)) clicks.push_back(selection.slot);
                 }
                 if (clock.pushed("upgrade") && selection.built.count(selection.slot)) clicks.push_back(selection.slot);
+                // Stufe 4: eine von zwei Richtungen, wenn der Bauplan da ist.
+                int path = -1;
+                for (int i = 0; i < 2; ++i)
+                    if (const auto tower = selection.built.find(selection.slot); clock.pushed("upgrade-" + std::to_string(i)) && tower != selection.built.end() &&
+                        towerTypes[std::size_t(tower->second.type)].splits() && tower->second.level == towerLevels - 1) {
+                        const auto& way = towerTypes[std::size_t(tower->second.type)].paths[std::size_t(i)];
+                        if (currentPlans(registry).has(way.id)) path = i, clicks.push_back(selection.slot);
+                        else selection.message = std::string("Bauplan fehlt: ") + planPlace(way.id);
+                    }
                 // Erster Klick wählt, zweiter Klick auf denselben Platz baut oder baut aus.
                 for (const auto& slot : clicks) {
                     const bool again = !slot.empty() && slot == selection.slot;
@@ -250,15 +291,19 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     if (!again) selection.message = slot.empty() ? "" : towerOffer(selection, slot);
                     else if (selection.pending.empty()) {
                         const auto found = selection.built.find(slot);
-                        const Tower next = found == selection.built.end() ? Tower{selection.type, 0} : Tower{found->second.type, found->second.level + 1};
-                        if (next.level >= towerLevels) continue;
+                        Tower next;
+                        next.type = selection.type;
+                        if (found != selection.built.end()) next.type = found->second.type, next.level = found->second.level + 1, next.path = path >= 0 ? path : found->second.path;
+                        if (next.level >= topLevel(next.type) || (next.level >= towerLevels && next.path < 0)) continue;
                         const int standing = int(selection.built.size());
                         if (found == selection.built.end() && standing >= mostTowers()) { selection.message = "Mehr Türme gehen hier nicht"; continue; }
                         selection.pending = slot;
                         selection.ordered = next;
                         const auto request = registry.create();
-                        registry.emplace<runtime::SpendRequest>(request, runtime::SpendRequest{slot, "game.gold",
-                            double(next.level == 0 ? towerPrice(next.type, standing) : towerTypes[std::size_t(next.type)].levels[std::size_t(next.level)].cost)});
+                        const auto& level = levelOf(next.type, next.level, next.path);
+                        runtime::SpendRequest payment{slot, "game.gold", double(next.level == 0 ? towerPrice(next.type, standing) : level.cost), {}};
+                        if (level.iron > 0) payment.more.push_back({"game.iron", double(level.iron)});
+                        registry.emplace<runtime::SpendRequest>(request, std::move(payment));
                     }
                 }
                 *registry.get<BuildSelection>(state) = std::move(selection);

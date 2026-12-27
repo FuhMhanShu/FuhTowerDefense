@@ -26,7 +26,8 @@ const Vec3 stone{.86f, .83f, .78f}, dark{.30f, .29f, .30f}, wood{.30f, .18f, .09
     cloth{.55f, .10f, .08f}, black{.05f, .04f, .04f}, brass{.80f, .60f, .18f};
 
 // Die Mauerfugen macht die Engine mit einer Relieftextur, siehe splitMasonry().
-// Stufe 1 ist der schlichte Turm, Stufe 2 bekommt Eisenbänder und Banner, Stufe 3 Strebepfeiler und Gold.
+// Stufe 1 ist der schlichte Turm, Stufe 2 bekommt Eisenbänder und Banner, Stufe 3 Strebepfeiler und Gold,
+// Stufe 4 Eckstangen mit Wimpeln, Stufe 5 dazu einen goldenen Zinnenkranz und blaue Prunkbanner.
 inline Masonry mesh(int level = 0) {
     fuhglgraphics::procedural::MeshBuilder wall, rest; // Maße in Metern
     constexpr float top = platform;
@@ -72,6 +73,26 @@ inline Masonry mesh(int level = 0) {
             knob.add(kit::ball({2.f * x, top + .84f, 2.f * z}, .17f), brass);
             rest.append(knob.build().mesh);
         }
+    if (level > 2) {
+        for (int i = 0; i < 4; ++i) { // Fahnenstangen außen am Rand, damit die Schützen Platz haben
+            const float a = i * 1.5707963f, x = std::cos(a), z = std::sin(a);
+            const Vec3 foot{2.05f * x, top - .1f, 2.05f * z}, tip = foot + Vec3{0, 2.9f, 0};
+            rest.cylinder(foot, tip, .055f, .04f, 6, level > 3 ? brass : wood);
+            const Vec3 flag = level > 3 ? Vec3{.12f, .24f, .62f} : cloth, out{-z * 1.1f, -.32f, x * 1.1f}, low{0, -.62f, 0};
+            rest.quad(tip, tip + out, tip + out * .98f, tip + low, flag);
+            rest.quad(tip + low, tip + out * .98f, tip + out, tip, flag);
+        }
+        for (const float s : {-1.f, 1.f}) rest.box({0, 3.6f, s * 1.62f}, {.42f, .55f, .05f}, level > 3 ? Vec3{.12f, .24f, .62f} : cloth); // Schild über Tür und Rückseite
+        for (const float s : {-1.f, 1.f}) rest.box({0, 3.65f, s * 1.68f}, {.2f, .26f, .03f}, brass);
+    }
+    if (level > 3) {
+        rest.cylinder({0, top - .28f, 0}, {0, top - .08f, 0}, 2.2f, 2.2f, 24, brass, false);
+        for (int i = 0; i < 8; ++i) { // goldene Hauben auf den Zinnen
+            const float a = .7853982f * (float(i) + .5f);
+            const Vec3 c{1.93f * std::cos(a), top + .72f, 1.93f * std::sin(a)};
+            rest.cylinder(c, c + Vec3{0, .42f, 0}, .30f, 0.f, 6, brass);
+        }
+    }
     return {std::move(rest.data), std::move(wall.data)};
 }
 
@@ -143,9 +164,25 @@ inline std::vector<sc::JointPose> shoot(float ph) {
     return p;
 }
 
-inline std::vector<fuhgl::render::MeshData> shootFrames(int count, float voxel = .016f) {
+/// `sniper`: dunkelblau gekleidet, mit einer schweren Armbrust.
+inline std::vector<fuhgl::render::MeshData> shootFrames(int count, float voxel = .016f, bool sniper = false) {
     auto model = lighten(archer().build(voxel));
-    const auto weapon = lighten(crossbow().build(voxel * .75f));
+    auto weapon = lighten(crossbow().build(voxel * .75f));
+    if (sniper) {
+        const auto paint = [&](fuhgl::render::MeshData& mesh, Vec3 from, Vec3 to) {
+            for (std::size_t v = 0; v < mesh.vertexCount(); ++v) {
+                float* f = &mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex];
+                if (std::fabs(f[6] - from.x) + std::fabs(f[7] - from.y) + std::fabs(f[8] - from.z) < .06f) f[6] = to.x, f[7] = to.y, f[8] = to.z;
+            }
+        };
+        paint(model.mesh, cloth, {.10f, .16f, .34f});
+        paint(model.mesh, green, {.14f, .20f, .32f});
+        paint(weapon.mesh, iron, brass);
+        for (std::size_t v = 0; v < weapon.mesh.vertexCount(); ++v) { // um die Hand herum vergrößert
+            float* f = &weapon.mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex];
+            f[0] = -.345f + 1.5f * (f[0] + .345f), f[1] = .81f + 1.5f * (f[1] - .81f), f[2] = .07f + 1.4f * (f[2] - .07f);
+        }
+    }
     for (std::size_t v = 0; v < weapon.mesh.vertexCount(); ++v) {
         model.joints.insert(model.joints.end(), {std::uint8_t(ForeR), 0, 0, 0});
         model.weights.insert(model.weights.end(), {1.f, 0.f, 0.f, 0.f});

@@ -8,7 +8,7 @@ Ein neuer Build ist nicht nötig.
 | Abschnitt | Inhalt |
 | --- | --- |
 | `time` | Länge von Tag und Dämmerung, Abstand zwischen zwei Gegnern im selben Pulk (Sekunden) |
-| `towers` | je Turm und Stufe Kosten, Schaden, Abstand der Schüsse, Reichweite, Umkreis, Bremse; `push`: so weit fliegen Getroffene (Meter); `health`: Leben je Stufe; `manaMax`, `manaPerSecond` und `mana` für die Magie |
+| `towers` | je Turm und Stufe Kosten, Schaden, Abstand der Schüsse, Reichweite, Umkreis, Bremse; `push`: so weit fliegen Getroffene (Meter); `health`: Leben je Stufe; `crew`: Schützen; `volley`, `sniper`, `firebomb`, `hail`: Stufe 4 und 5 je Richtung, dazu `iron` und `pierce`, `fireSeconds` oder `pieces`; `manaMax`, `manaPerSecond` und `mana` für die Magie |
 | `skills` | Preis je Stufe, Punkte je Nacht, Bonus je Zweig (0.2 = 20 %) |
 | `enemies` | Leben, verlorene Leben beim Durchbruch, Gold, Skillpunkte, Stärke gegen Mauern; Extras für Werfer, Zombie-Katapult, Seuchenträger und König |
 | `tutorialNight` | dasselbe für die eine Nacht im [Tutorial](milmesgrund.md) |

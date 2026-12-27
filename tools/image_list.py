@@ -137,6 +137,11 @@ def pictures():
     oil = ",".join(twice(f"ditch-{i}", times=3) for i in (1, 2, 4, 5)) + "," + ",".join(twice(f"wall-{i}") for i in range(1, 6)) + ",wall-3"
     add("feuer", scene("adorf", oil, "key:n", "wait:3300", "ditch-2,ditch-4", "wait:75", "key:h", "look:-32/4:60", "view:30/262/15", full=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:26", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
+    look = ("key:n,wait:3140,key:h", "look:-67/3:27", "view:36/20/52")
+    for name, kind, path in (("salve", 0, 0), ("scharfschuetze", 0, 1), ("feuerkugeln", 1, 0), ("hagelschlag", 1, 1)):
+        steps = [look[0].replace("3140", str({"salve": 2420, "scharfschuetze": 2420, "feuerkugeln": 2420, "hagelschlag": 2420}[name])), *look[1:]]
+        add(f"turm-{name}", scene("adorf", *steps, everyone=True, towers={"tower-slot-1": (kind, 4, path)}, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
+    add("bauplan", scene("adorf", "lair-3,until:Baupläne_1/4:6000,key:b", "tower-slot-3,tower-slot-3,tower-slot-3,tower-slot-3", "wait:5", hud=True, full=True, extra=("--size", "1280x720")), size=(1280, 720))
     tower = "tower-slot-2,hud:tower-0,key:n,until:Wut_1/1:5000"
     for name, kind, wait, look, view in (("pfeilhagel", "arrows", 70, "look:-61/-4:20", "view:26/40/60"), ("feuerwalze", "roller", 215, "look:-60/-6:18", "view:30/60/52"),
                                          ("walkuerensturm", "valkyries", 129, "look:-65/-4:16", "view:30/60/50")):

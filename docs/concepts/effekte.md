@@ -17,6 +17,7 @@ Kugel aus Rauschen durchleuchtet, glüht zuerst und kühlt zu Rauch ab.
 | `riss`, `riss-wirbel`, `riss-wirbel-violett` | Riss am [Milmesgrund](milmesgrund.md), solange er offen ist | Nebel am Boden, Giftschein, Funken, zwei kreisende Spuren |
 | `riss-auf` | der Riss bricht auf | Wolke, Blitze, Licht |
 | `plopp`, `sternchen`, `erdpuff` | [Abgang](gegner.md#abgang) der Besiegten | Wölkchen und Konfetti, Stern, Staub |
+| `fire-hit` | [Feuerkugeln](../handbuch/tuerme.md#stufe-4-und-5) | Feuerstoß, Glut, Licht |
 | `hail-hit`, `roller-hit`, `roller-fire`, `valkyrie-hit`, `bonus-glanz` | [Superkräfte und Boni](horden.md#wut-superkräfte-boni) | Funken, Feuerstoß, Flammenspur, Licht und Federn, Glanz |
 | `hero-bolt`, `hero-wind`, `hero-gold` | Fähigkeiten von [Wilma](held.md) | Funken, Luft, Glanz, zusätzlich zum Modell |
 

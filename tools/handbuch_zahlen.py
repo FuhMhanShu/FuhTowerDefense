@@ -77,7 +77,7 @@ def tabellen():
     for i, n in TUERME.items():
         stufen, zeilen = b["towers"][i]["levels"], []
         for k, s in enumerate(stufen):
-            zeile = [str(k + 1), f"{s['cost']} Gold", zahl(s["damage"]), f"{zahl(s['interval'])} s", f"{zahl(s['range'])} m"]
+            zeile = [str(k + 1), f"{s['cost']} Gold", *([str(s["crew"])] if "crew" in s else []), zahl(s["damage"]), f"{zahl(s['interval'])} s", f"{zahl(s['range'])} m"]
             if s["splash"]:
                 zeile.append(f"{zahl(s['splash'])} m")
             if s["slow"]:
@@ -85,9 +85,14 @@ def tabellen():
             if s.get("mana"):
                 zeile.append(str(s["mana"]))
             zeilen.append([*zeile, zahl(b["towers"]["health"][k])])
-        kopf = ["Stufe", "Kosten", "Schaden", "Schuss alle", "Reichweite"]
+        kopf = ["Stufe", "Kosten", *(["Schützen"] if "crew" in stufen[0] else []), "Schaden je Schuss", "Schuss alle", "Reichweite"]
         kopf += ["Umkreis"] * bool(stufen[0]["splash"]) + ["Bremst"] * bool(stufen[0]["slow"]) + ["Mana je Schuss"] * bool(stufen[0].get("mana"))
         out["turm-" + i] = tabelle([*kopf, "Hält aus"], zeilen)
+    extra = {"crew": lambda n: f"{n} Schützen", "pierce": lambda n: f"durchschlägt {n} weitere", "fireSeconds": lambda n: f"Boden brennt {zahl(n)} s", "pieces": lambda n: f"{n} Brocken mit halbem Schaden"}
+    for i, wege in (("archer", {"volley": "Salve", "sniper": "Scharfschütze"}), ("catapult", {"firebomb": "Feuerkugeln", "hail": "Hagelschlag"})):
+        out[f"wege-{i}"] = tabelle(["Richtung", "Stufe", "Kosten", "Schaden je Schuss", "Schuss alle", "Reichweite", "Besonders", "Hält aus"], [
+            [name, str(k + 4), f"{s['cost']} Gold, {s['iron']} Eisen", zahl(s["damage"]), f"{zahl(s['interval'])} s", f"{zahl(s['range'])} m",
+             next(wort(s[w]) for w, wort in extra.items() if w in s), zahl(b["towers"]["health"][k + 3])] for weg, name in wege.items() for k, s in enumerate(b["towers"][i][weg])])
     s = b["skills"]
     prozent = lambda key, plus="+": plus + " / ".join(zahl(round(100 * x, 1)) for x in s[key]) + " %"
     out["skills"] = tabelle(["Zweig", "Wirkung Stufe 1 / 2 / 3"], [
