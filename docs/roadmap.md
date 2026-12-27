@@ -115,6 +115,10 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4h ✅ | [Öl und Feuer](handbuch/fallen.md#öl-und-feuer): Ölgräben, brennende Pfützen, Feuer springt im Pulk über (26.12.2026) | TD-08 | Ein Ölgraben im dichten Pulk ersetzt einen ausgebauten Turm |
 | 5.9a ✅ | [Freies Bauen](concepts/freies-bauen.md), Teil 1: Türme und Fallen beliebig setzen | GE-06 | Türme und Fallen stehen, wo der Spieler will |
 | 5.9b ✅ | [Freies Bauen](concepts/freies-bauen.md#mauern-ziehen), Teil 2: Mauern, Tore und Gräben ziehen | GE-06 | Jede Karte ist ohne feste Bauplätze zu halten |
+| 5.10 | [Türme](concepts/beute-ausbau.md#türme-fünf-stufen) in fünf Stufen mit zwei Richtungen: mehrere Schützen, Feuerkugeln; Baupläne als Beute | TD-08 | Ein Bauplan verändert messbar, wie ein Ort zu halten ist |
+| 5.11 | [Fallen](concepts/beute-ausbau.md#fallen-drei-stufen) in drei Stufen | TD-08 | Jede Stufe räumt mehr ab |
+| 5.12 | [Ausrüstung](concepts/beute-ausbau.md#wilmas-ausrüstung) mit acht Plätzen, Sets, sichtbar an Wilma | GE-07 | Beute aus jeder Gegend lohnt sich |
+| 5.13 | [Orte halten](concepts/orte-halten.md): ferne Orte verteidigen sich selbst, Rückkehr und Ausbau jederzeit | GE-01 | Ein gut gebauter Ort hält zehn Nächte ohne Wilma, ein schwacher warnt zwei Nächte vorher |
 | 5.8 | Umland von Adorf zum Erkunden (Offenes Vogtland, Stufe 2) | AI-3 | Wilma läuft über die Ortsgrenze hinaus und zurück |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 
@@ -139,17 +143,19 @@ Laser, Drohnen, Riss-Kollapsor. Die Epoche `future` gibt es noch nicht (GL-06).
 
 ## M9 · Finale in der Jetztzeit
 
-Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, erste Dämonen (eigene Modelle), Aru als Boss mit Phasen (GL-07), zwei Enden und Ausblick auf Teil 2.
+Der Riss öffnet sich erneut: Riss-Siegel aus den drei Relikten, erste Dämonen (eigene Modelle), der Vogt als Boss mit Phasen (GL-07), zwei Enden und Ausblick auf [spätere Kampagnen](concepts/story.md#ausblick-spätere-kampagnen).
 
 ## M10 · Release 1.0
 
 Balancing, Barrierearmut (Schriftgröße, Flackern aus), Deutsch und Englisch
 (GE-10), [Lizenz-Checkliste](../CREDITS.md#vor-einer-veröffentlichung) abarbeiten, Leistung auf Pi 5 und Desktop messen, reproduzierbarer Release-Build.
 
-## Offenes Vogtland (langfristig)
+## Offene Welt
 
 Das ganze Vogtland als Sandkasten, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reise gibt es seit M5,
 das Umland beginnt mit Adorf (5.8), die zusammenhängende Welt folgt nach der Demo (M6). **Abnahme je Stufe:** für sich spielbar.
+
+**Reihenfolge ab 27.12.2026:** 5.10 Türme, 5.11 Fallen, 5.12 Ausrüstung, 5.13 Orte halten, 5.8 Umland, dazwischen die Kapitel der Story. Erst wenn Beute sich lohnt, lohnt sich mehr Land.
 
 ## Optional
 
