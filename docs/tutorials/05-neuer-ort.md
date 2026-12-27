@@ -3,8 +3,8 @@
 Ein neuer Ort braucht einen Befehl und kein C++. Nötig sind Python mit numpy und Pillow.
 
 ```sh
-python3 tools/new_place.py greiz Greiz 12.20 50.655 --about Residenz --road elsterberg
-build/fuh_tower_defense . --level greiz
+python3 tools/new_place.py netzschkau Netzschkau 12.40 50.70 --about Marktflecken --road elsterberg
+build/fuh_tower_defense . --level netzschkau
 ```
 
 Kennung, Name, Länge und Breite in Grad, zweite Zeile auf der Karte und der Nachbarort, zu dem die Straße führt. Der Ort ist sofort spielbar:

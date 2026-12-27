@@ -9,6 +9,12 @@
 | **Osterburg (Weida)** | `--level osterburg` | Bergsporn mit Ringmauer. Die Horde kommt die Auffahrt herauf |
 | **Burgruine Elsterberg** | `--level elsterberg` | Der Weg knickt im Hof ab, Türme an der Ecke erreichen beide Höfe |
 | **Markneukirchen** | `--level markneukirchen` | Echter Marktplatz mit Riesengeige und Pavillon. Hier spielt die [Totenkapelle](gegner.md#die-totenkapelle) |
+| **Syrau** | `--level syrau` | Hohlweg zwischen Kalkrippen, darunter die [Drachenhöhle](#drachenhöhle-unter-syrau) |
+| **Greiz** | `--level greiz` | Die Horde kommt aus dem Westen, freie Wiesen, die Burg im Rücken |
+| **Voigtsberg (Oelsnitz)** | `--level voigtsberg` | Burgweg zwischen Fachwerkhäusern |
+| **Mylau** | `--level mylau` | Straße zur Reichsburg, viel Wald |
+| **Pöhl** | `--level poehl` | Dorf im Tal, das heute unter der Talsperre liegt |
+| **Plauen 1354** | `--level plauen` | Ziel der Reise: Vorstadt vor Mauer, Tor und Schloss |
 
 Regeln und Preise sind überall gleich. Eigene Nächte haben das Tutorial und Markneukirchen.
 
@@ -59,6 +65,8 @@ desto besser die Beute:
 | Elsterberg | südöstlich unter der Burg | südwestlich im Tal | im Osten |
 | Syrau | nördlich der Burg | südlich hinter der Kalkrippe | im Norden hinter der Rippe |
 | Markneukirchen | nördlich in der Seitenstraße | südlich in der Hohen Gasse | südwestlich hinter der Breiten Straße |
+| Greiz | gleich nördlich der Basis | im Westen | weit im Westen |
+| Plauen, Voigtsberg, Mylau, Pöhl | gleich südlich der Basis | im Osten | weit im Osten |
 
 - **Wecken:** Kommt [Wilma](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihr nach und sie entkommt, kehren sie um.
 - **Beute:** Sie gehört Wilma, sobald alle Wächter liegen und sie in der Nähe steht. Der goldene Schatz verschwindet dann.

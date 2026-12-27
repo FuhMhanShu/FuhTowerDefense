@@ -109,6 +109,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4f ✅ | [Horden](concepts/horden.md) (vorgezogen): Schwärme, große Nächte in Pulks und Druckwellen fertig (25.12.2026), Zombie-Katapult (26.12.2026), [Wutleiste, drei Superkräfte und Boni](handbuch/wut.md) (27.12.2026) | TD-08 | Eine Nacht mit 200 Gegnern ist gewinnbar und läuft flüssig |
 | 5.4e | Prolog und Adorf erzählen: Sprechblasen, eine Bildtafel, überspringbar | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
 | 5.5 ✅ | [Syrau](concepts/syrau.md) mit Drachenhöhle und Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
+| 5.7 ✅ | [Plauen 1354, Greiz, Voigtsberg, Mylau und Pöhl](concepts/weitere-orte.md) auf der Reise (27.12.2026) | – | Alle Orte der Geschichte sind spielbar, Plauen ist das Ziel |
 | 5.4g ✅ | Wilma: vier [Aspekte](concepts/held.md) mit acht Fähigkeiten, Schwierigkeit wächst mit (26.12.2026) | GE-07 | Jeder Aspekt bringt sie messbar weiter |
 | 5.6 ✅ | [Reise](handbuch/reise.md) (vorgezogen, 26.12.2026): Karte, Hilferufe, eigener Zustand je Ort, Nachschub, Zurückerobern, drei Dungeons am Weg ([Offenes Vogtland](concepts/offene-welt.md), Stufe 1) | GE-01 | Drei Orte lassen sich nacheinander halten; Wilma, Vorräte und Skills reisen mit |
 | 5.6a ✅ | [Markneukirchen](concepts/markneukirchen.md) mit der Totenkapelle, vierter Ort der Reise und Kapitel 2d; neue Orte per Befehl ([Tutorial 5](tutorials/05-neuer-ort.md)) (26.12.2026) | – | Musikanten machen die Horde messbar gefährlicher |

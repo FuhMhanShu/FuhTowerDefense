@@ -122,9 +122,9 @@ jobs:
           grep -q "Native HUD: Karte: Elsterberg, gehalten: 1" journey.log
           # Ein neuer Ort: ein Befehl, danach steht er auf der Karte, Wilma findet Kisten und Höhle, und die Horde kommt an.
           mkdir neu && cp -r assets levels prefabs effects tools tests docs licenses ./*.json ./*.md items.hpp LICENSE neu/
-          (cd neu && python3 tools/new_place.py greiz Greiz 12.20 50.655 --about Residenz --road elsterberg && python3 tests/check_project.py && python3 tests/check_docs.py && ../build/journey_test)
+          (cd neu && python3 tools/new_place.py netzschkau Netzschkau 12.40 50.70 --about Marktflecken --road elsterberg && python3 tests/check_project.py && python3 tests/check_docs.py && ../build/journey_test)
           cp klein/balance.json neu/
-          timeout 400 build/fuh_tower_defense neu --quality standard --level greiz --pick key:m,hud:place-greiz,until:Karte:_Greiz:60,key:m,chest-1,chest-2,chest-3,until:Kisten_voll:_0:4000,lair-3,until:Höhle:_+:5400,tower-slot-1,tower-slot-1,key:n,until:Tag_2:9000 2>&1 | tee neu.log
+          timeout 400 build/fuh_tower_defense neu --quality standard --level netzschkau --pick key:m,hud:place-netzschkau,until:Karte:_Netzschkau:60,key:m,chest-1,chest-2,chest-3,until:Kisten_voll:_0:4000,lair-3,until:Höhle:_+:5400,tower-slot-1,tower-slot-1,key:n,until:Tag_2:9000 2>&1 | tee neu.log
           if grep -Eq "Never shown|not there|found no way|Unknown model" neu.log; then exit 1; fi
           grep -Eq "Native HUD: Besiegt: [1-9]" neu.log
           # Ein Ort fällt: Die Karte öffnet sich von selbst, zurückerobern beginnt mit leeren Bauplätzen.
@@ -203,6 +203,13 @@ jobs:
           run --level syrau --pick key:n,wait:5500 | tee syrau.log
           grep -Eq "Besiegt: [1-9]" syrau.log
           if grep -q "found no way" syrau.log; then exit 1; fi
+          # Die übrigen Orte der Geschichte: Wilma holt alle Kisten und die Höhle, eine Horde ohne Gegenwehr kommt an, keiner geht durch Burgmauern.
+          for place in plauen greiz voigtsberg mylau poehl; do
+            run --level $place --pick chest-1,chest-2,chest-3,until:Kisten_voll:_0:5000,lair-3,until:Höhle:_+:6000,key:n --ticks 8000 | tee $place.log
+            if grep -Eq "Never shown|not there|found no way|Unknown model" $place.log; then exit 1; fi
+            grep -q "Spawned 8, removed 8" $place.log
+            grep -q "NPC steps into water or walls: 0" $place.log
+          done
           # Ein geladener Spielstand führt zur selben Nacht.
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night1.json
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save && run --pick load,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night2.json

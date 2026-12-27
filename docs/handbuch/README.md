@@ -15,7 +15,7 @@ Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den v
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Ölfass, Balkenfalle |
 | [Wut, Superkräfte und Boni](wut.md) | Pfeilhagel, Feuerwalze, Walkürensturm und was Besiegte fallen lassen |
-| [Orte und Gebäude](orte.md) | die vier Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
+| [Orte und Gebäude](orte.md) | alle Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
 | [Taktik](taktik.md) | erste Nacht, vier Wege zum Sieg |
 
 ## Einstieg

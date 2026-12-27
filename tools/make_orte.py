@@ -271,8 +271,11 @@ def build(ident, spec):
         for q in (-5.5, 5.5):
             x, z = field.at(-86, q)
             scenery.append(("castle-tower", x, z, 0.0))
+    # Höfe, Weiden und die Mühle halten Abstand von Burg und Stadtmauer
+    keep = [(spec["burg"][0], spec["burg"][1], 45)] if "burg" in spec else []
+    keep += [(x, z, 14) for model, x, z, _ in scenery if model.startswith("castle-") and spec.get("mauer")]
     write_level(ident, objects, spec["saat"], {"clearRadius": 10, "wind": 6, "windDirection": 100, **spec["wald"]}, [spec["gruss"]], spec["himmel"],
-                look=field.at(-60, 0), size=SIZE, scenery=scenery, spread=1.1, **spec["kulisse"])
+                look=field.at(-60, 0), size=SIZE, scenery=scenery, spread=1.1, keep=keep, **spec["kulisse"])
 
 
 def main():

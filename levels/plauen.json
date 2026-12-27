@@ -1388,7 +1388,11 @@
           "width": 2.2,
           "points": [
             [
-              -168.0,
+              -172.0,
+              -20.0
+            ],
+            [
+              -160.0,
               -20.0
             ],
             [
@@ -1903,9 +1907,9 @@
         },
         {
           "model": "windmill",
-          "x": -166.4,
-          "z": -26.0,
-          "turn": 91.6
+          "x": -172.0,
+          "z": -25.2,
+          "turn": 94.7
         },
         {
           "model": "lantern",
@@ -2307,45 +2311,45 @@
         },
         {
           "model": "sheep-one",
-          "x": -169.2,
-          "z": -3.6,
-          "turn": 181.0,
+          "x": 2.0,
+          "z": -61.7,
+          "turn": 245.0,
           "roam": 6,
           "speed": 0.5,
           "walk": "sheep-one-walk"
         },
         {
           "model": "sheep-one",
-          "x": -170.7,
-          "z": -1.5,
-          "turn": 118.4,
+          "x": 0.5,
+          "z": -59.6,
+          "turn": 180.9,
           "roam": 6,
           "speed": 0.5,
           "walk": "sheep-one-walk"
         },
         {
           "model": "sheep-one",
-          "x": -173.2,
-          "z": -2.3,
-          "turn": 134.1,
+          "x": -2.0,
+          "z": -60.5,
+          "turn": 218.3,
           "roam": 6,
           "speed": 0.5,
           "walk": "sheep-one-walk"
         },
         {
           "model": "sheep-one",
-          "x": -173.2,
-          "z": -4.9,
-          "turn": 40.2,
+          "x": -1.9,
+          "z": -63.1,
+          "turn": 169.1,
           "roam": 6,
           "speed": 0.5,
           "walk": "sheep-one-walk"
         },
         {
           "model": "sheep-one",
-          "x": -170.7,
-          "z": -5.6,
-          "turn": 54.0,
+          "x": 0.5,
+          "z": -63.8,
+          "turn": 108.1,
           "roam": 6,
           "speed": 0.5,
           "walk": "sheep-one-walk"
@@ -2952,8 +2956,8 @@
           "radius": 2
         },
         {
-          "x": -166.4,
-          "z": -26.0,
+          "x": -172.0,
+          "z": -25.2,
           "radius": 3
         }
       ]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Legt einen neuen Ort der Reise an: Karte, Level und alle Einträge. Danach ist er sofort spielbar.
 
-    python3 tools/new_place.py greiz Greiz 12.20 50.655 --about "Residenz" --road elsterberg
+    python3 tools/new_place.py netzschkau Netzschkau 12.40 50.70 --about "Marktflecken" --road elsterberg
 
 Steht der Ort schon als Ankündigung in assets/reise.json (wie Plauen), reicht die Kennung: python3 tools/new_place.py plauen
 Länge und Breite in Grad. Anpassen: Texte und Nachschub in assets/reise.json, Gelände und Plätze in tools/make_<ort>.py.

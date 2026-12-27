@@ -18,6 +18,8 @@ Call of the Vogt nutzt das historische Vogtland über die heutigen sächsischen 
 | Schöneck, Alter Söll | Mittelalter bzw. spätere Epochen | Erweiterung: Höhenfestung, Schnee und Bergpässe | später |
 | Klingenthal, Berge und Vogtland Arena | 2026/2354 | Erweiterung: Bergpass, vertikaler Kampf an der Schanze | später |
 
+**Stand 27.12.2026:** Greiz, Voigtsberg, Mylau, Pöhl und Plauen sind [als Karten spielbar](weitere-orte.md); die Aufgaben und Belohnungen unten sind noch Plan.
+
 Greiz, Oelsnitz, das alte Pöhl und Mylau sind Kandidaten für das eigenständige Mittelalter-Vollspiel 1.0 (M6). Die Kernhandlung muss ohne optionale Schauplätze spielbar bleiben. Freiwillige Missionen können Belege und Nachschub liefern, jedoch keinen unverzichtbaren Teil der Glocke ersetzen. Göltzschtalbrücke, versunkenes Pöhl, Schneckenstein und Burgstein bleiben mögliche spätere Produktionen nach Verkaufserfolg. Siehe [Fortsetzungen](fortsetzungen.md).
 
 ## Greiz – Das Erbe der Vögte

@@ -29,16 +29,16 @@ am Ende der Reise steht **Plauen**.
 | Osterburg in Weida | Burg | spielbar |
 | Burgruine Elsterberg | Ruine | spielbar |
 | Markneukirchen | [Musikstadt](markneukirchen.md) | spielbar |
-| Syrau | Windmühle, Drachenhöhle als [Dungeon](dungeons.md#drachenhöhle-syrau) | Idee |
-| Greiz | Oberes Schloss, Elstertal, Flussübergang | Idee, optional |
-| Oelsnitz | Schloss Voigtsberg, Ahnen-Gruft | Idee, optional |
-| Pöhl | Mittelalterdorf; versunkenes Dorf und Talsperre erst später | Idee, optional im Grundspiel / Fortsetzung |
-| Mylau / Reichenbach | Burg Mylau, Gegenseite des Krieges | Idee, optional |
+| Syrau | Windmühle, Drachenhöhle als [Dungeon](dungeons.md#drachenhöhle-syrau) | [spielbar](syrau.md) |
+| Greiz | Oberes Schloss, Elstertal | [spielbar](weitere-orte.md) |
+| Oelsnitz | Schloss Voigtsberg; Ahnen-Gruft als Idee | [spielbar](weitere-orte.md) |
+| Pöhl | Mittelalterdorf; versunkenes Dorf und Talsperre später | [spielbar](weitere-orte.md) |
+| Mylau / Reichenbach | Burg Mylau, Gegenseite des Krieges | [spielbar](weitere-orte.md) |
 | Netzschkau / Mylau | Göltzschtalbrücke (2354) | mögliche Fortsetzung |
 | Schneckenstein / Grube Tannenberg | fiktiver alter Stollen, späterer Bergwerksdungeon | möglicher DLC/Fortsetzung |
 | Burgstein | Ruinen der Wallfahrtskirchen (2026), Ahnenrätsel | mögliche Fortsetzung |
 | Schöneck / Klingenthal | Höhenfestung, Bergpass, Arena in späterer Epoche | Idee, spätere Kampagnen |
-| Plauen | mittelalterliche Altstadt und Schlossberg, Finale des Grundspiels | geplant |
+| Plauen | mittelalterliche Altstadt und Schlossberg, Finale des Grundspiels | [spielbar](weitere-orte.md), Erzählung geplant |
 
 Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vorbereiten. [Schauplätze](schauplaetze.md) beschreibt Prioritäten, historische Quellen, Epochen und individuelle Mechaniken. Neue Orte sind zunächst optionale Angebote; die Hauptgeschichte bleibt unabhängig davon abschließbar.
 
