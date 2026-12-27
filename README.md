@@ -19,7 +19,7 @@ mit Türmen, Mauern und Fallen hältst du in der Kampagne fünf Nächte je Ort d
 
 **[Zum Spielhandbuch](docs/handbuch/README.md)**: Gegner, Waffen, Mauern, Fallen, Gebäude und Taktik mit Bildern und Werten.
 
-**[Spielintro – Trailer-Prototyp 01](docs/concepts/spielintro.md):** 90 Sekunden Konzeptfilm „Der Ruf der Ahnen“ mit deutscher Erzählerstimme, Musik und atmosphärischen Effekten. Noch kein eingebundenes Spielintro und kein finaler Werbetrailer.
+**[Spielintro – Trailer-Prototyp 01](docs/concepts/spielintro.md):** 90 Sekunden Konzeptfilm „Der Ruf der Ahnen“ mit deutscher Erzählerstimme, Musik und atmosphärischen Effekten. Als nativer dreistufiger Splash-Prototyp eingebunden; noch kein finaler Werbetrailer.
 
 ## Schnellstart
 
