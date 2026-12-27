@@ -1,5 +1,10 @@
 # Dokumentation
 
+**Call of the Vogt** ist der Spieltitel; das Repository heißt FuhTowerDefense. Die Dokumentation unterscheidet den aktuell spielbaren Entwicklungsstand von der geplanten kostenpflichtigen Vollversion.
+
+- [Release 1.0 – Stand und Abnahme](release-1.0.md)
+- [Roadmap](roadmap.md) für die einzelnen Entwicklungsschritte
+
 ## Spielen
 
 - **[Spielhandbuch](handbuch/README.md):** [Wilma](handbuch/held.md), [Gegner](handbuch/gegner.md), [Türme und Skills](handbuch/tuerme.md),
@@ -13,7 +18,9 @@
 4. [Vogtland-Ort importieren](tutorials/04-geo-import.md)
 5. [Neuen Ort auf die Reisekarte setzen](tutorials/05-neuer-ort.md)
 
-## Technik und Inhalte
+## Technik und Konzepte
+
+Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen. Das Spielhandbuch beschreibt den aktuellen Spielstand.
 
 | Thema | Seite |
 | --- | --- |
@@ -25,7 +32,7 @@
 | Klänge und Musik | [Klänge und Musik](concepts/audio.md) |
 | Heldin und Dungeons (M5) | [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Bauen | [Freies Bauen](concepts/freies-bauen.md) |
-| Endlosmodus | [Hordensturm – Überlebensmodus](concepts/endlosmodus.md) |
+| Endlosmodus (geplant für 1.0) | [Hordensturm – Überlebensmodus](concepts/endlosmodus.md) |
 | Reise und Sandbox | [Offenes Vogtland](concepts/offene-welt.md), [Schauplätze und regionale Levelideen](concepts/schauplaetze.md) |
 
 ## Projekt

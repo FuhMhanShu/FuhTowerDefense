@@ -4,6 +4,8 @@
 
 Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte fünf Nächte lang die Basis, dann ist der Ort gerettet und der nächste ruft um Hilfe.
 
+Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den vollständigen Umfang von Version 1.0. Der eigenständige [Endlosmodus Hordensturm](../concepts/endlosmodus.md) ist geplant, aber noch nicht auswählbar.
+
 | Kapitel | Inhalt |
 | --- | --- |
 | [Reise](reise.md) | Karte des Vogtlands, Hilferufe, Dungeons am Weg, gehaltene und gefallene Orte |
@@ -33,7 +35,7 @@ Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspr
 
 - **N** startet die Nacht sofort.
 - **Verloren** ist ein Ort, wenn alle 40 Leben weg sind. Jeder Gegner, der die Basis erreicht, kostet Leben. Du kannst ihn [zurückerobern](reise.md#ein-ort-fällt).
-- **Gehalten** ist er nach der fünften Nacht. Wer alle Orte hält, hat gewonnen.
+- **Gehalten** ist er nach der fünften Nacht. Wer alle vier derzeit spielbaren Verteidigungsorte hält, hat die aktuelle Reise gewonnen. Das geplante Kampagnenfinale folgt erst mit der weiteren Entwicklung.
 
 ![Morgen, Mittag, Nacht und Gewitter](../images/himmel-wetter.jpg)
 

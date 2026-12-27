@@ -19,14 +19,17 @@ Systemen, je Thema eine Datei:
 | Thema | Dateien |
 | --- | --- |
 | Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
-| Heldin | `held.hpp`, `wilma.hpp`, `heromodel.hpp`, `gear.hpp`, `growth.hpp` |
+| Heldin und Aspekte | `held.hpp`, `wilma.hpp`, `heromodel.hpp`, `aspects.hpp`, `gear.hpp`, `growth.hpp` |
 | Gräber und Höhlen | `lairs.hpp` |
+| Reise, Hilferufe und Reisekarte | `assets/reise.json`, `journey.hpp`, `journeymap.hpp` |
 | Gruft, Levelwechsel, Spielstand | `crypt.hpp`, `state.hpp`, `kept.hpp` |
 | Tag, Wetter, Wellen | `daycycle.hpp`, `sky.hpp`, `waves.hpp`, `enemies.hpp` |
-| Türme und Skills | `slots.hpp`, `towers.hpp`, `skills.hpp`, `skillkinds.hpp` |
+| Wut, Superkräfte und Boni | `rage.hpp`, `powers.hpp`, `powermodels.hpp` |
+| Türme, Baupläne und Skills | `slots.hpp`, `towers.hpp`, `plans.hpp`, `skills.hpp`, `skillkinds.hpp` |
+| Freies Platzieren und Feuer | `placing.hpp`, `fire.hpp` |
 | Mauern, Fallen, Kisten | `walls.hpp`, `sections.hpp`, `traps.hpp`, `trapkinds.hpp`, `loot.hpp` |
-| Figuren | `zombie.hpp`, `undead.hpp`, `horde.hpp`, `folk.hpp` |
-| Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp`, `siedlung.hpp`, `vorstadt.hpp` |
+| Figuren und Belagerung | `zombie.hpp`, `undead.hpp`, `horde.hpp`, `folk.hpp`, `siege.hpp`, `band.hpp` |
+| Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp`, `musikstadt.hpp`, `siedlung.hpp`, `vorstadt.hpp` |
 | Einstieg | `tutorial.hpp` |
 | Anzeige | `hud.hpp`, `hudart.hpp`, `comicfont.hpp` |
 | Klänge | `audio.json`, `audio.hpp` |
@@ -34,6 +37,10 @@ Systemen, je Thema eine Datei:
 
 **Wohin gehört Code?** Spielregeln, Level, Zahlen und Modelle ins Spiel, Wiederverwendbares in die
 [Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/entwickler.md). Der Export als fertiges Paket geht mit nativen Modulen noch nicht (GE-09).
+
+## Weitere Entwicklung
+
+Die Reise mit fünf Nächten je Ort ist vorhanden. Der [Endlosmodus](concepts/endlosmodus.md) ist noch nicht implementiert: Er soll die vorhandenen Kampfmechaniken wiederverwenden, Wellen über getrennte Anbieter nach dem Strategy-Muster auswählen und Spielstände samt Rekorden von der Kampagne trennen. Die Abnahmekriterien stehen in der [Release-Checkliste](release-1.0.md).
 
 ## Szene ohne Maus nachstellen
 
@@ -61,5 +68,6 @@ wie der Drache stehen in `tools/konzept_modelle.hpp` und sind nicht im Spiel.
 ## Nach einer Änderung
 
 - Zahlen geändert: `python3 tools/handbuch_zahlen.py` ausführen.
+- Doku geändert: `python3 tests/check_docs.py` ausführen (Verweise, Bilder und generierte Tabellen).
 - Aussehen geändert: betroffene Bilder neu rendern.
 - Neue Engine: `engine.commit` anheben, eigener PR.

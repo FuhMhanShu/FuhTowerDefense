@@ -26,6 +26,18 @@
 
 Das Spiel selbst prüft die CI nur unter Linux x64. Die Engine baut und testet sie zusätzlich unter Linux ARM64, Windows und macOS.
 
+## Zusätzliche Abnahme für Version 1.0 (noch offen)
+
+Die folgende Abnahme ergänzt die vorhandenen CI-Tests und ist noch nicht als bestanden zu werten:
+
+- Kampagne vom Prolog bis zum mittelalterlichen Finale in Plauen, beide Enden erreichbar; Dialoge überspringbar und Handlung nachvollziehbar.
+- Endlosmodus: Einstieg ohne Kampagnenabschluss, Übergang von Nacht 5 zu Nacht 6, hohe Nachtindizes, kontrollierte Gegnerzahl, Niederlage und Rekord.
+- Spielstände: Nacht und Ressourcen nach Laden unverändert; getrennte Kampagnen- und Endlosdaten; kein Überschreiben des jeweils anderen Modus.
+- Installation, Start und vollständiger Spielablauf auf den vorgesehenen Windows- und Linux-Releaseplattformen.
+- Externe Spieltests zu Verständlichkeit, Schwierigkeit, Abwechslung, Leistung und Stabilität.
+
+Details: [Release-Checkliste](release-1.0.md) und [Endlosmodus](concepts/endlosmodus.md).
+
 ## Zielplattformen
 
 | Plattform | Tier | Grafik | Status | Testanleitung |

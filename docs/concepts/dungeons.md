@@ -1,15 +1,19 @@
 # Dungeons
 
-> Status: **in Arbeit** (M5). Im Spiel ist die [Gruft unter Adorf](../handbuch/orte.md#gruft-unter-adorf).
+> Status: **in Arbeit** (M5). Im Spiel sind die [Gruft unter Adorf](../handbuch/orte.md#gruft-unter-adorf) sowie [drei Dungeons am Weg](../handbuch/reise.md#kleine-dungeons-am-weg).
 
 Unter dem Vogtland liegen Höhlen, Grüfte und Stollen. [Wilma](held.md) findet ihre Eingänge am Tag auf der Karte und geht hinein.
 
-- **Die Uhr läuft oben weiter.** Tiefer gibt es bessere Beute, aber zur Dämmerung sollte sie zurück sein.
-- **Am Ende** wartet ein Boss mit einem Einzelstück: Ausrüstung oder ein Teil der [Superwaffe](story.md#superwaffen).
+- **Gruft unter Adorf:** Die Uhr läuft oben weiter; zur Dämmerung ruft die Glocke Wilma hinaus.
+- **Weg-Dungeons:** Die Uhr steht, bis Wilma den Dungeon verlässt.
+- **Beute:** Wächter und Anführer bewachen Ressourcen und Ausrüstung. Weitere Einzelstücke und Teile der [Superwaffe](story.md#superwaffen) sind Teil des Kampagnenkonzepts.
 
 | Dungeon | Art | Besonderheit |
 | --- | --- | --- |
 | Gruft unter Adorf ✅ | fiktiv | kurz, für den Einstieg: sieben Räume, zwei Sarkophage, Gruftherr |
+| Raubritterkeller ✅ | fiktiv | Dungeon am Weg |
+| Versunkene Kapelle ✅ | fiktiv | Dungeon am Weg |
+| Alter Stollen ✅ | fiktiv | Dungeon am Weg |
 | Drachenhöhle Syrau | echt, frei nachgebaut | Tropfsteine, Höhlenseen, Drache als Boss |
 | Gewölbe unter der Osterburg | fiktiv | Kerker, untote Ritter |
 | Verlassener Bergstollen | fiktiv | Eisen und Stein, Einsturz als Falle |

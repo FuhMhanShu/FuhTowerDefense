@@ -1,6 +1,6 @@
 # Roadmap – FuhTowerDefense
 
-Stand: 25.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
+Stand: 27.12.2026. Was die Bibliotheken dafür liefern müssen, steht in den
 [Engine-Anforderungen](engine-anforderungen.md) (IDs `GE-`, `GL-`, `CO-`).
 
 Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
@@ -128,6 +128,8 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 **Abnahme:** Spielstand laden ergibt dieselbe Nacht; die Glocke ist in einem Durchlauf erreichbar.
 
 ## M6 · Release 1.0 – vollständiges Mittelalter-Spiel
+
+Die [Release-Checkliste](release-1.0.md) fasst den aktuellen Stand und die Abnahme für diesen Meilenstein zusammen.
 
 Ziel ist ein eigenständiges, kostenpflichtiges Action-RPG mit Tower Defense im Jahr 1354. Keine Demo und kein Early-Access-Zwang; die Käufer erhalten eine vollständige Geschichte mit eigenem Ende und Abspann.
 
