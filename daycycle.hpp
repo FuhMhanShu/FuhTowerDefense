@@ -72,7 +72,7 @@ inline fuhgame::project::NativeSystem cameraSystem() {
 inline bool startsWith(const std::string& id, std::initializer_list<const char*> parts) {
     return std::any_of(parts.begin(), parts.end(), [&](const char* part) { return id.rfind(part, 0) == 0; });
 }
-inline bool isBuildPlace(const std::string& id) { return startsWith(id, {"tower-slot-", "wall-", "ditch-", "boulder-", "barrel-", "beam-"}); }
+inline bool isBuildPlace(const std::string& id) { return startsWith(id, {"tower-slot-", "wall-", "gate-", "ditch-", "boulder-", "barrel-", "beam-"}); }
 inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe", "riss"}); }
 
 inline WeatherKind currentWeather(const Clock& clock) {

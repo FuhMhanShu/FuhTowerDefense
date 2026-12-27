@@ -4,7 +4,7 @@
 
 ## Bauen, wo du willst
 
-Karte des Turms wählen, dann auf den Boden klicken. Die Vorschau folgt der Maus: **Grün** passt, **Rot** nicht. Der Kreis zeigt die
+Karte des Turms wählen (Fallen und Mauern haben eigene Kartensätze), dann auf den Boden klicken. Die Vorschau folgt der Maus: **Grün** passt, **Rot** nicht. Der Kreis zeigt die
 Reichweite. Rot wird sie in und an Häusern, unter Dächern, im Wasser, am Steilhang, zu nah an anderen Bauten, an der Basis und an den Gräbern der Horde.
 Die Karte bleibt gewählt, bis du sie noch einmal anklickst oder **Abbrechen** drückst.
 

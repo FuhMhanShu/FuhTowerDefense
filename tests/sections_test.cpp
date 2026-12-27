@@ -51,6 +51,10 @@ int main() {
     check(trapIds().size() == 8 && !trapKind("wall-1") && !trapKind("chest-1"), "acht Fallenplätze");
     check(all.stone > chests * chestMaterials.stone || all.iron > chests * chestMaterials.iron, "nicht alle Fallen an Tag 1");
     check(beamReload > beamTurns * 6.2831853f / beamSpeed + 2.f, "der Balken steht, bevor er wieder bereit ist");
+    // Frei gezogene Abschnitte zählen weiter und haben eigene Tore.
+    check(!isGate(std::string("wall-13")) && isFreeSection("wall-13") && isWall("gate-11") && isGate(std::string("gate-11")) && isFreeSection("gate-11") && !isFreeSection("wall-10") &&
+          std::string(stageOf("gate-11", 1).model) == "gate" && std::string(stageOf("ditch-13", 1).model) == "ditch" && stageOf("wall-13", 1).health > 0.f, "freie Nummern");
+    check(ditchFill > wallStages[2].health && ditchDetour > acceptedDetour && moreSections >= 10, "ein Graben ist der letzte Ausweg der Horde");
     // Freies Bauen: acht Fallen zum Grundpreis, jede weitere teurer.
     check(trapPrice(trapKinds[0], usualTraps() - 1).stone == trapKinds[0].cost.stone && trapPrice(trapKinds[0], usualTraps()).stone > trapKinds[0].cost.stone &&
           usualTraps() == 8 && mostTraps() > 8, "mehr Fallen kosten mehr");

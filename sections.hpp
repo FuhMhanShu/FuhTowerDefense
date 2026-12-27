@@ -28,14 +28,18 @@ inline std::array<WallStage, 3> ditchStages{{{"leer", "ditch-site"}, {"Spießgra
 // Markt, wall-6 bis wall-10 vor der Basis. wall-3 und wall-8 sind Tore; vor allen anderen liegt ein
 // Graben gleicher Nummer (ditch-1, ditch-2, ditch-4 ...).
 constexpr int rowLength = 5, wallCount = 2 * rowLength;
-constexpr bool isGate(int number) { return number % rowLength == 3; }
+constexpr bool isGate(int number) { return number <= wallCount && number % rowLength == 3; }
+// Frei gezogene Abschnitte (placing.hpp) zählen weiter: wall-11, ditch-11 und eigene Tore gate-11.
+constexpr float sectionLength = 7.f, wallHalf = .5f, ditchHalf = 1.4f; // Meter: Länge und halbe Dicken
 constexpr float gateGap = 1.9f; // halbe Durchfahrt des offenen Tors in Metern
 
-inline bool isWall(const std::string& id) { return id.rfind("wall-", 0) == 0; }
+inline bool isFreeGate(const std::string& id) { return id.rfind("gate-", 0) == 0; }
+inline bool isWall(const std::string& id) { return id.rfind("wall-", 0) == 0 || isFreeGate(id); }
 inline bool isDitch(const std::string& id) { return id.rfind("ditch-", 0) == 0; }
 inline bool isSection(const std::string& id) { return isWall(id) || isDitch(id); }
 inline int numberOf(const std::string& id) { return std::stoi(id.substr(id.find('-') + 1)); }
-inline bool isGate(const std::string& id) { return isWall(id) && isGate(numberOf(id)); }
+inline bool isGate(const std::string& id) { return isFreeGate(id) || (isWall(id) && isGate(numberOf(id))); }
+inline bool isFreeSection(const std::string& id) { return isSection(id) && numberOf(id) > wallCount; }
 
 inline std::vector<std::string> sectionIds() {
     std::vector<std::string> ids;
@@ -64,6 +68,10 @@ inline Materials repairCost(const WallStage& full, float health) {
 /// Umweg in Metern, den Zombies noch laufen, statt eine Mauer einzuschlagen. Durch die Gassen rund um den
 /// Markt sind es etwa 100 m, eine Lücke in der Reihe kostet nur wenige Meter.
 inline float acceptedDetour = 0.f;
+
+/// Bleibt kein anderer Weg, füllen die Untoten einen Graben auf. So viele Schläge braucht es, und so viele Meter Umweg gehen sie lieber.
+inline float ditchFill = 0.f;
+constexpr float ditchDetour = 400.f;
 
 /// Darunter zeigt der Abschnitt sein beschädigtes Modell.
 constexpr float damagedShare = 0.6f;

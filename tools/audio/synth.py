@@ -335,3 +335,49 @@ class Song:
         loop = band(np.concatenate([loop[-RATE:], loop]), 28)[RATE:]  # eingeschwungen, damit die Naht passt
         loop /= np.max(np.abs(loop))
         return drive(loop * 1.15, 1.25) * peak
+
+
+# ---- Klangbild ----
+def treble(x, above=2000):
+    """Anteil der Energie über `above` Hertz."""
+    power = np.abs(np.fft.rfft(mono(x))) ** 2
+    return power[np.fft.rfftfreq(len(x), 1 / RATE) > above].sum() / max(power.sum(), 1e-12)
+
+
+def brighten(x, seed, target, air=.5, most=8.):
+    """Macht einen dumpfen Klang klar: weniger Mulm im Bass, dazu Obertöne aus dem Klang selbst und Rauschen, das seinem Verlauf folgt.
+    `target` ist der Anteil über 2 kHz, der erreicht werden soll, `air` der Teil Rauschen daran (Anschlag, Splitter, Atem)."""
+    y = band(x, 50)
+    y = y - .4 * band(y, None, 170)
+    y = y + .8 * band(y, 1500)  # was da ist, zuerst
+    if treble(y) >= target: return y
+    one = mono(y)
+    core = band(one, 350, 6000)
+    power = np.sqrt(np.maximum(band(core ** 2, None, 60), 0))
+    even = core / (power + .02 * power.max() + 1e-9)
+    tones = band(np.tanh(2.2 * even) + .35 * np.abs(even) * even, 1900, 11000, 3) * power
+    quick = np.sqrt(np.maximum(band(core ** 2, None, 220), 0))
+    attack = np.maximum(quick - 1.1 * band(quick, None, 9), 0)
+    breath = rng(seed).standard_normal(len(one))
+    breath = band(breath, 2600, 12000) * (.35 * quick + 1.6 * attack)
+    strong = lambda z: np.sqrt((z ** 2).mean()) + 1e-12
+    extra = (1 - air) * tones / strong(tones) + air * breath / strong(breath)
+    extra *= strong(one) / strong(extra)
+    if y.ndim == 2: extra = extra[:, None]
+    low, high = 0., most
+    for _ in range(18):
+        middle = (low + high) / 2
+        if treble(y + middle * extra) < target: low = middle
+        else: high = middle
+    return y + high * extra
+
+
+def as_loud(x, before, most=4.):
+    """Spitzen weich begrenzen, bis der Klang so laut ist wie `before` (beide auf gleicher Spitze)."""
+    x, wanted = level(x, 1.), np.sqrt((level(before, 1.) ** 2).mean())
+    low, high = .05, most
+    for _ in range(14):
+        middle = (low + high) / 2
+        if np.sqrt((drive(x, middle) ** 2).mean()) < wanted: low = middle
+        else: high = middle
+    return drive(x, high)

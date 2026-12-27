@@ -29,6 +29,22 @@
 - **Nachts lesbar:** Augen und Beulen haben das leuchtende Material `glow` (`materials.hpp`). Die Engine zeichnet Figuren mit weniger
   Tusche und einem hellen Rand.
 
+## Abgang
+
+![Der Mönch wird zum Ballon, die Magd zur Rakete](../images/abgang.jpg)
+
+Besiegte bleiben etwa zwei Sekunden liegen und verabschieden sich dann. Wer welchen Abgang bekommt, steht in `abgang.hpp`, die Bewegungen
+kennt die Engine (`runtime::Leave`):
+
+| Abgang | Wer |
+| --- | --- |
+| Ballon: bläht sich auf, schwebt davon, plopp | Tank, Trommler, König (langsam) |
+| Rakete: duckt sich, schießt in den Himmel, ein Stern bleibt | Runner, Tubist |
+| Pfannkuchen: wird platt und überschlägt sich | Ritter |
+| Pirouette: dreht sich klein | Geiger, Kapellmeister |
+| Maulwurf: wühlt sich in den Boden | Kriecher, Seuchenträger, Zombie-Katapult |
+| von allem etwas, reihum | einfache Zombies, Werfer |
+
 ## Neuer Gegner
 
 1. Prefab in `prefabs/enemies/` mit eigenem Tempo oder eigener Größe (die Engine verwendet Figuren mit gleichen Werten wieder) und

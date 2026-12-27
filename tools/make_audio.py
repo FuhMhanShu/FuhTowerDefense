@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent / 'audio'))
 import numpy as np  # noqa: E402
 from effects import EFFECTS  # noqa: E402
 from music import TRACKS  # noqa: E402
-from synth import RATE, level  # noqa: E402
+from synth import RATE, as_loud, brighten, level  # noqa: E402
 
 OUT = Path(__file__).parent.parent / 'assets' / 'audio'
 
@@ -38,6 +38,19 @@ def trim(x):
 
 LOOPS = {'rollstein', 'balken-kreist'}
 
+# Klangbild je Art: Anteil über 2 kHz, davon Rauschen. Sonst klingt es auf Laptop-Lautsprechern wie hinter einer Wand.
+VOICES = ('zombie', 'dorf', 'gruss', 'wilma', 'koloss', 'ritter-knurren', 'laeufer', 'koenig', 'kriegsruf', 'kuh', 'schaf', 'hund', 'gruft')
+TUNES = ('morgen', 'horn', 'gelernt', 'aufstieg', 'ort-', 'tubist', 'geiger', 'kapellmeister', 'schall', 'runenkreis', 'nein', 'klick')
+BOOMS = ('fass', 'basis', 'katapult', 'seuche', 'feuer', 'riss', 'trommler', 'erdpuff')
+
+
+def clear(name, samples, seed):
+    if name.startswith(VOICES): target, air = .11, .30
+    elif name.startswith(TUNES): target, air = .10, .12
+    elif name.startswith(BOOMS): target, air = .13, .75
+    else: target, air = .20, .65  # Holz, Stein, Eisen, Schritte
+    return as_loud(brighten(samples, seed, target, air), samples)
+
 
 def main():
     wanted = set(sys.argv[1:])
@@ -45,9 +58,11 @@ def main():
     (OUT / 'musik').mkdir(parents=True, exist_ok=True)
     for name, (make, count, peak) in EFFECTS.items():
         if wanted and name not in wanted: continue
-        for i in range(count): write(OUT / f'{name}-{i + 1}.ogg', level(make(i) if name in LOOPS else trim(make(i)), peak), 4)
+        for i in range(count): write(OUT / f'{name}-{i + 1}.ogg', level(clear(name, make(i) if name in LOOPS else trim(make(i)), 9000 + i), peak), 6)
     for name, make in TRACKS.items():
-        if not wanted or name in wanted: write(OUT / 'musik' / f'{name}.ogg', make(), 3)
+        if wanted and name not in wanted: continue
+        track = make()
+        write(OUT / 'musik' / f'{name}.ogg', level(as_loud(brighten(track, 77, .075, .10), track, 1.6), .85), 4)
 
 
 if __name__ == '__main__':

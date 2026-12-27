@@ -26,6 +26,11 @@ Luft auf. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Z
 
 ![Der Riss am Morgen danach](../images/milmesgrund-riss.jpg)
 
+![Glühende Risse im Asphalt, Nebel, kreisende Funken und Brocken](../images/riss.jpg)
+
+Der Riss besteht aus drei Modellen an einer Stelle (`riftModel`: dunkler Grund, giftgrünes Licht, violetter Strudel), einem flackernden Licht und
+[Partikeln](effekte.md). Zwei Wirbel umkreisen ihn und ziehen Spuren. Beim Aufbrechen gibt es Wolke, Blitze und Donner (`rift.opens`).
+
 ## Was echt ist und was nicht
 
 - **Echt:** Straßenverlauf, Gelände, Lage und Form von 463 Gebäuden mit ihren Dachflächen, Dachfarbe (rot oder grau), Bäume und Hecken

@@ -126,6 +126,8 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             card.enabled = level + 1 < towerLevels;
             if (card.enabled) card.cost = goldCost(type.levels[std::size_t(level + 1)].cost);
             hud.actions.push_back(std::move(card));
+            hud.actions.push_back({"remove", "close", "Abreißen"});
+            hud.actions.back().enabled = day;
         }
     } else if (!walls.selected.empty()) {
         const auto& id = walls.selected;
@@ -156,6 +158,19 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             card.enabled = day;
             hud.actions.push_back(std::move(card));
         }
+        if (const auto row = rowOf(places, walls, id); day && row.size() > 1 && stage + 1 < stageCount(id)) {
+            const auto& cost = stageOf(id, stage + 1).cost;
+            const int many = int(row.size());
+            HudButton card{"row", picture(stage + 1), "Ganze Reihe"};
+            card.badge = std::to_string(many);
+            card.cost = hudCost({cost.wood * many, cost.stone * many, cost.iron * many});
+            hud.actions.push_back(std::move(card));
+        }
+        if (stage > 0) {
+            HudButton card{"remove", "close", "Abreißen"};
+            card.enabled = day;
+            hud.actions.push_back(std::move(card));
+        }
         if (isGate(id) && stage > 0) hud.actions.push_back({"gates", walls.open.count(id) ? "gate" : "gate-open", walls.open.count(id) ? "Schließen" : "Öffnen", "T"});
     } else if (!traps.selected.empty()) {
         const auto& kind = *trapKind(traps.selected);
@@ -168,8 +183,8 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         if (!armed) card.cost = hudCost(trapPrice(kind, int(traps.armed.size())));
         hud.actions.push_back(std::move(card));
     } else {
-        towerCards(false);
-        if (!onTutorial(registry))
+        if (places.group == 0) towerCards(false);
+        if (places.group == 1)
             for (int i = 0; i < int(trapKinds.size()); ++i) {
                 const auto& kind = trapKinds[std::size_t(i)];
                 HudButton card{std::string("place-") + kind.id, kind.id, kind.name};
@@ -178,7 +193,31 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
                 card.chosen = i == places.trap;
                 hud.actions.push_back(std::move(card));
             }
-        if (places.active()) {
+        if (places.group == 2)
+            for (int i = 0; i < int(std::size(lineKinds)); ++i) {
+                const auto& stage = firstStage(lineKinds[i]);
+                HudButton card{std::string("place-") + lineKinds[i].id, stage.model, lineKinds[i].name};
+                card.cost = hudCost(stage.cost);
+                card.enabled = day;
+                card.chosen = i == places.line;
+                hud.actions.push_back(std::move(card));
+            }
+        if (!onTutorial(registry)) {
+            const char* names[3] = {"Türme", "Fallen", "Mauern"};
+            const char* pictures[3] = {"tower", "boulder", "stone-wall"};
+            for (int group = 0; group < 3; ++group)
+                if (group != places.group) hud.actions.push_back({"group-" + std::to_string(group), pictures[group], names[group]});
+        }
+        if (places.line >= 0) {
+            const auto& kind = lineKinds[places.line];
+            const auto& cost = firstStage(kind).cost;
+            info = {firstStage(kind).model, std::string(kind.name) + " ziehen", "", -1.f, ""};
+            if (!places.started) info.text = kind.one ? "Klicke auf Anfang und Richtung, oder auf ein gezogenes Mauerstück." : "Klicke auf den Anfang, dann auf das Ende.";
+            else info.text = places.shown == 0 ? "Hier passt nichts." : std::to_string(places.shown) + (places.shown == 1 ? " Stück: " : " Stücke: ") +
+                             costText({cost.wood * places.shown, cost.stone * places.shown, cost.iron * places.shown}) + ". Nächster Klick baut.";
+            if (places.started) hud.actions.push_back({"place-turn", "turn", "Wenden", "R"});
+            hud.actions.push_back({"place-stop", "close", "Fertig"});
+        } else if (places.active()) {
             const bool turns = places.trap >= 0 && std::string(trapKinds[std::size_t(places.trap)].id) != "barrel";
             info = places.tower >= 0 ? fuhgame::hud::HudInfo{towerTypes[std::size_t(places.tower)].id, std::string(towerTypes[std::size_t(places.tower)].name) + " setzen", "", -1.f, ""}
                                      : fuhgame::hud::HudInfo{trapKinds[std::size_t(places.trap)].id, std::string(trapKinds[std::size_t(places.trap)].name) + " setzen", "", -1.f, ""};
@@ -192,7 +231,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     HudStock tower{"", double(towers.built.size()), {{0, "tower"}}, "/" + std::to_string(mostTowers())};
     int built = 0;
     for (const auto& [id, stage] : walls.stage) built += stage > 0;
-    HudStock wall{"", double(built), {{0, "stone-wall"}}, "/" + std::to_string(walls.stage.size())};
+    HudStock wall{"", double(built), {{0, "stone-wall"}}, "/" + std::to_string(sectionIds().size() + std::size_t(moreSections))};
     hud.counters = {std::move(tower), std::move(wall)};
     if (places.active() && !places.message.empty() && startsWith(places.message, {"Hier", "Mehr"})) hud.notes.push_back(places.message + "!");
     if (towers.message == "Zu wenig Gold") hud.notes.push_back("Zu wenig Gold!");

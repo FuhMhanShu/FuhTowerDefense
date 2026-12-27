@@ -34,7 +34,7 @@ inline std::array<TowerType, 4> towerTypes{{{"archer", "Armbrust"}, {"catapult",
 constexpr int magicTower = 3;
 
 /// Freies Bauen, aus balance.json ("free"): so viele mehr als vorbereitete Plätze, und so viel teurer wird jeder davon.
-inline int moreTowers = 0, moreTraps = 0;
+inline int moreTowers = 0, moreTraps = 0, moreSections = 0;
 inline float priceRise = 0.f;
 inline float priceFactor(int standing, int usual) { return 1.f + priceRise * float(std::max(0, standing + 1 - usual)); }
 inline int mostTowers() { return towerSlots + moreTowers; }

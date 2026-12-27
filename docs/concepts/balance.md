@@ -14,7 +14,7 @@ Ein neuer Build ist nicht nötig.
 | `tutorialNight` | dasselbe für die eine Nacht im [Tutorial](milmesgrund.md) |
 | `nights` | jede Nacht als Liste von [Pulks](horden.md#technik): Zeit und Anzahl je Gegnerart |
 | `walls` | Kosten und Leben je Stufe; `acceptedDetour`: Umweg in Metern, den Zombies laufen, statt eine Mauer einzuschlagen |
-| `free` | [freies Bauen](freies-bauen.md): `towers` und `traps`, so viele mehr als vorbereitete Plätze; `rise`: Aufschlag je weiterem Bau |
+| `free` | [freies Bauen](freies-bauen.md): `towers`, `traps` und `sections` (Mauerstücke), so viele mehr als vorbereitete Plätze; `rise`: Aufschlag je weiterem Bau |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens, `beamBrake`: Schwung je Treffer, `push`: Flugweite |
 | `chest` | Inhalt einer Kiste |
 | `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der vier Aspekte je Rang (`blade`, `storm`, `guard`, `scout`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |

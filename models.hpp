@@ -1,6 +1,7 @@
 // Eigene Modelle aus CSG (M2, GE-03): Zombie, Turm und Schütze. Ursprung am Boden, Blick nach -Z.
 #pragma once
 
+#include "abgang.hpp"
 #include "materials.hpp"
 #include "folk.hpp"
 #include "heromodel.hpp"
@@ -94,6 +95,9 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"king", frames6.get(), 1.1f * horde_models::kingScale},
             Model{"king-death", frames7.get(), 0.f},
             Model{"king-attack", frames8.get(), 0.f},
+            Model{"plopp", puffModel({1.f, .97f, .86f}, 1.1f), 0.f},
+            Model{"sternchen", puffModel({1.f, .78f, .15f}, .9f), 0.f},
+            Model{"erdpuff", puffModel({.42f, .32f, .22f}, .8f), 0.f},
             Model{"stone-hit", weapons::rockHit(1.1f), 0.f},
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
@@ -205,7 +209,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
         models.push_back(Model{group.name, {std::move(group.rest)}, 0.f, std::move(group.plaster), group.name.rfind("pflaster-", 0) == 0 ? "brick" : "plaster"});
         if (!group.tiles.vertices.empty()) models.push_back(Model{group.name + "-dach", {fuhgl::render::MeshData{}}, 0.f, std::move(group.tiles), "clay-tiles"});
     }
-    models.push_back(Model{rift, tutorialart::riftModel(), 0.f});
+    models.push_back(Model{rift, tutorialart::riftModel(tutorialart::RiftBody), 0.f});
+    for (const auto& [name, part, light] : {std::tuple{"riss-licht", tutorialart::RiftLight, std::array<float, 3>{.05f, .26f, .015f}}, std::tuple{"riss-strudel", tutorialart::RiftVortex, std::array<float, 3>{.045f, .004f, .085f}}}) {
+        Model glow{name, tutorialart::riftModel(part), 0.f};
+        std::copy(light.begin(), light.end(), glow.shine);
+        models.push_back(std::move(glow));
+    }
     models.push_back(Model{"zeiger", tutorialart::arrowModel(), 0.f});
     const auto street = [&](const char* name, fuhgl::render::MeshData mesh) { models.push_back(Model{name, {std::move(mesh)}, 0.f}); };
     models.push_back(Model{"strassenlaterne", {vorstadt::lantern()}, 0.f, {}, {}, 0.f, {{0.f, 4.9f, .9f}, {1.f, .84f, .62f}, 12.f, 17.f}});

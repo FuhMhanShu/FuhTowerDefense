@@ -44,7 +44,7 @@ Tag 1 ist schön, in Nacht 2 regnet es, Nacht 3 bringt Gewitter. Das Wetter änd
 
 | Betriebsart | Klicks in der Landschaft | Karten unten |
 | --- | --- | --- |
-| **Bauen** (B) | Türme und Fallen auf den Boden setzen; Bauten, Mauern, Tore und Gräben wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
+| **Bauen** (B) | Türme und Fallen auf den Boden setzen, [Mauern ziehen](mauern.md#mauern-ziehen); Bauten, Mauern, Tore und Gräben wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
 | **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), gelernte Fähigkeiten, Zur Basis, Halt |
 
 **Kamera:** Beim Bauen ist sie frei. Mit Wilma bleibt sie immer bei ihr; verdeckt ein Haus die Sicht, weicht sie von selbst aus.

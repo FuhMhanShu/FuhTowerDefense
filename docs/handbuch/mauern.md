@@ -2,7 +2,21 @@
 
 ![Die Horde staut sich an der Palisade](../images/angriff.jpg)
 
-Zwei Reihen mit je fünf Abschnitten sperren den Weg zur Basis. In der Mitte jeder Reihe steht ein Tor, vor den anderen Abschnitten
+## Mauern ziehen
+
+Karten auf **Mauern** stellen und Zaun, Holztor oder Spießgraben wählen. Dann den **Anfang** anklicken und danach das **Ende**, oder mit
+gedrückter Maustaste ziehen. Die Vorschau zeigt jedes Stück in Grün oder Rot und nennt den Preis. Gebaut wird nur, was grün ist.
+
+![Der Graben wächst bis zur Maus](../images/mauern-ziehen.jpg)
+
+- Die Mauer geht am letzten Ende gleich weiter, bis du **Fertig** drückst. Enden rasten an vorhandenen Mauern ein und dürfen Häuser berühren.
+- **R** wendet die Mauer: Auf welcher Seite ist außen?
+- **Tor in die Mauer:** Holztor wählen und ein gezogenes Mauerstück anklicken.
+- **Ganze Reihe** baut alle gleich hohen, verbundenen Stücke auf einmal aus, solange das Material reicht.
+- **Abreißen** gibt die Hälfte des Materials zurück, bei beschädigten Mauern weniger. Das geht auch bei Türmen.
+- Bis zu 30 freie Stücke je Ort sind möglich.
+
+Zwei Reihen mit je fünf Abschnitten sind schon abgesteckt. In der Mitte jeder Reihe ist ein Tor, vor den anderen Abschnitten
 ist Platz für einen Graben. Gebaut und repariert wird nur am Tag.
 
 <!-- zahlen:mauern -->
@@ -45,7 +59,8 @@ stehen, und machst dann zu.
 
 ![Spießgraben](../images/handbuch/graben.jpg)
 
-Niemand kommt über einen Spießgraben, und niemand kann ihn zerstören. Weil vor dem Tor kein Graben möglich ist, lenken vier Gräben
+Niemand kommt über einen Spießgraben, und kein Geschoss zerstört ihn. Ein bisschen Weg musst du der Horde aber lassen: Gibt es keinen
+anderen als über Gräben, füllt sie einen auf. Am Morgen ist er dann weg. Weil vor dem Tor kein Graben möglich ist, lenken vier Gräben
 die ganze Horde zum Tor.
 
 ![Ölgraben](../images/handbuch/oelgraben.jpg)

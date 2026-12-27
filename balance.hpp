@@ -236,8 +236,9 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         in.number(json, path, "stone", cost.stone, 0, 999);
         in.number(json, path, "iron", cost.iron, 0, 999);
     };
-    const auto& walls = in.object(root, "", "walls", {"acceptedDetour", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch"});
+    const auto& walls = in.object(root, "", "walls", {"acceptedDetour", "ditchFill", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch"});
     in.number(walls, "walls", "acceptedDetour", acceptedDetour, 1, 1000);
+    in.number(walls, "walls", "ditchFill", ditchFill, 1, 1e6);
     const auto stage = [&](WallStage& target, bool breakable) {
         const std::string path = std::string("walls.") + target.model;
         std::set<std::string> keys{"wood", "stone", "iron"};
@@ -277,9 +278,10 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         in.number(json, path, "radius", kind.radius, .3, std::string(kind.id) == "boulder" ? 2 : 20); // der Stein muss durch die Straße passen
     }
 
-    const auto& more = in.object(root, "", "free", {"towers", "traps", "rise"});
+    const auto& more = in.object(root, "", "free", {"towers", "traps", "sections", "rise"});
     in.number(more, "free", "towers", moreTowers, 0, 20);
     in.number(more, "free", "traps", moreTraps, 0, 40);
+    in.number(more, "free", "sections", moreSections, 0, 80);
     in.number(more, "free", "rise", priceRise, 0, 10);
 
     const auto& chest = in.object(root, "", "chest", {"gold", "wood", "stone", "iron"});

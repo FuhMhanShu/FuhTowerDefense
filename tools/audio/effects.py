@@ -674,3 +674,30 @@ def _(i):
 def _(i):
     roar = band(noise(1.9, 750 + i), 70, 700) * curve(1.9, (0, 0), (.35, 1), (1.3, .9), (1.9, 0)) * (1 + .25 * np.sin(2 * np.pi * (2.3 + .4 * i) * seconds(1.9)))
     return mix(1.9, (roar, 0, .7), (crackle(1.85, 760 + i, 46), 0, .9))
+
+
+# ---- Abgang der Besiegten ----
+@effect('plopp', 3, .8)
+def _(i):
+    t = seconds(.16)
+    pop = np.sin(2 * np.pi * np.cumsum(260 + 60 * i + 900 * (t / .16) ** 2) / RATE) * np.exp(-t / .05)
+    return mix(.4, (pop, 0, 1.), (whoosh(.22, 900, 3800, 800 + i, .2), .03, .35))
+
+
+@effect('sternchen', 3, .6)
+def _(i):
+    t = seconds(.55)
+    whistle = np.sin(2 * np.pi * np.cumsum(1900 - 700 * t / .55) / RATE) * curve(.55, (0, 0), (.08, .5), (.55, 0))
+    return mix(1.3, (whistle, 0, .5), (metal(3100 + 260 * i, .7, 810 + i, .16), .42, .8), (metal(4650 + 300 * i, .5, 820 + i, .1), .47, .5))
+
+
+@effect('erdpuff', 3, .7)
+def _(i):
+    return mix(.6, (drum(80 + 8 * i, .3, 1.7, .1, 830 + i, .3), 0, .8), (rubble(.35, 16, 840 + i, .5), .05, .6))
+
+
+# ---- Riss am Milmesgrund ----
+@effect('riss-auf', 1, .95)
+def _(i):
+    tear = band(noise(1.7, 850), 300, 6500) * curve(1.7, (0, 0), (.25, .35), (.42, 1), (.6, .4), (1.7, 0)) * (1 + .6 * np.sign(np.sin(2 * np.pi * 31 * seconds(1.7))))
+    return mix(2.6, (whoosh(.6, 200, 3000, 851, .9), 0, .5), (tear, 0, .7), (boom(41, 1.6, 852, 500, .5), .42, 1.), (metal(520, 1.6, 853, .6), .45, .3))

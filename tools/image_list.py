@@ -65,6 +65,8 @@ def pictures():
     add("milmesgrund-nah", scene("milmesgrund", "wait:3000", "look:70/-30:26", "view:14/140/50"))
     add("milmesgrund-riss", scene("milmesgrund", "key:h", "wait:60", "go:42/16", "wait:240", "chest-1", "until:Kiste:_+:3000", twice("tower-slot-1"), "wait:30", twice("wall-2"), "wait:30",
                                   "key:n", "until:Tag_2:9000", "wait:900", "look:riss:30", "view:12/-20/50", hud=True, extra=("--size", "1280x720")))
+    add("riss", scene("milmesgrund", "key:h", "wait:60", "go:42/16", "wait:240", "chest-1", "until:Kiste:_+:3000", twice("tower-slot-1"), "wait:415", "look:riss:15", "view:14/-25/45"), size=(1280, 720))
+    add("abgang", *[scene("adorf", twice("beam-1"), "key:n", "wait:3860", "beam-1", f"wait:{t}", "look:-41/1:60", "view:24/60/11", full=True, extra=("--ticks", "1")) for t in (130, 222, 245)], columns=1, size=(1000, 1690))
     add("handbuch/wohnmobil", model("wohnmobil", 6, 230, middle=.4), crop=1.5, size=(480, 320))
 
     # ---- Markneukirchen ----
@@ -111,8 +113,10 @@ def pictures():
     # ---- Spielzüge ----
     walls = twice(*[f"wall-{n}" for n in range(1, 6)], times=3)
     add("bauen", scene("adorf", CHESTS, "tower-slot-2,tower-slot-2", "wait:5", "look:-14/-5:34", "view:28/70/45", hud=True, extra=("--size", "1280x720")))
-    add("freies-bauen", scene("adorf", "wait:300", "hud:tower-1,site:-50/12,site:-40/14,hud:place-barrel,site:-62/2,site:-60/-3,hud:tower-3,hover:-52/20", "look:-48/12:40", "view:42/20/45", hud=True, full=True, extra=("--size", "1280x720")),
+    add("freies-bauen", scene("adorf", "wait:300", "hud:tower-1,site:-50/12,site:-40/14,hud:group-1,hud:place-barrel,site:-62/2,site:-60/-3,hud:group-0,hud:tower-3,hover:-52/20", "look:-48/12:40", "view:42/20/45", hud=True, full=True, extra=("--size", "1280x720")),
         scene("adorf", "wait:300", "hud:tower-1,site:-50/12,site:-40/14,hud:tower-3,hover:-30/12", "look:-42/9:40", "view:42/20/45", hud=True, full=True, extra=("--size", "1280x720")), columns=1, size=(1000, 1200))
+    line = "hud:group-2,hud:place-wall,site:-74/14,site:-50/13,hud:place-stop"
+    add("mauern-ziehen", scene("adorf", "wait:300", line + ",wall-12,hud:row,wait:3,hud:row,wait:3,go:-60/20,wait:3,hud:place-ditch,site:-72/8,hover:-51/7", "look:-60/11:42", "view:42/200/45", hud=True, full=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("weg", scene("adorf", "wait:2000", twice("wall-1", "wall-2", "wall-3", "wall-4"), "look:-26/6:42", "view:38/95/45", hud=True, full=True, extra=("--size", "1280x720")))
     add("tor-graben", scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "look:-28/6:40", "view:34/250/45", full=True),
         scene("adorf", "wait:2000", walls, twice("ditch-1", "ditch-2", "ditch-4", "ditch-5"), "wall-3,key:t", "look:-28/6:40", "view:34/250/45", full=True),

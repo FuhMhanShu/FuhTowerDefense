@@ -18,6 +18,8 @@
 | König | 1,4 m/s | 240 | 20 je s | 150 | 2 | 15 Leben |
 <!-- /zahlen -->
 
+Wer besiegt ist, bleibt kurz liegen und verschwindet dann auf seine eigene Art, etwa als Ballon oder Rakete ([Bilder](../concepts/gegner.md#abgang)).
+
 Skillpunkte und Gold gibt es nur für besiegte Gegner, nicht für durchgebrochene. **So viele kommen je Nacht:**
 
 <!-- zahlen:naechte -->
