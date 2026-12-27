@@ -140,6 +140,7 @@ Ziel ist ein eigenständiges, kostenpflichtiges Action-RPG mit Tower Defense im 
 | 6B · Eigenständiges Finale | Plauen 1354 (Altstadt, mittelalterlicher Schlossberg), letzte Verteidigung, Heinrich als Endgegner, Offenbarung der Ahnen, zwei vollständig erreichbare Enden; kurzer Epilog und Abspann |
 | 6C · Inhalt und Wiederbespielbarkeit | freiwillige mittelalterliche Abenteuer (Greiz, Voigtsberg, Pöhl, Mylau nach Auswahl), Dungeons, Ausrüstung, Ausbau, Schwierigkeit und freies Spielen; keine zwingende Abhängigkeit von späteren Epochen |
 | 6D · [Endlosmodus](concepts/endlosmodus.md) | eigenständige Partie, unbegrenzte Wellen, aktive Kämpfe, Ausbau, Beute, Schwierigkeit, Rekorde und getrennter stabiler Spielstand; Wellenanbieter und hohe Nachtindizes getestet |
+| Idee · [Dein Ort](concepts/eigener-ort.md) | dritter Modus: eigenen Ort im Vogtland direkt im Spielmenü importieren und verteidigen; erst nach der Kampagne, noch keinem Release zugeordnet |
 | 6E · Bedienung und Technik | Hauptmenü, Einstellungen, Bildtafeln und Dialoge (GE-08), Export Windows/Linux (GE-09), Deutsch/Englisch (GE-10), Riss-Effekte für Finale, barrierearme Optionen, stabile Spielstände |
 | 6F · Releasequalität | Balancing, Hardwaremessungen, reproduzierbarer Build, Lizenz-Checkliste, externe Spieltests, Trailer, Store-Seite und Veröffentlichung |
 

@@ -34,6 +34,7 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | Heldin und Dungeons (M5) | [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Bauen | [Freies Bauen](concepts/freies-bauen.md) |
 | Endlosmodus (geplant für 1.0) | [Hordensturm – Überlebensmodus](concepts/endlosmodus.md) |
+| Eigener Ort (Idee) | [Dritter Modus: Dein Ort](concepts/eigener-ort.md) |
 | Reise und Sandbox | [Offenes Vogtland](concepts/offene-welt.md), [Schauplätze und regionale Levelideen](concepts/schauplaetze.md) |
 
 ## Projekt
