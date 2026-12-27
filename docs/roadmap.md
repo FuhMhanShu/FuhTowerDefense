@@ -107,7 +107,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4b ✅ | Story überarbeitet: Handlung vom Prolog bis zu zwei Enden, Figuren, Ausblick auf Teil 2 ([Story](concepts/story.md)) | – | Handlung und Figuren stehen fest |
 | 5.4d ✅ | Aus dem Helden wird [Wilma](concepts/held.md): Figur nach dem Vorbild der Walküren, Porträt, Stimme, Texte (25.12.2026) | – | Im Spiel und im Handbuch ist überall Wilma zu sehen, zu hören und zu lesen |
 | 5.4f ✅ | [Horden](concepts/horden.md) (vorgezogen): Schwärme, große Nächte in Pulks und Druckwellen fertig (25.12.2026), Zombie-Katapult (26.12.2026), [Wutleiste, drei Superkräfte und Boni](handbuch/wut.md) (27.12.2026) | TD-08 | Eine Nacht mit 200 Gegnern ist gewinnbar und läuft flüssig |
-| 5.4e | Prolog und Adorf erzählen: Sprechblasen, eine Bildtafel, überspringbar | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
+| 5.4e ✅ | Prolog und alle Orte erzählen: [Gespräche und Bildtafeln](concepts/story.md#umsetzung), überspringbar (27.12.2026) | GE-08 | Wer beide Level spielt, kann die Handlung nacherzählen |
 | 5.5 ✅ | [Syrau](concepts/syrau.md) mit Drachenhöhle und Drachen | Höhlenwände | Boss ist besiegbar, Einzelstück als Beute |
 | 5.7 ✅ | [Plauen 1354, Greiz, Voigtsberg, Mylau und Pöhl](concepts/weitere-orte.md) auf der Reise (27.12.2026) | – | Alle Orte der Geschichte sind spielbar, Plauen ist das Ziel |
 | 5.4g ✅ | Wilma: vier [Aspekte](concepts/held.md) mit acht Fähigkeiten, Schwierigkeit wächst mit (26.12.2026) | GE-07 | Jeder Aspekt bringt sie messbar weiter |
@@ -136,8 +136,8 @@ Ziel ist ein eigenständiges, kostenpflichtiges Action-RPG mit Tower Defense im 
 
 | Paket | Umfang / Abnahme |
 | --- | --- |
-| 6A · Kampagne | kurzer Gegenwartsprolog, Adorf, Syrau, Osterburg, Elsterberg, Neukirchen, Nacht der Glocke; alle notwendigen Teile sammeln und die Handlungsfolge verstehen |
-| 6B · Eigenständiges Finale | Plauen 1354 (Altstadt, mittelalterlicher Schlossberg), letzte Verteidigung, Heinrich als Endgegner, Offenbarung der Ahnen, zwei vollständig erreichbare Enden; kurzer Epilog und Abspann |
+| 6A · Kampagne ◐ (spielbar, 27.12.2026; Spieltests offen) | kurzer Gegenwartsprolog, Adorf, Syrau, Osterburg, Elsterberg, Neukirchen, Nacht der Glocke; alle notwendigen Teile sammeln und die Handlungsfolge verstehen |
+| 6B · Eigenständiges Finale ◐ (spielbar, 27.12.2026; Spieltests offen) | Plauen 1354 (Altstadt, mittelalterlicher Schlossberg), letzte Verteidigung, Heinrich als Endgegner, Offenbarung der Ahnen, zwei vollständig erreichbare Enden; kurzer Epilog und Abspann |
 | 6C · Inhalt und Wiederbespielbarkeit | freiwillige mittelalterliche Abenteuer (Greiz, Voigtsberg, Pöhl, Mylau nach Auswahl), Dungeons, Ausrüstung, Ausbau, Schwierigkeit und freies Spielen; keine zwingende Abhängigkeit von späteren Epochen |
 | 6D · [Endlosmodus](concepts/endlosmodus.md) | eigenständige Partie, unbegrenzte Wellen, aktive Kämpfe, Ausbau, Beute, Schwierigkeit, Rekorde und getrennter stabiler Spielstand; Wellenanbieter und hohe Nachtindizes getestet |
 | Idee · [Dein Ort](concepts/eigener-ort.md) | dritter Modus: eigenen Ort im Vogtland direkt im Spielmenü importieren und verteidigen; erst nach der Kampagne, noch keinem Release zugeordnet |

@@ -190,6 +190,11 @@ def tabellen():
     start = {v["id"]: v["initial"] for v in load("game.json")["variables"]}
     out["vorrat"] = tabelle(["", "Gold", "Holz", "Stein", "Eisen"], [
         ["Zu Beginn", *[str(start[k]) for k in ("gold", "wood", "stone", "iron")]], ["Je Kiste", *[str(b["chest"].get(k, 0)) for k in ("gold", "wood", "stone", "iron")]]])
+    g = b["story"]
+    out["glocke"] = tabelle(["", "Wirkung"], [
+        ["**Glocke**", f"{zahl(g['bellStrokes'])} Schläge im Abstand von {zahl(g['bellBeat'])} Sekunden, je {zahl(g['bellDamage'])} Schaden an allen Untoten im Ort, wo sie zäher sind entsprechend mehr. Wirft leichte Gegner zurück"],
+        ["**Gezeichneter Stumpf**", f"{zahl(100 * g['vineSlow'])} % langsamer im Umkreis von {zahl(g['vineRadius'])} m"],
+        ["**Moosmann als Freund**", f"hält in den großen Nächten alle {zahl(g['vineEvery'])} Sekunden die Horde {zahl(g['vineSeconds'])} Sekunden lang fest"]])
     return out
 
 

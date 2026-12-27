@@ -1,6 +1,6 @@
 # Story
 
-> Status: **Handlung des eigenständigen Mittelalter-Hauptspiels geplant** (vierte Fassung, 27.12.2026). Der kurze Gegenwartsprolog und vier mittelalterliche Orte sind spielbar, die Erzählung und das Finale fehlen noch.
+> Status: **Kampagne von Prolog bis Abspann spielbar** (vierte Fassung, 27.12.2026), siehe [Umsetzung](#umsetzung). Es fehlen Visionen und Erinnerungsfunde, Sprachaufnahmen und der Test mit fremden Spielern.
 >
 > **Release 1.0:** vollständiges kostenpflichtiges Spiel im Jahr 1354 mit Anfang, Ende, Abspann und optionalen Abenteuern. Keine Demo, kein notwendiger DLC. Bronzezeit und Zukunft werden nur nach wirtschaftlichem Erfolg als Erweiterungen oder Fortsetzungen erwogen. Siehe [Fortsetzungen](fortsetzungen.md).
 >
@@ -232,8 +232,9 @@ Wald zwischen den Orten.
   Weihnachtszeit auf dem Tisch.
 - **Im Spiel (erfunden):** Seit dem Riss jagt der Wilde Jäger jede Nacht. Der Moosmann bittet Wilma, Baumstümpfe mit drei Kreuzen zu zeichnen. Jeder
   gezeichnete Stumpf ist ein Schutzplatz: Untote meiden ihn, und der Moosmann lässt dort Ranken wachsen, die Pulks festhalten.
-- **Belohnung:** Er kennt die Löcher im Wald und verrät verborgene Höhlen unter den [Dungeons](dungeons.md). Heilkräuter gibt es obendrein.
-- **Offen:** Modell, Stimme und Klang, der Wilde Jäger als eigener Boss.
+- **Seine Rolle:** eine Nebenaufgabe ([Handbuch](../handbuch/geschichte.md#nebenaufgabe-der-moosmann)). Für die Glocke und das Finale ist er nicht nötig. Drei gezeichnete Stümpfe machen ihn zum Freund: zwei Skillpunkte, und
+  in der Nacht der Glocke und der letzten Nacht hält der Wald die Horde fest.
+- **Offen:** der Wilde Jäger als eigener Boss, verborgene Höhlen unter den [Dungeons](dungeons.md) als weitere Belohnung.
 
 ## Osterburg in Weida
 
@@ -283,7 +284,39 @@ Darum **Bronzezeit statt Antike**: Sie ist hier belegt, passt zum Erz und zu den
 ## Umsetzung
 
 1. ✅ Aus dem Helden wird [Wilma](held.md): Figur, Porträt, Stimme und Texte im Spiel und im Handbuch.
-2. Prolog und Adorf bekommen Sprechblasen, Ahnenerscheinung und eine Bildtafel (GE-08). Die sieben Tutorialschritte bleiben unverändert.
-3. Danach die Mittelalter-Kapitel, beginnend mit der Drachenhöhle ([Roadmap](../roadmap.md)), sowie Nacht der Glocke und eigenständiges Plauen-Finale. Dialoge müssen unabhängig von der gewählten Reihenfolge funktionieren.
-4. Pro Kapitel wenige kurze Visionen, optionale Erinnerungsfunde und sichtbare Spuren; keine verzweigte historische Simulation. Erzählzustände im Spielstand merken und bei Neustart/Laden testen.
-5. Vor dem Release mit unvorbereiteten Spielern prüfen: verständlicher Zeitreisekreis, nachvollziehbare Motivation, faire Schlusswahl und keine vorzeitige Gewissheit über Heinrich oder Wilmas Funke.
+2. ✅ Gespräche und Bildtafeln für alle Kapitel, jedes überspringbar, unabhängig von der gewählten Reihenfolge.
+3. ✅ Fünf Glockenteile, Nacht der Glocke, Finale in Plauen mit drei Phasen des Königs, Enthüllung, zwei Enden, Epilog und Abspann.
+4. ✅ Moosmann als Nebenaufgabe.
+5. Offen: kurze Visionen, optionale Erinnerungsfunde und sichtbare Spuren; keine verzweigte historische Simulation.
+6. Offen: Vor dem Release mit unvorbereiteten Spielern prüfen: verständlicher Zeitreisekreis, nachvollziehbare Motivation, faire Schlusswahl und keine vorzeitige Gewissheit über Heinrich oder Wilmas Funke.
+
+### Eine Szene ändern oder hinzufügen
+
+Alle Texte stehen in `assets/geschichte.json`, Code ist dafür nicht nötig. Jede Szene kommt höchstens einmal, und zwar die erste, die gerade passt.
+
+```json
+{"id": "greiz-ankunft", "when": "arrival", "place": "greiz", "lines": [{"who": "wilma", "text": "Hier riecht es nach Fluss."}]}
+```
+
+| Feld | Bedeutung |
+| --- | --- |
+| `when` | Auslöser, Tabelle unten |
+| `place` | Level, in dem die Szene spielt; ohne Angabe überall |
+| `lines` | Zeilen mit `who` (Kennung aus `people`, ohne Angabe die Chronik) und `text` (kurz, damit er in die Tafel passt) |
+| `title`, `picture` | Bildtafel aus `assets/hud`: Die Zeit steht. Ohne Bild läuft das Gespräch neben dem Spiel |
+| `part` | Glockenteil, das die Szene bringt |
+| `choice` | danach kommt die Schlusswahl |
+
+| Auslöser | Wann |
+| --- | --- |
+| `tutorial`, `tutorial-end` | Anfang und Ende des Prologs |
+| `arrival`, `held` | erster Tag im Ort, Ort gehalten |
+| `cellar`, `cellar-done` | im Dungeon, Anführer besiegt |
+| `parts`, `bell` | alle fünf Teile gefunden, Glocke gegossen |
+| `moss`, `stump-1` bis `stump-3` | erster Ort gehalten, so viele Stümpfe gezeichnet |
+| `last-day`, `king-0` bis `king-2` | Tag vor der letzten Nacht, Zurufe des Königs mitten im Kampf (je eine Zeile) |
+| `finale`, `release`, `horn` | Plauen gehalten, gewähltes Ende |
+
+- **Code:** `story.hpp` (Zustand und Regeln), `storyline.hpp` (Ablauf und Anzeige), `storyart.hpp` (Porträts und Modelle). Zahlen stehen in `balance.json` unter `story`.
+- **Bildtafeln:** `tools/make_story_plates.py` nimmt sie im Spiel auf und malt Himmel und Rahmen dazu.
+- **Prüfung:** `story_test` erzählt die ganze Geschichte ohne Fenster durch. Die CI spielt dazu die Nacht der Glocke und beide Enden.

@@ -519,6 +519,36 @@ def _(i):
     return mono(reverb(out, .4, size=2.2, dark=2600))
 
 
+@effect('glocke-gross', 1, .95)
+def _(i):  # die geweihte Glocke: tiefer Schlag, langer Nachhall, darüber Veits vierter Ton
+    return mono(reverb(mix(7.5, (bell(hertz(note('d3')), 7., 940, 1.2), 0, .95), (bell(hertz(note('d4')), 5., 941), .01, .35), (bell(hertz(note('a4')), 4., 942), .5, .16), (drum(58, 1.1, 1.8, .15, 943), 0, .55)), .4, size=2.6, dark=5200))
+
+
+@effect('chronik', 1, .7)
+def _(i):  # Seite umblättern, dann ein leiser Akkord
+    page = band(noise(.5, 950), 900, 6500) * curve(.5, (0, 0), (.09, 1), (.2, .3), (.3, .8), (.5, 0))
+    return mono(reverb(mix(2.6, (page, 0, .5), *[(bell(hertz(note(n)), 2., 951 + k), .35 + .09 * k, .16) for k, n in enumerate(('d4', 'f4', 'a4'))]), .3, size=1.8, dark=5000))
+
+
+@effect('glockenteil', 1, .85)
+def _(i):  # ein Teil der Glocke gefunden
+    return mono(reverb(mix(3.2, *[(bell(hertz(note(n)), 2.4, 960 + k), .16 * k, .34) for k, n in enumerate(('d4', 'a4', 'd5', 'f#5'))], *[(brass(hertz(note(n)), 1.1, 966 + k), .5, .2) for k, n in enumerate(('d4', 'f#4', 'a4'))]), .3, size=1.8, dark=6000))
+
+
+@effect('drei-kreuze', 1, .85)
+def _(i):  # drei Axthiebe in Holz
+    out = np.zeros(int(1.9 * RATE))
+    for k in range(3): place(out, knock([(170, 1, .06), (410, .7, .035), (980, .5, .015), (2300, .3, .006)], .35, 970 + k, .5), .05 + .42 * k, .9)
+    place(out, creak(.5, 12, 26, 975), 1.3, .3)
+    return out
+
+
+@effect('ranken', 1, .85)
+def _(i):  # Ranken schießen aus dem Boden
+    leaves = band(noise(2., 980), 500, 5200) * curve(2., (0, 0), (.15, 1), (.7, .5), (2., 0))
+    return mono(reverb(mix(2.3, (creak(1.7, 30, 9, 981), 0, .7), (leaves, 0, .32), (drum(52, .9, 1.4, .2, 982), .02, .5)), .2, size=1.4, dark=4200))
+
+
 @effect('muenzen', 3, .7)
 def _(i):
     return mix(.7, (coins(6, .22, 165 + i), 0, .9))

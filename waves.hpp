@@ -33,6 +33,9 @@ struct Waves {
     int sieges = 0;        // Zombie-Katapulte im Feld
     int lives = placeLives, nights = 0; // Leben des Ortes, überstandene Nächte
     float tough = 1.f;     // so viel zäher sind die Untoten dieser Nacht
+    float crown = 1.f;     // und der König noch einmal, im Finale
+    float kingShare() const { return king / (tough * crown * kingType.health); }
+    int kingStep(float health) const { return towerdefense::kingPhase(health / (tough * crown)); }
     bool fallen = false;   // keine Leben mehr: Der Ort ist verloren
     int alive() const { return left + number - arrived - defeated; }
 };
@@ -125,15 +128,15 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 for (const auto entity : reports) registry.destroy(entity);
                 if (health > 0.f && health < waves.king) {
                     const std::string king = enemyName(kingType, waves.kingNumber);
-                    for (int called = (kingPhase(health / waves.tough) - waves.kingPhase) * kingHelpers; called > 0; --called) {
+                    for (int called = (waves.kingStep(health) - waves.kingPhase) * kingHelpers; called > 0; --called) {
                         auto helper = spawnOf(zombieType, ++waves.number, waves.tough);
                         helper.near = king; // geht seinen restlichen Weg mit
                         helper.route.clear();
                         registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(helper));
                     }
-                    if (kingPhase(health / waves.tough) == 2 && waves.kingPhase < 2)
+                    if (waves.kingStep(health) == 2 && waves.kingPhase < 2)
                         registry.emplace<runtime::ChangeRequest>(registry.create(), runtime::ChangeRequest{king, kingRagePace, kingRageStrength});
-                    waves.kingPhase = kingPhase(health / waves.tough);
+                    waves.kingPhase = waves.kingStep(health);
                     waves.king = health;
                 }
 
@@ -209,7 +212,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 if (!waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
                     waves.number == waves.arrived + waves.defeated) {
                     // Nach der letzten Nacht bleibt der Tag stehen; der Ort ist gehalten.
-                    const int day = std::min(clock.day + 1, lastDay());
+                    const int day = std::min(clock.day + 1, std::max(clock.day, lastDay()));
                     registry.each<Clock>([&](entity::Entity, Clock& value) {
                         value.day = day; // die gezählten Tastendrücke bleiben
                         value.phase = Phase::Day;
@@ -227,8 +230,16 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     ++waves.number;
                     --waves.left;
                     waves.sieges += &type == &siegeType;
-                    if (&type == &kingType) waves.king = type.health * waves.tough, waves.kingPhase = 0, waves.kingNumber = waves.number;
-                    registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(type, waves.number, waves.tough));
+                    auto enemy = spawnOf(type, waves.number, waves.tough);
+                    if (&type == &kingType) {
+                        waves.crown = finaleHere(registry) ? finalKingHealth : 1.f;
+                        waves.king = type.health * waves.tough * waves.crown;
+                        waves.kingPhase = 0;
+                        waves.kingNumber = waves.number;
+                        enemy.health = waves.king;
+                        if (waves.crown > 1.f) enemy.leave = {}; // hier fliegt er nicht davon, hier fällt sein Helm
+                    }
+                    registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(enemy));
                 }
                 *registry.get<Waves>(state) = waves;
             }};
@@ -243,7 +254,7 @@ inline std::string arrivedText(const fuhgame::entity::Registry& registry) {
 inline std::string defeatedText(const fuhgame::entity::Registry& registry) {
     Waves waves;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& value) { waves = value; });
-    const std::string king = waves.king < 0.f ? "" : "KÖNIG " + std::to_string(int(std::ceil(100.f * waves.king / (waves.tough * kingType.health)))) + " %" +
+    const std::string king = waves.king < 0.f ? "" : "KÖNIG " + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %" +
                                                         (waves.kingPhase == 2 ? " (rasend)" : "") + ", ";
     return king + "Besiegt: " + std::to_string(waves.defeated);
 }

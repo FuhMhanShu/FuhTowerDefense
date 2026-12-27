@@ -1,0 +1,763 @@
+{
+ "formatVersion": 1,
+ "people": [
+  {
+   "id": "wilma",
+   "name": "Wilma",
+   "picture": "hero"
+  },
+  {
+   "id": "jana",
+   "name": "Jana",
+   "picture": "face-jana"
+  },
+  {
+   "id": "marga",
+   "name": "Marga",
+   "picture": "face-marga"
+  },
+  {
+   "id": "heinrich",
+   "name": "Vogt Heinrich",
+   "picture": "face-heinrich"
+  },
+  {
+   "id": "anselm",
+   "name": "Bruder Anselm",
+   "picture": "face-anselm"
+  },
+  {
+   "id": "veit",
+   "name": "Veit",
+   "picture": "face-veit"
+  },
+  {
+   "id": "koenig",
+   "name": "Der König",
+   "picture": "face-king"
+  },
+  {
+   "id": "toter",
+   "name": "Heinrich",
+   "picture": "face-dead"
+  },
+  {
+   "id": "moosmann",
+   "name": "Der Moosmann",
+   "picture": "face-moss"
+  },
+  {
+   "id": "ahnen",
+   "name": "Die Ahnen",
+   "picture": "face-ahnen"
+  },
+  {
+   "id": "leute",
+   "name": "Die Leute",
+   "picture": "face-leute"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "prolog",
+   "when": "tutorial",
+   "lines": [
+    [
+     "jana",
+     "Du siehst aus, als kämst du aus einem Märchen. War der Markt so schlimm?"
+    ],
+    [
+     "wilma",
+     "Frag nicht. Drei Tage Regen und ein Ritter mit Funkgerät. Hast du das Beben gespürt?"
+    ]
+   ]
+  },
+  {
+   "id": "prolog-ende",
+   "when": "tutorial-end",
+   "lines": [
+    [
+     "wilma",
+     "Hörst du die Glocke? Da drüben ist jemand. Die Frau im Dunst sieht aus wie auf unserem Familienbild."
+    ],
+    [
+     "jana",
+     "Du weißt nicht, was da drüben ist."
+    ],
+    [
+     "wilma",
+     "Nein. Aber ich weiß, wer hinter mir steht."
+    ]
+   ]
+  },
+  {
+   "id": "adorf-ankunft",
+   "when": "arrival",
+   "place": "adorf",
+   "lines": [
+    [
+     "marga",
+     "Ihr seid kein Ritter."
+    ],
+    [
+     "wilma",
+     "Woran sieht man das?"
+    ],
+    [
+     "marga",
+     "Ihr habt Euch bei der Magd bedankt. Und Eure Flügel sind aus Blech."
+    ],
+    [
+     "marga",
+     "Ich gieße Glocken. Eine aus dem richtigen Erz treibt die Toten zurück, sagt man. Helft uns fünf Nächte, dann helfe ich Euch."
+    ]
+   ]
+  },
+  {
+   "id": "gruft",
+   "when": "cellar",
+   "place": "gruft",
+   "lines": [
+    [
+     "wilma",
+     "Riecht nach Keller und schlechtem Gewissen. Irgendwo hier liegt Margas Klöppel."
+    ]
+   ]
+  },
+  {
+   "id": "gruft-ende",
+   "when": "cellar-done",
+   "place": "gruft",
+   "part": "kloeppel",
+   "lines": [
+    [
+     "wilma",
+     "Schwer wie ein Amboss. Das ist der Klöppel! Marga wird Augen machen."
+    ]
+   ]
+  },
+  {
+   "id": "adorf-gehalten",
+   "when": "held",
+   "place": "adorf",
+   "lines": [
+    [
+     "marga",
+     "Fünf Nächte. Ihr steht noch, wir stehen noch. So etwas habe ich lange nicht gezählt."
+    ],
+    [
+     "marga",
+     "Eine geweihte Glocke braucht fünf Dinge: Klöppel, Erz, Krone, Form und den richtigen Ton. Sie liegen übers ganze Land verstreut."
+    ],
+    [
+     "wilma",
+     "Dann sammle ich eben. Auf dem Markt nennt man das Schnäppchenjagd."
+    ]
+   ]
+  },
+  {
+   "id": "syrau-ankunft",
+   "when": "arrival",
+   "place": "syrau",
+   "lines": [
+    [
+     "leute",
+     "Unter dem Dorf raucht es. Und wenn es raucht, dann schnarcht es."
+    ],
+    [
+     "wilma",
+     "Schnarchende Berge. Natürlich. Wo ist der Eingang?"
+    ]
+   ]
+  },
+  {
+   "id": "drache",
+   "when": "cellar",
+   "place": "drachenhoehle",
+   "lines": [
+    [
+     "wilma",
+     "Zwei Tore, in den Stein geritzt. Und darunter ein Mann, schwarz vom Ruß. Gerade eben stand er noch dort."
+    ]
+   ]
+  },
+  {
+   "id": "drache-ende",
+   "when": "cellar-done",
+   "place": "drachenhoehle",
+   "part": "erz",
+   "lines": [
+    [
+     "wilma",
+     "Kupfer und Zinn, älter als jede Burg hier. Das ist das Erz. Danke fürs Aufpassen, Großer."
+    ]
+   ]
+  },
+  {
+   "id": "syrau-gehalten",
+   "when": "held",
+   "place": "syrau",
+   "lines": [
+    [
+     "leute",
+     "Die Rippen halten, das Dorf hält. Nehmt vom Erz, so viel Ihr tragen könnt."
+    ],
+    [
+     "wilma",
+     "Ich habe nach dem Mann im Ruß gefragt. Niemand kennt ihn. Er sah aus, als würde er auf jemanden warten."
+    ]
+   ]
+  },
+  {
+   "id": "osterburg-ankunft",
+   "when": "arrival",
+   "place": "osterburg",
+   "lines": [
+    [
+     "heinrich",
+     "Wer kommt da? Nennt Euren Namen, Ritter!"
+    ],
+    [
+     "wilma",
+     "Wilm. Wilm vom Milmesgrund."
+    ],
+    [
+     "heinrich",
+     "Nie gehört. Aber Ihr kommt, wenn andere reiten. Ich bin Heinrich, Vogt von Plauen, ohne Plauen. Stellt Euch neben mich."
+    ]
+   ]
+  },
+  {
+   "id": "osterburg-gehalten",
+   "when": "held",
+   "place": "osterburg",
+   "part": "krone",
+   "lines": [
+    [
+     "heinrich",
+     "Man hat mir die Stadt genommen, Wilm. Meine Leute sollen nie wieder jemanden brauchen, der zu spät kommt."
+    ],
+    [
+     "heinrich",
+     "Nehmt meine Krone für Eure Glocke. Gold hält keine Mauer."
+    ],
+    [
+     "wilma",
+     "Und Ihr? Was hält Euch?"
+    ],
+    [
+     "heinrich",
+     "Ein Schwur. Ich lasse keinen gehen, solange dieses Land in Gefahr ist. Keinen."
+    ]
+   ]
+  },
+  {
+   "id": "elsterberg-ankunft",
+   "when": "arrival",
+   "place": "elsterberg",
+   "lines": [
+    [
+     "anselm",
+     "Im Namen des Herrn, duckt Euch! Oder nein, bleibt stehen. Ich zeichne gerade."
+    ],
+    [
+     "wilma",
+     "Ihr zeichnet? Jetzt?"
+    ],
+    [
+     "anselm",
+     "Einer muss aufschreiben, wie es wirklich war. Wer gewinnt, vergisst gern die Hälfte."
+    ]
+   ]
+  },
+  {
+   "id": "elsterberg-gehalten",
+   "when": "held",
+   "place": "elsterberg",
+   "part": "form",
+   "lines": [
+    [
+     "anselm",
+     "Die Gussform ist heil. Ich habe darauf geschlafen, das war klug und unbequem."
+    ],
+    [
+     "wilma",
+     "Schreibt auch auf, dass hier auf beiden Seiten Leute gefroren haben."
+    ],
+    [
+     "anselm",
+     "Steht schon da. Und nun beschreibt mir noch einmal diesen Wagen ohne Pferde."
+    ]
+   ]
+  },
+  {
+   "id": "markneukirchen-ankunft",
+   "when": "arrival",
+   "place": "markneukirchen",
+   "lines": [
+    [
+     "veit",
+     "Hört Ihr das? Die Toten spielen Geigen, die es noch gar nicht gibt."
+    ],
+    [
+     "wilma",
+     "Ich weiß. Bei mir daheim kommen sie aus genau diesem Ort."
+    ],
+    [
+     "veit",
+     "Dann baut sie also jemand. Gut. Eine schreckliche Musik, aber eine schöne Nachricht."
+    ]
+   ]
+  },
+  {
+   "id": "markneukirchen-gehalten",
+   "when": "held",
+   "place": "markneukirchen",
+   "part": "ton",
+   "lines": [
+    [
+     "veit",
+     "Habt Ihr es gesehen? Bei diesem einen Ton hat der Kapellmeister die Geige sinken lassen. Als wäre er müde."
+    ],
+    [
+     "wilma",
+     "Er ruft sie mit drei Tönen. Und du hast den vierten gefunden."
+    ],
+    [
+     "veit",
+     "Den, der sie heimschickt."
+    ]
+   ]
+  },
+  {
+   "id": "greiz-ankunft",
+   "when": "arrival",
+   "place": "greiz",
+   "lines": [
+    [
+     "leute",
+     "Der Vogt schützt uns, heißt es. Wir sehen nur, dass er Brot und Söhne holt."
+    ],
+    [
+     "wilma",
+     "Heute schützt euch jemand, der nur ein Frühstück will."
+    ]
+   ]
+  },
+  {
+   "id": "greiz-gehalten",
+   "when": "held",
+   "place": "greiz",
+   "lines": [
+    [
+     "leute",
+     "Ihr habt nichts verlangt. Das erzählen wir weiter, bis nach Plauen."
+    ]
+   ]
+  },
+  {
+   "id": "voigtsberg-ankunft",
+   "when": "arrival",
+   "place": "voigtsberg",
+   "lines": [
+    [
+     "leute",
+     "Hinter der Mauer ist Platz für hundert. Wir sind dreihundert."
+    ],
+    [
+     "wilma",
+     "Dann halten wir sie eben schon davor auf."
+    ]
+   ]
+  },
+  {
+   "id": "voigtsberg-gehalten",
+   "when": "held",
+   "place": "voigtsberg",
+   "lines": [
+    [
+     "leute",
+     "Alle dreihundert sind noch da. Und das Tor war die ganze Zeit offen."
+    ]
+   ]
+  },
+  {
+   "id": "mylau-ankunft",
+   "when": "arrival",
+   "place": "mylau",
+   "lines": [
+    [
+     "leute",
+     "Ihr kommt von Heinrichs Seite? Dann seid Ihr unser Feind."
+    ],
+    [
+     "wilma",
+     "Ich komme von der Seite, auf der die Toten nicht stehen. Rückt mal ein Stück."
+    ]
+   ]
+  },
+  {
+   "id": "mylau-gehalten",
+   "when": "held",
+   "place": "mylau",
+   "lines": [
+    [
+     "leute",
+     "Wir haben seine Burgen verbrannt. Und er unsere Höfe. Vielleicht reicht es jetzt."
+    ],
+    [
+     "wilma",
+     "Das sagt ihr ihm am besten selbst."
+    ]
+   ]
+  },
+  {
+   "id": "poehl-ankunft",
+   "when": "arrival",
+   "place": "poehl",
+   "lines": [
+    [
+     "leute",
+     "Hier war es immer still. Das Tal hat uns nie jemand streitig gemacht."
+    ],
+    [
+     "wilma",
+     "Ich kenne es auch still. Nur mit mehr Wasser."
+    ]
+   ]
+  },
+  {
+   "id": "poehl-gehalten",
+   "when": "held",
+   "place": "poehl",
+   "lines": [
+    [
+     "leute",
+     "Nehmt den kleinen Holzvogel. Er gehört unserer Tochter. Sie sagt, Ihr sollt wissen, dass hier jemand gewohnt hat."
+    ],
+    [
+     "wilma",
+     "Das vergesse ich nicht. Auch in siebenhundert Jahren nicht."
+    ]
+   ]
+  },
+  {
+   "id": "moosmann-ruf",
+   "when": "moss",
+   "lines": [
+    [
+     "moosmann",
+     "Pst! Du da, mit den Blechflügeln. Tritt nicht auf mich."
+    ],
+    [
+     "wilma",
+     "Das Moos redet."
+    ],
+    [
+     "moosmann",
+     "Der Wilde Jäger hetzt mich, jede Nacht. Nur auf einem Stumpf mit drei Kreuzen lässt er mich in Ruhe. Zeichnest du mir drei? In jedem Ort steht einer."
+    ]
+   ]
+  },
+  {
+   "id": "teile-komplett",
+   "when": "parts",
+   "place": "adorf",
+   "lines": [
+    [
+     "marga",
+     "Klöppel, Erz, Krone, Form und Ton. Ich hätte gewettet, dass Euch unterwegs der Drache frisst."
+    ],
+    [
+     "marga",
+     "Heute Nacht gießen wir. Aber er wird es hören, und er wird alles schicken, was er hat."
+    ],
+    [
+     "wilma",
+     "Dann soll er. Sag mir nur, wann das Ding klingt."
+    ]
+   ]
+  },
+  {
+   "id": "nacht-der-glocke",
+   "when": "bell",
+   "place": "adorf",
+   "title": "Die Nacht der Glocke",
+   "picture": "tafel-glocke",
+   "lines": [
+    [
+     "marga",
+     "Hört Ihr? Sie singt noch. Alle Toten der Stadt sind einfach umgefallen."
+    ],
+    [
+     "wilma",
+     "Bis auf einen. Der König hat sich umgedreht und ist gegangen. Kein Wort, kein Horn."
+    ],
+    [
+     "veit",
+     "Und jetzt ruft er wieder. Von Plauen her."
+    ],
+    [
+     "wilma",
+     "Dann muss die Glocke dorthin, wo er seinen Schwur geleistet hat. Heinrich wollte doch auch nach Plauen. Hat ihn jemand gesehen?"
+    ],
+    [
+     "marga",
+     "Seit Tagen nicht."
+    ]
+   ]
+  },
+  {
+   "id": "stumpf-1",
+   "when": "stump-1",
+   "lines": [
+    [
+     "moosmann",
+     "Drei Kreuze, sauber geschlagen. Hier sitze ich gut. Die Ranken wachsen heute Nacht für dich."
+    ]
+   ]
+  },
+  {
+   "id": "stumpf-2",
+   "when": "stump-2",
+   "lines": [
+    [
+     "moosmann",
+     "Zwei! Der Jäger ist gestern im Kreis geritten. Ich habe gelacht, bis mir die Flechten wackelten."
+    ]
+   ]
+  },
+  {
+   "id": "stumpf-3",
+   "when": "stump-3",
+   "lines": [
+    [
+     "moosmann",
+     "Drei Stümpfe, drei Schritte, und kein Jäger holt mich mehr ein."
+    ],
+    [
+     "moosmann",
+     "Wenn dein König alles schickt, was er hat, dann schicke ich den Wald. Versprochen ist versprochen."
+    ],
+    [
+     "wilma",
+     "Ich habe jetzt einen Wald. Jana glaubt mir kein Wort."
+    ]
+   ]
+  },
+  {
+   "id": "plauen-ankunft",
+   "when": "arrival",
+   "place": "plauen",
+   "lines": [
+    [
+     "veit",
+     "Da ist es also. Seine Stadt, sein Berg, seine Mauer. Und kein Wächter auf dem Turm."
+    ],
+    [
+     "wilma",
+     "Jana wohnt da unten. In siebenhundert Jahren. Also nicht so viel kaputtmachen, ja?"
+    ],
+    [
+     "marga",
+     "Fünf Nächte, dann ist Blutmond. Wir bringen die Glocke auf den Berg."
+    ]
+   ]
+  },
+  {
+   "id": "letzte-nacht",
+   "when": "last-day",
+   "place": "plauen",
+   "lines": [
+    [
+     "anselm",
+     "Ich habe die Alten gefragt. Der König ruft jeden bei seinem Namen. Er kennt sie alle, jeden Einzelnen."
+    ],
+    [
+     "wilma",
+     "So redet kein Eroberer. So redet einer, der niemanden verlieren will."
+    ],
+    [
+     "marga",
+     "Heute Nacht läuten wir. Seid bereit."
+    ]
+   ]
+  },
+  {
+   "id": "koenig-0",
+   "when": "king-0",
+   "place": "plauen",
+   "lines": [
+    [
+     "koenig",
+     "Zu mir. Alle. Keiner bleibt zurück."
+    ]
+   ]
+  },
+  {
+   "id": "koenig-1",
+   "when": "king-1",
+   "place": "plauen",
+   "lines": [
+    [
+     "koenig",
+     "Diese Stadt ... ich kenne diese Stadt."
+    ]
+   ]
+  },
+  {
+   "id": "koenig-2",
+   "when": "king-2",
+   "place": "plauen",
+   "lines": [
+    [
+     "koenig",
+     "Wilm? Ihr kommt, wenn andere reiten ..."
+    ]
+   ]
+  },
+  {
+   "id": "enthuellung",
+   "when": "finale",
+   "place": "plauen",
+   "title": "Der letzte Ruf",
+   "picture": "tafel-enthuellung",
+   "choice": true,
+   "lines": [
+    [
+     "",
+     "Der Helm bricht. Darunter ist kein Fremder."
+    ],
+    [
+     "wilma",
+     "Heinrich."
+    ],
+    [
+     "toter",
+     "Ich habe geschworen, dieses Land zu schützen. Wann sind meine Leute zu Feinden geworden?"
+    ],
+    [
+     "wilma",
+     "Als dir das Land wichtiger wurde als die Menschen darin."
+    ],
+    [
+     "ahnen",
+     "Der Funke war nie zum Herrschen da, Kind. Er hält nur deine Seele wach."
+    ],
+    [
+     "veit",
+     "Der vierte Ton, Wilma! Die Glocke kann den Schwur lösen. Aber einer muss die Toten gehen lassen."
+    ]
+   ]
+  },
+  {
+   "id": "ende-entlassen",
+   "when": "release",
+   "place": "plauen",
+   "title": "Geht heim",
+   "picture": "tafel-entlassen",
+   "lines": [
+    [
+     "wilma",
+     "Schau hin, Heinrich. Sie halten einander fest. Dafür brauchen sie keinen, der nie schläft."
+    ],
+    [
+     "toter",
+     "Konrad. Grete. Der kleine Hans vom Tor. Ihr habt lange genug gewacht."
+    ],
+    [
+     "toter",
+     "Geht heim."
+    ],
+    [
+     "",
+     "Einer nach dem anderen legen sie die Waffen nieder. Als der Letzte gegangen ist, schließt sich der Riss. Wilma ist wieder sterblich, und es fühlt sich gut an."
+    ]
+   ]
+  },
+  {
+   "id": "ende-horn",
+   "when": "horn",
+   "place": "plauen",
+   "title": "Die Vögtin",
+   "picture": "tafel-horn",
+   "lines": [
+    [
+     "wilma",
+     "Gib mir das Horn. Du hast lange genug allein aufgepasst."
+    ],
+    [
+     "toter",
+     "Es ist schwer."
+    ],
+    [
+     "wilma",
+     "Ich weiß. Deshalb blase ich es nur ein einziges Mal: Ihr seid entlassen. Alle."
+    ],
+    [
+     "",
+     "Das Land hat eine neue Vögtin. Sie ruft niemanden, der nicht kommen will. Und wer Hilfe braucht, muss nicht mehr schwören."
+    ]
+   ]
+  },
+  {
+   "id": "epilog-entlassen",
+   "when": "release",
+   "place": "plauen",
+   "title": "Plauen, heute",
+   "picture": "tafel-epilog",
+   "lines": [
+    [
+     "jana",
+     "Das waren zwei Minuten! Der Kaffee ist noch warm. Warum weinst du?"
+    ],
+    [
+     "wilma",
+     "Zeig mir mal die alte Chronik aus dem Museum. Da, das ist unser Wohnmobil."
+    ],
+    [
+     "jana",
+     "Wer malt denn 1354 ein Wohnmobil?"
+    ],
+    [
+     "wilma",
+     "Einer, der aufgeschrieben hat, wie es wirklich war."
+    ]
+   ]
+  },
+  {
+   "id": "epilog-horn",
+   "when": "horn",
+   "place": "plauen",
+   "title": "Plauen, heute",
+   "picture": "tafel-epilog",
+   "lines": [
+    [
+     "jana",
+     "Das waren zwei Minuten! Und seit wann hast du ein Horn?"
+    ],
+    [
+     "wilma",
+     "Seit 1354. Es schweigt, und das soll es auch. Zeig mir mal die alte Chronik aus dem Museum."
+    ],
+    [
+     "jana",
+     "Hier ist eine Vögtin drin. Die hat Flügel aus Blech."
+    ],
+    [
+     "wilma",
+     "Blech ist besser als sein Ruf."
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "Call of the Vogt",
+  "Idee, Spiel und Engine: FuhMhanShu",
+  "Gebaut mit FuhGameEngine, FuhGlGraphics und FuhGLCore",
+  "Karten und Gelände: siehe Startbildschirm und CREDITS.md",
+  "Nach echten Orten und Sagen des Vogtlands",
+    "Wilma, die Toten und der Schwur sind erfunden",
+  "Danke fürs Spielen!"
+ ]
+}

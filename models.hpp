@@ -15,6 +15,7 @@
 #include "musikstadt.hpp"
 #include "osterburg.hpp"
 #include "powermodels.hpp"
+#include "storyart.hpp"
 #include "props.hpp"
 #include "siedlung.hpp"
 #include "siege.hpp"
@@ -48,10 +49,10 @@ inline void standing(fuhgame::project::ModelMesh& model) {
     else if (is({"hedge", "hay-cart", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock", "sitzgruppe"})) {
         model.solid = ModelSolid::Box;
         model.stand = ModelStand::Lean;
-    } else if (is({"haystack", "wohnmobil"})) model.solid = ModelSolid::Box;
+    } else if (is({"haystack", "wohnmobil", "glocke"})) model.solid = ModelSolid::Box;
     else if (model.name == "windmill") model.solid = ModelSolid::Mesh;
     else if (is({"field-tools", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch",
-             "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
+             "stumpf", "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
     else if (model.name == "lantern") model.stand = ModelStand::Follow; // steht neben dem Weg
 }
 
@@ -239,6 +240,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     for (auto& model : players.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
     for (auto& model : powermodels::models()) models.push_back(std::move(model));
+    for (auto& model : storyart::models()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));
     // Siedlung von heute (Level „Am Milmesgrund“), siehe siedlung.hpp und vorstadt.hpp
     for (auto& group : homes.get()) {

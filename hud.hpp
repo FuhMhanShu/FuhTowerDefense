@@ -15,6 +15,7 @@
 #include "placing.hpp"
 #include "powers.hpp"
 #include "skills.hpp"
+#include "storyline.hpp"
 #include "slots.hpp"
 #include "traps.hpp"
 #include "tutorial.hpp"
@@ -405,7 +406,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         if (clock.phase == Phase::Day && !resting) hud.corner.push_back({"night", "moon", "Nacht starten", "N"});
         // Mauer, König und Turm: was nachts am dringendsten ist.
         const auto walls = hudState<Walls>(registry);
-        if (waves.king >= 0.f) hud.warning = "König: " + std::to_string(int(std::ceil(100.f * waves.king / (waves.tough * kingType.health)))) + " %";
+        if (waves.king >= 0.f) hud.warning = "König: " + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %";
         else if (waves.sieges > 0 && clock.phase == Phase::Night && std::fmod(waves.time, 8.0) < 4.0) hud.warning = "Zombie-Katapult! Schick Wilma hinaus"; // im Wechsel mit dem Angriff
         else if (!walls.attacked.empty())
             hud.warning = walls.stage.at(walls.attacked) > 0 ? "Angriff auf " + std::string(isGate(walls.attacked) ? "Tor " : "Mauer ") + std::to_string(numberOf(walls.attacked)) + "!" : "Durchbruch!";
@@ -422,6 +423,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     }
     if (!dungeon) rageHud(registry, hud);
     if (!dungeon) journeyHud(registry, hud);
+    storyHud(registry, hud);
     if (!building && !hud.board) aspectHud(registry, hud), inventoryHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairText(registry); near.find("noch ") != std::string::npos) hud.warning = near;
