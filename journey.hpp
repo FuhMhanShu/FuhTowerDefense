@@ -35,6 +35,19 @@ struct Way {
     float x = 0.f, y = 0.f;
     bool left = false;
 };
+/// Unterwelt unter einem Ort: Der Eingang heißt oben immer „gruft“, unten führt „treppe“ zurück. Die Uhr läuft weiter.
+struct Cellar {
+    const char *owner, *level;        ///< Ort oben, Level unten
+    const char *name, *part;          ///< für den Spieler; Fach im Spielstand und in balance.json
+    const char *room, *keeper, *find; ///< Fundorte 1 und 2, der Boss am dritten, sein Schatz
+    const char *shut;                 ///< Antwort bei Nacht
+};
+inline constexpr std::array<Cellar, 2> cellars{{{"adorf", "gruft", "Gruft", "crypt", "Sarkophag", "Gruftherr", "Glockenklöppel", "Die Gruft bleibt nachts zu"},
+                                                {"syrau", "drachenhoehle", "Drachenhöhle", "cave", "Knochenlager", "Drache", "Glockenerz", "Nachts bleibt die Höhle zu"}}};
+inline int cellarOf(const std::string& level) { ///< Nummer der Unterwelt, oben wie unten; sonst -1
+    for (std::size_t i = 0; i < cellars.size(); ++i) if (level == cellars[i].owner || level == cellars[i].level) return int(i);
+    return -1;
+}
 inline std::vector<Place> places;     ///< der erste ist der Anfang der Reise
 inline std::vector<Way> ways;
 inline std::vector<std::array<int, 2>> roads;

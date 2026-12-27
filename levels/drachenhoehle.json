@@ -1,0 +1,225 @@
+{
+  "formatVersion": 2,
+  "id": "drachenhoehle",
+  "mode": "authored",
+  "authored": [
+    {
+      "id": "spawn",
+      "prefabAsset": "spawn_point",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -1,
+          -0.65,
+          -1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ankunft",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -1,
+          -0.65,
+          -1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "treppe",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -4.4,
+          -0.6,
+          -4.6
+        ],
+        "rotation-degrees": [
+          0,
+          222,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "kamera",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lair-1",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -20.5,
+          -0.5,
+          0.5
+        ],
+        "rotation-degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lair-2",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          15.5,
+          -0.4,
+          31
+        ],
+        "rotation-degrees": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "lair-3",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          70,
+          -0.55,
+          -13
+        ],
+        "rotation-degrees": [
+          0,
+          270,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "schlafplatz",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          70,
+          -0.2,
+          -13
+        ],
+        "rotation-degrees": [
+          0,
+          280,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "generator": null,
+  "overrides": [],
+  "world": {
+    "kind": "dungeon",
+    "seed": 2,
+    "era": "medieval",
+    "gridWidth": 5,
+    "gridDepth": 5,
+    "roomCount": 7,
+    "loops": 1,
+    "largeRoomChance": 0.4,
+    "cellSize": 9,
+    "doorChance": 0,
+    "furnish": true,
+    "ornate": true,
+    "grandRooms": 2,
+    "cave": 1,
+    "rugged": 1,
+    "water": 0.45,
+    "crystals": 0.35,
+    "fungi": 0.2,
+    "decay": 0.7,
+    "gloom": 0.85
+  },
+  "logic": {
+    "variables": [],
+    "timers": [],
+    "rules": [
+      {
+        "id": "level-start",
+        "when": {
+          "event": "start"
+        },
+        "then": [
+          {
+            "do": "message",
+            "text": "Drachenhöhle Syrau (Verlauf erfunden): Warmer Wind weht dir entgegen. Er atmet."
+          }
+        ]
+      }
+    ]
+  }
+}

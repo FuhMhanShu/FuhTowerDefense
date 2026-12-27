@@ -408,7 +408,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     face.picture = clock.phase == Phase::Night && weather == WeatherKind::Sunny ? "moon" : skies[int(weather)];
     face.title = (clock.phase == Phase::Night ? "Nacht " : "Tag ") + std::to_string(clock.day);
     if (clock.phase == Phase::Day) {
-        face.text = std::to_string(int(clock.hour) % 24) + " Uhr" + (dungeon && !onTheWay(registry) ? ", Gruft" : "");
+        face.text = std::to_string(int(clock.hour) % 24) + " Uhr" + (dungeon && !onTheWay(registry) ? std::string(", ") + cellars[std::size_t(std::max(0, cellarOf(currentLevel(registry).id)))].name : std::string());
         face.progress = float(std::clamp(1.0 - clock.time / daySeconds, 0.0, 1.0));
     } else if (clock.phase == Phase::Dusk) {
         face.text = "Sie kommen!";

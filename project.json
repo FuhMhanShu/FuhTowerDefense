@@ -12,7 +12,9 @@
     "levels/raubritterkeller.json",
     "levels/versunkene-kapelle.json",
     "levels/alter-stollen.json",
-    "levels/markneukirchen.json"
+    "levels/markneukirchen.json",
+    "levels/syrau.json",
+    "levels/drachenhoehle.json"
   ],
   "game": "game.json",
   "audio": "audio.json",
@@ -181,6 +183,14 @@
       "path": "assets/geo/markneukirchen_features.json"
     },
     {
+      "id": "syrau-heightmap",
+      "path": "assets/geo/syrau.png"
+    },
+    {
+      "id": "syrau-features",
+      "path": "assets/geo/syrau_features.json"
+    },
+    {
       "id": "barrel-blast",
       "path": "effects/barrel-blast.vfx.json"
     },
@@ -219,6 +229,10 @@
     {
       "id": "gruft-schein",
       "path": "effects/gruft-schein.vfx.json"
+    },
+    {
+      "id": "hoehlen-schein",
+      "path": "effects/hoehlen-schein.vfx.json"
     },
     {
       "id": "riss-wirbel",

@@ -160,6 +160,7 @@ def tabellen():
     out["fundorte"] = orte(("Grab 1", "Grab 2", "Höhle"), b["lairs"])
     out["wege"] = orte(("Kammer 1", "Kammer 2", "ganz hinten"), b["ways"], "Anführer")
     out["gruft"] = orte(("Sarkophag 1", "Sarkophag 2", "Altar"), b["crypt"])
+    out["drachenhoehle"] = orte(("Knochenlager 1", "Knochenlager 2", "Hort"), b["cave"], "Drache")
     start = {v["id"]: v["initial"] for v in load("game.json")["variables"]}
     out["vorrat"] = tabelle(["", "Gold", "Holz", "Stein", "Eisen"], [
         ["Zu Beginn", *[str(start[k]) for k in ("gold", "wood", "stone", "iron")]], ["Je Kiste", *[str(b["chest"].get(k, 0)) for k in ("gold", "wood", "stone", "iron")]]])

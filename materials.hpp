@@ -51,6 +51,11 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
     if (is({"siedlung-"})) // Kleinteile an den Häusern; Putz und Ziegel sind eigene Texturen
         return {{{.44f, .15f, .09f}, "masonry"}, {{.46f, .44f, .41f}, "rock"}, {{.66f, .45f, .27f}, "planks"}, {{.36f, .21f, .09f}, "planks"}, {{.36f, .62f, .16f}, "leaves"}, {{1.f, .78f, .15f}, "glow"},
                 {{.30f, .30f, .30f}, "plain"}, {{.40f, .40f, .40f}, "plain"}, {{.50f, .50f, .50f}, "plain"}, {{.20f, .21f, .24f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};
+    if (is({"cave-light"})) return {{{1.f, .45f, .10f}, "glow"}, {{1.f, .84f, .30f}, "glow"}};
+    if (is({"dragon"})) // Schuppen und Horn glatt mit Licht, Haut der Flügel wie Leder; Augen und Feuer leuchten
+        return {{{.52f, .17f, .09f}, "skin"}, {{.30f, .09f, .07f}, "skin"}, {{.80f, .60f, .30f}, "skin"}, {{.62f, .26f, .12f}, "skin"}, {{.533f, .224f, .103f}, "skin"}, {{.23f, .42f, .33f}, "plain"}, {{.86f, .80f, .64f}, "plain"},
+                {{.36f, .05f, .05f}, "plain"}, {{1.f, .62f, .08f}, "glow"}, {{1.f, .45f, .10f}, "glow"}, {{1.f, .84f, .30f}, "glow"}, {{.50f, .27f, .14f}, "rock"}, {{.40f, .216f, .112f}, "rock"}, {{.30f, .56f, .46f}, "rock"},
+                {{.66f, .69f, .72f}, "iron"}, {{.88f, .68f, .20f}, "iron"}, {{.80f, .76f, .62f}, "plain"}, {{.36f, .21f, .09f}, "planks"}, {{.24f, .25f, .28f}, "iron"}, {{.02f, .02f, .025f}, "plain"}};
     if (is({"riss", "crypt-light"})) return {{{.72f, 1.f, .45f}, "glow"}, {{.35f, .95f, .22f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, {{.80f, 1.f, .62f}, "glow"}, {{.55f, .20f, .72f}, "glow"}, {{.34f, .10f, .48f}, "glow"}, {{.16f, .04f, .26f}, "glow"}, {{.17f, .16f, .18f}, "rock"}};
     if (is({"plopp", "sternchen", "erdpuff"})) return {{{1.f, .97f, .86f}, "glow"}, {{1.f, .78f, .15f}, "glow"}, {{.42f, .32f, .22f}, "plain"}};
     if (is({"zeiger"})) return {{{.50f, 1.f, .20f}, "glow"}, {{1.f, .78f, .15f}, "glow"}, {{.34f, .10f, .48f}, "glow"}};

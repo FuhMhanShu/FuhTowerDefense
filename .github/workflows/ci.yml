@@ -191,6 +191,14 @@ jobs:
           # Zur Dämmerung ruft die Glocke ihn hinaus.
           run --level gruft --pick lair-1,wait:200,key:n,wait:60 | tee cryptdusk.log
           grep -q "Native HUD: Dämmerung, Tag 1" cryptdusk.log
+          # Drachenhöhle unter Syrau: Hin- und Rückweg, der Drache wacht auf und ist besiegbar, die Horde findet durch den Hohlweg.
+          run --level syrau --pick tower-slot-1,wait:5,gruft,until:Schätze_offen:3000,lair-1,until:Knochenlager_1:_+:4000,lair-2,until:Knochenlager_2:_+:5000,lair-3,until:Drache:_+:6000,wait:20,treppe,until:Kisten_voll:5000,wait:30 | tee cave.log
+          if grep -Eq "Never shown|Unknown model|^No sound" cave.log; then exit 1; fi
+          grep -q "Travel: drachenhoehle at ankunft" cave.log
+          grep -q "Travel: syrau at gruft" cave.log
+          run --level syrau --pick key:n,wait:5500 | tee syrau.log
+          grep -Eq "Besiegt: [1-9]" syrau.log
+          if grep -q "found no way" syrau.log; then exit 1; fi
           # Ein geladener Spielstand führt zur selben Nacht.
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night1.json
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save && run --pick load,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night2.json

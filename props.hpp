@@ -303,6 +303,57 @@ inline fuhgl::render::MeshData cryptLight() {
     }
     return m.build().mesh;
 }
+/// Kantiger Fels: eine Kugel aus wenigen Flächen, jede Ecke springt anders weit vor, unten steht sie auf.
+inline void crag(fuhgl::render::MeshData& to, Vec3 middle, Vec3 radius, std::uint32_t seed, const Vec3& colour) {
+    constexpr int around = 9, rings = 6;
+    const auto corner = [&](int ring, int side) {
+        const bool pole = ring == 0 || ring == rings;
+        std::uint32_t h = seed * 2654435761u + std::uint32_t(ring) * 374761393u + std::uint32_t(pole ? 0 : side % around) * 668265263u;
+        h = (h ^ (h >> 13)) * 1274126177u;
+        h ^= h >> 16;
+        const float up = 3.1415927f * float(ring) / rings, turn = 6.2831853f * (float(side % around) + .35f * float(ring % 2) + .4f * float((h >> 8) & 255u) / 255.f) / around, out = .74f + .42f * float(h & 255u) / 255.f;
+        return Vec3{middle.x + radius.x * out * std::sin(up) * std::cos(turn), std::max(-.3f, middle.y + radius.y * out * std::cos(up)), middle.z + radius.z * out * std::sin(up) * std::sin(turn)};
+    };
+    for (int i = 0; i < rings; ++i)
+        for (int k = 0; k < around; ++k)
+            for (int half = 0; half < 2; ++half) {
+                const Vec3 a = corner(i, k), b = half ? corner(i + 1, k + 1) : corner(i, k + 1), c = half ? corner(i + 1, k) : corner(i + 1, k + 1);
+                const Vec3 across = fuhgl::math::cross(b - a, c - a);
+                if (fuhgl::math::length(across) < 1e-4f) continue;
+                Vec3 n = fuhgl::math::normalize(across);
+                const bool turned = n.x * (a.x - middle.x) + n.y * (a.y - middle.y) + n.z * (a.z - middle.z) < 0.f;
+                if (turned) n = n * -1.f;
+                const auto first = std::uint32_t(to.vertexCount());
+                const Vec3 shade = colour * (.86f + .28f * float((i * 7 + k * 5 + half * 3) % 5) / 4.f);
+                for (const Vec3& p : {a, turned ? c : b, turned ? b : c}) // Textur von der Seite, die am meisten zeigt
+                    to.vertices.insert(to.vertices.end(), {p.x, p.y, p.z, n.x, n.y, n.z, shade.x, shade.y, shade.z, std::fabs(n.x) > .6f ? p.z : p.x, std::fabs(n.y) > .7f ? p.z : p.y});
+                to.indices.insert(to.indices.end(), {first, first + 1, first + 2});
+            }
+}
+/// Eingang zur Drachenhöhle unter Syrau: Felsmaul mit Stufen, Krallenspuren und Zähnen aus Tropfstein. Vorne ist -z.
+inline fuhgl::render::MeshData caveDoor() {
+    Kit m;
+    const float lumps[][6] = {{-2.3f, 1.0f, .9f, 1.35f, 1.7f, 1.7f}, {2.4f, 1.1f, 1.0f, 1.45f, 1.9f, 1.7f}, {0, 3.0f, 1.5f, 2.3f, 1.0f, 1.6f}, {-1.5f, 2.6f, 1.2f, 1.2f, 1.2f, 1.4f}, {1.6f, 2.7f, 1.3f, 1.3f, 1.2f, 1.4f},
+                              {0, 1.6f, 3.6f, 2.6f, 2.1f, 1.5f}, {-3.3f, .4f, .2f, .9f, .7f, .9f}, {3.4f, .4f, .0f, .8f, .7f, .8f}, {.5f, 3.9f, 1.8f, 1.1f, .6f, .9f}};
+    fuhgl::render::MeshData rock;
+    for (std::size_t i = 0; i < std::size(lumps); ++i) crag(rock, {lumps[i][0], lumps[i][1], lumps[i][2]}, {lumps[i][3] * 1.12f, lumps[i][4] * 1.12f, lumps[i][5] * 1.12f}, std::uint32_t(i + 3), lairRock);
+    m.add(kit::ball({0, 1.05f, 1.35f}, {1.35f, 1.45f, 1.1f}), lairBlack);
+    for (int i = 0; i < 7; ++i) {
+        const float x = -1.05f + .35f * float(i);
+        m.add(kit::capsule({x, 2.5f - .25f * std::fabs(x), .30f}, {x * .96f, 1.75f - .3f * float(i % 2), .22f}, .15f, .015f), lairRock);
+    }
+    for (const float x : {-1.15f, -.75f, 1.2f}) m.add(kit::capsule({x, .02f, .35f}, {x * .97f, .75f, .32f}, .17f, .02f), lairRock);
+    for (int i = 0; i < 3; ++i) m.add(kit::box({0, .14f - .05f * float(i), -.2f + .5f * float(i)}, {2.0f, .08f, .48f}), lairRock);
+    for (int i = 0; i < 3; ++i) m.add(kit::capsule({2.05f + .22f * float(i), 2.0f, -.45f}, {1.80f + .22f * float(i), 1.1f, -.62f}, .035f, .02f), lairBlack); // Kratzer
+    fuhgl::render::sculpt::append(rock, m.build().mesh);
+    return rock;
+}
+inline fuhgl::render::MeshData caveLight() {
+    Kit m;
+    const Vec3 ember{1.f, .45f, .10f}, bright{1.f, .84f, .30f};
+    for (int i = 0; i < 3; ++i) m.add(kit::ball({0, .85f, .75f - .14f * float(i)}, {1.0f - .28f * float(i), 1.0f - .28f * float(i), .25f}), i > 1 ? bright : ember);
+    return m.build().mesh;
+}
 inline fuhgl::render::MeshData cryptCoffin(bool looted) {
     Kit m;
     m.add(kit::box({0, .12f, 0}, {1.7f, .24f, 2.9f}), stone);

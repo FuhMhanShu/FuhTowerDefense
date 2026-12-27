@@ -63,7 +63,7 @@ Spielstand führt zur selben Nacht.
 Die Tropfsteinhöhle liegt bei Plauen. Sie wurde am 14. März 1928 bei Arbeiten im Steinbruch entdeckt, ist rund 550 m lang, etwa 15 m tief und hat
 mehrere verbundene Höhlenseen. Der Name geht auf eine Sage zurück: Ein Drache soll in Syrau sein Unwesen getrieben haben.
 
-**Im Spiel** kennt sie im Mittelalter noch niemand, Wilma entdeckt sie zuerst. Grundriss, Eingang und Drache sind erfunden und werden so
+**Spielbar** ab Level [Syrau](syrau.md). **Im Spiel** kennt sie im Mittelalter noch niemand, Wilma entdeckt sie zuerst. Grundriss, Eingang und Drache sind erfunden und werden so
 gekennzeichnet.
 
 Quellen: [Freizeitmonster](https://freizeitmonster.de/aktivitaeten/orte/drachenhoehle-syrau-186781),
@@ -73,5 +73,5 @@ Quellen: [Freizeitmonster](https://freizeitmonster.de/aktivitaeten/orte/drachenh
 
 | Vorhanden | Fehlt |
 | --- | --- |
-| Dungeons aus Räumen und Gängen | natürliche Höhlenwände, Tropfsteine, Höhlenseen |
+| Dungeons aus Räumen und Gängen, Naturhöhlen mit Hallen, Seen und Tropfsteinen | – |
 | Levelwechsel und Spielstand samt Türmen, Mauern, Gold und Uhr (GE-01) | – |

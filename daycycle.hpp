@@ -165,7 +165,7 @@ inline std::string clockText(const fuhgame::entity::Registry& registry) {
                                   ? "klar" : weatherLook(currentWeather(clock)).name) + ")";
     if (const int way = wayOf(currentLevel(registry).id); way >= 0) return std::string(ways[std::size_t(way)].name) + ", die Zeit steht";
     if (currentLevel(registry).dungeon)
-        return "Gruft, Tag " + when + ", Dämmerung in " + std::to_string(int(std::max(0.0, daySeconds - clock.time))) + " s";
+        return std::string(cellars[std::size_t(std::max(0, cellarOf(currentLevel(registry).id)))].name) + ", Tag " + when + ", Dämmerung in " + std::to_string(int(std::max(0.0, daySeconds - clock.time))) + " s";
     if (clock.phase == Phase::Day) return "Tag " + when + " N: Nacht V: Wetter M: Karte";
     return (clock.phase == Phase::Dusk ? "Dämmerung, Tag " : "Nacht ") + when;
 }
