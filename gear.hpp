@@ -111,7 +111,7 @@ inline HeroStats heroStats(const HeroStats& base, const Growth& growth) {
     const auto skill = [&](const HeroSteps& steps, HeroBranch branch) { return steps[std::size_t(growth.learned[std::size_t(branch)])]; };
     HeroStats out = base;
     out.health = base.health + skill(skillHealth, GuardAspect) + growth.gear(HealthStat);
-    out.health = std::max(10.f, out.health);
+    out.health = std::max(std::min(10.f, base.health), out.health); // kein Fluch macht sie wehrlos
     out.damage = base.damage * std::max(.3f, 1.f + skill(skillDamage, BladeAspect) + growth.gear(DamageStat));
     out.interval = base.interval / std::max(.5f, 1.f + growth.gear(PaceStat));
     out.speed = base.speed * std::max(.6f, 1.f + skill(skillSpeed, ScoutAspect) + growth.gear(SpeedStat));
