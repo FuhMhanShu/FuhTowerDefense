@@ -1,13 +1,13 @@
 # Reise durchs Vogtland
 
-![Die Reisekarte: Adorf ist gehalten, Elsterberg und Osterburg rufen um Hilfe](../images/reisekarte.jpg)
+![Die Reisekarte mit allen Orten der Geschichte](../images/reisekarte.jpg)
 
 Das Vogtland ist dein Spielfeld. Orte rufen um Hilfe, du ziehst hin und verteidigst sie. **M** oder der Knopf **Karte** öffnet am Tag die Reisekarte;
 solange sie offen ist, steht die Zeit.
 
 ## Ein Ort ruft
 
-1. **Hinreisen:** Ort anklicken, dann **Nach … reisen**. Zuerst ruft Adorf, danach rufen Elsterberg, die Osterburg und Markneukirchen. Die Reihenfolge bestimmst du.
+1. **Hinreisen:** Ort anklicken, dann **Nach … reisen**. Zuerst ruft Adorf, danach nach und nach alle anderen Orte. Die Reihenfolge bestimmst du.
 2. **Fünf Nächte halten.** Jeder Ort hat eigene Leben, eigene Tage und eigene Bauplätze.
 3. **Gehalten:** Der Ort ist sicher, dort kommt keine Nacht mehr. Er schickt dir ab jetzt jeden Morgen Nachschub, wo immer du bist.
 
@@ -18,10 +18,15 @@ solange sie offen ist, steht die Zeit.
 | Elsterberg | 12 Holz |
 | Osterburg | 10 Stein, 2 Eisen |
 | Syrau | 6 Stein, 4 Eisen |
+| Plauen | 40 Gold, 6 Holz, 6 Stein, 4 Eisen |
 | Markneukirchen | 25 Gold, 6 Holz |
+| Greiz | 10 Gold, 10 Stein |
+| Voigtsberg | 4 Stein, 6 Eisen |
+| Mylau | 10 Gold, 6 Eisen |
+| Pöhl | 14 Holz |
 <!-- /zahlen -->
 
-**Alle fünf Orte gehalten** heißt: Die aktuell spielbare Reise ist gewonnen. Das mittelalterliche Plauen steht schon auf der Karte, ist aber noch nicht spielbar. Das Tutorial im heutigen Plauen ist davon unabhängig. Das endgültige Kampagnenfinale und der separate [Endlosmodus](../concepts/endlosmodus.md) sind noch in Planung.
+**Das Ziel ist Plauen im Jahr 1354.** Es ruft, sobald fünf andere Orte gehalten sind. Hältst du auch Plauen, ist die Reise gewonnen. Der erzählte Schlusskampf und der [Endlosmodus](../concepts/endlosmodus.md) sind noch in Planung.
 
 | Farbe | Bedeutung |
 | --- | --- |

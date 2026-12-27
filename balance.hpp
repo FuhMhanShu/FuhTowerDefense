@@ -504,7 +504,7 @@ bool readJourney(const fuhglgraphics::io::Json& root, const Exists& exists, std:
     };
     for (std::size_t i = 0; in.ok() && i < root.at("places").arr.size(); ++i) {
         const std::string path = "places[" + std::to_string(i) + "]";
-        const Json& json = in.object(root.at("places").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "picture", "needs", "call", "thanks", "supply", "music"});
+        const Json& json = in.object(root.at("places").arr[i], path, "", {"id", "name", "about", "lon", "lat", "label", "picture", "needs", "call", "thanks", "supply", "music", "finale"});
         if (!in.ok()) break;
         Place place;
         common(json, path, place.id, place);
@@ -513,6 +513,7 @@ bool readJourney(const fuhglgraphics::io::Json& root, const Exists& exists, std:
         place.thanks = in.line(json, path, "thanks", 240);
         if (!json.at("music").isNull()) place.music = in.line(json, path, "music", 40);
         in.number(json, path, "needs", place.needs, 0, 99);
+        place.finale = json.contains("finale") && json.at("finale").boolean;
         in.goods(json, path, "supply", place.supply.gold, place.supply.stock);
         if (in.ok() && exists(place.id)) place.level = place.id;
         newPlaces.push_back(std::move(place));

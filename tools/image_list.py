@@ -93,8 +93,7 @@ def pictures():
     add("held-rundumschlag", scene("adorf", first, learn(0), "key:k", "lair-1,until:Grab_1:_noch:4000,wait:110,look:lair-1:15,view:38/20/45,hud:whirl,wait:4", hud=True, trained=True, extra=(*big, "--ticks", "1")))
     add("held-gewitter", scene("adorf", first, learn(0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3), "key:k,key:h,go:-61/2,key:n,wait:1500,go:foe,wait:200,key:x,key:j,wait:16",
                                hud=True, trained=True, extra=(*big, "--ticks", "1")))
-    calm = twice("tower-slot-1", "tower-slot-2", times=3) + "," + ",".join(f"key:n,until:{end}:9000" for end in ("Tag_2", "Tag_3", "Adorf_ist_gehalten")) + ",wait:320"
-    add("reisekarte", scene("adorf", calm, hud=True, calm=True, extra=big))
+    add("reisekarte", scene("adorf", "wait:60", "key:m", "wait:5", hud=True, extra=("--size", "1280x720")))
     add("dungeons-am-weg", *[scene(name, "wait:10", look, "view:62/20/45", "wait:2", hud=False) for name, look in
                              (("raubritterkeller", "look:-4/-1:30"), ("versunkene-kapelle", "look:-1/-5:24"), ("alter-stollen", "look:-4/0:30"))], crop=1.0, size=(1400, 480))
     add("held-ausruestung", scene("adorf", "key:h,key:n,wait:1900", *["go:foe,wait:300"] * 12, "key:i,tip:bag-3,wait:5", hud=True, gear=True, extra=big))
@@ -158,5 +157,12 @@ def pictures():
     add("drachenhoehle", scene("drachenhoehle", "lair-3", "until:Drache:_noch:4000", "wait:95", "look:67/-12:20", "view:32/-40/45"),
         scene("drachenhoehle", "wait:60", "look:32/0:58", "view:55/0/45"), columns=1, size=(1000, 1200))
     add("syrau", scene("syrau", "wait:2500", "look:0/-128:62", "view:20/88/50"), scene("syrau", "key:n", "wait:3000", "look:0/-128:62", "view:20/88/50"), columns=1, size=(1280, 1450))
+    # Orte aus tools/make_orte.py: Blick auf Basis und Burg
+    from make_orte import PLACES, Field
+    def ort(name):
+        x, z = Field(PLACES[name]).at(-20, 0)
+        return scene(name, "wait:100", f"look:{x:g}/{z:g}:95", f"view:26/{90 - PLACES[name]['richtung']}/50", "wait:2")
+    add("plauen", ort("plauen"), size=(1280, 720))
+    add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "until:Tag_2:16000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))
     return p

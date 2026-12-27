@@ -151,9 +151,11 @@ class Map:
         return round(math.degrees(min(around)[1])), float(self.road[i, j])
 
 
-def alive(level, seed):
+def alive(level, seed, keep=()):
     """Lässt das Vieh umhergehen und verteilt Dorfbewohner, Hunde, Schafherden und Rehe. Ersetzt nur, was es selbst gesetzt hat."""
     land, rng = Map(level), np.random.default_rng(seed)
+    for x, z, radius in keep:
+        land.take(x, z, 2 * radius, 2 * radius, 0, 0)
     landscape = level["world"]["landscape"]
     own = ("villager", "villager-woman", "dog", "sheep-one", "deer", "stag")
     scenery = [s for s in landscape["scenery"] if s["model"] not in own]
@@ -213,10 +215,12 @@ def alive(level, seed):
     print("Leben:", ", ".join(f"{n}x {m}" for m, n in count.items()), f"und {sum(s['model'] in ('cow', 'cow-brown') for s in scenery)} Kühe")
 
 
-def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0):
-    """`look`: Mitte der Blickrichtung der Startkamera, dort liegt am meisten."""
+def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0, keep=()):
+    """`look`: Mitte der Blickrichtung der Startkamera, dort liegt am meisten. `keep`: Kreise (x, z, Radius), die frei bleiben, etwa um eine Burg."""
     wide = spread
     land, rng = Map(level), np.random.default_rng(seed)
+    for x, z, radius in keep:
+        land.take(x, z, 2 * radius, 2 * radius, 0, 0)
     out_fields, scenery, yards, gates, lamps, tracks, drives = [], [], [], [], [], [], []
     solid = land.taken.copy()  # für die Feldwege: Häuser und Flüsse, ohne die Straßen selbst
     solid &= land.road >= 5
@@ -340,7 +344,7 @@ def farm(level, seed, look, fields=16, farms=5, herds=6, orchards=3, spread=1.0)
         put(model, x, z, turn)
     level["world"]["landscape"].update(colour=1.14, mood=1, fields=out_fields, paths=paths, scenery=scenery)
     print(f"{len(out_fields)} Felder, {count} Höfe, {grazing} Weiden, {trees} Obstwiesen, {'eine' if best else 'keine'} Mühle, {len(paths)} Feldwege, {len(lights)} Lichter, {len(scenery)} Teile")
-    alive(level, seed + 1)
+    alive(level, seed + 1, keep)
     level_ground(level)
 
 

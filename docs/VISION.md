@@ -26,6 +26,7 @@
 | Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | Reise im Spiel, Umland und offene Welt geplant |
 | Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
 | Endlosmodus | [Hordensturm](concepts/endlosmodus.md) | geplant, Bestandteil von 1.0 |
+| Eigener Ort | [Dein Ort](concepts/eigener-ort.md): den eigenen Ort im Menü importieren und verteidigen | Idee, nach der Kampagne |
 
 ## Das Kernversprechen
 

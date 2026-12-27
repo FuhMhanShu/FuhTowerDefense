@@ -166,4 +166,4 @@ def register(name):
 def outcome():
     """Ob ein Ort gehalten oder gefallen ist, entscheidet das Spielmodul (journeymap.hpp); hier steht nur das Ende der Reise."""
     return [{"id": "win", "when": {"event": "variable", "source": "game.journey"}, "if": [{"variable": "game.journey", "compare": ">=", "value": 1}],
-             "then": [{"do": "win", "text": "Alle Orte gehalten. Das Vogtland atmet auf!"}]}]
+             "then": [{"do": "win", "text": "Das Horn schweigt. Das Vogtland atmet auf!"}]}]

@@ -18,7 +18,12 @@
       "needs": 0,
       "call": "Die Toten steigen aus der Gruft unter dem Markt! Haltet unser Tor fünf Nächte lang, dann öffnen wir euch unsere Speicher.",
       "thanks": "Der Markt lebt wieder. Jeden Morgen schicken die Händler Gold, wohin ihr auch zieht.",
-      "supply": {"gold": 40, "wood": 0, "stone": 0, "iron": 0}
+      "supply": {
+        "gold": 40,
+        "wood": 0,
+        "stone": 0,
+        "iron": 0
+      }
     },
     {
       "id": "elsterberg",
@@ -31,7 +36,12 @@
       "needs": 1,
       "call": "In unserer Ruine brennt wieder Licht, und das lockt sie an. Die Mauern haben Lücken, wir haben Holz. Helft uns fünf Nächte!",
       "thanks": "Aus der Ruine wird wieder eine Burg. Die Holzfäller schicken jeden Morgen Stämme.",
-      "supply": {"gold": 0, "wood": 12, "stone": 0, "iron": 0}
+      "supply": {
+        "gold": 0,
+        "wood": 12,
+        "stone": 0,
+        "iron": 0
+      }
     },
     {
       "id": "osterburg",
@@ -44,7 +54,12 @@
       "needs": 1,
       "call": "Der Vogt ruft alle Schwerter nach Weida. Der Bergfried steht, doch der Hang wimmelt von Untoten. Haltet ihn fünf Nächte!",
       "thanks": "Die Wiege des Vogtlands ist sicher. Steinmetz und Schmied arbeiten jetzt für euch.",
-      "supply": {"gold": 0, "wood": 0, "stone": 10, "iron": 2}
+      "supply": {
+        "gold": 0,
+        "wood": 0,
+        "stone": 10,
+        "iron": 2
+      }
     },
     {
       "id": "syrau",
@@ -57,7 +72,12 @@
       "needs": 1,
       "call": "Nachts kommen sie durch die Hohle, und unter uns grollt es. In der Höhle schläft einer auf dem Erz, das ihr braucht. Helft uns fünf Nächte!",
       "thanks": "Syrau schläft wieder, und der Berg auch. Die Bergleute schicken jeden Morgen Eisen und Stein.",
-      "supply": {"gold": 0, "wood": 0, "stone": 6, "iron": 4}
+      "supply": {
+        "gold": 0,
+        "wood": 0,
+        "stone": 6,
+        "iron": 4
+      }
     },
     {
       "id": "plauen",
@@ -66,11 +86,17 @@
       "lon": 12.14,
       "lat": 50.495,
       "label": "right",
-      "picture": "rift",
-      "needs": 4,
-      "call": "Über der Stadt steht der Riss. Noch bist du nicht stark genug.",
-      "thanks": "Der Ort ist sicher. Seine Leute helfen dir, wo sie können.",
-      "supply": {"gold": 20, "wood": 0, "stone": 0, "iron": 0}
+      "picture": "castle",
+      "needs": 5,
+      "finale": true,
+      "call": "Über der Stadt steht der Riss, und auf dem Schlossberg bläst der König sein Horn. Kommt, sobald euch fünf Orte folgen. Das ist die letzte Schlacht!",
+      "thanks": "Das Horn schweigt. Die Toten gehen heim, und auf den Mauern stehen wieder Leute aus Plauen.",
+      "supply": {
+        "gold": 40,
+        "wood": 6,
+        "stone": 6,
+        "iron": 4
+      }
     },
     {
       "id": "markneukirchen",
@@ -83,26 +109,145 @@
       "needs": 1,
       "call": "Nachts fiedelt es vor dem Tor, und wer hinhört, dem zucken die Beine. Die Toten marschieren im Takt! Helft uns fünf Nächte!",
       "thanks": "Endlich Stille. Die Leute spielen die liegen gebliebenen Geigen selbst und schicken dir jeden Morgen, was die Zuhörer geben.",
-      "supply": {"gold": 25, "wood": 6, "stone": 0, "iron": 0},
+      "supply": {
+        "gold": 25,
+        "wood": 6,
+        "stone": 0,
+        "iron": 0
+      },
       "music": "totentanz"
+    },
+    {
+      "id": "greiz",
+      "name": "Greiz",
+      "about": "Oberes Schloss",
+      "lon": 12.199,
+      "lat": 50.655,
+      "label": "right",
+      "picture": "castle",
+      "needs": 2,
+      "call": "Sie kommen am Fluss entlang, und auf dem Schloss ist kein Vogt mehr. Wer schützt uns jetzt? Haltet fünf Nächte!",
+      "thanks": "In der Kapelle steht es geschrieben: Schutz ist ein Amt, kein Besitz. Greiz schickt dir Stein für deine Mauern.",
+      "supply": {
+        "gold": 10,
+        "wood": 0,
+        "stone": 10,
+        "iron": 0
+      }
+    },
+    {
+      "id": "voigtsberg",
+      "name": "Voigtsberg",
+      "about": "Festung bei Oelsnitz",
+      "lon": 12.174,
+      "lat": 50.419,
+      "label": "left",
+      "picture": "castle",
+      "needs": 1,
+      "call": "Die Burg hat dicke Mauern und zu wenig Leute. Die Toten klopfen schon ans Tor. Fünf Nächte, dann ist Ablösung da!",
+      "thanks": "Der Burgweg ist frei. Unsere Schmiede arbeitet jetzt für dich.",
+      "supply": {
+        "gold": 0,
+        "wood": 0,
+        "stone": 4,
+        "iron": 6
+      }
+    },
+    {
+      "id": "mylau",
+      "name": "Mylau",
+      "about": "Die Gegenseite",
+      "lon": 12.32,
+      "lat": 50.617,
+      "label": "right",
+      "picture": "castle",
+      "needs": 2,
+      "call": "Wir stehen auf der anderen Seite dieses Krieges. Den Toten ist das gleich. Helft ihr uns trotzdem, fünf Nächte lang?",
+      "thanks": "Wir haben euch für Feinde gehalten. Nehmt Eisen aus unserer Rüstkammer, und erzählt den anderen davon.",
+      "supply": {
+        "gold": 10,
+        "wood": 0,
+        "stone": 0,
+        "iron": 6
+      }
+    },
+    {
+      "id": "poehl",
+      "name": "Pöhl",
+      "about": "Dorf im Tal",
+      "lon": 12.196,
+      "lat": 50.538,
+      "label": "right",
+      "picture": "home",
+      "needs": 1,
+      "call": "Wir sind nur Bauern und eine Mühle. Bitte, haltet die Toten fünf Nächte vom Dorf fern!",
+      "thanks": "Das Dorf steht noch. Wer weiß, was hier in tausend Jahren ist. Holz haben wir genug, nehmt!",
+      "supply": {
+        "gold": 0,
+        "wood": 14,
+        "stone": 0,
+        "iron": 0
+      }
     }
   ],
   "roads": [
-    ["adorf", "plauen"],
-    ["plauen", "syrau"],
-    ["syrau", "elsterberg"],
-    ["elsterberg", "osterburg"],
-    ["adorf", "markneukirchen"]
+    [
+      "adorf",
+      "plauen"
+    ],
+    [
+      "plauen",
+      "syrau"
+    ],
+    [
+      "syrau",
+      "elsterberg"
+    ],
+    [
+      "elsterberg",
+      "osterburg"
+    ],
+    [
+      "adorf",
+      "markneukirchen"
+    ],
+    [
+      "elsterberg",
+      "greiz"
+    ],
+    [
+      "adorf",
+      "voigtsberg"
+    ],
+    [
+      "voigtsberg",
+      "plauen"
+    ],
+    [
+      "greiz",
+      "mylau"
+    ],
+    [
+      "elsterberg",
+      "mylau"
+    ],
+    [
+      "plauen",
+      "poehl"
+    ]
   ],
   "ways": [
     {
       "id": "raubritterkeller",
       "name": "Raubritterkeller",
       "about": "am Weg",
-      "lon": 12.1996,
-      "lat": 50.411,
-      "label": "left",
-      "road": ["adorf", "plauen"],
+      "lon": 12.235,
+      "lat": 50.363,
+      "label": "right",
+      "road": [
+        "adorf",
+        "plauen"
+      ],
       "text": "Unter einer Ruine am Weg haben Raubritter ihre Beute versteckt. Sie bewachen sie noch immer.",
       "keeper": "Raubritter"
     },
@@ -110,10 +255,13 @@
       "id": "versunkene-kapelle",
       "name": "Versunkene Kapelle",
       "about": "am Weg",
-      "lon": 12.25,
-      "lat": 50.5364,
-      "label": "right",
-      "road": ["syrau", "elsterberg"],
+      "lon": 12.115,
+      "lat": 50.579,
+      "label": "left",
+      "road": [
+        "syrau",
+        "elsterberg"
+      ],
       "text": "Der Boden hat eine Kapelle verschluckt. Wer nachts vorbeikommt, hört sie unten beten.",
       "keeper": "Abt ohne Namen"
     },
@@ -123,8 +271,11 @@
       "about": "am Weg",
       "lon": 12.142,
       "lat": 50.6903,
-      "label": "right",
-      "road": ["elsterberg", "osterburg"],
+      "label": "left",
+      "road": [
+        "elsterberg",
+        "osterburg"
+      ],
       "text": "Die Bergleute sind gegangen, das Klopfen ist geblieben.",
       "keeper": "Obersteiger"
     }

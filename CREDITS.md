@@ -8,7 +8,7 @@ Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)
 (`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Arbeit aus `tools/make_audio.py`, keine fremden Aufnahmen) und die Bilder (`docs/images/`). Die Bilder im Handbuch
 und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
-**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen, Syrau und Plauen (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/syrau*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
+**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen, Syrau, Plauen, Greiz, Voigtsberg, Mylau und Pöhl (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/syrau*`, `assets/geo/plauen*`, `assets/geo/greiz*`, `assets/geo/voigtsberg*`, `assets/geo/mylau*`, `assets/geo/poehl*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
@@ -32,6 +32,10 @@ Quellen und Lizenzen wie bei Adorf: Terrain Tiles und © OpenStreetMap contribut
 
 `assets/geo/syrau.png` mit `syrau.json` (Höhen) und `assets/geo/syrau_features.json` haben ebenfalls diese Quellen und Lizenzen: Terrain Tiles und © OpenStreetMap contributors
 (ODbL). Stand: 27.12.2026, verändert mit `tools/make_syrau.py`: zwei erfundene Kalkrippen, Neubauten und kleine Wege weggelassen, ein Fahrweg ergänzt.
+
+Dieselben Quellen und Lizenzen haben `assets/geo/plauen.png` mit `plauen.json` und `assets/geo/plauen_features.json`, `assets/geo/greiz.png` mit `greiz.json` und `assets/geo/greiz_features.json`, `assets/geo/voigtsberg.png` mit `voigtsberg.json` und `assets/geo/voigtsberg_features.json`, `assets/geo/mylau.png` mit `mylau.json` und `assets/geo/mylau_features.json`, `assets/geo/poehl.png` mit `poehl.json` und `assets/geo/poehl_features.json`:
+Terrain Tiles und © OpenStreetMap contributors (ODbL). Stand: 27.12.2026, verändert mit `tools/make_orte.py`: Schlachtfeld und Burgplatz geebnet, Neubauten
+weggelassen, ein Fahrweg ergänzt; in Pöhl dazu das Tal unter der Talsperre und das alte Dorf frei nachgebaut.
 
 `assets/geo/milmesgrund.png`, `milmesgrund.json`, `assets/geo/milmesgrund_features.json` und `milmesgrund_haeuser.json` (Straße „Am Milmesgrund“, Plauen)
 baut `tools/make_milmesgrund.py` aus zwei Quellen, geladen mit `tools/fetch_street_geo.py` am 25.12.2026:
