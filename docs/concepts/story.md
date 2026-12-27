@@ -6,6 +6,8 @@
 >
 > **Achtung:** Entwicklerdokument mit vollständigen Spoilern. Die öffentliche Beschreibung verrät weder die Identität des Königs noch Wilmas wahre Natur.
 
+Der [Trailer-Prototyp 01 für das Spielintro](spielintro.md) setzt Wilmas Einstieg spoilerfrei als Konzeptfilm um.
+
 ## In fünf Sätzen
 
 1. Wilma, eine junge Belagerungsmaschinenbauerin aus Plauen, hört am Riss Stimmen ihrer Ahnen und folgt einer Erscheinung ins Jahr 1354.
