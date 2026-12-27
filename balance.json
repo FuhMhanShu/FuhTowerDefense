@@ -200,6 +200,17 @@
     "inRain": 0.4
   },
   "free": {"towers": 3, "traps": 6, "sections": 30, "rise": 0.4},
+  "rage": {
+    "need": 45,
+    "seriesSeconds": 2.5,
+    "seriesStep": 10,
+    "seriesBonus": 0.5,
+    "seriesMost": 3,
+    "arrows": {"seconds": 4, "beat": 0.05, "damage": 5, "radius": 1.4, "push": 0},
+    "roller": {"seconds": 8, "speed": 11, "damage": 4, "radius": 1.8, "push": 2},
+    "valkyries": {"seconds": 5, "beat": 0.45, "damage": 45, "radius": 2.6, "push": 4, "heal": 0.5}
+  },
+  "bonus": {"every": 24, "seconds": 20, "gold": 40, "doubleSeconds": 10, "doubleFactor": 2, "frostSeconds": 6, "frostSlow": 0.7},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,

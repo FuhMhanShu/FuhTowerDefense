@@ -253,6 +253,26 @@
       "path": "effects/hero-gold.vfx.json"
     },
     {
+      "id": "hail-hit",
+      "path": "effects/hail-hit.vfx.json"
+    },
+    {
+      "id": "roller-hit",
+      "path": "effects/roller-hit.vfx.json"
+    },
+    {
+      "id": "roller-fire",
+      "path": "effects/roller-fire.vfx.json"
+    },
+    {
+      "id": "valkyrie-hit",
+      "path": "effects/valkyrie-hit.vfx.json"
+    },
+    {
+      "id": "bonus-glanz",
+      "path": "effects/bonus-glanz.vfx.json"
+    },
+    {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
     }

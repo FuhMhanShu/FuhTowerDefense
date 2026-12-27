@@ -104,5 +104,30 @@ int main() {
     check(gearText(hero.worn[0]).size() + 40 <= 120, "passt in eine Zeile");
     std::cout << "Bester Held: " << best.health << " Leben, " << best.damage / best.interval << " Schaden je s (Anfang " << base.damage / base.interval << ")\n";
     std::cout << (failures ? "Fehler\n" : "Held: Stufen, Können und Ausrüstung in Ordnung\n");
+    // Wut (rage.hpp): Eine Serie bringt mehr als Einzelne, eine Pause bricht sie ab, und eine Nacht 1 reicht für eine Superkraft.
+    Rage rage;
+    for (int i = 0; i < 5; ++i) rage.defeat();
+    check(rage.series == 5 && rage.value == 5.f && !rage.full(), "Wut wächst mit jedem Besiegten");
+    rage.rest(seriesSeconds * .5f);
+    rage.defeat();
+    check(rage.series == 6, "kurze Pause");
+    rage.rest(seriesSeconds + .1f);
+    check(rage.series == 0 && rage.best == 6 && rage.value == 6.f, "die Serie reißt, die Wut bleibt");
+    check(Rage::gain(1) == 1.f && Rage::gain(seriesStep) > 1.f && Rage::gain(10000) == Rage::gain(seriesStep * seriesMost), "Serien lohnen sich, aber begrenzt");
+    for (int i = 0; i < waveSize(1); ++i) rage.defeat();
+    check(rage.full() && rage.value == rageNeed && rage.share() == 1.f, "Nacht 1 füllt die Leiste");
+    rage.value = 0.f;
+    rage.power = ArrowHail;
+    rage.defeat();
+    check(rage.value == 0.f, "eine Superkraft füllt sich nicht selbst");
+    rage.doubled = 1.f;
+    check(rage.boost() == doubleFactor && Rage{}.boost() == 1.f, "doppelter Schaden");
+    rage.value = 12.f;
+    rage.chosen = 2;
+    Rage loaded;
+    readKept(writeKept(rage), loaded);
+    check(loaded.value == 12.f && loaded.chosen == 2 && loaded.series == 0, "Wut im Spielstand");
+    for (const auto& power : powerValues) check(power.damage > 0.f && power.seconds > 0.f && power.radius > 0.f, "jede Superkraft wirkt");
+
     return failures;
 }

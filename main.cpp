@@ -14,6 +14,7 @@
 #include "loot.hpp"
 #include "models.hpp"
 #include "placing.hpp"
+#include "powers.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "state.hpp"
@@ -69,6 +70,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(outdoors(towerdefense::decoSystem()));
     module.systems.push_back(outdoors(towerdefense::mendSystem()));
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern
+    module.systems.push_back(outdoors(towerdefense::powerSystem())); // gleich danach: schickt sie zum Bonus
     module.systems.push_back(towerdefense::lairSystem());
     module.systems.push_back(towerdefense::cryptSystem());
     module.systems.push_back(towerdefense::tutorialSystem());
@@ -110,7 +112,9 @@ int main(int argc, char** argv) {
         if (const auto placing = towerdefense::placingText(registry); !placing.empty()) lines.push_back(placing);
         if (const auto fire = towerdefense::fireText(registry); !fire.empty()) lines.push_back(fire);
         if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
-        for (auto& line : towerdefense::lootText(registry)) lines.push_back(std::move(line));
+        auto loot = towerdefense::lootText(registry);
+        if (const auto rage = towerdefense::rageText(registry); !rage.empty()) loot.front() += ", " + rage;
+        for (auto& line : loot) lines.push_back(std::move(line));
         for (auto& line : lines) { // mehr als 120 Zeichen lehnt die Engine ab, dann stünde das Spiel still
             if (line.size() <= 120) continue;
             std::size_t end = 117;

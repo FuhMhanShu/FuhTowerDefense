@@ -3,6 +3,7 @@
 #pragma once
 
 #include "growth.hpp"
+#include "rage.hpp"
 
 #include <fuhgame/runtime/hero.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
@@ -101,7 +102,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 runtime::Hero hero = *registry.get<runtime::Hero>(state);
                 const Clock clock = currentClock(registry);
                 const HeroStats stats = currentStats(currentGrowth(registry));
-                hero.damage = stats.damage;
+                hero.damage = stats.damage * currentRage(registry).boost();
                 hero.interval = stats.interval;
                 hero.speed = stats.speed;
                 hero.armour = stats.armour;

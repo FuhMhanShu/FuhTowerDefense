@@ -1,6 +1,7 @@
 // M1.3/M1.6/M4: Strategiekamera, Bauplätze wählen, Türme bauen und ausbauen.
 #pragma once
 
+#include "rage.hpp"
 #include "daycycle.hpp"
 #include "skills.hpp"
 #include "tower.hpp"
@@ -198,6 +199,13 @@ inline fuhgame::project::NativeSystem slotSystem() {
                         if (built != selection.built.end()) attacker = attackerOf(attacker.at, built->second, attacker.cooldown, skills);
                     });
                 }
+
+                // Bonus „Doppelter Schaden“ (powers.hpp)
+                const float boost = currentRage(registry).boost();
+                registry.each<runtime::Attacker>([&](entity::Entity, runtime::Attacker& attacker) {
+                    if (const auto built = selection.built.find(attacker.at); built != selection.built.end())
+                        attacker.damage = withSkills(built->second.type, towerTypes[std::size_t(built->second.type)].levels[std::size_t(built->second.level)], selection.skills).damage * boost;
+                });
 
                 for (const auto& slot : paid) {
                     const bool fresh = !selection.built.count(slot);

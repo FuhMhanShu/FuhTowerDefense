@@ -137,6 +137,11 @@ def pictures():
     oil = ",".join(twice(f"ditch-{i}", times=3) for i in (1, 2, 4, 5)) + "," + ",".join(twice(f"wall-{i}") for i in range(1, 6)) + ",wall-3"
     add("feuer", scene("adorf", oil, "key:n", "wait:3300", "ditch-2,ditch-4", "wait:75", "key:h", "look:-32/4:60", "view:30/262/15", full=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:26", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
+    tower = "tower-slot-2,hud:tower-0,key:n,until:Wut_1/1:5000"
+    for name, kind, wait, look, view in (("pfeilhagel", "arrows", 70, "look:-61/-4:20", "view:26/40/60"), ("feuerwalze", "roller", 215, "look:-60/-6:18", "view:30/60/52"),
+                                         ("walkuerensturm", "valkyries", 129, "look:-65/-4:16", "view:30/60/50")):
+        add(name, scene("adorf", tower, "wait:60,key:h", look, view, f"hud:power-{kind}", f"wait:{wait}", rage=True, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
+    add("wut-boni", scene("adorf", tower, "until:Boni_0/4:4000,wait:120,key:h", "look:-20/-5:25", "view:46/60/45", hud=True, loot=True, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
     add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40"))
     add("graeber", scene("adorf", "wait:300", "key:h", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
         scene("osterburg", "wait:300", "key:h", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))

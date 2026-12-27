@@ -1,6 +1,6 @@
 # Horden, Massenvernichtung und Boni
 
-> Status: **in Arbeit**. Die Schritte 1, 2 und 3 sind fertig.
+> Status: **im Spiel**. Offen sind der Rammbock und eine Belohnung nach jeder Nacht.
 
 Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, und der Spieler bekommt die Mittel, sie reihenweise wegzuräumen.
 
@@ -14,9 +14,9 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 | --- | --- | --- |
 | 1 | Messen, Engine schneller machen, Schwarmverhalten | fertig |
 | 2 | Nächte mit 60, 120 und 200 Gegnern in Pulks, Druckwellen, stärkere Flächenwaffen, neue Balance | fertig |
-| 2b | Öl und Feuerpfeile, das Feuer springt über | offen |
+| 2b | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer), das Feuer springt über | fertig |
 | 3 | Zombie-Katapult | fertig |
-| 4 | Wutleiste, Superkräfte, Boni | offen |
+| 4 | Wutleiste, Superkräfte, Boni | fertig |
 
 ## Horde
 
@@ -29,16 +29,31 @@ Wenige einzelne Zombies machen das Spiel zäh. Künftig kommen ganze Schwärme, 
 
 - **Druckwelle (im Spiel):** Ölfass, Rollstein, Balken und Katapult schleudern Getroffene weg. Ein Fass im richtigen Moment räumt zwölf auf einmal ab.
 - **Umkreis (im Spiel):** Auch die Magie trifft jetzt alle dicht um ihr Ziel.
-- **Neu:** Öl und Feuerpfeile, das Feuer springt im Schwarm über.
+- **Feuer (im Spiel):** Ölgräben und Pfützen, das Feuer springt im Schwarm über.
 - **Wilma (im Spiel):** Der Rundumschlag schleudert Zombies weg.
 
 ![Ein Fass mitten im Pulk](../images/druckwelle.jpg)
 
-## Boni
+## Wut, Superkräfte, Boni
 
-- **Serie:** Viele Besiegte kurz hintereinander füllen eine Wutleiste. Ist sie voll, wählt man eine Superkraft: Pfeilhagel, Feuerwalze oder Walkürensturm.
-- **Beute im Kampf:** Manche lassen kurze Boni fallen, etwa doppelten Schaden, Frost für alle oder Gold. Wilma muss sie holen.
-- **Nach jeder Nacht:** eine von drei Belohnungen.
+Für Spieler erklärt im [Handbuch](../handbuch/wut.md), Zahlen in [`balance.json`](balance.md) unter `rage` und `bonus`.
+
+![Walkürensturm](../images/walkuerensturm.jpg)
+
+| Teil | So arbeitet er |
+| --- | --- |
+| Wut (`rage.hpp`) | Jeder Besiegte bringt 1 Punkt, in einer Serie bis 2,5. Während eine Superkraft wirkt, füllt sich nichts |
+| Pfeilhagel | Geschosse vom Himmel auf zufällige Untote, überall auf der Karte. Zu jedem Treffer fliegen drei Pfeile nur fürs Auge |
+| Feuerwalze | Eine Front läuft vom Ort nach außen. Wen sie erreicht, der brennt; alle paar Meter bleibt ein Feuer stehen |
+| Walkürensturm | Alle 0,45 s stürzt eine Walküre auf den Zähesten, den noch keine hatte. Wilma steht dabei wieder auf |
+| Boni | Zufall mit Netz: frühestens nach 12, spätestens nach 48 Besiegten. Die Saat liegt im Spielstand |
+
+Wer wo steht, liefert die Engine (`runtime::Lookout`), Boni sind `runtime::Pickup`. Das System heißt `powerSystem()` in `powers.hpp`.
+
+**Gemessen** in Adorf, der Spieler löst immer sofort aus: eine Superkraft in Nacht 1, zwei bis drei in Nacht 2. Zwei Armbrüste ohne Ausbau verlieren
+Nacht 3 weiterhin, besiegen mit drei Pfeilhageln aber 353 statt 262 Untote. Wut ersetzt also keine Verteidigung.
+
+**Noch offen:** nach jeder Nacht eine von drei Belohnungen.
 
 ## Technik
 

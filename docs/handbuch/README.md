@@ -12,6 +12,7 @@ Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story
 | [Türme und Skills](tuerme.md) | vier Waffen, drei Stufen, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Ölfass, Balkenfalle |
+| [Wut, Superkräfte und Boni](wut.md) | Pfeilhagel, Feuerwalze, Walkürensturm und was Besiegte fallen lassen |
 | [Orte und Gebäude](orte.md) | die vier Karten, Kisten, Gräber, Gruft, Basis, Höfe und Burgen |
 | [Taktik](taktik.md) | erste Nacht, vier Wege zum Sieg |
 
@@ -67,6 +68,7 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihre [Aspekte](held.md#aspekte) |
 | **I** | [Ausrüstung](held.md#ausrüstung) von Wilma |
 | **F X**, **Q J**, **G P**, **U O** | [Fähigkeiten](held.md#fähigkeiten) von Klinge, Sturm, Hüterin und Spürnase |
+| **Y** | [Superkraft](wut.md) auslösen, wenn die Wut voll ist |
 | **M** | [Reisekarte](reise.md) (nur am Tag) |
 | **N** | Nacht starten |
 | **V** | Wetter durchschalten (nur zum Ansehen) |
@@ -90,6 +92,7 @@ Teile weg, wenn das Bild ruckelt; ausgeschaltet bleibt alles, wie es gewählt is
 | Wo | Bedeutung |
 | --- | --- |
 | Oben links | Gold, Holz, Stein, Eisen. Je mehr da ist, desto größer der Haufen |
+| Darunter | [Wut](wut.md) und laufende oder liegende Boni |
 | Oben Mitte | Tag oder Nacht, Uhrzeit, Wetter. Der Balken zeigt am Tag die Zeit bis zur Dämmerung, nachts, wie viel von der Horde geschafft ist |
 | Oben rechts | Herz: Leben. Dazu beim Bauen Skillpunkte, Türme und Bauabschnitte, bei Wilma volle Kisten und offene Gräber |
 | Violetter Kristall | Mana, nachts, sobald ein Magie-Turm steht |
