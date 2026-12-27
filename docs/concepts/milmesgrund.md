@@ -39,6 +39,7 @@ Wilma hat eine persönliche Verbindung zur Geschichte des Vogtlands. Im Morgenli
 
 - **Echt:** Straßenverlauf, Gelände, Lage und Form von 463 Gebäuden mit ihren Dachflächen, Dachfarbe (rot oder grau), Bäume und Hecken
   dort, wo die Vermessung Bewuchs zeigt.
+- **Hecken** stehen nur, wo ihre ganze Länge Platz hat: weg von Gehweg, Gartenzaun, Haus und Einfahrt.
 - **Erfunden:** Farben der Wände, Fenster, Türen, Schornsteine, Solarplatten, Zäune, Einfahrten, Autos und alles in den Gärten. Das Level zeigt
   bewusst keine Hausnummern, Namen oder Kennzeichen.
 - Quellen: [CREDITS.md](../../CREDITS.md).
