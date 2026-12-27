@@ -2,16 +2,11 @@
 // Alle Zahlen kommen aus balance.json ("growth").
 #pragma once
 
-#include <algorithm>
-#include <array>
-#include <cmath>
-#include <cstdint>
-#include <string>
-#include <vector>
+#include "items.hpp"
 
 namespace towerdefense {
 
-constexpr int heroSkillLevels = 5, heroTopLevel = 20, bagSize = 5;
+constexpr int heroSkillLevels = 5, heroTopLevel = 20;
 /// Vier Aspekte mit je fünf Rängen; 19 Punkte reichen für fast alles, bis dahin prägt die Wahl das Spiel.
 enum HeroBranch { BladeAspect, StormAspect, GuardAspect, ScoutAspect, heroBranches };
 constexpr std::array<const char*, heroBranches> heroBranchNames{"Klinge", "Sturm", "Hüterin", "Spürnase"};
@@ -38,22 +33,6 @@ constexpr std::array<const char*, heroBranches> masteryNames{"Blutdurst", "Gewit
 constexpr std::array<const char*, heroBranches> masteryTexts{"Jeder Treffer heilt Wilma.", "Fähigkeiten laden schneller nach.",
                                                              "Einmal je Nacht steht sie wieder auf.", "Jeden Tag birgt eine Kiste auch Ausrüstung."};
 
-enum GearSlot { WeaponGear, ArmourGear, BagGear, gearSlots };
-enum GearStat { DamageStat, HealthStat, ArmourStat, SpeedStat, LootStat, gearStats }; ///< Leben in Punkten, alles andere als Anteil
-enum Rarity { Common, Rare, Epic, Unique, rarities };
-constexpr std::array<const char*, rarities> rarityNames{"gewöhnlich", "selten", "episch", "einzigartig"};
-constexpr std::array<std::array<const char*, rarities>, gearSlots> gearNames{{
-    {"Altes Schwert", "Ritterschwert", "Runenklinge", "Henkerstahl"},
-    {"Lederwams", "Kettenhemd", "Ritterharnisch", "Drachenhaut"},
-    {"Leinenbeutel", "Lederranzen", "Händlertasche", "Zwergensack"}}};
-
-struct GearItem {
-    int slot = -1, rarity = Common; ///< slot -1: nichts
-    std::array<float, gearStats> stats{};
-    explicit operator bool() const { return slot >= 0; }
-    const char* name() const { return gearNames[std::size_t(slot)][std::size_t(rarity)]; }
-};
-
 // Aus balance.json
 inline std::array<float, heroTopLevel - 1> levelXp{};        ///< Erfahrung insgesamt für Stufe 2, 3, ...
 using HeroSteps = std::array<float, heroSkillLevels + 1>;     ///< [0] = ungelernt
@@ -63,11 +42,9 @@ inline float leech = 0.f, quicker = 0.f, riseHealth = 0.f;    ///< höchster Ran
 inline float betterPerRank = 0.f;                             ///< Fähigkeiten wirken stärker mit jedem Rang darüber
 struct AbilityValues { float wait = 1.f, seconds = 0.f, beat = 0.f, damage = 0.f, radius = 0.f, push = 0.f, reach = 0.f, share = 0.f, pace = 1.f, armour = 0.f; int targets = 0; };
 inline std::array<AbilityValues, heroAbilities> abilityValues{};
-inline std::array<std::array<float, rarities>, gearStats> gearValues{}; ///< mittlerer Wert je Seltenheit
-inline std::array<float, 3> findChance{};                     ///< Grab 1, Grab 2, Höhle; in der Gruft immer
-inline float xpPerGold = 0.f, chestXp = 0.f, findXp = 0.f, mostArmour = 0.f;
+inline float xpPerGold = 0.f, chestXp = 0.f, findXp = 0.f;
 
-struct HeroStats { float health = 1.f, damage = 1.f, interval = 1.f, speed = 1.f, rest = 0.f, armour = 0.f, loot = 1.f; };
+struct HeroStats { float health = 1.f, damage = 1.f, interval = 1.f, speed = 1.f, rest = 0.f, armour = 0.f, loot = 1.f, wait = 1.f, leech = 0.f, rage = 1.f; }; ///< wait: Anteil der Wartezeit, leech: Leben je Hieb, rage: Wut je Besiegtem
 
 struct Growth {
     float xp = 0.f;
@@ -76,6 +53,8 @@ struct Growth {
     std::vector<GearItem> bag;
     std::uint32_t seed = 2463534242u;
     std::array<float, heroAbilities> left{}, active{}, beat{}; ///< Sekunden: bis sie wieder bereit ist, wie lange sie noch wirkt, bis zum nächsten Schlag
+    int hits = 0;                 ///< Hiebe, für Wirkungen wie „jeder achte“
+    float storm = 0.f;            ///< Sekunden bis zum nächsten Blitz des Rabengewitters
     int rose = 0;                 ///< Tag, an dem sie zuletzt wieder aufstand
     int branch = 0, rank = 0;     ///< auf der Tafel gewählt
     enum View { Plain, SkillView, GearView } view = Plain;
@@ -108,10 +87,22 @@ struct Growth {
         const auto& kind = abilityKinds[std::size_t(ability)];
         return 1.f + betterPerRank * float(std::max(0, learned[std::size_t(kind.branch)] - kind.rank));
     }
-    float wait(HeroAbility ability) const { return abilityValues[std::size_t(ability)].wait * (mastered(StormAspect) ? 1.f - quicker : 1.f); }
+    float wait(HeroAbility ability) const { return abilityValues[std::size_t(ability)].wait * (mastered(StormAspect) ? 1.f - quicker : 1.f) * (1.f - std::clamp(gear(ReadyStat), -.5f, mostReady)); }
+    int wornOf(int set) const { return int(std::count_if(worn.begin(), worn.end(), [&](const GearItem& piece) { return piece && piece.set == set; })); }
+    bool has(GearPower power) const {
+        for (const auto& piece : worn) if (piece && piece.power() == power) return true;
+        for (std::size_t i = 0; i < gearSets.size(); ++i) if (gearSets[i].power == power && wornOf(int(i)) >= 4) return true;
+        return false;
+    }
     float gear(GearStat stat) const {
         float sum = 0.f;
         for (const auto& piece : worn) if (piece) sum += piece.stats[std::size_t(stat)];
+        for (std::size_t i = 0; i < gearSets.size(); ++i) {
+            const auto& set = gearSets[i];
+            const int count = wornOf(int(i));
+            if (count >= 2 && set.two.stat == stat) sum += gearValues[std::size_t(stat)][Epic] * set.two.share;
+            if (count >= 4 && set.four.stat == stat) sum += gearValues[std::size_t(stat)][Epic] * set.four.share;
+        }
         return sum;
     }
 };
@@ -120,45 +111,20 @@ inline HeroStats heroStats(const HeroStats& base, const Growth& growth) {
     const auto skill = [&](const HeroSteps& steps, HeroBranch branch) { return steps[std::size_t(growth.learned[std::size_t(branch)])]; };
     HeroStats out = base;
     out.health = base.health + skill(skillHealth, GuardAspect) + growth.gear(HealthStat);
-    out.damage = base.damage * (1.f + skill(skillDamage, BladeAspect) + growth.gear(DamageStat));
-    out.speed = base.speed * (1.f + skill(skillSpeed, ScoutAspect) + growth.gear(SpeedStat));
-    out.rest = base.rest * (1.f + skill(skillRest, ScoutAspect));
+    out.health = std::max(10.f, out.health);
+    out.damage = base.damage * std::max(.3f, 1.f + skill(skillDamage, BladeAspect) + growth.gear(DamageStat));
+    out.interval = base.interval / std::max(.5f, 1.f + growth.gear(PaceStat));
+    out.speed = base.speed * std::max(.6f, 1.f + skill(skillSpeed, ScoutAspect) + growth.gear(SpeedStat));
+    out.rest = base.rest * (1.f + skill(skillRest, ScoutAspect) + growth.gear(RestStat));
     out.loot = base.loot + skill(skillLoot, ScoutAspect) + growth.gear(LootStat);
+    out.leech = (growth.mastered(BladeAspect) ? leech : 0.f) + std::max(0.f, growth.gear(LeechStat));
+    out.rage = std::max(.3f, 1.f + growth.gear(RageStat));
+    out.wait = growth.wait(Whirl) / std::max(1e-3f, abilityValues[Whirl].wait);
     out.armour = growth.gear(ArmourStat) + skill(skillArmour, GuardAspect);
-    if (growth.active[Cry] > 0.f) out.interval = base.interval / abilityValues[Cry].pace, out.armour += abilityValues[Cry].armour;
+    if (growth.active[Cry] > 0.f) out.interval /= abilityValues[Cry].pace, out.armour += abilityValues[Cry].armour;
     if (growth.active[Dash] > 0.f) out.speed *= abilityValues[Dash].pace, out.armour += abilityValues[Dash].armour;
-    out.armour = std::min(out.armour, mostArmour);
+    out.armour = std::clamp(out.armour, 0.f, mostArmour);
     return out;
-}
-
-/// 0..1, xorshift: gleiche Saat, gleiche Funde. Die Saat liegt im Spielstand, neu laden ändert den Fund also nicht.
-inline float roll(std::uint32_t& seed) {
-    if (seed == 0) seed = 1;
-    seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
-    return float(seed & 0xFFFFFFu) / 16777216.f;
-}
-
-/// Ein Fund. `depth` 0 = nahes Grab .. 5 = Altar der Gruft: weiter draußen wird es seltener; `least` ist die schlechteste mögliche Seltenheit.
-inline GearItem findGear(std::uint32_t& seed, int depth, int least = Common, int slot = -1) {
-    GearItem piece;
-    const int any = std::min(int(roll(seed) * float(gearSlots)), int(gearSlots) - 1);
-    piece.slot = slot >= 0 ? slot : any;
-    const float luck = 1.f - std::pow(1.f - roll(seed), 1.f / (1.f + .35f * float(depth))); // kleiner = besser
-    piece.rarity = std::max(least, luck < .02f ? int(Unique) : luck < .10f ? int(Epic) : luck < .36f ? int(Rare) : int(Common));
-    const auto give = [&](int stat, float share) {
-        const float value = gearValues[std::size_t(stat)][std::size_t(piece.rarity)] * share * (.8f + .4f * roll(seed));
-        piece.stats[std::size_t(stat)] = stat == HealthStat ? std::max(1.f, std::round(value)) : std::max(.01f, std::round(value * 100.f) / 100.f);
-    };
-    constexpr int main[gearSlots] = {DamageStat, HealthStat, LootStat};
-    give(main[piece.slot], 1.f);
-    if (piece.slot == ArmourGear) give(ArmourStat, 1.f);
-    for (int extra = 0; extra < piece.rarity;) { // je Seltenheit eine weitere, kleinere Eigenschaft
-        const int stat = std::min(int(roll(seed) * float(gearStats)), int(gearStats) - 1);
-        if (piece.stats[std::size_t(stat)] > 0.f) { if (std::all_of(piece.stats.begin(), piece.stats.end(), [](float v) { return v > 0.f; })) break; continue; }
-        give(stat, .5f);
-        ++extra;
-    }
-    return piece;
 }
 
 /// Meist etwas für einen noch leeren Platz, damit er bald alles beisammen hat; -1: egal.
@@ -170,40 +136,104 @@ inline int missingSlot(Growth& growth) {
     return -1;
 }
 
-/// Vergleichswert, auch der Verkaufspreis in Gold.
-inline int gearWorth(const GearItem& piece) {
-    const auto& s = piece.stats;
-    return piece ? int(std::lround(60.f * s[DamageStat] + .8f * s[HealthStat] + 90.f * s[ArmourStat] + 70.f * s[SpeedStat] + 45.f * s[LootStat])) : 0;
-}
-
-inline std::string gearText(const GearItem& piece) {
-    constexpr const char* names[gearStats] = {"Schaden", "Leben", "Schutz", "Tempo", "Beute"};
-    std::string text;
-    for (int stat = 0; stat < gearStats; ++stat) {
-        const float value = piece.stats[std::size_t(stat)];
-        if (value <= 0.f) continue;
-        text += (text.empty() ? "+" : ", +") + std::to_string(int(std::lround(stat == HealthStat ? value : value * 100.f))) + (stat == HealthStat ? " " : " % ") + names[stat];
+/// Legt etwas in die Tasche. Ist kein Fach frei, wird erst geordnet und dann das Wertloseste verkauft; Rückgabe: Gold dafür.
+inline int stowGear(Growth& growth, GearItem piece) {
+    auto& bag = growth.bag;
+    if (bagPlace(bag, piece)) { bag.push_back(piece); return 0; }
+    bag.push_back(piece);
+    int gold = 0;
+    for (;;) {
+        bagTidy(bag);
+        if (std::none_of(bag.begin(), bag.end(), [](const GearItem& held) { return held.x < 0; })) return gold;
+        const auto least = std::min_element(bag.begin(), bag.end(), [](const GearItem& a, const GearItem& b) { return gearWorth(a) < gearWorth(b); });
+        gold += gearWorth(*least);
+        bag.erase(least);
     }
-    return text;
 }
-
-/// Nimmt den Fund: an einen leeren Platz, sonst in die Tasche. Ist die voll, wird das Wertloseste verkauft; Rückgabe: Gold dafür.
-inline int takeGear(Growth& growth, const GearItem& piece) {
+/// Nimmt den Fund: an einen leeren Platz, sonst in die Tasche. Rückgabe: Gold für Verkauftes.
+inline int takeGear(Growth& growth, GearItem piece) {
+    piece.fresh = true;
     auto& place = growth.worn[std::size_t(piece.slot)];
-    if (!place) { place = piece; return 0; }
-    growth.bag.push_back(piece);
-    if (int(growth.bag.size()) <= bagSize) return 0;
-    const auto least = std::min_element(growth.bag.begin(), growth.bag.end(), [](const GearItem& a, const GearItem& b) { return gearWorth(a) < gearWorth(b); });
-    const int gold = gearWorth(*least);
-    growth.bag.erase(least);
+    if (!place) { piece.x = piece.y = -1; place = piece; return 0; }
+    return stowGear(growth, piece);
+}
+/// Tauscht ein Stück der Tasche gegen das getragene. Rückgabe wie oben.
+inline int wearGear(Growth& growth, std::size_t index) {
+    if (index >= growth.bag.size()) return 0;
+    GearItem piece = growth.bag[index];
+    growth.bag.erase(growth.bag.begin() + std::ptrdiff_t(index));
+    auto& place = growth.worn[std::size_t(piece.slot)];
+    GearItem old = place;
+    const int x = piece.x, y = piece.y;
+    piece.x = piece.y = -1;
+    place = piece;
+    if (!old) return 0;
+    if (bagFits(growth.bag, old, x, y)) { old.x = x; old.y = y; growth.bag.push_back(old); return 0; } // möglichst ins selbe Fach
+    return stowGear(growth, old);
+}
+inline int dropGear(Growth& growth, int slot) { ///< ablegen, in die Tasche
+    auto& place = growth.worn[std::size_t(slot)];
+    if (!place) return 0;
+    const GearItem old = place;
+    place = {};
+    return stowGear(growth, old);
+}
+inline int sellGear(Growth& growth, std::size_t index) {
+    if (index >= growth.bag.size()) return 0;
+    const int gold = gearWorth(growth.bag[index]);
+    growth.bag.erase(growth.bag.begin() + std::ptrdiff_t(index));
     return gold;
 }
-/// Tauscht ein Stück der Tasche gegen das getragene.
-inline void wearGear(Growth& growth, std::size_t index) {
-    if (index >= growth.bag.size()) return;
-    auto& place = growth.worn[std::size_t(growth.bag[index].slot)];
-    std::swap(place, growth.bag[index]);
-    if (!growth.bag[index]) growth.bag.erase(growth.bag.begin() + std::ptrdiff_t(index));
+
+// ---- Vergleich -----------------------------------------------------------------------------------------------------------
+/// Eine Zeile „vorher, nachher“. Verglichen wird, was Wilma damit wirklich kann, samt Können, Sets und Grenzen.
+struct GearChange { std::string label, before, after, by; int verdict = 0; float from = 0.f, to = 0.f; };
+struct GearVerdict { std::vector<GearChange> changes; float better = 0.f; int pros = 0, cons = 0; }; ///< better: Anteil, um den sie insgesamt stärker wird
+
+/// Was sie im Ganzen taugt: austeilen und einstecken zählen voll, der Rest anteilig.
+inline float heroPower(const HeroStats& s, const Growth& growth) {
+    float sum = std::log(s.damage / s.interval) + std::log(s.health / (1.f - s.armour)) + .5f * std::log(s.speed) + .15f * std::log(s.rest) + .3f * std::log(s.loot) - .4f * std::log(s.wait) + .25f * std::log(s.rage) +
+                std::log(1.f + .12f * s.leech);
+    for (int power = NoPower + 1; power < gearPowers; ++power) sum += growth.has(GearPower(power)) ? .12f : 0.f;
+    return sum;
+}
+inline Growth wearing(Growth growth, const GearItem& piece, int slot) { growth.worn[std::size_t(slot)] = piece; return growth; }
+
+inline GearVerdict compareGear(const HeroStats& base, Growth now, const GearItem& piece, int slot) {
+    now.active = {}; // Kriegsruf und Windschritt gehen vorbei
+    const Growth then = wearing(now, piece, slot);
+    const HeroStats a = heroStats(base, now), b = heroStats(base, then);
+    GearVerdict out;
+    out.better = std::exp(.5f * (heroPower(b, then) - heroPower(a, now))) - 1.f;
+    const auto number = [](float value, int digits) {
+        const int whole = int(std::lround(value * (digits ? 10.f : 1.f)));
+        return digits ? std::to_string(whole / 10) + "," + std::to_string(std::abs(whole % 10)) : std::to_string(whole);
+    };
+    const auto row = [&](const char* label, float before, float after, float scale, int digits, const char* unit, bool lessIsBetter = false) {
+        const std::string x = number(before * scale, digits), y = number(after * scale, digits);
+        if (x == y) return;
+        const float by = std::abs(after - before) * scale, top = std::max(before, after) * 1.2f;
+        const bool more = after > before;
+        out.changes.push_back({label, x + unit, y + unit, (more ? "+" : "-") + number(by, digits) + unit, more != lessIsBetter ? 1 : -1, before / top, after / top});
+    };
+    row("Schaden je Sekunde", a.damage / a.interval, b.damage / b.interval, 1.f, 1, "");
+    row("Leben", a.health, b.health, 1.f, 0, "");
+    row("Schutz", a.armour, b.armour, 100.f, 0, " %");
+    row("Lauftempo", a.speed, b.speed, 1.f, 1, "");
+    row("Leben je Treffer", a.leech, b.leech, 1.f, 1, "");
+    row("Wartezeit", a.wait, b.wait, 100.f, 0, " %", true);
+    row("Erholung am Tag", a.rest, b.rest, 1.f, 1, "");
+    row("Beute", a.loot, b.loot, 100.f, 0, " %");
+    row("Wut", a.rage, b.rage, 100.f, 0, " %");
+    for (std::size_t i = 0; i < gearSets.size(); ++i)
+        if (const int x = now.wornOf(int(i)), y = then.wornOf(int(i)); x != y)
+            out.changes.push_back({std::string("Set ") + gearSets[i].name, std::to_string(x) + "/4", std::to_string(y) + "/4", (y > x ? "+" : "-") + std::to_string(std::abs(y - x)), y > x ? 1 : -1, float(x) / 4.f, float(y) / 4.f});
+    for (int power = NoPower + 1; power < gearPowers; ++power)
+        if (const bool x = now.has(GearPower(power)), y = then.has(GearPower(power)); x != y)
+            out.changes.push_back({powerKindsOfGear[std::size_t(power)].name, "", "", y ? "neu" : "verloren", y ? 1 : -1, 0.f, 0.f});
+    std::stable_sort(out.changes.begin(), out.changes.end(), [](const GearChange& x, const GearChange& y) { return x.verdict > y.verdict; }); // erst alle Vorteile
+    for (const auto& change : out.changes) (change.verdict > 0 ? out.pros : out.cons)++;
+    return out;
 }
 
 } // namespace towerdefense

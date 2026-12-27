@@ -50,58 +50,144 @@ int main() {
         now.learned[StormAspect] = std::min(now.learned[StormAspect], heroSkillLevels - 1);
         check(quick.wait(ability) < now.wait(ability), "Gewitterherz lädt schneller nach");
     }
-    // Funde: gleiche Saat, gleiches Stück; weiter draußen seltener; jede Seltenheit hat ihre Zahl an Eigenschaften.
+    // Funde: gleiche Saat, gleiches Stück; weiter draußen seltener; jeder Grundtyp kommt vor und jeder Name passt.
+    const auto wish = [](int depth, int least = Common, int slot = -1, int level = 1, std::string place = {}) { return FindWish{depth, least, slot, level, std::move(place)}; };
     std::uint32_t one = 7, two = 7;
-    check(findGear(one, 2).stats == findGear(two, 2).stats && one == two, "gleiche Saat, gleicher Fund");
+    check(findGear(one, wish(2)).stats == findGear(two, wish(2)).stats && one == two, "gleiche Saat, gleicher Fund");
     std::array<std::array<int, rarities>, 6> count{};
-    std::map<int, int> slots;
+    std::map<int, int> slots, kindsSeen, uniquesSeen;
     std::array<double, rarities> worth{};
     std::array<int, rarities> pieces{};
     std::uint32_t seed = 99;
     for (int depth = 0; depth < 6; ++depth)
         for (int i = 0; i < 4000; ++i) {
-            const GearItem piece = findGear(seed, depth);
+            const GearItem piece = findGear(seed, wish(depth));
             ++count[std::size_t(depth)][std::size_t(piece.rarity)];
             ++slots[piece.slot];
+            ++kindsSeen[piece.kind];
+            if (piece.unique >= 0) ++uniquesSeen[piece.unique];
             worth[std::size_t(piece.rarity)] += gearWorth(piece);
             ++pieces[std::size_t(piece.rarity)];
-            const int stats = int(std::count_if(piece.stats.begin(), piece.stats.end(), [](float v) { return v > 0.f; }));
-            check(stats == std::min(int(gearStats), 1 + piece.rarity + (piece.slot == ArmourGear)), "Zahl der Eigenschaften");
+            const int basic = int(std::count_if(piece.type().stats.begin(), piece.type().stats.end(), [](const Share& s) { return s.stat >= 0; }));
+            const int stats = int(std::count_if(piece.stats.begin(), piece.stats.end(), [](float v) { return v != 0.f; }));
+            check(piece.type().slot == piece.slot && (piece.rarity == Unique ? piece.unique >= 0 && stats >= basic : stats == basic + piece.rarity), "Grundtyp und Zusatzeigenschaften");
+            check((piece.power() != NoPower) == (piece.rarity == Unique) && !gearName(piece).empty(), "nur Einzelstücke wirken");
             if (failures) return 1;
         }
     check(count[0][Common] > 2200 && count[0][Unique] > 20 && count[0][Unique] < 160, "nah: meist gewöhnlich");
     check(count[5][Rare] + count[5][Epic] + count[5][Unique] > count[0][Rare] + count[0][Epic] + count[0][Unique] + 800, "weit draußen seltener");
-    check(slots[WeaponGear] > 6000 && slots[ArmourGear] > 6000 && slots[BagGear] > 6000, "alle drei Plätze");
+    check(slots.size() == gearSlots && kindsSeen.size() == gearKinds.size() && uniquesSeen.size() == uniqueKinds.size(), "jeder Platz, jeder Grundtyp und jedes Einzelstück kommt vor");
     for (int r = 1; r < rarities; ++r) check(worth[std::size_t(r)] / pieces[std::size_t(r)] > 1.3 * worth[std::size_t(r - 1)] / pieces[std::size_t(r - 1)], "seltener ist im Schnitt deutlich besser");
     std::cout << "gewöhnlich/selten/episch/einzigartig nah " << count[0][0] << '/' << count[0][1] << '/' << count[0][2] << '/' << count[0][3]
               << ", weit " << count[5][0] << '/' << count[5][1] << '/' << count[5][2] << '/' << count[5][3] << '\n';
-    check(findGear(seed, 0, Epic).rarity >= Epic, "Mindestseltenheit");
-    int together = 0; // nach fünf Funden hat er meist Waffe, Rüstung und Tasche
-    for (int i = 0; i < 1000; ++i) {
+    check(findGear(seed, wish(0, Epic)).rarity >= Epic, "Mindestseltenheit");
+    // Grundtypen und Tabellen passen zusammen.
+    std::set<std::string> ids, titles;
+    for (const auto& kind : gearKinds) {
+        check(ids.insert(kind.id).second && titles.insert(kind.name).second && titles.insert(kind.fine).second, "eigener Name");
+        check(kind.w > 0 && kind.h > 0 && kind.w <= bagColumns && kind.h <= bagRows, "passt in die Tasche");
+        check(std::any_of(kind.stats.begin(), kind.stats.end(), [](const Share& s) { return s.share > 0.f; }), "jeder Grundtyp kann etwas");
+    }
+    for (const auto& unique : uniqueKinds) check(kindAt(unique.kind) >= 0 && unique.power != NoPower && titles.insert(unique.name).second, "Einzelstück vollständig");
+    for (const auto& set : gearSets) {
+        std::set<int> places;
+        for (std::size_t i = 0; i < 4; ++i) { check(kindAt(set.kinds[i]) >= 0 && titles.insert(set.pieces[i]).second, "Setteil vollständig"); places.insert(gearKinds[std::size_t(kindAt(set.kinds[i]))].slot); }
+        check(places.size() == 4, "vier Teile, vier Plätze");
+    }
+    // Nach zwanzig Funden sind alle acht Plätze belegt; Sets kommen nur an ihrem Ort.
+    int together = 0, setPieces = 0;
+    for (int i = 0; i < 500; ++i) {
         Growth fresh;
         fresh.seed = std::uint32_t(i) * 7919u + 1u;
-        for (int k = 0; k < 5; ++k) { const int slot = missingSlot(fresh); takeGear(fresh, findGear(fresh.seed, k % 3, Common, slot)); }
-        together += fresh.worn[0] && fresh.worn[1] && fresh.worn[2];
+        for (int k = 0; k < 20; ++k) { const int slot = missingSlot(fresh); takeGear(fresh, findGear(fresh.seed, wish(k % 3, Common, slot))); }
+        together += std::all_of(fresh.worn.begin(), fresh.worn.end(), [](const GearItem& piece) { return bool(piece); });
+        const auto here = findGear(fresh.seed, wish(3, Epic, -1, 5, "syrau"));
+        setPieces += here.set == 1;
+        check(here.set < 0 || (here.set == 1 && gearName(here).size() > 3), "Set des Ortes");
+        check(findGear(fresh.seed, wish(3, Epic)).set < 0, "ohne Ort kein Setteil");
     }
-    check(together > 850, "bald alles beisammen");
-    // Tragen, tauschen, volle Tasche.
+    check(together > 420, "bald alles beisammen");
+    check(setPieces > 120, "Setteile sind nicht zu selten");
+    // Tragen, tauschen, ablegen, verkaufen, volle Tasche.
+    const auto make = [](const char* kind, int rarity, int stat, float value) { GearItem piece; piece.kind = kindAt(kind); piece.slot = piece.type().slot; piece.rarity = rarity; piece.stats[std::size_t(stat)] = value; return piece; };
+    const auto tidy = [](const Growth& growth) { return std::all_of(growth.bag.begin(), growth.bag.end(), [&](const GearItem& piece) { return bagFits(growth.bag, piece, piece.x, piece.y); }); };
     Growth hero;
-    GearItem plain{WeaponGear, Common, {.1f, 0, 0, 0, 0}}, fine{WeaponGear, Epic, {.3f, 0, 0, .06f, 0}};
+    const GearItem plain = make("sword", Common, DamageStat, .1f), fine = make("axe", Epic, DamageStat, .3f);
     check(takeGear(hero, plain) == 0 && hero.worn[WeaponGear] && hero.bag.empty(), "leerer Platz: gleich angelegt");
-    check(takeGear(hero, fine) == 0 && hero.bag.size() == 1, "sonst in die Tasche");
-    wearGear(hero, 0);
-    check(hero.worn[WeaponGear].rarity == Epic && hero.bag.size() == 1 && hero.bag[0].rarity == Common, "getauscht");
+    check(takeGear(hero, fine) == 0 && hero.bag.size() == 1 && hero.bag[0].x == 0 && hero.bag[0].y == 0, "sonst ins erste Fach");
+    check(wearGear(hero, 0) == 0 && hero.worn[WeaponGear].rarity == Epic && hero.bag.size() == 1 && hero.bag[0].rarity == Common && tidy(hero), "getauscht, ins selbe Fach");
+    check(dropGear(hero, WeaponGear) == 0 && !hero.worn[WeaponGear] && hero.bag.size() == 2 && tidy(hero), "abgelegt");
+    check(sellGear(hero, 1) == gearWorth(fine) && hero.bag.size() == 1 && sellGear(hero, 9) == 0, "verkauft");
     int gold = 0;
-    for (int i = 0; i < bagSize; ++i) gold += takeGear(hero, fine);
-    check(int(hero.bag.size()) == bagSize && gold == gearWorth(plain), "volle Tasche: das Wertloseste wird verkauft");
+    hero.worn[WeaponGear] = fine;
+    for (int i = 0; i < 15; ++i) gold += takeGear(hero, fine); // 2 x 2 Fächer: fünfzehn passen
+    check(hero.bag.size() == 15 && gold == gearWorth(plain) && tidy(hero), "volle Tasche: das Wertloseste wird verkauft");
     wearGear(hero, 99);
+    for (int i = 0; i < 300; ++i) { takeGear(hero, findGear(seed, wish(2))); if (!tidy(hero)) { check(false, "nichts überlappt"); break; } }
+    // Vergleich: Vor- und Nachteile stehen einzeln da, das Urteil folgt der Rechnung.
+    Growth judge;
+    judge.worn[WeaponGear] = make("sword", Common, DamageStat, .1f);
+    auto heavy = make("axe", Rare, DamageStat, .5f);
+    heavy.stats[SpeedStat] = -.1f;
+    const auto verdict = compareGear(base, judge, heavy, WeaponGear);
+    check(verdict.pros == 1 && verdict.cons == 1 && verdict.changes.front().verdict > 0 && verdict.changes.back().verdict < 0 && verdict.better > 0.f, "ein Vorteil, ein Nachteil");
+    check(verdict.changes.back().by[0] == '-' && verdict.changes.front().to > verdict.changes.front().from, "Richtung stimmt");
+    check(compareGear(base, judge, judge.worn[WeaponGear], WeaponGear).changes.empty(), "dasselbe Stück ändert nichts");
+    const auto ready = compareGear(base, judge, make("staff", Rare, ReadyStat, .2f), WeaponGear);
+    check(std::any_of(ready.changes.begin(), ready.changes.end(), [](const GearChange& c) { return c.label == "Wartezeit" && c.by[0] == '-' && c.verdict > 0; }), "weniger Wartezeit ist ein Vorteil");
+    // Sets: zwei und vier Teile.
+    Growth dressed;
+    float last = 0.f;
+    for (std::size_t i = 0; i < 4; ++i) {
+        auto piece = make(gearSets[1].kinds[i], Epic, LootStat, .01f);
+        piece.set = 1;
+        dressed.worn[std::size_t(piece.slot)] = piece;
+        const float health = dressed.gear(HealthStat);
+        check(i == 0 ? health == 0.f : health > 0.f && health >= last, "ab zwei Teilen");
+        last = health;
+        check(dressed.has(gearSets[1].power) == (i == 3), "volles Set wirkt");
+    }
+    // Spielstand: alles kommt wieder, alte Stücke ohne Grundtyp bleiben brauchbar.
+    dressed.bag = hero.bag;
+    dressed.bag.front().fresh = true;
+    Growth back;
+    readKept(writeKept(dressed), back);
+    const auto same = [](const GearItem& a, const GearItem& b) { return a.slot == b.slot && a.kind == b.kind && a.rarity == b.rarity && a.unique == b.unique && a.set == b.set && a.level == b.level && a.x == b.x && a.y == b.y && a.fresh == b.fresh && gearName(a) == gearName(b) && gearWorth(a) == gearWorth(b); };
+    check(back.bag.size() == dressed.bag.size() && std::equal(back.bag.begin(), back.bag.end(), dressed.bag.begin(), same) && std::equal(back.worn.begin(), back.worn.end(), dressed.worn.begin(), [&](const GearItem& a, const GearItem& b) { return (!a && !b) || same(a, b); }), "Spielstand vollständig");
+    Json old = jsonObject(), worn = jsonObject();
+    worn.obj["slot"] = json(int(ArmourGear));
+    worn.obj["rarity"] = json(int(Unique));
+    worn.obj["stat1"] = json(22.0);
+    old.obj["worn1"] = worn;
+    for (int i = 0; i < 5; ++i) old.obj["bag" + std::to_string(i)] = worn;
+    Growth elder;
+    readKept(old, elder);
+    check(elder.worn[ArmourGear] && elder.worn[ArmourGear].stats[HealthStat] == 22.f && !gearName(elder.worn[ArmourGear]).empty() && elder.bag.size() == 5 && tidy(elder), "alter Spielstand");
+    // Wie stark macht Ausrüstung? Ausgerüstet mit dem Besten aus vielen Funden, gegenüber ohne alles.
+    for (const auto& [level, finds] : {std::pair{3, 8}, {8, 30}, {14, 80}, {20, 200}}) {
+        double sum = 0., damage = 0., tough = 0.;
+        for (int run = 0; run < 20; ++run) {
+            Growth grown;
+            grown.xp = levelXp[std::size_t(level - 2)];
+            for (int i = 0; i < finds; ++i) {
+                const auto piece = findGear(seed, wish(i % 4, Common, missingSlot(grown), std::max(1, level * i / finds)));
+                if (!grown.worn[std::size_t(piece.slot)] || compareGear(base, grown, piece, piece.slot).better > 0.f) grown.worn[std::size_t(piece.slot)] = piece;
+            }
+            const auto worn = heroStats(base, grown);
+            damage += worn.damage / worn.interval / (base.damage / base.interval);
+            tough += worn.health / (1.f - worn.armour) / base.health;
+            sum += 1.;
+        }
+        std::cout << "Stufe " << level << ", " << finds << " Funde: Schaden x" << damage / sum << ", Zähigkeit x" << tough / sum << '\n';
+        check(damage / sum < 3.2 && tough / sum < 4.5, "Ausrüstung hilft, gewinnt aber nicht allein");
+    }
     // Auch mit allem zusammen bleibt er verwundbar.
     for (int i = 0; i < heroBranches; ++i) hero.learned[std::size_t(i)] = heroSkillLevels;
-    for (int slot = 0; slot < gearSlots; ++slot) hero.worn[std::size_t(slot)] = GearItem{slot, Unique, {.5f, 25.f, .4f, .2f, .5f}};
+    for (int slot = 0; slot < gearSlots; ++slot) hero.worn[std::size_t(slot)] = GearItem{slot, Unique, {.5f, 25.f, .4f, .2f, .5f, .3f, .3f, .5f, .5f, .3f}};
     hero.active[Cry] = hero.active[Dash] = 1.f;
     const auto best = heroStats(base, hero);
     check(best.armour <= mostArmour && best.armour < 1.f && best.interval < base.interval, "Schutz ist begrenzt");
-    check(gearText(hero.worn[0]).size() + 40 <= 120, "passt in eine Zeile");
+    check(best.wait >= (1.f - mostReady) * (1.f - quicker) - 1e-4f, "Fähigkeiten laden nicht beliebig schnell");
     std::cout << "Bester Held: " << best.health << " Leben, " << best.damage / best.interval << " Schaden je s (Anfang " << base.damage / base.interval << ")\n";
     std::cout << (failures ? "Fehler\n" : "Held: Stufen, Können und Ausrüstung in Ordnung\n");
     // Wut (rage.hpp): Eine Serie bringt mehr als Einzelne, eine Pause bricht sie ab, und eine Nacht 1 reicht für eine Superkraft.

@@ -188,6 +188,10 @@ jobs:
           if grep -q "Native HUD: Tag 1 (7 Uhr" crypt.log; then exit 1; fi
           run --pick load,wait:5 | tee cryptload.log
           grep -q "Native HUD: Sarkophage offen: 0" cryptload.log
+          # Inventar: Die Beute der Gruft ist im Spielstand, Tafel, Vergleichskarte und Ordnen gehen, abgelegt wird in die Tasche.
+          run --pick load,wait:5,key:i,tip:bag-0,hud:bag-tidy,hud:gear,wait:5,save | tee bag.log
+          if grep -Eq "not there|Never shown" bag.log; then exit 1; fi
+          python3 -c "import glob, json; g = json.dumps(json.load(open(glob.glob('saves/*/quick.json')[0]))); assert '\"worn' in g and '\"kind\"' in g"
           # Zur Dämmerung ruft die Glocke ihn hinaus.
           run --level gruft --pick lair-1,wait:200,key:n,wait:60 | tee cryptdusk.log
           grep -q "Native HUD: Dämmerung, Tag 1" cryptdusk.log

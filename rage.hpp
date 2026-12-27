@@ -61,11 +61,11 @@ struct Rage {
     float share() const { return rageNeed > 0.f ? std::min(1.f, value / rageNeed) : 0.f; }
     float boost() const { return doubled > 0.f ? doubleFactor : 1.f; }
     /// Ein Besiegter: Je länger die Serie, desto mehr Wut bringt er.
-    void defeat() {
+    void defeat(float more = 1.f) {
         ++series;
         best = std::max(best, series);
         calm = 0.f;
-        if (power < 0) value = std::min(rageNeed, value + gain(series));
+        if (power < 0) value = std::min(rageNeed, value + gain(series) * more);
     }
     static float gain(int series) { return 1.f + seriesBonus * float(std::min(series / seriesStep, seriesMost)); }
     void rest(float seconds) { if ((calm += seconds) > seriesSeconds) series = 0; }

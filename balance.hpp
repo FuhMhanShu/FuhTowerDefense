@@ -422,11 +422,25 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         read("targets", values.targets, 1, 30);
     }
 
-    const auto& gear = in.object(root, "", "gear", {"chance", "mostArmour", "damage", "health", "armour", "speed", "loot"});
+    const auto& gear = in.object(root, "", "gear", {"chance", "drop", "perLevel", "extra", "set", "mostArmour", "mostReady", "damage", "health", "armour", "speed", "loot", "pace", "ready", "rest", "leech", "rage", "powers"});
     in.numbers(gear, "gear", "chance", findChance.data(), findChance.size(), 0, 1);
+    in.number(gear, "gear", "drop", dropChance, 0, 1);
+    in.number(gear, "gear", "perLevel", gearPerLevel, 0, 1);
+    in.number(gear, "gear", "extra", extraShare, .1, 2);
+    in.number(gear, "gear", "set", setChance, 0, 1);
     in.number(gear, "gear", "mostArmour", mostArmour, 0, .95);
-    constexpr const char* values[gearStats] = {"damage", "health", "armour", "speed", "loot"};
-    for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", values[stat], gearValues[std::size_t(stat)].data(), rarities, 0, stat == HealthStat ? 1e4 : 10);
+    in.number(gear, "gear", "mostReady", mostReady, 0, .9);
+    for (int stat = 0; stat < gearStats; ++stat) in.numbers(gear, "gear", statKeys[std::size_t(stat)], gearValues[std::size_t(stat)].data(), rarities, .001, stat == HealthStat ? 1e4 : 10);
+    const auto& special = in.object(gear, "gear", "powers", {"whirlEvery", "flameEvery", "spark", "rise", "stormSeconds", "berserkBelow", "berserk", "harvest", "dwarfGold"});
+    in.number(special, "gear.powers", "whirlEvery", gearPowerValues.whirlEvery, 2, 99);
+    in.number(special, "gear.powers", "flameEvery", gearPowerValues.flameEvery, 2, 99);
+    in.number(special, "gear.powers", "spark", gearPowerValues.spark, 0, 5);
+    in.number(special, "gear.powers", "rise", gearPowerValues.rise, 0, 1);
+    in.number(special, "gear.powers", "stormSeconds", gearPowerValues.stormSeconds, 1, 99);
+    in.number(special, "gear.powers", "berserkBelow", gearPowerValues.berserkBelow, 0, 1);
+    in.number(special, "gear.powers", "berserk", gearPowerValues.berserk, 1, 9);
+    in.number(special, "gear.powers", "harvest", gearPowerValues.harvest, 0, 99);
+    in.number(special, "gear.powers", "dwarfGold", gearPowerValues.dwarfGold, 0, 999);
 
     const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPerNight", "toughPlaces", "arrival"});
     in.number(journey, "journey", "lives", placeLives, 1, 999);

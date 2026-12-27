@@ -77,24 +77,91 @@ Der Schaden ist ein Vielfaches ihres Hiebs. Waffen und die Klinge machen also au
 
 ## Ausrüstung
 
-Gräber, Höhle und Gruft bergen Waffen, Rüstungen und Taschen. Je weiter draußen, desto seltener die Funde; der Gruftherr hat immer etwas Episches.
+**I** öffnet das Inventar: links Wilma mit acht Plätzen, rechts ihre Tasche. Am Tag steht dabei die Zeit, nachts nicht.
 
-- **Anlegen:** Auf einen leeren Platz kommt ein Fund von selbst. Alles andere landet in der Tasche: **I** öffnen, Karte anklicken, getauscht.
-- **Werte:** zufällig um den Wert der Tabelle. Je Seltenheit kommt eine weitere, halb so starke Eigenschaft dazu.
-- **Farbe:** Grau ist gewöhnlich, Blau selten, Violett episch, Gold einzigartig.
-- **Volle Tasche:** Fünf Stücke passen hinein, dann wird das wertloseste zu Gold.
+![Inventar mit Vergleich: links das getragene Stück, rechts der Fund, darunter jede Änderung](../images/held-ausruestung.jpg)
+
+| So geht es | |
+| --- | --- |
+| **Vergleichen** | Maus auf einen Fund legen. Daneben steht, was sie gerade trägt, darunter jede Änderung: grün mit Pfeil nach oben ist besser, rot mit Pfeil nach unten schlechter |
+| **Anlegen, ablegen** | Linksklick auf den Fund oder auf das getragene Stück |
+| **Verkaufen** | Rechtsklick. „Schwächeres“ verkauft auf einmal alles Gewöhnliche und Seltene, das sie nicht stärker macht |
+| **Auf einen Blick** | Der Pfeil am Fund sagt, ob sie damit insgesamt stärker wird |
+
+- **Funde** liegen in Gräbern, Höhlen und Unterwelten. Auch Untote, die Wilma selbst besiegt, lassen etwas fallen, der König immer. Je weiter
+  draußen, desto seltener; je höher ihre Stufe, desto besser.
+- **Leere Plätze** füllen sich von selbst, alles andere kommt in die Tasche. Große Stücke brauchen mehr Fächer. Ist sie voll, wird das Wertloseste zu Gold.
+- **Farbe:** Grau ist gewöhnlich, Blau selten, Violett episch, Gold einzigartig, Grün gehört zu einem Set.
+
+### Was es gibt
+
+Jeder Grundtyp hat eine Stärke, schwere Stücke auch einen Nachteil. Je Seltenheit kommt eine Eigenschaft dazu, nach der stärksten heißt das Stück:
+Eine „Streitaxt des Wolfs“ heilt mit jedem Treffer.
+
+<!-- zahlen:grundtypen -->
+| Platz | Grundtypen |
+| --- | --- |
+| Waffe | **Schwert** (Schaden, Schlagtempo)<br>**Streitaxt** (Schaden; weniger Schlagtempo)<br>**Dolch** (Schaden, Schlagtempo)<br>**Kriegshammer** (Schaden, Schutz; weniger Lauftempo)<br>**Runenstab** (Schaden, Kürzere Wartezeit) |
+| Zweite Hand | **Rundschild** (Schutz)<br>**Turmschild** (Schutz, Leben; weniger Lauftempo)<br>**Parierdolch** (Schaden, Schlagtempo; weniger Schutz) |
+| Kopf | **Lederkappe** (Leben, Schlagtempo)<br>**Topfhelm** (Leben, Schutz; weniger Schlagtempo)<br>**Flügelhelm** (Leben, Lauftempo, Wut) |
+| Brust | **Kettenhemd** (Leben, Schutz)<br>**Harnisch** (Leben, Schutz; weniger Lauftempo)<br>**Wolfspelz** (Leben, Erholung am Tag, Lauftempo) |
+| Hände | **Lederhandschuhe** (Schlagtempo)<br>**Panzerfäuste** (Schaden, Schutz; weniger Schlagtempo)<br>**Diebesfinger** (Beute, Schlagtempo) |
+| Füße | **Botenstiefel** (Lauftempo)<br>**Eisenschuhe** (Schutz, Leben; weniger Lauftempo) |
+| Amulett | **Runenstein** (Kürzere Wartezeit)<br>**Bernstein** (Leben, Erholung am Tag)<br>**Wolfszahn** (Leben je Treffer, Schaden; weniger Leben)<br>**Zornauge** (Wut) |
+| Tasche | **Lederbeutel** (Beute)<br>**Trankgürtel** (Erholung am Tag, Beute, Leben) |
+<!-- /zahlen -->
+
+So viel bringt eine volle Eigenschaft auf Stufe 1, im Schnitt:
 
 <!-- zahlen:ausruestung -->
 | Eigenschaft | Gewöhnlich | Selten | Episch | Einzigartig |
 | --- | --- | --- | --- | --- |
-| Schaden (Waffe) | +10 % | +18 % | +30 % | +45 % |
-| Leben (Rüstung) | +4 | +8 | +14 | +22 |
-| Schutz (Rüstung) | +5 % | +10 % | +17 % | +25 % |
-| Beute (Tasche) | +10 % | +18 % | +28 % | +40 % |
-| Tempo | +5 % | +8 % | +12 % | +18 % |
+| Schaden | +8 % | +13 % | +20 % | +28 % |
+| Leben | +3 | +5 | +8 | +12 |
+| Schutz | +2,5 % | +4 % | +6 % | +8 % |
+| Lauftempo | +3 % | +5 % | +7 % | +10 % |
+| Beute | +8 % | +14 % | +22 % | +32 % |
+| Schlagtempo | +4 % | +6,5 % | +10 % | +14 % |
+| Kürzere Wartezeit | +4 % | +6,5 % | +10 % | +14 % |
+| Erholung am Tag | +15 % | +30 % | +50 % | +75 % |
+| Leben je Treffer | +0,2 | +0,3 | +0,45 | +0,65 |
+| Wut | +8 % | +13 % | +20 % | +30 % |
 <!-- /zahlen -->
 
-![Getragene Stücke und Funde im Vergleich](../images/held-ausruestung.jpg)
+### Einzelstücke
+
+Goldene Stücke haben einen Namen und eine Wirkung, die es sonst nicht gibt.
+
+<!-- zahlen:einzelstuecke -->
+| Name | Art | Wirkung |
+| --- | --- | --- |
+| **Henkerstahl** | Streitaxt | Henkerskreis: Jeder achte Hieb wird ein Rundumschlag. |
+| **Natternzahn** | Dolch | Funkenflug: Jeder Hieb springt auf einen Nachbarn über. |
+| **Löwenzorn** | Schwert | Drachenatem: Jeder sechste Hieb entfacht Flammen. |
+| **Walkürenschild** | Rundschild | Letzter Stand: Einmal je Nacht steht Wilma wieder auf. |
+| **Rabenhelm** | Flügelhelm | Rabengewitter: Im Kampf trifft alle paar Sekunden ein Blitz. |
+| **Bärenkleid** | Wolfspelz | Bärenwut: Schwer verwundet schlägt sie viel härter zu. |
+| **Schmiedefäuste** | Panzerfäuste | Drachenatem: Jeder sechste Hieb entfacht Flammen. |
+| **Siebenmeilenstiefel** | Botenstiefel | Erntedank: Wer durch sie fällt, gibt ihr Leben zurück. |
+| **Auge des Moosmanns** | Runenstein | Funkenflug: Jeder Hieb springt auf einen Nachbarn über. |
+| **Zwergensack** | Lederbeutel | Zwergenglück: Wer durch sie fällt, lässt mehr Gold fallen. |
+| **Glockenhammer** | Kriegshammer | Rabengewitter: Im Kampf trifft alle paar Sekunden ein Blitz. |
+| **Krähenschreck** | Diebesfinger | Zwergenglück: Wer durch sie fällt, lässt mehr Gold fallen. |
+<!-- /zahlen -->
+
+### Sets
+
+Setteile gibt es nur an ihrem Ort und in der Unterwelt darunter. Zwei Teile bringen einen Bonus, alle vier einen zweiten und eine Wirkung.
+
+<!-- zahlen:sets -->
+| Ort | Set | Teile | Zwei Teile | Alle vier |
+| --- | --- | --- | --- | --- |
+| Adorf | **Grabwächter** | Grabaxt, Totenhelm, Gruftschuhe, Sargstein | +6 % Schutz | +0,7 Leben je Treffer; Erntedank: Wer durch sie fällt, gibt ihr Leben zurück. |
+| Syrau | **Drachenhaut** | Drachenhemd, Drachenklauen, Schuppenschild, Drachenträne | +12 Leben | +7 % Schutz; Drachenatem: Jeder sechste Hieb entfacht Flammen. |
+| Osterburg | **Rittertracht** | Weidaer Schwert, Weidaer Harnisch, Weidaer Schild, Weidaer Helm | +12 Leben | +24 % Schaden; Letzter Stand: Einmal je Nacht steht Wilma wieder auf. |
+| Elsterberg | **Baumeister** | Zimmermannshammer, Maurerhände, Werkzeuggürtel, Bauherrnkappe | +22 % Beute | +15 % Schlagtempo; Zwergenglück: Wer durch sie fällt, lässt mehr Gold fallen. |
+| Markneukirchen | **Spielmann** | Fiedelbogen, Federhut, Tanzstiefel, Stimmgabel | +24 % Wut | +15 % Schlagtempo; Rabengewitter: Im Kampf trifft alle paar Sekunden ein Blitz. |
+<!-- /zahlen -->
 
 ## Gut zu wissen
 

@@ -1,6 +1,6 @@
 # Beute und Ausbau
 
-> Status: **in Arbeit**. Im Spiel: fünf Stufen für Armbrust und Katapult mit [Bauplänen](../handbuch/tuerme.md#stufe-4-und-5). Offen: Richtungen für Frost und Magie, Fallenstufen, Bauteile, Ausrüstung.
+> Status: **in Arbeit**. Im Spiel: fünf Stufen für Armbrust und Katapult mit [Bauplänen](../handbuch/tuerme.md#stufe-4-und-5). Dazu [Ausrüstung](#wilmas-ausrüstung) mit acht Plätzen. Offen: Richtungen für Frost und Magie, Fallenstufen, Bauteile.
 
 Looten soll sich lohnen. Darum entscheidet Beute, **was** man bauen und tragen kann, Gold und Material nur, **wie viel**.
 
@@ -51,33 +51,46 @@ Stufe 1 bis 3 bleiben, sehen aber künftig nach mehr aus. Mit Stufe 4 wählt man
 
 ## Wilmas Ausrüstung
 
-Heute: Waffe, Rüstung, Tasche. Künftig **acht Plätze**, und man sieht ihr an, was sie trägt.
+Im Spiel. Bedienung und alle Tabellen: [Handbuch](../handbuch/held.md#ausrüstung).
 
-| Platz | Beispiel | Typische Werte |
-| --- | --- | --- |
-| Waffe | Schwert, Streitaxt, Speer | Schaden, Tempo, Reichweite |
-| Schild oder zweite Klinge | Löwenschild | Schutz oder Schaden |
-| Kopf | Flügelhelm | Leben |
-| Brust | Kettenhemd | Schutz |
-| Hände | Schmiedehandschuhe | Schlagtempo |
-| Füße | Botenstiefel | Laufen |
-| Amulett | Runenstein | Fähigkeiten laden schneller |
-| Tasche | Händlertasche | Beute |
+![Inventar mit Vergleich](../images/held-ausruestung.jpg)
 
-- **Sets nach Gegend:** vier Teile von einem Ort ergeben eine Zusatzwirkung. Weida: Rittertracht. Elsterberg: Baumeister, Türme in ihrer Nähe schießen
-  schneller. Markneukirchen: Spielmann, Wut füllt sich schneller. Syrau: Drachenhaut, feuerfest.
-- **Einzelstücke** haben einen festen Namen, eine Geschichte und eine Wirkung, die es sonst nicht gibt.
-- **Überzähliges** zerlegt sie in Bauteile. So wird aus jedem Fund ein Stück Turm.
+- **Acht Plätze, 25 Grundtypen.** Jeder Grundtyp hat eine Stärke, schwere Stücke einen Nachteil. So gibt es selten ein „immer besser“: Der Turmschild
+  schützt am meisten, macht aber langsam.
+- **Vergleich statt Rechnen.** Die Tafel zeigt nicht die Zahlen des Stücks, sondern was sich an Wilma ändert, samt Aspekten, Sets und Obergrenzen.
+  Vorteile stehen oben, Nachteile unten, das Urteil in einem Satz darunter.
+- **Sets nach Gegend, Einzelstücke mit Wirkung.** Setteile kommen nur aus dem eigenen Ort, damit sich eine Reise dorthin lohnt.
+- **Noch offen:** Sichtbar an der Figur in der Welt; Überzähliges in Bauteile zerlegen statt verkaufen; Türme schießen neben dem Baumeister schneller.
+
+### So ist es gebaut
+
+- **`items.hpp`:** Plätze, Grundtypen, Einzelstücke, Sets, Funde und die Fächer der Tasche. Ein neues Stück ist eine Zeile, sein Bild `item-<Grundtyp>`
+  steht in `itemart.hpp`. **`gear.hpp`:** tragen, tauschen, verkaufen und `compareGear()`. **`inventory.hpp`:** beschreibt die Tafel.
+- **Engine:** `GameHud::inventory` zeichnet Figur, Fächer und Vergleichskarte für jedes Spiel.
+- **Alte Spielstände** behalten ihre drei Stücke. Ohne Grundtyp werden sie Schwert, Kettenhemd und Lederbeutel.
+
+### Balance
+
+Mit acht statt drei Plätzen bringt jedes Stück weniger als früher. Gemessen in `tests/growth_test.cpp`, immer das Beste aus allen Funden, ohne Aspekte:
+
+| Stufe | Funde | Schaden | Zähigkeit (Leben und Schutz) |
+| --- | --- | --- | --- |
+| 3 | 8 | × 1,4 | × 1,4 |
+| 8 | 30 | × 1,6 | × 1,8 |
+| 14 | 80 | × 1,8 | × 2,5 |
+| 20 | 200 | × 2,3 | × 2,8 |
+
+Die Funde wachsen mit Wilmas Stufe so langsam, dass Türme die Nacht weiter entscheiden. Der höchste Schutz sinkt von 65 auf 60 %.
 
 ## Reihenfolge
 
 1. ✅ **Armbrust und Katapult:** mehr Schützen, fünf Stufen, zwei Richtungen.
 2. ✅ **Baupläne** als Beute mit festem Fundort, Anzeige auf der Reisekarte.
 3. **Frost und Magie** mit ihren Richtungen, **Fallen** in drei Stufen.
-4. **Ausrüstung:** acht Plätze, Tafel mit Figur, Sets, Zerlegen, sichtbar an Wilma.
+4. ✅ **Ausrüstung:** acht Plätze, Tafel mit Figur und Vergleich, Sets, Einzelstücke. Offen: Zerlegen, sichtbar an Wilma.
 
 ## Regeln für die Umsetzung
 
 - Alle Zahlen in [`balance.json`](balance.md), Tests wie bisher: Jede Stufe ist besser, jeder Turm behält seine Rolle.
 - Das Spiel bleibt ohne Baupläne gewinnbar, nur knapper. Kein Plan darf Pech brauchen.
-- Alte Spielstände laden weiter: Drei Stufen und drei Plätze bleiben, was sie waren.
+- Alte Spielstände laden weiter: Was schon da war, bleibt.
