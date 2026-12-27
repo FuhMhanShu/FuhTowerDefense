@@ -265,6 +265,8 @@ def make_scenery(src, street, rings, woods, spots, gates):
         if needle: put("fichte", **place, turn=rng.uniform(0, 360), size=np.clip(h / 11, .35, 1.7))
         elif h < 5.2 and rng.random() < .5: put("blossom-tree" if rng.random() < .6 else "apple-tree", **place, turn=rng.uniform(0, 360), size=np.clip(h / 4.6, .7, 1.2))
         else: plants.append({**place, "height": round(float(np.clip(h, 3.4, 18)), 1)}) # Bäume aus dem Wald der Engine
+    def blocked(x, z, r=.8):
+        return any(inside(x + ox, z + oz, ring) for ring, _, a in rings if a < 60 for ox, oz in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r)))
     # Hecken: niedriger Bewuchs, Richtung aus der Umgebung
     low = free & ~wood & (src.above > .8) & (src.above < 2.6) & (away < 62)
     open_cells = low.copy()
@@ -277,14 +279,17 @@ def make_scenery(src, street, rings, woods, spots, gates):
         values, axes = np.linalg.eigh(np.cov(np.stack([b, a]).astype(float)))
         if values[1] < 2.2 * max(values[0], .05): continue
         dx, dz = axes[:, 1]
-        put("hecke", px[i, k], pz[i, k], math.degrees(math.atan2(-dz, dx)), np.clip(src.above[i, k] / 1.5, .7, 1.4))
+        size = float(np.clip(src.above[i, k] / 1.5, .7, 1.4))
+        # Die ganze Hecke muss passen, nicht nur ihre Mitte: weg von Gehweg und Gartenzaun, nicht im Haus, nicht in der Einfahrt
+        along_it = [(px[i, k] + dx * t * size, pz[i, k] + dz * t * size) for t in (-1.7, -.85, 0., .85, 1.7)]
+        if any(blocked(x, z, .5) or float(to_line(x, z, street)[0]) < 6. or min(float(to_line(x, z, l)[0]) - w / 2 for l, w in src.roads) < 3.
+               or any(math.dist((x, z), g[:2]) < g[2] + .6 for g in list(spots) + gates) for x, z in along_it): continue
+        put("hecke", px[i, k], pz[i, k], math.degrees(math.atan2(-dz, dx)), size)
         ax, az = px - px[i, k], pz - pz[i, k]
         open_cells &= ~((np.abs(ax * dx + az * dz) < 2.3) & (np.abs(ax * dz - az * dx) < 1.7))
         hedges += 1
         if hedges >= 190: break
     clear = lambda x, z, r: all(math.dist((x, z), (f["x"], f["z"])) > r for f in found) and all(math.dist((x, z), s[:2]) > s[2] for s in spots)
-    def blocked(x, z, r=.8):
-        return any(inside(x + ox, z + oz, ring) for ring, _, a in rings if a < 60 for ox, oz in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r)))
     # Straßenrand: Laternen, Zäune je Grundstück, Tonnen, Briefkästen, Autos
     for i, (x, z, dx, dz, _) in enumerate(along(street, 31., 9.)):
         side = 1 if i % 2 else -1
@@ -306,7 +311,7 @@ def make_scenery(src, street, rings, woods, spots, gates):
         if i % 5 == 2: put(("auto-weiss", "auto-rot", "auto-grau", "auto-blau")[i // 5 % 4], x + (x - p[0]) * .75, z + (z - p[1]) * .75, turn)
     for i, (x, z, dx, dz, _) in enumerate(along(street, 37., 40.)): # parkende Autos: frei erfunden, nicht aus dem Luftbild
         side = 1 if rng.random() < .5 else -1
-        x, z = x - dz * side * 3.6, z + dx * side * 3.6
+        x, z = x - dz * side * 3., z + dx * side * 3. # halb auf dem Bordstein, neben Zaun und Hecke
         if clear(x, z, 1.2): put(("auto-rot", "auto-weiss", "auto-blau", "auto-grau")[i % 4], x, z, turn_to(dx, dz) + (180 if side < 0 else 0))
     # Gärten
     things = ["pool", "trampolin", "gewaechshaus", "schaukel", "beet", "beet", "sitzgruppe", "waescheleine", "beet", "sitzgruppe", "garden", "sandkasten", "beet"]
