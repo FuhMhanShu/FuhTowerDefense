@@ -25,6 +25,7 @@
 | Klänge und Musik | [Klänge und Musik](concepts/audio.md) |
 | Heldin und Dungeons (M5) | [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Bauen | [Freies Bauen](concepts/freies-bauen.md) |
+| Endlosmodus | [Hordensturm – Überlebensmodus](concepts/endlosmodus.md) |
 | Reise und Sandbox | [Offenes Vogtland](concepts/offene-welt.md), [Schauplätze und regionale Levelideen](concepts/schauplaetze.md) |
 
 ## Projekt

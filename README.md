@@ -1,7 +1,7 @@
 # Call of the Vogt
 
 Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
-mit Türmen, Mauern und Fallen hältst du fünf Nächte durch.
+mit Türmen, Mauern und Fallen hältst du in der Kampagne fünf Nächte je Ort durch. Der geplante [Endlosmodus](docs/concepts/endlosmodus.md) bietet unbegrenzt aufeinanderfolgende Untotenwellen und gehört fest zur Vollversion 1.0.
 
 **Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor und kennt die Sagen ihrer Heimat seit ihrer Kindheit. Als in ihrer Straße in Plauen ein Riss aufgeht, folgt sie den Stimmen ihrer Ahnen ins Jahr 1354. Ein unheimlicher Hornruf verfolgt sie durch das mittelalterliche Vogtland. Wie es weitergeht: [Story (Spoiler)](docs/concepts/story.md).
 

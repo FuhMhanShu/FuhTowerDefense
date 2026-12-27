@@ -74,6 +74,7 @@ Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 | **Gegnerhorden** | auch am Tag Gruppen mit Anführern, die besondere Eigenschaften und bessere Beute haben |
 | **Beide Seiten hängen zusammen** | Funde verbessern Türme und Mauern, gehaltene Orte bringen Händler, Schmied und Vorräte |
 | **Schwierigkeitsgrade** | gehaltene Orte lassen sich mit stärkeren Horden und besserer Beute erneut spielen |
+| **Endlosmodus** | [Hordensturm](endlosmodus.md): unbegrenzt neue Nächte, fortlaufende Beute, Builds und persönliche Rekorde; getrennter Spielstand (geplant für 1.0) |
 
 Der Kampf bleibt aus der Strategiekamera steuerbar, damit Bauen und Kämpfen nicht getrennte Spiele werden.
 

@@ -176,6 +176,10 @@ Wilma tritt durch den letzten Rückweg in ihre Gegenwart. Für Jana sind nur Min
 
 Im Erlösungsende kehrt sie sterblich nach Hause zurück. Als Vögtin kehrt sie mit dem schweigenden Horn und der Verantwortung dafür zurück. Beide Enden haben einen Abspann und einen abgeschlossenen Sieg. Der Spielstand kann für freies Spielen, Wiedereroberung, neue Builds und freiwillige mittelalterliche Abenteuer weiter genutzt werden; nach dem Sieg wird kein neuer Angriff als Pflicht vorgegeben.
 
+### Endlosmodus (außerhalb der Handlung)
+
+[Hordensturm](endlosmodus.md) ist eine eigenständige, nicht kanonische Überlebenspartie im Mittelalter, ab Spielbeginn im Hauptmenü wählbar. Unbegrenzte Wellen verändern die beiden abgeschlossenen Hauptenden nicht; Heinrichs Identität wird im Modus nicht vorweggenommen.
+
 ### Ausblick: spätere Kampagnen
 
 Bronzezeit und Zukunft werden **nur nach einem ersten wirtschaftlichen Erfolg** als kostenpflichtige DLCs oder eigenständige Fortsetzungen erwogen. Die genaue Entscheidung fällt erst anhand von Nachfrage, Spielerfeedback und Budget. Das Grundspiel benötigt keine davon, um zu enden. Der optionale dezente Hinweis auf den fremden Schatten oder eine noch nicht verstandene Inschrift verrät lediglich, dass die Welt weitere Geschichten hat.

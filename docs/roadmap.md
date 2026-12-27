@@ -15,7 +15,7 @@ Größe ist eine grobe, relative Schätzung (S, M, L, XL), keine Zeitangabe.
 | M3 ✅ | Aufbaustrategie: Adorf abriegeln | L | TD-04 Ausbaustufe |
 | M4 ✅ | Kampftiefe: Gegner, Türme, Fallen, Skills | L | TD-05, TD-07 |
 | **M5** | Wilma, Looten, Dungeons, Superwaffe, Spielstand | XL | Engine M8, M9 |
-| M6 | **Release 1.0 – eigenständiges Mittelalter-Vollspiel** | XL | Engine-Export, Mittelalter-Finale, Qualitätssicherung |
+| M6 | **Release 1.0 – eigenständiges Mittelalter-Vollspiel mit Endlosmodus** | XL | Engine-Export, Mittelalter-Finale, Endlosmodus, Qualitätssicherung |
 | M7 (optional) | Bronzezeit als DLC oder Fortsetzung | L/XL | erst nach Verkaufserfolg, GL Epoche |
 | M8 (optional) | Zukunft als DLC oder Fortsetzung | XL | erst nach Verkaufserfolg, GL neue Epoche |
 | M9 (optional) | weitere Kampagnen (Tiefe, Gegenwart, Egerland) | offen | separate Produktionsentscheidung |
@@ -136,10 +136,11 @@ Ziel ist ein eigenständiges, kostenpflichtiges Action-RPG mit Tower Defense im 
 | 6A · Kampagne | kurzer Gegenwartsprolog, Adorf, Syrau, Osterburg, Elsterberg, Neukirchen, Nacht der Glocke; alle notwendigen Teile sammeln und die Handlungsfolge verstehen |
 | 6B · Eigenständiges Finale | Plauen 1354 (Altstadt, mittelalterlicher Schlossberg), letzte Verteidigung, Heinrich als Endgegner, Offenbarung der Ahnen, zwei vollständig erreichbare Enden; kurzer Epilog und Abspann |
 | 6C · Inhalt und Wiederbespielbarkeit | freiwillige mittelalterliche Abenteuer (Greiz, Voigtsberg, Pöhl, Mylau nach Auswahl), Dungeons, Ausrüstung, Ausbau, Schwierigkeit und freies Spielen; keine zwingende Abhängigkeit von späteren Epochen |
-| 6D · Bedienung und Technik | Hauptmenü, Einstellungen, Bildtafeln und Dialoge (GE-08), Export Windows/Linux (GE-09), Deutsch/Englisch (GE-10), Riss-Effekte für Finale, barrierearme Optionen, stabile Spielstände |
-| 6E · Releasequalität | Balancing, Hardwaremessungen, reproduzierbarer Build, Lizenz-Checkliste, externe Spieltests, Trailer, Store-Seite und Veröffentlichung |
+| 6D · [Endlosmodus](concepts/endlosmodus.md) | eigenständige Partie, unbegrenzte Wellen, aktive Kämpfe, Ausbau, Beute, Schwierigkeit, Rekorde und getrennter stabiler Spielstand; Wellenanbieter und hohe Nachtindizes getestet |
+| 6E · Bedienung und Technik | Hauptmenü, Einstellungen, Bildtafeln und Dialoge (GE-08), Export Windows/Linux (GE-09), Deutsch/Englisch (GE-10), Riss-Effekte für Finale, barrierearme Optionen, stabile Spielstände |
+| 6F · Releasequalität | Balancing, Hardwaremessungen, reproduzierbarer Build, Lizenz-Checkliste, externe Spieltests, Trailer, Store-Seite und Veröffentlichung |
 
-**Abnahme:** Fremde Personen können das Spiel ohne Hilfe installieren, die Kampagne vollständig spielen und ein verständliches, abgeschlossenes Ende erreichen. Kein Hinweis auf fehlende Inhalte oder Bedarf an Bronzezeit/Zukunft, um zu gewinnen. Umfang und Preis werden anhand des fertigen Inhalts und externer Spieltests bestimmt. Eine optionale Marketingdemo kann separat aus dem fertigen Spiel geschnitten werden, ist aber kein eigener Produktmeilenstein und ersetzt niemals die Vollversion.
+**Abnahme:** Fremde Personen können das Spiel ohne Hilfe installieren, die Kampagne vollständig spielen und ein verständliches, abgeschlossenes Ende erreichen. Der eigenständige Endlosmodus ist von Anfang an auswählbar und führt nach Nacht fünf und bei hohen Nachtindizes zu weiteren spielbaren Wellen; Kampagnenspielstände und Endlosrekorde bleiben getrennt. Kein Hinweis auf fehlende Inhalte oder Bedarf an Bronzezeit/Zukunft, um zu gewinnen. Umfang und Preis werden anhand des fertigen Inhalts und externer Spieltests bestimmt. Eine optionale Marketingdemo kann separat aus dem fertigen Spiel geschnitten werden, ist aber kein eigener Produktmeilenstein und ersetzt niemals die Vollversion.
 
 ## Nach Verkaufsstart: Entscheidung über DLCs oder Fortsetzungen
 

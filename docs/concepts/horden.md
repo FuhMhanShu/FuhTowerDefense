@@ -55,6 +55,10 @@ Aufstellung ohne einen einzigen Durchbruch, deshalb kostet eine Superkraft 150 P
 
 **Noch offen:** nach jeder Nacht eine von drei Belohnungen.
 
+## Endlosmodus
+
+Die festen Kampagnennächte bleiben bestehen. Für Version 1.0 ist zusätzlich [Hordensturm](endlosmodus.md) als eigenständige Überlebenspartie mit unbegrenzten aufeinanderfolgenden Nächten, variierenden Gegnergruppen und Nachtbelohnungen geplant. Die vorhandenen Spawn-Grenzen bleiben zunächst wirksam; der Modus erhöht nicht unbegrenzt die Zahl gleichzeitig aktiver Figuren.
+
 ## Technik
 
 - **Pulks:** `nights` in [`balance.json`](balance.md) ist je Nacht eine Liste wie `{"at": 14, "zombie": 12}`. `at` zählt in Sekunden ab der Dämmerung, im

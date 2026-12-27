@@ -4,7 +4,7 @@
 
 > Dieses Dokument beschreibt das **Ziel**. Den Stand zeigt die [README](../README.md#stand-heute).
 
-## Die Idee in sechs Sätzen
+## Die Idee in sieben Sätzen
 
 1. Das **Vogtland ist eine offene Welt**: Am Tag zieht Wilma los, schlägt Untote, plündert Dungeons und findet Ausrüstung, im Stil von Diablo.
 2. In der **Nacht** verteidigt sie einen echten Ort mit Türmen, Mauern und Fallen gegen die Horde.
@@ -12,6 +12,7 @@
 4. Jeder gehaltene Ort muss **auf Dauer** gehalten werden. Er verteidigt sich selbst, so gut er ausgebaut ist, und Wilma kann jederzeit zurück.
 5. Die Geschichte führt Wilma durch einen Riss ins **Mittelalter (1354)** und endet in Plauen, wo der Untotenkönig sein Gesicht zeigt. Ein kurzer Gegenwartsprolog und Epilog rahmen die Handlung.
 6. Version 1.0 ist ein eigenständiges, kostenpflichtiges Vollspiel. Bronzezeit, Zukunft und weitere Kampagnen werden erst nach Verkaufserfolg als DLCs oder Fortsetzungen erwogen.
+7. Ein eigenständiger **Endlosmodus** gehört zur Vollversion: beliebig viele Nächte gegen immer neue Untotenhorden, Wilmas aktive Kämpfe, Beute, Ausbau und persönliche Rekorde.
 
 ![Kreislauf aus Abenteuer, Beute, Verteidigung und neuen Orten](images/vision/konzept-spielkreislauf.jpg)
 
@@ -24,6 +25,7 @@
 | Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |
 | Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | Reise im Spiel, Umland und offene Welt geplant |
 | Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
+| Endlosmodus | [Hordensturm](concepts/endlosmodus.md) | geplant, Bestandteil von 1.0 |
 
 ## Das Kernversprechen
 
