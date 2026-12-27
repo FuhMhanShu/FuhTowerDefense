@@ -17,7 +17,7 @@ Stand: 27.12.2026. Diese Übersicht trennt den spielbaren Entwicklungsstand vom 
 
 Die Kampagne lässt sich vom Prolog bis zum Abspann spielen: Glocke gießen, Plauen halten, eines von zwei Enden wählen. Die Haken unten folgen erst nach Spieltests ohne Entwicklerhilfe.
 
-Als Regie- und Stilreferenz ist der [erste Trailer-Prototyp für das Spielintro](concepts/spielintro.md) vorhanden. Die Integration, Qualitätsabnahme und der finale Store-Trailer sind weiterhin offen.
+Als Regie- und Stilreferenz ist der [erste Trailer-Prototyp für das Spielintro](concepts/spielintro.md) vorhanden. Die native Integration ist als dreistufiger Splash-Prototyp umgesetzt. Qualitätsabnahme und finaler Store-Trailer bleiben offen.
 
 ## Verbindlicher Umfang der Vollversion
 

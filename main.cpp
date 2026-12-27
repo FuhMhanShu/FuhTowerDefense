@@ -23,6 +23,7 @@
 #include "tutorial.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
+#include "startup/splash.hpp"
 
 #ifdef TD_KONZEPT
 #include "tools/konzept_modelle.hpp"
@@ -33,6 +34,7 @@
 #include <fuhgame/project/project_export.hpp>
 #include <fuhgame/runtime/save_game.hpp>
 
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -60,6 +62,31 @@ int main(int argc, char** argv) {
     }
 
     towerdefense::siedlung::file() = (folder / towerdefense::siedlung::file()).string();
+
+    // Splash is a desktop-only presentation; editor and automated CLI runs
+    // must not open another window or wait for the movie.
+#ifndef TD_KONZEPT
+    bool noSplash = false, splashOnly = false;
+    const char* backend = std::getenv("FUHGL_BACKEND");
+    const char* eglPlatform = std::getenv("EGL_PLATFORM");
+    noSplash = (backend && std::string_view(backend) == "surfaceless") ||
+               (eglPlatform && std::string_view(eglPlatform) == "surfaceless");
+    for (int i = 1; i < argc; ++i) {
+        const std::string_view arg = argv[i];
+        if (arg == "--splash-preview" && i + 1 < argc)
+            return towerdefense::startup::preview(folder, argv[i + 1]) ? 0 : 1;
+        if (arg == "--splash-only") splashOnly = true;
+        for (auto flag : {"--no-splash", "--editor", "--once", "--screenshot", "--benchmark",
+                          "--benchmark-stages", "--ticks", "--pick", "--audio", "--menu",
+                          "--effect", "--effect-replay", "--help", "--version"})
+            if (arg == flag) noSplash = true;
+    }
+    if (!noSplash || splashOnly) {
+        const auto settings = runtime::loadSoundSettings(runtime::saveGameDirectory("fuh-tower-defense"));
+        if (towerdefense::startup::show(folder, settings.music / 10.f) == towerdefense::startup::Result::Quit ||
+            splashOnly) return 0;
+    }
+#endif
 
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
@@ -147,6 +174,7 @@ int main(int argc, char** argv) {
     std::vector<char*> args{argv[0]};
     bool editor = false, quality = false, style = false;
     for (int i = 1; i < argc; ++i) {
+        if (std::string_view(argv[i]) == "--no-splash" || std::string_view(argv[i]) == "--splash-only") continue;
         if (std::string_view(argv[i]) == "--editor") { editor = true; continue; }
         if (std::string_view(argv[i]) == "--quality") quality = true;
         if (std::string_view(argv[i]) == "--style" || std::string_view(argv[i]) == "--comic") style = true;
