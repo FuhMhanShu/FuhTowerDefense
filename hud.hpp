@@ -6,7 +6,9 @@
 #include "daycycle.hpp"
 #include "fire.hpp"
 #include "hudart.hpp"
+#include "itemart.hpp"
 #include "held.hpp"
+#include "inventory.hpp"
 #include "journeymap.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
@@ -263,13 +265,6 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     if (walls.message == "Zu wenig Material" || traps.message == "Zu wenig Material") hud.notes.push_back("Zu wenig Material!");
 }
 
-/// Farbe je Seltenheit: grau, blau, violett, gold.
-inline fuhgl::math::Vec3 rarityColour(int rarity) {
-    constexpr float colours[rarities][3] = {{.62f, .60f, .56f}, {.24f, .50f, .88f}, {.66f, .36f, .90f}, {.98f, .66f, .10f}};
-    const auto& c = colours[std::size_t(rarity)];
-    return {c[0], c[1], c[2]};
-}
-inline std::string gearPicture(const GearItem& piece) { return "gear-" + std::to_string(piece.slot); }
 inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const Clock clock = currentClock(registry);
     const bool day = clock.phase == Phase::Day, dungeon = currentLevel(registry).dungeon;
@@ -284,27 +279,7 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     if (!doing.empty() && doing[0] >= 'a' && doing[0] <= 'z') doing[0] = char(doing[0] - 'a' + 'A');
     hud.info = fuhgame::hud::HudInfo{alive ? "hero" : "fallen", "Wilma, Stufe " + std::to_string(growth.level()), doing, std::clamp(hero.health / stats.health, 0.f, 1.f),
                                      std::to_string(int(std::ceil(std::max(0.f, hero.health)))) + "/" + std::to_string(int(stats.health)), growth.progress()};
-    if (growth.view == Growth::GearView) {
-        hud.info->picture = growth.worn[WeaponGear] ? "gear-0" : "hero";
-        hud.info->title = "Ausrüstung";
-        hud.info->text = growth.bag.empty() ? "Die Tasche ist leer. Gräber, Höhle und Gruft bergen mehr." : "Karte anklicken: anlegen und tauschen.";
-        hud.info->bar = -1.f;
-        constexpr const char* places[gearSlots] = {"Waffe", "Rüstung", "Tasche"};
-        for (int slot = 0; slot < gearSlots; ++slot) {
-            const auto& piece = growth.worn[std::size_t(slot)];
-            hud.details.push_back(std::string(places[slot]) + ": " + (piece ? std::string(piece.name()) + ", " + gearText(piece) : "nichts"));
-        }
-        for (std::size_t i = 0; i < growth.bag.size(); ++i) {
-            const auto& piece = growth.bag[i];
-            HudButton card{"wear-" + std::to_string(i), gearPicture(piece), piece.name()};
-            card.tint = rarityColour(piece.rarity);
-            const int better = gearWorth(piece) - gearWorth(growth.worn[std::size_t(piece.slot)]);
-            card.badge = better > 0 ? "besser" : better < 0 ? "schwächer" : "gleich";
-            hud.details.push_back(std::string("Karte ") + std::to_string(i + 1) + ": " + gearText(piece));
-            hud.actions.push_back(std::move(card));
-        }
-        hud.actions.push_back({"gear", "close", "Schließen", "I"});
-    } else {
+    {
         if (!dungeon) {
             HudButton chests{"chests", "chest", "Plündern"};
             chests.badge = std::to_string(full);
@@ -328,7 +303,9 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     }
     hud.corner.push_back({"hero-skills", "star", points > 0 ? "Aspekte +" + std::to_string(points) : "Aspekte", "K"});
     hud.corner.back().chosen = points > 0;
-    hud.corner.push_back({"gear", "gear-2", "Ausrüstung", "I"});
+    const auto fresh = std::count_if(growth.bag.begin(), growth.bag.end(), [](const GearItem& piece) { return piece.fresh; }) + std::count_if(growth.worn.begin(), growth.worn.end(), [](const GearItem& piece) { return piece && piece.fresh; });
+    hud.corner.push_back({"gear", "item-pouch", fresh > 0 ? "Ausrüstung +" + std::to_string(fresh) : "Ausrüstung", "I"});
+    hud.corner.back().chosen = fresh > 0;
     const auto lairs = hudState<Lairs>(registry);
     const int open = int(std::count_if(lairs.places.begin(), lairs.places.end(), [](const auto& place) { return !place.looted; }));
     if (!dungeon) hud.counters.push_back({"", double(full), {{0, "chest"}}, ""});
@@ -445,7 +422,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     }
     if (!dungeon) rageHud(registry, hud);
     if (!dungeon) journeyHud(registry, hud);
-    if (!building && !hud.board) aspectHud(registry, hud);
+    if (!building && !hud.board) aspectHud(registry, hud), inventoryHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairText(registry); near.find("noch ") != std::string::npos) hud.warning = near;
     if (const auto plans = hudState<Plans>(registry); !plans.message.empty()) hud.notes.push_back(plans.message + "!");

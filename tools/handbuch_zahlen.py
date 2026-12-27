@@ -146,9 +146,35 @@ def tabellen():
     ware = lambda w: ", ".join(f"{zahl(w[i])} {n}" for i, n in (("gold", "Gold"), ("wood", "Holz"), ("stone", "Stein"), ("iron", "Eisen")) if w[i])
     out["nachschub"] = tabelle(["Gehaltener Ort", "Schickt jeden Morgen"], [[p["name"], ware(p["supply"])] for p in load("assets/reise.json")["places"] if (ROOT / f"levels/{p['id']}.json").exists()])
     out["zaeher"] = tabelle(["Je gehaltenem Ort", "Je Stufe Wilmas", "Je weiterer Nacht", "Leben eines Ortes", "Geschenk zur Ankunft"], [[f"+{prozent(j['toughPerPlace'])}", f"+{prozent(j['toughPerLevel'])}", f"+{prozent(j['toughPerNight'])}", zahl(j["lives"]), ware(j["arrival"])]])
+    werte = (("damage", "Schaden"), ("health", "Leben"), ("armour", "Schutz"), ("speed", "Lauftempo"), ("loot", "Beute"), ("pace", "Schlagtempo"), ("ready", "Kürzere Wartezeit"), ("rest", "Erholung am Tag"), ("leech", "Leben je Treffer"), ("rage", "Wut"))
+    punkte = ("health", "leech")
     out["ausruestung"] = tabelle(["Eigenschaft", "Gewöhnlich", "Selten", "Episch", "Einzigartig"], [
-        [n, *[("+" + (zahl(x) if k == "health" else zahl(round(100 * x, 1)) + " %")) for x in a[k]]] for k, n in
-        (("damage", "Schaden (Waffe)"), ("health", "Leben (Rüstung)"), ("armour", "Schutz (Rüstung)"), ("loot", "Beute (Tasche)"), ("speed", "Tempo"))])
+        [n, *[("+" + (zahl(x) if k in punkte else zahl(round(100 * x, 1)) + " %")) for x in a[k]]] for k, n in werte])
+    # Grundtypen, Einzelstücke und Sets stehen als Tabellen in items.hpp.
+    text = (ROOT / "items.hpp").read_text(encoding="utf-8")
+    namen = dict(zip(("Damage", "Health", "Armour", "Speed", "Loot", "Pace", "Ready", "Rest", "Leech", "Rage"),
+                     re.findall(r'"([^"]*)"', text[text.index("statNames{"):].split("}")[0])))
+    plaetze = dict(zip(("Weapon", "Armour", "Bag", "Shield", "Head", "Hand", "Foot", "Amulet"), re.findall(r'"([^"]*)"', text[text.index("slotNames{"):].split("}")[0])))
+    anteile = lambda t: [(namen[k], float(v)) for k, v in re.findall(r"\{(\w+)Stat, (-?[\d.]+)f\}", t)]
+    typen = re.findall(r'^    \{"([\w-]+)", "([^"]+)", "([^"]+)", (\w+)Gear, \d, \d, (.*)\}\}?,?', text, re.M)
+    nach_id = {i: n for i, n, _, _, _ in typen}
+    zeilen = {}
+    for _, name, fein, platz, rest in typen:
+        gut = ", ".join(n for n, v in anteile(rest) if v > 0)
+        schlecht = ", ".join(n for n, v in anteile(rest) if v < 0)
+        zeilen.setdefault(plaetze[platz], []).append(f"**{name}** ({gut}" + (f"; weniger {schlecht}" if schlecht else "") + ")")
+    out["grundtypen"] = tabelle(["Platz", "Grundtypen"], [[platz, "<br>".join(zeilen[platz])] for platz in ("Waffe", "Zweite Hand", "Kopf", "Brust", "Hände", "Füße", "Amulett", "Tasche")])
+    wirkung = [(n, t) for n, t in re.findall(r'\{"([^"]*)", "([^"]*)"\}', text[text.index("powerKindsOfGear{{"):].split("}}};")[0] + "}")]
+    wirkung = dict(zip(re.findall(r"\w+Power", text[text.index("enum GearPower"):].split("gearPowers")[0])[1:], wirkung))
+    out["einzelstuecke"] = tabelle(["Name", "Art", "Wirkung"], [[f"**{n}**", nach_id[k], f"{wirkung[w][0]}: {wirkung[w][1]}"] for n, k, w in re.findall(r'^    \{"([^"]+)", "([\w-]+)", (\w+Power), ', text, re.M)])
+    ortsnamen = {p["id"]: p["name"] for p in load("assets/reise.json")["places"]}
+    schluessel = {n: k for k, n in werte}
+    def bonus(paar):
+        name, anteil = paar
+        wert = a[schluessel[name]][2] * anteil
+        return f"+{zahl(round(wert, 1)) if schluessel[name] in punkte else zahl(round(100 * wert)) + ' %'} {name}"
+    sets = re.findall(r'^    \{"(\w+)", "([^"]+)", \{[^}]*\}, \{([^}]*)\}, (\{\w+Stat, [\d.]+f\}), (\{\w+Stat, [\d.]+f\}), (\w+Power)', text, re.M)
+    out["sets"] = tabelle(["Ort", "Set", "Teile", "Zwei Teile", "Alle vier"], [[ortsnamen[o], f"**{n}**", teile.replace('"', ""), bonus(anteile(z)[0]), f"{bonus(anteile(v)[0])}; {wirkung[w][0]}: {wirkung[w][1]}"] for o, n, teile, z, v, w in sets])
     zahlwort = lambda g, i: f"{g.count(i)} {GEGNER[i]}"
     def orte(namen, liste, chef="Gruftherr"):
         def waechter(p):

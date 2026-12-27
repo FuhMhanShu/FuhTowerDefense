@@ -398,17 +398,6 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.polygon({{.36f, .50f}, {.06f, .26f}, {.10f, .42f}, {.04f, .44f}, {.14f, .56f}, {.12f, .62f}, {.36f, .64f}}, cream, .01f);
     });
     add("learn-2", [](auto& p) { coin(p, .24f, .78f, .13f); p.ellipse({.54f, .60f}, {.31f, .29f}, plank).polygon({{.40f, .32f}, {.30f, .12f}, {.54f, .20f}, {.78f, .12f}, {.68f, .32f}}, plank, .01f).capsule({.40f, .33f}, {.68f, .33f}, .035f, .035f, gold); star(p, .55f, .62f, .15f, gold); });
-    add("gear-0", [](auto& p) { sword(p, .20f, .82f, .84f, .14f); });
-    add("gear-1", [](auto& p) { // Brustpanzer
-        p.polygon({{.22f, .20f}, {.38f, .16f}, {.5f, .26f}, {.62f, .16f}, {.78f, .20f}, {.88f, .40f}, {.74f, .46f}, {.72f, .84f}, {.5f, .92f}, {.28f, .84f}, {.26f, .46f}, {.12f, .40f}}, steel, .015f);
-        p.stroke({.5f, .30f}, {.5f, .86f}, .025f, steel * .68f).stroke({.32f, .56f}, {.68f, .56f}, .025f, steel * .68f).stroke({.31f, .70f}, {.69f, .70f}, .025f, steel * .68f).dot({.5f, .42f}, {.05f, .05f}, gold);
-    });
-    add("gear-2", [](auto& p) { // Umhängetasche
-        p.capsule({.24f, .44f}, {.5f, .12f}, .025f, .025f, bark).capsule({.76f, .44f}, {.5f, .12f}, .025f, .025f, bark);
-        p.polygon({{.14f, .42f}, {.86f, .42f}, {.82f, .86f}, {.18f, .86f}}, plank, .03f).polygon({{.14f, .40f}, {.86f, .40f}, {.78f, .62f}, {.22f, .62f}}, bark * 1.15f, .02f);
-        p.polygon({{.44f, .54f}, {.56f, .54f}, {.56f, .70f}, {.44f, .70f}}, gold, .01f);
-    });
-
     // Skillbaum
     add("skill-0", [](auto& p) { star(p, .5f, .5f, .45f, fire, 8, .62f); sword(p, .30f, .74f, .76f, .22f); });
     add("skill-1", [](auto& p) {

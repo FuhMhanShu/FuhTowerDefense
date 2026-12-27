@@ -14,6 +14,13 @@
 
 namespace towerdefense {
 
+/// Der Ort, dessen Set man hier findet: oben wie unten derselbe.
+inline std::string setPlace(const fuhgame::entity::Registry& registry) {
+    const std::string id = currentLevel(registry).id;
+    const int cellar = cellarOf(id);
+    return cellar >= 0 ? cellars[std::size_t(cellar)].owner : id;
+}
+
 /// Von lootSystem, lairSystem und waveSystem; growthSystem nimmt sie im nächsten Schritt.
 struct Experience { float amount = 0.f; };
 struct GearFind { int depth = 0; int least = Common; };
@@ -28,6 +35,12 @@ inline Json gearJson(const GearItem& piece) {
     Json out = jsonObject();
     out.obj["slot"] = json(piece.slot);
     out.obj["rarity"] = json(piece.rarity);
+    out.obj["kind"] = json(std::string(piece.type().id));
+    out.obj["level"] = json(piece.level);
+    if (piece.unique >= 0) out.obj["unique"] = json(std::string(uniqueKinds[std::size_t(piece.unique)].name));
+    if (piece.set >= 0) out.obj["set"] = json(std::string(gearSets[std::size_t(piece.set)].place));
+    if (piece.x >= 0) out.obj["x"] = json(piece.x), out.obj["y"] = json(piece.y);
+    if (piece.fresh) out.obj["fresh"] = json(1);
     for (int stat = 0; stat < gearStats; ++stat) out.obj["stat" + std::to_string(stat)] = json(double(piece.stats[std::size_t(stat)]));
     return out;
 }
@@ -37,6 +50,16 @@ inline GearItem readGear(const Json& from) {
     readNumber(from, "rarity", piece.rarity);
     if (piece.slot < 0 || piece.slot >= gearSlots) return {};
     piece.rarity = std::clamp(piece.rarity, 0, int(rarities) - 1);
+    piece.kind = firstKind(piece.slot); // ältere Spielstände kannten noch keine Grundtypen
+    if (from.contains("kind")) if (const int kind = kindAt(from.at("kind").str.c_str()); kind >= 0 && gearKinds[std::size_t(kind)].slot == piece.slot) piece.kind = kind;
+    if (from.contains("unique")) for (std::size_t i = 0; i < uniqueKinds.size(); ++i) if (from.at("unique").str == uniqueKinds[i].name) piece.unique = int(i);
+    if (from.contains("set")) for (std::size_t i = 0; i < gearSets.size(); ++i) if (from.at("set").str == gearSets[i].place) piece.set = int(i);
+    readNumber(from, "level", piece.level);
+    readNumber(from, "x", piece.x);
+    readNumber(from, "y", piece.y);
+    int fresh = 0;
+    readNumber(from, "fresh", fresh);
+    piece.fresh = fresh != 0;
     for (int stat = 0; stat < gearStats; ++stat) readNumber(from, ("stat" + std::to_string(stat)).c_str(), piece.stats[std::size_t(stat)]);
     return piece;
 }
@@ -64,9 +87,12 @@ inline void readKept(const Json& from, Growth& growth) {
     for (int i = 0; i < gearSlots; ++i)
         if (const std::string key = "worn" + std::to_string(i); from.contains(key))
             if (const GearItem piece = readGear(from.at(key)); piece.slot == i) growth.worn[std::size_t(i)] = piece;
-    for (int i = 0; i < bagSize; ++i)
+    for (int i = 0; i < bagColumns * bagRows; ++i)
         if (const std::string key = "bag" + std::to_string(i); from.contains(key))
-            if (const GearItem piece = readGear(from.at(key))) growth.bag.push_back(piece);
+            if (GearItem piece = readGear(from.at(key))) {
+                if (!bagFits(growth.bag, piece, piece.x, piece.y)) piece.x = piece.y = -1;
+                if (piece.x < 0) stowGear(growth, piece); else growth.bag.push_back(piece);
+            }
 }
 
 inline Growth currentGrowth(const fuhgame::entity::Registry& registry) {
@@ -84,7 +110,10 @@ inline void giveExperience(fuhgame::entity::Registry& registry, float amount) {
     if (amount > 0.f) registry.emplace<Experience>(registry.create(), Experience{amount});
 }
 
+inline HeroStats currentStats(const Growth& growth);  ///< held.hpp
 inline float currentHealth(const Growth& growth); ///< volle Leben, held.hpp
+/// Lohnt das Aufheben nicht: höchstens selten, kein Setteil und schwächer als das Getragene.
+inline bool gearJunk(const Growth& growth, const GearItem& piece);
 
 /// Gleich nach daySystem: liest dessen Knöpfe.
 inline fuhgame::project::NativeSystem growthSystem() {
@@ -111,6 +140,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                 const auto fresh = [&](HeroAbility ability) { return growth.left[ability] > growth.wait(ability) - .1f; };
                 if (fresh(Whirl) || fresh(Bolt) || growth.active[BladeStorm] > 0.f || growth.active[Thunder] > 0.f) // wer durch ihre Fähigkeiten fällt, zählt für sie
                     registry.each<runtime::Defeated>([&](entity::Entity, runtime::Defeated& event) { foes.struck.insert(event.id); });
+                const auto earn = [&](int gold) { if (gold > 0) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.gold", double(gold)}); };
                 const int before = growth.level();
                 std::vector<entity::Entity> done;
                 std::vector<GearFind> finds;
@@ -120,15 +150,17 @@ inline fuhgame::project::NativeSystem growthSystem() {
                 if (growth.level() > before) growth.message = "Stufe " + std::to_string(growth.level()) + "! Ein Punkt für deine Aspekte (K)";
                 for (const auto& find : finds) {
                     growth.seed ^= std::uint32_t(hero.walked * 100.f); // jeder Weg ein anderer Fund
-                    const GearItem piece = findGear(growth.seed, find.depth, find.least, missingSlot(growth));
-                    growth.message = std::string("Gefunden: ") + piece.name() + " (" + rarityNames[std::size_t(piece.rarity)] + ")";
+                    const int slot = missingSlot(growth);
+                    const GearItem piece = findGear(growth.seed, FindWish{find.depth, find.least, slot, growth.level(), setPlace(registry)});
+                    growth.message = "Gefunden: " + gearName(piece) + " (" + (piece.set >= 0 ? "Set " + std::string(gearSets[std::size_t(piece.set)].name) : std::string(rarityNames[std::size_t(piece.rarity)])) + ")";
                     if (const int gold = takeGear(growth, piece); gold > 0) {
                         growth.message += ", Tasche voll: +" + std::to_string(gold) + " Gold";
-                        registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.gold", double(gold)});
+                        earn(gold);
                     }
                 }
 
                 // Ansichten: K und I auf und zu; ein Klick in die Welt schließt sie.
+                const auto lastView = growth.view;
                 const auto toggle = [&](Growth::View view) { growth.view = growth.view == view ? Growth::Plain : view; };
                 if (clock.pushed("hero-skills")) toggle(Growth::SkillView);
                 if (clock.pushed("gear")) toggle(Growth::GearView);
@@ -146,8 +178,28 @@ inline fuhgame::project::NativeSystem growthSystem() {
                             if (kind.branch == branch && kind.rank == steps) growth.message += std::string(": ") + kind.name + " (" + kind.key + ")";
                         if (steps == heroSkillLevels) growth.message += std::string(": ") + masteryNames[std::size_t(branch)];
                     }
-                for (std::size_t i = 0; i < std::size_t(bagSize); ++i)
-                    if (clock.pushed("wear-" + std::to_string(i))) wearGear(growth, i);
+                // Inventar: Linksklick legt an oder ab, Rechtsklick verkauft.
+                if (growth.view == Growth::GearView) {
+                    const auto sold = [&](int gold, const std::string& what) { if (gold > 0) growth.message = what + ": +" + std::to_string(gold) + " Gold", earn(gold); };
+                    for (int slot = 0; slot < gearSlots; ++slot)
+                        if (clock.pushed("worn-" + std::to_string(slot))) sold(dropGear(growth, slot), "Tasche voll, verkauft");
+                    for (std::size_t i = 0; i < growth.bag.size(); ++i) { // ein Klick je Schritt, die Nummern rücken nach
+                        if (clock.pushed("bag-" + std::to_string(i))) { sold(wearGear(growth, i), "Tasche voll, verkauft"); break; }
+                        if (clock.pushed("bag-" + std::to_string(i) + ".alt")) { const std::string name = gearName(growth.bag[i]); sold(sellGear(growth, i), name + " verkauft"); break; }
+                    }
+                    if (clock.pushed("bag-tidy")) bagTidy(growth.bag);
+                    if (clock.pushed("bag-clear")) { // Gewöhnliches und Seltenes, das sie nicht stärker macht
+                        int gold = 0, count = 0;
+                        for (std::size_t i = growth.bag.size(); i-- > 0;)
+                            if (gearJunk(growth, growth.bag[i])) gold += sellGear(growth, i), ++count;
+                        sold(gold, std::to_string(count) + (count == 1 ? " Stück verkauft" : " Stücke verkauft"));
+                    }
+                }
+                if (growth.view != Growth::GearView && lastView == Growth::GearView) { // angesehen
+                    for (auto& piece : growth.bag) piece.fresh = false;
+                    for (auto& piece : growth.worn) piece.fresh = false;
+                }
+                registry.each<Clock>([&](entity::Entity, Clock& value) { value.reading = growth.view != Growth::Plain; }); // am Tag steht dabei die Zeit
 
                 // Fähigkeiten
                 const float seconds = float(step.seconds);
@@ -222,15 +274,45 @@ inline fuhgame::project::NativeSystem growthSystem() {
                         picture(foe.feet, "hero-spark");
                         --jumps;
                     }
-                    if (growth.mastered(BladeAspect)) registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) { value.health = std::min(currentHealth(growth), value.health + leech); });
+                    const auto& special = gearPowerValues;
+                    ++growth.hits;
+                    if (growth.has(SparkPower)) // zum nächsten Nachbarn
+                        for (const auto& foe : hero.seen) {
+                            if (foe.distance > 6.f) break;
+                            if (foe.id == hero.striking) continue;
+                            strike(foe, hero.damage * special.spark);
+                            picture(foe.feet, "hero-spark");
+                            break;
+                        }
+                    if (growth.has(WhirlPower) && growth.hits % special.whirlEvery == 0) blast(hero.feet, abilityValues[Whirl], 1.f, "hero-whirl");
+                    if (growth.has(FlamePower) && growth.hits % special.flameEvery == 0)
+                        for (const auto& foe : hero.seen)
+                            if (foe.id == hero.striking) {
+                                runtime::Blast fire;
+                                fire.point = foe.feet;
+                                fire.radius = 2.5f;
+                                fire.damage = hero.damage * .5f;
+                                fire.impact = "fire-hit";
+                                fire.flames.seconds = 3.f;
+                                fire.flames.damage = hero.damage * .3f;
+                                registry.emplace<runtime::Blast>(registry.create(), std::move(fire));
+                                break;
+                            }
+                    if (const float healed = currentStats(growth).leech; healed > 0.f) registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) { value.health = std::min(currentHealth(growth), value.health + healed); });
                 }
                 foes.cooldown = hero.cooldown;
-                if (hero.placed && hero.health <= 0.f && hero.time > 1.5f && growth.mastered(GuardAspect) && growth.rose != clock.day) {
+                if (alive && growth.has(StormPower) && (growth.storm -= seconds) <= 0.f) // nur, wenn jemand nah genug ist
+                    if (!hero.seen.empty() && hero.seen.front().distance < 10.f) {
+                        growth.storm = gearPowerValues.stormSeconds;
+                        strike(hero.seen.front(), hero.damage * abilityValues[Bolt].damage);
+                        picture(hero.seen.front().feet, "hero-bolt");
+                    }
+                if (hero.placed && hero.health <= 0.f && hero.time > 1.5f && (growth.mastered(GuardAspect) || growth.has(RisePower)) && growth.rose != clock.day) {
                     growth.rose = clock.day;
                     growth.message = "Die Walküre steht wieder auf!";
                     picture(hero.feet, "hero-circle");
                     registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) {
-                        value.health = riseHealth * currentHealth(growth);
+                        value.health = std::max(growth.mastered(GuardAspect) ? riseHealth : 0.f, growth.has(RisePower) ? gearPowerValues.rise : 0.f) * currentHealth(growth);
                         value.time = 0.f;
                     });
                 }

@@ -66,9 +66,10 @@ inline fuhgame::project::NativeSystem powerSystem() {
                 std::vector<Vec3> fallen;
                 registry.each<runtime::Defeated>([&](entity::Entity, const runtime::Defeated& event) { if (event.id.rfind("wave-", 0) == 0) fallen.push_back(event.at); });
                 rage.rest(seconds);
+                const float wrath = currentStats(currentGrowth(registry)).rage; // Ausrüstung: mehr Wut je Besiegtem
                 if (rage.on)
                     for (const Vec3 at : fallen) {
-                        rage.defeat();
+                        rage.defeat(wrath);
                         ++rage.since;
                         if (rage.since < bonusEvery / 2 || (rage.since < 2 * bonusEvery && roll(rage.seed) > 1.5f / float(bonusEvery))) continue;
                         rage.since = 0;

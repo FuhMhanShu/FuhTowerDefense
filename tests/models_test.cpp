@@ -75,7 +75,23 @@ int main() {
         for (const auto& mesh : towerdefense::siege::flyFrames(crew, 4))
             for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += 11) ok &= std::abs(mesh.vertices[v + 1]) < 1.6f && std::abs(mesh.vertices[v + 2]) < 1.6f;
     }
-    for (const auto& figure : towerdefense::held::models()) ok &= check(figure.name.c_str(), figure.frames, 32000, 50); // Wilma darf mehr: Es gibt sie nur einmal; Funken sind klein
+    {   // Ausrüstung: jeder Grundtyp hat ein Modell, passt an die Haltepunkte jeder Figur und bleibt sparsam
+        const auto all = towerdefense::gameModels();
+        const auto known = [&](const std::string& name) { return std::any_of(all.begin(), all.end(), [&](const auto& model) { return model.name == name; }); };
+        for (const auto& figure : all) {
+            const bool wearer = figure.name == "hero" || figure.name == "hero-idle" || figure.name == "hero-attack" || figure.name == "hero-death" || figure.name == "zombie" || figure.name == "zombie-monk-attack" || figure.name == "knight";
+            if (figure.name.rfind("gear-", 0) == 0) {
+                const auto triangles = figure.frames[0].indices.size() / 3;
+                if (triangles < 20 || triangles > 5000 || figure.fit[0] <= 0.f) { std::cerr << "Ausrüstung: " << figure.name << ", " << triangles << " Dreiecke\n"; ok = false; }
+            }
+            if (!wearer) continue;
+            bool whole = figure.sockets.size() == 11;
+            for (const auto& socket : figure.sockets) whole &= socket.frames.size() == figure.frames.size() && socket.size[1] > .05f;
+            for (const auto& kind : towerdefense::gearKinds) whole &= !fuhgame::runtime::wornPieces({{std::string("gear-") + kind.id}}, figure.sockets, known).empty();
+            if (!whole) { std::cerr << "Haltepunkte fehlen: " << figure.name << ", " << figure.sockets.size() << " statt 11, Bilder " << figure.frames.size() << '\n';ok = false; }
+        }
+    }
+    for (const auto& figure : towerdefense::held::models()) if (figure.name.rfind("gear-", 0) != 0) ok &= check(figure.name.c_str(), figure.frames, 32000, 50); // Wilma darf mehr: Es gibt sie nur einmal; Funken sind klein
     for (const float end : {-1.f, 1.f}) { // Schläuche (Haar, Ärmel, Riemen) zeigen nach außen, egal wie herum die Linie läuft
         towerdefense::wilma::Weaver w;
         w.tube(12, 4, [&](float t) { return fuhgl::math::Vec3{0, end * t, 0}; }, [](float) { return std::pair{.1f, .1f}; }, towerdefense::wilma::one({1, 1, 1}), towerdefense::wilma::rigid(0));

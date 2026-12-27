@@ -121,7 +121,7 @@ jobs:
           grep -q "Travel: raubritterkeller at ankunft" journey.log
           grep -q "Native HUD: Karte: Elsterberg, gehalten: 1" journey.log
           # Ein neuer Ort: ein Befehl, danach steht er auf der Karte, Wilma findet Kisten und Höhle, und die Horde kommt an.
-          mkdir neu && cp -r assets levels prefabs effects tools tests docs licenses ./*.json ./*.md LICENSE neu/
+          mkdir neu && cp -r assets levels prefabs effects tools tests docs licenses ./*.json ./*.md items.hpp LICENSE neu/
           (cd neu && python3 tools/new_place.py greiz Greiz 12.20 50.655 --about Residenz --road elsterberg && python3 tests/check_project.py && python3 tests/check_docs.py && ../build/journey_test)
           cp klein/balance.json neu/
           timeout 400 build/fuh_tower_defense neu --quality standard --level greiz --pick key:m,hud:place-greiz,until:Karte:_Greiz:60,key:m,chest-1,chest-2,chest-3,until:Kisten_voll:_0:4000,lair-3,until:Höhle:_+:5400,tower-slot-1,tower-slot-1,key:n,until:Tag_2:9000 2>&1 | tee neu.log
@@ -188,6 +188,10 @@ jobs:
           if grep -q "Native HUD: Tag 1 (7 Uhr" crypt.log; then exit 1; fi
           run --pick load,wait:5 | tee cryptload.log
           grep -q "Native HUD: Sarkophage offen: 0" cryptload.log
+          # Inventar: Die Beute der Gruft ist im Spielstand, Tafel, Vergleichskarte und Ordnen gehen, abgelegt wird in die Tasche.
+          run --pick load,wait:5,key:i,tip:bag-0,hud:bag-tidy,hud:gear,wait:5,save | tee bag.log
+          if grep -Eq "not there|Never shown" bag.log; then exit 1; fi
+          python3 -c "import glob, json; g = json.dumps(json.load(open(glob.glob('saves/*/quick.json')[0]))); assert '\"worn' in g and '\"kind\"' in g"
           # Zur Dämmerung ruft die Glocke ihn hinaus.
           run --level gruft --pick lair-1,wait:200,key:n,wait:60 | tee cryptdusk.log
           grep -q "Native HUD: Dämmerung, Tag 1" cryptdusk.log

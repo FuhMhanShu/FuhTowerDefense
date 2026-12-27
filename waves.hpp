@@ -181,9 +181,16 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     if (&enemyByName(name) == &kingType) waves.king = -1.f;
                     const auto despawn = registry.create();
                     registry.emplace<runtime::DespawnRequest>(despawn, runtime::DespawnRequest{name});
-                    if (struckByHero(registry, name)) giveExperience(registry, xpPerGold * float(enemyByName(name).gold));
+                    const bool hers = struckByHero(registry, name);
+                    if (hers) giveExperience(registry, xpPerGold * float(enemyByName(name).gold));
+                    std::uint32_t chance = std::uint32_t(waves.day * 7919 + waves.defeated * 104729 + 3) * 2654435761u; // geladen fällt dasselbe
+                    roll(chance);
+                    if (&enemyByName(name) == &kingType) registry.emplace<GearFind>(registry.create(), GearFind{5, int(Epic)});
+                    else if (hers && !onTutorial(registry) && roll(chance) < dropChance) registry.emplace<GearFind>(registry.create(), GearFind{std::min(waves.day, 4), int(Common)});
+                    if (hers && growth.has(HarvestPower)) registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) { if (value.health > 0.f) value.health = std::min(currentStats(growth).health, value.health + gearPowerValues.harvest); });
+                    const double lucky = hers && growth.has(DwarfPower) ? double(gearPowerValues.dwarfGold) : 0.0;
                     const auto reward = registry.create();
-                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", std::round(enemyByName(name).gold * (growth.active[Haul] > 0.f ? 1.0 + double(abilityValues[Haul].share * growth.power(Haul)) : 1.0))});
+                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", lucky + std::round(enemyByName(name).gold * (growth.active[Haul] > 0.f ? 1.0 + double(abilityValues[Haul].share * growth.power(Haul)) : 1.0))});
                     if (const int points = enemyByName(name).points; points > 0)
                         registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(points)});
                     waves.sieges -= &enemyByName(name) == &siegeType;

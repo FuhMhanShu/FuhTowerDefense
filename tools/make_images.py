@@ -156,6 +156,15 @@ def quiet(folder):
     (folder / "balance.json").write_text(json.dumps(balance))
 
 
+def looted(folder):
+    """Volle Vorräte, eine zähe Wilma, und jeder Untote, den sie besiegt, lässt Ausrüstung fallen."""
+    rich(folder)
+    balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
+    balance["gear"]["drop"] = 1
+    balance["hero"].update(health=300, damage=12)
+    (folder / "balance.json").write_text(json.dumps(balance))
+
+
 def parade(folder):
     """In Markneukirchen marschiert in Nacht 1 nur die Totenkapelle."""
     rich(folder)
@@ -214,9 +223,9 @@ def model(name, high, turn=25, **more):
     return thing(*spot(name), high, turn, **more)
 
 
-def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, band=False, rage=False, loot=False, towers=None, extra=()):
+def scene(level, *steps, hud=False, full=False, everyone=False, trained=False, siege=False, calm=False, band=False, gear=False, rage=False, loot=False, towers=None, extra=()):
     """Szene aus einem echten Level; `full` spielt mit vollen Vorräten, `everyone` dazu mit allen Gegnern in Nacht 1."""
-    return ("&" if loot else "$" if rage else "^" if band else "~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *([towers] if towers else []), *(["--pick", ",".join((["load,wait:3"] if towers else []) + list(steps))] if steps else [])]
+    return ("@" if gear else "&" if loot else "$" if rage else "^" if band else "~" if calm else "%" if siege else "*" if trained else "!" if everyone else "+" if full else "") + level, [*([] if hud else ["--no-hud"]), *extra, *([towers] if towers else []), *(["--pick", ",".join((["load,wait:3"] if towers else []) + list(steps))] if steps else [])]
 
 
 def main():
@@ -245,6 +254,8 @@ def main():
         veteran(folder / "veteran")
         (folder / "quiet").mkdir()
         quiet(folder / "quiet")
+        (folder / "looted").mkdir()
+        looted(folder / "looted")
         (folder / "parade").mkdir()
         parade(folder / "parade")
         (folder / "furious").mkdir()
@@ -255,14 +266,14 @@ def main():
         def render(job):
             number, (place, options) = job
             shot = folder / f"{number}.ppm"
-            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade", "$": "furious", "&": "lucky"}[place[0]] if place[0] in "+!*%~^$&" else ROOT
-            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^$&")]
+            where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade", "@": "looted", "$": "furious", "&": "lucky"}[place[0]] if place[0] in "+!*%~^$&@" else ROOT
+            level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^$&@")]
             env = {**os.environ}
             towers = [o for o in options if isinstance(o, dict)]
             if towers:
                 options = [o for o in options if not isinstance(o, dict)]
                 env["XDG_DATA_HOME"] = str(folder / f"save-{number}")
-                built(where, args.spiel, env, place.strip("+!*%~^$&"), towers[0])
+                built(where, args.spiel, env, place.strip("+!*%~^$&@"), towers[0])
             run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
                                  env=env)
             if run.returncode or not shot.exists():

@@ -97,8 +97,8 @@ def pictures():
     add("reisekarte", scene("adorf", calm, hud=True, calm=True, extra=big))
     add("dungeons-am-weg", *[scene(name, "wait:10", look, "view:62/20/45", "wait:2", hud=False) for name, look in
                              (("raubritterkeller", "look:-4/-1:30"), ("versunkene-kapelle", "look:-1/-5:24"), ("alter-stollen", "look:-4/0:30"))], crop=1.0, size=(1400, 480))
-    add("held-ausruestung", scene("adorf", "lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,key:n,until:Tag_2:9000,lair-1,until:Grab_1:_+:4000,lair-2,until:Grab_2:_+:9000,lair-3,until:Höhle:_+:9000",
-                                  "key:i,wait:5", hud=True, trained=True, extra=big))
+    add("held-ausruestung", scene("adorf", "key:h,key:n,wait:1900", *["go:foe,wait:300"] * 12, "key:i,tip:bag-3,wait:5", hud=True, gear=True, extra=big))
+    add("held-getragen", scene("adorf", "key:h,key:n,wait:1900", *["go:foe,wait:300"] * 12, "key:i,hud:bag-3,hud:bag-0,wait:5", hud=True, gear=True, extra=big))
     add("schadenszahlen", scene("adorf", "tower-slot-2,hud:tower-0,key:h,go:-40/7,key:n,wait:1980,go:foe,wait:60,look:-35/4:20", "view:32/60/40", hud=True, extra=("--size", "1280x720")))
     add("grafikmenue", scene("osterburg", "wait:20", "look:0/0:120", "view:16/200/60", "wait:10", hud=True, extra=("--quality", "standard", "--menu", "graphics", "--size", "1280x720")))
     add("startmenue", scene("milmesgrund", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))

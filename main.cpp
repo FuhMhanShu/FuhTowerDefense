@@ -128,7 +128,8 @@ int main(int argc, char** argv) {
     module.hud = towerdefense::gameHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
     module.hudPictures = [art = folder / "assets/hud"] {
         auto all = towerdefense::hudart::pictures();
-        for (const char* name : {"reisekarte", "aspekte"}) // Grund der Tafeln, gemalt von tools/make_map.py
+        towerdefense::hudart::itemPictures(all);
+        for (const char* name : {"reisekarte", "aspekte", "wilma"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
             if (auto picture = hud::loadHudPicture((art / (std::string(name) + ".png")).string(), name)) all.push_back(std::move(*picture));
             else std::cerr << "assets/hud/" << name << ".png fehlt, die Tafel bleibt leer\n";
         return all;

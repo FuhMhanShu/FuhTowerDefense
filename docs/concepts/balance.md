@@ -18,7 +18,7 @@ Ein neuer Build ist nicht nötig.
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens, `beamBrake`: Schwung je Treffer, `push`: Flugweite |
 | `chest` | Inhalt einer Kiste |
 | `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der vier Aspekte je Rang (`blade`, `storm`, `guard`, `scout`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |
-| `gear` | Ausrüstung: Fundchance in Grab 1, Grab 2, Höhle; mittlerer Wert je Eigenschaft und Seltenheit; `mostArmour`: höchster Schutz |
+| `gear` | [Ausrüstung](beute-ausbau.md#wilmas-ausrüstung): Fundchance in Grab 1, Grab 2, Höhle; `drop`: Chance je Untotem, den Wilma besiegt; mittlerer Wert je Eigenschaft und Seltenheit, `perLevel`: Zuwachs je Stufe; `extra`: Anteil einer Zusatzeigenschaft; `set`: Setteil statt Episch; `mostArmour`, `mostReady`: Obergrenzen; `powers`: Wirkungen der Einzelstücke |
 | `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter |
 | `fire` | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer): Schaden, Dauer, Überspringen, Anteil bei Regen |
 | `rage` | [Wut](../handbuch/wut.md): `need` Punkte bis voll; Serie: Pause in Sekunden, alle `seriesStep` Besiegte `seriesBonus` mehr, höchstens `seriesMost`-mal; je Superkraft Dauer, Takt oder Tempo, Schaden, Umkreis, Stoß, `heal` |

@@ -3,6 +3,7 @@
 
 #include "undead.hpp"
 #include "wilma.hpp"
+#include "worn.hpp"
 
 namespace towerdefense::held {
 
@@ -190,10 +191,20 @@ inline std::vector<fuhgame::runtime::Model> models() {
         model.besideEffect = true; // der Strahl, der Kreis: dazu kommen Partikel (effects/)
         return model;
     };
-    return {Model{"hero", zombie::posed(wilma, 16, run, 16.f), 2.6f}, Model{"hero-idle", zombie::posed(wilma, 10, stand, 10.f), 0.f},
+    std::vector<Model> all{Model{"hero", zombie::posed(wilma, 16, run, 16.f), 2.6f}, Model{"hero-idle", zombie::posed(wilma, 10, stand, 10.f), 0.f},
             shining("hero-whirl", whirl(), {.35f, .20f, .02f}), shining("hero-cry", cry(), {.35f, .20f, .02f}), shining("hero-bolt", bolt(9.f), {.35f, .75f, .85f}), shining("hero-spark", bolt(0.f), {.35f, .75f, .85f}),
             shining("hero-circle", circle(), {.15f, .55f, .45f}), shining("hero-wind", rising(false), {.35f, .45f, .50f}), shining("hero-gold", rising(true), {.55f, .35f, .04f}),
             Model{"hero-attack", zombie::posed(wilma, 12, strike, 11.f), 0.f}, Model{"hero-death", zombie::posed(wilma, 10, fall, 9.f), 0.f}};
+    all[0].sockets = worn::sockets(worn::reference(), 16, run, 16.f);
+    all[1].sockets = worn::sockets(worn::reference(), 10, stand, 10.f);
+    all[all.size() - 2].sockets = worn::sockets(worn::reference(), 12, strike, 11.f);
+    all[all.size() - 1].sockets = worn::sockets(worn::reference(), 10, fall, 9.f);
+    // Ausrüstung: eigene Modelle, die jede Figur mit Haltepunkten tragen kann.
+    std::vector<std::string> names{"circlet"};
+    for (const auto& kind : gearKinds) names.push_back(kind.id);
+    for (const auto& name : names)
+        for (auto& part : worn::partsOf(name)) all.push_back(std::move(part));
+    return all;
 }
 
 } // namespace towerdefense::held

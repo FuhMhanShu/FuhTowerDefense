@@ -3,6 +3,7 @@
 // Von oben erkennt man sie an Kopfbedeckung und Umriss, deshalb sind die groß und hell.
 #pragma once
 
+#include "worn.hpp"
 #include "horde.hpp"
 #include "kit.hpp"
 
@@ -240,7 +241,19 @@ inline Vec3 plaguePaint(const Vec3& p, const Vec3& colour) {
 }
 
 /// Gang, Sterben und Angriff eines Körpers; geformt wird er nur einmal.
-struct Set { Frames walk, die, attack; };
+struct Set { Frames walk, die, attack; std::array<std::vector<fuhgame::project::ModelSocket>, 3> sockets{}; }; ///< sockets: wo sie etwas tragen kann, worn.hpp
+inline void grow(Set& set, float scale) { ///< Netze und Haltepunkte
+    if (scale == 1.f) return;
+    for (auto* frames : {&set.walk, &set.die, &set.attack})
+        for (auto& mesh : *frames)
+            for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex)
+                for (std::size_t k = 0; k < 3; ++k) mesh.vertices[v + k] *= scale;
+    for (auto& clip : set.sockets)
+        for (auto& socket : clip) {
+            for (float& size : socket.size) size *= scale;
+            for (auto& place : socket.frames) for (float& at : place.at) at *= scale;
+        }
+}
 inline Set animate(const Body& body, Paint paint, float scale = 1.f, Poses walk = zombie::walk, Poses die = zombie::die, Poses attack = zombie::attack) {
     auto model = lighten(body.flesh.build(.018f, paint), .0022f, true);
     for (const auto& gear : body.gear) {
@@ -251,11 +264,9 @@ inline Set animate(const Body& body, Paint paint, float scale = 1.f, Poses walk 
         }
     }
     Set set{zombie::posed(model, 14, walk, 14.f), zombie::posed(model, 10, die, 9.f), zombie::posed(model, 10, attack, 9.f)};
-    if (scale != 1.f)
-        for (auto* frames : {&set.walk, &set.die, &set.attack})
-            for (auto& mesh : *frames)
-                for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex)
-                    for (std::size_t k = 0; k < 3; ++k) mesh.vertices[v + k] *= scale;
+    const auto places = worn::measured(model);
+    set.sockets = {worn::sockets(places, 14, walk, 14.f), worn::sockets(places, 10, die, 9.f), worn::sockets(places, 10, attack, 9.f)};
+    grow(set, scale);
     return set;
 }
 
@@ -267,6 +278,7 @@ inline std::vector<fuhgame::runtime::Model> models() {
         all.push_back(Model{name, std::move(set.walk), stride});
         all.push_back(Model{name + "-death", std::move(set.die), 0.f});
         all.push_back(Model{name + "-attack", std::move(set.attack), 0.f});
+        for (std::size_t clip = 0; clip < 3; ++clip) all[all.size() - 3 + clip].sockets = std::move(set.sockets[clip]);
     };
     add("zombie-farmer", animate(farmer(), clothPaint), 1.1f);
     add("zombie-monk", animate(monk(), palePaint), 1.1f);
@@ -278,10 +290,10 @@ inline std::vector<fuhgame::runtime::Model> models() {
     add("knight", rider, 1.2f);
     // Der Gruftherr (crypt.hpp): derselbe Ritter, größer und in schwarzem Eisen.
     auto lord = rider;
+    grow(lord, 1.25f);
     for (auto* frames : {&lord.walk, &lord.die, &lord.attack})
         for (auto& mesh : *frames)
             for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex) {
-                for (std::size_t k = 0; k < 3; ++k) mesh.vertices[v + k] *= 1.25f;
                 float* colour = &mesh.vertices[v + 6];
                 if (same({colour[0], colour[1], colour[2]}, steel)) colour[0] = .24f, colour[1] = .25f, colour[2] = .28f;
             }

@@ -2,6 +2,8 @@
 // die Modelle von Runner und Tank in project.json unter "meshes" (Editor: Reiter „Meshes“).
 #pragma once
 
+#include <fuhgame/runtime/wear.hpp>
+
 #include <algorithm>
 #include <array>
 #include <map>
@@ -42,6 +44,12 @@ inline bool playsMusic(const EnemyType& type) { return &type == &fiddlerType || 
 inline const std::array<const char*, 5> zombieLooks{"zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "zombie"};
 inline std::string modelOf(const EnemyType& type, int number) {
     return &type == &zombieType ? zombieLooks[std::size_t(number * 2 + number / 5) % zombieLooks.size()] : type.id;
+}
+
+/// Was ein Wächter von seinem Hort anlegt: Beute, die man schon sieht. Stücke aus items.hpp, an jeder Figur mit Haltepunkten.
+inline std::vector<fuhgame::runtime::Wear> guardWears(int number) {
+    static const std::vector<std::vector<fuhgame::runtime::Wear>> sets{{{"gear-helm"}, {"gear-axe"}}, {{"gear-round-shield"}, {"gear-cap"}}, {{"gear-mail"}, {"gear-hammer"}}, {{"gear-helm"}, {"gear-tower-shield"}}, {{"gear-wings"}, {"gear-sword"}}};
+    return sets[std::size_t(number) % sets.size()];
 }
 
 // Der König ruft bei zwei und bei einem Drittel seines Lebens Zombies; danach wird er schnell und stark.

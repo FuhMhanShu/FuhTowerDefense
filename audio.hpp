@@ -96,7 +96,7 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 else if (grown.message != before.growth.message && grown.message.rfind("Gefunden", 0) == 0) play("gear.found");
                 if (grown.learned != before.growth.learned) play("hero.learned");
                 if (now.plans > before.plans) play("gear.found"), play("hero.learned");
-                const auto worn = [](const Growth& growth) { std::string all; for (const auto& piece : growth.worn) all += piece.name() + std::to_string(piece.rarity) + ' '; return all; };
+                const auto worn = [](const Growth& growth) { std::string all; for (const auto& piece : growth.worn) all += gearName(piece) + std::to_string(gearWorth(piece)) + ' '; return all; };
                 if (worn(grown) != worn(before.growth)) play("gear.worn");
 
                 // Uhr, Horde, Betriebsart
