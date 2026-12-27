@@ -20,6 +20,19 @@ Weitere echte und erfundene Orte können folgen.
 
 *Spielszenen.*
 
+## Düster, groß und unberechenbar
+
+Entscheidung vom 27.12.2026: Dungeons sollen dunkel, verwinkelt und bevölkert sein.
+
+| Schritt | Inhalt | Stand |
+| --- | --- | --- |
+| 1 | Licht nur von Fackeln und Wilmas Laterne (`gloom`, `Hero::lantern`), Räume anderthalbmal so lang und breit, mehr Wächter, starker Boss im letzten Raum | fertig |
+| 2 | Spinnweben, Knochen, Schutt, Stützbalken, tropfendes Wasser und Klänge | offen |
+| 3 | Schiefe Wände und ungleichmäßige Räume | offen |
+| 4 | Mehrere Ebenen: Treppe hinab, jede tiefer gefährlicher, der Boss ganz unten | offen |
+| 5 | Wanddurchbruch zu einer Höhle, zufällig in manchen Dungeons: Dahinter liegen Tropfsteine, ein Tiernest und Beute | offen |
+| 6 | Bewohner: Ratten, Fledermäuse und Spinnen; fiese Zwerge, die Gold stehlen, Fallen legen und durch Löcher fliehen | offen |
+
 ## So entsteht ein Dungeon
 
 1. Level mit `"kind": "dungeon"` anlegen, Vorbild ist `levels/gruft.json`. Räume, Möbel und Licht erzeugt die Engine aus dem Seed.
