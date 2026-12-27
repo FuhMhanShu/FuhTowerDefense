@@ -209,7 +209,7 @@ jobs:
           for place in plauen greiz voigtsberg mylau poehl; do
             run --level $place --pick chest-1,chest-2,chest-3,until:Kisten_voll:_0:5000,lair-3,until:Höhle:_+:6000,key:n --ticks 8000 | tee $place.log
             if grep -Eq "Never shown|not there|found no way|Unknown model" $place.log; then exit 1; fi
-            grep -q "Spawned 8, removed 8" $place.log
+            grep -q "Spawned 21, removed 21" $place.log
             grep -q "NPC steps into water or walls: 0" $place.log
           done
           # Ein geladener Spielstand führt zur selben Nacht.
