@@ -30,10 +30,17 @@ am Ende der Reise steht **Plauen**.
 | Burgruine Elsterberg | Ruine | spielbar |
 | Markneukirchen | [Musikstadt](markneukirchen.md) | spielbar |
 | Syrau | Windmühle, Drachenhöhle als [Dungeon](dungeons.md#drachenhöhle-syrau) | Idee |
-| Reichenbach, Klingenthal | Talsperre, Bergpass | Idee |
+| Greiz | Oberes Schloss, Elstertal, Flussübergang | Idee, optional |
+| Oelsnitz | Schloss Voigtsberg, Ahnen-Gruft | Idee, optional |
+| Pöhl | Mittelalterdorf, versunkenes Dorf (2026), Talsperre (spätere Epoche) | Idee, optional |
+| Mylau / Reichenbach | Burg Mylau, Gegenseite des Krieges | Idee, optional |
+| Netzschkau / Mylau | Göltzschtalbrücke (2354) | Idee, optional |
+| Schneckenstein / Grube Tannenberg | fiktiver alter Stollen, späterer Bergwerksdungeon | Idee, optional |
+| Burgstein | Ruinen der Wallfahrtskirchen (2026), Ahnenrätsel | Idee, optional |
+| Schöneck / Klingenthal | Höhenfestung, Bergpass, Arena in späterer Epoche | Idee, spätere Kampagnen |
 | Plauen | Altstadt und Elstertalbrücke, Finale | Idee |
 
-Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vorbereiten.
+Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vorbereiten. [Schauplätze](schauplaetze.md) beschreibt Prioritäten, historische Quellen, Epochen und individuelle Mechaniken. Neue Orte sind zunächst optionale Angebote; die Hauptgeschichte bleibt unabhängig davon abschließbar.
 
 ## Der Kreislauf
 

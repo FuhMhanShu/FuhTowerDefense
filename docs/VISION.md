@@ -82,12 +82,21 @@ Reise und Dungeons am Weg [sind im Spiel](handbuch/reise.md), das freie Umland f
 | --- | --- | --- |
 | **Adorf** | Bahnhof, Fachwerkhäuser, hügelig | [Marktstadt](concepts/landschaft.md): Mittelalter, spielbar |
 | **Weida** | Osterburg, Stammsitz der Vögte | [Burg-Level](concepts/osterburg.md): Mittelalter, spielbar |
-| **Reichenbach** | Oberes Vogtland, Talsperre in der Nähe | Staudamm-Level |
+| **Mylau / Reichenbach** | mittelalterliche Burg über der Göltzsch | optionales Kapitel zur Gegenseite des Krieges |
+| **Netzschkau / Mylau** | Göltzschtalbrücke | optionaler Zukunftskampf auf mehreren Ebenen |
+| **Greiz** | Oberes Schloss, Elstertal | optionaler Burgkampf und Zeugnis der Vögte |
+| **Oelsnitz** | Schloss Voigtsberg | optionale Festungsverteidigung und Ahnen-Gruft |
+| **Pöhl** | versunkenes Dorf, Talsperre | optionales Abenteuer über zwei Epochen |
+| **Schneckenstein** | Topasfelsen, Grube Tannenberg in der Nähe | optionaler Kristall- und Bergwerksdungeon |
+| **Burgstein** | Wallfahrtskirchen als Ruinen | optionale Ahnenvisionen in der Gegenwart |
+| **Schöneck** | Alter Söll, Höhenlage | Höhenfestung und Schnee (spätere Kampagne) |
 | **Markneukirchen** | Stadt des Musikinstrumentenbaus | [Musik-Level](concepts/markneukirchen.md): Mittelalter mit Totenkapelle, spielbar |
-| **Klingenthal** | Musikwinkel, Berge | Bergpass-Level |
+| **Klingenthal** | Musikwinkel, Berge, moderne Arena | Bergpass- und Zukunftslevel (spätere Kampagne) |
 | **Plauen** | Größte Stadt, Altstadt, Elstertalbrücke | [Am Milmesgrund](concepts/milmesgrund.md): Tutorial, spielbar. Finale: Altstadt und Brücke |
 | **Elsterberg** | Burgruine im Bogen der Weißen Elster | [Ruinen-Level](concepts/elsterberg.md): Mittelalter, spielbar |
 | **Syrau** | Drachenhöhle mit Tropfsteinen und Seen | [Dungeon](concepts/dungeons.md#drachenhöhle-syrau) mit Drachen |
+
+Die [Schauplätze](concepts/schauplaetze.md) enthalten Epochen, Levelideen, Prioritäten und Quellen. Neue Orte werden nicht zu zusätzlichen Pflichtkapiteln; zuerst wird die Demo fertiggestellt.
 
 - Import via `geo_import` (Overpass API + Terrain Tiles)
 - Gebäude, Straßen, Flüsse, Seen, Landnutzung kollidieren und sind spielrelevant

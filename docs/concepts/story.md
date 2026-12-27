@@ -135,6 +135,17 @@ Krieg im Vogtland, Burgen brennen, niemand hat Zeit für Gespenster. Marga kennt
 
 **Ende:** Der Riss schlägt zu und reißt Wilma mit. Sie nimmt den Klöppel mit, Marga behält den Bauplan des Katapults. Der Klang erreicht Wilmas Straße im Jahr 2026. Dass sie damit ihren eigenen Aufbruch verursacht, erkennt sie erst in Akt III.
 
+### Optionale Kapitel und Orte in Akt I
+
+Die Hauptkapitel und Glockenteile bleiben unverändert. [Weitere Schauplätze](schauplaetze.md) ergänzen sie mit freiwilligen Missionen:
+
+- **Greiz:** Wilma lernt, was das Schutzamt gegenüber der Bevölkerung bedeutet; Burg- und Flussverteidigung.
+- **Oelsnitz / Voigtsberg:** Festungsverteidigung und eine fiktive Ahnen-Gruft.
+- **Mylau:** Boten und Einwohner auf der Gegenseite des Krieges machen Heinrichs Konflikt differenzierter.
+- **Pöhl:** Wilma rettet eine Familie im noch nicht überfluteten Dorf. Deren hinterlassene Erinnerung wartet in der Gegenwart.
+
+Die Nebenmissionen können freiwillige Hilfe und Belege für das Finale liefern. Sie verraten weder Heinrichs Identität noch Wilmas göttliches Erbe. Die Hauptgeschichte funktioniert vollständig ohne sie.
+
 ### Akt II: Bronzezeit, rund 3000 Jahre vor heute
 
 Wald, Rauch, Siedlung und Stollen. Aru nimmt Wilma auf, obwohl der Winter hart ist und jeder Esser zählt. Sie erkennt in ihm langsam die Vision aus dem Prolog; er kennt sie nicht aus früheren Begegnungen. Seine Träume sind andere Echos derselben Wunde.
@@ -144,6 +155,8 @@ Wald, Rauch, Siedlung und Stollen. Aru nimmt Wilma auf, obwohl der Winter hart i
 | 1. **Die Siedlung über der Elster** | Wilma lernt, mit Holz, Stein und Bronze zu bauen. Aru erzählt von seiner verstorbenen Tochter; Wilma findet ihre geschnitzte Tierfigur und erlebt ein kurzes Erinnerungsbild |
 | 2. **Der Stollen** | Die Bergleute finden Erz hinter einem beschrifteten Siegel. Wilma warnt, aber Arus Volk hungert, und Erz bedeutet Korn. Der Stein bricht; Wilma erkennt das Zeichen aus Syrau |
 | 3. **Der erste Riss** | Unter den Toten erscheint die Tochter. Aru tritt freiwillig hinein, um sie zu holen. Wilma hält den Donnerstein zurück, bis Aru sie bittet, den Durchgang zur Siedlung zu versperren. Ihr Schlag verlagert die Wunde |
+
+Optional erkundet Wilma einen fiktiven Stollen in der Landschaft bei Schneckenstein. Ein Echo der Tiefe und eine Vision Arus ergänzen die Hauptgeschichte; das heutige Bergwerk Grube Tannenberg wird nicht in die Bronzezeit versetzt.
 
 **Ende:** Aru ist fort. Weitere Visionen zeigen nur Silhouetten. Wilma fürchtet, durch ihren Schlag Aru zum König gemacht zu haben. Tatsächlich hat er als Wächter die Menschen vor einer weiteren Macht geschützt; diese Wahrheit bleibt zunächst verborgen. **Relikt:** Splitter des Donnersteins.
 
@@ -157,11 +170,15 @@ Tausend Jahre nach der Glocke von 1354, 328 Jahre nach Wilmas Gegenwart. Die Sta
 | 2. **Die Elstertalbrücke** | Verteidigung auf mehreren Ebenen mit Lasern und Drohnen. Lotte hält trotz stillgelegter Bahn an ihrem alten Auftrag fest. Gemeinsam retten sie Menschen, statt eine leere Anlage zu verteidigen |
 | 3. **Der Kollapsor** | Die Waffe wäre stark genug. Lottes Aufzeichnungen zeigen, dass der Donnerstein und die Glocke keine Wunde geheilt, sondern ihre Spannung in andere Zeiten geleitet haben. Wilma erkennt: Sie hat die Geschichte nicht verändert, sondern ihren bekannten Lauf ermöglicht |
 
+Optional verteidigt Wilma die Göltzschtalbrücke auf mehreren Höhenebenen und ein fiktives Energie-Relais. Sie kann auch an der Talsperre Pöhl die Wasser- und Energieversorgung sichern. Lottes Auftrag an der Elstertalbrücke bleibt Teil der Hauptgeschichte.
+
 **Ende:** Wilma baut den Kern aus, statt zu feuern. Sie betritt freiwillig den Riss und kehrt in ihre Gegenwart zurück. **Relikt:** Kern des Kollapsors.
 
 ### Finale: Plauen, heute
 
 Zu Hause sind nur Minuten vergangen; der Kaffee im Wohnmobil ist noch warm. Untote aus drei Zeiten erscheinen, dazu die ersten Dämonen. Plauen ist die letzte Stadt auf der Liste des Königs.
+
+Vor dem Schlusskampf kann Wilma optional das versunkene Pöhl als begehbares Riss-Echo besuchen und die Erinnerung der Familie aus 1354 wiederfinden. In den später errichteten Burgsteinkirchen erlebt sie weitere mehrdeutige Ahnenvisionen; eine Erklärung ihrer Herkunft gibt es erst im Finale. Solche Abstecher bleiben vor der Schlusssequenz erreichbar, aber nicht erforderlich. Sie ändern die bekannte Zeitlinie nicht.
 
 1. **Milmesgrund:** dieselbe Straße wie im Tutorial, diesmal mit allem, was der Spieler gelernt hat. Jana erkennt, dass Wilma verändert zurückkommt, ohne den Grund zu kennen.
 2. **Altstadt:** Jede Zeit schickt Hilfe durch den Riss. Gehaltene Orte, gerettete Menschen und deren freiwillige Hilfe haben Einfluss auf Besatzung und Nachschub.
@@ -199,6 +216,8 @@ Der Spielstand merkt sich Ende, gehaltene Orte, Erinnerungen und Ausrüstung. Je
 | **Die sechzig Burgen** | Heinrichs Gegner haben auch Tote: Das Heer von 1354 zieht noch immer von Burg zu Burg | Belagern statt verteidigen, neue Burgen |
 | **Der Russe** | Ein Vetter mit dem Beinamen Reuß bringt aus dem Osten ein zweites Horn mit | Reiterhorden, Winter |
 | **Egerland** | Jenseits der böhmischen Grenze ruft ein anderer Schutzherr | neues Gebiet im Süden, neue Türme |
+
+Weitere Erweiterungsorte: Schöneck mit Alter Söll, Klingenthal mit Bergpässen und einer späteren Arena, weitere historische Burgen und böhmische Grenzregionen. Eine Übersicht mit Quellen und Levelideen steht in [Schauplätze](schauplaetze.md).
 
 - **Vorboten im Hauptspiel:** Dämonen im Finale, Arus Stein zeigt zwei Tore statt eines, in der Gruft liegt eine leere Nische für ein zweites Horn.
 

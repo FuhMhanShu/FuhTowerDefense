@@ -157,6 +157,18 @@ das Umland beginnt mit Adorf (5.8), die zusammenhängende Welt folgt nach der De
 
 **Reihenfolge ab 27.12.2026:** 5.10 Türme, 5.11 Fallen, 5.12 Ausrüstung, 5.13 Orte halten, 5.8 Umland, dazwischen die Kapitel der Story. Erst wenn Beute sich lohnt, lohnt sich mehr Land.
 
+## Optionale Schauplätze
+
+Die [Schauplatzplanung](concepts/schauplaetze.md) priorisiert weitere Orte im historischen Vogtland, ohne die Pflichtgeschichte oder M6 zu erweitern.
+
+- **Nach der Demo, Mittelalter:** Greiz (Burg und Flussübergang), Oelsnitz (Voigtsberg), Pöhl (altes Dorf), Mylau (Gegenseite des Krieges). Zuerst Prototypen mit vorhandener Level-Pipeline, dann Spieltest und Auswahl.
+- **M7 / Bronzezeit:** fiktiver Vorläuferstollen am Schneckenstein als freiwilliger Dungeon; Arus Haupthandlung bleibt an der Elster.
+- **M8 / Zukunft:** optional Göltzschtalbrücke, Pöhl-Staumauer; vertikale Gegner und Energieversorgung erst nach Machbarkeitsprüfung.
+- **M9 / Gegenwart:** optionales Riss-Echo des versunkenen Pöhl und Ahnenrätsel am Burgstein, ohne vorzeitige Enthüllung.
+- **Spätere Kampagnen:** Schöneck, Klingenthal, weitere Burgen, Grenzregionen, Egerland und tiefere Dungeons. Auswahl erst nach M10.
+
+**Abnahme:** Jeder neue Ort hat eine eigene spielerische Funktion, historisch passende Geometrie, Quellen und Lizenzvermerke, funktionierenden Spielstand und keine zwingende Abhängigkeit der Hauptstory. Die zwei Hauptenden bleiben ohne alle neuen Nebenorte erreichbar.
+
 ## Optional
 
 Browser-Version (Engine-Stufen W0–W4), Gamepad (CO-01), weitere Vogtland-Orte.
