@@ -222,7 +222,7 @@ Darum **Bronzezeit statt Antike**: Sie ist hier belegt, passt zum Erz und zu den
 
 ## Entschieden am 27.12.2026
 
-- Das Spiel heißt **Duskfall: Call of the Vogt**.
+- Das Spiel heißt **Call of the Vogt**.
 - Der Untotenkönig ist der **Vogt des Vogtlands**. Aru wird vom König zum Wächter.
 - Das Ende lässt Raum für **spätere Kampagnen**.
 

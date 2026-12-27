@@ -1,4 +1,4 @@
-# Vision – Duskfall: Call of the Vogt
+# Vision – Call of the Vogt
 
 > *„Halte das Land, das ein toter Vogt zurückhaben will."*
 
@@ -27,7 +27,7 @@
 
 ## Das Kernversprechen
 
-Duskfall spielt **nicht an Fantasie-Orten**, sondern an **echten Dörfern und Städten des Vogtlands**. Karten entstehen aus OpenStreetMap
+Das Spiel spielt **nicht an Fantasie-Orten**, sondern an **echten Dörfern und Städten des Vogtlands**. Karten entstehen aus OpenStreetMap
 und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirklichkeit. Wo Daten fehlen, wird frei nachgebaut und so gekennzeichnet.
 
 ## Der Tageskreislauf

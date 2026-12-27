@@ -1,4 +1,4 @@
-# Duskfall: Call of the Vogt
+# Call of the Vogt
 
 Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
 mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
