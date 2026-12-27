@@ -424,6 +424,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     if (!dungeon) rageHud(registry, hud);
     if (!dungeon) journeyHud(registry, hud);
     storyHud(registry, hud);
+    endlessHud(registry, hud);
     if (!building && !hud.board) aspectHud(registry, hud), inventoryHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairText(registry); near.find("noch ") != std::string::npos) hud.warning = near;

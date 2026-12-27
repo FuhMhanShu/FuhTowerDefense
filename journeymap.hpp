@@ -29,7 +29,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
     return {{"tower-defense.journey", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Journey>()}},
             [](entity::Registry& registry, const entity::SystemStep& step) {
                 const std::string level = currentLevel(registry).id;
-                if (onTutorial(registry) || placeOf(level) < 0) return;
+                if (onTutorial(registry) || endlessGame(registry) || placeOf(level) < 0) return;
                 entity::Entity state{};
                 bool found = false;
                 registry.each<Journey>([&](entity::Entity entity, Journey&) { state = entity; found = true; });
@@ -77,6 +77,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                         now.message = "Nachschub: " + goodsText(all.gold, all.stock);
                     }
                     if (waves.nights >= lastDay() && now.held.insert(level).second) {
+                        noteFreed(now.held);
                         now.message = std::string(place.name) + " ist gehalten!";
                         now.chosen.clear();
                         now.time = 0.0;
@@ -128,7 +129,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
 /// Die Karte, dazu Meldungen und der Auftrag des Ortes in den ersten Sekunden eines Tages.
 inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::GameHud& hud) {
     const std::string level = currentLevel(registry).id;
-    if (onTutorial(registry) || placeOf(level) < 0) return;
+    if (onTutorial(registry) || endlessGame(registry) || placeOf(level) < 0) return;
     const Journey now = currentJourney(registry);
     const Clock clock = currentClock(registry);
     Waves waves;

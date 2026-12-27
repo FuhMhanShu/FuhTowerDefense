@@ -27,6 +27,7 @@ inline fuhgame::project::NativeSystem storySystem() {
     struct StoryProps {};
     return {{"tower-defense.story", entity::Phase::Fixed, -1, {entity::ComponentAccess::write<Story>(), entity::ComponentAccess::write<Clock>(), entity::ComponentAccess::write<Waves>(), entity::ComponentAccess::write<Journey>()}},
             [](entity::Registry& registry, const entity::SystemStep& step) {
+                if (endlessGame(registry)) return; // dort wird nichts erzählt und nichts verraten
                 entity::Entity state{};
                 bool found = false;
                 registry.each<Story>([&](entity::Entity entity, Story&) { state = entity; found = true; });
@@ -229,6 +230,7 @@ inline fuhgame::project::NativeSystem storySystem() {
 /// Gespräch unter der Uhr, Bildtafel, Wahl, Chronik oder Abspann.
 inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::GameHud& hud) {
     using namespace fuhgame::hud;
+    if (endlessGame(registry)) return;
     const Story now = currentStory(registry);
     const Journey journey = currentJourney(registry);
     const Clock clock = currentClock(registry);

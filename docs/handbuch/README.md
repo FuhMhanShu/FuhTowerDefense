@@ -4,12 +4,13 @@
 
 Wilma ist durch einen Riss ins Jahr 1354 geraten ([Geschichte](../concepts/story.md)). Die Untoten kommen jede Nacht. Halte fünf Nächte lang die Basis, dann ist der Ort gerettet und der nächste ruft um Hilfe.
 
-Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den vollständigen Umfang von Version 1.0. Der eigenständige [Endlosmodus Hordensturm](../concepts/endlosmodus.md) ist geplant, aber noch nicht auswählbar.
+Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den vollständigen Umfang von Version 1.0.
 
 | Kapitel | Inhalt |
 | --- | --- |
 | [Reise](reise.md) | Karte des Vogtlands, Hilferufe, Dungeons am Weg, gehaltene und gefallene Orte |
 | [Geschichte](geschichte.md) | Gespräche, die Teile der Glocke, der Moosmann, das Ende |
+| [Hordensturm](hordensturm.md) | Endlosmodus: Nächte ohne Ende, Belohnungen, Rekorde |
 | [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
 | [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
 | [Türme und Skills](tuerme.md) | vier Waffen, bis zu fünf Stufen, Baupläne, Skillbaum |

@@ -95,7 +95,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "story", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "story", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways", "endless"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -323,6 +323,21 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(tale, "story", "vineSeconds", vineSeconds, 0, 60);
     if (in.ok() && !placeNights.count(bellNight)) in.fail(std::string("placeNights.") + bellNight, "fehlt: die Nacht, in der die Glocke gegossen wird");
     if (in.ok() && placeNights.at(bellNight).size() != 1) in.fail(std::string("placeNights.") + bellNight, "braucht genau eine Nacht");
+
+    const auto& endless = in.object(root, "", "endless", {"first", "perNight", "most", "bossEvery", "toughPerNight", "packSeconds", "gold", "lives", "share", "tough"});
+    in.number(endless, "endless", "first", sturmFirst, 1, 500);
+    in.number(endless, "endless", "perNight", sturmMore, 0, 200);
+    in.number(endless, "endless", "most", sturmMost, 1, 480);
+    in.number(endless, "endless", "bossEvery", sturmFeast, 2, 50);
+    in.number(endless, "endless", "toughPerNight", sturmTough, 0, 5);
+    in.number(endless, "endless", "packSeconds", sturmPack, 1, 120);
+    in.number(endless, "endless", "lives", sturmLives, 0, 1000);
+    std::array<float, 3> gold{}, share{}, tough{};
+    in.numbers(endless, "endless", "gold", gold.data(), 3, 0, 1e5);
+    in.numbers(endless, "endless", "share", share.data(), 3, .1, 5);
+    in.numbers(endless, "endless", "tough", tough.data(), 3, 0, 10);
+    sturmGold = int(gold[0]), sturmGoldMore = int(gold[1]), sturmGoldMost = int(gold[2]);
+    for (std::size_t i = 0; i < 3; ++i) sturmGrades[i].share = share[i], sturmGrades[i].tough = tough[i];
 
     const auto& traps = in.object(root, "", "traps", {"fuseSeconds", "boulderSpeed", "beamSpeed", "beamTurns", "beamReload", "beamBrake", "boulder", "barrel", "beam"});
     in.number(traps, "traps", "fuseSeconds", fuseSeconds, 0, 10);

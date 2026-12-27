@@ -6,6 +6,7 @@
 #include "comicfont.hpp"
 #include "crypt.hpp"
 #include "daycycle.hpp"
+#include "endless.hpp"
 #include "fire.hpp"
 #include "held.hpp"
 #include "journeymap.hpp"
@@ -93,6 +94,7 @@ int main(int argc, char** argv) {
     project::NativeModule module;
     module.id = "native.tower-defense";
     module.systems.push_back(outdoors(towerdefense::waveSystem()));
+    module.systems.push_back(towerdefense::endlessSystem());
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::cameraSystem());
     module.systems.push_back(towerdefense::growthSystem()); // gleich danach: liest dessen Knöpfe
@@ -143,6 +145,7 @@ int main(int argc, char** argv) {
         if (const auto fire = towerdefense::fireText(registry); !fire.empty()) lines.push_back(fire);
         if (const auto journey = towerdefense::journeyText(registry); !journey.empty()) lines.push_back(journey);
         if (const auto story = towerdefense::storyText(registry); !story.empty()) lines.push_back(story);
+        if (const auto storm = towerdefense::endlessText(registry); !storm.empty()) lines.push_back(storm);
         auto loot = towerdefense::lootText(registry);
         if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size());
         if (const auto rage = towerdefense::rageText(registry); !rage.empty()) loot.front() += ", " + rage;
@@ -161,12 +164,13 @@ int main(int argc, char** argv) {
         auto all = towerdefense::hudart::pictures();
         towerdefense::hudart::itemPictures(all);
         towerdefense::storyart::pictures(all);
-        for (const char* name : {"reisekarte", "aspekte", "wilma", "tafel-chronik", "tafel-glocke", "tafel-enthuellung", "tafel-wahl", "tafel-entlassen", "tafel-horn", "tafel-epilog"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
+        for (const char* name : {"reisekarte", "aspekte", "wilma", "tafel-chronik", "tafel-sturm", "tafel-glocke", "tafel-enthuellung", "tafel-wahl", "tafel-entlassen", "tafel-horn", "tafel-epilog"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
             if (auto picture = hud::loadHudPicture((art / (std::string(name) + ".png")).string(), name)) all.push_back(std::move(*picture));
             else std::cerr << "assets/hud/" << name << ".png fehlt, die Tafel bleibt leer\n";
         return all;
     };
     module.hudFont = towerdefense::comicfont::font;
+    module.openStarts = [](const std::string&) { return project::OpenStarts{towerdefense::freedPlaces(), "Befreie zuerst einen Ort in der Kampagne"}; };
     module.loading = [screens = towerdefense::readLoadingScreens(folder), folder](const project::LoadingLevel& level) { return towerdefense::loadingScreen(screens, folder, level.id); };
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';

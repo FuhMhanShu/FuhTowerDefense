@@ -23,6 +23,7 @@ SHOTS = {
     "glocke": ("adorf", "look:47/-20:17,view:20/35/50,wait:2"),
     "burg": ("plauen", "look:-150/20:60,view:13/90/52,wait:2"),
     "tor": ("plauen", "look:-120/0:46,view:11/90/50,wait:2"),
+    "sturm": ("osterburg", "look:waypoint-2:62,view:12/20/52,wait:2"),
     "strasse": ("milmesgrund", "look:52/4:26,view:16/60/50,wait:2"),
 }
 # Tafel: Rohbild, Farbe in den Schatten, Farbe im Licht, wie stark, Helligkeit, Himmelskörper (x, y, Radius, Farbe)
@@ -32,6 +33,7 @@ PLATES = {
     "wahl": ("tor", (34, 14, 62), (255, 190, 140), .62, .82, (540, 120, 60, (235, 110, 80))),
     "entlassen": ("burg", (84, 44, 40), (255, 236, 170), .52, 1.12, (800, 160, 70, (255, 246, 200))),
     "horn": ("burg", (14, 34, 84), (222, 226, 214), .66, .92, (300, 120, 50, (250, 250, 235))),
+    "sturm": ("sturm", (8, 30, 34), (196, 232, 150), .66, .80, (780, 120, 52, (214, 240, 190))),
     "epilog": ("strasse", (60, 46, 40), (255, 244, 214), .28, 1.10, None),
 }
 

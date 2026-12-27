@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <map>
 #include <string>
 #include <vector>
@@ -73,14 +74,20 @@ inline double spawnSeconds = 1.0;         // Abstand zwischen zweien im selben P
 
 inline Night tutorialNight;               // die eine Nacht im Tutorial
 inline bool tutorialNights = false;                               // setzt daycycle.hpp in jedem Schritt
+// Endlosmodus: setzt daycycle.hpp in jedem Schritt, Regeln in sturm.hpp.
+inline bool sturmNights = false;
+inline std::uint32_t sturmSeed = 1;
+inline float sturmShare = 1.f, sturmGradeTough = 0.f;
+const Night& sturmNightNow(int day);
 inline const Nights& nightsOf(const std::string& place) {
     const auto own = placeNights.find(place);
     return own == placeNights.end() ? nights : own->second;
 }
 inline int nightCount(const std::string& place) { return int(nightsOf(place).size()); } // so viele hat dieser Ort
-inline int lastDay() { return nightCount(nightPlace); } // im Tutorial egal, dort endet es mit dem Riss
+inline int lastDay() { return sturmNights ? 1000000 : nightCount(nightPlace); } // im Tutorial egal, dort endet es mit dem Riss
 inline const Night& nightOf(int day) {
     if (tutorialNights) return tutorialNight;
+    if (sturmNights) return sturmNightNow(day);
     const auto& all = nightsOf(nightPlace);
     return all[std::size_t(std::clamp(day, 1, int(all.size())) - 1)];
 }
@@ -103,3 +110,5 @@ inline const EnemyType& enemyByName(const std::string& name) {
 }
 
 } // namespace towerdefense
+
+#include "sturm.hpp"

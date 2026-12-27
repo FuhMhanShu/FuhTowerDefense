@@ -1,6 +1,6 @@
 # Endlosmodus – Hordensturm
 
-> Status: **geplant, verbindlicher Bestandteil von Release 1.0 (M6).** Arbeitstitel „Hordensturm“. Die Kampagne bleibt vollständig spielbar und abgeschlossen. Der Endlosmodus ist ein eigenständiges, offline spielbares Mittelalter-Spielangebot, kein DLC und kein offenes Story-Ende.
+> Status: **spielbar seit 28.12.2026**, Bestandteil von Release 1.0 (M6). Spielanleitung: [Handbuch](../handbuch/hordensturm.md). Was noch fehlt: [Offen](#offen). Die Kampagne bleibt vollständig spielbar und abgeschlossen. Der Endlosmodus ist ein eigenständiges, offline spielbares Mittelalter-Spielangebot, kein DLC und kein offenes Story-Ende.
 
 ## Ziel
 
@@ -10,8 +10,8 @@ Der Modus verwendet die vorhandenen mittelalterlichen Karten, Gegner, Türme, Fa
 
 ## Start und Spielregeln
 
-- Im Hauptmenü stehen **Kampagne** und **Endlosmodus** getrennt zur Auswahl. Der Modus ist ab Spielbeginn verfügbar, ohne die Geschichte zu beenden; eine kurze Einführung erklärt die Steuerung.
-- Beim Start werden eine verfügbare Karte (z. B. Adorf, Osterburg oder Elsterberg), Schwierigkeit und auf Wunsch eine Saat gewählt. Jede Partie startet mit eigener Wilma, Vorräten, Bauplänen und Spielstand.
+- Im Hauptmenü stehen **Kampagne** und **Endlosmodus** getrennt zur Auswahl. Angeboten werden **nur Orte, die in der Kampagne schon befreit sind** (entschieden am 28.12.2026). Ein befreiter Ort bleibt freigespielt, auch wenn eine neue Kampagne beginnt.
+- Beim Start werden Ort und Schwierigkeit gewählt, die Startzahl würfelt das Spiel. Jede Partie startet mit eigener Wilma, Vorräten, Bauplänen und Spielstand.
 - Die Kampagnenkarten werden als eigenständige Arenen genutzt. Plauen und weitere Orte können verfügbar werden, sobald sie fertig sind. Es gibt keine geskriptete Handlung, keinen obligatorischen Boss aus der Geschichte und keinen festen letzten Tag.
 - **Tag:** looten, Gegnergruppen bekämpfen, Ressourcen und Ausrüstung finden, Bauten reparieren und ausbauen. Ressourcenquellen erneuern sich im Endlosmodus kontrolliert; es gibt auch nach Nacht 100 noch etwas zu sammeln.
 - **Nacht:** Die Horde greift an. Wilma kämpft aktiv, setzt Fähigkeiten und Wutkräfte ein und kombiniert ihre Angriffe mit Türmen und Fallen.
@@ -54,6 +54,22 @@ Vorhandene Systeme weiterverwenden: `waves.hpp` für Pulks, `daycycle.hpp` für 
 - Spielstandversion und Moduskennung mit Standard „Kampagne“ für alte Spielstände; keine stillschweigende Migration in einen anderen Modus.
 - UI: Nacht, verbleibende / besiegte Gegner, Rekord, Ergebnis und nächste Belohnung; klarer Hinweis auf die jeweilige Partie. Kein neues Menü für Optionen, die noch nicht funktionieren.
 
+## So ist es gebaut
+
+| Teil | Wo |
+| --- | --- |
+| Nächte aus Startzahl und Nummer | `sturm.hpp`: sechs Arten von Nächten, jede fünfte mit Untotenfürst. Gespeichert wird nur die Startzahl |
+| Ablauf, Belohnung, Rekorde | `endless.hpp`, Zustand in `endlesskept.hpp`. Rekorde liegen neben den Spielständen in `sturm-rekorde.json` |
+| Befreite Orte | `freedPlaces()` in `journey.hpp`: Merkzettel `befreit.json` und Spielstand der Kampagne |
+| Zahlen | `balance.json`, Block `endless` |
+| Menü und eigener Spielstand | `modes` in `game.json`, eine [allgemeine Schnittstelle der Engine](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/game-logic.md#spielmodi) |
+
+## Offen
+
+- Startzahl selbst eingeben, Laufzeit und Punkte im Rekord
+- zufällige Belohnungen und wechselnde Regeln je Nacht, Angriffe aus mehreren Richtungen
+- Balance mit fremden Spielern testen
+
 ## Abnahme und Tests
 
 | Test | Erwartung |
@@ -65,6 +81,6 @@ Vorhandene Systeme weiterverwenden: `waves.hpp` für Pulks, `daycycle.hpp` für 
 | Spawn-Grenzen | keine Überschreitung der konfigurierten aktiven Figuren oder Warteschlange; alle wartenden Gegner werden verarbeitet |
 | Wilma fällt / Basis fällt | normale Wiederkehr bzw. eindeutiges Ende und Rekordspeicherung |
 | Lange Partie / wiederholte Läufe | stabile Ressourcen, keine Leaks, keine überlaufenden Zähler, keine über mehrere Nächte erhaltene Spawn-Liste |
-| Externe Spieltests | wiederholbares, motivierendes Töten vieler Untoter, nachvollziehbare Eskalation, kein Zwang zur Kampagne |
+| Externe Spieltests | wiederholbares, motivierendes Töten vieler Untoter, nachvollziehbare Eskalation |
 
 Siehe [Roadmap](../roadmap.md), [Horden](horden.md), [Tag und Nacht](tag-nacht.md), [Wilma](held.md).
