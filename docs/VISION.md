@@ -1,31 +1,33 @@
-# Vision – FuhTowerDefense: Zombies im Vogtland
+# Vision – Call of the Vogt
 
-> *„Ein Tower Defense, das an echten Orten spielt – mit Comic-Look, Tag und Nacht,
-> und einer Zeitreise durch die Epochen."*
+> *„Halte das Land, das ein toter Vogt zurückhaben will."*
 
 > Dieses Dokument beschreibt das **Ziel**. Den Stand zeigt die [README](../README.md#stand-heute).
 
-## Die Idee in fünf Sätzen
+## Die Idee in sechs Sätzen
 
-1. Am **Tag** zieht **Wilma** los, schlägt Untote und sammelt Beute, im Stil von Diablo.
-2. In der **Nacht** verteidigt sie einen Ort mit Türmen, Mauern und Fallen gegen die Horde.
-3. Beides stärkt sich gegenseitig: Beute verbessert die Verteidigung, gehaltene Orte bringen Wilma weiter.
-4. Schauplatz ist das **ganze Vogtland**, frei erkundbar, mit echten Orten und echten wie erfundenen **Dungeons**.
-5. Die Reise endet in **Plauen**.
+1. Das **Vogtland ist eine offene Welt**: Am Tag zieht Wilma los, schlägt Untote, plündert Dungeons und findet Ausrüstung, im Stil von Diablo.
+2. In der **Nacht** verteidigt sie einen echten Ort mit Türmen, Mauern und Fallen gegen die Horde.
+3. **Beute macht beides stärker:** Rüstung für Wilma, Baupläne für bessere Türme und Fallen.
+4. Jeder gehaltene Ort muss **auf Dauer** gehalten werden. Er verteidigt sich selbst, so gut er ausgebaut ist, und Wilma kann jederzeit zurück.
+5. Die Geschichte führt durch einen Riss in drei Zeiten und endet in **Plauen**, wo der Untotenkönig sein Gesicht zeigt.
+6. Danach ist das Hauptspiel fertig, das Land aber nicht: Spätere Kampagnen bringen neue Gebiete.
 
 ![Kreislauf aus Abenteuer, Beute, Verteidigung und neuen Orten](images/vision/konzept-spielkreislauf.jpg)
 
 | Baustein | Konzept | Stand |
 | --- | --- | --- |
 | Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
-| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, vier Aspekte, Ausrüstung |
+| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, vier Aspekte, einfache Ausrüstung |
+| Beute: Ausrüstung, Baupläne, Turm- und Fallenstufen | [Beute und Ausbau](concepts/beute-ausbau.md) | geplant, nächster Schritt |
+| Orte auf Dauer halten | [Orte halten](concepts/orte-halten.md) | geplant |
 | Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |
-| Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | geplant |
+| Offenes Vogtland | [Offenes Vogtland](concepts/offene-welt.md) | Reise im Spiel, Umland und offene Welt geplant |
 | Geschichte, Epochen, Superwaffen | [Story](concepts/story.md) | Prolog spielbar, Handlung steht |
 
 ## Das Kernversprechen
 
-FuhTowerDefense spielt **nicht an Fantasie-Orten**, sondern an **echten Dörfern und Städten des Vogtlands**. Karten entstehen aus OpenStreetMap
+Das Spiel spielt **nicht an Fantasie-Orten**, sondern an **echten Dörfern und Städten des Vogtlands**. Karten entstehen aus OpenStreetMap
 und Höhendaten: Gebäude, Straßen, Flüsse und Gelände entsprechen der Wirklichkeit. Wo Daten fehlen, wird frei nachgebaut und so gekennzeichnet.
 
 ## Der Tageskreislauf
@@ -107,7 +109,7 @@ Vom Kriecher bis zum Zombie-König: [Gegner](handbuch/gegner.md).
 
 Prolog in der Jetztzeit: In Plauen geht ein Riss auf, und **Wilma** gerät hinein.
 
-Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Dämonen sind erst Vorboten für einen zweiten Teil. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
+Sie reist ins Mittelalter, in die Bronzezeit und in die Zukunft und sucht die Ursache. Dämonen sind erst Vorboten für spätere Kampagnen. Details: [Story](concepts/story.md), [Epochen](concepts/epochen.md).
 
 ![Die Hölle kehrt wieder](images/vision/konzept-story-kreislauf.png)
 
@@ -125,7 +127,7 @@ Nach der Zukunft führt die Reise zurück: **Finale in der Jetztzeit** mit zwei 
 
 ### 5. Türme & Skill-System
 
-Türme mit drei Ausbauzweigen: [Türme & Skills](handbuch/tuerme.md).
+Türme mit drei Stufen und Skillbaum: [Türme & Skills](handbuch/tuerme.md). Geplant sind fünf Stufen mit eigenen Fähigkeiten, freigeschaltet durch Baupläne: [Beute und Ausbau](concepts/beute-ausbau.md).
 
 ### 6. Ressourcen & Loot
 

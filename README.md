@@ -1,6 +1,6 @@
-# FuhTowerDefense – Zombies im Vogtland
+# Call of the Vogt
 
-Ein Tower Defense, das an **echten Orten des Vogtlands** spielt. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
+Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
 mit Türmen, Mauern und Fallen hältst du drei Nächte durch.
 
 **Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor. Dann geht in ihrer Straße in Plauen ein Riss auf, und sie landet im echten

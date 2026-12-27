@@ -2,6 +2,8 @@
 
 > Status: **in Arbeit**. Stufe 1 ist im Spiel: [Reise](../handbuch/reise.md) mit Karte, Hilferufen, gehaltenen und gefallenen Orten und kleinen Dungeons am Weg.
 
+**Ziel ist ein Open-World-Spiel** (27.12.2026): laufen statt nur reisen, Beute überall, jeder Ort bleibt erreichbar.
+
 Das ganze Vogtland ist ein großer Sandkasten, den [Wilma](held.md) frei erkundet. An vielen festen Orten wird verteidigt, und
 am Ende der Reise steht **Plauen**.
 
@@ -13,7 +15,9 @@ am Ende der Reise steht **Plauen**.
 - **Feste Anlaufstellen:** Dörfer, Burgen, Mühlen und Brücken sind Orte für den Tower-Defense-Teil. So viele Orte wie möglich sind
   als Level spielbar.
 - **Tag und Nacht gelten überall:** Zur Dämmerung sollte Wilma an einem Ort sein, den sie verteidigen kann.
-- **Gehaltene Orte bleiben ihre:** Sie dienen als Lager, Händler und Startpunkt für weitere Wege.
+- **Gehaltene Orte müssen gehalten bleiben,** auch ohne Wilma: [Orte halten](orte-halten.md).
+- **Rückkehr ist immer möglich,** um auszubauen.
+- **Gehaltene Orte sind Stützpunkte:** Sie dienen als Lager, Händler und Startpunkt für weitere Wege.
 - **Ziel Plauen:** Die größte Stadt mit Altstadt und Elstertalbrücke ist das Finale. Wer mehr Orte gehalten hat, kommt stärker an.
 
 ## Anlaufstellen
@@ -44,6 +48,7 @@ Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vor
 | --- | --- | --- |
 | 1 | **Reisekarte:** Hilferufe, eigener Zustand je Ort, Nachschub, Dungeons am Weg | im Spiel |
 | 2 | **Umland:** Rund um jeden Ort liegt mehr Gelände zum Erkunden, zuerst um Adorf, mit Gräbern, Höhlen und Höfen | offen |
+| 2b | **[Orte auf Dauer halten](orte-halten.md):** Angriffe in der Ferne, Warnung auf der Karte, Rückkehr und Ausbau | offen |
 | 3 | **Zusammenhängende Welt:** ein verkleinertes Vogtland von etwa 3 × 3 km zum Durchlaufen, Gelände wird nachgeladen. Die Orte darin bleiben 1 : 1 und laden mit kurzer Blende | offen |
 
 Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: Adorf allein hat gut drei Millionen Dreiecke.

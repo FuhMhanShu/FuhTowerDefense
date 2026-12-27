@@ -1,7 +1,7 @@
 {
   "formatVersion": 2,
   "projectId": "fuh-tower-defense",
-  "name": "FuhTowerDefense - Zombies im Vogtland",
+  "name": "Call of the Vogt",
   "engineVersion": "0.1.0",
   "startLevel": "levels/milmesgrund.json",
   "levels": [
