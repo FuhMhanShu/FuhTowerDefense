@@ -31,6 +31,12 @@ inline fuhgame::project::NativeSystem cryptSystem() {
                     registry.emplace<Crypt>(state, Crypt{});
                     registry.emplace<runtime::PickTarget>(state, runtime::PickTarget{door, 2.2f, false});
                     if (!level.dungeon) registry.emplace<runtime::Prop>(state, runtime::Prop{door, "crypt-door"}); // die Treppe unten baut der Generator
+                    if (!level.dungeon) { // von weitem zu sehen: grünes Licht aus dem Tor, Nebel und eine Säule aus Funken
+                        registry.emplace<runtime::Prop>(registry.create(), runtime::Prop{door + "#licht", "crypt-light"});
+                        registry.emplace<runtime::LastingEffect>(registry.create(), runtime::LastingEffect{door, "gruft-schein", {}, false});
+                        for (const float height : {1.4f, 4.2f}) // im Tor und über dem Dach, damit auch der Boden ringsum grün wird
+                            registry.emplace<runtime::Lamp>(registry.create(), runtime::Lamp{door, height, {.38f, 1.f, .24f}, height < 2.f ? 3.f : 4.f, height < 2.f ? 7.f : 16.f, false, true});
+                    }
                     else registry.emplace<runtime::StrategyView>(state, runtime::StrategyView{"kamera", 34.f, 58.f, 0.f, 45.f});
                     return;
                 }

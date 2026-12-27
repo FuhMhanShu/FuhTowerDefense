@@ -217,6 +217,10 @@
       "path": "effects/riss.vfx.json"
     },
     {
+      "id": "gruft-schein",
+      "path": "effects/gruft-schein.vfx.json"
+    },
+    {
       "id": "riss-wirbel",
       "path": "effects/riss-wirbel.vfx.json"
     },

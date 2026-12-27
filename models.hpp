@@ -244,6 +244,11 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
         std::copy(light.begin(), light.end(), glow.shine);
         models.push_back(std::move(glow));
     }
+    { // Schein aus dem Eingang der Gruft, siehe crypt.hpp
+        Model glow{"crypt-light", {props::cryptLight()}, 0.f};
+        for (const auto [i, value] : {std::pair{0, .10f}, {1, .42f}, {2, .05f}}) glow.shine[i] = value;
+        models.push_back(std::move(glow));
+    }
     models.push_back(Model{"zeiger", tutorialart::arrowModel(), 0.f});
     const auto street = [&](const char* name, fuhgl::render::MeshData mesh) { models.push_back(Model{name, {std::move(mesh)}, 0.f}); };
     models.push_back(Model{"strassenlaterne", {vorstadt::lantern()}, 0.f, {}, {}, 0.f, {{0.f, 4.9f, .9f}, {1.f, .84f, .62f}, 12.f, 17.f}});

@@ -35,8 +35,9 @@ Entscheidung vom 27.12.2026: Dungeons sollen dunkel, verwinkelt und bevölkert s
 | Schritt | Inhalt | Stand |
 | --- | --- | --- |
 | 1 | Licht nur von Fackeln und Wilmas Laterne (`gloom`, `Hero::lantern`), Räume anderthalbmal so lang und breit, mehr Wächter, starker Boss im letzten Raum | fertig |
-| 2 | Spinnweben, Knochen, Schutt, Stützbalken, tropfendes Wasser und Klänge | offen |
-| 3 | Schiefe Wände und ungleichmäßige Räume | offen |
+| 2 | Spinnweben, Knochen, Schutt und Stützbalken (`decay`) | fertig |
+| 3 | Schiefe Wände, krumme Böden und Decken (`crooked`), große Kapellen und Speisesäle (`grandRooms`), Waffenkammer, Bibliothek, Grabkammer, Kerker und Küche (`armories`, `libraries`, `crypts`, `prisons`, `kitchens`) | fertig |
+| 3b | Tropfendes Wasser und eigene Klänge je Raum | offen |
 | 4 | Mehrere Ebenen: Treppe hinab, jede tiefer gefährlicher, der Boss ganz unten | offen |
 | 5 | Wanddurchbruch zu einer Höhle, zufällig in manchen Dungeons: Dahinter liegen Tropfsteine, ein Tiernest und Beute | offen |
 | 6 | Bewohner: Ratten, Fledermäuse und Spinnen; fiese Zwerge, die Gold stehlen, Fallen legen und durch Löcher fliehen | offen |
@@ -45,7 +46,9 @@ Entscheidung vom 27.12.2026: Dungeons sollen dunkel, verwinkelt und bevölkert s
 
 1. Level mit `"kind": "dungeon"` anlegen, Vorbild ist `levels/gruft.json`. Räume, Möbel und Licht erzeugt die Engine aus dem Seed.
 2. Platzierungen setzen: `kamera`, `treppe`, `ankunft` und `lair-1` bis `lair-3`.
-3. Wächter und Beute stehen in [`balance.json`](balance.md) unter `crypt`.
+3. Wie verfallen und wie groß: `gloom`, `decay`, `crooked`, `grandRooms` und die Anteile der Raumarten im Block `dungeon`
+   ([alle Felder](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/levels.md#dungeon-welt-v2)). Ein anderer `seed` ergibt einen anderen Grundriss, danach die Platzierungen neu setzen.
+4. Wächter und Beute stehen in [`balance.json`](balance.md) unter `crypt`.
 
 `crypt.hpp` führt Wilma hinein und hinaus. `state.hpp` sammelt vorher den Zustand aller Systeme, `kept.hpp` gibt ihn im nächsten Level
 zurück. Derselbe Zustand steht im Spielstand (F5, F9). Gespeichert wird nur am Tag: Dann ist keine Welle unterwegs, und ein geladener
