@@ -16,7 +16,7 @@ Stand: 27.12.2026. Diese Übersicht trennt den spielbaren Entwicklungsstand vom 
 
 Die heutige Reise endet, wenn alle vier Verteidigungsorte gehalten sind. Das ist noch nicht das Ende der erzählten Kampagne.
 
-Als Regie- und Stilreferenz ist der [erste Trailer-Prototyp für das Spielintro](concepts/spielintro.md) vorhanden. Die Integration, Qualitätsabnahme und der finale Store-Trailer sind weiterhin offen.
+Als Regie- und Stilreferenz ist der [erste Trailer-Prototyp für das Spielintro](concepts/spielintro.md) vorhanden. Die native Integration ist als dreistufiger Splash-Prototyp umgesetzt. Qualitätsabnahme und finaler Store-Trailer bleiben offen.
 
 ## Verbindlicher Umfang der Vollversion
 

@@ -20,6 +20,8 @@ jobs:
         run: python3 tests/check_docs.py
       - name: Geodaten-Download testen
         run: python3 tests/test_fetch_geo.py
+      - name: Splash-Zustände und vollständigen Trailer testen
+        run: g++ -std=c++17 -O2 tests/startup_test.cpp startup/movie.cpp -o /tmp/startup_test && /tmp/startup_test assets/startup
       - name: Uhrzeit und Wetterplan testen
         run: g++ -std=c++17 -Wall -Werror tests/sky_test.cpp -o /tmp/sky_test && /tmp/sky_test
 

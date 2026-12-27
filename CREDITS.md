@@ -1,6 +1,6 @@
 # Lizenzen und Quellen
 
-Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 25.12.2026.
+Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 27.12.2026.
 
 ## Was die Spiel-Lizenz abdeckt
 
@@ -73,9 +73,21 @@ Schrift der Anzeige: [Comic Relief](https://github.com/loudifier/Comic-Relief), 
 Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Lizenztexten in deren
 [THIRD_PARTY.md](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/THIRD_PARTY.md).
 
+## Startsequenz und Videodekoder
+
+- [PL_MPEG](https://github.com/phoboslab/pl_mpeg), Dominic Szablewski, MIT, unveränderter Single-Header
+  unter `third_party/pl_mpeg/pl_mpeg.h`, Revision `c871f2be022ece7ef4f64230b4fb8e1fb9eb6023`.
+  [Vollständiger MIT-Lizenztext](licenses/PL_MPEG-MIT.txt). Kommerziell verwendbar unter Beibehaltung der Lizenzhinweise.
+- FuhGameEngine-Logo: vom Projektinhaber bereitgestellt, unverändert in `assets/startup/FuhGameEngine.png`.
+- Ninja-Animation: eigene prozedurale Grafik, Spiel-Lizenz.
+- Trailer-Prototyp: eigens generierte Konzeptgrafiken, Musik, deutsche fiktionale Erzählerstimme und Atmosphäre; Schnitt und Medien siehe [Spielintro](docs/concepts/spielintro.md).
+- Im GL-Core eingebettete 8×8-Schrift: Daniel Hepper, basierend auf der IBM VGA-Schrift von Marcel Sondaar, Public Domain.
+- FFmpeg ist ausschließlich ein Autorenwerkzeug zur Offline-Konvertierung, keine Laufzeitabhängigkeit.
+
 ## Wo die Angaben im Spiel stehen
 
-- Startbildschirm: Quellen der Karten- und Höhendaten, Schrift, Engine und Grafikbibliothek (`credits` in `game.json`)
+- Dreistufige Startsequenz: Engine-Logo und Urheber, Bibliotheken, Schrift und Geodaten mit Lizenzhinweisen; vollständige Texte in dieser Datei und den Lizenzverzeichnissen.
+- Vorhandene Engine-Credits aus `game.json` bleiben erhalten.
 - Im laufenden Spiel stehen keine Hinweise
 
 ## Vor einer Veröffentlichung

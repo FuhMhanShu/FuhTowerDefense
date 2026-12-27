@@ -1,6 +1,6 @@
 # Spielintro – Trailer-Prototyp 01: Der Ruf der Ahnen
 
-> **Status: erster audiovisueller Trailer-Prototyp für das Spielintro**, erstellt am 27.12.2026. Abgeschlossen als Konzeptvideo, noch nicht als Intro ins Spiel eingebunden. Kein finaler Release-Trailer und kein Mitschnitt des Gameplays.
+> **Status: erster audiovisueller Trailer-Prototyp für das Spielintro**, erstellt am 27.12.2026. Als erster nativer Startsequenz-Prototyp ins Spiel eingebunden. Kein finaler Release-Trailer und kein Mitschnitt des Gameplays.
 
 **[Trailer-Prototyp 01 als MP4 ansehen oder herunterladen](../media/trailers/Call_of_the_Vogt_Spielintro.mp4)**
 
@@ -43,6 +43,26 @@ Die Repository-Fassung ist eine stark komprimierte Vorschaufassung für die Proj
 - [ ] Sprecherleistung, Musikmischung, Figurenkonsistenz und regionale Bilddetails mit Testspielern prüfen.
 - [ ] Bewegungen der Figuren und Kamerainszenierung für die finale Fassung weiterentwickeln.
 - [ ] Untertitel und englische Lokalisierung vorsehen; Nutzungsrechte der finalen Medien für den Verkauf prüfen.
-- [ ] Videowiedergabe im Spiel implementieren, Lade- und Überspringfunktion sowie den Übergang in die Kampagne testen.
+- [x] Native Videowiedergabe und überspringbare Startsequenz implementieren.
+- [ ] Start, Wiedergabe mit Ton, Übergang ins Hauptmenü und Fensterwechsel auf den Zielplattformen testen.
 
-Der Prototyp wird als eigenständige Videodatei in der Dokumentation aufbewahrt; er wird noch nicht als Laufzeitressource ausgeliefert. Die endgültige Position der Sequenz im Spielablauf sowie die technische Integration sind offene Entscheidungen. Ein fertiger Werbetrailer für den Store und das veröffentlichungsreife Intro bleiben getrennte Aufgaben der [Release-Planung](../release-1.0.md).
+Das MP4 bleibt als eigenständige Referenz in der Dokumentation erhalten. Die entsprechende Laufzeitfassung ist in assets/startup eingebunden. Ein fertiger Werbetrailer für den Store und das veröffentlichungsreife Intro bleiben getrennte Aufgaben der [Release-Planung](../release-1.0.md).
+
+## Dreistufiger Splash Screen
+
+1. **FuhGameEngine (6,5 s):** Ein kleiner Ninja erscheint, schwingt zwei Schwerter mit goldenen Bewegungsspuren und verschwindet. Die Schwerter kreuzen sich exakt entlang der Klingen des bereitgestellten Logos. Das unveränderte PNG wird eingeblendet, gefolgt von Engine-Name, Urheber und Lizenz.
+2. **Technologie (8 s):** Engine, Grafik, GL-Core, Bullet, miniaudio, stb_vorbis, PL_MPEG und Comic Relief mit Lizenzangaben; optionale Bibliotheken werden gemäß Build-Konfiguration angezeigt. Auch die Geodaten werden gewürdigt. Vollständige Texte siehe [CREDITS.md](../../CREDITS.md).
+3. **Trailer (90 s):** Vollbild innerhalb des Splash-Fensters; Seitenverhältnis bleibt erhalten, deutsche Originaltonspur über die vorhandene Audio-Engine. Danach startet der normale Player mit Hauptmenü.
+
+Leertaste, Enter und Escape überspringen jeweils den aktuellen Abschnitt; Schließen beendet den Start. Fehlende Trailer-Dateien führen nicht zum Abbruch des Spiels. Wenn Audio nicht verfügbar ist, wird der Film stumm abgespielt.
+
+### Technische Integration
+
+- `startup/sequence.hpp`: separat testbarer Zustandsautomat und Animation mit fester virtueller 1280×720-Leinwand.
+- `startup/splash.cpp`: bestehende FuhGLCore-Fenster und FuhGlGraphics-Batch2D; keine weiteren Grafik- oder Animationsbibliotheken.
+- `startup/movie.cpp`: [PL_MPEG](https://github.com/phoboslab/pl_mpeg), MIT, fest gepinnter unveränderter Header. MPEG-1/PS, 1280×720 bei 24 fps. Der Stream liegt byteweise in vier Teilen unter `assets/startup/`. Originalton als Ogg Vorbis, 48 kHz stereo; keine neue Audiobibliothek.
+- FFmpeg wird **nur** zur Offline-Konvertierung benötigt: `python tools/make_startup_media.py /pfad/zum/original.mp4`. Keine FFmpeg-DLL, kein externer Player, keine Internetverbindung beim Start.
+- Für den Prototyp wird vor dem normalen Player ein eigenes Fenster geöffnet und anschließend vollständig freigegeben. Ein nahtloser Übergang im selben Fenster und die plattformspezifische Release-Abnahme bleiben offen.
+- `--no-splash`: direkt zum Spiel; Editor und bekannte automatisierte CLI-Aufrufe überspringen die Sequenz ebenfalls. `--splash-only`: nur Splash. `--splash-preview <ordner>`: fünf reproduzierbare PPM-Bilder.
+- Test: `cmake --build build --target startup_test`, danach `ctest --test-dir build -R startup_sequence --output-on-failure`. Testet Zustände, Überspringen, Logo-Position, Seitenverhältnis, fehlende Ressource und vollständiges Dekodieren.
+- Bei Auslieferung alle Dateien aus `assets/startup/` und die Lizenztexte mitliefern. Die Hinweise im Splash ersetzen nicht die Lizenztexte. Die MIT-Lizenz gestattet kommerzielle Nutzung des Decoders; die Rechte an den Medien, eigene Engine-Lizenz und sonstige Abhängigkeiten sind separat zu prüfen.
