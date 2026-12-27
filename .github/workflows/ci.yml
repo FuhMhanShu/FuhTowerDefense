@@ -363,7 +363,8 @@ jobs:
           ausbau() { XDG_DATA_HOME="$PWD/saves-turm" timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
           U=tower-slot-3,tower-slot-3,tower-slot-3,tower-slot-3,wait:5
           mkdir voll && cp -r project.json audio.json balance.json levels prefabs assets effects voll/ && cp rich/game.json voll/
-          ausbau key:b,$U,hud:upgrade-0,wait:5 | tee plan1.log
+          python3 -c "import json; g = json.load(open('rich/game.json')); [v.update(initial=5000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('voll/game.json', 'w'))"
+          ausbau $U,hud:upgrade-0,wait:5 | tee plan1.log
           grep -q "Native HUD: Bauplan fehlt: Höhle bei Adorf" plan1.log
           ausbau lair-3,until:Baupläne_1/4:6000,key:b,$U,hud:upgrade-0,wait:5,hud:upgrade,wait:5,save,wait:5 | tee plan2.log
           grep -q "Native HUD: Ausgebaut. Armbrust fertig ausgebaut" plan2.log
