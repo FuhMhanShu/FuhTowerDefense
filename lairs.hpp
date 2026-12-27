@@ -149,6 +149,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
                             guard.route.clear();
                             guard.arriveDistance = 0.f;
                             guard.at = at;
+                            if (type == &zombieType) guard.wears = guardWears(clock.day + i * 2 + number);
                             if (number > 1) guard.near = place.alive.front(); // rings um den ersten
                             guard.ranged = {};
                             guard.hunt = crypt ? cryptNotice + 3.f : heroNotice;

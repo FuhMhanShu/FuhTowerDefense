@@ -60,13 +60,17 @@ Im Spiel. Bedienung und alle Tabellen: [Handbuch](../handbuch/held.md#ausrüstun
 - **Vergleich statt Rechnen.** Die Tafel zeigt nicht die Zahlen des Stücks, sondern was sich an Wilma ändert, samt Aspekten, Sets und Obergrenzen.
   Vorteile stehen oben, Nachteile unten, das Urteil in einem Satz darunter.
 - **Sets nach Gegend, Einzelstücke mit Wirkung.** Setteile kommen nur aus dem eigenen Ort, damit sich eine Reise dorthin lohnt.
-- **Noch offen:** Sichtbar an der Figur in der Welt; Überzähliges in Bauteile zerlegen statt verkaufen; Türme schießen neben dem Baumeister schneller.
+- **Man sieht es.** Jedes Stück ist ein eigenes 3D-Modell, das Wilma in der Welt und im Inventar trägt. Episches, Setteile und Einzelstücke schimmern.
+  Wächter an Gräbern und in Höhlen tragen dieselben Modelle, auf ihre Größe gestreckt.
+- **Noch offen:** Eigene Formen für Setteile und Einzelstücke, bisher sehen sie aus wie ihr Grundtyp; Überzähliges in Bauteile zerlegen statt verkaufen; Türme schießen neben dem Baumeister schneller.
 
 ### So ist es gebaut
 
 - **`items.hpp`:** Plätze, Grundtypen, Einzelstücke, Sets, Funde und die Fächer der Tasche. Ein neues Stück ist eine Zeile, sein Bild `item-<Grundtyp>`
   steht in `itemart.hpp`. **`gear.hpp`:** tragen, tauschen, verkaufen und `compareGear()`. **`inventory.hpp`:** beschreibt die Tafel.
-- **Engine:** `GameHud::inventory` zeichnet Figur, Fächer und Vergleichskarte für jedes Spiel.
+- **`worn.hpp`:** die 3D-Modelle der Stücke und die Haltepunkte der Figuren. `reference()` ist das Grundmaß (Wilma), `measured()` misst jede andere Figur
+  am selben Skelett aus. Ein neuer Held braucht nur seine Maße, dann passt ihm alles.
+- **Engine:** Haltepunkte und Strecken stehen in „Tragen“ (`docs/concepts/tragen.md` in FuhGameEngine). `GameHud::inventory` zeichnet Figur, Fächer und Vergleichskarte für jedes Spiel.
 - **Alte Spielstände** behalten ihre drei Stücke. Ohne Grundtyp werden sie Schwert, Kettenhemd und Lederbeutel.
 
 ### Balance
@@ -87,7 +91,7 @@ Die Funde wachsen mit Wilmas Stufe so langsam, dass Türme die Nacht weiter ents
 1. ✅ **Armbrust und Katapult:** mehr Schützen, fünf Stufen, zwei Richtungen.
 2. ✅ **Baupläne** als Beute mit festem Fundort, Anzeige auf der Reisekarte.
 3. **Frost und Magie** mit ihren Richtungen, **Fallen** in drei Stufen.
-4. ✅ **Ausrüstung:** acht Plätze, Tafel mit Figur und Vergleich, Sets, Einzelstücke. Offen: Zerlegen, sichtbar an Wilma.
+4. ✅ **Ausrüstung:** acht Plätze, Tafel mit Figur und Vergleich, Sets, Einzelstücke, sichtbar an Wilma und Wächtern. Offen: Zerlegen, eigene Formen für Sets.
 
 ## Regeln für die Umsetzung
 

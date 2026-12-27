@@ -55,6 +55,23 @@ inline Json writeKept(const fuhgame::runtime::Hero& hero) {
 /// In der Gruft liegen die Räume dicht beieinander: Er soll niemanden durch die Wand wecken.
 constexpr float cryptNotice = 7.f;
 
+/// Was man an ihr sieht: jedes getragene Stück. Ohne Waffe behält sie ihr Schwert vom Markt, ohne Helm den Reif.
+/// Episches, Setteile und Einzelstücke schimmern in ihrer Farbe.
+inline std::vector<fuhgame::runtime::Wear> wearsOf(const Growth& growth) {
+    using fuhgl::math::Vec3;
+    std::vector<fuhgame::runtime::Wear> all;
+    for (int slot = 0; slot < gearSlots; ++slot) {
+        const auto& piece = growth.worn[std::size_t(slot)];
+        if (!piece) {
+            if (slot == WeaponGear || slot == HeadGear) all.push_back({slot == WeaponGear ? "gear-sword" : "gear-circlet"});
+            continue;
+        }
+        constexpr Vec3 sets[gearSets.size()] = {{.02f, .10f, .05f}, {.16f, .04f, .01f}, {.10f, .08f, .02f}, {.12f, .06f, .01f}, {.03f, .06f, .15f}};
+        all.push_back({std::string("gear-") + piece.type().id, {}, piece.unique >= 0 ? Vec3{.16f, .10f, .02f} : piece.set >= 0 ? sets[std::size_t(piece.set)] : piece.rarity >= Epic ? Vec3{.09f, .03f, .14f} : Vec3{}});
+    }
+    return all;
+}
+
 inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry) {
     fuhgame::runtime::Hero hero;
     const auto level = currentLevel(registry);
@@ -69,6 +86,7 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.interval = stats.interval;
     hero.speed = stats.speed;
     hero.armour = stats.armour;
+    hero.wears = wearsOf(currentGrowth(registry));
     hero.guard = heroGuard;
     hero.notice = level.dungeon ? cryptNotice : heroNotice;
     hero.sight = std::max(abilityValues[Bolt].reach, abilityValues[Thunder].reach);
@@ -114,6 +132,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 hero.interval = stats.interval;
                 hero.speed = stats.speed;
                 hero.armour = stats.armour;
+                hero.wears = wearsOf(growth);
                 hero.health = std::min(hero.health, stats.health); // etwa nach dem Ablegen einer Rüstung
                 const bool day = clock.phase == Phase::Day;
                 if (clock.day != orders.day) { // ein neuer Morgen: ausgeruht, und wer fiel, steht wieder am Start

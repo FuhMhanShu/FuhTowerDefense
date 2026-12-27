@@ -93,6 +93,11 @@ Der Schaden ist ein Vielfaches ihres Hiebs. Waffen und die Klinge machen also au
 - **Leere Plätze** füllen sich von selbst, alles andere kommt in die Tasche. Große Stücke brauchen mehr Fächer. Ist sie voll, wird das Wertloseste zu Gold.
 - **Farbe:** Grau ist gewöhnlich, Blau selten, Violett episch, Gold einzigartig, Grün gehört zu einem Set.
 
+Alles, was sie anlegt, siehst du an ihr, im Inventar und in der Welt. Episches, Setteile und Einzelstücke schimmern. Auch manche Wächter tragen, was
+sie bewachen.
+
+![Wilma in voller Rüstung im Inventar](../images/held-getragen.jpg)
+
 ### Was es gibt
 
 Jeder Grundtyp hat eine Stärke, schwere Stücke auch einen Nachteil. Je Seltenheit kommt eine Eigenschaft dazu, nach der stärksten heißt das Stück:

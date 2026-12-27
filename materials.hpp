@@ -41,8 +41,8 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         for (auto& more : materials("catapult")) all.push_back(more);
         return all;
     }
-    if (is({"hero"})) // Wilma (wilma.hpp): Falten und Nähte sind modelliert, grobes Gewebe würde sie verdecken. Runen und Uhr leuchten
-        return {{{.35f, .95f, .85f}, "glow"}, {{1.f, .62f, .08f}, "glow"}, {{.13f, .33f, .66f}, "plain"}, {{.08f, .21f, .46f}, "plain"}, {{.66f, .10f, .10f}, "plain"}, {{.40f, .05f, .07f}, "plain"},
+    if (is({"hero", "gear-"})) // Wilma (wilma.hpp): Falten und Nähte sind modelliert, grobes Gewebe würde sie verdecken. Runen und Uhr leuchten
+        return {{{.47f, .52f, .56f}, "cloth"}, {{.30f, .14f, .42f}, "plain"}, {{.80f, .10f, .10f}, "plain"}, {{.20f, .56f, .16f}, "plain"}, {{.35f, .95f, .85f}, "glow"}, {{1.f, .62f, .08f}, "glow"}, {{.13f, .33f, .66f}, "plain"}, {{.08f, .21f, .46f}, "plain"}, {{.66f, .10f, .10f}, "plain"}, {{.40f, .05f, .07f}, "plain"},
                 {{.42f, .23f, .11f}, "plain"}, {{.24f, .13f, .07f}, "plain"}, {{.60f, .37f, .19f}, "plain"}, {{.23f, .19f, .20f}, "plain"}, {{.93f, .70f, .57f}, "plain"}, {{.80f, .30f, .29f}, "plain"},
                 {{1.f, .66f, .30f}, "plain"}, {{.88f, .44f, .15f}, "plain"}, {{.58f, .23f, .07f}, "plain"}, {{.92f, .70f, .22f}, "plain"}, {{.95f, .96f, .98f}, "plain"}, {{.60f, .67f, .78f}, "plain"},
                 {{.80f, .76f, .69f}, "plain"}, {{.60f, .54f, .47f}, "plain"}, {{.72f, .75f, .80f}, "plain"}, {{.96f, .93f, .84f}, "plain"}};

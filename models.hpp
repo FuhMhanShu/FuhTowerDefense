@@ -219,6 +219,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"cow-brown", farm::cow(true), 0.f},
             Model{"sheep", farm::sheep(), 0.f},
             Model{"chickens", farm::chickens(), 0.f}};
+    { // Auch der einfache Zombie kann etwas tragen (worn.hpp), gemessen an einem groben Abdruck
+        const auto places = worn::measured(zombie::sculpt().build(.03f, zombie::paint));
+        models[0].sockets = worn::sockets(places, 16, zombie::walk, 16.f);
+        models[1].sockets = worn::sockets(places, 10, zombie::die, 9.f);
+        models[2].sockets = worn::sockets(places, 12, zombie::attack, 11.f);
+    }
     auto siegeParts = engine.get();
     models.push_back(Model{"siege", std::move(siegeParts.walk), siege::stride});
     models.push_back(Model{"siege-death", std::move(siegeParts.die), 0.f});

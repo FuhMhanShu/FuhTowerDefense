@@ -717,7 +717,10 @@ inline void gear(Weaver& w, Weaver& detail) {
     w.tube(8, 4, [&](float s) { return loop + Vec3{.004f + .020f * s, .040f - .270f * s, .004f}; }, [](float s) { return std::pair{.0085f + .003f * s, .0085f + .003f * s}; }, one(leatherLight * 1.1f), rigid(Hips));
     w.box(loop + Vec3{.004f, .052f, .004f}, {.017f, 0, 0}, {0, .017f, 0}, {0, 0, .040f}, steelDark, Hips);
     w.box(loop + Vec3{.004f, .052f, .050f}, {.021f, 0, 0}, {0, .021f, 0}, {0, 0, .010f}, steel, Hips);
-    // Schwert, quer in der rechten Faust: Klinge mit Hohlkehle, Parierstange, Griff, Knauf
+}
+
+/// Ihr Schwert, quer in der rechten Faust: Klinge mit Hohlkehle, Parierstange, Griff, Knauf. Ein eigenes Teil (worn.hpp).
+inline void sword(Weaver& w, Weaver& detail) {
     const float sx = -.352f, sy = .778f;
     w.grid(8, 8, [&](float u, float v) {
         static const std::array<std::pair<float, float>, 9> form{{{0, .0285f}, {.0052f, .010f}, {.0022f, 0}, {.0052f, -.010f}, {0, -.0285f}, {-.0052f, -.010f}, {-.0022f, 0}, {-.0052f, .010f}, {0, .0285f}}};
@@ -743,20 +746,22 @@ inline void gear(Weaver& w, Weaver& detail) {
     w.ball({sx, sy, -.098f}, {.0185f, .0185f, .0165f}, gold, ForeR, 12, 7);
 }
 
-/// Fertige Figur. Gesicht, Riemen und Runen bleiben fein, der Rest wird sparsamer; mit `rough` darf er so viele Meter abweichen.
+/// Kopf etwas größer und tiefer: gebaut ist er für sich, der Hals bleibt so kurz. Gilt auch für alles, was sie auf dem Kopf trägt.
+inline void settleHead(Weaver& part) {
+    for (std::size_t i = 0; i + 10 < part.model.mesh.vertices.size(); i += 11) {
+        float* f = &part.model.mesh.vertices[i];
+        const float k = ease(1.50f, 1.60f, f[1]);
+        const Vec3 c{0, 1.575f, .015f}, q = c + (Vec3{f[0], f[1], f[2]} - c) * 1.09f - Vec3{0, .034f, 0};
+        f[0] = mix(f[0], q.x, k); f[1] = mix(f[1], q.y, k); f[2] = mix(f[2], q.z, k);
+    }
+}
+
+/// Fertige Figur ohne Schwert und Reif, die trägt sie als Teile (worn.hpp). Gesicht, Riemen und Runen bleiben fein, der Rest wird sparsamer; mit `rough` darf er so viele Meter abweichen.
 inline sc::Model model(float rough = .0006f, float fine = .00022f) {
     Weaver face, rest;
     head(face);
     hair(rest);
-    circlet(rest);
-    // Kopf etwas größer und tiefer: gebaut ist er für sich, der Hals bleibt so kurz
-    for (auto* part : {&face, &rest})
-        for (std::size_t i = 0; i + 10 < part->model.mesh.vertices.size(); i += 11) {
-            float* f = &part->model.mesh.vertices[i];
-            const float k = ease(1.50f, 1.60f, f[1]);
-            const Vec3 c{0, 1.575f, .015f}, q = c + (Vec3{f[0], f[1], f[2]} - c) * 1.09f - Vec3{0, .034f, 0};
-            f[0] = mix(f[0], q.x, k); f[1] = mix(f[1], q.y, k); f[2] = mix(f[2], q.z, k);
-        }
+    for (auto* part : {&face, &rest}) settleHead(*part);
     trunk(rest);
     skirt(rest);
     for (const float e : {1.f, -1.f}) arm(rest, face, e), leg(rest, face, e);

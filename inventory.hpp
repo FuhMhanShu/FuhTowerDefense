@@ -58,11 +58,12 @@ inline void inventoryHud(const fuhgame::entity::Registry& registry, fuhgame::hud
     HudInventory bag;
     bag.title = "Ausrüstung";
     bag.slotsTitle = "Wilma, Stufe " + std::to_string(growth.level());
-    bag.figure = "wilma";
+    bag.figure = "wilma"; // der Lichtschein dahinter
+    bag.hero = true;
     bag.columns = bagColumns;
     bag.rows = bagRows;
     struct Place { GearSlot slot; const char* picture; float x, y, w, h; };
-    constexpr float left = .03f, right = .73f, wide = .24f;
+    constexpr float left = .02f, right = .79f, wide = .19f;
     constexpr Place spots[gearSlots] = {{HeadGear, "item-helm", left, .02f, wide, .20f}, {ArmourGear, "item-mail", left, .25f, wide, .25f}, {HandGear, "item-gloves", left, .53f, wide, .20f}, {FootGear, "item-boots", left, .76f, wide, .22f},
                                         {WeaponGear, "item-sword", right, .02f, wide, .28f}, {ShieldGear, "item-round-shield", right, .33f, wide, .25f}, {AmuletGear, "item-rune", right, .61f, wide, .16f}, {BagGear, "item-pouch", right, .80f, wide, .18f}};
     for (const auto& spot : spots) {
