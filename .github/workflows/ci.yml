@@ -197,7 +197,7 @@ jobs:
           grep -q "Travel: drachenhoehle at ankunft" cave.log
           grep -q "Travel: syrau at gruft" cave.log
           run --level syrau --pick key:n,wait:5500 | tee syrau.log
-          grep -Eq "durchgebrochen: [1-9]" syrau.log
+          grep -Eq "Besiegt: [1-9]" syrau.log
           if grep -q "found no way" syrau.log; then exit 1; fi
           # Ein geladener Spielstand führt zur selben Nacht.
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night1.json
