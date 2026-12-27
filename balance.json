@@ -286,14 +286,14 @@
     {"guards": ["knight", "knight", "crawler"], "boss": 1, "gold": 110, "wood": 30, "stone": 25, "iron": 8, "points": 1}
   ],
   "crypt": [
-    {"guards": ["zombie", "zombie", "zombie"], "boss": 1, "gold": 60, "wood": 0, "stone": 15, "iron": 6, "points": 0},
-    {"guards": ["crawler", "crawler", "plague", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
-    {"guards": ["knight", "crawler"], "boss": 2, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
+    {"guards": ["zombie", "zombie", "zombie", "zombie", "crawler"], "boss": 1, "gold": 60, "wood": 0, "stone": 15, "iron": 6, "points": 0},
+    {"guards": ["knight", "crawler", "crawler", "crawler", "plague", "zombie", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
+    {"guards": ["knight", "knight", "crawler", "crawler", "crawler"], "boss": 6, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
   ],
   "ways": [
-    {"guards": ["zombie", "zombie", "runner"], "boss": 1, "gold": 45, "wood": 8, "stone": 6, "iron": 3, "points": 0},
-    {"guards": ["zombie", "crawler", "crawler", "plague"], "boss": 1, "gold": 55, "wood": 8, "stone": 10, "iron": 4, "points": 0},
-    {"guards": ["knight", "zombie", "zombie"], "boss": 1.6, "gold": 100, "wood": 10, "stone": 15, "iron": 8, "points": 1}
+    {"guards": ["zombie", "zombie", "zombie", "runner", "runner"], "boss": 1, "gold": 45, "wood": 8, "stone": 6, "iron": 3, "points": 0},
+    {"guards": ["zombie", "zombie", "crawler", "crawler", "crawler", "plague"], "boss": 1, "gold": 55, "wood": 8, "stone": 10, "iron": 4, "points": 0},
+    {"guards": ["knight", "knight", "zombie", "zombie", "crawler"], "boss": 5, "gold": 100, "wood": 10, "stone": 15, "iron": 8, "points": 1}
   ],
   "growth": {
     "levels": [30, 80, 155, 255, 380, 530, 700, 900, 1130, 1390, 1680, 2000, 2350, 2730, 3140, 3580, 4050, 4550, 5100],

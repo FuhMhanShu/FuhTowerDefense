@@ -251,6 +251,19 @@ So klingt es, Adorf, erster Morgen:
 > **Wilma:** Und dass ich ein Mädchen bin, stört dich nicht?\
 > **Marga:** Ich gieße Glocken. Fragt mich mal, wen das stört.
 
+## Der Moosmann
+
+Eine Sagengestalt des Vogtlands, im Mittelalter zu Hause. Er ist klein, alt, ganz mit Moos und Flechten bewachsen und lebt im
+Wald zwischen den Orten.
+
+- **Die Sage:** Der Wilde Jäger hetzt die Moosleute. Sicher sind sie nur auf einem Baumstumpf, in den ein Holzfäller drei Kreuze geschlagen hat
+  ([Brüder Grimm, „Der wilde Jäger jagt die Moosleute“](https://de.wikisource.org/wiki/Der_wilde_J%C3%A4ger_jagt_die_Moosleute)). Im Vogtland steht der Moosmann bis heute zur
+  Weihnachtszeit auf dem Tisch.
+- **Im Spiel (erfunden):** Seit dem Riss jagt der Wilde Jäger jede Nacht. Der Moosmann bittet Wilma, Baumstümpfe mit drei Kreuzen zu zeichnen. Jeder
+  gezeichnete Stumpf ist ein Schutzplatz: Untote meiden ihn, und der Moosmann lässt dort Ranken wachsen, die Pulks festhalten.
+- **Belohnung:** Er kennt die Löcher im Wald und verrät verborgene Höhlen unter den [Dungeons](dungeons.md). Heilkräuter gibt es obendrein.
+- **Offen:** Modell, Stimme und Klang, der Wilde Jäger als eigener Boss.
+
 ## Osterburg in Weida
 
 Das [Level](osterburg.md) ist Kapitel 2b: Stammsitz der Vögte von Weida, nach denen das Vogtland heißt.

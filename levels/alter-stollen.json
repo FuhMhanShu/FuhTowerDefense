@@ -9,9 +9,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -0.45,
+          -0.7,
           0,
-          -1.45
+          -2.26
         ],
         "rotation-degrees": [
           0,
@@ -31,9 +31,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -4,
+          -6.22,
           0,
-          0
+          0.0
         ],
         "rotation-degrees": [
           0,
@@ -53,9 +53,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          0.8,
+          1.24,
           0,
-          1.6
+          2.49
         ],
         "rotation-degrees": [
           0,
@@ -75,9 +75,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -0.45,
+          -0.7,
           0,
-          -1.45
+          -2.26
         ],
         "rotation-degrees": [
           0,
@@ -97,9 +97,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -1.7,
+          -2.64,
           0,
-          -10.4
+          -16.18
         ],
         "rotation-degrees": [
           0,
@@ -119,9 +119,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -9.4,
+          -14.62,
           0,
-          -1.7
+          -2.64
         ],
         "rotation-degrees": [
           0,
@@ -141,9 +141,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -9.4,
+          -14.62,
           0,
-          9.0
+          14.0
         ],
         "rotation-degrees": [
           0,
@@ -169,10 +169,11 @@
     "roomCount": 4,
     "loops": 0,
     "largeRoomChance": 0.3,
-    "cellSize": 9,
+    "cellSize": 14,
     "doorChance": 0,
     "furnish": true,
-    "ornate": true
+    "ornate": true,
+    "gloom": 0.9
   },
   "logic": {
     "variables": [],

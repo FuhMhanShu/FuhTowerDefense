@@ -50,9 +50,9 @@ klicke den Dungeon an und mach einen Abstecher. Unten steht die Uhr, jede Kammer
 <!-- zahlen:wege -->
 | Fundort | Wächter | Beute | Skillpunkte |
 | --- | --- | --- | --- |
-| Kammer 1 | 2 Zombie, 1 Runner | 45 Gold, 8 Holz, 6 Stein, 3 Eisen | – |
-| Kammer 2 | 1 Zombie, 2 Kriecher, 1 Seuchenträger | 55 Gold, 8 Holz, 10 Stein, 4 Eisen | – |
-| ganz hinten | Anführer (28,8 Leben), 2 Zombie | 100 Gold, 10 Holz, 15 Stein, 8 Eisen | 1 |
+| Kammer 1 | 3 Zombie, 2 Runner | 45 Gold, 8 Holz, 6 Stein, 3 Eisen | – |
+| Kammer 2 | 2 Zombie, 3 Kriecher, 1 Seuchenträger | 55 Gold, 8 Holz, 10 Stein, 4 Eisen | – |
+| ganz hinten | Anführer (90 Leben), 2 Zombie, 1 Kriecher, 1 Ritter | 100 Gold, 10 Holz, 15 Stein, 8 Eisen | 1 |
 <!-- /zahlen -->
 
 Fällt Wilma dort, kommt sie am Ziel wieder zu sich. Die restliche Beute bleibt unten und wartet.

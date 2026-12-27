@@ -115,11 +115,13 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.4h ✅ | [Öl und Feuer](handbuch/fallen.md#öl-und-feuer): Ölgräben, brennende Pfützen, Feuer springt im Pulk über (26.12.2026) | TD-08 | Ein Ölgraben im dichten Pulk ersetzt einen ausgebauten Turm |
 | 5.9a ✅ | [Freies Bauen](concepts/freies-bauen.md), Teil 1: Türme und Fallen beliebig setzen | GE-06 | Türme und Fallen stehen, wo der Spieler will |
 | 5.9b ✅ | [Freies Bauen](concepts/freies-bauen.md#mauern-ziehen), Teil 2: Mauern, Tore und Gräben ziehen | GE-06 | Jede Karte ist ohne feste Bauplätze zu halten |
-| 5.9b ✅ | [Fünf Nächte je Ort](concepts/horden.md) mit 72 bis 386 Untoten, Wilma steigt halb so schnell auf, 40 statt 50 Leben (27.12.2026) | Spiel | Eine Turmart allein verliert, gemischt gewinnt |
+| 5.9c ✅ | [Fünf Nächte je Ort](concepts/horden.md) mit 72 bis 386 Untoten, Wilma steigt halb so schnell auf, 40 statt 50 Leben (27.12.2026) | Spiel | Eine Turmart allein verliert, gemischt gewinnt |
 | 5.10 ◐ | (Armbrust, Katapult und Baupläne fertig, 27.12.2026) [Türme](concepts/beute-ausbau.md#türme-fünf-stufen) in fünf Stufen mit zwei Richtungen: mehrere Schützen, Feuerkugeln; Baupläne als Beute | TD-08 | Ein Bauplan verändert messbar, wie ein Ort zu halten ist |
 | 5.11 | [Fallen](concepts/beute-ausbau.md#fallen-drei-stufen) in drei Stufen | TD-08 | Jede Stufe räumt mehr ab |
 | 5.12 | [Ausrüstung](concepts/beute-ausbau.md#wilmas-ausrüstung) mit acht Plätzen, Sets, sichtbar an Wilma | GE-07 | Beute aus jeder Gegend lohnt sich |
 | 5.13 | [Orte halten](concepts/orte-halten.md): ferne Orte verteidigen sich selbst, Rückkehr und Ausbau jederzeit | GE-01 | Ein gut gebauter Ort hält zehn Nächte ohne Wilma, ein schwacher warnt zwei Nächte vorher |
+| 5.14 ◐ | [Düstere Dungeons](concepts/dungeons.md#düster-groß-und-unberechenbar): Dunkelheit, große Räume und Bosse fertig (27.12.2026); offen sind Ebenen, schiefe Wände, Höhlen, Tiere und Zwerge | TD-08 | Kein Gang gleicht dem anderen |
+| 5.15 | [Der Moosmann](concepts/story.md#der-moosmann) und der Wilde Jäger | Spiel | Der Wald wird zum Verbündeten |
 | 5.8 | Umland von Adorf zum Erkunden (Offenes Vogtland, Stufe 2) | AI-3 | Wilma läuft über die Ortsgrenze hinaus und zurück |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 
