@@ -26,7 +26,8 @@ Das Spiel prüft `reise.json` beim Start und nennt bei einem Fehler die Stelle. 
 
 ## Wissen
 
-- **Ende der Reise:** Gewonnen ist, wenn alle spielbaren Orte gehalten sind. Neue Orte zählen von selbst mit.
+- **Ende der Reise:** Die Kampagne endet in Plauen. Neue Orte sind Zusatz und können immer gehalten werden.
+- **Ladebildschirm:** Name und Unterzeile in `assets/laden.json` eintragen, dann `python3 tools/make_loading_pictures.py ORT` für das Bild. Ohne Eintrag stehen Spielname und Balken da.
 - **Alte Spielstände** laufen weiter. Nur eine schon gewonnene Reise bleibt gewonnen.
 - **Schwierigkeit:** Sie wächst höchstens bis `toughPlaces` in `balance.json`, damit viele Orte spielbar bleiben.
 - **Eigene Burgen und Ruinen** sind Modelle in C++, Vorbild sind `osterburg.hpp` und `elsterberg.hpp`. Alles andere geht ohne.

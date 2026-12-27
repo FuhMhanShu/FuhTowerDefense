@@ -32,6 +32,7 @@ Systemen, je Thema eine Datei:
 | Bauten und Landschaft | `tower.hpp`, `weapons.hpp`, `barriers.hpp`, `trapmodels.hpp`, `props.hpp`, `farm.hpp`, `osterburg.hpp`, `elsterberg.hpp`, `musikstadt.hpp`, `siedlung.hpp`, `vorstadt.hpp` |
 | Einstieg | `tutorial.hpp` |
 | Anzeige | `hud.hpp`, `hudart.hpp`, `comicfont.hpp` |
+| Ladebildschirm | `loading.hpp`, Texte und Tipps in `assets/laden.json`, Bilder aus `tools/make_loading_pictures.py` |
 | Klänge | `audio.json`, `audio.hpp` |
 | Werkzeug für Modelle | `kit.hpp`, `lighten.hpp`, `materials.hpp`, Liste aller Modelle in `models.hpp` |
 
