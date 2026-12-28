@@ -1,30 +1,27 @@
 # Lizenz: Wer darf was?
 
-FuhTowerDefense steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE). Diese Seite ist nur eine Kurzfassung,
-verbindlich ist der Text in `LICENSE`. Der Quelltext ist einsehbar, das Projekt ist aber nicht „Open Source“ im Sinne der OSI.
+„Call of the Vogt“ (FuhTowerDefense) ist proprietär: alle Rechte vorbehalten, keine kostenlose Nutzung. Diese Seite ist eine Kurzfassung,
+verbindlich ist der Text in [LICENSE](LICENSE).
 
-| Wer oder wofür | Kosten |
+| Wer | Nutzung |
 | --- | --- |
-| Privatleute: Hobby, Lernen, private Projekte ohne Verkaufsabsicht | kostenlos |
-| Schulen, Hochschulen und andere Bildungseinrichtungen | kostenlos |
-| Gemeinnützige Organisationen, öffentliche Forschung, Behörden | kostenlos |
-| Unternehmen, die es kommerziell nutzen | kostenpflichtige Lizenz nötig |
-| Alle, die damit Geld verdienen wollen, auch Einzelpersonen | kostenpflichtige Lizenz nötig |
+| Privatleute | nur mit bezahlter Lizenz |
+| Schulen, Hochschulen, gemeinnützige Organisationen, Behörden | nur mit bezahlter Lizenz |
+| Unternehmen | nur mit bezahlter Lizenz |
 
-Kostenlose Nutzer dürfen den Code ändern und nichtkommerziell weitergeben. Dabei müssen der Lizenztext (oder sein Link)
-und die Zeilen `Required Notice:` aus `LICENSE` mitgegeben werden.
+Auch Ändern und Weitergeben ist ohne Lizenz nicht erlaubt.
 
-Engine und Grafikbibliotheken (FuhGameEngine, FuhGlGraphics, FuhGLCore) haben dieselbe Lizenz. Geodaten behalten ihre
-eigenen Lizenzen, siehe [CREDITS.md](CREDITS.md).
+**Nicht betroffen:** Engine und Grafikbibliotheken (FuhGameEngine, FuhGlGraphics, FuhGLCore) bleiben unter PolyForm Noncommercial 1.0.0.
+Schriften, Bibliotheken und Geodaten Dritter behalten ihre eigenen Lizenzen, siehe [CREDITS.md](CREDITS.md).
 
-## Kommerzielle Lizenz
+## Lizenz erwerben
 
-Kommerzielle Nutzung braucht **vorher** eine schriftliche Vereinbarung mit dem Rechteinhaber FuhMhanShu. Preis und Umfang
-werden einzeln vereinbart. Anfrage: [Issue im Repository](https://github.com/FuhMhanShu/FuhTowerDefense/issues) mit dem Titel „Kommerzielle Lizenz“,
-bitte ohne vertrauliche Angaben, denn Issues sind öffentlich.
+Preis und Umfang vereinbart der Rechteinhaber FuhMhanShu. Anfrage: [Issue im Repository](https://github.com/FuhMhanShu/FuhTowerDefense/issues) mit dem Titel „Lizenz“,
+bitte ohne vertrauliche Angaben, denn Issues können öffentlich sein.
 
 ## Frühere Versionen
 
 Die neue Lizenz gilt ab dem Commit, der sie einführt. Ältere Stände behalten die Lizenz, unter der sie veröffentlicht wurden:
 
 - Bis einschließlich Commit `15c425f` (23. Dezember 2026): MIT-Lizenz.
+- Danach bis einschließlich Commit `4eb395f` (28. Dezember 2026) und weitere Stände vor dieser Änderung: PolyForm Noncommercial 1.0.0.

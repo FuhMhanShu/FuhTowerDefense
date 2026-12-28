@@ -1,6 +1,6 @@
 # ADR-006: Lizenz PolyForm Noncommercial
 
-**Status:** Akzeptiert
+**Status:** Ersetzt durch [ADR-007](007-lizenz-proprietaer.md)
 **Datum:** 2026-12-23
 
 ## Kontext

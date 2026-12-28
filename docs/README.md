@@ -53,4 +53,5 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | [003](adr/003-natives-modul.md) | Spiellogik als natives Modul | Akzeptiert |
 | [004](adr/004-engine-version.md) | Engine-Version festpinnen | Akzeptiert |
 | [005](adr/005-kartenmassstab.md) | Kartenmaßstab 1 : 1 | Akzeptiert |
-| [006](adr/006-lizenz.md) | Lizenz: nichtkommerziell frei | Akzeptiert |
+| [006](adr/006-lizenz.md) | Lizenz: nichtkommerziell frei | Ersetzt durch 007 |
+| [007](adr/007-lizenz-proprietaer.md) | Lizenz: proprietär, keine kostenlose Nutzung | Akzeptiert |

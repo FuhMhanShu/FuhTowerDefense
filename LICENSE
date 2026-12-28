@@ -1,76 +1,53 @@
-Required Notice: Copyright © 2026 FuhMhanShu (https://github.com/FuhMhanShu/FuhTowerDefense)
-Required Notice: Powered by FuhTowerDefense by FuhMhanShu
+Copyright © 2026 FuhMhanShu (https://github.com/FuhMhanShu/FuhTowerDefense)
+Alle Rechte vorbehalten. All rights reserved.
 
-# PolyForm Noncommercial License 1.0.0
+# Proprietäre Lizenz „Call of the Vogt“ (FuhTowerDefense)
 
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
+## 1. Gegenstand
 
-## Acceptance
+„Das Spiel“ meint den gesamten Inhalt dieses Repositorys und alle daraus gebauten Programme: Quelltext, Level,
+Spielregeln, Modelle, Bilder, Klänge, Musik, Texte und Dokumentation. „Rechteinhaber“ ist FuhMhanShu.
 
-In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+## 2. Keine kostenlose Nutzung
 
-## Copyright License
+Niemand erhält durch diesen Text oder durch den Zugang zum Repository ein Recht, das Spiel zu nutzen. Das gilt für
+Privatpersonen, Schulen, Hochschulen, gemeinnützige Organisationen, Behörden und Unternehmen gleichermaßen, auch für
+nichtkommerzielle Zwecke.
 
-The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
+Ohne Lizenz nach Abschnitt 3 ist insbesondere nicht erlaubt, das Spiel oder Teile davon
 
-## Distribution License
+- zu installieren, auszuführen oder zu spielen,
+- zu kopieren, zu bauen, zu ändern oder in andere Werke zu übernehmen,
+- weiterzugeben, zu veröffentlichen, zu vermieten, zu verkaufen oder unterzulizenzieren.
 
-The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
+## 3. Nutzung mit bezahlter Lizenz
 
-## Notices
+Nutzen darf das Spiel nur, wer vom Rechteinhaber eine kostenpflichtige Lizenz erworben hat, durch Kauf über einen vom
+Rechteinhaber freigegebenen Vertriebsweg oder durch schriftliche Vereinbarung. Umfang und Dauer ergeben sich aus dem
+Kauf oder der Vereinbarung.
 
-You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
+## 4. Fremde Bestandteile
 
-> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+Bibliotheken, Schriften und Geodaten Dritter behalten ihre eigenen Lizenzen, siehe `CREDITS.md`. Rechte, die diese
+Lizenzen gewähren, werden hier nicht eingeschränkt.
 
-## Changes and New Works License
+## 5. Frühere Versionen
 
-The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+Diese Lizenz gilt ab dem Commit, der sie einführt. Rechte an früher veröffentlichten Ständen bleiben unberührt, siehe
+`LICENSING.md`.
 
-## Patent License
+## 6. Gesetzliche Rechte
 
-The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+Zwingende gesetzliche Rechte und Rechte aus den Nutzungsbedingungen der Plattform, auf der das Repository liegt, bleiben
+unberührt.
 
-## Noncommercial Purposes
+## 7. Haftung
 
-Any noncommercial purpose is a permitted purpose.
+Soweit gesetzlich zulässig, wird das Spiel ohne Gewährleistung bereitgestellt. Die Haftung für Vorsatz, grobe Fahrlässigkeit
+sowie für Schäden an Leben, Körper und Gesundheit bleibt unberührt. Für gekaufte Lizenzen gelten die gesetzlichen Rechte der Käufer.
 
-## Personal Uses
+---
 
-Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
-
-## Noncommercial Organizations
-
-Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
-
-**You** refers to the individual or entity agreeing to these terms.
-
-**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
-
-**Your licenses** are all the licenses granted to you for the software under these terms.
-
-**Use** means anything you do with the software requiring one of your licenses.
+English summary (the German text prevails): All rights reserved. No free use of any kind, including personal, educational
+and non-commercial use. Installing, running, copying, modifying or distributing the game requires a paid licence from
+FuhMhanShu. Third-party components keep their own licences, see `CREDITS.md`.
