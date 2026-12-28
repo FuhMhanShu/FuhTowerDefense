@@ -28,7 +28,7 @@ OUT = Path(os.environ.get("BILDER", ROOT / "docs/images"))
 MORNING = "wait:2500"  # gegen 10 Uhr: Sonne von der Seite
 
 # ---- Fotostudio ----
-FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king", "fiddler", "drummer", "tubist", "maestro"]
+FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king", "fiddler", "drummer", "tubist", "maestro", "hound", "torchbearer", "digger", "ram"]
 HELD = "hero-idle"
 HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
@@ -112,6 +112,9 @@ def studio(folder):
         {"id": "studio-map", "path": "assets/geo/studio.png"}, {"id": "studio-features", "path": "assets/geo/studio_features.json"}]
     (folder / "project.json").write_text(json.dumps(project))
     fill(ROOT / "game.json", folder / "game.json")
+    game = json.loads((folder / "game.json").read_text(encoding="utf-8"))
+    game["modes"] = []  # der Hordensturm verlangt alle Orte
+    (folder / "game.json").write_text(json.dumps(game))
 
 
 def rich(folder):

@@ -20,11 +20,17 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         return false;
     };
     const fuhgame::project::ModelMaterial flame{{1.f, .78f, .15f}, "glow"}, gem{{.95f, .06f, .04f}, "glow"}, lime{{.96f, .91f, .78f}, "plain"};
-    if (is({"zombie", "thrower", "runner", "tank", "king", "archer", "crawler", "plague", "knight", "villager"}))
-        return {{{.43f, .55f, .32f}, "skin"}, {{.26f, .33f, .18f}, "skin"}, {{.78f, .58f, .44f}, "skin"}, {{.36f, .21f, .12f}, "cloth"}, {{.13f, .16f, .23f}, "cloth"},
+    if (is({"zombie", "thrower", "runner", "tank", "king", "archer", "crawler", "plague", "knight", "villager", "digger", "hound", "ram"}) || model.compare(0, 11, "torchbearer") == 0)
+    {
+        std::vector<fuhgame::project::ModelMaterial> all{{{.43f, .55f, .32f}, "skin"}, {{.26f, .33f, .18f}, "skin"}, {{.78f, .58f, .44f}, "skin"}, {{.36f, .21f, .12f}, "cloth"}, {{.13f, .16f, .23f}, "cloth"},
                 {{.50f, .40f, .24f}, "cloth"}, {{.27f, .06f, .12f}, "cloth"}, {{.36f, .10f, .13f}, "iron"}, {{.72f, .74f, .78f}, "iron"}, {{.24f, .25f, .28f}, "iron"}, {{.62f, .65f, .70f}, "iron"}, {{.86f, .70f, .34f}, "thatch"},
                 {{.40f, .27f, .17f}, "cloth"}, {{.80f, .74f, .56f}, "cloth"}, {{.24f, .38f, .58f}, "cloth"}, {{.90f, .87f, .78f}, "cloth"}, {{.72f, .16f, .12f}, "cloth"},
-                {{.88f, .68f, .20f}, "cloth"}, {{.18f, .40f, .72f}, "cloth"}, {{.30f, .17f, .10f}, "timber"}, {{.66f, .68f, .34f}, "skin"}, {{.56f, .62f, .52f}, "skin"}, {{1.f, .62f, .08f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, gem};
+                {{.88f, .68f, .20f}, "cloth"}, {{.18f, .40f, .72f}, "cloth"}, {{.30f, .17f, .10f}, "timber"}, {{.66f, .68f, .34f}, "skin"}, {{.56f, .62f, .52f}, "skin"}, {{1.f, .62f, .08f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, gem, {{.52f, .60f, .55f}, "skin"}, {{.44f, .36f, .24f}, "cloth"},
+                {{.24f, .22f, .26f}, "cloth"}, {{.10f, .09f, .09f}, "cloth"}, {{.27f, .33f, .16f}, "leaves"}, {{.36f, .27f, .19f}, "skin"}, {{.27f, .22f, .18f}, "skin"}, {{.80f, .73f, .55f}, "plain"}, {{.36f, .04f, .04f}, "plain"}};
+        if (!is({"archer", "villager"})) // Untote: zerschlissene Kleider, Haut mit Flecken, Adern und Wunden
+            for (auto& part : all) part.material = part.material == "skin" ? "decay" : part.material == "cloth" ? "rags" : part.material;
+        return all;
+    }
     if (is({"fiddler", "drummer", "tubist", "maestro"})) { // Totenkapelle (band.hpp): Stoff und Haut wie Zombies, Lack und Messing glatt, Noten leuchten
         auto all = materials("zombie");
         for (const auto& [colour, name] : {std::pair<std::initializer_list<float>, const char*>{{.72f, .30f, .08f}, "plain"}, {{.504f, .21f, .056f}, "plain"}, {{.07f, .05f, .05f}, "plain"}, {{.88f, .84f, .74f}, "plain"},

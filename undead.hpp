@@ -30,7 +30,12 @@ using Gears = std::vector<Gear>;
 struct Body { sc::Sculpt flesh; Gears gear; };
 
 inline void skirt(sc::Sculpt& z, const Vec3& colour, float hem, float wide) {
-    z.add(sc::capsule({0, .98f, 0}, {0, hem, .01f}, .17f, wide), colour, zombie::Hips, .03f);
+    z.add(sc::capsule({0, .98f, 0}, {0, hem, .01f}, .165f, wide - .03f), colour, zombie::Hips, .03f);
+    for (int i = 0; i < 13; ++i) { // Falten vom Gürtel bis zum Saum, der ungleich ausfranst
+        const float a = .4833f * float(i), low = hem - .5f * wide + .05f * std::sin(3.7f * float(i));
+        z.add(sc::capsule({.13f * std::sin(a), .97f, .13f * std::cos(a)}, {(wide - .035f) * std::sin(a), low, (wide - .035f) * std::cos(a) + .01f}, .022f, .052f), colour * (i % 2 ? 1.f : .86f), zombie::Hips, .022f);
+    }
+    z.cut(sc::ball({0, hem - .5f * wide, .01f}, {wide - .09f, .10f, wide - .09f}), colour * .4f); // innen hohl
 }
 
 // ---- Bauer: Strohhut ----
@@ -155,19 +160,16 @@ inline Body plague() {
     for (const float s : {1.f, -1.f}) z.add(sc::capsule({s * .27f, 1.40f, 0}, {s * .335f, 1.14f, 0}, .10f, .085f), skin, s > 0 ? ArmL : ArmR, .03f);
     const float spots[][4] = {{.12f, 1.30f, .33f, .06f}, {-.13f, 1.12f, .355f, .08f}, {.17f, 1.02f, .27f, .06f}, {-.02f, 1.33f, .335f, .045f},
                               {.12f, 1.54f, -.17f, .09f}, {-.13f, 1.52f, -.18f, .075f}, {0, 1.45f, -.31f, .085f}, {.21f, 1.36f, -.22f, .06f}, {-.24f, 1.22f, .13f, .06f}};
-    Kit back, head, left, right;
-    for (const auto& b : spots) back.add(kit::ball({b[0], b[1], b[2]}, b[3]), boil);
-    head.add(kit::ball({.05f, 1.865f, .04f}, .055f), boil);
-    head.add(kit::ball({-.07f, 1.835f, -.01f}, .045f), boil);
-    left.add(kit::ball({.36f, 1.32f, .02f}, .06f), boil);
-    right.add(kit::ball({-.345f, 1.42f, -.02f}, .065f), boil);
-    Gears gears;
-    for (const auto& [joint, kit] : {std::pair{Spine, &back}, std::pair{Head, &head}, std::pair{ArmL, &left}, std::pair{ArmR, &right}}) {
-        Gear g{joint, {}};
-        g.part.append(kit->build().mesh);
-        gears.push_back(std::move(g));
-    }
-    return {std::move(z), std::move(gears)};
+    const auto blister = [&](int joint, const Vec3& at, float r) { // in geröteter Haut, prall und glatt
+        z.add(sc::ball(at, r * 1.18f), rot, joint, .02f);
+        z.add(sc::ball(at + fuhgl::math::normalize(at - Vec3{0, 1.2f, 0}) * (.35f * r), r * .92f), boil, joint);
+    };
+    for (const auto& b : spots) blister(Spine, {b[0], b[1], b[2]}, b[3]);
+    blister(Head, {.05f, 1.855f, .04f}, .050f);
+    blister(Head, {-.07f, 1.825f, -.01f}, .042f);
+    blister(ArmL, {.36f, 1.32f, .02f}, .055f);
+    blister(ArmR, {-.345f, 1.42f, -.02f}, .060f);
+    return {std::move(z), {}};
 }
 inline Frames burst(float size, int count = 9) {
     Frames frames;
@@ -231,10 +233,10 @@ inline Body knight() {
 inline Vec3 clothPaint(const Vec3& p, const Vec3& colour) { return zombie::paint(p, colour); }
 inline Vec3 palePaint(const Vec3& p, const Vec3& colour) { // Mönch und Magd: graue Haut
     if (!same(colour, zombie::skin)) return colour;
-    return same(zombie::paint(p, colour), zombie::rot) ? Vec3{.34f, .38f, .30f} : Vec3{.56f, .62f, .52f};
+    return same(zombie::paint(p, colour), zombie::blotch) ? Vec3{.48f, .53f, .44f} : Vec3{.56f, .62f, .52f};
 }
 inline Vec3 plaguePaint(const Vec3& p, const Vec3& colour) {
-    if (same(colour, zombie::skin)) return same(zombie::paint(p, colour), zombie::rot) ? Vec3{.44f, .40f, .20f} : sick;
+    if (same(colour, zombie::skin)) return same(zombie::paint(p, colour), zombie::blotch) ? Vec3{.56f, .57f, .28f} : sick;
     if (same(colour, zombie::shirt)) return {.30f, .24f, .20f};
     if (same(colour, zombie::eye)) return boil;
     return colour;
@@ -255,7 +257,7 @@ inline void grow(Set& set, float scale) { ///< Netze und Haltepunkte
         }
 }
 inline Set animate(const Body& body, Paint paint, float scale = 1.f, Poses walk = zombie::walk, Poses die = zombie::die, Poses attack = zombie::attack) {
-    auto model = lighten(body.flesh.build(.018f, paint), .0022f, true);
+    auto model = lighten(body.flesh.build(zombie::voxel, paint), zombie::tolerance, true);
     for (const auto& gear : body.gear) {
         sc::append(model.mesh, gear.part.data);
         for (std::size_t v = 0; v < gear.part.data.vertexCount(); ++v) {

@@ -22,9 +22,11 @@ def pictures():
 
     # ---- Handbuch: Gegner ----
     looks = {"zombie": 2.0, "zombie-farmer": 2.0, "zombie-monk": 2.0, "zombie-maid": 2.0, "zombie-guard": 2.3, "crawler": 1.3, "runner": 2.0,
-             "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5, "fiddler": 2.7, "drummer": 2.7, "tubist": 2.9, "maestro": 3.7}
+             "thrower": 2.1, "plague": 2.2, "knight": 2.4, "tank": 2.6, "king": 3.5, "fiddler": 2.7, "drummer": 2.7, "tubist": 2.9, "maestro": 3.7,
+             "hound": 1.5, "torchbearer": 2.3, "digger": 2.4}
     for name, high in looks.items():
-        add(f"handbuch/{name}", figure(name, high, middle=.3 if name == "crawler" else .5), crop=.8, size=(400, 500))
+        add(f"handbuch/{name}", figure(name, high, middle=.3 if name in ("crawler", "hound") else .5), crop=.8, size=(400, 500))
+    add("handbuch/ram", model("ram", 4.4, 300, middle=.28, away=60), crop=1.0, size=(480, 480))
     add("handbuch/siege", model("siege", 4.6, 300, middle=.36, away=60), crop=1.0, size=(480, 480))
     add("wilma", figure("hero-idle", 2.15, 20), figure("hero-idle", 2.15, 200), model("hero-idle", .95, 12, away=36, middle=1.74), crop=.62, size=(1240, 660))
     # ---- Handbuch: Türme, je Stufe 1 bis 3 ----

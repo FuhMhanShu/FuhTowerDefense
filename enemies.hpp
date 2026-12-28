@@ -1,5 +1,5 @@
 // Gegnertypen und ihre Mischung je Nacht. Tempo und Größe stehen in prefabs/enemies/,
-// die Modelle von Runner und Tank in project.json unter "meshes" (Editor: Reiter „Meshes“).
+// die Modelle bauen undead.hpp, nachtvolk.hpp, horde.hpp, band.hpp und siege.hpp.
 #pragma once
 
 #include <fuhgame/runtime/wear.hpp>
@@ -25,6 +25,8 @@ struct EnemyType {
     int rounds = 0;       ///< so viele Würfe, dann geht er weiter; 0 = kein Ende
     int cargoEvery = 0;   ///< jeder wievielte Wurf ein Zombie ist, der hinter dem Ziel landet
     float auraRadius = 0.f, auraSpeed = 1.f, auraStrength = 1.f, auraArmour = 0.f; ///< spielt auf: so viel schneller, stärker und zäher werden andere ringsum
+    float raiseSeconds = 0.f; int raiseCount = 0, raiseMost = 0; ///< gräbt alle paar Sekunden so viele Zombies aus, insgesamt höchstens
+    float fireSeconds = 0.f; ///< fällt er, brennt der Boden so lange: Zombies ringsum und Öl fangen Feuer
     float burstRadius = 0.f, burstDamage = 0.f; ///< platzt, wenn er fällt: trifft Zombies, Mauern und Türme ringsum
 };
 
@@ -36,8 +38,12 @@ inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
     fiddlerType{"fiddler"}, drummerType{"drummer"}, // Totenkapelle (band.hpp): treiben die anderen an
     tubistType{"tubist"},   // bleibt stehen und bläst auf Türme und Mauern
     maestroType{"maestro"}, // Kapellmeister: wirkt weiter und auf alles
+    houndType{"hound"},     // schnell, kommt im Rudel
+    torchType{"torchbearer"}, // legt Feuer an Mauern und geht in Flammen auf
+    diggerType{"digger"},   // Totengräber: holt immer neue Zombies aus der Erde
+    ramType{"ram"},         // Rammbock mit vier Trägern: bricht Tore
     kingType{"king"};       // Boss, höchstens einer je Nacht
-inline const std::array<EnemyType*, 13> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &fiddlerType, &drummerType, &tubistType, &maestroType, &kingType};
+inline const std::array<EnemyType*, 17> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &fiddlerType, &drummerType, &tubistType, &maestroType, &houndType, &torchType, &diggerType, &ramType, &kingType};
 inline bool throwsAt(const EnemyType& type) { return &type == &throwerType || &type == &siegeType || &type == &tubistType; }
 inline bool playsMusic(const EnemyType& type) { return &type == &fiddlerType || &type == &drummerType || &type == &maestroType; }
 

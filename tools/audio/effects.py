@@ -339,6 +339,30 @@ def _(i):
     return mix(1., *[(bark(10 * i + k, f * (1 - .05 * k)), .24 * k, 1. - .12 * k) for k in range((2, 1, 3, 2)[i])])
 
 
+@effect('hund-knurren', 4, .85)
+def _(i):  # tiefes Knurren, das in ein Schnappen übergeht
+    length = 1.0 + .12 * i
+    growl = voice(length, ((0, 70 + 6 * i), (length * .6, 96 + 8 * i), (length, 150)), ['o', 'ae'], 670 + i, 1., .55, 1.15)
+    snap = voice(.16, ((0, 230), (.05, 360), (.16, 150)), ['a', 'o'], 680 + i, .9, .6, 1.2)
+    return mix(length + .3, (fade(growl, .05, .12), 0, .8), (fade(snap, .004, .05), length * .92, .9 if i % 2 else 0.))
+
+
+@effect('schaufel', 2, .85)
+def _(i):  # Spaten sticht zu, Erde poltert, darunter ein dumpfes Rumoren
+    return mix(1.8, (metal(1500 + 90 * i, .25, 690 + i, .05), 0, .3), (noise(.18, 692 + i, 500, 5000) * np.exp(-seconds(.18) / .05), .01, .7),
+               (rubble(.8, 34, 694 + i, .6), .22, .7), (boom(48, 1.4, 696 + i, 300, .5), .25, .7))
+
+
+@effect('ramme', 2, .95)
+def _(i):  # Eisen auf Holz, der Stamm dröhnt nach
+    return mix(1.4, (drum(62 + 4 * i, .9, 1.6, .3, 700 + i, .3), 0, 1.), (metal(260 + 20 * i, .9, 702 + i, .25), 0, .5), (wood(1.7, .5, 704 + i), .01, .8), (creak(.5, 26, 60, 706 + i), .22, .4))
+
+
+@effect('klaue', 3, .8)
+def _(i):  # Klauen reißen an Stoff
+    return mix(.5, (whoosh(.16, 700, 5200, 710 + i, .5), 0, .5), (noise(.12, 713 + i, 900, 7500) * np.exp(-seconds(.12) / .035), .08, .8), (drum(110, .16, 1.4, .3, 716 + i, .05), .08, .7))
+
+
 @effect('kuh-muh', 3, .75)
 def _(i):
     length = 1.5 + .25 * i

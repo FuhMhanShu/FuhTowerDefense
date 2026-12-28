@@ -120,6 +120,14 @@ EFFECTS = {
     "sternchen": ("Nur noch ein Stern am Himmel", [
         burst("stern", (1, .92, .55, .95), .34, 30, 4.5, .7, gravity=-1.5, drag=1.6, spread=1.9, streak=.04),
         flash((1, .9, .5), 3, 1.6, .25)]),
+    "erd-auf": ("Totengräber: Die Erde bricht auf", [
+        burst("staub", (.46, .37, .27, .85), 7.0, 14, 4.2, 1.3, gravity=.2, drag=2.4, grow=1.0, alpha=True, volume=4.5, box=(1.8, .1, 1.8), up=.7),
+        burst("schollen", (.30, .22, .15, .98), .34, 60, 6.5, 1.0, gravity=-14, drag=.2, alpha=True, spread=.9, box=(1.6, .1, 1.6), over=.25),
+        burst("irrlichter", (.12, .75, .16, .75), .34, 40, 2.0, 1.8, gravity=1.2, drag=1.0, spread=.7, box=(1.8, .2, 1.8), start=.12, over=.5, size_over=SHRINK),
+        flash((.35, 1, .4), 5, 3.2, .8)]),
+    "hero-hurt": ("Eine Klaue trifft Wilma", [
+        burst("riss", (1, .16, .06, .85), .30, 26, 8, .28, gravity=-2, drag=2.2, spread=1.1, streak=.06, over=.04, size_over=SHRINK),
+        burst("tropfen", (.62, .03, .02, .95), .13, 26, 4.2, .7, gravity=-13, drag=.4, alpha=True, spread=1.3)]),
     "erdpuff": ("Die Erde schließt sich", [
         burst("staub", (.45, .36, .26, .75), 2.4, 8, 1.8, .7, gravity=.2, drag=2.4, grow=.8, alpha=True, volume=4, box=(.5, .1, .5), up=.7)]),
     "sound-hit": ("Schall trifft", [

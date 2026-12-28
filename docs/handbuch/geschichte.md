@@ -34,9 +34,9 @@ Marga will in Adorf eine geweihte Glocke gießen. Dafür fehlen fünf Teile. Die
 So groß ist die Horde in der Nacht der Glocke:
 
 <!-- zahlen:naechte-nacht-der-glocke -->
-| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | Zombie-Katapult | König | Geiger | Trommler | Tubist | Kapellmeister | zusammen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 9 | 232 | 28 | 94 | 9 | 22 | 30 | 7 | 2 | 1 | 2 | 2 | 3 | 1 | 433 |
+| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | Zombie-Katapult | Zombiehund | Fackelträger | Totengräber | Rammbock | König | Geiger | Trommler | Tubist | Kapellmeister | zusammen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 9 | 210 | 28 | 82 | 9 | 22 | 30 | 7 | 2 | 12 | 5 | 2 | 2 | 1 | 2 | 2 | 3 | 1 | 420 |
 <!-- /zahlen -->
 
 ## Die Glocke läuten

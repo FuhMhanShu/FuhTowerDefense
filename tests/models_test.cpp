@@ -17,14 +17,16 @@ bool check(const char* name, const std::vector<fuhgl::render::MeshData>& frames,
     const auto triangles = frames[0].indices.size() / 3;
     std::cout << name << ": " << triangles << " Dreiecke, " << frames.size() << " Bilder\n";
     const bool moving = frames.size() == 1 || frames[0].vertices != frames[1].vertices;
-    return triangles > least && triangles <= budget && moving;
+    const bool fine = triangles > least && triangles <= budget && moving;
+    if (!fine) std::cerr << name << ": außerhalb von " << least << " bis " << budget << " Dreiecken oder ohne Bewegung\n";
+    return fine;
 }
 } // namespace
 
 int main() {
     std::string error;
     if (!towerdefense::loadBalance("balance.json", error)) { std::cerr << error << '\n'; return 1; }
-    bool ok = check("zombie", towerdefense::zombie::walkFrames(4, .016f), 3000);
+    bool ok = check("zombie", towerdefense::zombie::walkFrames(4, towerdefense::zombie::voxel), 4500);
     // Maßstab: Die Turmtür (Oberkante 1,65 im Modell) muss einen Zombie durchlassen, die Palisade ihn überragen.
     const auto height = [](const fuhgl::render::MeshData& mesh) {
         float top = 0.f;
@@ -64,9 +66,9 @@ int main() {
     ok &= check("basis", towerdefense::props::baseFrames(towerdefense::props::baseParts().rest, 3), 1200);
     ok &= check("sterben", towerdefense::zombie::dieFrames(3, .016f), 3000);
     ok &= check("angriff", towerdefense::zombie::attackFrames(3, .016f), 3000);
-    ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 3000);
-    ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 3000);
-    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 5000);
+    ok &= check("werfer", towerdefense::horde_models::throwerWalk(3), 4500);
+    ok &= check("wurf", towerdefense::horde_models::throwerThrow(6), 4500);
+    ok &= check("koenig", towerdefense::horde_models::kingWalk(3), 7000);
     {   // Zombie-Katapult: fährt, wirft, bricht zusammen; der Zombie im Flug dreht sich um seine Mitte
         const auto crew = towerdefense::siege::crewBody();
         ok &= check("katapult faehrt", towerdefense::siege::walkFrames(crew, 3), 6500);
@@ -106,11 +108,18 @@ int main() {
         for (const auto& figure : figures) {
             names.insert(figure.name);
             if (figure.name.find("-hit") != std::string::npos) continue;
-            ok &= check(figure.name.c_str(), figure.frames, 3500);
+            ok &= check(figure.name.c_str(), figure.frames, 4000);
             if (figure.name.find("-death") == std::string::npos && figure.name.find("-attack") == std::string::npos)
                 shapes.insert(figure.frames[0].indices.size());
         }
         ok &= shapes.size() == 7 && names.count("plague-hit") == 1;
+        for (const auto& figure : towerdefense::nachtvolk::models()) {
+            names.insert(figure.name);
+            ok &= check(figure.name.c_str(), figure.frames, figure.name.rfind("ram", 0) == 0 ? 8000 : 4000);
+        }
+        for (const auto* type : {&towerdefense::houndType, &towerdefense::torchType, &towerdefense::diggerType, &towerdefense::ramType, &towerdefense::runnerType, &towerdefense::tankType})
+            for (const char* part : {"", "-death", "-attack"})
+                if (!names.count(std::string(type->id) + part)) std::cerr << "Modell fehlt: " << type->id << part << '\n', ok = false;
         for (const char* look : towerdefense::zombieLooks)
             for (const char* part : {"", "-death", "-attack"})
                 if (std::string(look) != "zombie" && !names.count(std::string(look) + part)) {

@@ -6,6 +6,7 @@
 #include "folk.hpp"
 #include "dragon.hpp"
 #include "heromodel.hpp"
+#include "nachtvolk.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
 #include "band.hpp"
@@ -62,9 +63,9 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     // Turm und Burg: Mauerwerk als eigener Teil mit Steintextur und Relief.
     // Das Teure rechnet nebenher, je Figur ein Auftrag; das Ergebnis legt die Engine ab (cachedModels in main.cpp).
     const auto job = [](auto build) { return std::async(std::launch::async, build); };
-    auto frames0 = job([] { return zombie::walkFrames(16, .016f); });
-    auto frames1 = job([] { return zombie::dieFrames(10, .016f); });
-    auto frames2 = job([] { return zombie::attackFrames(12, .016f); });
+    auto frames0 = job([] { return zombie::walkFrames(16, zombie::voxel); });
+    auto frames1 = job([] { return zombie::dieFrames(10, zombie::voxel); });
+    auto frames2 = job([] { return zombie::attackFrames(12, zombie::voxel); });
     auto frames3 = job([] { return horde_models::throwerWalk(); });
     auto frames4 = job([] { return horde_models::throwerDie(); });
     auto frames5 = job([] { return horde_models::throwerThrow(); });
@@ -80,7 +81,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames13 = job([] { return props::chestFrames(); });
     struct Siege { siege::Frames walk, die, attack, fly; };
     auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
-    auto figures = job(undead::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
+    auto figures = job(undead::models), others = job(nachtvolk::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
     auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2), keep4 = tower::mesh(3), keep5 = tower::mesh(4);
     const auto castle = props::baseParts();
@@ -115,6 +116,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"plopp", puffModel({1.f, .97f, .86f}, 1.1f), 0.f},
             Model{"sternchen", puffModel({1.f, .78f, .15f}, .9f), 0.f},
             Model{"erdpuff", puffModel({.42f, .32f, .22f}, .8f), 0.f},
+            Model{"erd-auf", puffModel({.42f, .32f, .22f}, 2.2f), 0.f},
+            Model{"hero-hurt", puffModel({.80f, .08f, .05f}, .45f), 0.f},
             // Ohne Partikel (Schalter im Menü oder zu viele auf einmal) zeigt eine kleine Wolke denselben Einschlag.
             Model{"hail-hit", puffModel({.95f, .55f, .14f}, .5f), 0.f},
             Model{"roller-hit", puffModel({1.f, .42f, .08f}, 1.6f), 0.f},
@@ -233,6 +236,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     models.push_back(Model{"siege-attack", std::move(siegeParts.attack), 0.f});
     models.push_back(Model{"siege-zombie", std::move(siegeParts.fly), 0.f});
     for (auto& model : figures.get()) models.push_back(std::move(model));
+    for (auto& model : others.get()) models.push_back(std::move(model));
     Model blaze{"oil-ditch-fire", trapmodels::burningGround(3.3f, .6f, 21, 1.9f), 0.f}; // der verkohlte Graben mit Flammen darin
     for (auto& frame : blaze.frames) fuhgl::render::sculpt::append(frame, barriers::oilDitch(true));
     models.push_back(std::move(blaze));
