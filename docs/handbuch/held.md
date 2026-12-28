@@ -88,6 +88,7 @@ Der Schaden ist ein Vielfaches ihres Hiebs. Waffen und die Klinge machen also au
 | **Verkaufen** | Rechtsklick. „Schwächeres“ verkauft auf einmal alles Gewöhnliche und Seltene, das sie nicht stärker macht |
 | **Auf einen Blick** | Der Pfeil am Fund sagt, ob sie damit insgesamt stärker wird |
 
+- **Ausweichen:** Untote holen sichtbar aus, bevor sie treffen. Wer in diesem Moment einen Schritt zurück macht, bekommt nichts ab. Rotes Aufleuchten heißt: getroffen.
 - **Funde** liegen in Gräbern, Höhlen und Unterwelten. Auch Untote, die Wilma selbst besiegt, lassen etwas fallen, der König immer. Je weiter
   draußen, desto seltener; je höher ihre Stufe, desto besser.
 - **Leere Plätze** füllen sich von selbst, alles andere kommt in die Tasche. Große Stücke brauchen mehr Fächer. Ist sie voll, wird das Wertloseste zu Gold.

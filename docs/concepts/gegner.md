@@ -13,7 +13,7 @@
 | Werfer, König | `horde.hpp` |
 | Geiger, Trommler, Tubist, Kapellmeister | `band.hpp` |
 | Zombie-Katapult samt Zombie im Flug | `siege.hpp` |
-| Runner, Tank | `assets/models/*.glb`, eingetragen in `project.json` unter `meshes` |
+| Runner, Tank, Zombiehund, Fackelträger, Totengräber, Rammbock | `nachtvolk.hpp` |
 
 ## Besonderheiten
 
@@ -25,6 +25,10 @@
 - **Totenkapelle:** `aura` in `balance.json` (Umkreis, Tempo, Schlagkraft, Schutz) geht als `SpawnRequest::aura` an die Engine. Mehrere Musikanten
   verstärken sich nicht, je Wert zählt der beste. Der Tubist wirft Schall wie der Werfer Steine, auch auf Mauern. Die Noten über den Köpfen stecken in den Bildern des Laufs.
 - **Eigene Nächte:** `placeNights` nennt je Ort eigene Nächte, so viele er haben soll, sonst gilt `nights`.
+- **Totengräber:** `raise` in `balance.json` (Sekunden, Anzahl, Höchstzahl). `waves.hpp` lässt die Zombies neben ihm aufstehen und mitzählen.
+- **Fackelträger:** wie der Seuchenträger ein `burst`, dazu `fireSeconds`: So lange brennt der Boden, wo er fällt.
+- **Schläge gegen Wilma:** Untote bleiben vor ihr stehen, holen aus und treffen erst, wenn der Schlag fällt. Weicht sie zurück, geht er daneben.
+  Trifft er, zuckt sie und leuchtet rot, dazu Effekt und Klang `hero-hurt`. Den Ablauf kennt die Engine (`runtime::Hero`).
 - **König:** Phasen in `kingPhase`, Helfer und Raserei in `balance.json`.
 - **Nachts lesbar:** Augen und Beulen haben das leuchtende Material `glow` (`materials.hpp`). Die Engine zeichnet Figuren mit weniger
   Tusche und einem hellen Rand.
@@ -57,5 +61,4 @@ kennt die Engine (`runtime::Leave`):
 
 | Typ | Verhalten |
 | --- | --- |
-| Zombie-Tier | Rudel, klein, schwer zu treffen |
 | Zauberer | Magische Angriffe |

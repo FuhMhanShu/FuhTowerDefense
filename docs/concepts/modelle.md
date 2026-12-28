@@ -1,7 +1,7 @@
 # Eigene Modelle
 
-Alle Figuren, Türme, Mauern und Höfe sind eigene Modelle. Sie stehen als C++-Code im Spielmodul und entstehen beim Start; nur Runner und Tank
-kommen als GLB-Datei. Bilder aller Modelle zeigt das [Handbuch](../handbuch/README.md).
+Alle Figuren, Türme, Mauern und Höfe sind eigene Modelle. Sie stehen als C++-Code im Spielmodul und entstehen beim Start.
+Bilder aller Modelle zeigt das [Handbuch](../handbuch/README.md).
 
 ## Regeln
 
@@ -26,11 +26,13 @@ kommen als GLB-Datei. Bilder aller Modelle zeigt das [Handbuch](../handbuch/READ
 | Kiste | 556 |
 | Laterne | 322 |
 | Tor | 2.356 |
-| Zombie in Lumpen, Mönch, Ritter | 2.656, 1.500, 2.234 |
+| Zombie in Lumpen | 3.324 |
+| Runner, Tank | 3.510, 2.230 |
+| Zombiehund, Rammbock | 2.962, 4.966 |
 | Auto, Fichte, Laterne am Milmesgrund | 1.000, 958, 96 |
 | Hausgruppe am Milmesgrund | 26 bis 7.259, ein Modell je Feld |
 | Kriecher, Seuchenträger | 3.100, 2.544 |
-| König | 4.708 |
+| König | 4.642 |
 | Wilma | etwa 30.000 |
 
 `tests/models_test.cpp` hält die Obergrenzen fest.
@@ -50,4 +52,4 @@ Zum Ersetzen eines Gegners dieselbe GLB-Datei allen drei Modellen zuordnen, der 
 
 ## GLB-Figuren erzeugen
 
-`cd tools && python3 make_figures.py --nur-modelle` schreibt Runner, Tank und Verteidiger nach `assets/models/`. Der Verteidiger ist noch nicht im Spiel.
+`cd tools && python3 make_figures.py --nur-modelle` schreibt Figuren nach `assets/models/`. Zurzeit nutzt das Spiel keine davon.

@@ -22,6 +22,8 @@ Am Morgen steht unter der Uhr, was in der nächsten Nacht kommt.
 | **Schwarm** | Frost und Katapulte |
 | **Eiserne Nacht** | Magie und schwere Treffer |
 | **Seuchennacht** | die Horde weit vor den Mauern besiegen |
+| **Wilde Jagd** | Zäune und Frost gegen die Hunderudel |
+| **Aufgewühlte Erde** | zuerst die Totengräber |
 | **Belagerung** | Wilma hinausschicken, bevor die Katapulte schießen |
 | **Totentanz** | zuerst die Musikanten |
 | **Fürstennacht** | alles, was du hast |

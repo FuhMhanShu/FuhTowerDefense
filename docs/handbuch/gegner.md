@@ -2,7 +2,7 @@
 
 ![Alle Gegner](../images/gegner.jpg)
 
-*Oben die fünf Kleider des Zombies und der Kriecher, unten Runner, Werfer, Seuchenträger, Ritter, Tank und König.*
+*Oben die fünf Kleider des Zombies und der Kriecher, unten Runner, Werfer, Seuchenträger, Ritter, Tank und König. Die vier Neuen stehen weiter unten.*
 
 <!-- zahlen:gegner -->
 | Gegner | Tempo | Leben | Schaden an Mauern | Gold | Skillpunkte | Durchbruch kostet |
@@ -15,6 +15,10 @@
 | Ritter | 2,1 m/s | 18 | 3 je s | 6 | – | 2 Leben |
 | Tank | 1,8 m/s | 50 | 8 je s | 14 | – | 5 Leben |
 | Zombie-Katapult | 1,4 m/s | 45 | 3 je s | 25 | – | 3 Leben |
+| Zombiehund | 5,6 m/s | 3 | 1,2 je s | 2 | – | 1 Leben |
+| Fackelträger | 2,6 m/s | 8 | 4 je s | 4 | – | 1 Leben |
+| Totengräber | 1,9 m/s | 24 | 1 je s | 12 | – | 2 Leben |
+| Rammbock | 1,6 m/s | 45 | 18 je s | 16 | – | 4 Leben |
 | König | 1,4 m/s | 240 | 20 je s | 100 | 2 | 15 Leben |
 <!-- /zahlen -->
 
@@ -23,13 +27,13 @@ Wer besiegt ist, bleibt kurz liegen und verschwindet dann auf seine eigene Art, 
 Skillpunkte und Gold gibt es nur für besiegte Gegner, nicht für durchgebrochene. **So viele kommen je Nacht:**
 
 <!-- zahlen:naechte -->
-| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | Zombie-Katapult | König | zusammen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 5 | 72 | – | – | – | – | – | – | – | – | 72 |
-| 2 | 6 | 89 | 10 | 30 | 4 | 4 | – | – | 1 | – | 138 |
-| 3 | 7 | 131 | 18 | 43 | 5 | 6 | 7 | 2 | 2 | – | 214 |
-| 4 | 8 | 157 | 20 | 45 | 8 | 10 | 13 | 4 | 2 | – | 259 |
-| 5 | 9 | 219 | 22 | 84 | 8 | 18 | 26 | 6 | 2 | 1 | 386 |
+| Nacht | Pulks | Zombie | Kriecher | Runner | Werfer | Seuchenträger | Ritter | Tank | Zombie-Katapult | Zombiehund | Fackelträger | Totengräber | Rammbock | König | zusammen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 72 | – | – | – | – | – | – | – | – | – | – | – | – | 72 |
+| 2 | 6 | 84 | 10 | 30 | 4 | 4 | – | – | 1 | 5 | – | – | – | – | 138 |
+| 3 | 7 | 123 | 18 | 35 | 5 | 6 | 7 | 2 | 2 | 8 | 3 | 1 | – | – | 210 |
+| 4 | 8 | 143 | 20 | 32 | 8 | 10 | 13 | 4 | 2 | 12 | 4 | 1 | 1 | – | 250 |
+| 5 | 9 | 200 | 22 | 64 | 8 | 18 | 26 | 6 | 2 | 20 | 5 | 2 | 1 | 1 | 375 |
 <!-- /zahlen -->
 
 Sie kommen in **Pulks** von 8 bis 32 dicht hintereinander, etwa alle 15 Sekunden einer. Dazu ruft der König bis zu zwanzig Zombies.
@@ -95,6 +99,38 @@ Topfhelm, Schild und Schwert. Er hält viel aus und schlägt fünfmal so stark a
 Langsam, riesig und gefährlich für Mauern: Einen Zaun zerlegt er in acht Sekunden.
 
 **Dagegen hilft:** Magie nimmt ihn sich zuerst vor, der Rollstein trifft ihn hart.
+
+## Zombiehund
+
+![Zombiehund](../images/handbuch/hound.jpg)
+
+Kommt im Rudel und ist der schnellste Untote. Er hält wenig aus, ist aber da, bevor langsame Türme nachgeladen haben.
+
+**Dagegen hilft:** Armbrust und Frost. Wilma wischt ein Rudel mit dem Rundumschlag weg.
+
+## Fackelträger
+
+![Fackelträger](../images/handbuch/torchbearer.jpg)
+
+Schlägt mit der brennenden Fackel auf Mauern ein. Fällt er, brennt der Boden um ihn fünf Sekunden lang, und jeder Untote darin mit.
+
+**Dagegen hilft:** Mitten in der Horde treffen, dann zündet er seine eigenen Leute an. Ölfässer und Ölgräben in seiner Nähe gehen mit hoch.
+
+## Totengräber
+
+![Totengräber](../images/handbuch/digger.jpg)
+
+Bleibt mit der Schaufel hinten und gräbt alle sieben Sekunden zwei Zombies aus, höchstens acht.
+
+**Dagegen hilft:** Ihn zuerst. Wilma hinausschicken oder Katapulte weit vorn bauen.
+
+## Rammbock
+
+![Rammbock](../images/handbuch/ram.jpg)
+
+Ein Baumstamm auf Rädern, von Untoten geschoben. An Mauern und Toren richtet er mehr Schaden an als ein Tank, sonst tut er wenig.
+
+**Dagegen hilft:** Magie, Rollstein und Fässer, bevor er am Tor ist.
 
 ## Zombie-Katapult
 

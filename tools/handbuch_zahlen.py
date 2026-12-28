@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GEGNER = {"zombie": "Zombie", "crawler": "Kriecher", "runner": "Runner", "thrower": "Werfer", "plague": "Seuchenträger", "knight": "Ritter",
-          "tank": "Tank", "siege": "Zombie-Katapult", "king": "König"}
+          "tank": "Tank", "siege": "Zombie-Katapult", "hound": "Zombiehund", "torchbearer": "Fackelträger", "digger": "Totengräber", "ram": "Rammbock", "king": "König"}
 TUERME = {"archer": "Armbrust", "catapult": "Katapult", "frost": "Frost", "magic": "Magie"}
 MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "gate": "Holztor", "iron-gate": "Eisentor", "ditch": "Spießgraben", "oil-ditch": "Ölgraben"}
 FALLEN = {"boulder": "Rollstein", "barrel": "Ölfass", "beam": "Balkenfalle"}
