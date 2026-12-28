@@ -394,7 +394,7 @@ def main():
     level = {
         "formatVersion": 2, "id": "milmesgrund", "mode": "authored", "authored": objects, "generator": None, "overrides": [],
         "world": {"kind": "geo", "heightmapAsset": "milmesgrund-heightmap", "featuresAsset": "milmesgrund-features", "seed": 1902, "grid": 401, "worldSize": SIZE,
-                  "landscape": {"era": "modern", "climate": "temperate", "trees": 5200, "bushes": 3800, "treeSpacing": 4, "treeSize": 1.5, "variants": 3, "grass": 170000, "clearRadius": 5,
+                  "landscape": {"era": "modern", "climate": "temperate", "trees": 5200, "bushes": 3800, "treeSpacing": 4, "conifers": 0.2, "treeSize": 1.5, "variants": 3, "grass": 170000, "clearRadius": 5,
                                 "wind": 3.5, "windDirection": 70, "life": True, "mood": 1, "colour": 1.12, "scenery": scenery, "plants": plants,
                                 "flocks": [{"x": -60, "z": -40, "height": 26, "radius": 40, "count": 14, "size": 1.6}, {"x": 90, "z": 60, "height": 30, "radius": 34, "count": 10, "size": 1.6}]}},
         "logic": {"variables": [], "timers": [], "rules": [{"id": "level-start", "when": {"event": "start"}, "then": [say("Plauen, Am Milmesgrund, heute")]},

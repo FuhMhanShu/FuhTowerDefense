@@ -472,6 +472,18 @@ def _(i):
     return mix(1.1, (whoosh(.9, 350, 5200, 630, .35), 0, 1.), (whoosh(.6, 900, 7500, 631, .5), .12, .5))
 
 
+@effect('nebelnacht', 1, .7)
+def _(i):  # Wind heult um die Ecken, darin zwei klagende Töne, die nicht recht zusammenpassen
+    length = 5.5
+    t = seconds(length)
+    swell = np.sin(np.pi * np.clip(t / length, 0, 1)) ** 1.4
+    howl = sum(noise(length, 660 + k, low, low * 1.35) * (.5 + .5 * np.sin(2 * np.pi * t / (1.9 + .7 * k) + k)) for k, low in enumerate((280, 430, 640)))
+    out = howl * swell * .5
+    place(out, flute(hertz(note('d5')), 2.0, 664), 1.1, .16)
+    place(out, flute(hertz(note('d5') + .6), 2.2, 665), 2.3, .13)
+    return mono(reverb(out, .5, size=2.4, dark=3200))
+
+
 @effect('goldrausch')
 def _(i):
     return mono(reverb(mix(1.6, (coins(34, 1., 640), 0, .9), (bell(hertz(note('a5')), 1.2, 641), .02, .3), (bell(hertz(note('d6')), 1.2, 642), .14, .3)), .2, size=1.2, dark=7000))

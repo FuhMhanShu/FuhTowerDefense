@@ -9,12 +9,13 @@ inline double daySeconds = 90.0, duskSeconds = 10.0; // im Spiel gelten die Wert
 
 enum class Phase { Day, Dusk, Night };
 
-enum class WeatherKind { Sunny, Cloudy, Overcast, Rain, Thunder };
-constexpr int weatherCount = 5;
+enum class WeatherKind { Sunny, Cloudy, Overcast, Rain, Thunder, Fog };
+constexpr int weatherCount = 6;
 
 struct Weather {
     const char* name;
     float clouds, rain, storm; // je 0..1
+    float fog = 0.f;           // Bodennebel
 };
 
 inline Weather weatherLook(WeatherKind kind) {
@@ -24,12 +25,19 @@ inline Weather weatherLook(WeatherKind kind) {
     case WeatherKind::Overcast: return {"bedeckt", 0.85f, 0.f, 0.f};
     case WeatherKind::Rain: return {"Regen", 0.9f, 0.55f, 0.f};
     case WeatherKind::Thunder: return {"Gewitter", 0.95f, 1.f, 1.f};
+    case WeatherKind::Fog: return {"Nebel", 0.45f, 0.f, 0.f, 1.f};
     }
     return {"sonnig", 0.2f, 0.f, 0.f};
 }
 
+/// Etwa jede dritte Nacht ab der zweiten kriecht Nebel über den Boden; welche, hängt vom Ort ab.
+inline bool foggyNight(int day, int place) { return day >= 2 && (day * 7 + place * 5) % 3 == 0; }
+
 /// Plan: Tag 1 schön, Tag 2 zieht Regen auf, Tag 3 endet im Gewitter.
-inline WeatherKind plannedWeather(int day, Phase phase, double time) {
+/// In Nebelnächten bleibt es trocken; am Morgen danach hängt der Nebel noch eine Weile in den Wiesen.
+inline WeatherKind plannedWeather(int day, Phase phase, double time, int place = -1) {
+    if (place >= 0 && foggyNight(day, place) && phase != Phase::Day) return WeatherKind::Fog;
+    if (place >= 0 && foggyNight(day - 1, place) && phase == Phase::Day && time < daySeconds * 0.15) return WeatherKind::Fog;
     const bool late = phase != Phase::Day || time > daySeconds * 0.6;
     if (day <= 1) return phase == Phase::Night ? WeatherKind::Sunny : late ? WeatherKind::Cloudy : WeatherKind::Sunny;
     if (day == 2) return phase != Phase::Day ? WeatherKind::Rain : late ? WeatherKind::Overcast : WeatherKind::Cloudy;

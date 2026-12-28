@@ -436,7 +436,7 @@ jobs:
           setzen $A,hud:group-1,hud:place-beam,key:r,site:-70/20,wait:3,hud:place-stop,save | tee frei1.log
           test "$(grep -c "does not fit" frei1.log)" -eq 1
           grep -q "Native HUD: Türme: 8" frei1.log
-          setzen hud:tower-0,site:-59/-32,site:-49/-33,site:-56/24,site:-40/-38,hud:group-1,hud:place-barrel,site:-59/-32 | tee haus.log # an und in Häusern
+          setzen hud:tower-0,site:-59/-32,site:-49/-35,site:-56/24,site:-40/-38,hud:group-1,hud:place-barrel,site:-59/-32 | tee haus.log # an und in Häusern
           if grep "Placed at" haus.log | grep -vq "does not fit"; then exit 1; fi
           setzen load,wait:5 | tee frei2.log
           grep -q "Native HUD: Türme: 8" frei2.log

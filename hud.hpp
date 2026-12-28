@@ -379,7 +379,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     if (!dungeon) hud.counters.push_back({"", double(waves.lives), {{0, "heart"}}, ""});
 
     // Uhr: am Tag die Zeit bis zur Dämmerung, nachts die besiegten Gegner.
-    const char* skies[weatherCount] = {"sun", "cloudy", "overcast", "rain", "storm"};
+    const char* skies[weatherCount] = {"sun", "cloudy", "overcast", "rain", "storm", "fog"};
     const auto weather = currentWeather(clock);
     const int horde = waveSize(clock.day);
     fuhgame::hud::HudClock face;

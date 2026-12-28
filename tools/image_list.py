@@ -103,6 +103,7 @@ def pictures():
     add("startmenue", scene("milmesgrund", "wait:300", hud=True, extra=("--menu", "title", "--size", "1280x720")))
     add("himmel-wetter", scene("adorf", "wait:200"), scene("adorf", "wait:5000"), scene("adorf", "key:n", "wait:2000"),
         scene("adorf", *["key:v"] * 5, "wait:400"), columns=2, size=(1400, 800))
+    add("bodennebel", scene("greiz", *["key:v"] * 6, "key:n", "wait:1900", "look:waypoint-2:34", "view:14/20/50"), size=(1280, 720))
     add("editor-meshes", ("editor", ["--size", "1600", "900", "--click", "Meshes"]))
     # ---- Landschaft ----
     add("felder", scene("elsterberg", "wait:2500", "look:-120/90:70", "view:24/40/50"), scene("elsterberg", "wait:2500", "look:-40/-250:70", "view:22/150/50"),
@@ -145,8 +146,8 @@ def pictures():
         add(f"turm-{name}", scene("adorf", *steps, everyone=True, towers={"tower-slot-1": (kind, 4, path)}, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
     add("bauplan", scene("adorf", "lair-3,until:Baupläne_1/4:6000,key:b", "tower-slot-3,tower-slot-3,tower-slot-3,tower-slot-3", "wait:5", hud=True, full=True, extra=("--size", "1280x720")), size=(1280, 720))
     tower = "tower-slot-2,hud:tower-0,key:n,until:Wut_1/1:5000"
-    for name, kind, wait, look, view in (("pfeilhagel", "arrows", 70, "look:-61/-4:20", "view:26/40/60"), ("feuerwalze", "roller", 215, "look:-60/-6:18", "view:30/60/52"),
-                                         ("walkuerensturm", "valkyries", 129, "look:-65/-4:16", "view:30/60/50")):
+    for name, kind, wait, look, view in (("pfeilhagel", "arrows", 85, "look:-61/-4:20", "view:26/40/60"), ("feuerwalze", "roller", 215, "look:-60/-6:18", "view:30/60/52"),
+                                         ("walkuerensturm", "valkyries", 159, "look:-65/-4:16", "view:30/60/50")):
         add(name, scene("adorf", tower, "wait:60,key:h", look, view, f"hud:power-{kind}", f"wait:{wait}", rage=True, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
     add("wut-boni", scene("adorf", tower, "until:Boni_0/4:4000,wait:120,key:h", "look:-20/-5:25", "view:46/60/45", hud=True, loot=True, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
     add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40"))

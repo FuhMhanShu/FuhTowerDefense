@@ -101,6 +101,8 @@ inline fuhgame::project::NativeSystem soundSystem() {
 
                 // Uhr, Horde, Betriebsart
                 if (now.clock.phase != before.clock.phase && now.clock.phase != Phase::Night) play(now.clock.phase == Phase::Dusk ? "time.dusk" : "time.morning");
+                const bool foggy = !currentLevel(registry).dungeon && currentWeather(now.clock) == WeatherKind::Fog;
+                if (foggy && currentWeather(before.clock) != WeatherKind::Fog) play("weather.fog");
                 if (now.clock.build != before.clock.build) play("ui.mode");
                 if (now.held > before.held) play("journey.held");
                 if (now.lost > before.lost) play("journey.lost");

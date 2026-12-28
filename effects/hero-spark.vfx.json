@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "name": "Funke springt über",
+  "duration": 0.575,
+  "layers": [
+    {
+      "id": "1-funken",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.575,
+      "size": 0.28,
+      "color": [
+        0.45,
+        0.9,
+        1,
+        0.8
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 520,
+        "speed": 6,
+        "spread": 1.6,
+        "lifetime": 0.35,
+        "grow": 0.0,
+        "gravity": -9,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 1.0,
+        "blend": "additive",
+        "streak": 0.03
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.087,
+          1
+        ],
+        [
+          0.089,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "2-licht",
+      "kind": "light",
+      "start": 0,
+      "end": 0.18,
+      "intensity": 4,
+      "size": 1.6,
+      "color": [
+        0.5,
+        0.85,
+        1,
+        1
+      ],
+      "intensityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

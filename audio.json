@@ -129,6 +129,7 @@
     "coins": {"files": ["assets/audio/muenzen-1.ogg", "assets/audio/muenzen-2.ogg", "assets/audio/muenzen-3.ogg"], "gain": 0.16, "cooldown": 0.3},
     "lair.wake": {"files": ["assets/audio/gruft-auf-1.ogg"], "gain": 0.8, "near": 25, "far": 160},
     "time.dusk": {"files": ["assets/audio/horn-1.ogg"], "gain": 0.55, "pitchSpread": 0},
+    "weather.fog": {"files": ["assets/audio/nebelnacht-1.ogg"], "gain": 0.5, "pitchSpread": 0},
     "time.morning": {"files": ["assets/audio/morgen-1.ogg"], "gain": 0.45, "pitchSpread": 0},
     "base.hit": {"files": ["assets/audio/basis-getroffen-1.ogg", "assets/audio/basis-getroffen-2.ogg"], "gain": 0.9, "near": 60, "far": 400},
     "king.comes": {"files": ["assets/audio/koenig-kommt-1.ogg"], "gain": 0.7, "pitchSpread": 0},

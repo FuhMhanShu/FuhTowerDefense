@@ -46,7 +46,7 @@ Der allererste Start dauert länger, danach geht es schneller.
 
 ![Morgen, Mittag, Nacht und Gewitter](../images/himmel-wetter.jpg)
 
-Tag 1 ist schön, in Nacht 2 regnet es, ab Nacht 3 kommen Gewitter. Das Wetter ändert nur das Bild, keine Werte.
+Tag 1 ist schön, in Nacht 2 regnet es, ab Nacht 3 kommen Gewitter. Etwa jede dritte Nacht kriecht stattdessen Nebel über den Boden, je nach Ort an anderen Tagen; am Morgen danach hängt er noch in den Wiesen. Das Wetter ändert nur das Bild, keine Werte.
 
 ## Zwei Betriebsarten
 
