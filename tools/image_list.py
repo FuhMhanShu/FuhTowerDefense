@@ -184,6 +184,7 @@ def pictures():
     add("oberland", *[ort(name, early=False) for name in ("landwuest", "badelster", "aschberg")], columns=1, size=(1100, 1900))
     add("controller", ("adorf", ["--size", "1280x720", "--pick", "wait:5,pad:0/0/0/0/16384:3,wait:60,pad:0/1/0/0/0:120,wait:60,pad:1/0/0/0/0:120,pad:0/0/0.8/0.2/0:20"]))
     add("steuerung", ("adorf", ["--menu", "controls", "--size", "1280x720"]))
+    add("lesen-und-sehen", *(("adorf", ["--comfort", "textsize=130,clearcolours=on", "--size", "1280x720", *more]) for more in (["--pick", "wait:5,key:h,wait:20"], ["--menu", "comfort"])))
     add("englisch", *((level, ["--language", "en", "--size", "1280x720", "--pick", steps]) for level, steps in (("adorf", "wait:20,key:m,wait:5"), ("adorf", "wait:20,key:h,key:k,wait:5"))))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
