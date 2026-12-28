@@ -254,6 +254,21 @@ int main() {
         std::cout << name << ": " << landscape.at("fields").size() << " Felder, " << houses << " Höfe\n";
         ok &= landscape.at("fields").size() >= 8 && houses >= 3 && strolling >= 30 && strolling <= 90;
     }
+    { // Drachenringe müssen von außen sichtbar sein und zur Normal Map passen.
+        using namespace fuhgl::math;
+        using fuhgl::render::MeshData;
+        MeshData tube;
+        towerdefense::dragon::tube(tube, {{{0.f, 1.f, -1.f}, .4f, .3f}, {{0.f, 1.f, 0.f}, .4f, .3f},
+                                         {{.1f, 1.1f, 1.f}, .35f, .25f}},
+                                    12, true, towerdefense::dragon::scale, towerdefense::dragon::scaleDark);
+        for (std::size_t i = 0; i < tube.indices.size(); i += 3) {
+            const auto v = [&](int corner, std::size_t offset) {
+                const auto* p = &tube.vertices[tube.indices[i + corner] * MeshData::kFloatsPerVertex + offset];
+                return Vec3{p[0], p[1], p[2]};
+            };
+            ok &= dot(cross(v(1, 0) - v(0, 0), v(2, 0) - v(0, 0)), v(0, 3) + v(1, 3) + v(2, 3)) > 0.f;
+        }
+    }
     { // Die Reliefpipeline muss auch neu gerasterte Tierbilder abdecken.
         namespace detail = fuhglgraphics::procedural;
         auto frames = towerdefense::farm::cow(false, true);

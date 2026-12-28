@@ -64,7 +64,10 @@ inline void tube(MeshData& to, const std::vector<Ring>& rings, int sides, bool b
                 const Vec3 p = point(ring, turn, n);
                 to.vertices.insert(to.vertices.end(), {p.x, p.y, p.z, n.x, n.y, n.z, colour.x, colour.y, colour.z, float(turn) * .3f, float(ring) * .4f});
             }
-            to.indices.insert(to.indices.end(), {base, base + 1, base + 2, base, base + 2, base + 3});
+            // Ringwinkel laufen von rechts nach oben (gegen den Uhrzeigersinn).
+            // Erst Umfang, dann Längsrichtung ergibt eine nach außen zeigende Fläche,
+            // passend zur analytischen Normale von point() und zum Normal Mapping.
+            to.indices.insert(to.indices.end(), {base, base + 2, base + 1, base, base + 3, base + 2});
         }
 }
 /// Fläche mit beiden Seiten.
