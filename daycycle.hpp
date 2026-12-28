@@ -1,6 +1,7 @@
 // M1.8: Tag -> Dämmerung -> Nacht. Die Nacht endet, wenn die Welle vorbei ist.
 #pragma once
 
+#include "endlesskept.hpp"
 #include "enemies.hpp"
 #include "journey.hpp"
 #include "story.hpp"
@@ -98,7 +99,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     registry.emplace<runtime::Daylight>(state, sky);
                 }
                 Clock clock = *registry.get<Clock>(state);
-                const bool resting = heldHere(registry), reading = mapOpen(registry) || storyOpen(registry) || onTheWay(registry) || clock.reading;
+                const bool resting = heldHere(registry), reading = endlessOpen(registry) || mapOpen(registry) || storyOpen(registry) || onTheWay(registry) || clock.reading;
                 if (!(clock.phase == Phase::Day && (resting || reading))) clock.time += step.seconds; // über der Karte und in Sicherheit steht die Zeit
 
                 // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore, B: Turmart, K und L: Skillbaum.

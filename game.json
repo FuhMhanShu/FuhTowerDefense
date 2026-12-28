@@ -9,6 +9,24 @@
     "Osterburg und Elsterberg: Gelände und Stadt frei nachgebaut, keine Kartendaten",
     "Schrift: Comic Relief (SIL OFL 1.1). Alle Angaben: CREDITS.md"
   ],
+  "modes": [
+    {
+      "id": "hordensturm",
+      "title": "Hordensturm",
+      "starts": [
+        {"level": "adorf", "title": "Adorf"},
+        {"level": "syrau", "title": "Syrau"},
+        {"level": "osterburg", "title": "Osterburg"},
+        {"level": "elsterberg", "title": "Elsterberg"},
+        {"level": "markneukirchen", "title": "Markneukirchen"},
+        {"level": "greiz", "title": "Greiz"},
+        {"level": "voigtsberg", "title": "Voigtsberg"},
+        {"level": "mylau", "title": "Mylau"},
+        {"level": "poehl", "title": "Pöhl"},
+        {"level": "plauen", "title": "Plauen 1354"}
+      ]
+    }
+  ],
   "variables": [
     {
       "id": "gold",

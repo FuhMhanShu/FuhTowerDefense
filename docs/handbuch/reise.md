@@ -26,7 +26,7 @@ solange sie offen ist, steht die Zeit.
 | Pöhl | 14 Holz |
 <!-- /zahlen -->
 
-**Das Ziel ist Plauen im Jahr 1354.** Es ruft, sobald fünf andere Orte gehalten sind und die [Glocke](geschichte.md#die-glocke) gegossen ist. Dort endet die Geschichte. Der [Endlosmodus](../concepts/endlosmodus.md) ist noch in Planung.
+**Das Ziel ist Plauen im Jahr 1354.** Es ruft, sobald fünf andere Orte gehalten sind und die [Glocke](geschichte.md#die-glocke) gegossen ist. Dort endet die Geschichte. Jeder befreite Ort steht danach auch im [Hordensturm](hordensturm.md) offen.
 
 | Farbe | Bedeutung |
 | --- | --- |

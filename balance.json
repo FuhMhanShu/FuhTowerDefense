@@ -281,6 +281,7 @@
   },
   "bonus": {"every": 24, "seconds": 20, "gold": 40, "doubleSeconds": 10, "doubleFactor": 2, "frostSeconds": 6, "frostSlow": 0.7},
   "story": {"kingHealth": 2.5, "bellDamage": 14, "bellPush": 4, "bellStrokes": 3, "bellBeat": 1.4, "vineRadius": 11, "vineSlow": 0.45, "vineEvery": 22, "vineSeconds": 5},
+  "endless": {"first": 50, "perNight": 20, "most": 400, "bossEvery": 5, "toughPerNight": 0.09, "packSeconds": 14, "gold": [60, 12, 300], "lives": 15, "share": [1, 1.25, 1.6], "tough": [0, 0.25, 0.6]},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,

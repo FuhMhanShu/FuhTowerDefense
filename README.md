@@ -1,7 +1,7 @@
 # Call of the Vogt
 
 Ein Action-Rollenspiel mit Tower Defense an **echten Orten des Vogtlands**, unterwegs zur offenen Welt. Das Repository heißt weiter FuhTowerDefense. Tagsüber plünderst und baust du, ab der Dämmerung greifen Untote an:
-mit Türmen, Mauern und Fallen hältst du in der Kampagne fünf Nächte je Ort durch. Der geplante [Endlosmodus](docs/concepts/endlosmodus.md) bietet unbegrenzt aufeinanderfolgende Untotenwellen und gehört fest zur Vollversion 1.0.
+mit Türmen, Mauern und Fallen hältst du in der Kampagne fünf Nächte je Ort durch. Der [Endlosmodus](docs/concepts/endlosmodus.md) bietet unbegrenzt aufeinanderfolgende Untotenwellen und gehört fest zur Vollversion 1.0.
 
 **Die Geschichte:** Wilma baut auf Mittelaltermärkten Katapulte vor und kennt die Sagen ihrer Heimat seit ihrer Kindheit. Als in ihrer Straße in Plauen ein Riss aufgeht, folgt sie den Stimmen ihrer Ahnen ins Jahr 1354. Ein unheimlicher Hornruf verfolgt sie durch das mittelalterliche Vogtland. Wie es weitergeht: [Story (Spoiler)](docs/concepts/story.md).
 
@@ -47,7 +47,7 @@ die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
 Spielbar sind das Tutorial in Plauen und danach die [Reise](docs/handbuch/reise.md) durch zehn mittelalterliche Orte bis zum Finale in Plauen, mit [Gesprächen, Glocke und zwei Enden](docs/handbuch/geschichte.md). Dazu kommen die Gruft unter Adorf, die Drachenhöhle unter Syrau und drei Dungeons am Weg. Jeder Ort hat fünf Nächte; gespeichert wird am Tag. Das Kampfsystem ist spielbar, wird aber weiter ausgebaut und ausbalanciert.
 
-Der eigenständige Endlosmodus, Spieltests der Kampagne mit fremden Spielern und fertige Installationspakete fehlen noch. Der aktuelle Entwicklungsstand ist nicht der geplante Verkaufsumfang. [Release-Checkliste 1.0](docs/release-1.0.md).
+Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an jedem befreiten Ort. Spieltests mit fremden Spielern und fertige Installationspakete fehlen noch. Der aktuelle Entwicklungsstand ist nicht der geplante Verkaufsumfang. [Release-Checkliste 1.0](docs/release-1.0.md).
 
 | Im Spiel | Noch offen / in Arbeit |
 | --- | --- |
@@ -60,7 +60,7 @@ Der eigenständige Endlosmodus, Spieltests der Kampagne mit fremden Spielern und
 | Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |
 | Freies Bauen: Türme, Fallen, Zaun, Palisade, Steinmauer, Tore und Gräben; freie Wegsuche der Horde | Balancing, Verteidigung gehaltener Orte in Wilmas Abwesenheit |
 | Rollstein, Ölfass, Balkenfalle, Ölgräben und sich ausbreitendes Feuer | weitere Ausbaustufen |
-| [Horden](docs/concepts/horden.md) in Pulks, Druckwellen, Zombie-Katapult, [Wut, Superkräfte und Boni](docs/handbuch/wut.md) | Nachtbelohnungen, Rammbock, eigenständiger Endlosmodus |
+| [Horden](docs/concepts/horden.md) in Pulks, Druckwellen, Zombie-Katapult, [Wut, Superkräfte und Boni](docs/handbuch/wut.md) | Rammbock, Angriffe aus mehreren Richtungen |
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
 | Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | – |

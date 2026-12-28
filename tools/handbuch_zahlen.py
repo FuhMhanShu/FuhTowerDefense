@@ -195,6 +195,10 @@ def tabellen():
         ["**Glocke**", f"{zahl(g['bellStrokes'])} Schläge im Abstand von {zahl(g['bellBeat'])} Sekunden, je {zahl(g['bellDamage'])} Schaden an allen Untoten im Ort, wo sie zäher sind entsprechend mehr. Wirft leichte Gegner zurück"],
         ["**Gezeichneter Stumpf**", f"{zahl(100 * g['vineSlow'])} % langsamer im Umkreis von {zahl(g['vineRadius'])} m"],
         ["**Moosmann als Freund**", f"hält in den großen Nächten alle {zahl(g['vineEvery'])} Sekunden die Horde {zahl(g['vineSeconds'])} Sekunden lang fest"]])
+    e = b["endless"]
+    menge = lambda n, i: str(min(e["most"], int((e["first"] + e["perNight"] * (n - 1)) * e["share"][i])))
+    out["sturm"] = tabelle(["Schwierigkeit", "Untote in Nacht 1", "Nacht 5", "Nacht 10", "Nacht 20", "Leben der Untoten"], [
+        [name, *[menge(n, i) for n in (1, 5, 10, 20)], ("+" + zahl(100 * e["tough"][i]) + " %, " if e["tough"][i] else "") + f"dazu {zahl(100 * e['toughPerNight'])} % je Nacht"] for i, name in enumerate(("Normal", "Schwer", "Albtraum"))])
     return out
 
 

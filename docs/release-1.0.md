@@ -8,6 +8,7 @@ Stand: 27.12.2026. Diese Übersicht trennt den spielbaren Entwicklungsstand vom 
 | --- | --- |
 | Einstieg | Tutorial und Riss im heutigen Plauen (Am Milmesgrund) |
 | Kampagne | Gespräche und Bildtafeln, fünf Glockenteile, Nacht der Glocke, Finale in Plauen, zwei Enden, Epilog, Abspann; Nebenaufgabe Moosmann |
+| Hordensturm | Endlosmodus im Hauptmenü mit befreiten Orten, drei Schwierigkeiten, Belohnungen, lokalen Rekorden und eigenem Spielstand |
 | Mittelalter-Reise | Adorf, Syrau, Osterburg (Weida), Elsterberg, Markneukirchen, Greiz, Voigtsberg, Mylau, Pöhl und Plauen; fünf Nächte pro Ort, Hilferufe, Nachschub, Rückeroberung |
 | Dungeons | Gruft unter Adorf, Drachenhöhle unter Syrau, Raubritterkeller, Versunkene Kapelle, Alter Stollen; Dunkelheit, Fackeln, Wilmas Laterne, Wächter und Anführer |
 | Rollenspiel | Wilma, vier Aspekte mit acht Fähigkeiten, Stufen, Ausrüstung, Beute |
@@ -24,7 +25,7 @@ Als Regie- und Stilreferenz ist der [erste Trailer-Prototyp für das Spielintro]
 - [ ] **Kampagne:** vollständige Geschichte im Vogtland 1354 mit kurzem Gegenwartsprolog und Epilog; Syrau und der weitere Handlungsverlauf einschließlich der geweihten Glocke.
 - [ ] **Finale:** mittelalterliches Plauen, Heinrich als Endgegner, Auflösung der Ahnenvisionen und Wilmas Verbindung zur Geschichte, zwei erreichbare Enden und Abspann.
 - [ ] **Spielerlebnis:** abwechslungsreiche Verteidigung, Erkundung, Dungeons, Beute und Ausbau; ausgewogene Schwierigkeit und verständliche Einführung.
-- [ ] **Hordensturm:** eigenständig im Hauptmenü verfügbar, ohne Kampagnenabschluss; unbegrenzte Untotenwellen, aktiver Kampf, Ausbau, Beute, lokale Rekorde und getrennte Spielstände.
+- [ ] **Hordensturm:** eigenständig im Hauptmenü, mit allen in der Kampagne befreiten Orten; unbegrenzte Untotenwellen, aktiver Kampf, Ausbau, Beute, lokale Rekorde und getrennte Spielstände.
 - [ ] **Technik:** installierbare Windows- und Linux-Versionen, Einstellungen, Deutsch und Englisch, stabile Spielstände und Hardwaremessungen nach [Testplan](tests.md).
 - [ ] **Qualität und Veröffentlichung:** beide Spielmodi von externen Spielern ohne Entwicklerhilfe erprobt, Fehler behoben, Lizenzprüfung, Store-Seite und Trailer vorbereitet.
 

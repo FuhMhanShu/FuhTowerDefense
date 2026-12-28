@@ -40,7 +40,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test story_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/story_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test story_test sturm_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/story_test && build/sturm_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -480,6 +480,20 @@ jobs:
           grep -q "Ende release" ende1.log
           story plauen load,wait:5,$SKIP,hud:ending-horn,wait:5,$SKIP,$SKIP,hud:story-end,wait:5 | tee ende2.log
           grep -q "Game won" ende2.log
+          # Endlosmodus: eigener Spielstand, Belohnung nach der Fürstennacht, Ende mit Rekord, noch einmal.
+          sturm() { FUHGAME_SAVE_DIR=$PWD/sturm timeout 300 build/fuh_tower_defense klein --quality standard --mode hordensturm --level adorf --pick "$1" 2>&1; }
+          sturm wait:20,hud:sturm-grade-0,wait:20,save | tee sturm1.log
+          grep -q "Hordensturm: Normal, überstanden 0" sturm1.log
+          test ! -e sturm/*/quick.json # die Kampagne bleibt unberührt
+          python3 tests/spielstand.py sturm '{"waves": {"lives": 100}}' quick-hordensturm
+          sturm load,wait:5,key:n,until:Tag_2:9000,key:n,until:Belohnung:12000,wait:5,hud:sturm-lives,wait:5,save | tee sturm2.log
+          if grep -Eq "Never shown|not there" sturm2.log; then exit 1; fi
+          grep -q "überstanden 2" sturm2.log
+          python3 tests/spielstand.py sturm '{"waves": {"lives": 1}}' quick-hordensturm
+          sturm load,wait:5,key:n,until:vorbei:9000,wait:5,hud:sturm-again,wait:30 | tee sturm3.log
+          grep -q "Once more" sturm3.log
+          grep -q "Hordensturm: Schwierigkeit wählen" sturm3.log
+          python3 -c "import glob, json; assert json.load(open(glob.glob('sturm/*/sturm-rekorde.json')[0]))['adorf-0']['nights'] == 2"
           python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 
       - uses: actions/upload-artifact@v4

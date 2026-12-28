@@ -6,8 +6,13 @@
 #include "kept.hpp"
 #include "sections.hpp"
 
+#include <fuhgame/runtime/save_game.hpp>
+
 #include <algorithm>
 #include <array>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <map>
 #include <set>
 #include <string>
@@ -159,6 +164,33 @@ inline bool allHeld(const Journey& journey) {
     for (const auto& place : places) if (place.finale && !place.level.empty()) return journey.held.count(place.level) > 0;
     for (const auto& place : places) if (!place.level.empty() && !journey.held.count(place.level)) return false;
     return true;
+}
+/// In der Kampagne befreite Orte, auch aus früheren Durchgängen: Nur sie bietet der Endlosmodus an.
+inline std::filesystem::path freedFile() { return fuhgame::runtime::saveGameDirectory("fuh-tower-defense") / "befreit.json"; }
+inline std::set<std::string> freedIn(const std::string& noted, const std::string& saved) { ///< Merkzettel und Spielstand der Kampagne
+    std::set<std::string> all;
+    Json root;
+    if (fuhglgraphics::io::parseJson(noted, root) && root.isObject()) readNames(root, "held", all);
+    if (fuhglgraphics::io::parseJson(saved, root) && root.isObject()) {
+        const Json* at = &root;
+        for (const char* key : {"game", "modules", "native.tower-defense", "journey"}) at = at && at->isObject() && at->contains(key) ? &at->at(key) : nullptr;
+        if (at) readNames(*at, "held", all);
+    }
+    for (auto it = all.begin(); it != all.end();) it = placeOf(*it) < 0 ? all.erase(it) : std::next(it);
+    return all;
+}
+inline std::set<std::string> freedPlaces() {
+    const auto read = [](const std::filesystem::path& path) { std::ifstream in(path); return std::string{std::istreambuf_iterator<char>(in), {}}; };
+    return freedIn(read(freedFile()), read(freedFile().parent_path() / "quick.json"));
+}
+inline void noteFreed(const std::set<std::string>& held) {
+    auto all = freedPlaces();
+    all.insert(held.begin(), held.end());
+    Json root = jsonObject();
+    root.obj["held"] = json(all);
+    std::error_code ignored;
+    std::filesystem::create_directories(freedFile().parent_path(), ignored);
+    std::ofstream(freedFile()) << fuhglgraphics::io::writeJson(root) << '\n';
 }
 /// Im letzten Ort der Reise.
 inline bool finaleHere(const fuhgame::entity::Registry& registry) {
