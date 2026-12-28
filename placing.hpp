@@ -369,6 +369,7 @@ inline fuhgame::project::NativeSystem placingSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Leer, solange nichts gesetzt wird.
 inline std::string placingText(const fuhgame::entity::Registry& registry) {
     FreePlaces places;

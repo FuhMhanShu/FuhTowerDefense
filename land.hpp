@@ -227,6 +227,11 @@ inline std::string wayText(fuhgl::math::Vec2 from, fuhgl::math::Vec2 to) {
     else far = decimal(metres / 1000.f) + " km";
     return tr(names[turn], {{"far", far}});
 }
+/// Setzt die Dörfer in einen Satz aus auftraege.json ein.
+inline std::string errandWords(const Told& words, const Errand& errand) {
+    const auto* home = land.stop(errand.stop);
+    return tr(words.words, {{"ziel", errand.near}, {"ort", home ? home->name : ""}});
+}
 /// Wohin es jetzt geht: zum Ziel oder zurück zum Auftraggeber.
 inline fuhgl::math::Vec2 errandGoal(const Errand& errand, int step) {
     return land.where(step == Land::Ready ? errand.stop : errand.target).value_or(fuhgl::math::Vec2{});
@@ -407,7 +412,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                     if (distance >= nearest) continue;
                     nearest = distance;
                     now.around = stop.name;
-                    if (now.seen.insert(stop.id).second && !stop.mill && stop.way.empty()) note(stop.name + " entdeckt"), giveExperience(registry, 5.f);
+                    if (now.seen.insert(stop.id).second && !stop.mill && stop.way.empty()) note(tr("land.discovered", {{"village", stop.name}})), giveExperience(registry, 5.f);
                 }
 
                 // Jemand spricht mit ihr, eine Truhe geht auf, ein Tor führt in den Ort
@@ -447,7 +452,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                         const std::string village = own == land.errands.end() ? std::string() : own->stop;
                         for (const auto& one : land.errands) // etwas für dieses Dorf dabei?
                             if (!spoken && one.kind == Errand::Bring && one.target == village && now.step(one.id) == Land::Taken) {
-                                say(one, true, one.thanks);
+                                say(one, true, errandWords(one.thanks, one));
                                 now.who = own->who;
                                 now.face = own->woman ? "villager-woman" : "villager";
                                 reward(one);
@@ -456,11 +461,11 @@ inline fuhgame::project::NativeSystem landSystem() {
                         if (!spoken && own != land.errands.end()) {
                             const int state_ = now.step(own->id);
                             if (state_ == 0) {
-                                say(*own, false, own->ask);
+                                say(*own, false, errandWords(own->ask, *own));
                                 now.errands[own->id] = Land::Taken;
                                 now.tracked = own->id;
                                 sound("errand.taken");
-                            } else if (state_ == Land::Ready) say(*own, false, own->thanks), reward(*own);
+                            } else if (state_ == Land::Ready) say(*own, false, errandWords(own->thanks, *own)), reward(*own);
                             else if (state_ == Land::Taken) say(*own, false, tr("errand.where", {{"task", errandTask(*own, state_)}, {"way", wayText(now.at, errandGoal(*own, state_))}})), now.tracked = own->id;
                             else say(*own, false, tr("errand.nothing"));
                         }
@@ -660,6 +665,7 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
     hud.board = std::move(board);
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Eine Zeile für Protokoll und Tests.
 inline std::string landText(const fuhgame::entity::Registry& registry) {
     const Land now = currentLand(registry);
@@ -668,6 +674,7 @@ inline std::string landText(const fuhgame::entity::Registry& registry) {
     return "Land " + std::to_string(int(now.at.x)) + "/" + std::to_string(int(now.at.y)) + (now.around.empty() ? "" : ", " + now.around) + ", Aufträge " + std::to_string(open) + " offen, " + std::to_string(done) + " erledigt" + (now.message.empty() ? "" : ". " + now.message);
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string landTask(const fuhgame::entity::Registry& registry) {
     const Land now = currentLand(registry);
     const auto* one = land.errand(now.tracked);

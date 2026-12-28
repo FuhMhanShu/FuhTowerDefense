@@ -137,6 +137,7 @@ inline fuhgame::project::NativeSystem fireSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll und Tests: wie viele Stellen brennen und wie oft gezündet wurde.
 inline std::string fireText(const fuhgame::entity::Registry& registry) {
     Fires fires;

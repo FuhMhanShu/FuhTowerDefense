@@ -202,6 +202,7 @@ inline void endlessHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     }
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll und Tests.
 inline std::string endlessText(const fuhgame::entity::Registry& registry) {
     if (!endlessGame(registry)) return {};

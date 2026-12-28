@@ -171,6 +171,7 @@ inline fuhgame::project::NativeSystem daySystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string clockText(const fuhgame::entity::Registry& registry) {
     const Clock clock = currentClock(registry);
     const std::string when = std::to_string(clock.day) + " (" + std::to_string(int(clock.hour) % 24) + " Uhr, " +

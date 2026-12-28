@@ -210,6 +210,7 @@ inline std::string heroDoing(const fuhgame::runtime::Hero& hero, const HeroOrder
          : !hero.done || hero.walking ? "hero.walks" : "hero.waits");
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string heroText(const fuhgame::entity::Registry& registry) {
     HeroOrders orders;
     registry.each<HeroOrders>([&](fuhgame::entity::Entity, const HeroOrders& value) { orders = value; });

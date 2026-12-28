@@ -91,6 +91,13 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
+## Sprache wählen
+
+Im Startbildschirm oder in der Pause (**Esc**) wechselt **Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start
+gilt die Sprache deines Systems, wenn es sie hier gibt, sonst Deutsch.
+
+![Reisekarte und Aspekte auf Englisch](../images/englisch.jpg)
+
 ## Grafik einstellen
 
 Im Startbildschirm oder in der Pause (**Esc**) führt **Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur, Partikel und mehr. Die Wirkung ist

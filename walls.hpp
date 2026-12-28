@@ -37,7 +37,7 @@ inline int percent(const Walls& walls, const std::string& id) {
     return full > 0.f ? std::max(1, int(std::ceil(100.f * walls.health.at(id) / full))) : 0;
 }
 
-/// Was der nächste Klick auf den Abschnitt täte.
+/// Protokoll: was der nächste Klick auf den Abschnitt täte.
 inline std::string offer(const Walls& walls, const std::string& id) {
     const int stage = walls.stage.at(id);
     if (stage > 0 && walls.health.at(id) < stageOf(id, stage).health)
@@ -212,6 +212,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string wallText(const fuhgame::entity::Registry& registry) {
     Walls walls;
     registry.each<Walls>([&](fuhgame::entity::Entity, const Walls& value) { walls = value; });

@@ -48,6 +48,7 @@ inline std::string skillEffect(int branch, int level) {
     return tr("skill.effect.special", {{"reload", percent(reloadBonus[at])}, {"splash", percent(splashBonus[at])}, {"slow", percent(slowBonus[at])}, {"mana", percent(manaBonus[at])}});
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Anzeige des geöffneten Zweigs; die Engine erlaubt höchstens 120 Byte je Zeile.
 inline std::string skillLine(const Skills& learned, int branch, const std::string& message) {
     const int level = learned[std::size_t(branch)];

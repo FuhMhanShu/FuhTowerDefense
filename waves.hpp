@@ -306,12 +306,14 @@ inline fuhgame::project::NativeSystem waveSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string arrivedText(const fuhgame::entity::Registry& registry) {
     int arrived = 0, lives = 0;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& waves) { arrived = waves.arrived; lives = waves.lives; });
     return "durchgebrochen: " + std::to_string(arrived) + ", Leben " + std::to_string(lives);
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string defeatedText(const fuhgame::entity::Registry& registry) {
     Waves waves;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& value) { waves = value; });

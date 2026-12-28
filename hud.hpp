@@ -236,7 +236,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         if (places.line >= 0) {
             const auto& kind = lineKinds[places.line];
             const auto& cost = firstStage(kind).cost;
-            info = {firstStage(kind).model, std::string(kind.name) + " ziehen", "", -1.f, ""};
+            info = {firstStage(kind).model, tr("place.drawing", {{"what", kind.name}}), "", -1.f, ""};
             if (!places.started) info.text = tr(kind.one ? "place.how-gate" : "place.how-line");
             else info.text = places.shown == 0 ? tr("place.nothing-fits") : trn("place.pieces", places.shown, {{"cost",
                              costText({cost.wood * places.shown, cost.stone * places.shown, cost.iron * places.shown})}});
@@ -244,8 +244,8 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             hud.actions.push_back({"place-stop", "close", tr("place.finish")});
         } else if (places.active()) {
             const bool turns = places.trap >= 0 && std::string(trapKinds[std::size_t(places.trap)].id) != "barrel";
-            info = places.tower >= 0 ? fuhgame::hud::HudInfo{towerTypes[std::size_t(places.tower)].id, std::string(towerTypes[std::size_t(places.tower)].name) + " setzen", "", -1.f, ""}
-                                     : fuhgame::hud::HudInfo{trapKinds[std::size_t(places.trap)].id, std::string(trapKinds[std::size_t(places.trap)].name) + " setzen", "", -1.f, ""};
+            info = places.tower >= 0 ? fuhgame::hud::HudInfo{towerTypes[std::size_t(places.tower)].id, tr("place.placing", {{"what", towerTypes[std::size_t(places.tower)].name}}), "", -1.f, ""}
+                                     : fuhgame::hud::HudInfo{trapKinds[std::size_t(places.trap)].id, tr("place.placing", {{"what", trapKinds[std::size_t(places.trap)].name}}), "", -1.f, ""};
             info.text = tr("place.how") + (turns ? " " + tr("place.how-turn") : "");
             if (turns) hud.actions.push_back({"place-turn", "turn", tr("place.turn"), "R"});
             hud.actions.push_back({"place-stop", "close", tr("place.cancel")});

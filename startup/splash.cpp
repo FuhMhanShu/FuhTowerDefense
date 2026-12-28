@@ -2,6 +2,7 @@
 #include "sequence.hpp"
 #include "movie.hpp"
 #include "../comicfont.hpp"
+#include "../texts.hpp"
 
 #include <fuhgl/window.hpp>
 #include <fuhgl/gl/state.hpp>
@@ -136,20 +137,20 @@ void engine(Canvas& c,double t) {
     c.text("Powered by",640,509,22,alpha(muted,b),true);
     c.text("FuhGameEngine",640,539,50,alpha(gold,b),true);
     c.text("by FuhMhanShu",640,598,26,alpha(white,b),true);
-    c.text("PolyForm Noncommercial 1.0.0  |  Alle Rechte vorbehalten",640,633,19,alpha(muted,b),true);
+    c.text(tr("splash.rights"),640,633,19,alpha(muted,b),true);
 }
 void libraries(Canvas& c) {
     c.background();
     c.text("Powered by",640,40,22,muted,true);
-    c.text("Technologie & Lizenzen",640,75,47,gold,true);
-    c.text("Verwendete Bibliotheken und Schrift",640,137,23,white,true);
-    struct Credit {const char* name;const char* license;};
+    c.text(tr("splash.licenses"),640,75,47,gold,true);
+    c.text(tr("splash.libraries"),640,137,23,white,true);
+    struct Credit {const char* name;std::string license;};
     const Credit entries[]={
         {"FuhGameEngine","FuhMhanShu · PolyForm Noncommercial 1.0.0"},
         {"FuhGlGraphics","FuhMhanShu · PolyForm Noncommercial 1.0.0"},
         {"FuhGLCore","FuhMhanShu · PolyForm Noncommercial 1.0.0"},
 #if TD_STARTUP_BULLET
-        {"Bullet Physics","zlib · weitere MIT- und BSD-Hinweise"},
+        {"Bullet Physics",tr("splash.bullet")},
 #endif
 #if TD_STARTUP_MINIAUDIO
         {"miniaudio","David Reid · MIT-0 / Public Domain"},
@@ -168,11 +169,11 @@ void libraries(Canvas& c) {
         c.text(item.name,x+19,y+6,30,white);
         c.text(item.license,x+19,y+44,17,muted);
     }
-    c.text("Geodaten: © OpenStreetMap contributors (ODbL) · GeoSN (dl-de/by-2-0, Daten verändert)",640,578,19,white,true);
+    c.text(tr("splash.geodata"),640,578,19,white,true);
     c.text("Terrain Tiles: Mapzen/Tilezen · EU-DEM, USGS, NOAA · font8x8: Public Domain",640,606,19,muted,true);
-    c.text("Vollständige Urheber- und Lizenztexte: CREDITS.md und licenses/",640,635,18,gold,true);
+    c.text(tr("splash.full"),640,635,18,gold,true);
 }
-void skipHint(Canvas& c){c.text("Leertaste / Enter / Esc: Weiter",640,678,19,muted,true);}
+void skipHint(Canvas& c){c.text(tr("splash.skip"),640,678,19,muted,true);}
 
 // The audio callback is lock-free and never allocates. The consumed sample
 // clock keeps the video close to the soundtrack; unavailable audio is harmless.

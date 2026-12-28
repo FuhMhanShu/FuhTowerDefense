@@ -85,6 +85,7 @@ inline fuhgame::project::NativeSystem skillSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Leer, solange der Skillbaum zu ist.
 inline std::string skillText(const fuhgame::entity::Registry& registry) {
     SkillTree tree;

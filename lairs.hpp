@@ -218,6 +218,7 @@ inline std::string lairFight(const fuhgame::entity::Registry& registry) {
     return fight;
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Meldung, solange es eine gibt, sonst wie viele Fundorte noch unberührt sind.
 inline std::string lairText(const fuhgame::entity::Registry& registry) {
     if (onLand(registry)) return {};

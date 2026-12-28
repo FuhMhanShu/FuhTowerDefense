@@ -72,7 +72,9 @@ int main(int argc, char** argv) {
         if (const auto beside = project::executablePath(argv[0]).parent_path() / "game"; std::filesystem::exists(beside / "project.json", ignored)) folder = beside;
     for (int i = 1; i < argc; ++i)
         if (argv[i][0] != '-' && std::filesystem::exists(std::filesystem::path(argv[i]) / "project.json")) { folder = argv[i]; break; }
-    if (!runtime::loadTexts(folder, error)) { std::cerr << "Texte ungültig: " << error << '\n'; return 1; }
+    if (runtime::loadTexts(folder, error) && runtime::languages().empty()) error = "texts/languages.json fehlt";
+    if (!error.empty()) { std::cerr << "Texte ungültig: " << error << '\n'; return 1; }
+    runtime::setLanguage(runtime::wantedLanguage(runtime::saveGameDirectory("fuh-tower-defense"))); // für den Startbildschirm, der Player wählt gleich selbst
     if (!towerdefense::loadBalance((folder / "balance.json").string(), error)) {
         std::cerr << "Spielwerte ungültig: " << error << '\n';
         return 1;
@@ -174,7 +176,7 @@ int main(int argc, char** argv) {
         if (const auto story = towerdefense::storyText(registry); !story.empty()) lines.push_back(story);
         if (const auto storm = towerdefense::endlessText(registry); !storm.empty()) lines.push_back(storm);
         auto loot = towerdefense::lootText(registry);
-        if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size());
+        if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size()); // Protokoll
         if (const auto rage = towerdefense::rageText(registry); !rage.empty()) loot.front() += ", " + rage;
         for (auto& line : loot) lines.push_back(std::move(line));
         shortened(lines);

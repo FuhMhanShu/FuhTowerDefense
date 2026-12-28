@@ -107,6 +107,7 @@ inline fuhgame::project::NativeSystem lootSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::vector<std::string> lootText(const fuhgame::entity::Registry& registry) {
     Loot loot;
     registry.each<Loot>([&](fuhgame::entity::Entity, const Loot& value) { loot = value; });

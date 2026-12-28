@@ -247,6 +247,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     hud.board = std::move(board);
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll, Tests und Editor.
 inline std::string journeyText(const fuhgame::entity::Registry& registry) {
     const std::string level = currentLevel(registry).id;

@@ -6,7 +6,7 @@
 int main() {
     using namespace towerdefense;
     std::string error;
-    if (!loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
+    if (!fuhgame::runtime::loadTexts(".", error) || !loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
     int failures = 0;
     const auto check = [&](bool ok, const std::string& what) { if (!ok) { std::cerr << "FEHLER: " << what << '\n'; ++failures; } };
     // Alles, was gerade dran ist, der Reihe nach erzählen.
@@ -24,7 +24,7 @@ int main() {
     // Jede Szene hat Text, jeder Ort eine Begrüßung und einen Abschied, jedes Teil genau eine Szene.
     for (const auto& scene : scenes) {
         check(!scene.lines.empty() && (scene.when.rfind("king-", 0) != 0 || scene.lines.size() == 1), scene.id + ": Zeilen");
-        for (const auto& line : scene.lines) check(!line.text.empty() && line.text.size() < 190, scene.id + ": Zeile passt in die Sprechtafel");
+        for (const auto& line : scene.lines) check(!line.text.empty() && line.text.words.size() < 190, scene.id + ": Zeile passt in die Sprechtafel");
     }
     const auto count = [](auto fits) { return std::count_if(scenes.begin(), scenes.end(), fits); };
     for (const auto& place : places) if (!place.level.empty() && scenes.size()) {
@@ -63,7 +63,7 @@ int main() {
         tell(there, story);
         check(story.parts.size() == before + 1, std::string(place) + ": bringt ein Teil");
     }
-    check(!story.complete() && storyGoal(story, journey) == bellParts[1].hint, "es fehlt noch das Erz");
+    check(!story.complete() && storyGoal(story, journey) == bellParts[1].hint.str(), "es fehlt noch das Erz");
     check(tell(now, story).empty(), "Marga wartet auf das letzte Teil");
     auto cave = at("drachenhoehle", 1);
     cave.cellar = cave.looted = true;

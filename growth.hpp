@@ -186,7 +186,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                         if (clock.pushed("worn-" + std::to_string(slot))) sold(dropGear(growth, slot), tr("gear.bag-full"));
                     for (std::size_t i = 0; i < growth.bag.size(); ++i) { // ein Klick je Schritt, die Nummern rücken nach
                         if (clock.pushed("bag-" + std::to_string(i))) { sold(wearGear(growth, i), tr("gear.bag-full")); break; }
-                        if (clock.pushed("bag-" + std::to_string(i) + ".alt")) { const std::string name = gearName(growth.bag[i]); sold(sellGear(growth, i), name + " verkauft"); break; }
+                        if (clock.pushed("bag-" + std::to_string(i) + ".alt")) { const std::string name = gearName(growth.bag[i]); sold(sellGear(growth, i), tr("gear.one-sold", {{"item", name}})); break; }
                     }
                     if (clock.pushed("bag-tidy")) bagTidy(growth.bag);
                     if (clock.pushed("bag-clear")) { // Gewöhnliches und Seltenes, das sie nicht stärker macht

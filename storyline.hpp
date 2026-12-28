@@ -331,6 +331,7 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
     hud.board = std::move(board);
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll und Tests.
 inline std::string storyText(const fuhgame::entity::Registry& registry) {
     const Story now = currentStory(registry);

@@ -39,6 +39,7 @@ struct BuildSelection {
     float attackedHealth = 0.f;         // Anteil 0..1, 0 = zerstört
 };
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Was der nächste Klick auf den Platz täte.
 inline std::string towerOffer(const BuildSelection& selection, const std::string& slot) {
     const auto price = [](int gold) { return " (" + std::to_string(gold) + " Gold)"; };
@@ -253,7 +254,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                         registry.get<runtime::Obstacle>(entity)->health = full;
                     });
                     selection.pending.clear();
-                    selection.message = (fresh ? "Gebaut. " : "Ausgebaut. ") + towerOffer(selection, slot);
+                    selection.message = (fresh ? "Gebaut. " : "Ausgebaut. ") + towerOffer(selection, slot); // Protokoll
                 }
                 if (!refused.empty()) {
                     selection.pending.clear();
@@ -263,7 +264,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 const int orders = currentClock(registry).towerOrders;
                 if (orders != selection.orders && (selection.slot.empty() || !selection.built.count(selection.slot))) {
                     selection.type = (selection.type + orders - selection.orders) % int(towerTypes.size());
-                    if (selection.slot.empty()) selection.message = "Nächster Turm: " + towerTypes[std::size_t(selection.type)].name.str();
+                    if (selection.slot.empty()) selection.message = "Nächster Turm: " + towerTypes[std::size_t(selection.type)].name.str(); // Protokoll
                     else selection.message = towerOffer(selection, selection.slot);
                 }
                 selection.orders = orders;
@@ -272,7 +273,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                 for (int type = 0; type < int(towerTypes.size()); ++type) {
                     if (!clock.pushed("tower-" + std::to_string(type))) continue;
                     selection.type = type;
-                    if (selection.slot.empty()) selection.message = "Nächster Turm: " + towerTypes[std::size_t(type)].name.str();
+                    if (selection.slot.empty()) selection.message = "Nächster Turm: " + towerTypes[std::size_t(type)].name.str(); // Protokoll
                     else if (!selection.built.count(selection.slot)) clicks.push_back(selection.slot);
                 }
                 if (clock.pushed("upgrade") && selection.built.count(selection.slot)) clicks.push_back(selection.slot);
@@ -311,6 +312,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::vector<std::string> selectionText(const fuhgame::entity::Registry& registry) {
     BuildSelection state;
     registry.each<BuildSelection>([&](fuhgame::entity::Entity, const BuildSelection& value) { state = value; });

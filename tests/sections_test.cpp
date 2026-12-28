@@ -5,7 +5,7 @@
 int main() {
     using namespace towerdefense;
     std::string error;
-    if (!loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
+    if (!fuhgame::runtime::loadTexts(".", error) || !loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
     // Der Anfangsbestand steht in game.json.
     std::ifstream file("game.json", std::ios::binary);
     fuhglgraphics::io::Json game;

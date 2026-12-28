@@ -15,7 +15,7 @@ int main(int argc, char** argv) {
     using namespace towerdefense;
     using namespace fuhgame;
     std::string error;
-    if (!loadBalance("balance.json", error) || !loadLand(".", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
+    if (!fuhgame::runtime::loadTexts(".", error) || !loadBalance("balance.json", error) || !loadLand(".", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
     int failures = 0;
     const auto check = [&](bool ok, const std::string& what) { if (!ok) { std::cerr << "FEHLER: " << what << '\n'; ++failures; } };
 

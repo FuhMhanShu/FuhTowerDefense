@@ -232,6 +232,7 @@ inline fuhgame::project::NativeSystem powerSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll und Tests.
 inline std::string rageText(const fuhgame::entity::Registry& registry) {
     const Rage rage = currentRage(registry);
