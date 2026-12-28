@@ -66,7 +66,10 @@ int main(int argc, char** argv) {
     using namespace fuhgame;
     std::string error;
     // Die Spielwerte liegen im Projektordner; wie die Engine ihn findet: das erste Argument, das einer ist, sonst hier.
+    // Im fertigen Paket liegt das Spiel im Ordner game/ neben dem Programm, dann genügt ein Doppelklick.
     std::filesystem::path folder = ".";
+    if (std::error_code ignored; !std::filesystem::exists(folder / "project.json", ignored))
+        if (const auto beside = project::executablePath(argv[0]).parent_path() / "game"; std::filesystem::exists(beside / "project.json", ignored)) folder = beside;
     for (int i = 1; i < argc; ++i)
         if (argv[i][0] != '-' && std::filesystem::exists(std::filesystem::path(argv[i]) / "project.json")) { folder = argv[i]; break; }
     if (!towerdefense::loadBalance((folder / "balance.json").string(), error)) {

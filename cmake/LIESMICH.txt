@@ -1,0 +1,15 @@
+Call of the Vogt
+================
+
+Start:    „Call of the Vogt“ doppelklicken. Der erste Start dauert länger, das Spiel rechnet dann einmalig seine Figuren aus.
+Hilfe:    Das Tutorial beginnt von selbst. Esc öffnet das Menü mit Grafik und Lautstärke.
+Zu langsam? Menü > Grafik > Einfache Grafik.
+
+Spielstände liegen getrennt vom Spiel:
+  Windows  %APPDATA%\FuhGame\fuh-tower-defense
+  Linux    ~/.local/share/FuhGame/fuh-tower-defense
+
+Braucht eine Grafikkarte mit OpenGL 3.3, besser 4.x, und einen aktuellen Grafiktreiber.
+
+Lizenzen und Quellen: Ordner licenses, zuerst CREDITS.md.
+Kartendaten (c) OpenStreetMap contributors (ODbL).

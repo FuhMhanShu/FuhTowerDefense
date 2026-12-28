@@ -1,0 +1,85 @@
+# Fertige Pakete für Spieler (docs/paket.md): bauen, auspacken oder installieren, starten.
+name: Pakete
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['cmake/**', 'CMakeLists.txt', 'main.cpp', 'engine.commit', 'startup/**', 'licenses/**', 'tools/paket_pruefen.py', '.github/workflows/paket.yml']
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paket:
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22.04: Das Programm läuft dann auch auf älteren Linux-Fassungen.
+        os: [ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine im festgepinnten Stand holen
+        shell: bash
+        run: |
+          git clone -q https://github.com/FuhMhanShu/FuhGameEngine.git ../FuhGameEngine
+          git -C ../FuhGameEngine checkout -q "$(tr -d '\r\n' < engine.commit)"
+      - name: Bauen
+        shell: bash
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTD_PAKET=ON
+          cmake --build build --config Release --parallel 4 --target fuh_tower_defense
+      - name: Packen
+        shell: bash
+        working-directory: build
+        run: |
+          "$(dirname "$(command -v cmake)")/cpack" -C Release
+          ls -la Call-of-the-Vogt-*
+
+      - name: Linux, auspacken und starten
+        if: runner.os == 'Linux'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1 libgl1-mesa-dri libx11-6
+          mkdir "$RUNNER_TEMP/Spiele Ö" && tar xzf build/Call-of-the-Vogt-*.tar.gz -C "$RUNNER_TEMP/Spiele Ö"
+          ordner=$(dirname "$(find "$RUNNER_TEMP/Spiele Ö" -name LIESMICH.txt)")
+          xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/paket_pruefen.py "$ordner"
+
+      # Die Maschinen haben keine Grafikkarte; Mesa rechnet das Bild. Es liegt nur neben der Testinstallation, nie im Paket.
+      - name: Windows, Mesa zum Prüfen
+        if: runner.os == 'Windows'
+        shell: bash
+        run: /c/msys64/usr/bin/bash -lc "pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-mesa"
+      - name: Windows, installieren und starten
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-Item build/Call-of-the-Vogt-*.exe
+          $ziel = "$env:RUNNER_TEMP\Spiele Ö\Call of the Vogt"
+          Start-Process -Wait $setup.FullName -ArgumentList "/S /D=$ziel"
+          Copy-Item C:\msys64\ucrt64\bin\opengl32.dll $ziel
+          $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+          $env:GALLIUM_DRIVER = "llvmpipe"
+          python tools/paket_pruefen.py $ziel
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Remove-Item "$ziel\opengl32.dll"
+          Start-Process -Wait "$ziel\Uninstall.exe" -ArgumentList "/S _?=$ziel"
+          if (Test-Path "$ziel\Call of the Vogt.exe") { throw "Die Deinstallation lässt das Spiel liegen" }
+
+      # In einem öffentlichen Repo könnte jeder das Spiel herunterladen, das widerspricht der Lizenz.
+      - name: Paket ablegen
+        if: github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: Call-of-the-Vogt-${{ runner.os }}
+          path: |
+            build/Call-of-the-Vogt-*.exe
+            build/Call-of-the-Vogt-*.zip
+            build/Call-of-the-Vogt-*.tar.gz
+          retention-days: 14
