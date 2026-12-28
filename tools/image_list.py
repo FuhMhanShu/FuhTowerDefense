@@ -174,10 +174,10 @@ def pictures():
     add("geschichte-gespraech", scene("adorf", "wait:120", hud=True, extra=big))
     add("geschichte-chronik", scene("adorf", "wait:120", "key:m", "wait:5", "hud:chronicle", "wait:5", hud=True, extra=big))
     add("geschichte-moosmann", scene("syrau", "stumpf", "until:Stümpfe_1:3000", "wait:200", "look:stumpf:32", "view:26/200/11", "wait:2", hud=True, extra=big))
-    for name, ticks, along in (("schoeneck", 1000, 72), ("schneckenstein", 2180, 72), ("erlbach", 1600, 72)):  # der Anführer im Fackelschein
+    for name, ticks, along in (("schoeneck", 1000, 82), ("schneckenstein", 2180, 84), ("erlbach", 1600, 80)):  # der Anführer im Fackelschein
         x, z = Field(PLACES[name]).at(along, 0)
-        add(f"sage-{name}", scene(name, "key:n", f"wait:{ticks}", f"look:{x:g}/{z:g}:17", f"view:13/{(250 - PLACES[name]['richtung']) % 360}/48", band=True, extra=("--size", "1280x720")), size=(1280, 720))
-    add("sagenorte", *[ort(name) for name in ("schoeneck", "schneckenstein", "erlbach")], columns=1, size=(1280, 720))
+        add(f"sage-{name}", scene(name, "key:n", f"wait:{ticks}", f"look:{x:g}/{z:g}:30", f"view:13/{(250 - PLACES[name]['richtung']) % 360}/22", band=True, extra=("--size", "1280x720")), size=(1280, 720))
+    add("sagenorte", *[ort(name) for name in ("schoeneck", "schneckenstein", "erlbach")], columns=1, size=(1100, 1900))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "until:Tag_2:16000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))

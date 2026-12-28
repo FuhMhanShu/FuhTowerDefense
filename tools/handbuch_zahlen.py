@@ -18,6 +18,7 @@ MAUERN = {"fence": "Zaun", "palisade": "Palisade", "stone-wall": "Steinmauer", "
 FALLEN = {"boulder": "Rollstein", "barrel": "Ölfass", "beam": "Balkenfalle"}
 
 
+SAGEN = {"hunter": "Wilder Jäger", "giant": "Riese", "prince": "Verfluchter Fürst"}
 KAPELLE = {"fiddler": "Geiger", "drummer": "Trommler", "tubist": "Tubist", "maestro": "Kapellmeister"}
 
 
@@ -69,8 +70,11 @@ def tabellen():
         return f"alle im Umkreis von {zahl(a['radius'])} m: " + ", ".join(teile)
     out["kapelle"] = tabelle(["Musikant", "Tempo", "Leben", "Gold", "Durchbruch kostet", "Wirkung"], [
         [n, f"{zahl(tempo(i))} m/s", zahl(e["health"]), zahl(e["gold"]), leben(e["lives"]), wirkung(e)] for i, n in KAPELLE.items() for e in [b["enemies"][i]]])
+    out["sagen"] = tabelle(["Anführer", "Tempo", "Leben", "Schaden an Mauern", "Gold", "Skillpunkte", "Durchbruch kostet", "Ruft zweimal"], [
+        [n, f"{zahl(tempo(i))} m/s", zahl(e["health"]), f"{zahl(e['strength'])} je s", zahl(e["gold"]), str(e["points"]), leben(e["lives"]), f"{e['helpers']} {GEGNER[e['helper']]}"]
+        for i, n in SAGEN.items() for e in [b["enemies"][i]]])
     for ort, eigene in b["placeNights"].items():
-        alle = {**GEGNER, **KAPELLE}
+        alle = {**GEGNER, **KAPELLE, **SAGEN}
         da = {i: n for i, n in alle.items() if any(p.get(i) for nacht in eigene for p in nacht)}
         out[f"naechte-{ort}"] = tabelle(["Nacht", "Pulks", *da.values(), "zusammen"], [
             [str(k + 1), str(len(nacht)), *[str(sum(p.get(i, 0) for p in nacht) or "–") for i in da], str(sum(p.get(i, 0) for p in nacht for i in da))] for k, nacht in enumerate(eigene)])

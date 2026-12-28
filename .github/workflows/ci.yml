@@ -212,6 +212,15 @@ jobs:
             grep -q "Spawned 21, removed 21" $place.log
             grep -q "NPC steps into water or walls: 0" $place.log
           done
+          # Die Orte der Sagen: dasselbe, und am Ende kommt ihr eigener Anführer (tests/klein: eine Nacht).
+          for pair in schoeneck:hunter schneckenstein:giant erlbach:prince; do
+            place=${pair%%:*}
+            run --level $place --pick chest-1,chest-2,chest-3,until:Kisten_voll:_0:5000,lair-3,until:Höhle:_+:6000,key:n --ticks 8000 | tee $place.log
+            if grep -Eq "Never shown|not there|found no way|Unknown model|Cannot spawn|^No sound" $place.log; then exit 1; fi
+            grep -q "Spawned 18, " $place.log
+            grep -q "NPC steps into water or walls: 0" $place.log
+            grep -Eq "^Cues:.* ${pair##*:}.comes=1 .*voice.${pair##*:}=" $place.log
+          done
           # Ein geladener Spielstand führt zur selben Nacht.
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night1.json
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,save && run --pick load,key:n,until:Tag_2:9000,save && cp saves/*/quick.json night2.json
