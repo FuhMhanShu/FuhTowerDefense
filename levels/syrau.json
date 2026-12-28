@@ -1162,6 +1162,8 @@
       "trees": 5500,
       "bushes": 6000,
       "treeSpacing": 4,
+      "climate": "temperate",
+      "conifers": 0.35,
       "treeSize": 1.5,
       "variants": 3,
       "grass": 150000,

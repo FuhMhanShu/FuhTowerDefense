@@ -78,8 +78,10 @@ inline bool startsWith(const std::string& id, std::initializer_list<const char*>
 inline bool isBuildPlace(const std::string& id) { return startsWith(id, {"tower-slot-", "wall-", "gate-", "ditch-", "boulder-", "barrel-", "beam-"}); }
 inline bool isHeroPlace(const std::string& id) { return startsWith(id, {"chest-", "lair-", "gruft", "treppe", "riss", "stumpf"}); }
 
+inline int weatherPlace = -1; ///< Ort des laufenden Levels, entscheidet über Nebelnächte
+
 inline WeatherKind currentWeather(const Clock& clock) {
-    return clock.preview >= 0 ? WeatherKind(clock.preview) : plannedWeather(clock.day, clock.phase, clock.time);
+    return clock.preview >= 0 ? WeatherKind(clock.preview) : plannedWeather(clock.day, clock.phase, clock.time, weatherPlace);
 }
 
 inline fuhgame::project::NativeSystem daySystem() {
@@ -94,7 +96,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     const Clock begin = kept<Clock>(registry, "clock");
                     const Weather look = weatherLook(currentWeather(begin));
                     runtime::Daylight sky;
-                    if (begin.time > 0.0) sky.clouds = look.clouds, sky.rain = look.rain, sky.storm = look.storm;
+                    if (begin.time > 0.0) sky.clouds = look.clouds, sky.rain = look.rain, sky.storm = look.storm, sky.fog = look.fog;
                     registry.emplace<Clock>(state, begin);
                     registry.emplace<runtime::Daylight>(state, sky);
                 }
@@ -138,6 +140,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                 tutorialNights = onTutorial(registry);
                 if (!currentLevel(registry).dungeon) {
                     nightPlace = currentLevel(registry).id;
+                    weatherPlace = tutorialNights ? -1 : placeOf(currentLevel(registry).id);
                     registry.each<Journey>([&](entity::Entity, const Journey& journey) { if (journey.calling) nightPlace = bellNight; });
                 }
                 if (tutorialNights) { // schönes Wetter; der Tag wartet, bis der Spieler so weit ist
@@ -163,6 +166,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                 sky.clouds += std::clamp(goal.clouds - sky.clouds, -drift, drift);
                 sky.rain += std::clamp(goal.rain - sky.rain, -drift, drift);
                 sky.storm += std::clamp(goal.storm - sky.storm, -drift, drift);
+                sky.fog += std::clamp(goal.fog * (clock.phase == Phase::Day ? 0.6f : 1.f) - sky.fog, -drift, drift);
                 *registry.get<Clock>(state) = clock;
             }};
 }

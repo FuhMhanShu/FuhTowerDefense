@@ -10,6 +10,17 @@ int main() {
     check(plannedWeather(1, Phase::Day, 0) == WeatherKind::Sunny, "Tag 1 beginnt sonnig");
     check(plannedWeather(2, Phase::Night, 0) == WeatherKind::Rain, "Nacht 2 regnet");
     check(plannedWeather(3, Phase::Night, 0) == WeatherKind::Thunder, "Nacht 3 Gewitter");
+    for (int place = 0; place < 10; ++place) {
+        int fog = 0;
+        for (int day = 1; day <= 12; ++day) {
+            const bool night = plannedWeather(day, Phase::Night, 0, place) == WeatherKind::Fog;
+            fog += night;
+            check(!night || day > 1, "Die erste Nacht bleibt klar");
+            check((plannedWeather(day + 1, Phase::Day, 1, place) == WeatherKind::Fog) == night, "Morgennebel nur nach einer Nebelnacht");
+            check(plannedWeather(day, Phase::Day, daySeconds * .5, place) != WeatherKind::Fog, "Mittags ist der Nebel weg");
+        }
+        check(fog >= 3 && fog <= 4, "Etwa jede dritte Nacht ist neblig");
+    }
     check(std::abs(hourAt(Phase::Day, daySeconds) - hourAt(Phase::Dusk, 0)) < 0.01f, "Tag geht in Dämmerung über");
     // Zwei Tage samt früh gestarteter Nacht: nie rückwärts außer am Tageswechsel, nie ein Sprung.
     float hour = 7.f;

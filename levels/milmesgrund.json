@@ -547,6 +547,7 @@
       "trees": 5200,
       "bushes": 3800,
       "treeSpacing": 4,
+      "conifers": 0.2,
       "treeSize": 1.5,
       "variants": 3,
       "grass": 170000,

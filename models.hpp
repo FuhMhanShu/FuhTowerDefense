@@ -91,9 +91,10 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
     const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
-    const auto glowing = [](const char* name, std::vector<fuhgl::render::MeshData> frames, fuhgl::math::Vec3 light) {
+    const auto glowing = [](const char* name, std::vector<fuhgl::render::MeshData> frames, fuhgl::math::Vec3 light, bool beside = false) {
         Model model{name, std::move(frames), 0.f};
         model.shine[0] = light.x, model.shine[1] = light.y, model.shine[2] = light.z;
+        model.besideEffect = beside;
         return model;
     };
     const auto halved = [](std::vector<fuhgl::render::MeshData> frames) {
@@ -139,8 +140,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"catapult-shot", weapons::boulder(), 0.f},
             Model{"catapult-hit", weapons::rockHit(towerTypes[1].levels[0].splash), 0.f},
             Model{"frost", frames11.get(), 0.f},
-            Model{"frost-shot", weapons::iceShard(), 0.f},
-            Model{"frost-hit", weapons::iceHit(towerTypes[2].levels[0].splash), 0.f},
+            glowing("frost-shot", weapons::iceShard(), {.05f, .16f, .30f}, false),
+            glowing("frost-hit", weapons::iceHit(towerTypes[2].levels[0].splash), {.02f, .07f, .13f}, true),
             Model{"chest", frames13.get(), 0.f},
             Model{"base", props::baseFrames(castle.rest), 0.f, castle.surface, "stone"},
             Model{"lantern", props::lanternFrames(), 0.f, {}, {}, 0.f, props::flame(1.15f, 1.75f, 5.f, 16.f)},
@@ -155,8 +156,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"lair-treasure", {props::lairTreasure(false), props::lairTreasure(true)}, 0.f},
             Model{"lair-cave", {props::lairCave(false), props::lairCave(true)}, 0.f},
             Model{"magic", frames12.get(), 0.f},
-            Model{"magic-shot", weapons::magicOrb(), 0.f},
-            Model{"magic-hit", weapons::magicHit(), 0.f},
+            glowing("magic-shot", weapons::magicOrb(), {.16f, .03f, .32f}, false),
+            glowing("magic-hit", weapons::magicHit(), {.10f, .02f, .20f}, true),
             Model{"boulder-site", {trapmodels::boulderSite()}, 0.f},
             Model{"boulder-armed", {trapmodels::boulderArmed(trapKinds[0].radius)}, 0.f},
             Model{"boulder-stone", {trapmodels::boulderStone(trapKinds[0].radius)}, 0.f},

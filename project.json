@@ -196,6 +196,58 @@
       "path": "assets/geo/syrau_features.json"
     },
     {
+      "id": "plauen-heightmap",
+      "path": "assets/geo/plauen.png"
+    },
+    {
+      "id": "plauen-features",
+      "path": "assets/geo/plauen_features.json"
+    },
+    {
+      "id": "greiz-heightmap",
+      "path": "assets/geo/greiz.png"
+    },
+    {
+      "id": "greiz-features",
+      "path": "assets/geo/greiz_features.json"
+    },
+    {
+      "id": "voigtsberg-heightmap",
+      "path": "assets/geo/voigtsberg.png"
+    },
+    {
+      "id": "voigtsberg-features",
+      "path": "assets/geo/voigtsberg_features.json"
+    },
+    {
+      "id": "mylau-heightmap",
+      "path": "assets/geo/mylau.png"
+    },
+    {
+      "id": "mylau-features",
+      "path": "assets/geo/mylau_features.json"
+    },
+    {
+      "id": "poehl-heightmap",
+      "path": "assets/geo/poehl.png"
+    },
+    {
+      "id": "poehl-features",
+      "path": "assets/geo/poehl_features.json"
+    },
+    {
+      "id": "magic-shot",
+      "path": "effects/magic-shot.vfx.json"
+    },
+    {
+      "id": "frost-shot",
+      "path": "effects/frost-shot.vfx.json"
+    },
+    {
+      "id": "fire-shot",
+      "path": "effects/fire-shot.vfx.json"
+    },
+    {
       "id": "barrel-blast",
       "path": "effects/barrel-blast.vfx.json"
     },
@@ -272,6 +324,22 @@
       "path": "effects/hero-bolt.vfx.json"
     },
     {
+      "id": "hero-spark",
+      "path": "effects/hero-spark.vfx.json"
+    },
+    {
+      "id": "hero-whirl",
+      "path": "effects/hero-whirl.vfx.json"
+    },
+    {
+      "id": "hero-cry",
+      "path": "effects/hero-cry.vfx.json"
+    },
+    {
+      "id": "hero-circle",
+      "path": "effects/hero-circle.vfx.json"
+    },
+    {
       "id": "hero-gold",
       "path": "effects/hero-gold.vfx.json"
     },
@@ -302,46 +370,6 @@
     {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
-    },
-    {
-      "id": "plauen-heightmap",
-      "path": "assets/geo/plauen.png"
-    },
-    {
-      "id": "plauen-features",
-      "path": "assets/geo/plauen_features.json"
-    },
-    {
-      "id": "greiz-heightmap",
-      "path": "assets/geo/greiz.png"
-    },
-    {
-      "id": "greiz-features",
-      "path": "assets/geo/greiz_features.json"
-    },
-    {
-      "id": "voigtsberg-heightmap",
-      "path": "assets/geo/voigtsberg.png"
-    },
-    {
-      "id": "voigtsberg-features",
-      "path": "assets/geo/voigtsberg_features.json"
-    },
-    {
-      "id": "mylau-heightmap",
-      "path": "assets/geo/mylau.png"
-    },
-    {
-      "id": "mylau-features",
-      "path": "assets/geo/mylau_features.json"
-    },
-    {
-      "id": "poehl-heightmap",
-      "path": "assets/geo/poehl.png"
-    },
-    {
-      "id": "poehl-features",
-      "path": "assets/geo/poehl_features.json"
     }
   ],
   "meshes": [

@@ -7,6 +7,7 @@
   aus OpenStreetMap.
 - **Vegetation:** 6.000 Bäume, 7.000 Büsche, 44.000 Grasbüschel. Wo sie wachsen, bestimmen Landnutzung,
   Klima und Straßen. Um Basis, Bauplätze, Kisten und Wegpunkte bleiben 10 m frei.
+- **Baumarten:** Laubbäume, dazu gruppenweise Fichten (`conifers`, etwa ein Drittel). Im Bild „high“ haben die Kronen echte Blätter und Nadelzweige.
 - **Wind:** 5 m/s, bei Regen stärker. Gras biegt sich deutlich, Büsche weniger, Bäume kaum.
 - **Ambient Life:** Vögel, Insekten und treibende Blätter am Tag, Glühwürmchen nachts, dazu passende
   Geräusche (Vögel, Grillen, Regen, Wind).
@@ -38,6 +39,9 @@
 - Modelle in `farm.hpp`, Listen im Level unter `world.landscape.fields` und `scenery`, Farbstärke unter `colour`.
 
 ## Mittelalterliche Stadt
+
+- **Kein Haus wie das andere:** Fachwerk, verbretterte Obergeschosse oder Giebel, Steinhäuser; Ziegel in vier Farbtönen, Schindeln oder Stroh, teils mit
+  Krüppelwalm. Stroh liegt fast nur auf frei stehenden Häusern, in den Gassen wäre die Brandgefahr zu groß.
 
 - **Häuser:** Die heutigen Umrisse bestimmen nur, wo Häuser stehen. Die Engine teilt sie in 7 bis 11 m breite
   Grundstücke und baut Fachwerkhäuser mit Steildach, Gauben und vorkragenden Stockwerken. Wände, Balken und

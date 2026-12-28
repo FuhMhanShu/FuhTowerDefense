@@ -125,6 +125,10 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
     const auto drops = [](HudPainter& p) { for (const float x : {.28f, .5f, .72f}) p.capsule({x, .70f}, {x - .06f, .86f}, .018f, .035f, {.36f, .66f, 1.f}); };
     add("rain", [&](auto& p) { drops(p); cloud(p, .5f, .42f, .36f, {.70f, .74f, .82f}); });
     add("storm", [&](auto& p) { cloud(p, .5f, .36f, .36f, {.50f, .52f, .62f}); p.polygon({{.52f, .46f}, {.34f, .74f}, {.48f, .74f}, {.40f, .97f}, {.68f, .64f}, {.54f, .64f}, {.64f, .46f}}, gold); });
+    add("fog", [&](auto& p) {
+        cloud(p, .5f, .34f, .30f, {.80f, .84f, .88f});
+        for (const auto& [x, y, r] : {std::array{.20f, .62f, .80f}, {.10f, .75f, .64f}, {.32f, .88f, .90f}}) p.capsule({x, y}, {r, y}, .038f, .038f, {.72f, .80f, .84f});
+    });
     add("moon", [](auto& p) {
         std::vector<P> line;
         for (int i = 0; i <= 24; ++i) { const float a = -1.15f - 4.0f * float(i) / 24.f; line.push_back({.48f + .36f * std::cos(a), .5f + .36f * std::sin(a)}); }
