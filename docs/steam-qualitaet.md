@@ -11,7 +11,7 @@ ihrer Reihenfolge und wann ein Paket fertig ist. Der Umfang von 1.0 steht in [Re
 | --- | --- | --- | --- |
 | Auslieferung | Pakete für Windows und Linux, in der CI gestartet (S1) | nie auf einem echten Spiele-PC | [Pakete](paket.md) |
 | Spielstände | überstehen Levelwechsel und Updates, Sicherungskopie (S2) | – | CI lädt nach einer Leveländerung |
-| Fenster und Eingabe | Vollbild, Auflösung 50 bis 150 % | kein Gamepad | keine Funktion in der Engine |
+| Fenster und Eingabe | Vollbild, Auflösung 50 bis 150 % | Gamepad ohne Probe am Gerät | – |
 | Sprache | einheitliches Deutsch | **kein Englisch**, rund 550 Anzeigetexte stehen im Code, dazu die Texte der JSON-Dateien | Zählung im Quelltext |
 | Barrierearmut | große Schrift, klare Symbole | keine Schriftgröße, keine Hilfe bei Farbsehschwäche | keine Einstellung vorhanden |
 | Animation | viele eigene Figuren, Gang, Schlag, Tod, Ausweichen | Einzelbilder ohne Zwischenbild und Übergang, keine Mimik | `visualFrame` wählt ein Bild |
@@ -65,5 +65,6 @@ Nächste Schritte: [Abgleich](steam-abgleich.md#was-als-nächstes-kommt). Reihen
 | 28.12.2026 | S1 | Windows-Installationsprogramm und Linux-Archiv bauen, starten und speichern in der CI. Mensch: auf einem echten PC offen |
 | 28.12.2026 | S2 | Ältere Spielstände laden, Sicherungskopie, Prüfung mit geändertem Level in der CI |
 | 28.12.2026 | S3 | Vollbild (F11, Menü) fertig, geprüft unter X11; Windows und macOS nur übersetzt. Tasten und Gamepad offen |
-| 28.12.2026 | S3 | Freie Tastenbelegung im Menü. Esc verlässt unter macOS den Vollbildmodus nicht mehr (auf einem Mac noch zu prüfen). Gamepad offen |
+| 28.12.2026 | S3 | Freie Tastenbelegung im Menü. Esc verlässt unter macOS den Vollbildmodus nicht mehr (auf einem Mac noch zu prüfen) |
+| 28.12.2026 | S3 | Gamepad: Wilma läuft mit dem Stick, Zeiger, Menü, alle Fähigkeiten. Nur mit gedachtem Controller geprüft |
 | 28.12.2026 | S11 | Indirektes Licht (Voxel-GI) an auf Grafikkarten mit OpenGL 4.3, der Raspberry Pi zeichnet wie bisher. Messung auf echter Karte und Schutzrechtsprüfung offen |
