@@ -1,0 +1,163 @@
+# Abgleich mit dem Auftrag vom 28.12.2026
+
+Stand: 28.12.2026, abends. Jeder Punkt des Auftrags mit dem heutigen Stand und dem Arbeitspaket (S1 bis S15), das die Lücke schließt. Reihenfolge, Umfang und Abnahme der
+Pakete stehen in [Weg zur Steam-Qualität](steam-qualitaet.md). Diese Seite wird mit jedem abgeschlossenen Paket nachgeführt.
+
+**✅** vorhanden und automatisch geprüft · **◐** vorhanden, aber unter dem Anspruch oder nicht vollständig geprüft · **⬜** fehlt.
+Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spielern getestet.**
+
+## 1. Grundlagen
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Ist-Zustand aller vier Repos | ✅ | Diese Seite und die Tabelle „Ist-Zustand“ in [Weg zur Steam-Qualität](steam-qualitaet.md#ist-zustand) | – |
+| Eigenständigkeit, Story, Vogtland, Humor | ✅ | [Story](concepts/story.md), Orte aus echten Geodaten im Maßstab 1 : 1, eigener Comic-Stil | laufend |
+| Keine geschützten Inhalte | ◐ | Regeln in [AGENTS.md](../AGENTS.md), Quellen in [CREDITS.md](../CREDITS.md). Grafikverfahren (Voxel-GI, HBAO, TAA) noch ungeprüft | S15 |
+
+## 2. Figuren und Animationen
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Wilma | ◐ | Detaillierte Figur mit sichtbarer Ausrüstung. Fehlt: Mimik, Umgang mit Technik in Gesten | S6, S8 |
+| Untote und Spezialgegner | ◐ | 20 Gegnerarten, Verkleidungen. Gewöhnliche ähneln sich in Hose, Haltung und Gesicht | S8 |
+| Endgegner | ◐ | König, Fürst, Riese, Drache mit eigener Gestalt. Fehlt: eigene Bewegungen | S6, S8, S10 |
+| Bogenschützen | ◐ | Stehen auf den Türmen. Fehlt: Spannen, Zielen, Reaktion | S6 |
+| Einwohner, Tiere, Sagengestalten | ◐ | Dorfleute, Vieh, Wild, Moosmann. Einfache Bewegung | S6, S8 |
+| Gehen, Laufen, Richtungswechsel | ◐ | Schrittfolgen aus Einzelbildern, keine Zwischenbilder, keine Drehung im Schritt | S6 |
+| Kampfbewegungen, Ausweichen, Treffer | ◐ | Hieb, Rundumschlag, Ausweichen, Zucken. Ohne Übergänge | S6, S7 |
+| Fähigkeiten, Superkräfte | ◐ | Wirkung sichtbar, Wilmas Haltung dazu kaum | S6 |
+| Interaktionen, Ruhe, Gesichter | ⬜ | Keine Geste an Kisten und bei Leuten, keine Mimik | S6, S8 |
+| Zustandsautomat, Blending, Skelett, IK | ⬜ | Figuren sind vorgerechnete Einzelbilder. Skelette gibt es nur beim Erzeugen in FuhGlGraphics | S6 |
+| Horden bleiben billig | ✅ | Gleiche Haltung = ein Zeichenaufruf, 400 Untote gemessen ([Horden](concepts/horden.md)) | S6 hält das |
+
+## 3. Kampfsystem und Trefferfeedback
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Treffer sichtbar | ◐ | Schadenszahlen, Aufleuchten, Zucken. Keine Richtung, kein Innehalten | S7 |
+| Physikalische Reaktionen, Rückstoß, Druckwellen | ✅ | Fässer, Rollsteine, Balken und Katapult schleudern Getroffene | – |
+| Partikel, Feuer, Magie | ✅ | Eigene Effekte je Waffe, brennendes Öl springt über | – |
+| Waffen- und Gegnerklänge | ✅ | 201 Klänge aus freien Aufnahmen | S13 |
+| Kritische Treffer | ⬜ | Gibt es nicht | S7 |
+| Fähigkeiten gegen viele | ✅ | Rundumschlag, Kreis, drei Superkräfte | S9 |
+| Zerstörung der Verteidigung | ◐ | Mauern und Türme nehmen Schaden und fallen. Keine Zwischenstufen im Aussehen | S7 |
+| Bosskämpfe | ◐ | Ankunft mit Glocke und Klang. Keine angekündigten Angriffe, keine Phasen | S10 |
+| Kamerareaktionen | ⬜ | Gibt es nicht, muss abschaltbar sein | S7 |
+| Übersicht in der Horde | ◐ | Heller Rand um Gegner bei Nacht, Zahlen zusammengefasst. Nie mit Spielern geprüft | S7, S15 |
+
+## 4. Balancing und Langzeitmotivation
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Alle Werte an einer Stelle | ✅ | `balance.json`, Tabellen im Handbuch werden daraus geprüft | – |
+| Gegner, Kosten, Fähigkeiten, Belohnungen | ◐ | Sechs Taktiken in ganzen Nächten. Keine Aussage, ob eine überall gewinnt | S9 |
+| Ausrüstung und Seltenheit | ◐ | Vier Seltenheiten, Zusatzeigenschaften, Sets. Nutzen je Bauart nicht vermessen | S9 |
+| Schwierigkeitsgrade | ◐ | Drei im Hordensturm. **In der Kampagne keine Wahl** | S9 |
+| Bossmechaniken | ⬜ | siehe 3 | S10 |
+| Kampagnenfortschritt | ◐ | Zehn Orte, beide Enden im Test erreichbar. Spieldauer und Tempo unbekannt | S9, S15 |
+| Endlosmodus | ◐ | Wellen bis Nacht 999.999 berechnet, gespielt nur wenige | S9, S12 |
+| Automatische Simulation | ⬜ | Gibt es nicht | S9 |
+| Menschliche Spieltests | ⬜ | Keine | S15 |
+
+## 5. Grafikstil
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Licht und Schatten | ◐ | Sonne, Lampen, Umgebungsschatten, indirektes Licht auf starken Karten (nicht auf echter Karte gemessen) | S11, S12 |
+| Materialien, Landschaft, Gebäude | ✅ | Relief ohne Dreiecke, Wege, Brücken, Mühlen, Wildblumen, Wind | S11 prüft |
+| Wasser, Nebel, Wetter, Tag und Nacht | ✅ | Regen mit nassem Boden, Bodennebel, Uhrzeit | – |
+| Dungeons | ◐ | Fünf, dunkel, große Hallen. Offen: mehrere Ebenen, Tiere, Zwerge ([Roadmap 5.14](roadmap.md)) | S11 |
+| Ladebild, Menüs | ◐ | Ladebild mit Fortschritt; Menüs sind Listen | S5 |
+| Verbindliches Stilhandbuch | ◐ | [Stilblatt](concepts/stil.md) mit Merkmalen. Fehlt: Farbpaletten, Musterbilder, Prüfliste | S11 |
+
+## 6. Oberfläche und Bedienung
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Hauptmenü, Einstellungen | ◐ | Funktionieren, ohne Gruppen und Erklärung | S5 |
+| HUD, Inventar, Vergleich, Skillbaum, Karte, Baumenü | ✅ | Einheitlich, mit Vergleichskarte beim Überfahren | S5 prüft |
+| Dialoge, Tooltips, Ergebnis | ◐ | Dialoge überspringbar. Tooltips nur bei Ausrüstung, Ergebnis der Nacht knapp | S5 |
+| Tutorial | ◐ | Sieben Schritte, überspringbar. Nie ohne Entwicklerhilfe geprüft | S15 |
+| Auflösungen | ◐ | Vollbild (F11), 50 bis 150 %. Nicht geprüft: 4K, 16:10, Ultrabreit | S5 |
+| Schriftgröße, Farbsehschwäche | ⬜ | Gibt es nicht | S5 |
+| Freie Tastenbelegung, Gamepad | ⬜ | Tasten stehen fest im Code | S3 |
+
+## 7. Audio und Musik
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Kampf, Umgebung, Gegner, Wetter, Menü | ✅ | 201 Klänge, Umgebung je Ort ([Klänge und Musik](concepts/audio.md)) | – |
+| Räumlicher Klang | ◐ | Laut nach Nähe | S13 |
+| Stimmen | ◐ | Laute und Gemurmel, kein gesprochener Text | S13 (Entscheidung) |
+| Dynamische Musik | ◐ | Zehn Stücke mit Überblendung je Lage. Kein eigenes für Vorbereitung und Erkunden | S13 |
+| Nur nutzbare Inhalte | ✅ | Jede Aufnahme mit Lizenz in [CREDITS.md](../CREDITS.md), geprüft in der CI | S15 |
+
+## 8. Internationalisierung
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Abstrahierte Texte | ⬜ | Rund 600 Anzeigetexte stehen im Spielcode, weitere im Menü der Engine | S4 |
+| Deutsch und Englisch | ⬜ | Nur Deutsch | S4 |
+| Weitere Sprachen ohne Umbau | ⬜ | Folgt aus S4: eine Datei je Sprache | S4 |
+
+## 9. Leistung und Stabilität
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| LOD, Instancing, Culling, Hintergrundladen, Caching | ✅ | In Engine und FuhGlGraphics, Abschnittswechsel ohne Standbild | – |
+| Wegfindung, Kollision, Physik der Horde | ✅ | Gemessen mit 400 Untoten | S12 |
+| Reproduzierbare Messung | ◐ | Benchmark in Stufen mit Bericht. In der CI nur Software-Grafik | S12 |
+| 60 Bilder je Sekunde auf Mittelklasse-PC | ⬜ | **Nie gemessen** | S12 |
+| Mindestanforderungen | ⬜ | Erst nach Messung | S12 |
+| Speicherlecks, Langzeit | ◐ | Speicher bei fünf Abschnittswechseln stabil. Kein Lauf über Stunden | S12 |
+| Schwache Hardware | ◐ | Einfache Grafik, Sparautomatik. Raspberry Pi 5 und MacBook nach den Umbauten nicht gemessen | S12 |
+
+## 10. Architektur
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Allgemeines in die Engine, Spiel im Spiel | ✅ | Schichten in der Engine-CI geprüft, [Schnittstellen für Spiele](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/spiel-schnittstellen.md) | laufend |
+| Dokumentierte Schnittstellen, Kompatibilität | ✅ | Doku im selben PR, alte Spielstände laden weiter | laufend |
+| Lizenzen dokumentiert | ◐ | Inventar vorhanden, rechtliche Prüfung offen | S15 |
+
+## 11. Qualitätssicherung
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Unit-, Integrations-, Regressions-, Spielstand-, Gameplay-Tests | ✅ | [Tests](tests.md), ganze Partien in der CI | laufend |
+| Kampagne mit beiden Enden | ◐ | Glocke, Finale und beide Enden im Test, mit gesetzten Spielständen statt am Stück | S15 |
+| Rendering-Tests | ◐ | Bild lädt und ist nicht leer. Kein Vergleich mit Musterbildern | S11 |
+| Leistungstests mit Grenzwert | ⬜ | Zahlen der CI sagen nichts über echte Geräte | S12 |
+| Balancing- und Langzeittests | ⬜ | Fehlen | S9, S12 |
+| Hohe Wellen im Endlosmodus | ◐ | Nur gerechnet | S9 |
+| Fehlende Handtests gekennzeichnet | ✅ | „Mensch“ in den Paketen, dieser Abgleich | laufend |
+
+## 12. Steam
+
+| Anforderung | Stand | Was da ist, was fehlt | Paket |
+| --- | --- | --- | --- |
+| Windows-Paket | ◐ | Installationsprogramm, in der CI installiert und gestartet. Nie auf einem echten PC | S1 (Mensch) |
+| Linux | ✅ | Archiv, in der CI gestartet | S1 |
+| Stabile Spielstände | ✅ | Überstehen Updates, Sicherungskopie | S2 |
+| Errungenschaften, Cloud | ⬜ | Braucht das Steamworks-Konto | S14 |
+| Hardwareanforderungen | ⬜ | siehe 9 | S12 |
+| Screenshots, Trailer | ⬜ | Bilder der Doku, Prototyp des Intros | S14 |
+| Lizenz- und Urheberangaben | ◐ | Liegen dem Paket bei, Prüfung offen | S15 |
+| Angabe KI-generierter Inhalte | ⬜ | Fehlt | S14 |
+| Offline ohne Steam | ✅ | Das Spiel kennt Steam nicht | S14 hält das |
+
+## 13. Vorgehen
+
+Analyse, Schwachstellen, Roadmap und Übernahme in die Doku sind erledigt. Die Umsetzung läuft Paket für Paket, jedes mit Tests, Doku und eigenem PR. Die
+abschließende Prüfung ist S15.
+
+## Was als Nächstes kommt
+
+1. **S4 Sprache:** je später, desto teurer, weil jede neue Funktion weitere feste Texte bringt.
+2. **S3 Rest:** Tastenbelegung und Gamepad. Beides braucht übersetzbare Namen aus S4.
+3. **S5 Einstellungen und Barrierearmut.**
+4. **S9 Balancing-Simulation,** weil S7 und S10 ohne sie blind an den Werten drehen.
+5. **S6 bis S8, S10:** Bewegung, Kampfgefühl, Figuren, Bosse.
+6. **S11 bis S15.**
+
+S12 beginnt sofort, sobald Messwerte von einem Spiele-PC, dem MacBook oder dem Raspberry Pi vorliegen.
