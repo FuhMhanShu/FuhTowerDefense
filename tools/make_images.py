@@ -34,7 +34,7 @@ HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
 SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens",
          "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil", "siege", "riesengeige", "musikpavillon", "drei-kreuze"]
-HUGE = ["hunter", "giant", "topasfelsen", "hoher-stein"]
+HUGE = ["hunter", "giant", "topasfelsen", "hoher-stein", "dorflinde", "brunnenhaus", "berghuette", "blumenwiese"]
 
 
 def spot(name):
@@ -47,7 +47,7 @@ def spot(name):
         i = list(HOUSES).index(name)
         return -240 + 80 * (i % 7), -110 - 90 * (i // 7)
     if name in HUGE:
-        return -150 + 60 * HUGE.index(name), 160
+        return -210 + 60 * HUGE.index(name), 160
     return -90 + 16 * SMALL.index(name), 60
 
 

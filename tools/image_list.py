@@ -30,8 +30,11 @@ def pictures():
     add("handbuch/prince", figure("prince", 3.5), crop=.8, size=(400, 500))
     add("handbuch/hunter", model("hunter", 4.6, 40, middle=.42, away=60), crop=.8, size=(400, 500))
     add("handbuch/giant", model("giant", 6.8, 20, middle=.45, away=60), crop=.8, size=(400, 500))
-    for name, source, high in (("drei-kreuze", "drei-kreuze", 5.4), ("topasfelsen", "topasfelsen", 16), ("hoher-stein", "hoher-stein", 12)):
+    for name, source, high in (("drei-kreuze", "drei-kreuze", 5.4), ("topasfelsen", "topasfelsen", 16), ("hoher-stein", "hoher-stein", 12),
+                               ("brunnenhaus", "brunnenhaus", 8.5), ("berghuette", "berghuette", 9), ("blumenwiese", "blumenwiese", 4)):
         add(f"handbuch/{name}", model(source, high, 200, middle=.40, away=110), crop=1.5, size=(480, 320))
+    x, z = spot("dorflinde")
+    add("handbuch/dorflinde", thing(x - 9.4, z + 3.4, 6.5, 200, tilt=22, middle=.4, away=110), crop=1.5, size=(480, 320))  # der Platz liegt 10 m neben seinem Ursprung
     add("handbuch/siege", model("siege", 4.6, 300, middle=.36, away=60), crop=1.0, size=(480, 480))
     add("wilma", figure("hero-idle", 2.15, 20), figure("hero-idle", 2.15, 200), model("hero-idle", .95, 12, away=36, middle=1.74), crop=.62, size=(1240, 660))
     # ---- Handbuch: Türme, je Stufe 1 bis 3 ----
@@ -167,9 +170,9 @@ def pictures():
     add("syrau", scene("syrau", "wait:2500", "look:0/-128:62", "view:20/88/50"), scene("syrau", "key:n", "wait:3000", "look:0/-128:62", "view:20/88/50"), columns=1, size=(1280, 1450))
     # Orte aus tools/make_orte.py: Blick auf Basis und Burg
     from make_orte import PLACES, Field
-    def ort(name):
+    def ort(name, early=True):
         x, z = Field(PLACES[name]).at(-20, 0)
-        return scene(name, "wait:100", f"look:{x:g}/{z:g}:95", f"view:26/{90 - PLACES[name]['richtung']}/50", "wait:2")
+        return scene(name, "wait:100" if early else "wait:3600", f"look:{x:g}/{z:g}:95", f"view:26/{90 - PLACES[name]['richtung']}/50", "wait:2")
     add("plauen", ort("plauen"), size=(1280, 720))
     add("geschichte-gespraech", scene("adorf", "wait:120", hud=True, extra=big))
     add("geschichte-chronik", scene("adorf", "wait:120", "key:m", "wait:5", "hud:chronicle", "wait:5", hud=True, extra=big))
@@ -178,6 +181,7 @@ def pictures():
         x, z = Field(PLACES[name]).at(along, 0)
         add(f"sage-{name}", scene(name, "key:n", f"wait:{ticks}", f"look:{x:g}/{z:g}:30", f"view:13/{(250 - PLACES[name]['richtung']) % 360}/22", band=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("sagenorte", *[ort(name) for name in ("schoeneck", "schneckenstein", "erlbach")], columns=1, size=(1100, 1900))
+    add("oberland", *[ort(name, early=False) for name in ("landwuest", "badelster", "aschberg")], columns=1, size=(1100, 1900))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "until:Tag_2:16000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))

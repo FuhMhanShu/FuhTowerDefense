@@ -22,7 +22,10 @@
     "levels/poehl.json",
     "levels/schoeneck.json",
     "levels/schneckenstein.json",
-    "levels/erlbach.json"
+    "levels/erlbach.json",
+    "levels/landwuest.json",
+    "levels/badelster.json",
+    "levels/aschberg.json"
   ],
   "game": "game.json",
   "audio": "audio.json",
@@ -433,6 +436,30 @@
     {
       "id": "erlbach-features",
       "path": "assets/geo/erlbach_features.json"
+    },
+    {
+      "id": "landwuest-heightmap",
+      "path": "assets/geo/landwuest.png"
+    },
+    {
+      "id": "landwuest-features",
+      "path": "assets/geo/landwuest_features.json"
+    },
+    {
+      "id": "badelster-heightmap",
+      "path": "assets/geo/badelster.png"
+    },
+    {
+      "id": "badelster-features",
+      "path": "assets/geo/badelster_features.json"
+    },
+    {
+      "id": "aschberg-heightmap",
+      "path": "assets/geo/aschberg.png"
+    },
+    {
+      "id": "aschberg-features",
+      "path": "assets/geo/aschberg_features.json"
     }
   ]
 }

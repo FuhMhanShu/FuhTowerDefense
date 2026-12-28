@@ -418,6 +418,66 @@
         {"at": 130, "zombie": 38, "knight": 8, "tank": 1, "prince": 1}
       ]
     ],
+    "landwuest": [
+      [
+        {"at": 0, "zombie": 10},
+        {"at": 16, "zombie": 14},
+        {"at": 34, "zombie": 14, "crawler": 4}
+      ],
+      [
+        {"at": 0, "zombie": 14, "crawler": 4},
+        {"at": 15, "zombie": 18, "runner": 6},
+        {"at": 32, "zombie": 18, "digger": 1},
+        {"at": 50, "zombie": 20, "runner": 8}
+      ],
+      [
+        {"at": 0, "zombie": 18, "crawler": 6},
+        {"at": 14, "zombie": 22, "runner": 10},
+        {"at": 30, "zombie": 20, "hound": 8, "thrower": 2},
+        {"at": 48, "zombie": 26, "plague": 4},
+        {"at": 66, "zombie": 26, "knight": 3, "tank": 1}
+      ]
+    ],
+    "badelster": [
+      [
+        {"at": 0, "zombie": 10, "crawler": 2},
+        {"at": 16, "zombie": 14},
+        {"at": 34, "zombie": 14, "plague": 2}
+      ],
+      [
+        {"at": 0, "zombie": 16, "plague": 2},
+        {"at": 15, "zombie": 18, "crawler": 8},
+        {"at": 32, "zombie": 18, "plague": 4},
+        {"at": 50, "zombie": 20, "runner": 6}
+      ],
+      [
+        {"at": 0, "zombie": 18, "plague": 4},
+        {"at": 14, "zombie": 22, "crawler": 12},
+        {"at": 30, "zombie": 22, "plague": 8, "thrower": 2},
+        {"at": 48, "zombie": 26, "runner": 10},
+        {"at": 66, "zombie": 24, "plague": 8, "tank": 1}
+      ]
+    ],
+    "aschberg": [
+      [
+        {"at": 0, "zombie": 10},
+        {"at": 16, "zombie": 12, "hound": 3},
+        {"at": 34, "zombie": 14, "hound": 2}
+      ],
+      [
+        {"at": 0, "zombie": 14, "hound": 4},
+        {"at": 15, "zombie": 18, "torchbearer": 2},
+        {"at": 32, "zombie": 18, "hound": 6},
+        {"at": 50, "zombie": 20, "knight": 2}
+      ],
+      [
+        {"at": 0, "zombie": 20, "hound": 6},
+        {"at": 14, "zombie": 22, "torchbearer": 3},
+        {"at": 30, "zombie": 22, "hound": 10, "thrower": 2},
+        {"at": 48, "zombie": 24, "knight": 4},
+        {"at": 66, "zombie": 26, "runner": 10, "ram": 1}
+      ]
+    ],
     "nacht-der-glocke": [
       [
         {"at": 0, "zombie": 34, "crawler": 14},

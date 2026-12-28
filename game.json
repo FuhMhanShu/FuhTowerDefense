@@ -26,6 +26,9 @@
         {"level": "schoeneck", "title": "Schöneck"},
         {"level": "schneckenstein", "title": "Schneckenstein"},
         {"level": "erlbach", "title": "Erlbach"},
+        {"level": "landwuest", "title": "Landwüst"},
+        {"level": "badelster", "title": "Elster"},
+        {"level": "aschberg", "title": "Aschberg"},
         {"level": "plauen", "title": "Plauen 1354"}
       ]
     }

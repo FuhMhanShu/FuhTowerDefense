@@ -26,6 +26,7 @@ NEW = {"garage", "garages", "shed", "carport", "industrial", "commercial", "ware
 
 # mitte: Mitte des Ausschnitts in Pixeln der Rohkarte. feld: Mitte des Schlachtfelds in Metern von dort, richtung: wohin die Horde herkommt (0 = Osten, 90 = Süden).
 # burg: (x, z, Drehung, Größe) auf geebnetem Grund. wahrzeichen: (Modell, längs, quer, Drehung) am Schlachtfeld. see: Stauseen von heute werden wieder Tal.
+WIESE = [("blumenwiese", a, q, 40 * k) for k, (a, q) in enumerate(((-30, 24), (4, -25), (36, 25), (52, -22), (88, 20), (96, -18), (-66, -24)))]  # Blumen am Rand des Schlachtfelds
 PLACES = {
     "plauen": {"name": "Plauen", "mitte": (385, 520), "feld": (-60, -6), "richtung": 0, "burg": (-215, 40, 90, "gross"), "saat": 1122, "kirche": (-170, -75),
                "gruss": "Plauen: Der letzte Ruf. Haltet die Stadt!", "wald": {"trees": 2600, "bushes": 2600}, "mauer": True, "dorf": 150,
@@ -51,6 +52,15 @@ PLACES = {
     "erlbach": {"name": "Erlbach", "mitte": (600, 480), "feld": (-160, 80), "richtung": 255, "saat": 1303, "wahrzeichen": [("hoher-stein", -84, 25, 0)],
                 "gruss": "Erlbach: Unterm Hohen Stein singt einer. Haltet das Tal!", "wald": {"trees": 6500, "bushes": 6000, "conifers": .6}, "dorf": 70,
                 "himmel": {"weather": "clear", "timeOfDay": 17, "wind": 0.3}, "kulisse": {"fields": 8, "farms": 3, "herds": 3, "orchards": 3}},
+    "landwuest": {"name": "Landwüst", "mitte": (270, 700), "feld": (-20, 20), "richtung": 210, "saat": 1968, "wahrzeichen": [*WIESE],
+                  "gruss": "Landwüst: Kuchen, Kühe und drei Nächte Arbeit.", "baum": (-78, 20, 17), "wald": {"trees": 2600, "bushes": 3200, "conifers": 0}, "dorf": 60,
+                  "himmel": {"weather": "clear", "timeOfDay": 9, "wind": 0.2}, "kulisse": {"fields": 16, "farms": 4, "herds": 7, "orchards": 6}},
+    "badelster": {"name": "Elster", "mitte": (500, 600), "feld": (-160, -60), "richtung": 30, "saat": 1669, "wahrzeichen": [("brunnenhaus", -78, 17, 0), *WIESE],
+                  "gruss": "Elster: Haltet die Quelle sauber!", "wald": {"trees": 5200, "bushes": 5200, "conifers": .5}, "dorf": 45,
+                  "himmel": {"weather": "clear", "timeOfDay": 10, "wind": 0.15}, "kulisse": {"fields": 9, "farms": 3, "herds": 4, "orchards": 5}},
+    "aschberg": {"name": "Aschberg", "mitte": (720, 560), "feld": (-200, 200), "richtung": 195, "saat": 1591, "wahrzeichen": [("berghuette", -80, 19, 90), *WIESE],
+                 "gruss": "Aschberg: Hier oben antwortet der Berg.", "wald": {"trees": 6800, "bushes": 4200, "conifers": .9}, "dorf": 22,
+                 "himmel": {"weather": "clear", "timeOfDay": 8, "wind": 0.35}, "kulisse": {"fields": 3, "farms": 2, "herds": 6, "orchards": 1}},
 }
 
 
@@ -285,8 +295,14 @@ def build(ident, spec):
     # Höfe, Weiden und die Mühle halten Abstand von Burg und Stadtmauer
     keep = [(spec["burg"][0], spec["burg"][1], 45)] if "burg" in spec else []
     keep += [(x, z, 14) for model, x, z, _ in scenery if model.startswith("castle-") and spec.get("mauer")]
-    keep += [(*field.at(a, b), 14) for _, a, b, _ in spec.get("wahrzeichen", ())]
-    write_level(ident, objects, spec["saat"], {"clearRadius": 10, "wind": 6, "windDirection": 100, **spec["wald"]}, [spec["gruss"]], spec["himmel"],
+    keep += [(*field.at(a, b), 14) for _, a, b, _ in spec.get("wahrzeichen", ())] + ([(*field.at(*spec["baum"][:2]), 14)] if "baum" in spec else [])
+    tree = {}
+    if "baum" in spec:
+        a, b, high = spec["baum"]
+        x, z = field.at(a, b)
+        scenery.append(("dorflinde", round(x - 10, 2), z, 0.0))  # squareAside in oberland.hpp
+        tree["plants"] = [dict(zip(("x", "z", "height"), (*field.at(a, b), high)))]
+    write_level(ident, objects, spec["saat"], {"clearRadius": 10, "wind": 6, "windDirection": 100, **spec["wald"], **tree}, [spec["gruss"]], spec["himmel"],
                 look=field.at(-60, 0), size=SIZE, scenery=scenery, spread=1.1, keep=keep, **spec["kulisse"])
 
 
