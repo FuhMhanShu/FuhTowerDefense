@@ -65,9 +65,7 @@ jobs:
           $lauf = Start-Process -Wait -PassThru $setup.FullName -ArgumentList "/S /D=$ziel"
           "Installation: Ende mit $($lauf.ExitCode)"
           if (-not (Test-Path "$ziel\LIESMICH.txt")) {
-            Get-ChildItem $env:RUNNER_TEMP, "C:\Program Files", "C:\Program Files (x86)" -Recurse -Filter LIESMICH.txt -ErrorAction SilentlyContinue | ForEach-Object FullName
-            Get-ChildItem $env:RUNNER_TEMP -Recurse -Depth 3 | Select-Object -First 40 | ForEach-Object FullName
-            Get-ChildItem build/_CPack_Packages -Recurse -Filter project.nsi | ForEach-Object { Select-String -Path $_ -Pattern "InstallDir|SetOutPath|Section|File /r|Unicode|onInit|Abort" | ForEach-Object Line }
+            Get-ChildItem $ziel -Recurse -Depth 1 | ForEach-Object FullName
             throw "Das Installationsprogramm hat nichts abgelegt"
           }
           Copy-Item C:\msys64\ucrt64\bin\opengl32.dll $ziel
