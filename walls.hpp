@@ -5,6 +5,7 @@
 
 #include "daycycle.hpp"
 #include "sections.hpp"
+#include "texts.hpp"
 #include "waves.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -43,7 +44,7 @@ inline std::string offer(const Walls& walls, const std::string& id) {
         return "nochmal klicken: reparieren (" + costText(repairCost(stageOf(id, stage), walls.health.at(id))) + ")";
     if (stage + 1 >= stageCount(id)) return isDitch(id) ? "voll Öl: nachts anklicken zündet ihn an" : "fertig ausgebaut";
     const auto& next = stageOf(id, stage + 1);
-    return std::string("nochmal klicken: ") + next.name + " (" + costText(next.cost) + ")";
+    return "nochmal klicken: " + next.name.str() + " (" + costText(next.cost) + ")";
 }
 
 inline Json writeKept(const Walls& walls) {
@@ -124,7 +125,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     const auto order = walls.pending.find(spent.id);
                     const bool repair = order != walls.pending.end() && order->second;
                     if (order != walls.pending.end()) walls.pending.erase(order);
-                    if (!spent.paid) { walls.message = "Zu wenig Material"; return; }
+                    if (!spent.paid) { walls.message = tr("build.no-goods"); return; }
                     int& stage = walls.stage[spent.id];
                     if (!repair) stage = std::min(stage + 1, stageCount(spent.id) - 1);
                     walls.health[spent.id] = stageOf(spent.id, stage).health;
@@ -143,7 +144,7 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     const int stage = walls.stage[id];
                     const bool repair = stage > 0 && walls.health[id] < stageOf(id, stage).health;
                     const bool finished = !repair && stage + 1 >= stageCount(id);
-                    if (!day && !finished) walls.message = "Bauen geht nur am Tag";
+                    if (!day && !finished) walls.message = tr("build.only-day");
                     else if (!again || finished) walls.message = offer(walls, id);
                     else if (walls.pending.empty()) {
                         walls.pending[id] = repair;
@@ -217,7 +218,7 @@ inline std::string wallText(const fuhgame::entity::Registry& registry) {
     const auto state = [&](const std::string& id) {
         const int stage = walls.stage.at(id);
         const std::string gate = !isGate(id) || stage == 0 ? "" : walls.open.count(id) ? " offen (T: zu)" : " zu (T: auf)";
-        return (isDitch(id) ? "Graben " : "Abschnitt ") + std::to_string(numberOf(id)) + ": " + stageOf(id, stage).name + gate +
+        return (isDitch(id) ? "Graben " : "Abschnitt ") + std::to_string(numberOf(id)) + ": " + stageOf(id, stage).name.str() + gate +
                (stage > 0 && percent(walls, id) < 100 ? " " + std::to_string(percent(walls, id)) + " %" : "");
     };
     if (!walls.attacked.empty()) // nachts wichtiger als die Auswahl

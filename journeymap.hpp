@@ -7,6 +7,7 @@
 #include "land.hpp"
 #include "plans.hpp"
 #include "slots.hpp"
+#include "texts.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
 
@@ -20,8 +21,8 @@ namespace towerdefense {
 
 inline std::string goodsText(int gold, const Materials& stock) {
     std::string text;
-    for (const auto& [amount, name] : {std::pair{gold, " Gold"}, {stock.wood, " Holz"}, {stock.stone, " Stein"}, {stock.iron, " Eisen"}})
-        if (amount > 0) text += (text.empty() ? "+" : ", +") + std::to_string(amount) + name;
+    for (const auto& [amount, name] : {std::pair{gold, "goods.gold"}, {stock.wood, "goods.wood"}, {stock.stone, "goods.stone"}, {stock.iron, "goods.iron"}})
+        if (amount > 0) text += (text.empty() ? "+" : ", +") + tr(name, {{"count", amount}});
     return text;
 }
 
@@ -45,7 +46,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                     if (begin.gift) {
                         begin.gift = false;
                         pay(arrivalGold, arrivalStock);
-                        begin.message = places[std::size_t(placeOf(level))].name + " legt zusammen: " + goodsText(arrivalGold, arrivalStock);
+                        begin.message = tr("journey.pool", {{"place", places[std::size_t(placeOf(level))].name}, {"goods", goodsText(arrivalGold, arrivalStock)}});
                     }
                     state = registry.create();
                     registry.emplace<Journey>(state, std::move(begin));
@@ -75,11 +76,11 @@ inline fuhgame::project::NativeSystem journeySystem() {
                     }
                     if (!now.held.empty()) {
                         pay(all.gold, all.stock);
-                        now.message = "Nachschub: " + goodsText(all.gold, all.stock);
+                        now.message = tr("journey.supply", {{"goods", goodsText(all.gold, all.stock)}});
                     }
                     if (waves.nights >= lastDay() && now.held.insert(level).second) {
                         noteFreed(now.held);
-                        now.message = std::string(place.name) + " ist gehalten!";
+                        now.message = tr("place.held-now", {{"place", place.name}});
                         now.chosen.clear();
                         now.time = 0.0;
                     }
@@ -87,7 +88,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                 const bool held = now.held.count(level) > 0;
                 if (held && !now.open && !storyOpen(registry) && !finaleHere(registry) && now.nights >= 0 && now.time >= 5.0 && now.time - step.seconds < 5.0 && !now.message.empty()) now.open = true; // wohin jetzt?
                 if (waves.fallen && now.lost.insert(level).second) {
-                    now.message = std::string(place.name) + " ist gefallen";
+                    now.message = tr("place.fallen", {{"place", place.name}});
                     now.open = now.forced = true;
                     now.chosen = level;
                 }
@@ -98,7 +99,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                 if (clock.pushed("map") && !now.forced) {
                     now.open = !now.open && day;
                     now.chosen.clear();
-                    if (!day) now.message = "Reisen geht nur am Tag";
+                    if (!day) now.message = tr("journey.only-day");
                 }
                 if (clock.pushed("walk") && day && health > 0.f && !now.forced && !now.leaving) // durchs Tor hinaus
                     if (const auto* gate = land.gateOf(level); gate && goLand(registry, *gate)) now.leaving = true;
@@ -140,14 +141,14 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     if (!now.message.empty()) hud.notes.push_back(now.message);
     const Place& here = places[std::size_t(placeOf(level))];
     if (clock.phase == Phase::Day && now.time < 14.0 && waves.nights == 0 && !now.held.count(level))
-        hud.guide = fuhgame::hud::HudGuide{"map", "Hilferuf aus " + here.name, here.call, waves.nights, lastDay()};
-    if (clock.phase == Phase::Day && !now.forced && land.gateOf(level)) hud.corner.push_back({"walk", "learn-1", "Ins Land"});
+        hud.guide = fuhgame::hud::HudGuide{"map", tr("journey.call", {{"place", here.name}}), here.call, waves.nights, lastDay()};
+    if (clock.phase == Phase::Day && !now.forced && land.gateOf(level)) hud.corner.push_back({"walk", "learn-1", tr("journey.walk")});
     if (!now.open) return;
 
     using fuhgl::math::Vec3;
     const Vec3 colours[] = {{.72f, .69f, .64f}, {1.f, .72f, .20f}, {.45f, .76f, .34f}, {.88f, .26f, .20f}};
     fuhgame::hud::HudBoard board;
-    board.title = "Das Vogtland";
+    board.title = tr("journey.title");
     board.picture = "reisekarte";
     std::size_t chosen = 0;
     for (std::size_t i = 0; i < places.size(); ++i) {
@@ -164,7 +165,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
         if (status == Journey::Called && place.level != level) mark.button.badge = "!";
         mark.x = place.x;
         mark.y = place.y;
-        mark.text = place.level == level ? "Wilma ist hier" : status == Journey::Held ? "gehalten" : status == Journey::Lost ? "verloren" : status == Journey::Called ? "ruft um Hilfe" : place.about;
+        mark.text = place.level == level ? tr("place.here") : status == Journey::Held ? tr("place.held") : status == Journey::Lost ? tr("place.lost") : status == Journey::Called ? tr("place.calls") : place.about.str();
         mark.left = place.left;
         board.marks.push_back(std::move(mark));
     }
@@ -178,7 +179,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
         mark.button.chosen = now.chosen == ways[i].level;
         mark.x = ways[i].x;
         mark.y = ways[i].y;
-        mark.text = done ? "leer geräumt" : ways[i].about;
+        mark.text = done ? tr("way.done") : ways[i].about.str();
         mark.left = ways[i].left;
         board.marks.push_back(std::move(mark));
     }
@@ -192,16 +193,16 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
         if (at == target) board.links.push_back({at, "way-" + now.chosen, true});
         board.info = fuhgame::hud::HudInfo{"cave", ways[std::size_t(way)].name, ways[std::size_t(way)].text, -1.f, ""};
         const bool open = now.canExplore(way);
-        if (!done && !open) board.info->text += " Doch erst muss " + places.front().name + " sicher sein.";
-        board.details = {done ? "Hier ist nichts mehr zu holen." : "Drei Kammern, ganz hinten: " + ways[std::size_t(way)].keeper, "Die Uhr steht, solange Wilma unten ist."};
+        if (!done && !open) board.info->text += " " + tr("way.not-yet", {{"place", places.front().name}});
+        board.details = {done ? tr("way.empty") : tr("way.chambers", {{"keeper", ways[std::size_t(way)].keeper.str()}}), tr("way.clock")};
         for (const auto& kind : planKinds) // was sich dort lohnt
-            if (now.chosen == kind.level) board.details.push_back((currentPlans(registry).has(kind.id) ? "Bauplan gefunden: " : "Dort liegt ein Bauplan: ") + planName(kind.id));
+            if (now.chosen == kind.level) board.details.push_back(tr(currentPlans(registry).has(kind.id) ? "plan.found" : "plan.there", {{"plan", planName(kind.id)}}));
         if (open && !now.forced && !now.leaving) {
-            fuhgame::hud::HudButton go{"explore-" + now.chosen, "cave", "Hingehen und erkunden"};
+            fuhgame::hud::HudButton go{"explore-" + now.chosen, "cave", tr("way.go")};
             go.chosen = true;
             board.buttons.push_back(std::move(go));
         }
-        if (!now.forced) board.buttons.push_back({"map", "close", "Schließen", "M"});
+        if (!now.forced) board.buttons.push_back({"map", "close", tr("common.close"), "M"});
         hud.board = std::move(board);
         return;
     }
@@ -213,36 +214,36 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     Waves there;
     if (isHere) there = waves;
     else if (const auto found = now.stored.find(place.level); found != now.stored.end() && found->second.contains("waves")) readKept(found->second.at("waves"), there);
-    const std::string text = status == Journey::Held ? place.thanks : status == Journey::Lost ? "Die Untoten haben den Ort überrannt, von Türmen und Mauern ist nichts geblieben. Die Leute warten im Wald auf dich: Hol ihn zurück!"
-                             : playable && status == Journey::Waiting ? place.finale && int(now.held.size()) >= place.needs ? std::string("Erst muss die geweihte Glocke klingen. Was noch fehlt, steht in Anselms Chronik.") : "Noch ist es dort ruhig. Halte zuerst " + (place.needs == 1 ? places.front().name : std::to_string(place.needs) + " Orte") + "." : place.call;
+    const std::string text = status == Journey::Held ? place.thanks.str() : status == Journey::Lost ? tr("place.lost-text")
+                             : playable && status == Journey::Waiting ? place.finale && int(now.held.size()) >= place.needs ? tr("place.needs-bell") : place.needs == 1 ? tr("place.quiet-first", {{"place", places.front().name}}) : tr("place.quiet", {{"count", place.needs}}) : place.call.str();
     board.info = fuhgame::hud::HudInfo{place.picture, place.name, text, -1.f, ""};
     if (status == Journey::Called || status == Journey::Held) {
         board.info->bar = float(there.nights) / float(nightCount(place.level));
-        board.info->barText = status == Journey::Held ? "gehalten" : "Nacht " + std::to_string(there.nights) + " von " + std::to_string(nightCount(place.level));
+        board.info->barText = status == Journey::Held ? tr("place.held") : tr("place.nights", {{"night", there.nights}, {"all", nightCount(place.level)}});
     }
     if (playable && status != Journey::Waiting) {
-        if (status == Journey::Called) board.details.push_back("Leben des Ortes: " + std::to_string(there.lives));
+        if (status == Journey::Called) board.details.push_back(tr("place.lives", {{"lives", there.lives}}));
         if (status != Journey::Held) {
             const int more = int(std::lround(100.f * (toughness(registry, 1) - 1.f)));
-            board.details.push_back(more > 0 ? "Untote: " + std::to_string(more) + " % zäher als am Anfang" : "Untote: noch schwach");
-            if (!isHere && !now.visited.count(place.level)) board.details.push_back("Zur Ankunft: " + goodsText(arrivalGold, arrivalStock));
+            board.details.push_back(tr(more > 0 ? "place.tougher" : "place.weak", {{"percent", more}}));
+            if (!isHere && !now.visited.count(place.level)) board.details.push_back(tr("place.arrival", {{"goods", goodsText(arrivalGold, arrivalStock)}}));
         }
         const auto& sent = place.supply;
-        board.details.push_back((status == Journey::Held ? "Jeden Morgen: " : "Lohn jeden Morgen: ") + goodsText(sent.gold, sent.stock));
+        board.details.push_back(tr(status == Journey::Held ? "place.sends" : "place.reward", {{"goods", goodsText(sent.gold, sent.stock)}}));
     }
-    if (now.leaving) board.buttons.push_back({"wait", "map", "Wilma ist unterwegs ...", "", {}, "", false});
+    if (now.leaving) board.buttons.push_back({"wait", "map", tr("journey.leaving"), "", {}, "", false});
     else if (playable && (!isHere || now.forced)) {
-        fuhgame::hud::HudButton go{"travel", status == Journey::Lost ? "sword" : "learn-1", status == Journey::Lost ? "Zurückerobern" : "Nach " + place.name + " reisen"};
+        fuhgame::hud::HudButton go{"travel", status == Journey::Lost ? "sword" : "learn-1", tr(status == Journey::Lost ? "journey.retake" : "journey.go", {{"place", place.name}})};
         go.enabled = status != Journey::Waiting;
         go.chosen = go.enabled;
         board.buttons.push_back(std::move(go));
         if (status != Journey::Waiting)
             if (const auto between = waysBetween(now, level, place.level); !between.empty()) {
                 const auto& way = ways[std::size_t(between.front())];
-                board.buttons.push_back({"explore-" + way.level, "cave", "Über: " + way.name});
+                board.buttons.push_back({"explore-" + way.level, "cave", tr("journey.via", {{"way", way.name.str()}})});
             }
     }
-    if (!now.forced) board.buttons.push_back({"map", "close", "Schließen", "M"});
+    if (!now.forced) board.buttons.push_back({"map", "close", tr("common.close"), "M"});
     hud.board = std::move(board);
 }
 

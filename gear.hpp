@@ -3,35 +3,38 @@
 #pragma once
 
 #include "items.hpp"
+#include "texts.hpp"
 
 namespace towerdefense {
 
 constexpr int heroSkillLevels = 5, heroTopLevel = 20;
 /// Vier Aspekte mit je fünf Rängen; 19 Punkte reichen für fast alles, bis dahin prägt die Wahl das Spiel.
 enum HeroBranch { BladeAspect, StormAspect, GuardAspect, ScoutAspect, heroBranches };
-constexpr std::array<const char*, heroBranches> heroBranchNames{"Klinge", "Sturm", "Hüterin", "Spürnase"};
+constexpr std::array<Word, heroBranches> heroBranchNames{"aspect.blade", "aspect.storm", "aspect.guard", "aspect.scout"};
 
 /// Fähigkeiten: Rang 1 und Rang 3 jedes Aspekts. Reihenfolge wie auf den Karten.
 enum HeroAbility { Whirl, BladeStorm, Bolt, Thunder, Cry, Circle, Dash, Haul, heroAbilities };
 struct AbilityKind {
-    const char *id, *name, *key; ///< Knopf und Bild, Name, Taste
+    const char* id;              ///< Knopf und Bild
+    Word name;
+    const char* key;             ///< Taste
     HeroBranch branch;
     int rank;                    ///< ab diesem Rang
-    const char* text;
+    Word text;
 };
 inline const std::array<AbilityKind, heroAbilities> abilityKinds{{
-    {"whirl", "Rundumschlag", "F", BladeAspect, 1, "Wilma dreht sich einmal und schleudert alle ringsum weg."},
-    {"bladestorm", "Klingensturm", "X", BladeAspect, 3, "Vier Sekunden lang wirbelt die Klinge weiter, auch im Laufen."},
-    {"bolt", "Blitzschlag", "Q", StormAspect, 1, "Blitze treffen die nächsten Untoten, auch auf Entfernung."},
-    {"thunder", "Donnerwetter", "J", StormAspect, 3, "Sechs Sekunden Gewitter: Blitz um Blitz schlägt in den Schwarm ein."},
-    {"cry", "Kriegsruf", "G", GuardAspect, 1, "Wilma schlägt schneller zu und steckt mehr weg."},
-    {"circle", "Runenkreis", "P", GuardAspect, 3, "Heilt Wilma und flickt Türme und Mauern in ihrer Nähe."},
-    {"dash", "Windschritt", "U", ScoutAspect, 1, "Einige Sekunden schnell wie der Wind und kaum zu treffen."},
-    {"haul", "Goldrausch", "O", ScoutAspect, 3, "Wer jetzt fällt, bringt mehr Gold."}}};
+    {"whirl", "ability.whirl", "F", BladeAspect, 1, "ability.whirl.text"},
+    {"bladestorm", "ability.bladestorm", "X", BladeAspect, 3, "ability.bladestorm.text"},
+    {"bolt", "ability.bolt", "Q", StormAspect, 1, "ability.bolt.text"},
+    {"thunder", "ability.thunder", "J", StormAspect, 3, "ability.thunder.text"},
+    {"cry", "ability.cry", "G", GuardAspect, 1, "ability.cry.text"},
+    {"circle", "ability.circle", "P", GuardAspect, 3, "ability.circle.text"},
+    {"dash", "ability.dash", "U", ScoutAspect, 1, "ability.dash.text"},
+    {"haul", "ability.haul", "O", ScoutAspect, 3, "ability.haul.text"}}};
 /// Was der höchste Rang zusätzlich bringt.
-constexpr std::array<const char*, heroBranches> masteryNames{"Blutdurst", "Gewitterherz", "Walküre", "Glückspilz"};
-constexpr std::array<const char*, heroBranches> masteryTexts{"Jeder Treffer heilt Wilma.", "Fähigkeiten laden schneller nach.",
-                                                             "Einmal je Nacht steht sie wieder auf.", "Jeden Tag birgt eine Kiste auch Ausrüstung."};
+constexpr std::array<Word, heroBranches> masteryNames{"mastery.blade", "mastery.storm", "mastery.guard", "mastery.scout"};
+constexpr std::array<Word, heroBranches> masteryTexts{"mastery.blade.text", "mastery.storm.text",
+                                                             "mastery.guard.text", "mastery.scout.text"};
 
 // Aus balance.json
 inline std::array<float, heroTopLevel - 1> levelXp{};        ///< Erfahrung insgesamt für Stufe 2, 3, ...
@@ -207,30 +210,30 @@ inline GearVerdict compareGear(const HeroStats& base, Growth now, const GearItem
     out.better = std::exp(.5f * (heroPower(b, then) - heroPower(a, now))) - 1.f;
     const auto number = [](float value, int digits) {
         const int whole = int(std::lround(value * (digits ? 10.f : 1.f)));
-        return digits ? std::to_string(whole / 10) + "," + std::to_string(std::abs(whole % 10)) : std::to_string(whole);
+        return digits ? decimal(value) : std::to_string(whole);
     };
-    const auto row = [&](const char* label, float before, float after, float scale, int digits, const char* unit, bool lessIsBetter = false) {
+    const auto row = [&](Word label, float before, float after, float scale, int digits, const char* unit, bool lessIsBetter = false) {
         const std::string x = number(before * scale, digits), y = number(after * scale, digits);
         if (x == y) return;
         const float by = std::abs(after - before) * scale, top = std::max(before, after) * 1.2f;
         const bool more = after > before;
         out.changes.push_back({label, x + unit, y + unit, (more ? "+" : "-") + number(by, digits) + unit, more != lessIsBetter ? 1 : -1, before / top, after / top});
     };
-    row("Schaden je Sekunde", a.damage / a.interval, b.damage / b.interval, 1.f, 1, "");
-    row("Leben", a.health, b.health, 1.f, 0, "");
-    row("Schutz", a.armour, b.armour, 100.f, 0, " %");
-    row("Lauftempo", a.speed, b.speed, 1.f, 1, "");
-    row("Leben je Treffer", a.leech, b.leech, 1.f, 1, "");
-    row("Wartezeit", a.wait, b.wait, 100.f, 0, " %", true);
-    row("Erholung am Tag", a.rest, b.rest, 1.f, 1, "");
-    row("Beute", a.loot, b.loot, 100.f, 0, " %");
-    row("Wut", a.rage, b.rage, 100.f, 0, " %");
+    row("total.damage", a.damage / a.interval, b.damage / b.interval, 1.f, 1, "");
+    row("stat.health", a.health, b.health, 1.f, 0, "");
+    row("stat.armour", a.armour, b.armour, 100.f, 0, " %");
+    row("stat.speed", a.speed, b.speed, 1.f, 1, "");
+    row("stat.leech", a.leech, b.leech, 1.f, 1, "");
+    row("total.wait", a.wait, b.wait, 100.f, 0, " %", true);
+    row("stat.rest", a.rest, b.rest, 1.f, 1, "");
+    row("stat.loot", a.loot, b.loot, 100.f, 0, " %");
+    row("stat.rage", a.rage, b.rage, 100.f, 0, " %");
     for (std::size_t i = 0; i < gearSets.size(); ++i)
         if (const int x = now.wornOf(int(i)), y = then.wornOf(int(i)); x != y)
-            out.changes.push_back({std::string("Set ") + gearSets[i].name, std::to_string(x) + "/4", std::to_string(y) + "/4", (y > x ? "+" : "-") + std::to_string(std::abs(y - x)), y > x ? 1 : -1, float(x) / 4.f, float(y) / 4.f});
+            out.changes.push_back({tr("gear.set", {{"name", gearSets[i].name}}), std::to_string(x) + "/4", std::to_string(y) + "/4", (y > x ? "+" : "-") + std::to_string(std::abs(y - x)), y > x ? 1 : -1, float(x) / 4.f, float(y) / 4.f});
     for (int power = NoPower + 1; power < gearPowers; ++power)
         if (const bool x = now.has(GearPower(power)), y = then.has(GearPower(power)); x != y)
-            out.changes.push_back({powerKindsOfGear[std::size_t(power)].name, "", "", y ? "neu" : "verloren", y ? 1 : -1, 0.f, 0.f});
+            out.changes.push_back({powerKindsOfGear[std::size_t(power)].name, "", "", tr(y ? "gear.new" : "gear.lost"), y ? 1 : -1, 0.f, 0.f});
     std::stable_sort(out.changes.begin(), out.changes.end(), [](const GearChange& x, const GearChange& y) { return x.verdict > y.verdict; }); // erst alle Vorteile
     for (const auto& change : out.changes) (change.verdict > 0 ? out.pros : out.cons)++;
     return out;

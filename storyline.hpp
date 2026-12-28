@@ -6,6 +6,7 @@
 #include "lairs.hpp"
 #include "powers.hpp"
 #include "story.hpp"
+#include "texts.hpp"
 #include "tutorial.hpp"
 #include "waves.hpp"
 
@@ -96,7 +97,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                     hold.slow = .9f;
                     hold.slowSeconds = vineSeconds;
                     send(std::move(hold));
-                    now.shout = "Moosmann: Der Wald hält sie fest!";
+                    now.shout = tr("story.moss-shout");
                     now.shouting = 5.f;
                     sound("moss.vines");
                 }
@@ -111,7 +112,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                     now.rung = tonight;
                     now.strokes = journey.calling ? 1 : bellStrokes;
                     now.beat = 0.f;
-                    if (journey.calling) now.shout = "Die Glocke klingt!", now.shouting = 6.f;
+                    if (journey.calling) now.shout = tr("story.bell-shout"), now.shouting = 6.f;
                 }
                 if (now.strokes > 0 && (now.beat -= seconds) <= 0.f) {
                     --now.strokes;
@@ -180,7 +181,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                         if (next->when.rfind("king-", 0) == 0) { // mitten im Kampf: nur ein Zuruf
                             now.seen.insert(next->id);
                             const auto& line = next->lines.front();
-                            now.shout = (line.who >= 0 ? people[std::size_t(line.who)].name + ": " : std::string()) + line.text;
+                            now.shout = (line.who >= 0 ? people[std::size_t(line.who)].name.str() + ": " : std::string()) + line.text.str();
                             now.shouting = 7.f;
                         } else start(*next);
                         scene = sceneNamed(now.scene);
@@ -239,21 +240,21 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
     const bool night = clock.phase == Phase::Night && !level.dungeon;
     if (journey.bell && night) {
         const std::string tonight = level.id + "-" + std::to_string(clock.day);
-        HudButton bell{"bell", "bell", now.rung == tonight ? "Glocke ruht" : "Glocke läuten", ""};
+        HudButton bell{"bell", "bell", tr(now.rung == tonight ? "story.bell-rests" : "story.bell-ring"), ""};
         bell.enabled = now.rung != tonight;
         bell.chosen = bell.enabled;
         hud.corner.push_back(std::move(bell));
     }
     if (level.id == foundry && journey.held.count(foundry) && now.complete() && !journey.bell && !journey.calling && clock.phase == Phase::Day) {
-        HudButton cast{"cast", "bell", "Glocke gießen"};
+        HudButton cast{"cast", "bell", tr("story.bell-cast")};
         cast.chosen = true;
         hud.corner.push_back(std::move(cast));
     }
-    const auto speaker = [](const StoryLine& line) { return line.who >= 0 ? people[std::size_t(line.who)] : Person{"", "", "chronicle"}; };
+    const auto speaker = [](const StoryLine& line) { return line.who >= 0 ? people[std::size_t(line.who)] : Person{"", {}, "chronicle"}; };
     const Scene* scene = now.chronicle ? nullptr : sceneNamed(now.scene);
     if (hud.board && !storyBoard(now)) { // die Reisekarte kennt den Weg zur Chronik
         if (!journey.forced && hud.board->buttons.size() < 4)
-            hud.board->buttons.insert(hud.board->buttons.end() - (hud.board->buttons.empty() ? 0 : 1), HudButton{"chronicle", "chronicle", "Anselms Chronik"});
+            hud.board->buttons.insert(hud.board->buttons.end() - (hud.board->buttons.empty() ? 0 : 1), HudButton{"chronicle", "chronicle", tr("story.chronicle")});
         return;
     }
     if (scene && scene->picture.empty()) {
@@ -261,7 +262,7 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
         const Person who = speaker(line);
         hud.guide = HudGuide{who.picture, who.name, line.text, now.line + 1, int(scene->lines.size())};
         hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "skills" || button.id == "map" || button.id == "gear" || button.id == "hero-skills"; }), hud.corner.end()); // Platz neben der Sprechtafel
-        hud.corner.insert(hud.corner.begin(), {{"story-next", "talk", "Weiter", "C"}, {"story-skip", "close", "Überspringen"}});
+        hud.corner.insert(hud.corner.begin(), {{"story-next", "talk", tr("story.next"), "C"}, {"story-skip", "close", tr("story.skip")}});
         if (onTutorial(registry)) hud.corner.erase(hud.corner.begin() + 1); // dort überspringt ein Knopf schon alles
         return;
     }
@@ -284,25 +285,25 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
             mark.y = .90f;
             board.marks.push_back(std::move(mark));
         }
-        board.info = HudInfo{who.picture, who.name.empty() ? "Chronik" : who.name, line.text, float(now.line + 1) / float(scene->lines.size()), std::to_string(now.line + 1) + " / " + std::to_string(scene->lines.size())};
-        board.buttons = {{"story-next", "talk", "Weiter", "C"}, {"story-skip", "close", "Überspringen"}};
+        board.info = HudInfo{who.picture, who.name.empty() ? tr("story.teller") : who.name.str(), line.text, float(now.line + 1) / float(scene->lines.size()), std::to_string(now.line + 1) + " / " + std::to_string(scene->lines.size())};
+        board.buttons = {{"story-next", "talk", tr("story.next"), "C"}, {"story-skip", "close", tr("story.skip")}};
         board.buttons.front().chosen = true;
     } else if (now.choosing) {
-        board.title = "Wer trägt den Schwur?";
+        board.title = tr("story.oath");
         board.picture = "tafel-wahl";
-        board.info = HudInfo{"hero", "Wilma entscheidet", "Die Toten warten auf ein Wort. Heinrich kann sie selbst entlassen. Oder du nimmst das Horn, lässt sie gehen und wachst fortan über das Land.", -1.f, ""};
-        board.details = {"Die Orte helfen einander: " + std::to_string(journey.held.size()) + " gehalten", "Anselm hat alles aufgeschrieben", "Veit kennt den vierten Ton"};
-        if (now.befriended()) board.details.push_back("Der Moosmann schickt den Wald");
-        board.buttons = {{"ending-release", "face-dead", "Heinrich entlässt sie"}, {"ending-horn", "horn", "Das Horn nehmen"}};
+        board.info = HudInfo{"hero", tr("story.decides"), tr("story.oath-text"), -1.f, ""};
+        board.details = {tr("story.oath-places", {{"count", journey.held.size()}}), tr("story.oath-anselm"), tr("story.oath-veit")};
+        if (now.befriended()) board.details.push_back(tr("story.oath-moss"));
+        board.buttons = {{"ending-release", "face-dead", tr("story.release")}, {"ending-horn", "horn", tr("story.horn")}};
     } else if (now.credits) {
-        board.title = "Ende";
+        board.title = tr("story.end");
         board.picture = "tafel-epilog";
         for (std::size_t i = 0; i < storyCredits.size(); ++i) board.labels.push_back({storyCredits[i], .5f, .14f + .72f * float(i) / float(std::max<std::size_t>(1, storyCredits.size() - 1)), i ? 17.f : 34.f});
-        board.info = HudInfo{"hero", now.ending == "horn" ? "Die Vögtin" : "Wilma", "Das Horn schweigt, das Vogtland atmet auf. Orte, Dungeons und der Moosmann bleiben für dich da.", -1.f, ""};
-        board.buttons = {{"story-on", "map", "Frei weiterspielen"}, {"story-end", "star", "Geschichte beenden"}};
+        board.info = HudInfo{"hero", now.ending == "horn" ? tr("story.vogt") : std::string("Wilma"), tr("story.end-text"), -1.f, ""};
+        board.buttons = {{"story-on", "map", tr("story.go-on")}, {"story-end", "star", tr("story.finish")}};
         board.buttons.front().chosen = true;
     } else {
-        board.title = "Anselms Chronik";
+        board.title = tr("story.chronicle");
         board.picture = "tafel-chronik";
         for (std::size_t i = 0; i < bellParts.size(); ++i) {
             const auto& part = bellParts[i];
@@ -310,22 +311,22 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
             HudBoard::Mark mark;
             mark.button = {std::string("part-") + part.id, std::string("part-") + part.id, part.name};
             mark.button.tint = here ? fuhgl::math::Vec3{1.f, .78f, .28f} : fuhgl::math::Vec3{.70f, .67f, .60f};
-            mark.text = here ? "gefunden" : places[std::size_t(std::max(0, placeOf(part.place)))].name;
+            mark.text = here ? tr("story.part-found") : places[std::size_t(std::max(0, placeOf(part.place)))].name;
             mark.x = .12f + .19f * float(i % 3) + (i > 2 ? .10f : 0.f);
             mark.y = i > 2 ? .66f : .30f;
             board.marks.push_back(std::move(mark));
         }
         HudBoard::Mark moss;
-        moss.button = {"part-moss", "face-moss", "Der Moosmann"};
+        moss.button = {"part-moss", "face-moss", tr("story.moss")};
         moss.button.tint = now.befriended() ? fuhgl::math::Vec3{.45f, .76f, .34f} : fuhgl::math::Vec3{.70f, .67f, .60f};
-        moss.text = std::to_string(std::min<std::size_t>(now.stumps.size(), stumpsWanted)) + " von " + std::to_string(stumpsWanted) + " Stümpfen";
+        moss.text = tr("story.stumps", {{"count", std::min<std::size_t>(now.stumps.size(), stumpsWanted)}, {"all", stumpsWanted}});
         moss.x = .74f;
         moss.y = .48f;
         board.marks.push_back(std::move(moss));
-        board.info = HudInfo{journey.bell ? "bell" : "chronicle", journey.bell ? "Die geweihte Glocke" : "Die Glocke", storyGoal(now, journey), float(now.parts.size()) / float(bellParts.size()),
-                             std::to_string(now.parts.size()) + " von " + std::to_string(bellParts.size()) + " Teilen"};
-        board.details = {now.befriended() ? "Nebenaufgabe: Der Moosmann ist dein Freund" : "Nebenaufgabe: drei Stümpfe zeichnen", "Ranken halten nachts Untote am Stumpf fest"};
-        board.buttons = {{"map", "map", "Zur Karte", "M"}, {"chronicle", "close", "Schließen"}};
+        board.info = HudInfo{journey.bell ? "bell" : "chronicle", tr(journey.bell ? "story.bell-holy" : "story.bell"), storyGoal(now, journey), float(now.parts.size()) / float(bellParts.size()),
+                             tr("story.parts", {{"count", now.parts.size()}, {"all", bellParts.size()}})};
+        board.details = {tr(now.befriended() ? "story.moss-friend" : "story.moss-task"), tr("story.moss-vines")};
+        board.buttons = {{"map", "map", tr("story.to-map"), "M"}, {"chronicle", "close", tr("common.close")}};
     }
     hud.board = std::move(board);
 }

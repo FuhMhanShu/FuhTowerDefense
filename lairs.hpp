@@ -7,6 +7,7 @@
 #include "loot.hpp"
 #include "plans.hpp"
 #include "sections.hpp"
+#include "texts.hpp"
 #include "waves.hpp"
 
 #include <array>
@@ -27,9 +28,9 @@ inline std::array<LairKind, lairCount> lairKinds, cryptKinds, caveKinds, wayKind
 
 /// `cellar`: Nummer in `cellars`, -1 = oben.
 inline std::string lairName(int number, int cellar, int way = -1) {
-    if (way >= 0) return number == lairCount ? ways[std::size_t(way)].keeper : "Kammer " + std::to_string(number);
-    if (cellar >= 0) return number == lairCount ? cellars[std::size_t(cellar)].keeper : std::string(cellars[std::size_t(cellar)].room) + " " + std::to_string(number);
-    return number == lairCount ? "Höhle" : "Grab " + std::to_string(number);
+    if (way >= 0) return number == lairCount ? ways[std::size_t(way)].keeper.str() : tr("lair.chamber", {{"number", number}});
+    if (cellar >= 0) return number == lairCount ? cellars[std::size_t(cellar)].keeper.str() : cellars[std::size_t(cellar)].room.str() + " " + std::to_string(number);
+    return number == lairCount ? tr("lair.cave") : tr("lair.grave", {{"number", number}});
 }
 inline std::string lairPart(const fuhgame::entity::Registry& registry) {
     const auto level = currentLevel(registry);
@@ -176,8 +177,8 @@ inline fuhgame::project::NativeSystem lairSystem() {
                         roll(chance);
                         if (crypt || roll(chance) < findChance[std::size_t(i)])
                             registry.emplace<GearFind>(registry.create(), GearFind{crypt ? i + 3 : i, kind.boss > 1.f ? int(Epic) : crypt || i == lairCount - 1 ? int(Rare) : int(Common)});
-                        lairs.message = lairName(i + 1, cellar, way) + ": +" + std::to_string(gold) + " Gold, " + costText(found) +
-                                        (kind.points > 0 ? ", " + std::to_string(kind.points) + (kind.points > 1 ? " Skillpunkte" : " Skillpunkt") : "") + (kind.boss > 1.f && way < 0 ? std::string(", ") + cellars[std::size_t(std::max(0, cellar))].find : std::string());
+                        lairs.message = lairName(i + 1, cellar, way) + ": +" + tr("goods.gold", {{"count", gold}}) + ", " + costText(found) +
+                                        (kind.points > 0 ? ", " + trn("goods.points", kind.points) : "") + (kind.boss > 1.f && way < 0 ? ", " + cellars[std::size_t(std::max(0, cellar))].find.str() : std::string());
                         pay("game.gold", gold);
                         pay("game.wood", found.wood);
                         pay("game.stone", found.stone);
@@ -189,7 +190,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
                 registry.each<Plans>([&](entity::Entity, Plans& plans) {
                     if (!onTutorial(registry) && lairs.places.back().looted)
                         for (const auto& kind : planKinds)
-                            if (currentLevel(registry).id == kind.level && plans.found.insert(kind.id).second) plans.message = "Bauplan gefunden: " + planName(kind.id);
+                            if (currentLevel(registry).id == kind.level && plans.found.insert(kind.id).second) plans.message = tr("plan.found", {{"plan", planName(kind.id)}});
                 });
                 registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
                     if (prop.at == "schlafplatz") prop.frame = lairs.places.back().awake ? 1 : 0;
@@ -198,6 +199,23 @@ inline fuhgame::project::NativeSystem lairSystem() {
                 });
                 *registry.get<Lairs>(state) = std::move(lairs);
             }};
+}
+
+/// „Grab 2: noch 3 Wächter“, nur dort, wo Wilma gerade kämpft; sonst leer.
+inline std::string lairFight(const fuhgame::entity::Registry& registry) {
+    if (onLand(registry)) return {};
+    const bool crypt = currentLevel(registry).dungeon;
+    const int way = wayOf(currentLevel(registry).id);
+    Lairs lairs;
+    registry.each<Lairs>([&](fuhgame::entity::Entity, const Lairs& value) { lairs = value; });
+    std::string fight; // nur dort, wo er gerade ist
+    registry.each<fuhgame::runtime::Hero>([&](fuhgame::entity::Entity, const fuhgame::runtime::Hero& hero) {
+        for (const auto& at : hero.nearby)
+            for (int i = 1; i <= lairCount; ++i)
+                if (const auto& alive = lairs.places[std::size_t(i - 1)].alive; !alive.empty() && at == "lair-" + std::to_string(i))
+                    fight = trn("lair.guards", long(alive.size()), {{"lair", lairName(i, crypt && way < 0 ? std::max(0, cellarOf(currentLevel(registry).id)) : -1, way)}});
+    });
+    return fight;
 }
 
 /// Meldung, solange es eine gibt, sonst wie viele Fundorte noch unberührt sind.
@@ -209,14 +227,7 @@ inline std::string lairText(const fuhgame::entity::Registry& registry) {
     registry.each<Lairs>([&](fuhgame::entity::Entity, const Lairs& value) { lairs = value; });
     int open = 0;
     for (const auto& place : lairs.places) open += !place.looted;
-    std::string fight; // nur dort, wo er gerade ist
-    registry.each<fuhgame::runtime::Hero>([&](fuhgame::entity::Entity, const fuhgame::runtime::Hero& hero) {
-        for (const auto& at : hero.nearby)
-            for (int i = 1; i <= lairCount; ++i)
-                if (const auto& alive = lairs.places[std::size_t(i - 1)].alive; !alive.empty() && at == "lair-" + std::to_string(i))
-                    fight = lairName(i, crypt && way < 0 ? std::max(0, cellarOf(currentLevel(registry).id)) : -1, way) + ": noch " + std::to_string(alive.size()) + " Wächter";
-    });
-    if (!fight.empty()) return fight;
+    if (const std::string fight = lairFight(registry); !fight.empty()) return fight;
     if (!lairs.message.empty()) return lairs.message + ", offen: " + std::to_string(open);
     return std::string(way >= 0 ? "Kammern offen: " : crypt ? cellarOf(currentLevel(registry).id) == 1 ? "Schätze offen: " : "Sarkophage offen: " : "Gräber und Höhlen offen: ") + std::to_string(open);
 }

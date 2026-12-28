@@ -13,6 +13,7 @@
 #include "skills.hpp"
 #include "slots.hpp"
 #include "story.hpp"
+#include "texts.hpp"
 #include "traps.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
@@ -23,7 +24,7 @@ inline fuhgame::project::NativeState nativeState() {
     using namespace fuhgame;
     return {[](const entity::Registry& registry, bool leaving, Json& out, std::string& reason) {
                 if (!leaving) {
-                    if (currentClock(registry).phase != Phase::Day) { reason = "Speichern geht nur am Tag"; return false; }
+                    if (currentClock(registry).phase != Phase::Day) { reason = tr("save.only-day"); return false; }
                     bool paying = false; // erst abwarten, was das Geld bringt
                     registry.each<runtime::Spent>([&](entity::Entity, const runtime::Spent&) { paying = true; });
                     registry.each<BuildSelection>([&](entity::Entity, const BuildSelection& value) { paying = paying || !value.pending.empty(); });

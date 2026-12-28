@@ -2,6 +2,7 @@
 #pragma once
 
 #include "hud.hpp"
+#include "texts.hpp"
 
 #include <chrono>
 #include <filesystem>
@@ -16,8 +17,8 @@
 namespace towerdefense {
 
 struct LoadingScreens {
-    std::map<std::string, std::pair<std::string, std::string>> levels; ///< Name und Unterzeile
-    std::vector<std::string> hints;
+    std::map<std::string, std::pair<Told, Told>> levels; ///< Name und Unterzeile
+    std::vector<Told> hints;
 };
 
 /// Fehlt etwas, lädt das Spiel trotzdem: dann steht nur der Balken da.
@@ -48,7 +49,7 @@ inline fuhgame::hud::HudLoading loadingScreen(const LoadingScreens& screens, con
     const std::string shown = isLand(level) ? "land" : level;
     if (const auto found = screens.levels.find(shown); found != screens.levels.end()) view.title = found->second.first, view.subtitle = found->second.second;
     static std::size_t next = std::size_t(std::chrono::system_clock::now().time_since_epoch() / std::chrono::seconds(1)); // jedes Mal ein anderer
-    if (!screens.hints.empty()) view.hint = "Tipp: " + screens.hints[next++ % screens.hints.size()];
+    if (!screens.hints.empty()) view.hint = tr("loading.hint", {{"hint", screens.hints[next++ % screens.hints.size()].str()}});
     view.image = fuhgame::hud::loadHudPicture((folder / "assets/hud" / ("laden-" + shown + ".jpg")).string(), "laden");
     return view;
 }

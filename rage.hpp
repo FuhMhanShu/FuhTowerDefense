@@ -4,6 +4,7 @@
 #pragma once
 
 #include "kept.hpp"
+#include "texts.hpp"
 
 #include <fuhgl/math.hpp>
 
@@ -15,11 +16,11 @@
 namespace towerdefense {
 
 enum Power { ArrowHail, FireRoller, ValkyrieStorm, powerCount };
-struct PowerKind { const char* id; const char* name; const char* text; };
+struct PowerKind { const char* id; Word name, text; };
 inline constexpr std::array<PowerKind, powerCount> powerKinds{{
-    {"arrows", "Pfeilhagel", "Pfeile regnen auf den ganzen Schwarm. Stark gegen viele Schwache."},
-    {"roller", "Feuerwalze", "Eine Feuerfront rollt vom Ort aus die Horde entlang, wer brennt, steckt andere an."},
-    {"valkyries", "Walkürensturm", "Wilmas Schwestern stürzen sich auf die Stärksten und helfen ihr auf."},
+    {"arrows", "power.arrows", "power.arrows.text"},
+    {"roller", "power.roller", "power.roller.text"},
+    {"valkyries", "power.valkyries", "power.valkyries.text"},
 }};
 /// Schaden wächst wie die Untoten (Waves::tough), damit eine Superkraft nie alt wird.
 struct PowerValues {
@@ -34,8 +35,8 @@ struct PowerValues {
 inline std::array<PowerValues, powerCount> powerValues{};
 
 enum Bonus { DoubleDamage, FrostForAll, GoldBag, bonusCount };
-struct BonusKind { const char* id; const char* name; };
-inline constexpr std::array<BonusKind, bonusCount> bonusKinds{{{"bonus-double", "Doppelter Schaden"}, {"bonus-frost", "Frost für alle"}, {"bonus-gold", "Goldbeutel"}}};
+struct BonusKind { const char* id; Word name; };
+inline constexpr std::array<BonusKind, bonusCount> bonusKinds{{{"bonus-double", "bonus.double"}, {"bonus-frost", "bonus.frost"}, {"bonus-gold", "bonus.gold"}}};
 
 // Aus balance.json
 inline float rageNeed = 45.f, seriesSeconds = 2.5f, seriesBonus = .5f;

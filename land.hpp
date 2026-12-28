@@ -8,6 +8,7 @@
 #include "held.hpp"
 #include "journey.hpp"
 #include "loot.hpp"
+#include "texts.hpp"
 #include "waves.hpp"
 
 #include <fuhgame/hud/game_hud.hpp>
@@ -36,7 +37,8 @@ struct LandStop {
 struct LandSpot { std::string id; float x = 0.f, z = 0.f; }; ///< „rudel-N“ oder „truhe-N“
 struct Errand {
     enum Kind { Hunt, Fetch, Bring };
-    std::string id, stop, who, title, target, near, thing, ask, thanks;
+    std::string id, stop, target, near;
+    Told who, title, thing, ask, thanks;
     Kind kind = Hunt;
     bool woman = false;
     int number = 1, gold = 0, xp = 0, gear = 0;
@@ -217,13 +219,13 @@ inline Land currentLand(const fuhgame::entity::Registry& registry) {
 /// „240 m nach Nordosten“
 inline std::string wayText(fuhgl::math::Vec2 from, fuhgl::math::Vec2 to) {
     const float x = to.x - from.x, z = to.y - from.y, metres = std::hypot(x, z);
-    if (metres < 12.f) return "gleich hier";
-    static constexpr const char* names[8] = {"Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"};
+    if (metres < 12.f) return tr("land.here");
+    static constexpr const char* names[8] = {"land.n", "land.ne", "land.e", "land.se", "land.s", "land.sw", "land.w", "land.nw"};
     const int turn = int(std::lround(std::atan2(x, -z) / .7853982f) + 8) % 8;
     std::string far;
     if (metres < 950.f) far = std::to_string(int(std::lround(metres / 10.f)) * 10) + " m";
-    else { const int tenth = int(std::lround(metres / 100.f)); far = std::to_string(tenth / 10) + "," + std::to_string(tenth % 10) + " km"; }
-    return far + " nach " + names[turn];
+    else far = decimal(metres / 1000.f) + " km";
+    return tr(names[turn], {{"far", far}});
 }
 /// Wohin es jetzt geht: zum Ziel oder zurück zum Auftraggeber.
 inline fuhgl::math::Vec2 errandGoal(const Errand& errand, int step) {
@@ -231,8 +233,8 @@ inline fuhgl::math::Vec2 errandGoal(const Errand& errand, int step) {
 }
 inline std::string errandTask(const Errand& errand, int step) {
     const auto* home = land.stop(errand.stop);
-    if (step == Land::Ready) return "Zurück zu " + errand.who + (home ? ", " + home->name : "");
-    return errand.kind == Errand::Hunt ? "Vertreibe das Rudel bei " + errand.near : errand.kind == Errand::Fetch ? "Hole zurück: " + errand.thing + ", bei " + errand.near : "Bringe nach " + errand.near + ": " + errand.thing;
+    if (step == Land::Ready) return tr("errand.back", {{"who", errand.who.str()}}) + (home ? ", " + home->name : "");
+    return tr(errand.kind == Errand::Hunt ? "errand.hunt" : errand.kind == Errand::Fetch ? "errand.fetch" : "errand.bring", {{"near", errand.near}, {"thing", errand.thing.str()}});
 }
 
 inline fuhgame::project::NativeSystem landSystem() {
@@ -298,7 +300,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                 const auto pay = [&](const char* variable, int amount) { if (amount > 0) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{variable, double(amount)}); };
                 const auto note = [&](std::string text) { now.message = std::move(text), now.noting = 6.f; };
                 const auto say = [&](const Errand& one, bool there, std::string text) {
-                    now.who = there ? "In " + one.near : one.who;
+                    now.who = there ? tr("errand.in", {{"place", one.near}}) : one.who.str();
                     now.face = one.woman != there ? "villager-woman" : "villager";
                     now.text = std::move(text);
                     now.talking = 5.f + .045f * float(now.text.size());
@@ -329,14 +331,14 @@ inline fuhgame::project::NativeSystem landSystem() {
                     pay("game.gold", one.gold);
                     giveExperience(registry, float(one.xp));
                     if (one.gear > 0) registry.emplace<GearFind>(registry.create(), GearFind{2, int(Rare)});
-                    note("Erledigt: " + one.title + ", +" + std::to_string(one.gold) + " Gold");
+                    note(tr("errand.done", {{"title", one.title.str()}, {"gold", one.gold}}));
                     sound("errand.done");
                 };
                 const auto ready = [&](const std::string& spot) {
                     for (const auto& one : land.errands)
                         if (one.target == spot && one.kind != Errand::Bring && now.step(one.id) == Land::Taken) {
                             now.errands[one.id] = Land::Ready;
-                            note((one.kind == Errand::Fetch ? "Gefunden: " + one.thing : "Das Rudel ist fort") + ". Zurück zu " + one.who + "!");
+                            note(tr(one.kind == Errand::Fetch ? "errand.found" : "errand.hunted", {{"thing", one.thing.str()}, {"who", one.who.str()}}));
                             sound("gear.found");
                         }
                 };
@@ -353,7 +355,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                     now.cleared[spot] = now.time;
                     const int gold = withLoot(14 + 3 * int(journey.held.size()), more);
                     pay("game.gold", gold);
-                    note("Der Weg ist frei: +" + std::to_string(gold) + " Gold");
+                    note(tr("land.free", {{"gold", gold}}));
                     ready(spot);
                 }
                 for (const auto& spot : land.spots) {
@@ -416,15 +418,15 @@ inline fuhgame::project::NativeSystem landSystem() {
                             const int gold = withLoot(28, more);
                             pay("game.gold", gold), pay("game.wood", goods.wood), pay("game.stone", goods.stone), pay("game.iron", goods.iron);
                             if (std::stoi(door.substr(6)) % 3 == 0) registry.emplace<GearFind>(registry.create(), GearFind{1, int(Common)});
-                            note("Truhe: +" + std::to_string(gold) + " Gold, " + costText(goods));
+                            note(tr("land.chest", {{"gold", gold}, {"goods", costText(goods)}}));
                             sound("chest.open", door);
-                        } else note("Die Truhe ist leer");
+                        } else note(tr("land.chest-empty"));
                     } else if (const auto end = door.rfind("-bogen"); end != std::string::npos && door.rfind("tor-", 0) == 0) {
                         const auto* stop = land.stop(door.substr(0, end));
                         const auto status = stop ? journey.status(stop->place) : Journey::Waiting;
                         if (status == Journey::Waiting && stop) {
                             const auto& place = places[std::size_t(placeOf(stop->place))];
-                            note(place.finale && int(journey.held.size()) >= place.needs ? "Erst muss die geweihte Glocke klingen" : "Das Tor bleibt zu: Halte zuerst " + (place.needs == 1 ? places.front().name : std::to_string(place.needs) + " Orte"));
+                            note(place.finale && int(journey.held.size()) >= place.needs ? tr("land.gate-bell") : place.needs == 1 ? tr("land.gate-first", {{"place", places.front().name}}) : tr("land.gate", {{"count", place.needs}}));
                             sound("ui.denied");
                         } else if (stop && !now.leaving) {
                             now.leaving = true;
@@ -437,7 +439,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                             now.leaving = true;
                             journey.next = "land:" + stop->id;
                             registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{stop->way, "ankunft"});
-                        } else if (way >= 0) note(journey.explored.count(stop->way) ? "Hier ist nichts mehr zu holen" : "Erst muss " + places.front().name + " sicher sein");
+                        } else if (way >= 0) note(journey.explored.count(stop->way) ? tr("land.way-empty") : tr("land.way-first", {{"place", places.front().name}}));
                     } else {
                         bool spoken = false;
                         const auto stopOf = [&](const Errand& one) { return door == one.stand(); };
@@ -459,8 +461,8 @@ inline fuhgame::project::NativeSystem landSystem() {
                                 now.tracked = own->id;
                                 sound("errand.taken");
                             } else if (state_ == Land::Ready) say(*own, false, own->thanks), reward(*own);
-                            else if (state_ == Land::Taken) say(*own, false, errandTask(*own, state_) + ". Das ist " + wayText(now.at, errandGoal(*own, state_)) + "."), now.tracked = own->id;
-                            else say(*own, false, "Schön, dass du vorbeischaust! Pass auf dich auf, Wilma.");
+                            else if (state_ == Land::Taken) say(*own, false, tr("errand.where", {{"task", errandTask(*own, state_)}, {"way", wayText(now.at, errandGoal(*own, state_))}})), now.tracked = own->id;
+                            else say(*own, false, tr("errand.nothing"));
                         }
                     }
                 }
@@ -547,7 +549,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                         const Vec3 there = now.aheadX ? Vec3{feet.x > 0.f ? landOver - half : half - landOver, feet.y, feet.z} : Vec3{feet.x, feet.y, feet.z > 0.f ? landOver - half : half - landOver};
                         registry.emplace<runtime::PrepareLevel>(registry.create(), runtime::PrepareLevel{next, there});
                     }
-                    else if (std::max(x, z) > half - 8.f && now.message.empty()) note("Hier endet das Vogtland");
+                    else if (std::max(x, z) > half - 8.f && now.message.empty()) note(tr("land.end"));
                 }
                 if (std::max(x, z) < half + landOver) return;
                 const float low = land.low.at(level);
@@ -567,8 +569,8 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
     const Land now = currentLand(registry);
     const Journey journey = currentJourney(registry);
     if (!now.message.empty()) hud.notes.push_back(now.message);
-    if (hud.clock) hud.clock->title = now.around.empty() ? "Unterwegs" : now.around, hud.clock->text = now.around.empty() ? "im Vogtland" : "", hud.clock->progress = -1.f;
-    hud.corner.insert(hud.corner.begin(), {"map", "map", "Karte", "M"});
+    if (hud.clock) hud.clock->title = now.around.empty() ? tr("land.around") : now.around, hud.clock->text = now.around.empty() ? tr("land.around-text") : "", hud.clock->progress = -1.f;
+    hud.corner.insert(hud.corner.begin(), {"map", "map", tr("hud.map"), "M"});
     const auto* tracked = land.errand(now.tracked);
     if (now.talking > 0.f) hud.guide = HudGuide{now.face, now.who, now.text};
     else if (tracked && now.step(tracked->id) > 0 && now.step(tracked->id) < Land::Done)
@@ -578,7 +580,7 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
     using fuhgl::math::Vec3;
     const Vec3 colours[] = {{.72f, .69f, .64f}, {1.f, .72f, .20f}, {.45f, .76f, .34f}, {.88f, .26f, .20f}};
     HudBoard board;
-    board.title = "Das Vogtland zu Fuß";
+    board.title = tr("land.title");
     board.picture = "reisekarte";
     // Die Karte und das Land zeigen dieselbe Gegend: Zwei Orte genügen als Maßstab.
     const LandStop *west = nullptr, *east = nullptr, *north = nullptr, *south = nullptr;
@@ -605,7 +607,7 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
         mark.button.tint = colours[status];
         mark.button.chosen = now.chosen == place.id;
         mark.x = place.x, mark.y = place.y, mark.left = place.left;
-        mark.text = status == Journey::Held ? "gehalten" : status == Journey::Called ? "ruft um Hilfe" : status == Journey::Lost ? "verloren" : place.about;
+        mark.text = status == Journey::Held ? tr("place.held") : status == Journey::Called ? tr("place.calls") : status == Journey::Lost ? tr("place.lost") : place.about.str();
         board.marks.push_back(std::move(mark));
     }
     int open = 0;
@@ -623,7 +625,7 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
             const auto spot = on(goal);
             mark.x = spot.x, mark.y = spot.y;
             board.marks.push_back(std::move(mark));
-            board.details.push_back((now.tracked == id ? "> " : "- ") + one->title + ", " + wayText(now.at, goal));
+            board.details.push_back((now.tracked == id ? "> " : "- ") + one->title.str() + ", " + wayText(now.at, goal));
         }
     }
     {
@@ -643,18 +645,18 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
         const auto& place = places[std::size_t(chosen)];
         const auto* gate = land.gateOf(place.level);
         const auto status = journey.status(place.level);
-        board.info = HudInfo{place.picture, place.name, status == Journey::Waiting ? "Noch ist das Tor zu. Halte zuerst mehr Orte." : status == Journey::Held ? place.thanks : place.call, -1.f, ""};
-        if (gate) board.details.insert(board.details.begin(), "Zu Fuß: " + wayText(now.at, {gate->gateX, gate->gateZ}));
+        board.info = HudInfo{place.picture, place.name, status == Journey::Waiting ? tr("land.gate-more") : status == Journey::Held ? place.thanks.str() : place.call.str(), -1.f, ""};
+        if (gate) board.details.insert(board.details.begin(), tr("land.on-foot", {{"way", wayText(now.at, {gate->gateX, gate->gateZ})}}));
         if (journey.visited.count(place.level)) {
-            HudButton go{"travel", "learn-1", "Gleich nach " + place.name};
+            HudButton go{"travel", "learn-1", tr("land.go", {{"place", place.name}})};
             go.chosen = true;
             board.buttons.push_back(std::move(go));
         }
     } else
-        board.info = HudInfo{"map", now.around.empty() ? "Unterwegs" : now.around, std::to_string(seen) + " von " + std::to_string(villages) + " Dörfern entdeckt, " + std::to_string(finished) + " von " + std::to_string(land.errands.size()) + " Aufträgen erledigt.", -1.f, ""};
-    if (board.details.empty()) board.details.push_back("Sprich mit Leuten unter einem gelben Zeichen.");
+        board.info = HudInfo{"map", now.around.empty() ? tr("land.around") : now.around, tr("land.progress", {{"seen", seen}, {"villages", villages}, {"done", finished}, {"errands", land.errands.size()}}), -1.f, ""};
+    if (board.details.empty()) board.details.push_back(tr("land.hint"));
     if (board.details.size() > 8) board.details.resize(8);
-    board.buttons.push_back({"map", "close", "Schließen", "M"});
+    board.buttons.push_back({"map", "close", tr("common.close"), "M"});
     hud.board = std::move(board);
 }
 
@@ -669,7 +671,7 @@ inline std::string landText(const fuhgame::entity::Registry& registry) {
 inline std::string landTask(const fuhgame::entity::Registry& registry) {
     const Land now = currentLand(registry);
     const auto* one = land.errand(now.tracked);
-    return one ? one->title + ": " + errandTask(*one, now.step(one->id)) : std::string();
+    return one ? one->title.str() + ": " + errandTask(*one, now.step(one->id)) : std::string();
 }
 
 } // namespace towerdefense

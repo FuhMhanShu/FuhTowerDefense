@@ -4,6 +4,7 @@
 
 #include "growth.hpp"
 #include "rage.hpp"
+#include "texts.hpp"
 
 #include <fuhgame/runtime/hero.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
@@ -160,8 +161,8 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 for (const auto& click : clicks) {
                     const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe" || click.id == "riss" || click.id == stump || startsWith(click.id, {"tor-", "dorf-", "muehle-", "weg-", "truhe-"});
                     if (!chest && !lair && !door && (heroMode(registry) ? click.npc.empty() && !click.ground : true)) continue; // Boden und Gegner nur in der Betriebsart Held
-                    if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis"; continue; }
-                    orders.message = door && !day ? click.id == "riss" ? "Dort kommen sie heraus!" : click.id == stump ? "Der Stumpf muss bis zum Morgen warten" : cellars[std::size_t(std::max(0, cellarOf(currentLevel(registry).id)))].shut : "";
+                    if (hero.health <= 0.f) { orders.message = tr("hero.fallen"); continue; }
+                    orders.message = door && !day ? click.id == "riss" ? tr("hero.rift-night") : click.id == stump ? tr("hero.stump-night") : cellars[std::size_t(std::max(0, cellarOf(currentLevel(registry).id)))].shut.str() : std::string();
                     if (!chest) {
                         orders.chests.clear();
                         orders.door = door ? click.id : std::string();
@@ -183,7 +184,7 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 if (hero.health <= 0.f || !day) { // nachts plündert er nicht; den angefangenen Weg geht er zu Ende
                     orders.chests.clear();
                 } else if (!orders.chests.empty() && hero.done) {
-                    if (hero.failed) orders.message = "findet keinen Weg";
+                    if (hero.failed) orders.message = tr("hero.no-way");
                     else registry.emplace<HeroAtChest>(registry.create(), HeroAtChest{orders.chests.front()});
                     orders.chests.erase(orders.chests.begin());
                     if (!orders.chests.empty()) runtime::sendTo(hero, orders.chests.front(), 2.2f);
@@ -192,11 +193,11 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     orders.door.clear();
                 } else if (hero.done && hero.failed) {
                     orders.door.clear();
-                    orders.message = "findet keinen Weg";
+                    orders.message = tr("hero.no-way");
                     hero.failed = false;
                 }
-                if (hero.health <= 0.f && onLand(registry)) orders.message = "ist gefallen, die Leute tragen sie ins nächste Dorf";
-                else if (hero.health <= 0.f) orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis";
+                if (hero.health <= 0.f && onLand(registry)) orders.message = tr("hero.fallen-land");
+                else if (hero.health <= 0.f) orders.message = tr("hero.fallen");
                 *registry.get<runtime::Hero>(state) = std::move(hero);
                 *registry.get<HeroOrders>(state) = std::move(orders);
             }};
@@ -205,8 +206,8 @@ inline fuhgame::project::NativeSystem heroSystem() {
 /// Was er gerade tut.
 inline std::string heroDoing(const fuhgame::runtime::Hero& hero, const HeroOrders& orders) {
     if (!orders.message.empty()) return orders.message;
-    return !hero.striking.empty() ? "kämpft" : !orders.chests.empty() ? "geht plündern" : hero.order == fuhgame::runtime::Hero::Order::Fight ? "greift an"
-         : !hero.done || hero.walking ? "ist unterwegs" : "wartet auf Befehle";
+    return tr(!hero.striking.empty() ? "hero.fights" : !orders.chests.empty() ? "hero.loots" : hero.order == fuhgame::runtime::Hero::Order::Fight ? "hero.attacks"
+         : !hero.done || hero.walking ? "hero.walks" : "hero.waits");
 }
 
 inline std::string heroText(const fuhgame::entity::Registry& registry) {

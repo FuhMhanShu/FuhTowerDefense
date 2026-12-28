@@ -3,6 +3,7 @@
 #pragma once
 
 #include "journey.hpp"
+#include "texts.hpp"
 
 #include <array>
 #include <set>
@@ -11,29 +12,30 @@
 
 namespace towerdefense {
 
-struct Person { std::string id, name, picture; };
-struct StoryLine { int who = -1; std::string text; };      ///< -1: Erzähler
+struct Person { std::string id; Told name; std::string picture; };
+struct StoryLine { int who = -1; Told text; };      ///< -1: Erzähler
 struct Scene {
     std::string id, when, place;                            ///< `when`: siehe sceneTriggers; `place`: Level oder leer
-    std::string title, picture;                             ///< Bildtafel: Die Zeit steht. Ohne Bild läuft das Gespräch nebenher
+    Told title;
+    std::string picture;                                    ///< Bildtafel: Die Zeit steht. Ohne Bild läuft das Gespräch nebenher
     std::string part;                                       ///< Teil der Glocke, den die Szene bringt
     bool choice = false;                                    ///< endet mit der Wahl
     std::vector<StoryLine> lines;
 };
 inline std::vector<Person> people;
 inline std::vector<Scene> scenes;                           ///< in der Reihenfolge, in der sie dran sind
-inline std::vector<std::string> storyCredits;               ///< Abspann, eine Zeile je Eintrag
+inline std::vector<Told> storyCredits;                      ///< Abspann, eine Zeile je Eintrag
 
 /// Wann eine Szene kommen kann. "king-…" sind Zurufe in der letzten Nacht, je eine Zeile.
 inline constexpr std::array<const char*, 19> sceneTriggers{"tutorial", "tutorial-end", "arrival", "held", "cellar", "cellar-done", "parts", "bell", "last-day",
                                                            "king-0", "king-1", "king-2", "finale", "release", "horn", "moss", "stump-1", "stump-2", "stump-3"};
 
-struct BellPart { const char *id, *name, *place, *hint; };
-inline constexpr std::array<BellPart, 5> bellParts{{{"kloeppel", "Klöppel", "adorf", "Der Klöppel liegt beim Gruftherrn unter Adorf."},
-                                                    {"erz", "Erz", "syrau", "Das Erz bewacht der Drache in der Höhle unter Syrau."},
-                                                    {"krone", "Krone", "osterburg", "Heinrich auf der Osterburg braucht Hilfe. Halte sie."},
-                                                    {"form", "Gussform", "elsterberg", "Bruder Anselm sitzt in Elsterberg fest. Halte die Ruine."},
-                                                    {"ton", "Stimmton", "markneukirchen", "Veit sucht in Markneukirchen den richtigen Ton. Halte den Markt."}}};
+struct BellPart { const char* id; Word name; const char* place; Word hint; };
+inline constexpr std::array<BellPart, 5> bellParts{{{"kloeppel", "bell.kloeppel", "adorf", "bell.kloeppel.text"},
+                                                    {"erz", "bell.erz", "syrau", "bell.erz.text"},
+                                                    {"krone", "bell.krone", "osterburg", "bell.krone.text"},
+                                                    {"form", "bell.form", "elsterberg", "bell.form.text"},
+                                                    {"ton", "bell.ton", "markneukirchen", "bell.ton.text"}}};
 /// Nebenaufgabe: Der Moosmann bittet um drei gezeichnete Baumstümpfe, in jedem Ort steht einer.
 constexpr const char* stump = "stumpf";
 constexpr int stumpsWanted = 3;
@@ -150,11 +152,11 @@ inline double lineSeconds(const std::string& text) { return 2.5 + double(text.si
 
 /// Das nächste Ziel, für die Chronik.
 inline std::string storyGoal(const Story& story, const Journey& journey) {
-    if (story.done) return "Die Geschichte ist erzählt. Das Vogtland gehört dir, solange du magst.";
-    if (journey.bell) return "Die Glocke ist gegossen. Der Ruf kommt aus Plauen: Halte die Stadt.";
-    if (journey.held.empty()) return "Halte Adorf fünf Nächte lang.";
+    if (story.done) return tr("goal.done");
+    if (journey.bell) return tr("goal.finale");
+    if (journey.held.empty()) return tr("goal.first");
     for (const auto& part : bellParts) if (!story.parts.count(part.id)) return part.hint;
-    return "Alle Teile sind da. In Adorf wartet Marga mit dem Feuer.";
+    return tr("goal.cast");
 }
 
 } // namespace towerdefense

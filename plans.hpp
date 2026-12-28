@@ -4,6 +4,7 @@
 
 #include "journey.hpp"
 #include "kept.hpp"
+#include "texts.hpp"
 #include "towers.hpp"
 
 #include <array>
@@ -15,10 +16,10 @@ namespace towerdefense {
 struct PlanKind {
     const char* id;    ///< TowerPath::id
     const char* level; ///< Level, in dem er liegt, immer am hintersten Fundort (lair-3)
-    const char* where; ///< für den Spieler
+    Word where;        ///< für den Spieler
 };
-constexpr std::array<PlanKind, 4> planKinds{{{"volley", "adorf", "Höhle bei Adorf"}, {"firebomb", "gruft", "Gruftherr unter Adorf"},
-                                             {"sniper", "raubritterkeller", "Raubritterkeller am Weg"}, {"hail", "alter-stollen", "Alter Stollen am Weg"}}};
+constexpr std::array<PlanKind, 4> planKinds{{{"volley", "adorf", "plan.volley"}, {"firebomb", "gruft", "plan.firebomb"},
+                                             {"sniper", "raubritterkeller", "plan.sniper"}, {"hail", "alter-stollen", "plan.hail"}}};
 
 struct Plans {
     std::set<std::string> found;
@@ -34,13 +35,13 @@ inline Plans currentPlans(const fuhgame::entity::Registry& registry) {
     registry.each<Plans>([&](fuhgame::entity::Entity, const Plans& value) { plans = value; });
     return plans;
 }
-inline const char* planPlace(const std::string& id) {
+inline std::string planPlace(const std::string& id) {
     for (const auto& kind : planKinds) if (id == kind.id) return kind.where;
     return "";
 }
 inline std::string planName(const std::string& id) {
     for (const auto& type : towerTypes)
-        for (const auto& path : type.paths) if (path.id && id == path.id) return std::string(type.name) + ", " + path.name;
+        for (const auto& path : type.paths) if (path.id && id == path.id) return type.name.str() + ", " + path.name.str();
     return id;
 }
 

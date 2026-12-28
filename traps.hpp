@@ -4,6 +4,7 @@
 #pragma once
 
 #include "daycycle.hpp"
+#include "texts.hpp"
 #include "trapkinds.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -40,7 +41,7 @@ inline void readKept(const Json& from, Traps& traps) {
     readNames(from, "worn", traps.worn);
 }
 
-inline std::string trapName(const std::string& id) { return std::string(trapKind(id)->name) + " " + id.substr(id.find('-') + 1); }
+inline std::string trapName(const std::string& id) { return trapKind(id)->name.str() + " " + id.substr(id.find('-') + 1); }
 
 inline fuhgame::runtime::SpendRequest trapPayment(const std::string& id, const Materials& cost) {
     return {id, "game.wood", double(cost.wood), {{"game.stone", double(cost.stone)}, {"game.iron", double(cost.iron)}}};
@@ -71,7 +72,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     if (!trapKind(spent.id)) return;
                     traps.pending.clear();
                     if (spent.paid) traps.armed.insert(spent.id);
-                    traps.message = spent.paid ? "scharf, nachts anklicken löst aus" : "Zu wenig Material";
+                    traps.message = spent.paid ? std::string("scharf, nachts anklicken löst aus") : tr("build.no-goods");
                 });
                 if (!traps.selected.empty() && currentClock(registry).pushed("trap")) clicks.push_back(traps.selected); // Karte der Anzeige
                 for (const auto& id : clicks) {
@@ -85,8 +86,8 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     if (traps.armed.count(id)) { // nachts sofort, am Tag erst beim zweiten Klick
                         if (!day || again) release.push_back(id);
                         else traps.message = "scharf, nochmal klicken löst aus";
-                    } else if (!day) traps.message = "Bauen geht nur am Tag";
-                    else if (int(traps.armed.size()) >= mostTraps()) traps.message = "Mehr Fallen gehen hier nicht";
+                    } else if (!day) traps.message = tr("build.only-day");
+                    else if (int(traps.armed.size()) >= mostTraps()) traps.message = tr("place.most-traps");
                     else if (!again) traps.message = "nochmal klicken: bauen (" + costText(trapPrice(*kind, int(traps.armed.size()))) + ")";
                     else if (traps.pending.empty()) {
                         traps.pending = id;

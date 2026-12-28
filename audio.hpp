@@ -5,6 +5,7 @@
 #include "growth.hpp"
 #include "lairs.hpp"
 #include "loot.hpp"
+#include "texts.hpp"
 #include "traps.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
@@ -155,7 +156,7 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 // Der Held
                 const auto& grown = now.growth;
                 if (grown.level() > before.growth.level()) play("hero.level");
-                else if (grown.message != before.growth.message && grown.message.rfind("Gefunden", 0) == 0) play("gear.found");
+                else if (grown.message != before.growth.message && says(grown.message, "gear.found")) play("gear.found");
                 if (grown.learned != before.growth.learned) play("hero.learned");
                 if (now.plans > before.plans) play("gear.found"), play("hero.learned");
                 const auto worn = [](const Growth& growth) { std::string all; for (const auto& piece : growth.worn) all += gearName(piece) + std::to_string(gearWorth(piece)) + ' '; return all; };

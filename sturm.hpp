@@ -2,6 +2,8 @@
 // Wird am Ende von enemies.hpp eingebunden. Regeln stehen in balance.json ("endless"), der Ablauf in endless.hpp.
 #pragma once
 
+#include "texts.hpp"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -12,8 +14,8 @@
 
 namespace towerdefense {
 
-struct SturmGrade { const char* name; float share = 1.f, tough = 0.f; }; ///< so viele Untote und so viel zäher von Anfang an
-inline std::array<SturmGrade, 3> sturmGrades{{{"Normal"}, {"Schwer"}, {"Albtraum"}}};
+struct SturmGrade { Word name; float share = 1.f, tough = 0.f; }; ///< so viele Untote und so viel zäher von Anfang an
+inline std::array<SturmGrade, 3> sturmGrades{{{"grade.normal"}, {"grade.hard"}, {"grade.nightmare"}}};
 inline int sturmFirst = 50, sturmMore = 20, sturmMost = 400; ///< Untote in Nacht 1, je Nacht mehr, höchstens
 inline int sturmFeast = 5;                                   ///< jede wievielte Nacht ein Untotenfürst kommt
 inline float sturmTough = 0.f;                               ///< so viel zäher je Nacht
@@ -22,20 +24,20 @@ inline int sturmGold = 0, sturmGoldMore = 0, sturmGoldMost = 0; ///< Nachschub j
 inline int sturmLives = 0;                                   ///< Belohnung „Festung stärken“
 
 struct SturmTheme {
-    const char *name, *hint;
+    Word name, hint;
     std::vector<std::pair<const EnemyType*, float>> mix;     ///< Anteile
     float siege = 0.f;                                       ///< Katapulte: je zehn Nächte so viele mehr
 };
 inline const std::vector<SturmTheme>& sturmThemes() {
     static const std::vector<SturmTheme> all{
-        {"Gemischte Horde", "Von allem etwas. Halte deine Türme gemischt.", {{&zombieType, 6.f}, {&crawlerType, 2.f}, {&runnerType, 2.f}, {&knightType, 1.f}, {&plagueType, 1.f}, {&throwerType, .4f}, {&tankType, .25f}, {&houndType, 1.f}, {&torchType, .4f}, {&diggerType, .15f}}},
-        {"Schwarm", "Schnell und viele. Frost und Katapulte räumen auf.", {{&runnerType, 6.f}, {&crawlerType, 4.f}, {&zombieType, 2.f}}},
-        {"Eiserne Nacht", "Ritter und Kolosse. Magie und schwere Treffer helfen.", {{&knightType, 4.f}, {&zombieType, 4.f}, {&tankType, .5f}}},
-        {"Seuchennacht", "Sie platzen. Halte sie von den Mauern fern.", {{&plagueType, 3.f}, {&crawlerType, 3.f}, {&zombieType, 5.f}}},
-        {"Wilde Jagd", "Zombiehunde im Rudel. Zäune halten sie auf, Frost bremst sie.", {{&houndType, 6.f}, {&runnerType, 3.f}, {&zombieType, 2.f}}},
-        {"Aufgewühlte Erde", "Totengräber holen immer neue. Triff sie zuerst.", {{&zombieType, 7.f}, {&crawlerType, 2.f}, {&diggerType, .5f}, {&torchType, .8f}}},
-        {"Belagerung", "Katapulte und Werfer. Schick Wilma hinaus.", {{&zombieType, 6.f}, {&throwerType, 1.f}, {&knightType, 1.f}, {&runnerType, 1.f}, {&ramType, .3f}, {&torchType, .5f}}, 2.f},
-        {"Totentanz", "Die Kapelle treibt sie an. Nimm die Musikanten zuerst.", {{&zombieType, 7.f}, {&runnerType, 2.f}, {&fiddlerType, .4f}, {&drummerType, .4f}, {&tubistType, .25f}}},
+        {"theme.mixed", "theme.mixed.text", {{&zombieType, 6.f}, {&crawlerType, 2.f}, {&runnerType, 2.f}, {&knightType, 1.f}, {&plagueType, 1.f}, {&throwerType, .4f}, {&tankType, .25f}, {&houndType, 1.f}, {&torchType, .4f}, {&diggerType, .15f}}},
+        {"theme.swarm", "theme.swarm.text", {{&runnerType, 6.f}, {&crawlerType, 4.f}, {&zombieType, 2.f}}},
+        {"theme.iron", "theme.iron.text", {{&knightType, 4.f}, {&zombieType, 4.f}, {&tankType, .5f}}},
+        {"theme.plague", "theme.plague.text", {{&plagueType, 3.f}, {&crawlerType, 3.f}, {&zombieType, 5.f}}},
+        {"theme.hunt", "theme.hunt.text", {{&houndType, 6.f}, {&runnerType, 3.f}, {&zombieType, 2.f}}},
+        {"theme.earth", "theme.earth.text", {{&zombieType, 7.f}, {&crawlerType, 2.f}, {&diggerType, .5f}, {&torchType, .8f}}},
+        {"theme.siege", "theme.siege.text", {{&zombieType, 6.f}, {&throwerType, 1.f}, {&knightType, 1.f}, {&runnerType, 1.f}, {&ramType, .3f}, {&torchType, .5f}}, 2.f},
+        {"theme.dance", "theme.dance.text", {{&zombieType, 7.f}, {&runnerType, 2.f}, {&fiddlerType, .4f}, {&drummerType, .4f}, {&tubistType, .25f}}},
     };
     return all;
 }

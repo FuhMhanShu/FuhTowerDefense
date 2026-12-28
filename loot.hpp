@@ -5,6 +5,7 @@
 #include "held.hpp"
 #include "props.hpp"
 #include "sections.hpp"
+#include "texts.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -58,14 +59,14 @@ inline fuhgame::project::NativeSystem lootSystem() {
                 if (clock.day != loot.day) {
                     loot.day = clock.day;
                     loot.empty.clear();
-                    loot.message = "Neuer Tag: Kisten sind wieder voll";
+                    loot.message = tr("loot.new-day");
                 }
                 // Klicks nur lesen; das Bauplatz-System entfernt sie danach.
                 std::vector<std::string> clicks;
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked.id); });
                 for (const auto& id : clicks) {
                     if (id.rfind("chest-", 0) != 0) continue;
-                    if (clock.phase != Phase::Day) loot.message = "Looten geht nur am Tag";
+                    if (clock.phase != Phase::Day) loot.message = tr("loot.only-day");
                     else loot.message.clear(); // der Held geht hin
                 }
                 if (clock.pushed("chests") && clock.phase == Phase::Day) // der Held holt alle vollen Kisten nacheinander
@@ -82,14 +83,14 @@ inline fuhgame::project::NativeSystem lootSystem() {
                 registry.each<HeroAtChest>([&](entity::Entity entity, HeroAtChest& at) { reached.push_back(entity); chests.push_back(at.chest); });
                 for (const auto entity : reached) registry.destroy(entity);
                 for (const auto& id : chests) {
-                    if (!loot.empty.insert(id).second) loot.message = "Die Kiste ist leer";
+                    if (!loot.empty.insert(id).second) loot.message = tr("loot.empty");
                     else {
                         const float more = currentStats(currentGrowth(registry)).loot;
                         const int gold = withLoot(chestGold, more);
                         const Materials found = withLoot(chestMaterials, more);
                         giveExperience(registry, chestXp);
                         if (currentGrowth(registry).mastered(ScoutAspect) && loot.empty.size() == 1) registry.emplace<GearFind>(registry.create(), GearFind{3, int(Rare)});
-                        loot.message = "Kiste: +" + std::to_string(gold) + " Gold, " + costText(found);
+                        loot.message = tr("loot.chest", {{"gold", gold}, {"goods", costText(found)}});
                         for (const auto& [variable, amount] : {std::pair{"game.gold", gold}, {"game.wood", found.wood}, {"game.stone", found.stone}, {"game.iron", found.iron}}) {
                             const auto reward = registry.create();
                             registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{variable, double(amount)});
