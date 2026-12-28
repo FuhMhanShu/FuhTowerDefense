@@ -74,8 +74,9 @@ Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: A
 
 **Neu erzeugen** (braucht die Rohdaten aus dem Branch `geo/vogtland`): `python3 tools/make_land.py --roh ORDNER`, danach immer `python3 tools/make_tasks.py`.
 
-**Gemessen** (28.12.2026, zwei langsame Kerne ohne Grafikkarte): Welt eines Abschnitts 1,1–1,5 s im Hintergrund, danach steht das Bild rund 2 s,
-zurück in den letzten Abschnitt ohne neuen Weltbau. MacBook und Raspberry Pi sind noch nicht gemessen.
+**Gemessen** (28.12.2026, zwei langsame Kerne ohne Grafikkarte): Der Wechsel dauert 55 bis 100 ms, vorher waren es rund 2 s. Der Nachbar entsteht ab 170 m vom
+Mittelpunkt im Hintergrund und liegt beim Übergang schon auf der Grafikkarte, die Musik läuft durch. Dafür braucht das Spiel rund 500 MB mehr Speicher.
+MacBook und Raspberry Pi sind noch nicht gemessen. Technik: [Welt aus Abschnitten](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/spiel-schnittstellen.md#welt-aus-abschnitten).
 
 ## Technik
 
@@ -85,8 +86,8 @@ zurück in den letzten Abschnitt ohne neuen Weltbau. MacBook und Raspberry Pi si
 | `journey.hpp`: was mitreist und was wartet; geprüft in `tests/journey_test.cpp` | |
 | `journeymap.hpp`: Karte als Tafel der Engine (`GameHud::board`), Grund aus `tools/make_map.py` | |
 | `tools/make_ways.py`: kleine Dungeons aus Seeds | Dungeons mit eigenen Regeln oder Rätseln |
-| Wegsuche über den ganzen Abschnitt (600 × 600 m in 0,07 s) | Wechsel ganz ohne Standbild: Modelle und Häuser laden noch im Hauptthread |
-| Import echter Orte aus OpenStreetMap und Höhendaten, auch für das ganze Gebiet | fahrende Wagen, Begegnungen unterwegs |
+| Wegsuche über den ganzen Abschnitt (600 × 600 m in 0,07 s) | fahrende Wagen |
+| Import echter Orte aus OpenStreetMap und Höhendaten, auch für das ganze Gebiet | Begegnungen unterwegs |
 
 **Neuer Ort:** ein Befehl, kein C++: [Tutorial 5](../tutorials/05-neuer-ort.md). Alte Spielstände laufen weiter, der neue Ort ruft einfach mit.
 

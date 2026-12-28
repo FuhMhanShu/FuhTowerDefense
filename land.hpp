@@ -159,6 +159,7 @@ struct Land {
     std::map<std::string, std::vector<std::string>> alive;
     std::string who, face, text, message;
     float talking = 0.f, noting = 0.f, milling = 0.f, snort = 4.f;
+    bool aheadX = false, aheadZ = false; ///< in welche Richtung der Nachbar vorbereitet wird
     std::string chosen, around;
     fuhgl::math::Vec2 at{};
     bool leaving = false;
@@ -540,8 +541,12 @@ inline fuhgame::project::NativeSystem landSystem() {
                 const float x = std::abs(feet.x), z = std::abs(feet.z);
                 const float outX = feet.x > 0.f ? land.size : -land.size, outZ = feet.z > 0.f ? land.size : -land.size;
                 if (std::max(x, z) > landAhead) {
-                    const auto next = x > z ? land.section(middle.x + outX, middle.y) : land.section(middle.x, middle.y + outZ);
-                    if (!next.empty()) registry.emplace<runtime::PrepareLevel>(registry.create(), runtime::PrepareLevel{next});
+                    if (std::abs(x - z) > 20.f || now.aheadX == now.aheadZ) now.aheadX = x > z, now.aheadZ = !now.aheadX; // in der Ecke nicht hin und her
+                    const auto next = now.aheadX ? land.section(middle.x + outX, middle.y) : land.section(middle.x, middle.y + outZ);
+                    if (!next.empty()) { // dort kommt sie etwa an: ihr gegenüber, gleich hinter der Grenze
+                        const Vec3 there = now.aheadX ? Vec3{feet.x > 0.f ? landOver - half : half - landOver, feet.y, feet.z} : Vec3{feet.x, feet.y, feet.z > 0.f ? landOver - half : half - landOver};
+                        registry.emplace<runtime::PrepareLevel>(registry.create(), runtime::PrepareLevel{next, there});
+                    }
                     else if (std::max(x, z) > half - 8.f && now.message.empty()) note("Hier endet das Vogtland");
                 }
                 if (std::max(x, z) < half + landOver) return;

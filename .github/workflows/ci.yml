@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Projekt, Level und Prefabs prüfen
-        run: python3 tests/check_project.py
+        run: python3 tests/check_project.py && python3 tests/check_audio.py
       - name: Handbuch, Verweise und Bilder prüfen
         run: python3 tests/check_docs.py
       - name: Geodaten-Download testen
@@ -27,7 +27,7 @@ jobs:
 
   engine-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120 # an langsamen Tagen brauchen die Maschinen fast doppelt so lange
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +40,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test land_test story_test sturm_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test && build/audio_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -137,6 +137,12 @@ jobs:
           grep -q "Travel: adorf at held" lost.log
           grep -q "Native HUD: Türme: 0" lost.log
           grep -Eq "Native HUD: Besiegt: 0, durchgebrochen: 0, Leben 5," lost.log
+          # Offene Welt: hinüber in den Nachbarabschnitt und zurück; er ist vorbereitet, und niemand wartet auf ihn.
+          timeout 400 build/fuh_tower_defense . --quality standard --level land-0310 --pick wait:30,go:-66/-335,wait:1100,live:20,wait:6500,go:-66/340,live:20,wait:2000 2>&1 | tee land.log
+          test "$(grep -c "^Groundwork: [1-9]" land.log)" = 2
+          grep -q "Level land-0309 was built ahead" land.log
+          grep -q "^Travel: land-0310" land.log
+          if grep -Eq "unable to|Never shown|Cannot" land.log; then exit 1; fi
           # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
           start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
           Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")
@@ -191,6 +197,11 @@ jobs:
           run --pick load,wait:5 | tee cryptload.log
           grep -q "Native HUD: Sarkophage offen: 0" cryptload.log
           # Inventar: Die Beute der Gruft ist im Spielstand, Tafel, Vergleichskarte und Ordnen gehen, abgelegt wird in die Tasche.
+          # Ein Update ändert das Level: Der Spielstand lädt trotzdem.
+          mkdir neuer && cp -r klein/balance.json klein/game.json project.json audio.json levels prefabs assets effects neuer/
+          python3 -c "import json; s = json.load(open('$(ls saves/*/quick.json)')); p = 'neuer/levels/' + s['level'] + '.json'; d = json.load(open(p)); d['authored'].reverse(); d['authored'][0]['transform']['translation'][1] += 0.01; json.dump(d, open(p, 'w'))"
+          timeout 240 build/fuh_tower_defense neuer --quality standard --level adorf --pick load,wait:5 2>&1 | tee neuer.log
+          grep -q "from an older version" neuer.log && grep -q "Loaded save game" neuer.log
           run --pick load,wait:5,key:i,tip:bag-0,hud:bag-tidy,hud:gear,wait:5,save | tee bag.log
           if grep -Eq "not there|Never shown" bag.log; then exit 1; fi
           python3 -c "import glob, json; g = json.dumps(json.load(open(glob.glob('saves/*/quick.json')[0]))); assert '\"worn' in g and '\"kind\"' in g"

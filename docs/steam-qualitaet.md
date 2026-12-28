@@ -49,6 +49,7 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 ## Nebenbefunde
 
 - Das Wayland-Fenster von FuhGLCore (EGL-Backend) nutzt falsche Protokollnummern. Das Paket nimmt X11, das unter Wayland über XWayland läuft.
+- Schutzrechte der eingebauten Grafikverfahren sind noch nicht geprüft. [AGENTS.md](../AGENTS.md) verlangt das vor dem Verkauf, es gehört zu S15.
 
 ## Was nur Rico entscheiden oder tun kann
 
@@ -62,5 +63,5 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 | --- | --- | --- |
 | 28.12.2026 | Analyse, Plan | fertig |
 | 28.12.2026 | S1 | Linux-Paket baut, startet und speichert in der CI; Windows in Arbeit |
-| 28.12.2026 | S2 | Engine fertig: ältere Spielstände laden, Sicherungskopie. Prüfung im Spiel folgt |
+| 28.12.2026 | S2 | Ältere Spielstände laden, Sicherungskopie, Prüfung mit geändertem Level in der CI |
 | 28.12.2026 | S3 | Vollbild (F11, Menü) fertig, geprüft unter X11; Windows und macOS nur übersetzt. Tasten und Gamepad offen |

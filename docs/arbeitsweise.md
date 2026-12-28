@@ -13,6 +13,7 @@
 - [ ] Doku angepasst, inkl. „Stand heute“ in der README
 - [ ] Bei sichtbaren Änderungen: echter Screenshot
 - [ ] Größere Entscheidung als ADR festgehalten
+- [ ] Schutzrechte, Herkunft und Lizenzen gemäß [AGENTS.md](../AGENTS.md) geprüft (oder begründet nicht erforderlich); offene Fragen beim Eigentümer, keine ungeklärte Auslieferung
 
 ## Doku-Regeln
 
@@ -22,3 +23,7 @@
 - `concepts/` für Technik, Inhalte und Geplantes. Geplantes ist als solches gekennzeichnet.
 - Spielbilder nur mit `tools/make_images.py` ([Anleitung](entwickler.md#bilder-der-doku)).
 - Konzeptbilder immer als solche kennzeichnen.
+
+## Rechte- und Lizenzprüfung
+
+Die verbindlichen Regeln für alle KI-Helfer stehen zentral in [AGENTS.md](../AGENTS.md). Vor prüfpflichtigen Änderungen die technische Vorprüfung dokumentieren; vor kommerziellen Releases die exakte Auslieferung prüfen. Ungeklärte Fälle vertraulich an den Eigentümer melden und die betroffene Auslieferung zurückstellen.
