@@ -155,15 +155,20 @@ int main() {
     {
         const auto figures = towerdefense::undead::models();
         std::set<std::string> names;
-        std::set<std::size_t> shapes;
+        std::set<std::vector<float>> shapes; // die Eckpunkte, denn zwei Figuren dürfen zufällig gleich viele Dreiecke haben
         for (const auto& figure : figures) {
             names.insert(figure.name);
             if (figure.name.find("-hit") != std::string::npos) continue;
             ok &= check(figure.name.c_str(), figure.frames, 4000);
             if (figure.name.find("-death") == std::string::npos && figure.name.find("-attack") == std::string::npos)
-                shapes.insert(figure.frames[0].indices.size());
+            {
+                std::vector<float> corners;
+                const auto& all = figure.frames[0].vertices;
+                for (std::size_t v = 0; v < all.size(); v += fuhgl::render::MeshData::kFloatsPerVertex) corners.insert(corners.end(), all.begin() + long(v), all.begin() + long(v) + 3);
+                shapes.insert(std::move(corners));
+            }
         }
-        ok &= shapes.size() == 7 && names.count("plague-hit") == 1;
+        ok &= shapes.size() >= 7 && names.count("plague-hit") == 1;
         for (const auto& figure : towerdefense::nachtvolk::models()) {
             names.insert(figure.name);
             ok &= check(figure.name.c_str(), figure.frames, figure.name.rfind("ram", 0) == 0 ? 8000 : 4000);

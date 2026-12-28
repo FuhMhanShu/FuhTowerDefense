@@ -91,6 +91,36 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
+### Tasten ändern
+
+**Steuerung** im Startbildschirm oder in der Pause (**Esc**) zeigt alle Tasten. Eintrag anklicken, neue Taste drücken, fertig. War die Taste schon vergeben, tauschen
+beide. **Alles zurücksetzen** stellt die Tabelle oben wieder her. Knöpfe und Hinweise im Spiel zeigen immer deine Tasten. **Esc**, **Enter** und **F11** bleiben fest.
+
+![Tastenbelegung](../images/steuerung.jpg)
+
+### Mit Controller
+
+Anstecken genügt. Sobald du ihn benutzt, zeigen Knöpfe und Hinweise seine Beschriftung.
+
+| Controller | Wirkung |
+| --- | --- |
+| **Linker Stick** | Wilma läuft; beim Bauen verschiebt er die Kamera |
+| **Rechter Stick** | Zeiger; mit gehaltenem **LT** Kamera drehen und zoomen |
+| **A** | wählen, bauen, angreifen, wie die linke Maustaste |
+| **X Y B RB** | Rundumschlag, Blitzschlag, Windschritt, Runenkreis |
+| **LB** halten und **X Y B RB** | Klingensturm, Donnerwetter, Goldrausch, Kriegsruf |
+| **RT** | [Superkraft](wut.md) |
+| **Steuerkreuz links, rechts** | Bauen, Wilma |
+| **Steuerkreuz hoch, runter** | Karte, Ausrüstung |
+| **LB** und **Steuerkreuz** | hoch: Nacht starten, runter: Tore, links: drehen, rechts: Skill lernen |
+| **Back**, **rechter Stick drücken** | Skills und Aspekte, Gespräch weiter |
+| **LB** und **Back** | speichern |
+| **Start** | Menü |
+
+Unter Windows gehen Xbox-kompatible Controller direkt, andere über Steam.
+
+![Wilma mit Controller gesteuert, der Kreis ist der Zeiger](../images/controller.jpg)
+
 ## Sprache wählen
 
 Im Startbildschirm oder in der Pause (**Esc**) wechselt **Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start

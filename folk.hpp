@@ -111,7 +111,8 @@ inline Frames walking(const Beast& b, float swing, float voxel) {
 inline Frames grazing(const Beast& b, float voxel) {
     Frames frames;
     for (const float graze : {1.f, .94f, 1.f, .94f, 1.f, .95f, .6f, .15f, 0.f, 0.f, 0.f, .5f}) frames.push_back(beast(b, .25f, 0.f, graze, voxel));
-    for (int copy = 0; copy < 5; ++copy) frames.insert(frames.begin() + 6, frames.begin(), frames.begin() + 6); // frisst länger, als es schaut
+    const Frames eating(frames.begin(), frames.begin() + 6); // eigene Kopie: aus sich selbst einfügen hinterlässt leere Bilder
+    for (int copy = 0; copy < 5; ++copy) frames.insert(frames.begin() + 6, eating.begin(), eating.end()); // frisst länger, als es schaut
     return frames;
 }
 
