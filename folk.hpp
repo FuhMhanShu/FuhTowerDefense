@@ -48,6 +48,17 @@ inline fuhgl::render::MeshData beast(const Beast& b, float gait, float swing, fl
     if (b.bushy) m.add(sc::capsule({0, y + .5f * b.girth, -half}, {wag, b.back + .75f * b.girth, -1.35f * half}, .30f * b.girth, .20f * b.girth), b.coat, 0, .02f);
     else m.add(sc::ball({0, y + .35f * b.girth, -1.06f * half}, {.28f * b.girth, .42f * b.girth, .22f * b.girth}), b.belly, 0, .02f);
     auto mesh = lighten(m.build(voxel), .0015f).mesh;
+    // Augen und Nasenspiegel folgen dem Kopf auch beim Grasen; acht Dreiecke für beide Augen.
+    farm::Builder faceDetails;
+    for (const float side : {-1.f, 1.f}) {
+        const Vec3 eyeCenter{side * b.head * .99f, head + .19f * b.head, front + .32f * b.head};
+        npcdetail::eye(faceDetails, eyeCenter, {0, 0, .23f * b.head}, {0, .17f * b.head, 0}, {side, 0, 0});
+    }
+    const Vec3 nose{0, head - b.head * (1.f + .5f * graze), front + 2.64f * b.head};
+    faceDetails.quadOut(nose + Vec3{-.42f * b.head, 0, 0}, nose + Vec3{0, .24f * b.head, 0},
+                        nose + Vec3{.42f * b.head, 0, 0}, nose + Vec3{0, -.19f * b.head, 0},
+                        npcdetail::pupil, {0, head, front});
+    sc::append(mesh, faceDetails.data);
     if (b.horns) { // zu dünn für die Voxel
         farm::Builder horns;
         const Vec3 bone{.62f, .50f, .34f};
@@ -126,14 +137,26 @@ inline held::Body villager(bool woman) {
         z.add(sc::capsule({s * .14f, .055f, .0f}, {s * .15f, .05f, .13f}, .055f, .048f), boots, u, .025f);
     }
     Gear eyes{Head, {}}, belt{Hips, {}};
-    for (const float x : {-.043f, .043f}) eyes.part.box({x, 1.738f, .170f}, {.012f, .014f, .008f}, dark);
+    // In der Ruhepose am Kopf befestigt: Augen mit Glanz, Brauen und Mund, statt zwei schwarzer Kästen.
+    for (const float x : {-.043f, .043f}) {
+        npcdetail::eye(eyes.part, {x, 1.738f, .174f}, {.022f, 0, 0}, {0, .013f, 0}, {0, 0, 1});
+        const float side = x < 0.f ? -1.f : 1.f;
+        eyes.part.quadOut({x - .022f, 1.759f, .167f}, {x + .022f, 1.761f + side * .004f, .167f},
+                          {x + .020f, 1.768f + side * .004f, .165f}, {x - .020f, 1.767f, .165f}, locks, {0, 1.73f, .05f});
+    }
+    eyes.part.quadOut({-.026f, 1.630f, .173f}, {.026f, 1.630f, .173f}, {.021f, 1.637f, .173f},
+                      {-.021f, 1.637f, .173f}, {.46f, .24f, .18f}, {0, 1.63f, .05f});
     if (woman) {
         const Vec3 a{-.13f, .99f, .165f}, b{.13f, .99f, .165f}, c{.20f, .32f, .29f}, d{-.20f, .32f, .29f};
         belt.part.quadOut(a, b, c, d, linen, {0, .6f, 0});
         belt.part.cylinder({0, .985f, 0}, {0, 1.03f, 0}, .185f, .18f, 10, linen, true);
+        // Eine dezente Schürzentasche mit dunkler Naht, starr am gleichen Hüftgelenk.
+        belt.part.quadOut({.025f, .66f, .236f}, {.118f, .66f, .236f}, {.118f, .76f, .215f},
+                          {.025f, .76f, .215f}, {.80f, .74f, .56f}, {0, .70f, 0});
     } else {
         eyes.part.cylinder({0, 1.80f, .03f}, {0, 1.835f, .03f}, .30f, .27f, 12, straw, true);
         eyes.part.cylinder({0, 1.83f, .03f}, {0, 1.97f, .02f}, .155f, .11f, 9, straw, true);
+        eyes.part.cylinder({0, 1.84f, .029f}, {0, 1.866f, .027f}, .158f, .151f, 9, boots, false); // Hutband
         belt.part.cylinder({0, .985f, 0}, {0, 1.03f, 0}, .195f, .19f, 10, boots, true);
     }
     return {std::move(z), {eyes, belt}};

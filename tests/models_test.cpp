@@ -27,6 +27,43 @@ int main() {
     std::string error;
     if (!towerdefense::loadBalance("balance.json", error)) { std::cerr << error << '\n'; return 1; }
     bool ok = check("zombie", towerdefense::zombie::walkFrames(4, towerdefense::zombie::voxel), 4500);
+    // Details der NPCs: Farbe und Oberflächenart sind in allen Clips gleich; keine Wirkung auf Treffer-Effekte.
+    const auto hasMaterial = [](const std::string& model, float r, float g, float b, const std::string& material) {
+        const auto palette = towerdefense::materials(model);
+        return std::any_of(palette.begin(), palette.end(), [&](const auto& entry) {
+            return entry.color[0] == r && entry.color[1] == g && entry.color[2] == b && entry.material == material;
+        });
+    };
+    for (const char* name : {"zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "thrower",
+                             "runner", "tank", "king", "crawler", "plague", "knight", "crypt-lord", "digger", "torchbearer",
+                             "fiddler", "drummer", "tubist", "maestro", "hunter", "prince", "ram", "siege"}) {
+        for (const char* clip : {"", "-death", "-attack"}) {
+            const std::string model = std::string(name) + clip;
+            ok &= hasMaterial(model, .36f, .46f, .27f, "decay");
+            ok &= hasMaterial(model, .20f, .03f, 0.f, "plain");
+            ok &= hasMaterial(model, .55f, .47f, .25f, "iron");
+        }
+    }
+    ok &= hasMaterial("giant-attack", .52f, .50f, .46f, "rock");
+    ok &= hasMaterial("archer", .18f, .30f, .16f, "cloth") && hasMaterial("sniper", .10f, .16f, .34f, "cloth");
+    ok &= hasMaterial("villager-woman-walk", .78f, .58f, .44f, "skin");
+    for (const char* model : {"cow", "cow-brown-walk", "sheep", "sheep-one-walk", "deer", "stag-walk", "dog-walk", "chickens", "horse-team"}) {
+        ok &= hasMaterial(model, .03f, .025f, .02f, "plain") && hasMaterial(model, .95f, .90f, .80f, "plain");
+    }
+    ok &= towerdefense::materials("plague-hit").empty() && towerdefense::materials("archer-shot").empty();
+    { // Das Auge bleibt auch auf der Gegen-/Seitenfläche richtig herum und benötigt exakt vier Dreiecke.
+        for (const float side : {-1.f, 1.f}) {
+            towerdefense::npcdetail::MeshBuilder detail;
+            towerdefense::npcdetail::eye(detail, {side, 2.f, 3.f}, {0, 0, .02f}, {0, .01f, 0}, {side, 0, 0});
+            const auto& mesh = detail.data;
+            ok &= mesh.indices.size() == 12 && mesh.vertexCount() == 8;
+            for (const auto index : mesh.indices) ok &= index < mesh.vertexCount();
+            for (std::size_t v = 0; v < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex) {
+                ok &= side * mesh.vertices[v + 3] > .99f;
+                for (std::size_t k = 0; k < fuhgl::render::MeshData::kFloatsPerVertex; ++k) ok &= std::isfinite(mesh.vertices[v + k]);
+            }
+        }
+    }
     // Maßstab: Die Turmtür (Oberkante 1,65 im Modell) muss einen Zombie durchlassen, die Palisade ihn überragen.
     const auto height = [](const fuhgl::render::MeshData& mesh) {
         float top = 0.f;
@@ -205,9 +242,27 @@ int main() {
     }
     ok &= check("kuh", towerdefense::farm::cow(false), 2500);
     ok &= check("schafe", towerdefense::farm::sheep(), 3200);
-    for (const auto& model : towerdefense::gameModels())
+    for (const auto& model : towerdefense::gameModels()) {
         for (const char* name : {"villager", "villager-woman", "cow", "cow-brown", "sheep-one", "deer", "stag", "dog"})
             if (model.name == std::string(name) + "-walk") ok &= check(model.name.c_str(), model.frames, 2800) && model.stride > 0.f;
+        // Auch die einzelnen Animationsbilder müssen gültig und klein bleiben, nicht nur das erste.
+        std::size_t budget = 0;
+        for (const char* name : {"villager", "cow", "sheep-one", "deer", "stag", "dog"})
+            if (model.name.rfind(name, 0) == 0) budget = 2800;
+        if (model.name == "cow" || model.name == "cow-brown") budget = 2500;
+        if (model.name == "sheep") budget = 3200;
+        if (model.name.rfind("horse", 0) == 0 || model.name == "chickens") budget = 3500;
+        if (model.name == "archer" || model.name == "sniper") budget = 3000;
+        if (model.name == "dragon" || model.name == "dragon-attack" || model.name == "dragon-death") budget = 9000;
+        if (budget == 0) continue;
+        for (const auto& frame : model.frames) {
+            const bool valid = !frame.vertices.empty() && frame.vertices.size() % fuhgl::render::MeshData::kFloatsPerVertex == 0 &&
+                frame.indices.size() % 3 == 0 && frame.indices.size() / 3 <= budget &&
+                std::all_of(frame.indices.begin(), frame.indices.end(), [&](unsigned i) { return i < frame.vertexCount(); }) &&
+                std::all_of(frame.vertices.begin(), frame.vertices.end(), [](float v) { return std::isfinite(v); });
+            if (!valid) { std::cerr << "NPC-Animationsbild ungültig: " << model.name << '\n'; ok = false; }
+        }
+    }
     ok &= check("apfelbaum", {towerdefense::farm::fruitTree(false)}, 3000);
     // reduceMesh behält Gelenke: Der Zombie bewegt sich und ist leichter als der Rohling.
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);

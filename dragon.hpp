@@ -157,7 +157,14 @@ inline MeshData shape(const Pose& p) {
         kit.add(kit::capsule(at(s * .34f, .52f, -.45f), at(s * .36f, .60f, -.90f), .055f, .012f), horn);
         kit.add(kit::capsule(at(s * .32f, -.02f, -.05f), at(s * .52f, .0f, -.38f), .05f, .01f), horn);
         kit.add(kit::capsule(at(s * .20f, .30f, .38f), at(s * .27f, .31f, .05f), .055f, .075f), scaleDark); // Brauen
-        if (p.eyes) kit.add(kit::ball(at(s * .27f, .19f, .30f), .085f), eye);
+        if (p.eyes) {
+            kit.add(kit::ball(at(s * .27f, .19f, .30f), .085f), eye);
+            // Senkrechte, nicht leuchtende Pupille sitzt an derselben Kopfpose wie das Auge.
+            const Vec3 pupil{.02f, .02f, .025f};
+            const Vec3 center = at(s * .356f, .19f, .30f);
+            sheet(m, center - high * .060f, center + look * .017f, center + high * .060f, pupil);
+            sheet(m, center - high * .060f, center + high * .060f, center - look * .017f, pupil);
+        }
         else kit.add(kit::capsule(at(s * .29f, .16f, .22f), at(s * .27f, .15f, .40f), .025f, .02f), scaleDark);
         kit.add(kit::ball(at(s * .10f, .14f, 1.02f), .045f), throat);
         for (int i = 0; i < 4; ++i) {

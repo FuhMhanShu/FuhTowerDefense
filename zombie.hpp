@@ -101,7 +101,8 @@ inline sc::Sculpt sculpt() {
     for (const float x : {-.047f, .047f}) {
         cut(rot, oval({x, 1.722f, .175f}, {.037f, .029f, .042f}));
         add(eye, Head, ball(x, 1.72f, .150f, .031f)); // größer als echt: nachts leuchten sie
-        add(pupil, Head, ball(x * .92f, 1.717f, .177f, .0105f));
+        // Dunkler Kern im Leuchtauge: in derselben CSG-Form, aber bei der Voxelauflösung besser lesbar.
+        add(pupil, Head, ball(x * .92f, 1.717f, .180f, .0135f));
         add(skin, Head, cone({x * .45f, 1.757f, .182f}, {x * 1.75f, 1.768f, .140f}, .013f, .010f), .010f); // Brauenwulst
         add(rot, Head, cone({x * .55f, 1.690f, .180f}, {x * 1.55f, 1.695f, .155f}, .007f, .005f), .006f); // Tränensack
     }

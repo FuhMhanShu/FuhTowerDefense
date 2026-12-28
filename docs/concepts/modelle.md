@@ -37,6 +37,21 @@ Bilder aller Modelle zeigt das [Handbuch](../handbuch/README.md).
 
 `tests/models_test.cpp` hält die Obergrenzen fest.
 
+## NPC-Details
+
+- Gegner inklusive Gruftherr, Totenkapelle, Nachtvolk, Sagengestalten und Belagerungsmannschaft erhalten genauer zu ihren Modellfarben passende Anker für die vorhandenen Materialreliefs (Stoff/Lumpen, Haut/Fäulnis, Metall, Stein, Holz und leuchtende Augen). Das korrigiert unter anderem die vorher zu allgemeine Zuordnung des Gruftherrn.
+- Schütze und Scharfschütze haben getrennte, auf ihre tatsächliche Uniform abgestimmte Materialfarben. Dorfbewohner haben deutlichere Gesichter, Hutband und Schürzentasche.
+- Kühe, Schafe, Pferde, Rehe, Hunde und Hühner bekommen sparsame Augen-/Gesichtsdetails und passendes vorhandenes Oberflächenrelief. Die Drachenaugen erhalten einen dunklen Pupillenschlitz.
+- `npcdetail.hpp` nutzt die vorhandenen MeshBuilder-Flächen: vier Dreiecke je Auge einschließlich Glanzpunkt. Sie werden an Kopf-/Gelenkpositionen erzeugt, nicht als getrennte Renderobjekte. Die Materialänderungen selbst verändern keine Dreieckszahl.
+- Die Engine bestimmt Detailstufen und das Relief im High-Profil unverändert; die Farb- und Geometriedetails bleiben auch in Standard sichtbar. Keine Änderung an Modell-IDs, Animationstakt, Haltepunkten, Kollisionsregeln oder Dreiecksbudgets.
+
+Prüfung: `tests/models_test.cpp` kontrolliert Materialanker, Augengeometrie und die bestehenden Polygonbudgets.
+Lokaler CPU-Test mit den festgepinnten Core-/Graphics-Quellen: Zombie 3.324, Schütze/Scharfschütze 1.610, Dorfbewohner 1.562,
+Dorfbewohnerin 2.012, Kuh (gehend, braun) 1.036, Hund (gehend) 1.026 Dreiecke (jeweils höchster Wert der geprüften Bilder).
+Die tatsächliche Optik im Spiel und die Bildzeiten sind gesondert abzunehmen; dies sind keine GPU-Benchmarks.
+
+**Herkunft:** eigene Anpassungen der vorhandenen Modelle und Farbzuordnung. Routineänderung gemäß AGENTS.md: nur bereits im Projekt eingesetzte CSG-Formen, MeshBuilder-Quads, Vertexfarben und bestehende Engine-Materialien; kein neues Rendering-, Animations- oder Vereinfachungsverfahren, keine externen Assets oder Abhängigkeiten. Keine rechtliche Freigabe.
+
 ## Im Editor ansehen und ändern
 
 `build/fuh_tower_defense . --editor`, dann rechts der Reiter **Meshes**: Er zeigt alle Modelle aus `gameModels()` (`models.hpp`) mit ihrer Bewegung.

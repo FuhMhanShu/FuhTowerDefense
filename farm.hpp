@@ -3,6 +3,7 @@
 #pragma once
 
 #include "lighten.hpp"
+#include "npcdetail.hpp"
 
 #include <fuhglgraphics/procedural/mesh_builder.hpp>
 
@@ -893,7 +894,16 @@ inline Frames cow(bool brown, bool walking = false) {
         const float tail = .16f * std::sin(1.2566371f * float(k));
         m.add(sc::capsule({0, 1.3f, -.98f}, {tail, .6f, -1.12f}, .04f, .03f), coat);
         m.add(sc::ball({tail, .52f, -1.12f}, {.07f, .13f, .07f}), patch);
-        frames.push_back(lighten(m.build(.07f), .0015f).mesh);
+        auto mesh = lighten(m.build(.07f), .0015f).mesh;
+        Builder detail;
+        for (const float side : {-1.f, 1.f}) {
+            npcdetail::eye(detail, {.160f * side, y + .24f, 1.46f}, {0, 0, .037f}, {0, .025f, 0}, {side, 0, 0});
+            const Vec3 nostril{side * .055f, y - .025f, 1.865f};
+            detail.quadOut(nostril + Vec3{-.023f, 0, 0}, nostril + Vec3{0, .013f, 0}, nostril + Vec3{.023f, 0, 0},
+                           nostril - Vec3{0, .013f, 0}, npcdetail::pupil, {0, y, 1.7f});
+        }
+        sc::append(mesh, detail.data);
+        frames.push_back(std::move(mesh));
     }
     return frames;
 }
@@ -904,6 +914,7 @@ inline Frames sheep() {
     const Vec3 wool{.96f, .93f, .84f}, face{.20f, .15f, .12f};
     for (int k = 0; k < 12; ++k) {
         sc::Sculpt m;
+        Builder detail;
         for (int n = 0; n < 3; ++n) {
             const float a = 2.2f * float(n) + .4f, c = std::cos(a), s = std::sin(a), ph = .5235988f * float(k) + 2.f * float(n);
             const Vec3 at{1.5f * std::cos(2.1f * float(n)), 0, 1.5f * std::sin(2.1f * float(n))};
@@ -913,9 +924,15 @@ inline Frames sheep() {
             const float y = n == 0 ? .92f : .32f + .07f * std::sin(ph);
             m.add(sc::capsule(p(0, .74f, .42f), p(0, y, .68f), .14f, .11f), n == 0 ? wool : face, 0, .03f);
             m.add(sc::ball(p(0, y - .02f, .74f), {.11f, .12f, .12f}), face);
-            for (const float x : {-1.f, 1.f}) m.add(sc::ball(p(.14f * x, y + .07f, .64f), {.09f, .035f, .05f}), face);
+            for (const float x : {-1.f, 1.f}) {
+                m.add(sc::ball(p(.14f * x, y + .07f, .64f), {.09f, .035f, .05f}), face);
+                const Vec3 eye = p(.110f * x, y + .012f, .77f);
+                npcdetail::eye(detail, eye, p(0, 0, .025f) - at, {0, .016f, 0}, {c * x, 0, -s * x});
+            }
         }
-        frames.push_back(lighten(m.build(.06f), .0015f).mesh);
+        auto mesh = lighten(m.build(.06f), .0015f).mesh;
+        sc::append(mesh, detail.data);
+        frames.push_back(std::move(mesh));
     }
     return frames;
 }
@@ -936,6 +953,13 @@ inline Frames chickens() {
             b.cylinder(p(0, .47f - peck, .22f + .4f * peck), p(0, .45f - peck, .32f + .4f * peck), .03f, .008f, 4, Vec3{.98f, .70f, .14f});
             b.box(p(0, .56f - peck, .19f + .4f * peck), {.025f, .05f * size, .045f}, red);
             for (const float x : {-.06f, .06f}) b.cylinder(p(x, .18f, 0), p(x, 0, .02f), .012f, .012f, 3, Vec3{.98f, .70f, .14f});
+            for (const float side : {-1.f, 1.f}) {
+                npcdetail::eye(b, p(side * .052f, .466f - peck, .215f + .4f * peck),
+                               p(0, 0, .014f) - at, {0, .012f * size, 0}, {c * side, 0, -s * side});
+                // Gefaltete Flügel als zwei flache Farbfelder je Seite.
+                b.quadOut(p(.105f * side, .27f, .10f), p(.125f * side, .35f, -.02f),
+                          p(.095f * side, .30f, -.17f), p(.112f * side, .23f, -.09f), coat * .76f, at + Vec3{0, .27f, 0});
+            }
         }
         frames.push_back(std::move(b.data));
     }

@@ -120,7 +120,8 @@ inline sc::Sculpt archer() {
     m.cut(sc::ball({0, 1.67f, .19f}, {.115f, .13f, .1f}), black);
     m.add(sc::ball({0, 1.66f, .045f}, {.105f, .12f, .11f}), skin, Head);
     for (const float x : {-.04f, .04f}) m.add(sc::ball({x, 1.69f, .145f}, .017f), black, Head);
-    m.add(sc::ball({0, 1.65f, .155f}, {.025f, .03f, .03f}), skin, Head, .01f);
+    // Der Nasenrücken ist geformt statt kugelig, die Kontur bleibt auch im Standardprofil lesbar.
+    m.add(sc::capsule({0, 1.69f, .148f}, {0, 1.642f, .166f}, .016f, .022f), skin, Head, .01f);
     for (const float s : {1.f, -1.f}) {
         const int a = s > 0 ? ArmL : ArmR, f = s > 0 ? ForeL : ForeR, l = s > 0 ? LegL : LegR;
         m.add(sc::capsule({s * .24f, 1.42f, 0}, {s * .32f, 1.13f, 0}, .08f, .06f), green, a, .03f);

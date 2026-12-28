@@ -62,7 +62,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | Rollstein, Ölfass, Balkenfalle, Ölgräben und sich ausbreitendes Feuer | weitere Ausbaustufen |
 | [Horden](docs/concepts/horden.md) in Pulks, Druckwellen, Zombie-Katapult, [Wut, Superkräfte und Boni](docs/handbuch/wut.md) | Rammbock, Angriffe aus mehreren Richtungen |
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
-| Comic-Look mit Relief, Felder, Höfe, Vieh, Wind | Messwerte vom PC und Raspberry Pi 5 |
+| Comic-Look mit Relief, [NPC-Oberflächen und Gesichtsdetails](docs/concepts/modelle.md#npc-details), Felder, Höfe, Vieh, Wind | Visuelle NPC-Abnahme, Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | – |
 
 **Das Ziel:** Tower Defense trifft Action-Rollenspiel im mittelalterlichen Vogtland, mit Dungeons, freier Erkundung und einem eigenständigen Finale in Plauen 1354.

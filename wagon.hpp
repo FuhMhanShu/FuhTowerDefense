@@ -184,7 +184,7 @@ inline Frames horse(const Vec3& coat, const Vec3& mane, bool harness, bool walki
         m.add(sc::ball({0, 1.73f + y, 1.58f}, {.085f, .08f, .075f}), low, 0, .03f);
         for (const float s : {-1.f, 1.f}) {
             m.add(sc::capsule({.075f * s, 2.14f + y, 1.08f}, {.095f * s, 2.32f + y, 1.07f}, .05f, .015f), coat, 0, .02f);
-            m.add(sc::ball({.112f * s, 2.05f + y, 1.22f}, .032f), hoof);
+            // Die Augen werden unten als scharfe, kleine Flächen statt im groben Voxelraster erzeugt.
             for (const float z : {-.66f, .5f}) {
                 const float step = phase + ((s > 0) == (z > 0) ? 0.f : 3.1415927f), reach = walking ? .3f * std::sin(step) : 0.f, lift = walking ? .15f * std::max(0.f, std::cos(step)) : (z < 0 && s > 0 ? .04f : 0.f);
                 const Vec3 hip{.17f * s, 1.16f, z}, knee{.19f * s, .63f + lift * .5f, z + reach * .5f + (z < 0 ? -.08f : .03f) + lift * .5f}, foot{.19f * s, .13f + lift, z + reach};
@@ -203,6 +203,12 @@ inline Frames horse(const Vec3& coat, const Vec3& mane, bool harness, bool walki
         m.add(sc::capsule({0, 1.52f, -.9f}, {tail * .5f, 1.12f, -1.1f}, .075f, .1f), mane, 0, .03f);
         m.add(sc::capsule({tail * .5f, 1.12f, -1.1f}, {tail, .58f, -1.08f}, .1f, .035f), mane, 0, .03f);
         Builder b;
+        for (const float side : {-1.f, 1.f}) {
+            npcdetail::eye(b, {.125f * side, 2.05f + y, 1.22f}, {0, 0, .034f}, {0, .022f, 0}, {side, 0, 0});
+            const Vec3 nostril{.062f * side, 1.755f + y, 1.635f};
+            b.quadOut(nostril + Vec3{-.018f, 0, 0}, nostril + Vec3{0, .022f, 0}, nostril + Vec3{.018f, 0, 0},
+                      nostril - Vec3{0, .022f, 0}, npcdetail::pupil, {0, 1.73f + y, 1.53f});
+        }
         if (harness) {
             for (int i = 0; i < 10; ++i) { // Kummet um die Schultern
                 const auto on = [&](int n) { const float a = .6283185f * float(n); return Vec3{.325f * std::cos(a), 1.36f + .42f * std::sin(a), .66f - .1f * std::sin(a)}; };
