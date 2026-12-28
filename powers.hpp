@@ -4,6 +4,7 @@
 
 #include "held.hpp"
 #include "rage.hpp"
+#include "texts.hpp"
 #include "waves.hpp"
 
 #include <fuhgame/runtime/combat.hpp>
@@ -83,7 +84,7 @@ inline fuhgame::project::NativeSystem powerSystem() {
                         pickup.effect = kind == GoldBag ? "hero-gold" : "bonus-glanz";
                         registry.emplace<runtime::Pickup>(registry.create(), std::move(pickup));
                         ++rage.dropped;
-                        rage.message = std::string("Bonus: ") + bonusKinds[std::size_t(kind)].name + "! Schick Wilma hin";
+                        rage.message = tr("bonus.dropped", {{"bonus", bonusKinds[std::size_t(kind)].name}});
                         sound("bonus.drops");
                     }
                 if (rage.full() && !rage.ready) sound("rage.full");
@@ -116,17 +117,17 @@ inline fuhgame::project::NativeSystem powerSystem() {
                     sound("bonus.taken");
                     if (event.id == bonusKinds[DoubleDamage].id) {
                         rage.doubled = doubleSeconds;
-                        rage.message = "Doppelter Schaden für Türme und Wilma!";
+                        rage.message = tr("bonus.double.got");
                     } else if (event.id == bonusKinds[FrostForAll].id) {
                         rage.frost = frostSeconds;
-                        rage.message = "Frost für alle!";
+                        rage.message = tr("bonus.frost.got");
                         auto cold = blast(event.at, 1000.f, 0.f, "frost-wave");
                         cold.slow = frostSlow;
                         cold.slowSeconds = frostSeconds;
                         send(std::move(cold));
                         for (std::size_t i = 0; i < foes.size() && i < 60; i += 1 + foes.size() / 8) send(blast(foes[i].feet, .1f, 0.f, "frost-hit"));
                     } else {
-                        rage.message = "Goldbeutel: +" + std::to_string(bonusGold) + " Gold";
+                        rage.message = tr("bonus.gold.got", {{"gold", bonusGold}});
                         registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.gold", double(bonusGold)});
                     }
                 }
@@ -135,8 +136,8 @@ inline fuhgame::project::NativeSystem powerSystem() {
                 int wanted = clock.pushed("power") ? rage.chosen : -1;
                 for (int i = 0; i < powerCount; ++i) if (clock.pushed(std::string("power-") + powerKinds[std::size_t(i)].id)) wanted = i;
                 if (wanted >= 0 && rage.on && rage.power < 0) {
-                    if (!rage.full()) rage.message = "Die Wut reicht noch nicht";
-                    else if (foes.empty()) rage.message = "Kein Untoter in Sicht";
+                    if (!rage.full()) rage.message = tr("rage.not-yet");
+                    else if (foes.empty()) rage.message = tr("hero.no-undead");
                     else {
                         const auto& values = powerValues[std::size_t(wanted)];
                         rage.value = 0.f;
@@ -231,12 +232,13 @@ inline fuhgame::project::NativeSystem powerSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll und Tests.
 inline std::string rageText(const fuhgame::entity::Registry& registry) {
     const Rage rage = currentRage(registry);
     if (!rage.on || (rage.value <= 0.f && rage.powers + rage.dropped == 0)) return {};
     return "Wut " + std::to_string(int(rage.value)) + "/" + std::to_string(int(rageNeed)) + ", Serie " + std::to_string(rage.series) + " (beste " + std::to_string(rage.best) + "), Superkräfte " +
-           std::to_string(rage.powers) + (rage.power >= 0 ? std::string(" (") + powerKinds[std::size_t(rage.power)].name + ")" : "") + ", Boni " + std::to_string(rage.taken) + "/" + std::to_string(rage.dropped);
+           std::to_string(rage.powers) + (rage.power >= 0 ? " (" + powerKinds[std::size_t(rage.power)].name.str() + ")" : "") + ", Boni " + std::to_string(rage.taken) + "/" + std::to_string(rage.dropped);
 }
 
 } // namespace towerdefense

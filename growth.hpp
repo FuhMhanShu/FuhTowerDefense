@@ -4,6 +4,7 @@
 
 #include "daycycle.hpp"
 #include "gear.hpp"
+#include "texts.hpp"
 
 #include <fuhgame/runtime/combat.hpp>
 #include <fuhgame/runtime/hero.hpp>
@@ -37,7 +38,7 @@ inline Json gearJson(const GearItem& piece) {
     out.obj["rarity"] = json(piece.rarity);
     out.obj["kind"] = json(std::string(piece.type().id));
     out.obj["level"] = json(piece.level);
-    if (piece.unique >= 0) out.obj["unique"] = json(std::string(uniqueKinds[std::size_t(piece.unique)].name));
+    if (piece.unique >= 0) out.obj["unique"] = json(std::string(uniqueKinds[std::size_t(piece.unique)].saved));
     if (piece.set >= 0) out.obj["set"] = json(std::string(gearSets[std::size_t(piece.set)].place));
     if (piece.x >= 0) out.obj["x"] = json(piece.x), out.obj["y"] = json(piece.y);
     if (piece.fresh) out.obj["fresh"] = json(1);
@@ -52,7 +53,7 @@ inline GearItem readGear(const Json& from) {
     piece.rarity = std::clamp(piece.rarity, 0, int(rarities) - 1);
     piece.kind = firstKind(piece.slot); // ältere Spielstände kannten noch keine Grundtypen
     if (from.contains("kind")) if (const int kind = kindAt(from.at("kind").str.c_str()); kind >= 0 && gearKinds[std::size_t(kind)].slot == piece.slot) piece.kind = kind;
-    if (from.contains("unique")) for (std::size_t i = 0; i < uniqueKinds.size(); ++i) if (from.at("unique").str == uniqueKinds[i].name) piece.unique = int(i);
+    if (from.contains("unique")) for (std::size_t i = 0; i < uniqueKinds.size(); ++i) if (from.at("unique").str == uniqueKinds[i].saved) piece.unique = int(i);
     if (from.contains("set")) for (std::size_t i = 0; i < gearSets.size(); ++i) if (from.at("set").str == gearSets[i].place) piece.set = int(i);
     readNumber(from, "level", piece.level);
     readNumber(from, "x", piece.x);
@@ -147,14 +148,14 @@ inline fuhgame::project::NativeSystem growthSystem() {
                 registry.each<Experience>([&](entity::Entity entity, Experience& gained) { growth.xp += gained.amount; done.push_back(entity); });
                 registry.each<GearFind>([&](entity::Entity entity, GearFind& find) { finds.push_back(find); done.push_back(entity); });
                 for (const auto entity : done) registry.destroy(entity);
-                if (growth.level() > before) growth.message = "Stufe " + std::to_string(growth.level()) + "! Ein Punkt für deine Aspekte (K)";
+                if (growth.level() > before) growth.message = tr("hero.level-up", {{"level", growth.level()}});
                 for (const auto& find : finds) {
                     growth.seed ^= std::uint32_t(hero.walked * 100.f); // jeder Weg ein anderer Fund
                     const int slot = missingSlot(growth);
                     const GearItem piece = findGear(growth.seed, FindWish{find.depth, find.least, slot, growth.level(), setPlace(registry)});
-                    growth.message = "Gefunden: " + gearName(piece) + " (" + (piece.set >= 0 ? "Set " + std::string(gearSets[std::size_t(piece.set)].name) : std::string(rarityNames[std::size_t(piece.rarity)])) + ")";
+                    growth.message = tr("gear.found", {{"item", gearName(piece)}, {"rarity", gearRarity(piece)}});
                     if (const int gold = takeGear(growth, piece); gold > 0) {
-                        growth.message += ", Tasche voll: +" + std::to_string(gold) + " Gold";
+                        growth.message += tr("gear.found-full", {{"gold", gold}});
                         earn(gold);
                     }
                 }
@@ -173,26 +174,26 @@ inline fuhgame::project::NativeSystem growthSystem() {
                         ++steps;
                         growth.branch = branch;
                         growth.rank = std::min(steps + 1, heroSkillLevels);
-                        growth.message = std::string(heroBranchNames[std::size_t(branch)]) + ", Rang " + std::to_string(steps);
+                        growth.message = tr("aspect.branch-rank", {{"aspect", heroBranchNames[std::size_t(branch)]}, {"rank", steps}});
                         for (const auto& kind : abilityKinds)
-                            if (kind.branch == branch && kind.rank == steps) growth.message += std::string(": ") + kind.name + " (" + kind.key + ")";
-                        if (steps == heroSkillLevels) growth.message += std::string(": ") + masteryNames[std::size_t(branch)];
+                            if (kind.branch == branch && kind.rank == steps) growth.message += ": " + kind.name.str() + " (" + kind.key + ")";
+                        if (steps == heroSkillLevels) growth.message += ": " + masteryNames[std::size_t(branch)].str();
                     }
                 // Inventar: Linksklick legt an oder ab, Rechtsklick verkauft.
                 if (growth.view == Growth::GearView) {
-                    const auto sold = [&](int gold, const std::string& what) { if (gold > 0) growth.message = what + ": +" + std::to_string(gold) + " Gold", earn(gold); };
+                    const auto sold = [&](int gold, const std::string& what) { if (gold > 0) growth.message = tr("gear.sold", {{"what", what}, {"gold", gold}}), earn(gold); };
                     for (int slot = 0; slot < gearSlots; ++slot)
-                        if (clock.pushed("worn-" + std::to_string(slot))) sold(dropGear(growth, slot), "Tasche voll, verkauft");
+                        if (clock.pushed("worn-" + std::to_string(slot))) sold(dropGear(growth, slot), tr("gear.bag-full"));
                     for (std::size_t i = 0; i < growth.bag.size(); ++i) { // ein Klick je Schritt, die Nummern rücken nach
-                        if (clock.pushed("bag-" + std::to_string(i))) { sold(wearGear(growth, i), "Tasche voll, verkauft"); break; }
-                        if (clock.pushed("bag-" + std::to_string(i) + ".alt")) { const std::string name = gearName(growth.bag[i]); sold(sellGear(growth, i), name + " verkauft"); break; }
+                        if (clock.pushed("bag-" + std::to_string(i))) { sold(wearGear(growth, i), tr("gear.bag-full")); break; }
+                        if (clock.pushed("bag-" + std::to_string(i) + ".alt")) { const std::string name = gearName(growth.bag[i]); sold(sellGear(growth, i), tr("gear.one-sold", {{"item", name}})); break; }
                     }
                     if (clock.pushed("bag-tidy")) bagTidy(growth.bag);
                     if (clock.pushed("bag-clear")) { // Gewöhnliches und Seltenes, das sie nicht stärker macht
                         int gold = 0, count = 0;
                         for (std::size_t i = growth.bag.size(); i-- > 0;)
                             if (gearJunk(growth, growth.bag[i])) gold += sellGear(growth, i), ++count;
-                        sold(gold, std::to_string(count) + (count == 1 ? " Stück verkauft" : " Stücke verkauft"));
+                        sold(gold, trn("gear.pieces-sold", count));
                     }
                 }
                 if (growth.view != Growth::GearView && lastView == Growth::GearView) { // angesehen
@@ -224,7 +225,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                 };
                 const auto use = [&](HeroAbility ability) {
                     if (!clock.pushed(abilityKinds[std::size_t(ability)].id) || !alive || growth.left[ability] > 0.f || !growth.knows(ability)) return false;
-                    if ((ability == Bolt || ability == Thunder) && hero.seen.empty()) { growth.message = "Kein Untoter in Sicht"; return false; }
+                    if ((ability == Bolt || ability == Thunder) && hero.seen.empty()) { growth.message = tr("hero.no-undead"); return false; }
                     growth.left[ability] = growth.wait(ability);
                     growth.active[ability] = abilityValues[ability].seconds;
                     growth.beat[ability] = 0.f;
@@ -309,7 +310,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     }
                 if (hero.placed && hero.health <= 0.f && hero.time > 1.5f && (growth.mastered(GuardAspect) || growth.has(RisePower)) && growth.rose != clock.day) {
                     growth.rose = clock.day;
-                    growth.message = "Die Walküre steht wieder auf!";
+                    growth.message = tr("hero.rises");
                     picture(hero.feet, "hero-circle");
                     registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) {
                         value.health = std::max(growth.mastered(GuardAspect) ? riseHealth : 0.f, growth.has(RisePower) ? gearPowerValues.rise : 0.f) * currentHealth(growth);

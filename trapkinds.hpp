@@ -2,6 +2,7 @@
 #pragma once
 
 #include "sections.hpp"
+#include "texts.hpp"
 #include "towers.hpp"
 
 #include <array>
@@ -12,14 +13,14 @@ namespace towerdefense {
 
 struct TrapKind {
     const char* id;     ///< Anfang der Platzierungen, z. B. "boulder-1"
-    const char* name;
+    Word name;
     int places;
     Materials cost{};
     float push = 0.f; ///< so weit fliegen die Getroffenen, Meter
     float damage = 0.f, radius = 1.f; ///< Stein: Radius der Kugel; Fass: Umkreis der Explosion; Balken: Länge
 };
 
-inline std::array<TrapKind, 3> trapKinds{{{"boulder", "Rollstein", 2}, {"barrel", "Ölfass", 4}, {"beam", "Balkenfalle", 2}}}; // Zahlen: balance.json
+inline std::array<TrapKind, 3> trapKinds{{{"boulder", "trap.boulder", 2}, {"barrel", "trap.barrel", 4}, {"beam", "trap.beam", 2}}}; // Zahlen: balance.json
 inline float fuseSeconds = 0.f;  // so lange zischt ein Fass, das von etwas anderem gezündet wird
 inline float boulderSpeed = 0.f; // Meter je Sekunde beim Loslassen
 inline float beamSpeed = 0.f;    // Radiant je Sekunde

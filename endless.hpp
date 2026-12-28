@@ -4,6 +4,7 @@
 
 #include "endlesskept.hpp"
 #include "growth.hpp"
+#include "texts.hpp"
 #include "waves.hpp"
 
 #include <fuhgame/hud/game_hud.hpp>
@@ -165,49 +166,50 @@ inline void endlessHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     const auto level = currentLevel(registry);
     const int at = placeOf(level.id);
     const std::string place = at >= 0 ? places[std::size_t(at)].name : level.id;
-    const auto nights = [](int count) { return std::to_string(count) + (count == 1 ? " Nacht" : " Nächte"); };
+    const auto nights = [](int count) { return trn("storm.nights", count); };
     hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "map"; }), hud.corner.end());
-    if (hud.warning.rfind("König", 0) == 0) hud.warning.replace(0, std::string("König").size(), "Untotenfürst");
+    if (const std::string king = tr("leader.king"); hud.warning.rfind(king, 0) == 0) hud.warning.replace(0, king.size(), tr("leader.undead-prince"));
     HudBoard board;
     board.picture = "tafel-sturm";
     if (now.grade < 0) {
-        board.title = "Hordensturm – " + place;
-        board.info = HudInfo{"face-king", "Wie lange hältst du?", "Jede Nacht kommen mehr. Es gibt keine letzte Welle, nur deine Rekorde. Gebaut und geplündert wird am Tag, gespeichert auch.", -1.f, ""};
+        board.title = tr("storm.title", {{"place", place}});
+        board.info = HudInfo{"face-king", tr("storm.how-long"), tr("storm.about"), -1.f, ""};
         for (std::size_t i = 0; i < sturmGrades.size(); ++i) {
-            board.details.push_back(std::string(sturmGrades[i].name) + ": " + (now.best[i] > 0 ? "Rekord " + nights(now.best[i]) : "noch kein Rekord"));
+            board.details.push_back(sturmGrades[i].name.str() + ": " + (now.best[i] > 0 ? tr("storm.record", {{"nights", nights(now.best[i])}}) : tr("storm.no-record")));
             board.buttons.push_back({"sturm-grade-" + std::to_string(i), i == 0 ? "home" : i == 1 ? "sword" : "face-dead", sturmGrades[i].name});
         }
         board.buttons.front().chosen = true;
         hud.board = std::move(board);
     } else if (now.over) {
-        board.title = place + " ist gefallen";
-        board.info = HudInfo{"face-king", now.record ? "Neuer Rekord!" : "Der Sturm ist vorbei", "Du hast " + nights(waves.nights) + " überstanden und " + std::to_string(waves.defeated) + " Untote besiegt.", -1.f, ""};
-        board.details = {"Schwierigkeit: " + std::string(sturmGrades[std::size_t(now.grade)].name), "Bester Lauf: " + nights(std::max(now.best[std::size_t(now.grade)], waves.nights))};
-        board.buttons = {{"sturm-again", "sword", "Noch einmal"}, {"sturm-title", "home", "Hauptmenü"}};
+        board.title = tr("place.fallen", {{"place", place}});
+        board.info = HudInfo{"face-king", tr(now.record ? "storm.new-record" : "storm.over"), tr("storm.result", {{"nights", nights(waves.nights)}, {"undead", waves.defeated}}), -1.f, ""};
+        board.details = {tr("storm.grade", {{"grade", sturmGrades[std::size_t(now.grade)].name}}), tr("storm.best", {{"nights", nights(std::max(now.best[std::size_t(now.grade)], waves.nights))}})};
+        board.buttons = {{"sturm-again", "sword", tr("storm.again")}, {"sturm-title", "home", tr("engine.menu.title")}};
         board.buttons.front().chosen = true;
         hud.board = std::move(board);
     } else if (now.reward > 0 && !level.dungeon) {
         const int size = std::min(1 + now.reward / sturmFeast, 6);
-        board.title = "Die Fürstennacht ist überstanden";
-        board.info = HudInfo{"star", "Such dir etwas aus", nights(waves.nights) + " überstanden. Die Leute von " + place + " danken dir.", -1.f, ""};
-        board.details = {"Vorräte: +" + std::to_string(100 * size) + " Gold, +" + std::to_string(12 * size) + " Holz,", "    +" + std::to_string(12 * size) + " Stein, +" + std::to_string(6 * size) + " Eisen", "Ausrüstung: ein episches Stück für Wilma",
-                         "Festung: +" + std::to_string(sturmLives) + " Leben, ein Skillpunkt"};
-        board.buttons = {{"sturm-goods", "chest", "Vorräte"}, {"sturm-gear", "sword", "Ausrüstung"}, {"sturm-lives", "heart", "Festung stärken"}};
+        board.title = tr("storm.feast");
+        board.info = HudInfo{"star", tr("storm.choose"), tr("storm.thanks", {{"nights", nights(waves.nights)}, {"place", place}}), -1.f, ""};
+        board.details = {tr("storm.goods-1", {{"gold", 100 * size}, {"wood", 12 * size}}), "    " + tr("storm.goods-2", {{"stone", 12 * size}, {"iron", 6 * size}}), tr("storm.gear-text"),
+                         tr("storm.lives-text", {{"lives", sturmLives}})};
+        board.buttons = {{"sturm-goods", "chest", tr("storm.goods")}, {"sturm-gear", "sword", tr("gear.title")}, {"sturm-lives", "heart", tr("storm.lives")}};
         hud.board = std::move(board);
     } else if (clock.phase == Phase::Day && !level.dungeon && now.time < 12.0) {
         const auto& theme = sturmThemes()[std::size_t(sturmTheme(now.seed, clock.day))];
         const bool feast = sturmFeastNight(clock.day);
-        hud.guide = HudGuide{feast ? "face-king" : "moon", "Nacht " + std::to_string(clock.day) + ": " + (feast ? "Der Untotenfürst" : theme.name), feast ? "Er führt die Horde selbst an. Danach darfst du dir etwas aussuchen." : theme.hint, 0, 0};
+        hud.guide = HudGuide{feast ? "face-king" : "moon", tr("storm.tonight", {{"day", clock.day}, {"theme", feast ? Word("storm.prince") : theme.name}}), feast ? tr("storm.prince-hint") : theme.hint.str(), 0, 0};
     }
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Für Protokoll und Tests.
 inline std::string endlessText(const fuhgame::entity::Registry& registry) {
     if (!endlessGame(registry)) return {};
     const Endless now = currentEndless(registry);
     std::string text = "Hordensturm: ";
     if (now.grade < 0) return text + "Schwierigkeit wählen";
-    text += std::string(sturmGrades[std::size_t(now.grade)].name) + ", überstanden " + std::to_string(now.nights) + ", heute " + sturmThemes()[std::size_t(sturmTheme(now.seed, currentClock(registry).day))].name + " mit " +
+    text += std::string(sturmGrades[std::size_t(now.grade)].name) + ", überstanden " + std::to_string(now.nights) + ", heute " + sturmThemes()[std::size_t(sturmTheme(now.seed, currentClock(registry).day))].name.str() + " mit " +
             std::to_string(waveSize(currentClock(registry).day));
     if (now.reward > 0) text += ", Belohnung";
     if (now.over) text += now.record ? ", vorbei, neuer Rekord" : ", vorbei";

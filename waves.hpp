@@ -306,16 +306,18 @@ inline fuhgame::project::NativeSystem waveSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string arrivedText(const fuhgame::entity::Registry& registry) {
     int arrived = 0, lives = 0;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& waves) { arrived = waves.arrived; lives = waves.lives; });
     return "durchgebrochen: " + std::to_string(arrived) + ", Leben " + std::to_string(lives);
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 inline std::string defeatedText(const fuhgame::entity::Registry& registry) {
     Waves waves;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& value) { waves = value; });
-    const std::string king = waves.king < 0.f ? "" : (waves.leader == &kingType ? std::string("KÖNIG ") : std::string(leaderName(*waves.leader)) + ' ') + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %" +
+    const std::string king = waves.king < 0.f ? "" : (waves.leader == &kingType ? std::string("KÖNIG ") : leaderName(*waves.leader).str() + ' ') + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %" +
                                                         (waves.kingPhase == 2 ? " (rasend)" : "") + ", ";
     return king + "Besiegt: " + std::to_string(waves.defeated);
 }

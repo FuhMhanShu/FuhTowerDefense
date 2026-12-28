@@ -11,6 +11,7 @@
 #include "lairs.hpp"
 #include "sky.hpp"
 #include "skillkinds.hpp"
+#include "texts.hpp"
 #include "towers.hpp"
 #include "trapkinds.hpp"
 
@@ -598,7 +599,7 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
     if (!in.ok()) { error = in.error; return false; }
     std::vector<Person> newPeople;
     std::vector<Scene> newScenes;
-    std::vector<std::string> newCredits;
+    std::vector<Told> newCredits;
     std::set<std::string> known;
     const auto allowed = [&](const Json& json, const std::string& path, const std::set<std::string>& keys) {
         if (!json.isObject()) { in.fail(path, "ist kein Objekt"); return; }
@@ -639,7 +640,7 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
                 StoryLine text{-1, line.arr[1].str};
                 for (std::size_t p = 0; p < newPeople.size(); ++p) if (newPeople[p].id == line.arr[0].str) text.who = int(p);
                 if (text.who < 0 && !line.arr[0].str.empty()) in.fail(here, line.arr[0].str + " steht nicht in people");
-                if (text.text.size() > 260) in.fail(here, "ist länger als 260 Zeichen");
+                if (text.text.words.size() > 260) in.fail(here, "ist länger als 260 Zeichen");
                 scene.lines.push_back(std::move(text));
             }
         newScenes.push_back(std::move(scene));

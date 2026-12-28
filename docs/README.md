@@ -6,6 +6,7 @@
 - [Roadmap](roadmap.md) für die einzelnen Entwicklungsschritte
 - [Weg zur Steam-Qualität](steam-qualitaet.md): Schwachstellen, Arbeitspakete, Abnahme
 - [Abgleich mit dem Auftrag](steam-abgleich.md): jeder Punkt mit Stand und Arbeitspaket
+- [Texte und Sprachen](concepts/texte.md): Deutsch und Englisch, neue Texte, weitere Sprachen
 - [Pakete für Spieler](paket.md): Windows und Linux
 
 ## Spielen

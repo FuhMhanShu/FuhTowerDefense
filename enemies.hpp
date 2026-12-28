@@ -2,6 +2,8 @@
 // die Modelle bauen undead.hpp, nachtvolk.hpp, horde.hpp, band.hpp und siege.hpp.
 #pragma once
 
+#include "texts.hpp"
+
 #include <fuhgame/runtime/wear.hpp>
 
 #include <algorithm>
@@ -50,7 +52,7 @@ inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
     princeType{"prince"};   // der verfluchte Fürst vom Hohen Stein
 inline const std::array<EnemyType*, 20> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &fiddlerType, &drummerType, &tubistType, &maestroType, &houndType, &torchType, &diggerType, &ramType, &kingType, &hunterType, &giantType, &princeType};
 inline bool isLeader(const EnemyType& type) { return &type == &kingType || &type == &hunterType || &type == &giantType || &type == &princeType; }
-inline const char* leaderName(const EnemyType& type) { return &type == &hunterType ? "Wilder Jäger" : &type == &giantType ? "Riese" : &type == &princeType ? "Fürst" : "König"; }
+inline Word leaderName(const EnemyType& type) { return &type == &hunterType ? "leader.hunter" : &type == &giantType ? "leader.giant" : &type == &princeType ? "leader.prince" : "leader.king"; }
 inline bool throwsAt(const EnemyType& type) { return &type == &throwerType || &type == &siegeType || &type == &tubistType || &type == &giantType; }
 inline bool playsMusic(const EnemyType& type) { return &type == &fiddlerType || &type == &drummerType || &type == &maestroType; }
 

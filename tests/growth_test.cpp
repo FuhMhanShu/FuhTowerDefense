@@ -9,7 +9,7 @@
 int main() {
     using namespace towerdefense;
     std::string error;
-    if (!loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
+    if (!fuhgame::runtime::loadTexts(".", error) || !loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
     int failures = 0;
     const auto check = [&](bool ok, const char* what) { if (!ok) { std::cerr << "FEHLER: " << what << '\n'; ++failures; } };
     const HeroStats base{heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f};

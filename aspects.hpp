@@ -5,6 +5,7 @@
 #include "growth.hpp"
 #include "held.hpp"
 #include "slots.hpp"
+#include "texts.hpp"
 #include "walls.hpp"
 
 #include <fuhgame/hud/game_hud.hpp>
@@ -19,10 +20,10 @@ inline std::string aspectPercent(float share) { return std::to_string(int(std::l
 /// Was ein Aspekt auf diesem Rang dauerhaft bringt.
 inline std::vector<std::string> aspectEffects(int branch, int rank) {
     const auto at = std::size_t(rank);
-    if (branch == BladeAspect) return {"+" + aspectPercent(skillDamage[at]) + " Schaden"};
-    if (branch == StormAspect) return {"Hiebe funken: " + aspectPercent(skillSpark[at]) + " auf " + std::to_string(1 + rank / 3) + (rank >= 3 ? " Nachbarn" : " Nachbar")};
-    if (branch == GuardAspect) return {"+" + std::to_string(int(skillHealth[at])) + " Leben", "+" + aspectPercent(skillArmour[at]) + " Schutz"};
-    return {"+" + aspectPercent(skillSpeed[at]) + " Tempo, +" + aspectPercent(skillRest[at]) + " Erholung", "+" + aspectPercent(skillLoot[at]) + " Beute"};
+    if (branch == BladeAspect) return {tr("aspect.effect.damage", {{"share", aspectPercent(skillDamage[at])}})};
+    if (branch == StormAspect) return {trn("aspect.effect.spark", 1 + rank / 3, {{"share", aspectPercent(skillSpark[at])}})};
+    if (branch == GuardAspect) return {tr("aspect.effect.health", {{"points", int(skillHealth[at])}}), tr("aspect.effect.armour", {{"share", aspectPercent(skillArmour[at])}})};
+    return {tr("aspect.effect.speed", {{"speed", aspectPercent(skillSpeed[at])}, {"rest", aspectPercent(skillRest[at])}}), tr("aspect.effect.loot", {{"share", aspectPercent(skillLoot[at])}})};
 }
 
 inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::GameHud& hud) {
@@ -40,7 +41,7 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
     const int points = growth.points();
 
     fuhgame::hud::HudBoard board;
-    board.title = "Wilmas Aspekte, Stufe " + std::to_string(growth.level()) + ": " + (points == 1 ? "1 Punkt frei" : std::to_string(points) + " Punkte frei");
+    board.title = trn("aspect.title", points, {{"level", growth.level()}});
     board.picture = "aspekte";
     for (int b = 0; b < heroBranches; ++b)
         for (int r = 1; r <= heroSkillLevels; ++r) {
@@ -49,14 +50,14 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             fuhgame::hud::HudBoard::Mark mark;
             mark.button.id = idOf(b, r);
             mark.button.picture = ability ? ability->id : r == heroSkillLevels ? "star" : emblems[b];
-            mark.button.title = ability ? ability->name : r == heroSkillLevels ? masteryNames[std::size_t(b)] : "Rang " + std::to_string(r);
+            mark.button.title = ability ? ability->name.str() : r == heroSkillLevels ? masteryNames[std::size_t(b)].str() : tr("aspect.rank", {{"rank", r}});
             mark.button.tint = r <= learned ? colours[b] : Vec3{.62f, .60f, .58f};
             mark.button.chosen = b == branch && r == rank;
             if (r == learned + 1 && points > 0) mark.button.badge = "+";
             mark.x = .047f + .25f * float(b);
             mark.y = .90f - .165f * float(r - 1); // von unten nach oben
-            if (ability) mark.text = std::string("Taste ") + ability->key;
-            else if (r == heroSkillLevels) mark.text = "Meisterschaft";
+            if (ability) mark.text = tr("aspect.key", {{"key", ability->key}});
+            else if (r == heroSkillLevels) mark.text = tr("aspect.mastery");
             board.marks.push_back(std::move(mark));
             if (r > 1) board.links.push_back({idOf(b, r - 1), idOf(b, r), r <= learned});
         }
@@ -65,22 +66,22 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
 
     const int learned = growth.learned[std::size_t(branch)];
     const auto* ability = abilityAt(branch, rank);
-    std::string text = ability ? ability->text : rank == heroSkillLevels ? masteryTexts[std::size_t(branch)] : "Alles, was dieser Aspekt schon kann, wird stärker.";
+    std::string text = ability ? ability->text.str() : rank == heroSkillLevels ? masteryTexts[std::size_t(branch)].str() : tr("aspect.stronger");
     board.info = fuhgame::hud::HudInfo{ability ? ability->id : rank == heroSkillLevels ? "star" : emblems[branch],
-                                       ability ? ability->name : rank == heroSkillLevels ? masteryNames[std::size_t(branch)] : std::string(heroBranchNames[std::size_t(branch)]) + ", Rang " + std::to_string(rank),
+                                       ability ? ability->name.str() : rank == heroSkillLevels ? masteryNames[std::size_t(branch)].str() : tr("aspect.branch-rank", {{"aspect", heroBranchNames[std::size_t(branch)]}, {"rank", rank}}),
                                        text, float(learned) / float(heroSkillLevels), std::string(heroBranchNames[std::size_t(branch)]) + " " + std::to_string(learned) + "/" + std::to_string(heroSkillLevels)};
-    board.details.push_back("Mit Rang " + std::to_string(rank) + " insgesamt:");
+    board.details.push_back(tr("aspect.total", {{"rank", rank}}));
     for (auto& line : aspectEffects(branch, rank)) board.details.push_back("  " + line);
-    if (ability) board.details.push_back("Wieder bereit nach " + std::to_string(int(std::lround(growth.wait(HeroAbility(ability - abilityKinds.data()))))) + " s");
-    if (rank <= learned) board.details.push_back("Gelernt.");
-    else if (rank > learned + 1) board.details.push_back("Zuerst Rang " + std::to_string(learned + 1) + ".");
+    if (ability) board.details.push_back(tr("aspect.wait", {{"seconds", int(std::lround(growth.wait(HeroAbility(ability - abilityKinds.data()))))}}));
+    if (rank <= learned) board.details.push_back(tr("aspect.learned"));
+    else if (rank > learned + 1) board.details.push_back(tr("aspect.first", {{"rank", learned + 1}}));
     if (learned < heroSkillLevels) {
-        fuhgame::hud::HudButton learn{"learn-" + std::to_string(branch), "up", std::string(heroBranchNames[std::size_t(branch)]) + " auf Rang " + std::to_string(learned + 1)};
+        fuhgame::hud::HudButton learn{"learn-" + std::to_string(branch), "up", tr("aspect.learn", {{"aspect", heroBranchNames[std::size_t(branch)]}, {"rank", learned + 1}})};
         learn.enabled = points > 0;
         learn.chosen = points > 0;
         board.buttons.push_back(std::move(learn));
     }
-    board.buttons.push_back({"hero-skills", "close", "Schließen", "K"});
+    board.buttons.push_back({"hero-skills", "close", tr("common.close"), "K"});
     hud.board = std::move(board);
 }
 

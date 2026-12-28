@@ -182,6 +182,7 @@ def pictures():
         add(f"sage-{name}", scene(name, "key:n", f"wait:{ticks}", f"look:{x:g}/{z:g}:30", f"view:13/{(250 - PLACES[name]['richtung']) % 360}/22", band=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("sagenorte", *[ort(name) for name in ("schoeneck", "schneckenstein", "erlbach")], columns=1, size=(1100, 1900))
     add("oberland", *[ort(name, early=False) for name in ("landwuest", "badelster", "aschberg")], columns=1, size=(1100, 1900))
+    add("englisch", *((level, ["--language", "en", "--size", "1280x720", "--pick", steps]) for level, steps in (("adorf", "wait:20,key:m,wait:5"), ("adorf", "wait:20,key:h,key:k,wait:5"))))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
     def land(section, spot, view, *more):

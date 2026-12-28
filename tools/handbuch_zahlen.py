@@ -156,6 +156,9 @@ def tabellen():
         [n, *[("+" + (zahl(x) if k in punkte else zahl(round(100 * x, 1)) + " %")) for x in a[k]]] for k, n in werte])
     # Grundtypen, Einzelstücke und Sets stehen als Tabellen in items.hpp.
     text = (ROOT / "items.hpp").read_text(encoding="utf-8")
+    worte = load("texts/de/spiel.json")
+    text = re.sub(r'\{"[^"]+", ("unique\.)', r"{\1", text)  # davor steht der Name aus alten Spielständen
+    text = re.sub(r'"([\w.-]+)"', lambda m: f'"{worte.get(m[1], m[1])}"', text)
     namen = dict(zip(("Damage", "Health", "Armour", "Speed", "Loot", "Pace", "Ready", "Rest", "Leech", "Rage"),
                      re.findall(r'"([^"]*)"', text[text.index("statNames{"):].split("}")[0])))
     plaetze = dict(zip(("Weapon", "Armour", "Bag", "Shield", "Head", "Hand", "Foot", "Amulet"), re.findall(r'"([^"]*)"', text[text.index("slotNames{"):].split("}")[0])))

@@ -3,6 +3,7 @@
 
 #include "daycycle.hpp"
 #include "skillkinds.hpp"
+#include "texts.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -58,7 +59,7 @@ inline fuhgame::project::NativeSystem skillSystem() {
                     if (spent.id != "skill") return;
                     tree.pending = false;
                     if (spent.paid) ++tree.learned[std::size_t(tree.ordered)];
-                    tree.message = spent.paid ? "Gelernt. " : "Zu wenig Punkte. ";
+                    tree.message = tr(spent.paid ? "skill.learned" : "skill.no-points") + " ";
                 });
                 const Clock clock = currentClock(registry);
                 bool learn = false; // Karten der Anzeige: ein Klick auf einen Zweig lernt seine nächste Stufe
@@ -84,6 +85,7 @@ inline fuhgame::project::NativeSystem skillSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Leer, solange der Skillbaum zu ist.
 inline std::string skillText(const fuhgame::entity::Registry& registry) {
     SkillTree tree;
