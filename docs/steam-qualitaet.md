@@ -1,6 +1,6 @@
 # Weg zur Steam-Qualität
 
-Stand: 28.12.2026. Ziel ist ein Spiel, das 19,99 € wert ist. Grundlage ist der Auftrag vom 28.12.2026. Diese Seite nennt die Schwachstellen, die Arbeitspakete in
+Stand: 28.12.2026. Ziel ist ein Spiel, das 19,99 € wert ist. Grundlage ist der Auftrag vom 28.12.2026. Jeder einzelne Punkt des Auftrags steht im [Abgleich](steam-abgleich.md). Diese Seite nennt die Schwachstellen, die Arbeitspakete in
 ihrer Reihenfolge und wann ein Paket fertig ist. Der Umfang von 1.0 steht in [Release 1.0](release-1.0.md), der Verlauf in der [Roadmap](roadmap.md).
 
 **Regel:** Ein Haken heißt, dass die genannte Prüfung bestanden ist. Was nur ein Mensch prüfen kann, steht als „Mensch“ dabei und bleibt offen, bis es jemand getan hat.
@@ -9,9 +9,9 @@ ihrer Reihenfolge und wann ein Paket fertig ist. Der Umfang von 1.0 steht in [Re
 
 | Bereich | Stark | Lücke | Beleg |
 | --- | --- | --- | --- |
-| Auslieferung | baut unter Linux | **kein Paket**, unter Windows nie gebaut oder gestartet | CI baut nur Linux x64 |
-| Spielstände | überstehen Levelwechsel, getrennt je Modus | **jede Leveländerung macht alte Spielstände ungültig** | `levelFingerprint` in der Engine, Laden bricht ab |
-| Fenster und Eingabe | Auflösung im Grafikmenü | **kein Vollbild**, Tasten fest, kein Gamepad | keine Funktion in FuhGLCore und Engine |
+| Auslieferung | Pakete für Windows und Linux, in der CI gestartet (S1) | nie auf einem echten Spiele-PC | [Pakete](paket.md) |
+| Spielstände | überstehen Levelwechsel und Updates, Sicherungskopie (S2) | – | CI lädt nach einer Leveländerung |
+| Fenster und Eingabe | Vollbild, Auflösung 50 bis 150 % | Tasten fest, kein Gamepad | keine Funktion in der Engine |
 | Sprache | einheitliches Deutsch | **kein Englisch**, rund 550 Anzeigetexte stehen im Code, dazu die Texte der JSON-Dateien | Zählung im Quelltext |
 | Barrierearmut | große Schrift, klare Symbole | keine Schriftgröße, keine Hilfe bei Farbsehschwäche | keine Einstellung vorhanden |
 | Animation | viele eigene Figuren, Gang, Schlag, Tod, Ausweichen | Einzelbilder ohne Zwischenbild und Übergang, keine Mimik | `visualFrame` wählt ein Bild |
@@ -20,13 +20,13 @@ ihrer Reihenfolge und wann ein Paket fertig ist. Der Umfang von 1.0 steht in [Re
 | Balance | Werte in einer Datei, sechs Taktiken im Test | keine Simulation über viele Partien, Endlosmodus nur rechnerisch geprüft | `tests/sturm_test.cpp` |
 | Menüs | Anzeige und Inventar sind stimmig | Einstellungen sind eine lange Liste ohne Gruppen und Erklärung | Bild Grafikmenü |
 | Leistung | Benchmark in Stufen, Automatik | **keine Messung auf einem üblichen Spiele-PC**, Mac und Pi nach den Umbauten offen | [Tests](tests.md) |
-| Ton | 144 Klänge, Musik je Lage | wird gerade in einem eigenen PR auf Aufnahmen umgestellt | PR #106 |
+| Ton | 201 Klänge aus Aufnahmen, Musik je Lage | wenig Raumklang, keine Musik für Vorbereitung und Erkunden | [Klänge und Musik](concepts/audio.md) |
 | Steam | – | keine Errungenschaften, keine Cloud, keine KI-Angabe, kein Trailer | – |
 | Spieltests | viele automatische | **noch kein fremder Spieler** | – |
 
 ## Arbeitspakete
 
-Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur teuer ändern lässt, danach Spielgefühl und Bild, zuletzt der Store.
+Nächste Schritte: [Abgleich](steam-abgleich.md#was-als-nächstes-kommt). Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur teuer ändern lässt, danach Spielgefühl und Bild, zuletzt der Store.
 
 | Nr. | Paket | Größe | Braucht | Fertig, wenn |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 | S10 | **Bosskämpfe** | M | S6, S7 | Jeder Boss hat angekündigte Angriffe und mindestens zwei Phasen |
 | S11 | **Stilhandbuch und Bild** | M | – | Farbpaletten, Maße und Musterbilder; jede Karte einmal dagegen geprüft |
 | S12 | **Leistung** | M | S1 | Messwerte von einem Mittelklasse-PC, Mac und Pi; 60 Bilder je Sekunde in Full HD; vier Stunden Endlosmodus ohne wachsenden Speicher |
-| S13 | **Ton** | M | PR #106 | Musik wechselt ohne Bruch zwischen Erkunden, Bauen und Kampf; Lizenz jeder Datei in den CREDITS |
+| S13 | **Ton** | M | – | Musik wechselt ohne Bruch zwischen Erkunden, Bauen und Kampf; Lizenz jeder Datei in den CREDITS |
 | S14 | **Steam** | M | S1–S4 | Errungenschaften und Cloud, das Spiel läuft auch ohne Steam; Angabe zu KI-Inhalten; Store-Bilder und Trailer aus dem Spiel |
 | S15 | **Abschlussprüfung** | M | alle | Kampagne mit beiden Enden, Hordensturm, Installation; fünf fremde Spieler ohne Hilfe |
 
@@ -62,7 +62,7 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 | Datum | Paket | Stand |
 | --- | --- | --- |
 | 28.12.2026 | Analyse, Plan | fertig |
-| 28.12.2026 | S1 | Linux-Paket baut, startet und speichert in der CI; Windows in Arbeit |
+| 28.12.2026 | S1 | Windows-Installationsprogramm und Linux-Archiv bauen, starten und speichern in der CI. Mensch: auf einem echten PC offen |
 | 28.12.2026 | S2 | Ältere Spielstände laden, Sicherungskopie, Prüfung mit geändertem Level in der CI |
 | 28.12.2026 | S3 | Vollbild (F11, Menü) fertig, geprüft unter X11; Windows und macOS nur übersetzt. Tasten und Gamepad offen |
 | 28.12.2026 | S11 | Indirektes Licht (Voxel-GI) an auf Grafikkarten mit OpenGL 4.3, der Raspberry Pi zeichnet wie bisher. Messung auf echter Karte und Schutzrechtsprüfung offen |

@@ -5,6 +5,7 @@
 - [Release 1.0 – Stand und Abnahme](release-1.0.md)
 - [Roadmap](roadmap.md) für die einzelnen Entwicklungsschritte
 - [Weg zur Steam-Qualität](steam-qualitaet.md): Schwachstellen, Arbeitspakete, Abnahme
+- [Abgleich mit dem Auftrag](steam-abgleich.md): jeder Punkt mit Stand und Arbeitspaket
 - [Pakete für Spieler](paket.md): Windows und Linux
 
 ## Spielen
