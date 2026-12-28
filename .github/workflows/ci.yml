@@ -232,7 +232,8 @@ jobs:
           assert all(a["modules"]["native.tower-defense"][k] == b["modules"]["native.tower-defense"][k] for k in ("towers", "walls", "waves", "loot", "journey"))
           print("Gleiche Nacht:", a["values"])
           PY
-          run --pick key:n,wait:300,save | grep -q "Not saved: Speichern geht nur am Tag"
+          run --pick key:n,wait:300,save | tee nosave.log
+          grep -q "Not saved: Speichern geht nur am Tag" nosave.log
           run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
           python3 -c "import json; b = json.load(open('klein/balance.json')); b['hero'].update(health=2, damage=0.2); json.dump(b, open('weak.json', 'w'))" && mkdir weak && cp -r klein/game.json project.json audio.json levels prefabs assets effects weak/ && mv weak.json weak/balance.json
