@@ -30,7 +30,7 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | Spielmechanik | [Gegner](concepts/gegner.md), [Horden und Boni](concepts/horden.md), [Beute und Ausbau](concepts/beute-ausbau.md), [Orte halten](concepts/orte-halten.md), [Türme und Skills](concepts/tuerme-skills.md), [Mauern](concepts/aufbau.md), [Fallen](concepts/physik-fallen.md), [Tag, Nacht, Wetter und Wellen](concepts/tag-nacht.md) |
 | Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md), [Effekte](concepts/effekte.md) |
 | Karten | [Am Milmesgrund (Tutorial)](concepts/milmesgrund.md), [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md), [Schöneck, Schneckenstein, Erlbach](concepts/sagen.md), [Landwüst, Elster, Aschberg](concepts/oberland.md), [Plauen, Greiz, Voigtsberg, Mylau, Pöhl](concepts/weitere-orte.md), [Markneukirchen](concepts/markneukirchen.md), [Syrau](concepts/syrau.md) |
-| Klänge und Musik | [Klänge und Musik](concepts/audio.md) |
+| Klänge und Musik | [Klänge und Musik](concepts/audio.md), [Audiokatalog](audio-katalog.md), [Abnahme](audio-abnahme.md) |
 | Heldin und Dungeons (M5) | [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md) |
 | Bauen | [Freies Bauen](concepts/freies-bauen.md) |
 | Endlosmodus (geplant für 1.0) | [Hordensturm – Überlebensmodus](concepts/endlosmodus.md) |
@@ -55,3 +55,4 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | [005](adr/005-kartenmassstab.md) | Kartenmaßstab 1 : 1 | Akzeptiert |
 | [006](adr/006-lizenz.md) | Lizenz: nichtkommerziell frei | Ersetzt durch 007 |
 | [007](adr/007-lizenz-proprietaer.md) | Lizenz: proprietär, keine kostenlose Nutzung | Akzeptiert |
+| [008](adr/008-klang-aus-aufnahmen.md) | Klang aus freien Aufnahmen statt berechnet | Akzeptiert |

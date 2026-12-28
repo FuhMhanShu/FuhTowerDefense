@@ -69,6 +69,7 @@
       "picture": "castle",
       "needs": 5,
       "finale": true,
+      "music": "finale",
       "call": "Über der Stadt steht der Riss, und auf dem Schlossberg bläst der König sein Horn. Kommt, sobald euch fünf Orte folgen. Das ist die letzte Schlacht!",
       "thanks": "Das Horn schweigt. Die Toten gehen heim, und auf den Mauern stehen wieder Leute aus Plauen.",
       "supply": {"gold": 40, "wood": 6, "stone": 6, "iron": 4}

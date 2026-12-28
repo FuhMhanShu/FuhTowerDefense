@@ -55,7 +55,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | Adorf, Markneukirchen und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
 | Wilma als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu vier Aspekte mit acht Fähigkeiten und [Ausrüstung](docs/concepts/beute-ausbau.md#wilmas-ausrüstung) mit Inventar, Vergleich, Sets und Einzelstücken, sichtbar an der Figur | eigene Formen für Setteile |
 | Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, Drachenhöhle unter Syrau, drei Dungeons am Weg, Speichern am Tag | freies Umland |
-| [Klänge und Musik](docs/concepts/audio.md): über 100 Ereignisse, neun Stücke, Lautstärke im Menü | gesprochene Texte, echte Aufnahmen für Stimmen |
+| [Klänge und Musik](docs/concepts/audio.md): fast 200 Ereignisse aus echten Aufnahmen, zehn Stücke, Umgebung je Ort, Lautstärke im Menü | [Hörprüfung](docs/audio-abnahme.md), gesprochene Texte, Chor |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |
 | Freies Bauen: Türme, Fallen, Zaun, Palisade, Steinmauer, Tore und Gräben; freie Wegsuche der Horde | Balancing, Verteidigung gehaltener Orte in Wilmas Abwesenheit |
