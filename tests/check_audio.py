@@ -38,10 +38,10 @@ for name, path in files.items():
     check(channels == (2 if name in music | wide else 1), f'{name}: {channels} Kanäle')
     check(name in music or .05 < seconds[name] < 15, f'{name}: {seconds[name]:.2f} s')
     check(name not in placed or channels == 1, f'{name}: im Raum platziert, muss Mono sein')
-    if name not in music: memory += channels * rate * seconds[name] * 4 / 1e6
+    if name not in music: memory += channels * rate * seconds[name] * 2 / 1e6  # die Engine hält 16 Bit je Wert
     family = name if name in music else name.rsplit('-', 1)[0]
     check(f'`{family}`' in catalogue or f'`{family}.ogg`' in catalogue, f'{family}: fehlt im Audiokatalog')
-check(memory < 260, f'Geräusche brauchen {memory:.0f} MB Arbeitsspeicher, höchstens 260')
+check(memory < 130, f'Geräusche brauchen {memory:.0f} MB Arbeitsspeicher, höchstens 130')
 for name, cue in audio['sounds'].items():
     check(len(cue['files']) <= 16, f'{name}: mehr als 16 Dateien')  # Grenze der Engine
     check(cue['files'] or name in ('hero.step', 'hero.strike'), f'{name}: ohne Datei')
