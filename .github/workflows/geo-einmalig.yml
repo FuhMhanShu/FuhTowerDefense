@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p geo-raw/vogtland
-          set +e
-          for i in 1 2 3; do python3 geo-raw/prep/fetch_terrarium.py --bbox 11.70 50.19 12.62 50.80 --zoom 12 --out geo-raw/vogtland/vogtland && break; sleep 20; done
+          set +e; export PYTHONUNBUFFERED=1
+          for i in 1 2 3; do python3 geo-raw/prep/fetch_terrarium.py --bbox 11.70 50.19 12.62 50.80 --zoom 12 --max-tiles 140 --out geo-raw/vogtland/vogtland && break; sleep 20; done
           python3 geo-raw/prep/fetch_region.py 11.70 50.19 12.62 50.80 geo-raw/vogtland/region.json.gz
           ls -la geo-raw/*
           git config user.name geo-einmalig
