@@ -2,6 +2,7 @@ Call of the Vogt
 ================
 
 Start:    „Call of the Vogt“ doppelklicken. Der erste Start dauert länger, das Spiel rechnet dann einmalig seine Figuren aus.
+Vollbild: F11 oder Menü > Grafik.
 Hilfe:    Das Tutorial beginnt von selbst. Esc öffnet das Menü mit Grafik und Lautstärke.
 Zu langsam? Menü > Grafik > Einfache Grafik.
 

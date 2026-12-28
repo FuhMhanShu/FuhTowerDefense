@@ -46,6 +46,10 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 | S14 | **Steam** | M | S1–S4 | Errungenschaften und Cloud, das Spiel läuft auch ohne Steam; Angabe zu KI-Inhalten; Store-Bilder und Trailer aus dem Spiel |
 | S15 | **Abschlussprüfung** | M | alle | Kampagne mit beiden Enden, Hordensturm, Installation; fünf fremde Spieler ohne Hilfe |
 
+## Nebenbefunde
+
+- Das Wayland-Fenster von FuhGLCore (EGL-Backend) nutzt falsche Protokollnummern. Das Paket nimmt X11, das unter Wayland über XWayland läuft.
+
 ## Was nur Rico entscheiden oder tun kann
 
 - Steamworks-Konto anlegen (100 US-Dollar je Spiel) und die App-ID liefern; ohne sie bleiben S14-Funktionen eine Attrappe.
@@ -57,4 +61,6 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 | Datum | Paket | Stand |
 | --- | --- | --- |
 | 28.12.2026 | Analyse, Plan | fertig |
-| 28.12.2026 | S1 | in Arbeit |
+| 28.12.2026 | S1 | Linux-Paket baut, startet und speichert in der CI; Windows in Arbeit |
+| 28.12.2026 | S2 | Engine fertig: ältere Spielstände laden, Sicherungskopie. Prüfung im Spiel folgt |
+| 28.12.2026 | S3 | Vollbild (F11, Menü) fertig, geprüft unter X11; Windows und macOS nur übersetzt. Tasten und Gamepad offen |
