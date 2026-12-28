@@ -1,11 +1,11 @@
 # Lizenzen und Quellen
 
-Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 27.12.2026.
+Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 28.12.2026.
 
 ## Was die Spiel-Lizenz abdeckt
 
 Die [proprietäre Lizenz des Spiels](LICENSE) (alle Rechte vorbehalten, [Kurzfassung](LICENSING.md)) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
-(`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Arbeit aus `tools/make_audio.py`, keine fremden Aufnahmen) und die Bilder (`docs/images/`). Die Bilder im Handbuch
+(`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Kompositionen und Abmischungen aus freien Aufnahmen, siehe [Aufnahmen](#aufnahmen)) und die Bilder (`docs/images/`). Die Bilder im Handbuch
 und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
 **Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen, Syrau, Plauen, Greiz, Voigtsberg, Mylau, Pöhl, Schöneck, Schneckenstein, Erlbach, Landwüst, Bad Elster und Aschberg (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/syrau*`, `assets/geo/plauen*`, `assets/geo/greiz*`, `assets/geo/voigtsberg*`, `assets/geo/mylau*`, `assets/geo/poehl*`, `assets/geo/schoeneck*`, `assets/geo/schneckenstein*`, `assets/geo/erlbach*`, `assets/geo/landwuest*`, `assets/geo/badelster*`, `assets/geo/aschberg*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
@@ -80,6 +80,12 @@ Schrift der Anzeige: [Comic Relief](https://github.com/loudifier/Comic-Relief), 
 ([Lizenztext](licenses/ComicRelief-OFL.txt)), als Bilddaten in `comicfont.hpp`.
 Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Lizenztexten in deren
 [THIRD_PARTY.md](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/THIRD_PARTY.md).
+
+## Aufnahmen
+
+Geräusche und Musik in `assets/audio/` sind aus Aufnahmen gebaut, die ihre Urheber unter [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) freigegeben haben: kommerziell nutzbar, ohne Namensnennung.
+Danke an rubberduck, Kenney, Versilian Studios (VCSL, VSCO 2 CE), FreePats, OwlishMedia, Darsycho, AntumDeluge, cicifyre, xathien und alle anderen.
+**Vollständige Liste mit Seiten:** [Audiokatalog](docs/audio-katalog.md#quellen); welche Aufnahme in welcher Datei steckt: `tools/audio/herkunft.json`. Rohaufnahmen liegen nicht im Repo.
 
 ## Startsequenz und Videodekoder
 

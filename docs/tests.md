@@ -17,6 +17,7 @@
 - Horden mit 60, 120 und 200 Gegnern gegen sechs Taktiken, die Mechanik mit kleinen Nächten aus `tests/klein`
 - Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`), Stufen und Ausrüstung von Wilma (`tests/growth_test.cpp`)
 - Klänge: Jede Datei aus `audio.json` ist da und wird gebraucht (`tests/check_project.py`); in ganzen Nächten klingen Horn, Schüsse, Tode, Treffer der Basis und der Morgen (Ausgabezeile `Cues:`)
+- Klangdateien: Format, Spitzen, Stille, Schleifen, Unterschied der Varianten, Katalog (`tests/check_audio.py`); Umgebung, Schritte und Waffen (`tests/audio_test.cpp`)
 - Uhr und Wetterplan (`tests/sky_test.cpp`)
 - Neuer Ort: `tools/new_place.py` legt ihn in einer Kopie an, Wilma und die Horde finden dort ihren Weg
 - Tabellen im Handbuch passen zu `balance.json` und `assets/reise.json`, Verweise und Bilder der Doku sind vorhanden (`tests/check_docs.py`)

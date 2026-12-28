@@ -10,10 +10,64 @@
 #include "waves.hpp"
 
 #include <fuhgame/runtime/game_sounds.hpp>
+#include <fuhgame/runtime/hero.hpp>
 
+#include <cmath>
+#include <cstdint>
 #include <string>
+#include <vector>
 
 namespace towerdefense {
+
+/// Was die Umgebung klingen lässt. Aus Ort, Tageszeit und Wetter wird ein Name wie „day-greiz“ oder „cave-alter-stollen“;
+/// fehlt er in audio.json, sucht die Engine das kürzere „day“. Ein neuer Ort klingt also ohne Eintrag schon richtig.
+inline std::string surroundingsOf(const std::string& level, bool dungeon, Phase phase, WeatherKind weather) {
+    const bool wet = weather == WeatherKind::Rain || weather == WeatherKind::Thunder;
+    const std::string kind = dungeon ? "cave" : wet ? "rain" : weather == WeatherKind::Fog ? "fog" : phase == Phase::Day ? "day" : phase == Phase::Dusk ? "dusk" : "night";
+    return kind + '-' + level;
+}
+
+/// Spielt überlappende Stücke statt einer Schleife und streut einzelne ferne Geräusche ein, in wechselnden Abständen.
+/// Eigener Zufall, damit ein Lauf mit denselben Eingaben gleich klingt.
+struct Surroundings {
+    static constexpr float every = 11.f;                     ///< Sekunden bis zum nächsten Stück: 14 s lang, 3 s Überblendung (tools/audio/aufnahmen.py)
+    static constexpr float detailLeast = 9.f, detailMost = 26.f;
+    std::string kind;
+    float next = 0.f, detail = 12.f;                         ///< Sekunden bis zum nächsten Stück und bis zum nächsten Einzelgeräusch
+    std::uint32_t dice = 20354u;
+
+    float roll() { dice ^= dice << 13; dice ^= dice >> 17; dice ^= dice << 5; return float(dice % 10000u) / 10000.f; }
+    /// Namen, die in diesem Schritt erklingen: „ambience.…“ überall, „detail.…“ irgendwo ringsum.
+    std::vector<std::string> step(const std::string& now, float seconds) {
+        std::vector<std::string> names;
+        if (now != kind) kind = now, next = 0.f; // das alte Stück blendet von selbst aus
+        next -= seconds, detail -= seconds;
+        if (next <= 0.f) names.push_back("ambience." + kind), next = every;
+        if (detail <= 0.f) names.push_back("detail." + kind), detail = detailLeast + (detailMost - detailLeast) * roll();
+        return names;
+    }
+};
+
+/// Schritte nach Untergrund und Hiebe nach Waffe. Die Engine kennt nur „hero.step“ und „hero.strike“; beide sind in audio.json
+/// absichtlich stumm, hier kommen die genaueren Namen.
+struct HeroSound {
+    static constexpr float stride = 1.3f;                    ///< Meter je Schritt, wie in der Engine
+    float walked = 0.f, cooldown = 0.f;
+    std::vector<std::string> step(bool placed, float nowWalked, float nowCooldown, const std::string& ground, const std::string& weapon) {
+        std::vector<std::string> names;
+        if (!placed) { walked = nowWalked; cooldown = 0.f; return names; }
+        if (nowCooldown > cooldown + .05f) names.push_back("swing." + weapon);
+        cooldown = nowCooldown;
+        if (nowWalked < walked) walked = nowWalked;
+        if (nowWalked - walked >= stride) names.push_back("step." + ground), walked = nowWalked;
+        return names;
+    }
+};
+inline std::string groundOf(bool dungeon, WeatherKind weather) { return dungeon ? "stone" : weather == WeatherKind::Rain || weather == WeatherKind::Thunder ? "wet" : "earth"; }
+inline std::string weaponOf(const Growth& growth) {
+    const auto& piece = growth.worn[WeaponGear];
+    return piece ? gearKinds[std::size_t(piece.kind)].id : "sword";
+}
 
 /// Der letzte Stand; ein Klang entsteht aus dem Unterschied.
 struct Heard {
@@ -26,6 +80,8 @@ struct Heard {
     const EnemyType* leader = &kingType;
     std::size_t held = 0, lost = 0; ///< Orte
     std::size_t plans = 0;
+    Surroundings around;
+    HeroSound hero;
 };
 
 inline Heard listen(const fuhgame::entity::Registry& registry) {
@@ -60,11 +116,11 @@ inline std::string trackOf(const fuhgame::entity::Registry& registry, const Hear
 inline fuhgame::project::NativeSystem soundSystem() {
     using namespace fuhgame;
     return {{"tower-defense.sounds", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Heard>()}},
-            [](entity::Registry& registry, const entity::SystemStep&) {
+            [](entity::Registry& registry, const entity::SystemStep& step) {
                 entity::Entity state{};
                 bool found = false;
                 registry.each<Heard>([&](entity::Entity entity, Heard&) { state = entity; found = true; });
-                const Heard now = listen(registry);
+                Heard now = listen(registry);
                 if (!found) { // was beim Laden schon so war, macht kein Geräusch
                     state = registry.create();
                     registry.emplace<Heard>(state, now);
@@ -114,6 +170,31 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 if (now.sieges > before.sieges) play("siege.comes", "zombie-spawn");
                 if (now.king && !before.king) play(std::string(now.leader->id) + ".comes");
                 else if (now.king && now.kingPhase > before.kingPhase) play(std::string(now.leader->id) + ".rage");
+
+                // Fähigkeiten, die eine Weile wirken: Auftakt und Ausklang; ihre Schläge melden sich selbst als hit.hero-…
+                for (std::size_t i = 0; i < heroAbilities; ++i) {
+                    const bool on = grown.active[i] > 0.f, was = before.growth.active[i] > 0.f;
+                    if (on && !was && (i == BladeStorm || i == Thunder)) play(std::string("skill.") + abilityKinds[i].id);
+                    if (!on && was && i != Whirl && i != Bolt) play("skill.fades");
+                }
+
+                // Wilmas Schritte und Hiebe, dann die Umgebung
+                now.around = before.around, now.hero = before.hero;
+                const auto level = currentLevel(registry);
+                const WeatherKind weather = level.dungeon ? WeatherKind::Sunny : currentWeather(now.clock);
+                std::optional<fuhgl::math::Vec3> feet;
+                registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& hero) {
+                    if (hero.placed && !now.clock.build) feet = hero.feet;
+                    for (auto& name : now.hero.step(hero.placed && hero.health > 0.f, hero.walked, hero.cooldown, groundOf(level.dungeon, weather), weaponOf(grown))) sounds.push_back({std::move(name), {}, hero.feet});
+                });
+                for (auto& name : now.around.step(surroundingsOf(level.id, level.dungeon, now.clock.phase, weather), float(step.seconds))) {
+                    std::optional<fuhgl::math::Vec3> at;
+                    if (feet && name.rfind("detail.", 0) == 0) { // irgendwo ringsum, damit man hinhört
+                        const float angle = 6.2832f * now.around.roll();
+                        at = fuhgl::math::Vec3{feet->x + 26.f * std::cos(angle), feet->y + 3.f, feet->z + 26.f * std::sin(angle)};
+                    }
+                    sounds.push_back({std::move(name), {}, at});
+                }
 
                 for (auto& sound : sounds) registry.emplace<runtime::PlaySound>(registry.create(), std::move(sound));
                 registry.get<runtime::Music>(state)->track = trackOf(registry, now);

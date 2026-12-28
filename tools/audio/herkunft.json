@@ -1,0 +1,6939 @@
+{
+"armbrust-schuss-1": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:handleSmallLeather.ogg",
+"saege:Wop 02.wav",
+"schwung:Classic Swish 1.wav",
+"wm:wood_hit_01.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-2": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:handleSmallLeather2.ogg",
+"saege:Wobble 03.wav",
+"schwung:Classic Swish 2.wav",
+"wm:wood_hit_02.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-3": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:dropLeather.ogg",
+"saege:Wop 01.wav",
+"schwung:Classic Swish 3.wav",
+"wm:wood_hit_03.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-4": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:clothBelt.ogg",
+"saege:Wop 02.wav",
+"schwung:Swish 1.wav",
+"wm:wood_hit_04.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-5": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:clothBelt2.ogg",
+"saege:Wobble 03.wav",
+"schwung:Swish 2.wav",
+"wm:wood_hit_06.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-6": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:handleSmallLeather.ogg",
+"saege:Wop 01.wav",
+"schwung:Swish 3.wav",
+"wm:wood_hit_07.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-7": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenneyrpg:handleSmallLeather2.ogg",
+"saege:Wop 02.wav",
+"schwung:Swish 5.wav",
+"wm:wood_hit_08.ogg"
+],
+"schleife": false
+},
+"armbrust-schuss-8": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"bruch:bfh1_wood_hit_03.ogg",
+"kenneyrpg:dropLeather.ogg",
+"saege:Wobble 03.wav",
+"schwung:Swish 6.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-1": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_heavy_000.ogg",
+"nass:slime_01.ogg",
+"thwack:thwack-02.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-2": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_heavy_001.ogg",
+"nass:slime_02.ogg",
+"thwack:thwack-03.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-3": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_heavy_002.ogg",
+"nass:slime_03.ogg",
+"thwack:thwack-05.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-4": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_heavy_003.ogg",
+"nass:slime_04.ogg",
+"thwack:thwack-06.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-5": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_heavy_004.ogg",
+"nass:slime_05.ogg",
+"thwack:thwack-07.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-6": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_medium_000.ogg",
+"nass:slime_06.ogg",
+"thwack:thwack-02.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-7": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_medium_001.ogg",
+"nass:slime_09.ogg",
+"thwack:thwack-03.wav"
+],
+"schleife": false
+},
+"armbrust-treffer-8": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:impactPunch_medium_002.ogg",
+"nass:slime_10.ogg",
+"thwack:thwack-05.wav"
+],
+"schleife": false
+},
+"aufstieg-1": {
+"quellen": [
+"vcsl:EWHarp_Normal_A#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D5_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v3_RR1.wav",
+"vcsl:chimes_D4_ff_rr2.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav"
+],
+"schleife": false
+},
+"ausruesten-1": {
+"quellen": [
+"kenney:impactPlate_light_000.ogg",
+"kenneyrpg:beltHandle1.ogg",
+"kenneyrpg:cloth1.ogg",
+"kenneyrpg:handleSmallLeather.ogg"
+],
+"schleife": false
+},
+"ausruesten-2": {
+"quellen": [
+"kenney:impactPlate_light_001.ogg",
+"kenneyrpg:beltHandle2.ogg",
+"kenneyrpg:cloth2.ogg",
+"kenneyrpg:handleSmallLeather2.ogg"
+],
+"schleife": false
+},
+"ausruesten-3": {
+"quellen": [
+"kenney:impactPlate_light_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:metalLatch.ogg"
+],
+"schleife": false
+},
+"ausruesten-4": {
+"quellen": [
+"kenney:impactPlate_light_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:metalClick.ogg"
+],
+"schleife": false
+},
+"axt-1": {
+"quellen": [
+"kenney:impactMetal_heavy_000.ogg",
+"kenney:impactPunch_heavy_000.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 1.wav"
+],
+"schleife": false
+},
+"axt-2": {
+"quellen": [
+"kenney:impactMetal_heavy_001.ogg",
+"kenney:impactPunch_heavy_001.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 2.wav",
+"wilma:attack1.wav"
+],
+"schleife": false
+},
+"axt-3": {
+"quellen": [
+"kenney:impactMetal_heavy_002.ogg",
+"kenney:impactPunch_heavy_002.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 3.wav"
+],
+"schleife": false
+},
+"axt-4": {
+"quellen": [
+"kenney:impactMetal_heavy_003.ogg",
+"kenney:impactPunch_heavy_003.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 4.wav",
+"wilma:attack2.wav"
+],
+"schleife": false
+},
+"axt-5": {
+"quellen": [
+"kenney:impactMetal_heavy_004.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 5.wav"
+],
+"schleife": false
+},
+"axt-6": {
+"quellen": [
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactPlate_heavy_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 1.wav",
+"wilma:attack3.wav"
+],
+"schleife": false
+},
+"axt-7": {
+"quellen": [
+"kenney:impactPlank_medium_001.ogg",
+"kenney:impactPlate_heavy_001.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 2.wav"
+],
+"schleife": false
+},
+"axt-8": {
+"quellen": [
+"kenney:impactPlank_medium_002.ogg",
+"kenney:impactPlate_heavy_002.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenneyrpg:chop.ogg",
+"schwung:Twirl Smol 3.wav",
+"wilma:jump1.wav"
+],
+"schleife": false
+},
+"balken-kreist-1": {
+"quellen": [
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:creak3.ogg",
+"schwung:Twirl Smol 1.wav",
+"schwung:Twirl Smol 2.wav",
+"schwung:Twirl Smol 3.wav",
+"schwung:Twirl Smol 4.wav",
+"schwung:Twirl Smol 5.wav",
+"wm:wood_squeak_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": true
+},
+"basis-getroffen-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"phonix:bell.mp3",
+"wm:wood_cracking_01.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"basis-getroffen-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"phonix:bell.mp3",
+"wm:wood_cracking_02.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"basis-getroffen-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"phonix:bell.mp3",
+"wm:wood_cracking_03.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"basis-getroffen-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"phonix:bell.mp3",
+"wm:wood_cracking_04.ogg",
+"wm:wood_slam_04.ogg"
+],
+"schleife": false
+},
+"blitz-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bang:shot_02.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_wood_breaking_02.ogg",
+"sfx2:sfx100v2_thunder_01.ogg"
+],
+"schleife": false
+},
+"blitz-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"sfx:shot_01.ogg",
+"wm:wood_cracking_01.ogg"
+],
+"schleife": false
+},
+"blitz-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"bang:fw_02.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_wood_breaking_01.ogg",
+"sfx2:sfx100v2_thunder_01.ogg"
+],
+"schleife": false
+},
+"blitz-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"bang:shot_01.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"wm:wood_cracking_03.ogg"
+],
+"schleife": false
+},
+"blitz-5": {
+"quellen": [
+"bang:cannon_02.ogg",
+"bang:cannon_03.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"wm:wood_breaking_02.ogg"
+],
+"schleife": false
+},
+"bonus-faellt-1": {
+"quellen": [
+"vcsl:BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_D5_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_E5_Main_Pluck_rr1.wav",
+"vcsl:HB_1.wav"
+],
+"schleife": false
+},
+"bonus-faellt-2": {
+"quellen": [
+"vcsl:BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_D5_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_F#4_Main_Pluck_rr1.wav",
+"vcsl:HB_2.wav"
+],
+"schleife": false
+},
+"bonus-geholt-1": {
+"quellen": [
+"muenze:Money_01.wav",
+"schwung:Classic Swish 1.wav",
+"vcsl:EWHarp_Normal_A#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D5_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v3_RR1.wav"
+],
+"schleife": false
+},
+"bonus-geholt-2": {
+"quellen": [
+"muenze:Money_16.wav",
+"schwung:Classic Swish 2.wav",
+"vcsl:EWHarp_Normal_A#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_A#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v3_RR1.wav"
+],
+"schleife": false
+},
+"boss-tod-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bestie:Growl.wav",
+"bruch:bfh1_rock_falling_01.ogg",
+"kenney:impactMetal_heavy_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg",
+"vcsl:gong_f.wav"
+],
+"schleife": false
+},
+"boss-tod-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bestie:Growl 1.wav",
+"bruch:bfh1_rock_falling_02.ogg",
+"kenney:impactMetal_heavy_001.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg",
+"vcsl:gong_mf.wav"
+],
+"schleife": false
+},
+"boss-tod-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"bestie:Growl 2.wav",
+"bruch:bfh1_rock_falling_03.ogg",
+"kenney:impactMetal_heavy_002.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg",
+"vcsl:gong_p.wav"
+],
+"schleife": false
+},
+"boss-tod-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"bestie:Growl.wav",
+"bruch:bfh1_rock_falling_04.ogg",
+"kenney:impactMetal_heavy_003.ogg",
+"kenney:impactPunch_medium_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg",
+"vcsl:gong_2_mp.wav"
+],
+"schleife": false
+},
+"chronik-1": {
+"quellen": [
+"papier:Page Turn 1.wav",
+"vcsl:EWHarp_Normal_A#3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_E3_v2_RR1.wav"
+],
+"schleife": false
+},
+"chronik-2": {
+"quellen": [
+"papier:Page Turn 2.wav",
+"vcsl:EWHarp_Normal_A#3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_E3_v2_RR1.wav"
+],
+"schleife": false
+},
+"dolch-1": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"messer:Small Knife - Unsheath 1.wav",
+"rpg:blade_01.ogg",
+"schwung:Gentle Swish.wav"
+],
+"schleife": false
+},
+"dolch-2": {
+"quellen": [
+"kenney:impactPunch_medium_001.ogg",
+"messer:Small Knife - Unsheath 2.wav",
+"rpg:blade_02.ogg",
+"schwung:Swish 6.wav",
+"wilma:attack1.wav"
+],
+"schleife": false
+},
+"dolch-3": {
+"quellen": [
+"kenney:impactPunch_medium_002.ogg",
+"messer:Small Knife - Unsheath 1.wav",
+"rpg:blade_03.ogg",
+"schwung:Swish 5.wav"
+],
+"schleife": false
+},
+"dolch-4": {
+"quellen": [
+"kenney:impactPunch_medium_003.ogg",
+"messer:Small Knife - Unsheath 2.wav",
+"rpg:blade_01.ogg",
+"schwung:Swish 3.wav",
+"wilma:attack2.wav"
+],
+"schleife": false
+},
+"dolch-5": {
+"quellen": [
+"kenney:impactPunch_medium_004.ogg",
+"messer:Small Knife - Unsheath 1.wav",
+"rpg:blade_02.ogg",
+"schwung:Swish 2.wav"
+],
+"schleife": false
+},
+"dolch-6": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"messer:Small Knife - Unsheath 2.wav",
+"rpg:blade_03.ogg",
+"schwung:Swish 1.wav",
+"wilma:attack3.wav"
+],
+"schleife": false
+},
+"dolch-7": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"messer:Small Knife - Unsheath 1.wav",
+"rpg:blade_01.ogg",
+"schwung:Classic Swish 3.wav"
+],
+"schleife": false
+},
+"dolch-8": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"messer:Small Knife - Unsheath 2.wav",
+"rpg:blade_02.ogg",
+"schwung:Classic Swish 2.wav",
+"wilma:jump1.wav"
+],
+"schleife": false
+},
+"dorf-frau-1": {
+"quellen": [
+"frau:do_you_have_my_number.wav",
+"frau:how_are_things_going.wav",
+"frau:how_are_you_feeling_today.wav"
+],
+"schleife": false
+},
+"dorf-frau-10": {
+"quellen": [
+"frau:annoyed_grumble.wav"
+],
+"schleife": false
+},
+"dorf-frau-11": {
+"quellen": [
+"frau:sigh1.wav"
+],
+"schleife": false
+},
+"dorf-frau-12": {
+"quellen": [
+"frau:small_single_laugh.wav"
+],
+"schleife": false
+},
+"dorf-frau-2": {
+"quellen": [
+"frau:how_are_things_going.wav",
+"frau:how_are_you_feeling_today.wav",
+"frau:i_really_dont_wanna_talk_right_now1.wav"
+],
+"schleife": false
+},
+"dorf-frau-3": {
+"quellen": [
+"frau:how_are_you_feeling_today.wav",
+"frau:i_really_dont_wanna_talk_right_now1.wav",
+"frau:i_really_dont_wanna_talk_right_now2.wav"
+],
+"schleife": false
+},
+"dorf-frau-4": {
+"quellen": [
+"frau:i_really_dont_wanna_talk_right_now1.wav",
+"frau:i_really_dont_wanna_talk_right_now2.wav",
+"frau:im_fine_thank_you.wav"
+],
+"schleife": false
+},
+"dorf-frau-5": {
+"quellen": [
+"frau:i_really_dont_wanna_talk_right_now2.wav",
+"frau:im_fine_thank_you.wav",
+"frau:is_it_okay_to_send_a_text.wav"
+],
+"schleife": false
+},
+"dorf-frau-6": {
+"quellen": [
+"frau:ill_call_you.wav",
+"frau:im_fine_thank_you.wav",
+"frau:is_it_okay_to_send_a_text.wav"
+],
+"schleife": false
+},
+"dorf-frau-7": {
+"quellen": [
+"frau:do_you_have_my_number.wav",
+"frau:ill_call_you.wav",
+"frau:is_it_okay_to_send_a_text.wav"
+],
+"schleife": false
+},
+"dorf-frau-8": {
+"quellen": [
+"frau:do_you_have_my_number.wav",
+"frau:how_are_things_going.wav",
+"frau:ill_call_you.wav"
+],
+"schleife": false
+},
+"dorf-frau-9": {
+"quellen": [
+"frau:laugh.wav"
+],
+"schleife": false
+},
+"dorf-mann-1": {
+"quellen": [
+"mann:Overlord_Level_001.wav"
+],
+"schleife": false
+},
+"dorf-mann-10": {
+"quellen": [
+"mann:Overlord_Level_001.wav"
+],
+"schleife": false
+},
+"dorf-mann-11": {
+"quellen": [
+"mann:Overlord_Level_002.wav"
+],
+"schleife": false
+},
+"dorf-mann-12": {
+"quellen": [
+"mann:Overlord_Level_003.wav"
+],
+"schleife": false
+},
+"dorf-mann-2": {
+"quellen": [
+"mann:Overlord_Level_002.wav"
+],
+"schleife": false
+},
+"dorf-mann-3": {
+"quellen": [
+"mann:Overlord_Level_003.wav"
+],
+"schleife": false
+},
+"dorf-mann-4": {
+"quellen": [
+"mann:Overlord_Level_001.wav"
+],
+"schleife": false
+},
+"dorf-mann-5": {
+"quellen": [
+"mann:Overlord_Level_002.wav"
+],
+"schleife": false
+},
+"dorf-mann-6": {
+"quellen": [
+"mann:Overlord_Level_003.wav"
+],
+"schleife": false
+},
+"dorf-mann-7": {
+"quellen": [
+"mann:Overlord_Level_001.wav"
+],
+"schleife": false
+},
+"dorf-mann-8": {
+"quellen": [
+"mann:Overlord_Level_002.wav"
+],
+"schleife": false
+},
+"dorf-mann-9": {
+"quellen": [
+"mann:Overlord_Level_003.wav"
+],
+"schleife": false
+},
+"drache-1": {
+"quellen": [
+"bestie:Growl 1.wav",
+"fauchen:monster-snarls_0.ogg",
+"rpg:spell_fire_01.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"drache-2": {
+"quellen": [
+"bestie:Growl 2.wav",
+"fauchen:monster-snarls-2_0.ogg",
+"rpg:spell_fire_02.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"drache-3": {
+"quellen": [
+"bestie:Growl.wav",
+"fauchen:monster-snarls_0.ogg",
+"rpg:spell_fire_03.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"drache-4": {
+"quellen": [
+"bestie:Growl 1.wav",
+"fauchen:monster-snarls-2_0.ogg",
+"rpg:spell_fire_04.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"drache-tod-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bestie:Growl.wav",
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"muenze:Money_36.wav",
+"rpg:spell_fire_01.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"drache-tod-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bestie:Growl 1.wav",
+"bruch:bfh1_rock_breaking_02.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"muenze:Money_36.wav",
+"rpg:spell_fire_02.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"drei-kreuze-1": {
+"quellen": [
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:chop.ogg",
+"kenneyrpg:creak2.ogg",
+"schwung:Classic Swish 1.wav",
+"schwung:Classic Swish 2.wav",
+"schwung:Classic Swish 3.wav",
+"wm:wood_cracking_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_hit_03.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_hit_06.ogg"
+],
+"schleife": false
+},
+"eisen-bruch-1": {
+"quellen": [
+"bruch:bfh1_metal_falling_01.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"kenney:impactMetal_heavy_000.ogg",
+"rpg:chain_01.ogg",
+"schleif:scrape-4.ogg",
+"vcsl:gong_f.wav",
+"wm:metal_slam_01.ogg"
+],
+"schleife": false
+},
+"eisen-bruch-2": {
+"quellen": [
+"bruch:bfh1_metal_falling_02.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"kenney:impactMetal_heavy_001.ogg",
+"rpg:chain_02.ogg",
+"schleif:scrape-5.ogg",
+"vcsl:gong_mf.wav",
+"wm:metal_slam_01.ogg"
+],
+"schleife": false
+},
+"eisen-bruch-3": {
+"quellen": [
+"bruch:bfh1_metal_falling_01.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"kenney:impactMetal_heavy_002.ogg",
+"rpg:chain_03.ogg",
+"schleif:scrape-7.ogg",
+"vcsl:gong_p.wav",
+"wm:metal_slam_01.ogg"
+],
+"schleife": false
+},
+"eisen-gebaut-1": {
+"quellen": [
+"kenney:impactMetal_heavy_000.ogg",
+"kenney:impactMining_000.ogg",
+"rpg:chain_01.ogg",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"wm:metal_slam_01.ogg"
+],
+"schleife": false
+},
+"eisen-gebaut-2": {
+"quellen": [
+"kenney:impactMetal_heavy_001.ogg",
+"kenney:impactMining_001.ogg",
+"rpg:chain_02.ogg",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav",
+"wm:metal_slam_01.ogg"
+],
+"schleife": false
+},
+"eisen-gebaut-3": {
+"quellen": [
+"kenney:impactMetal_heavy_002.ogg",
+"kenney:impactMining_002.ogg",
+"rpg:chain_03.ogg",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav",
+"wm:metal_slam_01.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-1": {
+"quellen": [
+"kenney:impactMetal_heavy_000.ogg",
+"rpg:chain_01.ogg",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"wm:metal_sheet_01.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-2": {
+"quellen": [
+"kenney:impactMetal_heavy_001.ogg",
+"rpg:chain_02.ogg",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"wm:metal_sheet_02.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-3": {
+"quellen": [
+"kenney:impactMetal_heavy_002.ogg",
+"rpg:chain_03.ogg",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav",
+"wm:metal_sheet_03.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-4": {
+"quellen": [
+"kenney:impactMetal_heavy_003.ogg",
+"rpg:chain_01.ogg",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"wm:metal_sheet_04.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-5": {
+"quellen": [
+"kenney:impactMetal_heavy_004.ogg",
+"rpg:chain_02.ogg",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"wm:metal_sheet_05.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-6": {
+"quellen": [
+"kenney:impactPlate_heavy_000.ogg",
+"rpg:chain_03.ogg",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav",
+"wm:metal_sheet_06.ogg"
+],
+"schleife": false
+},
+"eisen-schlag-7": {
+"quellen": [
+"kenney:impactPlate_heavy_001.ogg",
+"rpg:chain_01.ogg",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"wm:metal_sheet_01.ogg"
+],
+"schleife": false
+},
+"erdpuff-1": {
+"quellen": [
+"kenney:footstep_grass_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"mud:mud_01.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"erdpuff-2": {
+"quellen": [
+"kenney:footstep_grass_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"mud:mud_02.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"erdpuff-3": {
+"quellen": [
+"kenney:footstep_grass_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"mud:mud_04.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"erdpuff-4": {
+"quellen": [
+"kenney:footstep_grass_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"mud:mud_05.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"fackeltraeger-1": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"fauchen:monster-snarl-5.ogg",
+"rpg:spell_fire_01.ogg"
+],
+"schleife": false
+},
+"fackeltraeger-2": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"fauchen:monster-snarl-5.ogg",
+"rpg:spell_fire_02.ogg"
+],
+"schleife": false
+},
+"fackeltraeger-3": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"fauchen:monster-snarl-5.ogg",
+"rpg:spell_fire_03.ogg"
+],
+"schleife": false
+},
+"fackeltraeger-4": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"fauchen:monster-snarl-5.ogg",
+"rpg:spell_fire_04.ogg"
+],
+"schleife": false
+},
+"falle-gespannt-1": {
+"quellen": [
+"kenneyrpg:creak1.ogg",
+"rpg:lock_01.ogg",
+"vcsl:Ratchet1_Slow_rr1_Mid.wav",
+"wm:wood_hit_01.ogg"
+],
+"schleife": false
+},
+"falle-gespannt-2": {
+"quellen": [
+"kenneyrpg:creak2.ogg",
+"rpg:lock_02.ogg",
+"vcsl:Ratchet2_Slow_rr1_Mid.wav",
+"wm:wood_hit_02.ogg"
+],
+"schleife": false
+},
+"falle-gespannt-3": {
+"quellen": [
+"kenneyrpg:creak3.ogg",
+"rpg:lock_03.ogg",
+"vcsl:Ratchet1_Crank_rr1_Mid.wav",
+"wm:wood_hit_03.ogg"
+],
+"schleife": false
+},
+"falle-gespannt-4": {
+"quellen": [
+"rpg:lock_01.ogg",
+"vcsl:Ratchet2_Crank_v1_rr1_Mid.wav",
+"wm:wood_hit_04.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"fass-knall-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bang:cannon_01.ogg",
+"bruch:bfh1_wood_breaking_01.ogg",
+"rpg:spell_fire_01.ogg",
+"rpg:spell_fire_03.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"wm:wood_cracking_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_01.ogg",
+"wm:wood_falling_02.ogg",
+"wm:wood_falling_03.ogg"
+],
+"schleife": false
+},
+"fass-knall-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bang:cannon_04.ogg",
+"bruch:bfh1_wood_breaking_01.ogg",
+"bruch:bfh1_wood_breaking_02.ogg",
+"rpg:spell_fire_02.ogg",
+"rpg:spell_fire_04.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_02.ogg",
+"wm:wood_falling_03.ogg",
+"wm:wood_falling_04.ogg"
+],
+"schleife": false
+},
+"fass-knall-3": {
+"quellen": [
+"bang:bang_05.ogg",
+"bang:bang_08.ogg",
+"bruch:bfh1_wood_breaking_01.ogg",
+"bruch:bfh1_wood_breaking_02.ogg",
+"bruch:bfh1_wood_breaking_03.ogg",
+"rpg:spell_fire_03.ogg",
+"rpg:spell_fire_05.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_03.ogg",
+"wm:wood_falling_04.ogg",
+"wm:wood_falling_05.ogg"
+],
+"schleife": false
+},
+"fass-knall-4": {
+"quellen": [
+"bang:bang_06.ogg",
+"bang:bang_10.ogg",
+"bruch:bfh1_wood_breaking_01.ogg",
+"bruch:bfh1_wood_breaking_02.ogg",
+"bruch:bfh1_wood_breaking_03.ogg",
+"bruch:bfh1_wood_breaking_04.ogg",
+"rpg:spell_fire_04.ogg",
+"rpg:spell_fire_06.ogg",
+"sfx2:sfx100v2_thunder_01.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_04.ogg",
+"wm:wood_falling_05.ogg",
+"wm:wood_falling_06.ogg"
+],
+"schleife": false
+},
+"fern-ahnen-1": {
+"quellen": [
+"chant:chant13.wav",
+"chant:chant4.wav"
+],
+"schleife": false
+},
+"fern-ahnen-2": {
+"quellen": [
+"chant:chant18.wav",
+"chant:chant5.wav"
+],
+"schleife": false
+},
+"fern-ahnen-3": {
+"quellen": [
+"chant:chant21.wav",
+"chant:chant3.wav"
+],
+"schleife": false
+},
+"fern-geroell-1": {
+"quellen": [
+"bruch:bfh1_rock_falling_01.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"fern-geroell-2": {
+"quellen": [
+"bruch:bfh1_rock_falling_02.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"fern-geroell-3": {
+"quellen": [
+"bruch:bfh1_rock_falling_03.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"fern-hof-1": {
+"quellen": [
+"stall:kip.mp3"
+],
+"schleife": false
+},
+"fern-hof-2": {
+"quellen": [
+"stall:paard.mp3"
+],
+"schleife": false
+},
+"fern-hof-3": {
+"quellen": [
+"hof:chicken-cluck.mp3"
+],
+"schleife": false
+},
+"fern-hof-4": {
+"quellen": [
+"hof:sheep-baa.mp3"
+],
+"schleife": false
+},
+"fern-knarren-1": {
+"quellen": [
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:doorClose_4.ogg"
+],
+"schleife": false
+},
+"fern-knarren-2": {
+"quellen": [
+"kenneyrpg:creak2.ogg",
+"wm:wood_misc_07.ogg"
+],
+"schleife": false
+},
+"fern-knarren-3": {
+"quellen": [
+"kenneyrpg:creak3.ogg",
+"wm:wood_misc_06.ogg"
+],
+"schleife": false
+},
+"fern-knarren-4": {
+"quellen": [
+"sfx:wooden_01.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"fern-kraehe-1": {
+"quellen": [
+"kraehe:crow_caw.wav"
+],
+"schleife": false
+},
+"fern-kraehe-2": {
+"quellen": [
+"kraehe:crow_caw.wav"
+],
+"schleife": false
+},
+"fern-kraehe-3": {
+"quellen": [
+"kraehe:crow_caw.wav"
+],
+"schleife": false
+},
+"fern-stimmen-1": {
+"quellen": [
+"terra:town.ogg"
+],
+"schleife": false
+},
+"fern-stimmen-2": {
+"quellen": [
+"terra:town.ogg"
+],
+"schleife": false
+},
+"fern-stimmen-3": {
+"quellen": [
+"terra:town.ogg"
+],
+"schleife": false
+},
+"fern-werkstatt-1": {
+"quellen": [
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav"
+],
+"schleife": false
+},
+"fern-werkstatt-2": {
+"quellen": [
+"wm:wood_hit_01.ogg",
+"wm:wood_hit_02.ogg",
+"wm:wood_hit_03.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_hit_06.ogg",
+"wm:wood_hit_07.ogg"
+],
+"schleife": false
+},
+"fern-werkstatt-3": {
+"quellen": [
+"saege:Scrape 01.wav",
+"saege:Scrape 02.wav"
+],
+"schleife": false
+},
+"fern-werkstatt-4": {
+"quellen": [
+"bolzen:wagon.mp3",
+"hof:horse-trot.mp3"
+],
+"schleife": false
+},
+"feuer-brennt-1": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"rpg:spell_fire_01.ogg",
+"terra:fire.ogg"
+],
+"schleife": false
+},
+"feuer-brennt-2": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"natur:fireplace.m4a",
+"rpg:spell_fire_02.ogg"
+],
+"schleife": false
+},
+"feuer-brennt-3": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"rpg:spell_fire_03.ogg",
+"terra:fire.ogg"
+],
+"schleife": false
+},
+"feuer-brennt-4": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"natur:fireplace.m4a",
+"rpg:spell_fire_04.ogg"
+],
+"schleife": false
+},
+"feuer-brennt-5": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"rpg:spell_fire_05.ogg",
+"terra:fire.ogg"
+],
+"schleife": false
+},
+"feuer-brennt-6": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"natur:fireplace.m4a",
+"rpg:spell_fire_06.ogg"
+],
+"schleife": false
+},
+"feuer-zuendet-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"natur:fireplace.m4a",
+"rpg:spell_fire_01.ogg",
+"rpg:spell_fire_04.ogg"
+],
+"schleife": false
+},
+"feuer-zuendet-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"rpg:spell_fire_02.ogg",
+"rpg:spell_fire_05.ogg",
+"terra:fire.ogg"
+],
+"schleife": false
+},
+"feuer-zuendet-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"natur:fireplace.m4a",
+"rpg:spell_fire_03.ogg",
+"rpg:spell_fire_06.ogg"
+],
+"schleife": false
+},
+"feuer-zuendet-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"rpg:spell_fire_01.ogg",
+"rpg:spell_fire_04.ogg",
+"terra:fire.ogg"
+],
+"schleife": false
+},
+"feuerwalze-1": {
+"quellen": [
+"bang:bang_07.ogg",
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactPlank_medium_001.ogg",
+"kenney:impactPlank_medium_003.ogg",
+"kenney:impactPlank_medium_004.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"loops:rolling.ogg",
+"natur:fireplace.m4a",
+"rpg:spell_fire_01.ogg",
+"rpg:spell_fire_02.ogg",
+"rpg:spell_fire_03.ogg",
+"rpg:spell_fire_04.ogg",
+"rpg:spell_fire_05.ogg",
+"rpg:spell_fire_06.ogg"
+],
+"schleife": false
+},
+"feuerwalze-treffer-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"rpg:spell_fire_01.ogg",
+"wm:wood_cracking_01.ogg"
+],
+"schleife": false
+},
+"feuerwalze-treffer-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"rpg:spell_fire_02.ogg",
+"wm:wood_cracking_02.ogg"
+],
+"schleife": false
+},
+"feuerwalze-treffer-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"rpg:spell_fire_03.ogg",
+"wm:wood_cracking_03.ogg"
+],
+"schleife": false
+},
+"frost-schuss-1": {
+"quellen": [
+"bruch:bfh1_glass_breaking_01.ogg",
+"bruch:bfh1_glass_falling_01.ogg",
+"kenney:impactGlass_medium_000.ogg",
+"kenney:impactGlass_medium_004.ogg",
+"schwung:Classic Swish 1.wav",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"frost-schuss-2": {
+"quellen": [
+"bruch:bfh1_glass_breaking_02.ogg",
+"bruch:bfh1_glass_falling_02.ogg",
+"kenney:impactGlass_light_000.ogg",
+"kenney:impactGlass_medium_001.ogg",
+"schwung:Classic Swish 2.wav",
+"sfx2:sfx100v2_air_02.ogg"
+],
+"schleife": false
+},
+"frost-schuss-3": {
+"quellen": [
+"bruch:bfh1_glass_breaking_03.ogg",
+"bruch:bfh1_glass_falling_03.ogg",
+"kenney:impactGlass_light_001.ogg",
+"kenney:impactGlass_medium_002.ogg",
+"schwung:Classic Swish 3.wav",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"frost-schuss-4": {
+"quellen": [
+"bruch:bfh1_glass_breaking_04.ogg",
+"bruch:bfh1_glass_falling_04.ogg",
+"kenney:impactGlass_light_002.ogg",
+"kenney:impactGlass_medium_003.ogg",
+"schwung:Swish 1.wav",
+"sfx2:sfx100v2_air_02.ogg"
+],
+"schleife": false
+},
+"frost-schuss-5": {
+"quellen": [
+"bruch:bfh1_glass_breaking_05.ogg",
+"bruch:bfh1_glass_falling_01.ogg",
+"kenney:impactGlass_light_003.ogg",
+"kenney:impactGlass_medium_004.ogg",
+"schwung:Swish 2.wav",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"frost-schuss-6": {
+"quellen": [
+"bruch:bfh1_glass_breaking_06.ogg",
+"bruch:bfh1_glass_falling_02.ogg",
+"kenney:impactGlass_light_000.ogg",
+"kenney:impactGlass_light_004.ogg",
+"schwung:Swish 3.wav",
+"sfx2:sfx100v2_air_02.ogg"
+],
+"schleife": false
+},
+"frost-treffer-1": {
+"quellen": [
+"bruch:bfh1_glass_breaking_01.ogg",
+"bruch:bfh1_glass_falling_01.ogg",
+"kenney:impactPunch_heavy_000.ogg",
+"mud:mud_07.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"frost-treffer-2": {
+"quellen": [
+"bruch:bfh1_glass_breaking_02.ogg",
+"bruch:bfh1_glass_falling_02.ogg",
+"kenney:impactPunch_heavy_001.ogg",
+"mud:mud_21.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"frost-treffer-3": {
+"quellen": [
+"bruch:bfh1_glass_breaking_03.ogg",
+"bruch:bfh1_glass_falling_03.ogg",
+"kenney:impactPunch_heavy_002.ogg",
+"mud:mud_22.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"frost-treffer-4": {
+"quellen": [
+"bruch:bfh1_glass_breaking_04.ogg",
+"bruch:bfh1_glass_falling_04.ogg",
+"kenney:impactPunch_heavy_003.ogg",
+"mud:mud_07.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"frost-treffer-5": {
+"quellen": [
+"bruch:bfh1_glass_breaking_05.ogg",
+"bruch:bfh1_glass_falling_01.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"mud:mud_21.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"frost-treffer-6": {
+"quellen": [
+"bruch:bfh1_glass_breaking_06.ogg",
+"bruch:bfh1_glass_falling_02.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"mud:mud_22.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"frostwelle-1": {
+"quellen": [
+"bruch:bfh1_glass_breaking_01.ogg",
+"bruch:bfh1_glass_breaking_02.ogg",
+"bruch:bfh1_glass_breaking_03.ogg",
+"bruch:bfh1_glass_breaking_04.ogg",
+"bruch:bfh1_glass_breaking_05.ogg",
+"bruch:bfh1_glass_breaking_06.ogg",
+"bruch:bfh1_glass_falling_01.ogg",
+"bruch:bfh1_glass_falling_02.ogg",
+"bruch:bfh1_glass_falling_03.ogg",
+"bruch:bfh1_glass_falling_04.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"schwung:Twirl 2.wav",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"frostwelle-2": {
+"quellen": [
+"bruch:bfh1_glass_breaking_01.ogg",
+"bruch:bfh1_glass_breaking_02.ogg",
+"bruch:bfh1_glass_breaking_03.ogg",
+"bruch:bfh1_glass_breaking_04.ogg",
+"bruch:bfh1_glass_breaking_05.ogg",
+"bruch:bfh1_glass_breaking_06.ogg",
+"bruch:bfh1_glass_falling_01.ogg",
+"bruch:bfh1_glass_falling_02.ogg",
+"bruch:bfh1_glass_falling_03.ogg",
+"bruch:bfh1_glass_falling_04.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"schwung:Twirl 3.wav",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"fuerst-bruellen-1": {
+"quellen": [
+"chant:chant15.wav",
+"fauchen:monster-snarls_0.ogg",
+"kenney:impactPlate_medium_000.ogg"
+],
+"schleife": false
+},
+"fuerst-bruellen-2": {
+"quellen": [
+"chant:chant16.wav",
+"fauchen:monster-snarls_0.ogg",
+"kenney:impactPlate_medium_001.ogg"
+],
+"schleife": false
+},
+"fuerst-bruellen-3": {
+"quellen": [
+"chant:chant18.wav",
+"fauchen:monster-snarls_0.ogg",
+"kenney:impactPlate_medium_002.ogg"
+],
+"schleife": false
+},
+"fuerst-kommt-1": {
+"quellen": [
+"natur:wind.m4a",
+"vcsl:EWHarp_Normal_A#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#3_v2_RR1.wav",
+"vcsl:gong_mf.wav",
+"vsco:VlnEns_Trem_A3_v1.wav",
+"vsco:susvib_C1_v1_1.wav"
+],
+"schleife": false
+},
+"fund-1": {
+"quellen": [
+"vcsl:EWHarp_Normal_A#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_A#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D5_v3_RR1.wav",
+"vcsl:EWHarp_Normal_E4_v3_RR1.wav",
+"vcsl:HB_1.wav"
+],
+"schleife": false
+},
+"fund-2": {
+"quellen": [
+"vcsl:EWHarp_Normal_A#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D5_v3_RR1.wav",
+"vcsl:EWHarp_Normal_E4_v2_RR1.wav",
+"vcsl:HB_2.wav"
+],
+"schleife": false
+},
+"funken-1": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"rpg:spell_fire_01.ogg",
+"wm:wood_cracking_01.ogg"
+],
+"schleife": false
+},
+"funken-2": {
+"quellen": [
+"natur:fireplace.m4a",
+"rpg:spell_fire_02.ogg",
+"wm:wood_cracking_02.ogg"
+],
+"schleife": false
+},
+"funken-3": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"rpg:spell_fire_03.ogg",
+"wm:wood_cracking_03.ogg"
+],
+"schleife": false
+},
+"funken-4": {
+"quellen": [
+"natur:fireplace.m4a",
+"rpg:spell_fire_01.ogg",
+"wm:wood_cracking_04.ogg"
+],
+"schleife": false
+},
+"funken-5": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"rpg:spell_fire_02.ogg",
+"wm:wood_cracking_01.ogg"
+],
+"schleife": false
+},
+"geiger-1": {
+"quellen": [
+"vsco:LLVln_ArcoVib_E5_f.wav",
+"vsco:LLVln_spic_A3_v2_rr2.wav",
+"vsco:LLVln_spic_C4_v2_rr1.wav",
+"vsco:LLVln_spic_E4_v2_rr1.wav",
+"vsco:LLVln_spic_E4_v2_rr2.wav",
+"vsco:LLVln_spic_G4_v2_rr1.wav"
+],
+"schleife": false
+},
+"geiger-2": {
+"quellen": [
+"vsco:LLVln_ArcoVib_C5_f.wav",
+"vsco:LLVln_spic_A4_v2_rr1.wav",
+"vsco:LLVln_spic_C4_v2_rr2.wav",
+"vsco:LLVln_spic_E4_v2_rr1.wav",
+"vsco:LLVln_spic_G4_v2_rr1.wav"
+],
+"schleife": false
+},
+"geiger-3": {
+"quellen": [
+"vsco:LLVln_ArcoVib_A5_p.wav",
+"vsco:LLVln_ArcoVib_C6_f.wav",
+"vsco:LLVln_spic_A4_v2_rr2.wav",
+"vsco:LLVln_spic_G4_v2_rr1.wav"
+],
+"schleife": false
+},
+"geiger-4": {
+"quellen": [
+"vsco:LLVln_ArcoVib_A5_p.wav",
+"vsco:LLVln_spic_A4_v2_rr1.wav",
+"vsco:LLVln_spic_A4_v2_rr2.wav",
+"vsco:LLVln_spic_C4_v2_rr1.wav",
+"vsco:LLVln_spic_C5_v2_rr1.wav",
+"vsco:LLVln_spic_E4_v2_rr2.wav",
+"vsco:LLVln_spic_G4_v2_rr1.wav"
+],
+"schleife": false
+},
+"geiger-5": {
+"quellen": [
+"vsco:LLVln_ArcoVib_A4_f.wav",
+"vsco:LLVln_spic_E4_v2_rr2.wav",
+"vsco:LLVln_spic_G4_v2_rr1.wav"
+],
+"schleife": false
+},
+"geiger-6": {
+"quellen": [
+"vsco:LLVln_ArcoVib_A4_f.wav",
+"vsco:LLVln_ArcoVib_E4_f.wav",
+"vsco:LLVln_spic_A3_v2_rr1.wav",
+"vsco:LLVln_spic_A3_v2_rr2.wav",
+"vsco:LLVln_spic_C4_v2_rr1.wav",
+"vsco:LLVln_spic_G3_v2_rr2.wav"
+],
+"schleife": false
+},
+"gelernt-1": {
+"quellen": [
+"vcsl:BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_D4_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_F#4_Main_Pluck_rr1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav"
+],
+"schleife": false
+},
+"gewitter-zieht-auf-1": {
+"quellen": [
+"natur:wind.m4a",
+"sfx2:sfx100v2_thunder_01.ogg",
+"terra:thunder.ogg",
+"vcsl:susCymb1_cresc_1.5s.wav"
+],
+"schleife": false
+},
+"gewitter-zieht-auf-2": {
+"quellen": [
+"natur:wind.m4a",
+"sfx2:sfx100v2_thunder_01.ogg",
+"terra:thunder.ogg",
+"vcsl:susCymb1_cresc_1.5s.wav"
+],
+"schleife": false
+},
+"glocke-gross-1": {
+"quellen": [
+"phonix:bell.mp3",
+"vcsl:chimes_D3_ff_rr1.wav",
+"vcsl:chimes_G#3_p_rr2.wav",
+"vcsl:gong_p.wav"
+],
+"schleife": false
+},
+"glockenteil-1": {
+"quellen": [
+"phonix:bell.mp3",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"vcsl:EWHarp_Normal_A#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v3_RR1.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_F2_v2_1.wav"
+],
+"schleife": false
+},
+"goldrausch-1": {
+"quellen": [
+"kenneyrpg:handleCoins.ogg",
+"muenze:Money_02.wav",
+"muenze:Money_10.wav",
+"muenze:Money_20.wav",
+"muenze:Money_26.wav",
+"muenze:Money_33.wav",
+"rpg:item_coins_02.ogg",
+"vcsl:BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_D5_Main_Pluck_rr1.wav",
+"vcsl:HB_2.wav"
+],
+"schleife": false
+},
+"goldrausch-2": {
+"quellen": [
+"kenneyrpg:handleCoins.ogg",
+"muenze:Money_01.wav",
+"muenze:Money_04.wav",
+"muenze:Money_18.wav",
+"muenze:Money_22.wav",
+"muenze:Money_32.wav",
+"rpg:item_coins_02.ogg",
+"vcsl:BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+"vcsl:BowedPsaltery_D5_Main_Pluck_rr1.wav",
+"vcsl:HB_3.wav"
+],
+"schleife": false
+},
+"graben-gebaut-1": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"messer:Small Knife - Scrape 1.wav",
+"messer:Small Knife - Scrape 2.wav",
+"messer:Small Knife - Scrape 3.wav",
+"mud:mud_01.ogg",
+"mud:mud_02.ogg",
+"mud:mud_04.ogg",
+"rpg:stones_01.ogg",
+"rpg:stones_02.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"graben-gebaut-2": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"messer:Small Knife - Scrape 1.wav",
+"messer:Small Knife - Scrape 2.wav",
+"messer:Small Knife - Scrape 3.wav",
+"mud:mud_04.ogg",
+"mud:mud_05.ogg",
+"mud:mud_06.ogg",
+"rpg:stones_02.ogg",
+"rpg:stones_03.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"graben-gebaut-3": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"messer:Small Knife - Scrape 1.wav",
+"messer:Small Knife - Scrape 2.wav",
+"messer:Small Knife - Scrape 3.wav",
+"mud:mud_06.ogg",
+"mud:mud_08.ogg",
+"mud:mud_09.ogg",
+"rpg:stones_03.ogg",
+"rpg:stones_04.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"graben-gebaut-4": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"messer:Small Knife - Scrape 1.wav",
+"messer:Small Knife - Scrape 2.wav",
+"messer:Small Knife - Scrape 3.wav",
+"mud:mud_09.ogg",
+"mud:mud_12.ogg",
+"mud:mud_13.ogg",
+"rpg:stones_04.ogg",
+"sfx2:sfx100v2_stones_01.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"gruft-auf-1": {
+"quellen": [
+"kenney:impactMining_000.ogg",
+"owl:scrape3.wav",
+"rpg:stones_01.ogg",
+"schleif:scrape-1.ogg",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"gruft-auf-2": {
+"quellen": [
+"kenney:impactMining_001.ogg",
+"owl:scrape3.wav",
+"rpg:stones_02.ogg",
+"schleif:scrape-2.ogg",
+"sfx2:sfx100v2_air_01.ogg"
+],
+"schleife": false
+},
+"gruftherr-1": {
+"quellen": [
+"fauchen:monster-snarls-2_0.ogg",
+"rpg:stones_01.ogg",
+"schleif:scrape-1.ogg"
+],
+"schleife": false
+},
+"gruftherr-2": {
+"quellen": [
+"fauchen:monster-snarls-2_0.ogg",
+"rpg:stones_02.ogg",
+"schleif:scrape-2.ogg"
+],
+"schleife": false
+},
+"gruftherr-3": {
+"quellen": [
+"fauchen:monsters-snarls-3_0.ogg",
+"rpg:stones_03.ogg",
+"schleif:scrape-1.ogg"
+],
+"schleife": false
+},
+"gruss-frau-1": {
+"quellen": [
+"frau:anime_ah.wav"
+],
+"schleife": false
+},
+"gruss-frau-2": {
+"quellen": [
+"frau:anime_haa.wav"
+],
+"schleife": false
+},
+"gruss-frau-3": {
+"quellen": [
+"frau:anime_eh.wav"
+],
+"schleife": false
+},
+"gruss-frau-4": {
+"quellen": [
+"frau:anime_wah.wav"
+],
+"schleife": false
+},
+"gruss-mann-1": {
+"quellen": [
+"mann:Overlord_Level_001.wav"
+],
+"schleife": false
+},
+"gruss-mann-2": {
+"quellen": [
+"mann:Overlord_Level_002.wav"
+],
+"schleife": false
+},
+"gruss-mann-3": {
+"quellen": [
+"mann:Overlord_Level_003.wav"
+],
+"schleife": false
+},
+"gruss-mann-4": {
+"quellen": [
+"mann:Overlord_Level_001.wav"
+],
+"schleife": false
+},
+"hammer-1": {
+"quellen": [
+"kenney:impactMetal_heavy_000.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactPunch_heavy_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"schwung:Twirl Smol 3.wav",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav"
+],
+"schleife": false
+},
+"hammer-2": {
+"quellen": [
+"kenney:impactMetal_heavy_001.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactPunch_heavy_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"schwung:Twirl Smol 4.wav",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"wilma:attack1.wav"
+],
+"schleife": false
+},
+"hammer-3": {
+"quellen": [
+"kenney:impactMetal_heavy_002.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactPunch_heavy_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"schwung:Twirl Smol 5.wav",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav"
+],
+"schleife": false
+},
+"hammer-4": {
+"quellen": [
+"kenney:impactMetal_heavy_003.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactPunch_heavy_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"schwung:Twirl Smol 1.wav",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav",
+"wilma:attack2.wav"
+],
+"schleife": false
+},
+"hammer-5": {
+"quellen": [
+"kenney:impactMetal_heavy_004.ogg",
+"kenney:impactMining_004.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"kenney:impactSoft_heavy_004.ogg",
+"schwung:Twirl Smol 2.wav",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav"
+],
+"schleife": false
+},
+"hammer-6": {
+"quellen": [
+"kenney:impactMining_000.ogg",
+"kenney:impactPlate_heavy_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"schwung:Twirl Smol 3.wav",
+"vcsl:Anvil_Hit3_v2_rr1_Mid.wav",
+"wilma:attack3.wav"
+],
+"schleife": false
+},
+"hammer-7": {
+"quellen": [
+"kenney:impactMining_001.ogg",
+"kenney:impactPlate_heavy_001.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"schwung:Twirl Smol 4.wav",
+"vcsl:Anvil_Hit1_v2_rr1_Mid.wav"
+],
+"schleife": false
+},
+"hammer-8": {
+"quellen": [
+"kenney:impactMining_002.ogg",
+"kenney:impactPlate_heavy_002.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"schwung:Twirl Smol 5.wav",
+"vcsl:Anvil_Hit2_v2_rr1_Mid.wav",
+"wilma:jump1.wav"
+],
+"schleife": false
+},
+"hieb-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"schwung:Classic Swish 1.wav"
+],
+"schleife": false
+},
+"hieb-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"schwung:Classic Swish 2.wav"
+],
+"schleife": false
+},
+"hieb-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"schwung:Classic Swish 3.wav"
+],
+"schleife": false
+},
+"hieb-4": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"schwung:Swish 1.wav"
+],
+"schleife": false
+},
+"hieb-5": {
+"quellen": [
+"kenney:impactPunch_heavy_004.ogg",
+"kenneyrpg:cloth1.ogg",
+"schwung:Swish 2.wav"
+],
+"schleife": false
+},
+"hieb-6": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"kenneyrpg:cloth2.ogg",
+"schwung:Swish 3.wav"
+],
+"schleife": false
+},
+"holz-bruch-1": {
+"quellen": [
+"bruch:bfh1_wood_breaking_01.ogg",
+"bruch:bfh1_wood_breaking_02.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"wm:wood_cracking_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_01.ogg",
+"wm:wood_falling_02.ogg",
+"wm:wood_falling_03.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"holz-bruch-2": {
+"quellen": [
+"bruch:bfh1_wood_breaking_01.ogg",
+"bruch:bfh1_wood_breaking_02.ogg",
+"bruch:bfh1_wood_breaking_03.ogg",
+"bruch:bfh1_wood_breaking_04.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenneyrpg:creak2.ogg",
+"wm:wood_breaking_01.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_02.ogg",
+"wm:wood_falling_03.ogg",
+"wm:wood_falling_05.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"holz-bruch-3": {
+"quellen": [
+"bruch:bfh1_wood_breaking_03.ogg",
+"bruch:bfh1_wood_breaking_04.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:creak3.ogg",
+"wm:wood_breaking_01.ogg",
+"wm:wood_breaking_02.ogg",
+"wm:wood_cracking_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_falling_03.ogg",
+"wm:wood_falling_05.ogg",
+"wm:wood_falling_06.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"holz-bruch-4": {
+"quellen": [
+"bruch:bfh1_wood_breaking_01.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"wm:wood_breaking_02.ogg",
+"wm:wood_cracking_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_falling_01.ogg",
+"wm:wood_falling_05.ogg",
+"wm:wood_falling_06.ogg",
+"wm:wood_slam_04.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"holz-gebaut-1": {
+"quellen": [
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactPlank_medium_001.ogg",
+"kenney:impactPlank_medium_002.ogg",
+"kenneyrpg:creak2.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_falling_01.ogg",
+"wm:wood_hit_06.ogg",
+"wm:wood_hit_07.ogg",
+"wm:wood_hit_08.ogg"
+],
+"schleife": false
+},
+"holz-gebaut-2": {
+"quellen": [
+"bruch:bfh1_wood_hit_03.ogg",
+"kenney:impactPlank_medium_001.ogg",
+"kenney:impactPlank_medium_002.ogg",
+"kenney:impactPlank_medium_003.ogg",
+"kenney:impactPlank_medium_004.ogg",
+"kenneyrpg:creak3.ogg",
+"sfx2:sfx100v2_wood_01.ogg",
+"sfx2:sfx100v2_wood_02.ogg",
+"sfx2:sfx100v2_wood_03.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_falling_02.ogg"
+],
+"schleife": false
+},
+"holz-gebaut-3": {
+"quellen": [
+"kenney:impactPlank_medium_002.ogg",
+"kenney:impactPlank_medium_003.ogg",
+"kenney:impactPlank_medium_004.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"sfx2:sfx100v2_wood_03.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_falling_03.ogg",
+"wm:wood_hit_01.ogg",
+"wm:wood_hit_02.ogg",
+"wm:wood_hit_03.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"holz-gebaut-4": {
+"quellen": [
+"kenney:impactPlank_medium_003.ogg",
+"kenney:impactPlank_medium_004.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:wood_falling_04.ogg",
+"wm:wood_hit_03.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_hit_06.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"holz-gebaut-5": {
+"quellen": [
+"bruch:bfh1_wood_hit_03.ogg",
+"kenney:impactPlank_medium_004.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:creak1.ogg",
+"sfx2:sfx100v2_wood_01.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_falling_05.ogg",
+"wm:wood_hit_07.ogg",
+"wm:wood_hit_08.ogg"
+],
+"schleife": false
+},
+"holz-schlag-1": {
+"quellen": [
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"wm:wood_cracking_01.ogg",
+"wm:wood_hit_01.ogg"
+],
+"schleife": false
+},
+"holz-schlag-2": {
+"quellen": [
+"kenney:impactWood_heavy_001.ogg",
+"kenneyrpg:creak2.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_hit_02.ogg"
+],
+"schleife": false
+},
+"holz-schlag-3": {
+"quellen": [
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:creak3.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_hit_03.ogg"
+],
+"schleife": false
+},
+"holz-schlag-4": {
+"quellen": [
+"kenney:impactWood_heavy_003.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"holz-schlag-5": {
+"quellen": [
+"bruch:bfh1_wood_breaking_01.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"wm:wood_hit_06.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"holz-schlag-6": {
+"quellen": [
+"bruch:bfh1_wood_breaking_02.ogg",
+"kenney:impactPlank_medium_000.ogg",
+"kenneyrpg:creak1.ogg",
+"wm:wood_hit_07.ogg"
+],
+"schleife": false
+},
+"holz-schlag-7": {
+"quellen": [
+"bruch:bfh1_wood_breaking_03.ogg",
+"kenney:impactPlank_medium_001.ogg",
+"kenneyrpg:creak2.ogg",
+"wm:wood_hit_08.ogg"
+],
+"schleife": false
+},
+"holz-schlag-8": {
+"quellen": [
+"bruch:bfh1_wood_breaking_04.ogg",
+"bruch:bfh1_wood_hit_03.ogg",
+"kenney:impactPlank_medium_002.ogg",
+"kenneyrpg:creak3.ogg"
+],
+"schleife": false
+},
+"horn-1": {
+"quellen": [
+"vcsl:Didgeridoo1_Sus2_Main.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav"
+],
+"schleife": false
+},
+"hund-bellen-1": {
+"quellen": [
+"stall:hond.mp3"
+],
+"schleife": false
+},
+"hund-bellen-2": {
+"quellen": [
+"stall:hond.mp3"
+],
+"schleife": false
+},
+"hund-bellen-3": {
+"quellen": [
+"stall:hond.mp3"
+],
+"schleife": false
+},
+"hund-bellen-4": {
+"quellen": [
+"stall:hond.mp3"
+],
+"schleife": false
+},
+"hund-knurren-1": {
+"quellen": [
+"wut:angerdog1.ogg"
+],
+"schleife": false
+},
+"hund-knurren-2": {
+"quellen": [
+"wut:angerdog2.ogg"
+],
+"schleife": false
+},
+"hund-knurren-3": {
+"quellen": [
+"wut:angerdog3.ogg"
+],
+"schleife": false
+},
+"hund-knurren-4": {
+"quellen": [
+"wut:angerdog5.ogg"
+],
+"schleife": false
+},
+"hund-knurren-5": {
+"quellen": [
+"wut:angerdog6.ogg"
+],
+"schleife": false
+},
+"hund-knurren-6": {
+"quellen": [
+"wut:angerdog6.ogg"
+],
+"schleife": false
+},
+"hund-tod-1": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"wut:angerdog5.ogg"
+],
+"schleife": false
+},
+"hund-tod-2": {
+"quellen": [
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"wut:angerdog3.ogg"
+],
+"schleife": false
+},
+"hund-tod-3": {
+"quellen": [
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"wut:angerdog1.ogg"
+],
+"schleife": false
+},
+"jaeger-ruf-1": {
+"quellen": [
+"fauchen:monsters-snarls-3_0.ogg",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"wut:angerdog1.ogg"
+],
+"schleife": false
+},
+"jaeger-ruf-2": {
+"quellen": [
+"fauchen:monsters-snarls-3_0.ogg",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"wut:angerdog6.ogg"
+],
+"schleife": false
+},
+"jaeger-ruf-3": {
+"quellen": [
+"fauchen:monsters-snarls-3_0.ogg",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"wut:angerdog3.ogg"
+],
+"schleife": false
+},
+"jagdhorn-1": {
+"quellen": [
+"hof:horse-trot.mp3",
+"vcsl:Didgeridoo1_Sus2_Main.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v2_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav",
+"vsco:tenortbn_sus_C#1_v1_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav",
+"vsco:tenortbn_sus_F1_v2_1.wav",
+"wut:angerdog6.ogg"
+],
+"schleife": false
+},
+"kapellmeister-1": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vsco:LLVln_ArcoVib_C5_f.wav",
+"vsco:LLVln_ArcoVib_E5_f.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D4_v1_1.wav",
+"vsco:Tuba3_sus_A#1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"vsco:tenortbn_sus_C#3_v3_1.wav"
+],
+"schleife": false
+},
+"kapellmeister-2": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vsco:LLVln_ArcoVib_C5_f.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D4_v1_1.wav",
+"vsco:Tuba3_sus_A#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"vsco:tenortbn_sus_C#3_v3_1.wav"
+],
+"schleife": false
+},
+"kapellmeister-3": {
+"quellen": [
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vsco:LLVln_ArcoVib_E5_f.wav",
+"vsco:MOHorn_sus_C3_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_F1_v3_rr1_Mid.wav",
+"vsco:tenortbn_sus_C#3_v3_1.wav",
+"vsco:tenortbn_sus_F2_v3_1.wav"
+],
+"schleife": false
+},
+"karte-1": {
+"quellen": [
+"kenneyrpg:bookPlace1.ogg",
+"papier:Page Turn 1.wav"
+],
+"schleife": false
+},
+"karte-2": {
+"quellen": [
+"kenneyrpg:bookPlace2.ogg",
+"papier:Page Turn 2.wav"
+],
+"schleife": false
+},
+"karte-3": {
+"quellen": [
+"kenneyrpg:bookPlace3.ogg",
+"papier:Page Turn 3.wav"
+],
+"schleife": false
+},
+"katapult-feuer-1": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_002.ogg",
+"kenneyrpg:creak3.ogg",
+"kenneyrpg:dropLeather.ogg",
+"rpg:chain_03.ogg",
+"rpg:spell_fire_01.ogg",
+"schwung:Twirl Smol 3.wav",
+"wm:wood_close_01.ogg",
+"wm:wood_slam_03.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"katapult-feuer-2": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"rpg:chain_01.ogg",
+"rpg:spell_fire_02.ogg",
+"schwung:Twirl Smol 4.wav",
+"wm:wood_close_02.ogg",
+"wm:wood_slam_04.ogg",
+"wm:wood_squeak_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"katapult-feuer-3": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:creak1.ogg",
+"rpg:chain_02.ogg",
+"rpg:spell_fire_03.ogg",
+"schwung:Twirl Smol 5.wav",
+"wm:wood_close_01.ogg",
+"wm:wood_slam_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"katapult-feuer-4": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"rpg:chain_03.ogg",
+"rpg:spell_fire_04.ogg",
+"schwung:Twirl Smol 1.wav",
+"wm:wood_close_02.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"katapult-schuss-1": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_000.ogg",
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"rpg:chain_01.ogg",
+"schwung:Twirl Smol 1.wav",
+"wm:wood_slam_01.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"katapult-schuss-2": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_001.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:creak3.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"rpg:chain_02.ogg",
+"schwung:Twirl Smol 2.wav",
+"wm:wood_slam_02.ogg",
+"wm:wood_slam_04.ogg"
+],
+"schleife": false
+},
+"katapult-schuss-3": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_002.ogg",
+"kenneyrpg:creak3.ogg",
+"kenneyrpg:dropLeather.ogg",
+"rpg:chain_03.ogg",
+"schwung:Twirl Smol 3.wav",
+"wm:wood_close_01.ogg",
+"wm:wood_slam_03.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"katapult-schuss-4": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"rpg:chain_01.ogg",
+"schwung:Twirl Smol 4.wav",
+"wm:wood_close_02.ogg",
+"wm:wood_slam_04.ogg",
+"wm:wood_squeak_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"katapult-schuss-5": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactPlank_medium_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:creak1.ogg",
+"rpg:chain_02.ogg",
+"schwung:Twirl Smol 5.wav",
+"wm:wood_close_01.ogg",
+"wm:wood_slam_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"katapult-schuss-6": {
+"quellen": [
+"bolzen:wagon.mp3",
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"rpg:chain_03.ogg",
+"schwung:Twirl Smol 1.wav",
+"wm:wood_close_02.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"katapult-treffer-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"kenney:impactMining_000.ogg",
+"mud:mud_01.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"katapult-treffer-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bruch:bfh1_rock_breaking_02.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"kenney:impactMining_001.ogg",
+"mud:mud_02.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"katapult-treffer-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"bruch:bfh1_rock_breaking_03.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"kenney:impactMining_002.ogg",
+"mud:mud_04.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"katapult-treffer-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_08.ogg",
+"kenney:impactMining_003.ogg",
+"mud:mud_05.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"katapult-treffer-5": {
+"quellen": [
+"bang:cannon_02.ogg",
+"bruch:bfh1_rock_breaking_02.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"bruch:bfh1_rock_falling_09.ogg",
+"kenney:impactMining_004.ogg",
+"mud:mud_06.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"katapult-treffer-6": {
+"quellen": [
+"bang:fw_06.ogg",
+"bruch:bfh1_rock_breaking_03.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"kenney:impactMining_000.ogg",
+"mud:mud_08.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"kiste-1": {
+"quellen": [
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"muenze:Money_01.wav",
+"muenze:Money_04.wav",
+"muenze:Money_18.wav",
+"rpg:lock_01.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"kiste-2": {
+"quellen": [
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"muenze:Money_16.wav",
+"muenze:Money_21.wav",
+"muenze:Money_30.wav",
+"rpg:lock_02.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"kiste-3": {
+"quellen": [
+"kenneyrpg:creak3.ogg",
+"kenneyrpg:dropLeather.ogg",
+"muenze:Money_26.wav",
+"muenze:Money_33.wav",
+"rpg:item_coins_03.ogg",
+"rpg:lock_03.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"klaue-1": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"schwung:Classic Swish 3.wav"
+],
+"schleife": false
+},
+"klaue-2": {
+"quellen": [
+"kenney:impactPunch_medium_001.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"schwung:Swish 1.wav"
+],
+"schleife": false
+},
+"klaue-3": {
+"quellen": [
+"kenney:impactPunch_medium_002.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"schwung:Swish 2.wav"
+],
+"schleife": false
+},
+"klaue-4": {
+"quellen": [
+"kenney:impactPunch_medium_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"schwung:Swish 3.wav"
+],
+"schleife": false
+},
+"klaue-5": {
+"quellen": [
+"kenney:impactPunch_medium_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"schwung:Swish 5.wav"
+],
+"schleife": false
+},
+"klaue-6": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"schwung:Swish 6.wav"
+],
+"schleife": false
+},
+"klick-1": {
+"quellen": [
+"kenney:impactWood_light_000.ogg",
+"rpg:item_wood_02.ogg"
+],
+"schleife": false
+},
+"klick-2": {
+"quellen": [
+"kenney:impactWood_light_001.ogg",
+"rpg:item_wood_03.ogg"
+],
+"schleife": false
+},
+"klick-3": {
+"quellen": [
+"kenney:impactWood_light_002.ogg",
+"rpg:item_wood_02.ogg"
+],
+"schleife": false
+},
+"klick-4": {
+"quellen": [
+"kenney:impactWood_light_003.ogg",
+"rpg:item_wood_03.ogg"
+],
+"schleife": false
+},
+"klingensturm-1": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"kenneyrpg:cloth2.ogg",
+"kenneyrpg:cloth3.ogg",
+"kenneyrpg:cloth4.ogg",
+"messer:Big Knife - Unsheath 1.wav",
+"rpg:blade_01.ogg",
+"rpg:blade_02.ogg",
+"rpg:blade_03.ogg",
+"schwung:Twirl Smol 1.wav",
+"schwung:Twirl Smol 2.wav",
+"schwung:Twirl Smol 3.wav",
+"schwung:Twirl Smol 4.wav",
+"schwung:Twirl Smol 5.wav",
+"wilma:attack1.wav"
+],
+"schleife": false
+},
+"klingensturm-2": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"kenneyrpg:cloth2.ogg",
+"kenneyrpg:cloth3.ogg",
+"kenneyrpg:cloth4.ogg",
+"messer:Big Knife - Unsheath 2.wav",
+"rpg:blade_01.ogg",
+"rpg:blade_02.ogg",
+"rpg:blade_03.ogg",
+"schwung:Twirl Smol 1.wav",
+"schwung:Twirl Smol 2.wav",
+"schwung:Twirl Smol 3.wav",
+"schwung:Twirl Smol 4.wav",
+"schwung:Twirl Smol 5.wav",
+"wilma:attack2.wav"
+],
+"schleife": false
+},
+"koenig-bruellen-1": {
+"quellen": [
+"bestie:Growl.wav",
+"rpg:chain_01.ogg",
+"troll:troll-roars_0.ogg",
+"vsco:MOHorn_sus_C1_v2_1.wav"
+],
+"schleife": false
+},
+"koenig-bruellen-2": {
+"quellen": [
+"bestie:Growl 1.wav",
+"rpg:chain_02.ogg",
+"troll:troll-roars_0.ogg",
+"vsco:MOHorn_sus_C1_v2_1.wav"
+],
+"schleife": false
+},
+"koenig-bruellen-3": {
+"quellen": [
+"bestie:Growl 2.wav",
+"rpg:chain_03.ogg",
+"troll:troll-roars_0.ogg",
+"vsco:MOHorn_sus_C1_v2_1.wav"
+],
+"schleife": false
+},
+"koenig-bruellen-4": {
+"quellen": [
+"bestie:Growl.wav",
+"rpg:chain_01.ogg",
+"troll:troll-roars_0.ogg",
+"vsco:MOHorn_sus_C1_v3_1.wav"
+],
+"schleife": false
+},
+"koenig-kommt-1": {
+"quellen": [
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:Didgeridoo1_Sus2_Main.wav",
+"vcsl:gong_f.wav",
+"vsco:BKCtbss_SusVib_D1_v3_rr1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:susvib_C1_v3_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav"
+],
+"schleife": false
+},
+"koloss-knurren-1": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"troll:troll-idle-noises_0.ogg"
+],
+"schleife": false
+},
+"koloss-knurren-2": {
+"quellen": [
+"kenney:impactSoft_heavy_001.ogg",
+"troll:troll-idle-noises_0.ogg"
+],
+"schleife": false
+},
+"koloss-knurren-3": {
+"quellen": [
+"kenney:impactSoft_heavy_002.ogg",
+"troll:troll-idle-noises_0.ogg"
+],
+"schleife": false
+},
+"koloss-knurren-4": {
+"quellen": [
+"kenney:impactSoft_heavy_003.ogg",
+"troll:troll-idle-noises_0.ogg"
+],
+"schleife": false
+},
+"koloss-knurren-5": {
+"quellen": [
+"kenney:impactSoft_heavy_004.ogg",
+"troll:troll-idle-noises_0.ogg"
+],
+"schleife": false
+},
+"koloss-tod-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"rpg:stones_01.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"koloss-tod-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"rpg:stones_02.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"koloss-tod-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"rpg:stones_03.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"koloss-tod-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"kenney:impactPunch_medium_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"rpg:stones_04.ogg",
+"troll:troll-idle-noises_0.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"kraft-endet-1": {
+"quellen": [
+"schwung:Gentle Swish.wav",
+"vcsl:EWHarp_Normal_A#3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v2_RR1.wav"
+],
+"schleife": false
+},
+"kraft-endet-2": {
+"quellen": [
+"schwung:Classic Swish 1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#3_v2_RR1.wav"
+],
+"schleife": false
+},
+"kriegsruf-1": {
+"quellen": [
+"ruf:weirdwarriornosieslol.mp3",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav"
+],
+"schleife": false
+},
+"kriegsruf-2": {
+"quellen": [
+"ruf:weirdwarriornosieslol.mp3",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav"
+],
+"schleife": false
+},
+"kuh-muh-1": {
+"quellen": [
+"stall:koe.mp3"
+],
+"schleife": false
+},
+"kuh-muh-2": {
+"quellen": [
+"hof:cow-moo.mp3"
+],
+"schleife": false
+},
+"kuh-muh-3": {
+"quellen": [
+"phonix:cow.mp3"
+],
+"schleife": false
+},
+"laeufer-fauchen-1": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg"
+],
+"schleife": false
+},
+"laeufer-fauchen-2": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg"
+],
+"schleife": false
+},
+"laeufer-fauchen-3": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg"
+],
+"schleife": false
+},
+"laeufer-fauchen-4": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg"
+],
+"schleife": false
+},
+"laeufer-fauchen-5": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg"
+],
+"schleife": false
+},
+"laeufer-fauchen-6": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg"
+],
+"schleife": false
+},
+"magie-schuss-1": {
+"quellen": [
+"kenney:impactGlass_medium_000.ogg",
+"schwung:Swish 1.wav",
+"vcsl:HB_1.wav",
+"vcsl:glass1_D#4_Fast_1_main.wav",
+"vcsl:susCymb1_bow_7.wav"
+],
+"schleife": false
+},
+"magie-schuss-2": {
+"quellen": [
+"kenney:impactGlass_medium_001.ogg",
+"schwung:Swish 2.wav",
+"vcsl:HB_2.wav",
+"vcsl:glass2_F#4_Fast_1_Main.wav",
+"vcsl:susCymb1_bow_13.wav"
+],
+"schleife": false
+},
+"magie-schuss-3": {
+"quellen": [
+"kenney:impactGlass_medium_002.ogg",
+"schwung:Swish 3.wav",
+"vcsl:HB_3.wav",
+"vcsl:glass3_A#4_Fast_1_Main.wav",
+"vcsl:susCymb1_bow_17.wav"
+],
+"schleife": false
+},
+"magie-schuss-4": {
+"quellen": [
+"kenney:impactGlass_medium_003.ogg",
+"schwung:Swish 5.wav",
+"vcsl:HB_1.wav",
+"vcsl:glass1_D#4_Fast_1_main.wav",
+"vcsl:susCymb1_bow_20.wav"
+],
+"schleife": false
+},
+"magie-schuss-5": {
+"quellen": [
+"kenney:impactGlass_medium_004.ogg",
+"schwung:Swish 6.wav",
+"vcsl:HB_2.wav",
+"vcsl:glass2_F#4_Fast_1_Main.wav",
+"vcsl:susCymb1_bow_7.wav"
+],
+"schleife": false
+},
+"magie-schuss-6": {
+"quellen": [
+"kenney:impactGlass_light_000.ogg",
+"schwung:Gentle Swish.wav",
+"vcsl:HB_3.wav",
+"vcsl:glass3_A#4_Fast_1_Main.wav",
+"vcsl:susCymb1_bow_13.wav"
+],
+"schleife": false
+},
+"magie-treffer-1": {
+"quellen": [
+"bruch:bfh1_glass_breaking_01.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"vcsl:HB_1.wav",
+"vcsl:gong_p.wav",
+"vcsl:susCymb1_bow_7.wav"
+],
+"schleife": false
+},
+"magie-treffer-2": {
+"quellen": [
+"bruch:bfh1_glass_breaking_02.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"vcsl:HB_2.wav",
+"vcsl:gong_2_mp.wav",
+"vcsl:susCymb1_bow_13.wav"
+],
+"schleife": false
+},
+"magie-treffer-3": {
+"quellen": [
+"bruch:bfh1_glass_breaking_03.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"vcsl:HB_3.wav",
+"vcsl:gong_p.wav",
+"vcsl:susCymb1_bow_17.wav"
+],
+"schleife": false
+},
+"magie-treffer-4": {
+"quellen": [
+"bruch:bfh1_glass_breaking_04.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"vcsl:HB_1.wav",
+"vcsl:gong_2_mp.wav",
+"vcsl:susCymb1_bow_20.wav"
+],
+"schleife": false
+},
+"magie-treffer-5": {
+"quellen": [
+"bruch:bfh1_glass_breaking_05.ogg",
+"kenney:impactSoft_heavy_004.ogg",
+"vcsl:HB_2.wav",
+"vcsl:gong_p.wav",
+"vcsl:susCymb1_bow_7.wav"
+],
+"schleife": false
+},
+"magie-treffer-6": {
+"quellen": [
+"bruch:bfh1_glass_breaking_06.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"vcsl:HB_3.wav",
+"vcsl:gong_2_mp.wav",
+"vcsl:susCymb1_bow_13.wav"
+],
+"schleife": false
+},
+"modus-1": {
+"quellen": [
+"gitarre:D4.flac",
+"kenneyrpg:bookFlip2.ogg"
+],
+"schleife": false
+},
+"modus-2": {
+"quellen": [
+"gitarre:A#3.flac",
+"kenneyrpg:bookFlip3.ogg"
+],
+"schleife": false
+},
+"morgen-1": {
+"quellen": [
+"phonix:bell.mp3",
+"stall:kip.mp3",
+"vcsl:AltRecorder_SusVib_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_F#4_rr1_Main.wav",
+"vogel:birds-isaiah658_0.ogg"
+],
+"schleife": false
+},
+"muenzen-1": {
+"quellen": [
+"muenze:Money_01.wav",
+"muenze:Money_04.wav"
+],
+"schleife": false
+},
+"muenzen-2": {
+"quellen": [
+"muenze:Money_16.wav",
+"muenze:Money_21.wav",
+"muenze:Money_30.wav"
+],
+"schleife": false
+},
+"muenzen-3": {
+"quellen": [
+"muenze:Money_26.wav",
+"muenze:Money_33.wav"
+],
+"schleife": false
+},
+"muenzen-4": {
+"quellen": [
+"kenneyrpg:handleCoins.ogg",
+"muenze:Money_02.wav",
+"rpg:item_coins_02.ogg"
+],
+"schleife": false
+},
+"muenzen-5": {
+"quellen": [
+"muenze:Money_01.wav",
+"muenze:Money_04.wav"
+],
+"schleife": false
+},
+"muenzen-6": {
+"quellen": [
+"muenze:Money_16.wav",
+"muenze:Money_21.wav",
+"muenze:Money_30.wav"
+],
+"schleife": false
+},
+"musik/daemmerung": {
+"quellen": [
+"gitarre:D3.flac",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:BowedPsaltery_A#4_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_C5_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_G#4_Main_LongBow_rr1.wav",
+"vcsl:TenRecorder_SusVib_A3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_C4_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_F#3_rr1_Main.wav",
+"vsco:BKCtbss_SusVib_D1_v1_rr1.wav",
+"vsco:BKCtbss_SusVib_D1_v3_rr1.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_C2_v1_1.wav",
+"vsco:ViolaEns_susvib_C2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_F3_v1_1.wav",
+"vsco:VlnEns_Trem_C4_v1.wav",
+"vsco:VlnEns_Trem_C4_v2.wav",
+"vsco:VlnEns_Trem_E4_v1.wav",
+"vsco:VlnEns_Trem_E4_v2.wav",
+"vsco:susvib_C1_v1_1.wav",
+"vsco:susvib_C1_v3_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_E1_v1_1.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav",
+"vsco:tenortbn_sus_C#1_v1_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav"
+],
+"schleife": true
+},
+"musik/finale": {
+"quellen": [
+"vcsl:AltRecorder_SusVib_A#3_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C5_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_F#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_G#4_rr1_Main.wav",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:BowedPsaltery_A#4_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_D4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_E4_Main_LongBow_rr2.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr2_Sum.wav",
+"vcsl:chimes_D4_ff_rr2.wav",
+"vcsl:chimes_D4_p_rr1.wav",
+"vcsl:gong_f.wav",
+"vcsl:susCymb1_cresc_2s.wav",
+"vsco:BKCtbss_Spic_C1_v3_rr1.wav",
+"vsco:BKCtbss_Spic_C1_v3_rr2.wav",
+"vsco:BKCtbss_Spic_D1_v3_rr1.wav",
+"vsco:BKCtbss_Spic_D1_v3_rr2.wav",
+"vsco:BKCtbss_Spic_G#1_v1_rr1.wav",
+"vsco:BKCtbss_Spic_G#1_v1_rr2.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_D4_v1_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v2_1.wav",
+"vsco:ViolaEns_susvib_D2_v1_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v1_1.wav",
+"vsco:ViolaEns_susvib_E2_v2_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v2_1.wav",
+"vsco:VlnEns_susVib_A2_v1.wav",
+"vsco:VlnEns_susVib_A3_v2.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_B4_v2.wav",
+"vsco:VlnEns_susVib_C4_v2.wav",
+"vsco:VlnEns_susVib_D3_v1.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_E4_v1.wav",
+"vsco:VlnEns_susVib_E4_v2.wav",
+"vsco:VlnEns_susVib_F#3_v1.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:VlnEns_susVib_G4_v1.wav",
+"vsco:VlnEns_susVib_G4_v2.wav",
+"vsco:spic_A2_v1_RR2.wav",
+"vsco:spic_A2_v2_RR1.wav",
+"vsco:spic_A2_v2_RR2.wav",
+"vsco:spic_B1_v1_RR2.wav",
+"vsco:spic_B1_v2_RR1.wav",
+"vsco:spic_B1_v2_RR2.wav",
+"vsco:spic_C3_v1_RR2.wav",
+"vsco:spic_C3_v2_RR1.wav",
+"vsco:spic_C3_v2_RR2.wav",
+"vsco:spic_D2_v1_RR2.wav",
+"vsco:spic_D2_v2_RR1.wav",
+"vsco:spic_D2_v2_RR2.wav",
+"vsco:spic_E3_v1_RR2.wav",
+"vsco:spic_E3_v2_RR1.wav",
+"vsco:spic_E3_v2_RR2.wav",
+"vsco:spic_F2_v1_RR1.wav",
+"vsco:spic_F2_v2_RR2.wav",
+"vsco:spic_G3_v2_RR1.wav",
+"vsco:spic_G3_v2_RR2.wav",
+"vsco:susvib_B1_v1_1.wav",
+"vsco:susvib_B1_v3_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_G1_v1_1.wav",
+"vsco:susvib_G1_v3_1.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_C#1_v1_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav",
+"vsco:tenortbn_sus_C#3_v3_1.wav",
+"vsco:tenortbn_sus_C3_v3_1.wav",
+"vsco:tenortbn_sus_D2_v2_1.wav",
+"vsco:tenortbn_sus_D2_v3_1.wav",
+"vsco:tenortbn_sus_F2_v2_1.wav",
+"vsco:tenortbn_sus_F2_v3_1.wav"
+],
+"schleife": true
+},
+"musik/gruft": {
+"quellen": [
+"vcsl:BassRecorder_SusVib_A2_rr1_Main.wav",
+"vcsl:BassRecorder_SusVib_D3_rr1_Main.wav",
+"vcsl:BowedPsaltery_A#3_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_D4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_E4_Main_LongBow_rr2.wav",
+"vcsl:EWHarp_Normal_A#2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_E2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_F#2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_G#2_v3_RR1.wav",
+"vcsl:chimes_A#3_ff_rr1.wav",
+"vcsl:chimes_D3_ff_rr1.wav",
+"vcsl:chimes_D3_pp_rr3.wav",
+"vcsl:chimes_G#3_ff_rr1.wav",
+"vcsl:chimes_G#3_p_rr2.wav",
+"vcsl:glass1_D#4_Fast_1_main.wav",
+"vcsl:glass1_D#4_Slow_1_Main.wav",
+"vcsl:gong_p.wav",
+"vsco:BKCtbss_SusVib_D1_v1_rr1.wav",
+"vsco:BKCtbss_SusVib_D1_v3_rr1.wav"
+],
+"schleife": true
+},
+"musik/koenig": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr2_Sum.wav",
+"vcsl:RenOrgan_8foot_Room_A#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_A#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_A#3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_C3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_D2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_D3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_E2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_E3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#3_rr1.wav",
+"vcsl:gong_f.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:Tuba3_sus_A#1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_A#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_F1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_F1_v3_rr1_Mid.wav",
+"vsco:ViolaEns_susvib_B2_v2_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v1_1.wav",
+"vsco:ViolaEns_susvib_E2_v2_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v2_1.wav",
+"vsco:VlnEns_Trem_A3_v1.wav",
+"vsco:VlnEns_Trem_A3_v2.wav",
+"vsco:VlnEns_Trem_C4_v2.wav",
+"vsco:VlnEns_Trem_E4_v2.wav",
+"vsco:VlnEns_susVib_A2_v1.wav",
+"vsco:VlnEns_susVib_A2_v2.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_B4_v1.wav",
+"vsco:VlnEns_susVib_B4_v2.wav",
+"vsco:VlnEns_susVib_C4_v2.wav",
+"vsco:VlnEns_susVib_D3_v1.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_D5_v1.wav",
+"vsco:VlnEns_susVib_D5_v2.wav",
+"vsco:VlnEns_susVib_E4_v2.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:VlnEns_susVib_G4_v1.wav",
+"vsco:VlnEns_susVib_G4_v2.wav",
+"vsco:spic_A2_v1_RR2.wav",
+"vsco:spic_A2_v2_RR1.wav",
+"vsco:spic_A2_v2_RR2.wav",
+"vsco:spic_B3_v1_RR1.wav",
+"vsco:spic_B3_v2_RR2.wav",
+"vsco:spic_C3_v2_RR1.wav",
+"vsco:spic_C3_v2_RR2.wav",
+"vsco:spic_D2_v1_RR2.wav",
+"vsco:spic_D2_v2_RR1.wav",
+"vsco:spic_D2_v2_RR2.wav",
+"vsco:spic_E3_v1_RR2.wav",
+"vsco:spic_E3_v2_RR1.wav",
+"vsco:spic_E3_v2_RR2.wav",
+"vsco:spic_F2_v2_RR1.wav",
+"vsco:spic_F2_v2_RR2.wav",
+"vsco:spic_G3_v1_RR1.wav",
+"vsco:spic_G3_v2_RR2.wav",
+"vsco:susvib_B1_v3_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_G1_v1_1.wav",
+"vsco:susvib_G1_v3_1.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav",
+"vsco:tenortbn_sus_C#1_v1_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav",
+"vsco:tenortbn_sus_C#3_v3_1.wav",
+"vsco:tenortbn_sus_C3_v3_1.wav",
+"vsco:tenortbn_sus_D#3_v3_1.wav",
+"vsco:tenortbn_sus_D2_v2_1.wav",
+"vsco:tenortbn_sus_D2_v3_1.wav",
+"vsco:tenortbn_sus_F1_v3_1.wav",
+"vsco:tenortbn_sus_F2_v3_1.wav"
+],
+"schleife": true
+},
+"musik/nacht": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:BowedPsaltery_A#3_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_A#4_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_C4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_D4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_E4_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_F#4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_G#4_Main_LongBow_rr1.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr2_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr2.wav",
+"vcsl:gong_mf.wav",
+"vcsl:susCymb1_cresc_1.5s.wav",
+"vsco:BKCtbss_Spic_D1_v3_rr1.wav",
+"vsco:BKCtbss_Spic_D1_v3_rr2.wav",
+"vsco:BKCtbss_Spic_G#1_v1_rr1.wav",
+"vsco:BKCtbss_Spic_G#1_v1_rr2.wav",
+"vsco:LLVln_ArcoVib_A5_p.wav",
+"vsco:LLVln_ArcoVib_C5_f.wav",
+"vsco:LLVln_ArcoVib_E5_f.wav",
+"vsco:LLVln_ArcoVib_E5_p.wav",
+"vsco:LLVln_ArcoVib_G5_f.wav",
+"vsco:LLVln_ArcoVib_G5_p.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v2_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v2_1.wav",
+"vsco:ViolaEns_susvib_D2_v1_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v1_1.wav",
+"vsco:ViolaEns_susvib_E2_v2_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v2_1.wav",
+"vsco:VlnEns_susVib_A3_v1.wav",
+"vsco:VlnEns_susVib_A3_v2.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_B4_v2.wav",
+"vsco:VlnEns_susVib_C4_v2.wav",
+"vsco:VlnEns_susVib_D3_v1.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_E4_v1.wav",
+"vsco:VlnEns_susVib_E4_v2.wav",
+"vsco:VlnEns_susVib_F#3_v1.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:VlnEns_susVib_G4_v1.wav",
+"vsco:VlnEns_susVib_G4_v2.wav",
+"vsco:spic_A2_v1_RR2.wav",
+"vsco:spic_A2_v2_RR1.wav",
+"vsco:spic_A2_v2_RR2.wav",
+"vsco:spic_C3_v1_RR2.wav",
+"vsco:spic_C3_v2_RR1.wav",
+"vsco:spic_C3_v2_RR2.wav",
+"vsco:spic_D2_v1_RR2.wav",
+"vsco:spic_D2_v2_RR1.wav",
+"vsco:spic_D2_v2_RR2.wav",
+"vsco:spic_E3_v1_RR2.wav",
+"vsco:spic_E3_v2_RR1.wav",
+"vsco:spic_E3_v2_RR2.wav",
+"vsco:spic_F2_v2_RR1.wav",
+"vsco:spic_F2_v2_RR2.wav",
+"vsco:spic_G3_v2_RR1.wav",
+"vsco:spic_G3_v2_RR2.wav",
+"vsco:susvib_B1_v1_1.wav",
+"vsco:susvib_B1_v3_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_G1_v1_1.wav",
+"vsco:susvib_G1_v3_1.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav",
+"vsco:tenortbn_sus_C#1_v1_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav",
+"vsco:tenortbn_sus_C#3_v3_1.wav",
+"vsco:tenortbn_sus_C3_v3_1.wav",
+"vsco:tenortbn_sus_D2_v2_1.wav",
+"vsco:tenortbn_sus_D2_v3_1.wav",
+"vsco:tenortbn_sus_F2_v2_1.wav",
+"vsco:tenortbn_sus_F2_v3_1.wav"
+],
+"schleife": true
+},
+"musik/niederlage": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:EWHarp_Normal_A#1_v2_RR1.wav",
+"vcsl:EWHarp_Normal_A#1_v3_RR1.wav",
+"vcsl:EWHarp_Normal_A#2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_A#2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_A#3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_C3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_E3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_E3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#1_v2_RR1.wav",
+"vcsl:EWHarp_Normal_F#1_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#1_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_G#2_v3_RR1.wav",
+"vcsl:TenRecorder_SusVib_A3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_B3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_C3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_D3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_E3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_F#3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_G3_rr1_Main.wav",
+"vcsl:chimes_D4_p_rr1.wav",
+"vsco:LLVln_ArcoVib_A3_p.wav",
+"vsco:LLVln_ArcoVib_A4_p.wav",
+"vsco:LLVln_ArcoVib_C4_f.wav",
+"vsco:LLVln_ArcoVib_C4_p.wav",
+"vsco:LLVln_ArcoVib_E4_f.wav",
+"vsco:LLVln_ArcoVib_E4_p.wav",
+"vsco:LLVln_ArcoVib_G4_f.wav",
+"vsco:LLVln_ArcoVib_G4_p.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_D3_v1.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_F#3_v1.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:susvib_A2_v1_1.wav",
+"vsco:susvib_A2_v3_1.wav",
+"vsco:susvib_B1_v1_1.wav",
+"vsco:susvib_B1_v3_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_F2_v1_1.wav",
+"vsco:susvib_F2_v3_1.wav",
+"vsco:susvib_G1_v1_1.wav"
+],
+"schleife": true
+},
+"musik/sieg": {
+"quellen": [
+"gitarre:A#3.flac",
+"gitarre:A#4.flac",
+"gitarre:A2.flac",
+"gitarre:A4.flac",
+"gitarre:B2.flac",
+"gitarre:B3.flac",
+"gitarre:C#4.flac",
+"gitarre:C3.flac",
+"gitarre:D#4.flac",
+"gitarre:D3.flac",
+"gitarre:D4.flac",
+"gitarre:F#4.flac",
+"gitarre:F4.flac",
+"gitarre:G#3.flac",
+"gitarre:G2.flac",
+"gitarre:G3.flac",
+"gitarre:G4.flac",
+"vcsl:AltRecorder_SusVib_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C5_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D5_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_F#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_G#4_rr1_Main.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:EWHarp_Normal_A#2_v2_RR1.wav",
+"vcsl:EWHarp_Normal_A#3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_C3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_C4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_C4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D3_v3_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_E4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_F#2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_F#3_v2_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#2_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_G#4_v3_RR1.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr2_Sum.wav",
+"vcsl:RenOrgan_8foot_Room_A#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_A#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_A#3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_C2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_C3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_D2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_D3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_E2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_E3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#3_rr1.wav",
+"vcsl:chimes_D4_ff_rr2.wav",
+"vcsl:chimes_D4_p_rr1.wav",
+"vsco:MOHorn_sus_C3_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D4_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v2_1.wav",
+"vsco:ViolaEns_susvib_D2_v1_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v2_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v2_1.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_B4_v1.wav",
+"vsco:VlnEns_susVib_B4_v2.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_D5_v1.wav",
+"vsco:VlnEns_susVib_E4_v2.wav",
+"vsco:VlnEns_susVib_F#3_v1.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:VlnEns_susVib_G4_v1.wav",
+"vsco:VlnEns_susVib_G4_v2.wav",
+"vsco:susvib_B1_v1_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_G1_v1_1.wav",
+"vsco:susvib_G1_v3_1.wav"
+],
+"schleife": true
+},
+"musik/tag": {
+"quellen": [
+"gitarre:A#3.flac",
+"gitarre:A#4.flac",
+"gitarre:A2.flac",
+"gitarre:A3.flac",
+"gitarre:A4.flac",
+"gitarre:A5.flac",
+"gitarre:B2.flac",
+"gitarre:B3.flac",
+"gitarre:B4.flac",
+"gitarre:C#4.flac",
+"gitarre:C#5.flac",
+"gitarre:C3.flac",
+"gitarre:C4.flac",
+"gitarre:C5.flac",
+"gitarre:D#4.flac",
+"gitarre:D3.flac",
+"gitarre:D4.flac",
+"gitarre:D5.flac",
+"gitarre:E4.flac",
+"gitarre:F#3.flac",
+"gitarre:F#4.flac",
+"gitarre:F#5.flac",
+"gitarre:F3.flac",
+"gitarre:F4.flac",
+"gitarre:F5.flac",
+"gitarre:G#3.flac",
+"gitarre:G#5.flac",
+"gitarre:G2.flac",
+"gitarre:G4.flac",
+"vcsl:AltRecorder_SusVib_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C5_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_F#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_G#4_rr1_Main.wav",
+"vcsl:EWHarp_Normal_A#4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_C4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_C5_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_D4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_E4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_F#4_v3_RR1.wav",
+"vcsl:EWHarp_Normal_G#4_v2_RR1.wav",
+"vcsl:EWHarp_Normal_G#4_v3_RR1.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr2_Sum.wav",
+"vcsl:Tamb1_Hit_v1_rr1_Mid.wav",
+"vcsl:Tamb1_Hit_v2_rr1_Mid.wav",
+"vcsl:TenRecorder_SusVib_A3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_B3_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_C4_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_G3_rr1_Main.wav",
+"vsco:LLVln_ArcoVib_A4_f.wav",
+"vsco:LLVln_ArcoVib_A4_p.wav",
+"vsco:LLVln_ArcoVib_A5_f.wav",
+"vsco:LLVln_ArcoVib_C4_p.wav",
+"vsco:LLVln_ArcoVib_C5_f.wav",
+"vsco:LLVln_ArcoVib_C5_p.wav",
+"vsco:LLVln_ArcoVib_E4_p.wav",
+"vsco:LLVln_ArcoVib_E5_f.wav",
+"vsco:LLVln_ArcoVib_E5_p.wav",
+"vsco:LLVln_ArcoVib_G4_f.wav",
+"vsco:LLVln_ArcoVib_G4_p.wav",
+"vsco:LLVln_ArcoVib_G5_p.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v2_1.wav",
+"vsco:ViolaEns_susvib_D2_v1_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v1_1.wav",
+"vsco:ViolaEns_susvib_F3_v1_1.wav",
+"vsco:ViolaEns_susvib_F3_v2_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v2_1.wav",
+"vsco:VlnEns_susVib_A2_v1.wav",
+"vsco:VlnEns_susVib_A3_v1.wav",
+"vsco:VlnEns_susVib_A3_v2.wav",
+"vsco:VlnEns_susVib_B2_v1.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_D3_v1.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_F#3_v1.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:susvib_B1_v1_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_F2_v1_1.wav",
+"vsco:susvib_G1_v1_1.wav",
+"vsco:susvib_G1_v3_1.wav"
+],
+"schleife": true
+},
+"musik/thema": {
+"quellen": [
+"gitarre:A#3.flac",
+"gitarre:A#4.flac",
+"gitarre:A2.flac",
+"gitarre:A3.flac",
+"gitarre:A4.flac",
+"gitarre:B2.flac",
+"gitarre:B3.flac",
+"gitarre:B4.flac",
+"gitarre:C#4.flac",
+"gitarre:C#5.flac",
+"gitarre:C3.flac",
+"gitarre:C4.flac",
+"gitarre:D#4.flac",
+"gitarre:D3.flac",
+"gitarre:D4.flac",
+"gitarre:E3.flac",
+"gitarre:E4.flac",
+"gitarre:F#4.flac",
+"gitarre:F3.flac",
+"gitarre:F4.flac",
+"gitarre:G#3.flac",
+"gitarre:G2.flac",
+"gitarre:G3.flac",
+"gitarre:G4.flac",
+"vcsl:AltRecorder_SusVib_A#3_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_C5_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_F#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_G#4_rr1_Main.wav",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:BowedPsaltery_A#3_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_C4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_D4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_E4_Main_LongBow_rr2.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr2_Sum.wav",
+"vcsl:RenOrgan_8foot_Room_A#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_A#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_A#3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_C2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_C3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_C4_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_D2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_D3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_E2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_E3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_F#3_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#1_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#2_rr1.wav",
+"vcsl:RenOrgan_8foot_Room_G#3_rr1.wav",
+"vcsl:chimes_D4_ff_rr2.wav",
+"vcsl:chimes_D4_p_rr1.wav",
+"vcsl:chimes_G#3_p_rr2.wav",
+"vcsl:susCymb1_cresc_2s.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v2_1.wav",
+"vsco:MOHorn_sus_C3_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D4_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v1_1.wav",
+"vsco:ViolaEns_susvib_B2_v2_1.wav",
+"vsco:ViolaEns_susvib_D2_v1_1.wav",
+"vsco:ViolaEns_susvib_D2_v2_1.wav",
+"vsco:ViolaEns_susvib_D3_v1_1.wav",
+"vsco:ViolaEns_susvib_D3_v2_1.wav",
+"vsco:ViolaEns_susvib_E2_v1_1.wav",
+"vsco:ViolaEns_susvib_F3_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v1_1.wav",
+"vsco:ViolaEns_susvib_G2_v2_1.wav",
+"vsco:VlnEns_susVib_A2_v1.wav",
+"vsco:VlnEns_susVib_A3_v1.wav",
+"vsco:VlnEns_susVib_A3_v2.wav",
+"vsco:VlnEns_susVib_B2_v2.wav",
+"vsco:VlnEns_susVib_B4_v2.wav",
+"vsco:VlnEns_susVib_C4_v1.wav",
+"vsco:VlnEns_susVib_C4_v2.wav",
+"vsco:VlnEns_susVib_D3_v1.wav",
+"vsco:VlnEns_susVib_D3_v2.wav",
+"vsco:VlnEns_susVib_E4_v1.wav",
+"vsco:VlnEns_susVib_E4_v2.wav",
+"vsco:VlnEns_susVib_F#3_v1.wav",
+"vsco:VlnEns_susVib_F#3_v2.wav",
+"vsco:VlnEns_susVib_G4_v1.wav",
+"vsco:VlnEns_susVib_G4_v2.wav",
+"vsco:susvib_B1_v1_1.wav",
+"vsco:susvib_D2_v1_1.wav",
+"vsco:susvib_D2_v3_1.wav",
+"vsco:susvib_F2_v1_1.wav",
+"vsco:susvib_G1_v1_1.wav",
+"vsco:susvib_G1_v3_1.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_C#1_v1_1.wav"
+],
+"schleife": true
+},
+"musik/totentanz": {
+"quellen": [
+"gitarre:A#4.flac",
+"gitarre:A4.flac",
+"gitarre:A5.flac",
+"gitarre:B4.flac",
+"gitarre:C#5.flac",
+"gitarre:D#4.flac",
+"gitarre:D#5.flac",
+"gitarre:D4.flac",
+"gitarre:D5.flac",
+"gitarre:F#4.flac",
+"gitarre:F#5.flac",
+"gitarre:F4.flac",
+"gitarre:F5.flac",
+"gitarre:G#5.flac",
+"gitarre:G4.flac",
+"vcsl:AltRecorder_Stac_A#3_rr1_Main.wav",
+"vcsl:AltRecorder_Stac_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_Stac_C4_rr1_Main.wav",
+"vcsl:AltRecorder_Stac_D4_rr1_Main.wav",
+"vcsl:AltRecorder_Stac_E4_rr1_Main.wav",
+"vcsl:AltRecorder_Stac_F#4_rr1_Main.wav",
+"vcsl:AltRecorder_Stac_G#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_A#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_F#4_rr1_Main.wav",
+"vcsl:AltRecorder_SusVib_G#4_rr1_Main.wav",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr2.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr3.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr2.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr2.wav",
+"vcsl:chimes_D4_ff_rr2.wav",
+"vsco:LLVln_ArcoVib_A4_f.wav",
+"vsco:LLVln_ArcoVib_A4_p.wav",
+"vsco:LLVln_ArcoVib_A5_f.wav",
+"vsco:LLVln_ArcoVib_A5_p.wav",
+"vsco:LLVln_ArcoVib_C5_f.wav",
+"vsco:LLVln_ArcoVib_C5_p.wav",
+"vsco:LLVln_ArcoVib_E5_f.wav",
+"vsco:LLVln_ArcoVib_E5_p.wav",
+"vsco:LLVln_ArcoVib_G5_f.wav",
+"vsco:LLVln_ArcoVib_G5_p.wav",
+"vsco:LLVln_spic_A3_v1_rr2.wav",
+"vsco:LLVln_spic_A3_v2_rr1.wav",
+"vsco:LLVln_spic_A3_v2_rr2.wav",
+"vsco:LLVln_spic_A4_v1_rr1.wav",
+"vsco:LLVln_spic_A4_v2_rr1.wav",
+"vsco:LLVln_spic_A4_v2_rr2.wav",
+"vsco:LLVln_spic_C4_v1_rr1.wav",
+"vsco:LLVln_spic_C4_v2_rr1.wav",
+"vsco:LLVln_spic_C4_v2_rr2.wav",
+"vsco:LLVln_spic_C5_v2_rr1.wav",
+"vsco:LLVln_spic_C5_v2_rr2.wav",
+"vsco:LLVln_spic_E3_v2_rr2.wav",
+"vsco:LLVln_spic_E4_v1_rr2.wav",
+"vsco:LLVln_spic_E4_v2_rr1.wav",
+"vsco:LLVln_spic_E4_v2_rr2.wav",
+"vsco:LLVln_spic_G3_v2_rr1.wav",
+"vsco:LLVln_spic_G4_v2_rr1.wav",
+"vsco:LLVln_spic_G4_v2_rr2.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_C3_v2_1.wav",
+"vsco:MOHorn_sus_C3_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:Tuba3_stac_A#1_v2_rr1_Sum.wav",
+"vsco:Tuba3_stac_A#1_v2_rr2_Sum.wav",
+"vsco:Tuba3_stac_A#1_v2_rr4_Sum.wav",
+"vsco:Tuba3_stac_D#1_v2_rr1_Sum.wav",
+"vsco:Tuba3_stac_D#1_v2_rr3_Sum.wav",
+"vsco:Tuba3_stac_D#1_v2_rr4_Sum.wav",
+"vsco:Tuba3_stac_D2_v2_rr1_Sum.wav",
+"vsco:Tuba3_stac_D2_v2_rr3_Sum.wav",
+"vsco:Tuba3_stac_F1_v2_rr1_Sum.wav",
+"vsco:Tuba3_stac_F1_v2_rr4_Sum.wav",
+"vsco:tenortbn_sus_C3_v2_1.wav",
+"vsco:tenortbn_sus_D2_v2_1.wav",
+"vsco:tenortbn_sus_F2_v2_1.wav",
+"vsco:tenortbn_sus_F2_v3_1.wav"
+],
+"schleife": true
+},
+"nebelnacht-1": {
+"quellen": [
+"natur:wind.m4a",
+"terra:wind.ogg",
+"vcsl:TenRecorder_SusVib_D4_rr1_Main.wav",
+"vcsl:TenRecorder_SusVib_E4_rr1_Main.wav",
+"vcsl:susCymb1_bow_13.wav"
+],
+"schleife": false
+},
+"nein-1": {
+"quellen": [
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:handleSmallLeather.ogg"
+],
+"schleife": false
+},
+"nein-2": {
+"quellen": [
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenneyrpg:handleSmallLeather2.ogg"
+],
+"schleife": false
+},
+"ort-gefallen-1": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vsco:MOHorn_sus_A2_v2_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_F2_v2_1.wav",
+"vsco:susvib_C1_v1_1.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_D2_v3_1.wav"
+],
+"schleife": false
+},
+"ort-gehalten-1": {
+"quellen": [
+"phonix:bell.mp3",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v3_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:VlnEns_susVib_E4_v2.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav"
+],
+"schleife": false
+},
+"pfeil-boden-1": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_000.ogg",
+"wm:wood_hit_01.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-2": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_001.ogg",
+"wm:wood_hit_02.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-3": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_002.ogg",
+"wm:wood_hit_03.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-4": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_003.ogg",
+"wm:wood_hit_04.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-5": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_004.ogg",
+"wm:wood_hit_06.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-6": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_000.ogg",
+"wm:wood_hit_07.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-7": {
+"quellen": [
+"bolzen:arrow.mp3",
+"kenney:footstep_grass_001.ogg",
+"wm:wood_hit_08.ogg"
+],
+"schleife": false
+},
+"pfeil-boden-8": {
+"quellen": [
+"bolzen:arrow.mp3",
+"bruch:bfh1_wood_hit_03.ogg",
+"kenney:footstep_grass_002.ogg"
+],
+"schleife": false
+},
+"pfeilhagel-1": {
+"quellen": [
+"bolzen:arrow.mp3",
+"bolzen:crossbow.mp3",
+"bruch:bfh1_wood_hit_03.ogg",
+"schwung:Classic Swish 1.wav",
+"schwung:Classic Swish 2.wav",
+"schwung:Classic Swish 3.wav",
+"schwung:Gentle Swish.wav",
+"schwung:Swish 1.wav",
+"schwung:Swish 2.wav",
+"schwung:Swish 3.wav",
+"schwung:Swish 5.wav",
+"schwung:Swish 6.wav",
+"sfx2:sfx100v2_wood_01.ogg",
+"sfx2:sfx100v2_wood_02.ogg",
+"sfx2:sfx100v2_wood_03.ogg",
+"wm:wood_hit_01.ogg",
+"wm:wood_hit_02.ogg",
+"wm:wood_hit_03.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_hit_06.ogg",
+"wm:wood_hit_07.ogg",
+"wm:wood_hit_08.ogg"
+],
+"schleife": false
+},
+"plopp-1": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"plopp:Plop - Airy 1.wav"
+],
+"schleife": false
+},
+"plopp-2": {
+"quellen": [
+"kenneyrpg:cloth2.ogg",
+"plopp:Plop - Airy 2.wav"
+],
+"schleife": false
+},
+"plopp-3": {
+"quellen": [
+"kenneyrpg:cloth3.ogg",
+"plopp:Plop - Airy 3.wav"
+],
+"schleife": false
+},
+"plopp-4": {
+"quellen": [
+"kenneyrpg:cloth4.ogg",
+"plopp:Plop - Airy 4.wav"
+],
+"schleife": false
+},
+"plopp-5": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"sfx:plop_01.ogg"
+],
+"schleife": false
+},
+"plopp-6": {
+"quellen": [
+"kenneyrpg:cloth2.ogg",
+"sfx:plop_02.ogg"
+],
+"schleife": false
+},
+"ramme-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"rpg:chain_01.ogg",
+"wm:metal_slam_01.ogg",
+"wm:wood_cracking_01.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"ramme-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenneyrpg:creak2.ogg",
+"rpg:chain_02.ogg",
+"wm:metal_slam_01.ogg",
+"wm:wood_cracking_02.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"ramme-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:creak3.ogg",
+"rpg:chain_03.ogg",
+"wm:metal_slam_01.ogg",
+"wm:wood_cracking_03.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"ramme-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"rpg:chain_01.ogg",
+"wm:metal_slam_01.ogg",
+"wm:wood_cracking_04.ogg",
+"wm:wood_slam_04.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"ramme-5": {
+"quellen": [
+"bang:cannon_02.ogg",
+"bruch:bfh1_wood_breaking_01.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"rpg:chain_02.ogg",
+"wm:metal_slam_01.ogg",
+"wm:wood_close_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"ramme-ruf-1": {
+"quellen": [
+"kenneyrpg:creak1.ogg",
+"rpg:chain_01.ogg",
+"troll:scrapped-troll-sounds.ogg"
+],
+"schleife": false
+},
+"ramme-ruf-2": {
+"quellen": [
+"kenneyrpg:creak2.ogg",
+"rpg:chain_02.ogg",
+"troll:scrapped-troll-sounds.ogg"
+],
+"schleife": false
+},
+"ramme-ruf-3": {
+"quellen": [
+"kenneyrpg:creak3.ogg",
+"rpg:chain_03.ogg",
+"troll:scrapped-troll-sounds.ogg"
+],
+"schleife": false
+},
+"ramme-ruf-4": {
+"quellen": [
+"rpg:chain_01.ogg",
+"troll:scrapped-troll-sounds.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"ranken-1": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:creak3.ogg",
+"mud:mud_01.ogg",
+"mud:mud_02.ogg",
+"mud:mud_04.ogg",
+"mud:mud_05.ogg",
+"owl:gassy-footstep1.wav",
+"owl:grassy-footstep2.wav",
+"owl:grassy-footstep3.wav",
+"owl:grassy-footstep4.wav",
+"wm:wood_cracking_04.ogg",
+"wm:wood_squeak_01.ogg",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"riese-bruellen-1": {
+"quellen": [
+"bestie:Growl 2.wav",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"riese-bruellen-2": {
+"quellen": [
+"bestie:Growl.wav",
+"bruch:bfh1_rock_falling_02.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"riese-bruellen-3": {
+"quellen": [
+"bestie:Growl 1.wav",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"troll:troll-roars_0.ogg"
+],
+"schleife": false
+},
+"riese-stampft-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bang:bang_07.ogg",
+"bang:bang_08.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg"
+],
+"schleife": false
+},
+"riese-stampft-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bang:bang_08.ogg",
+"bang:bang_10.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenney:impactSoft_heavy_003.ogg"
+],
+"schleife": false
+},
+"riese-stampft-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"bang:bang_10.ogg",
+"bang:cannon_02.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenney:impactSoft_heavy_004.ogg"
+],
+"schleife": false
+},
+"riese-stampft-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"bang:cannon_02.ogg",
+"bang:fw_06.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"bruch:bfh1_rock_falling_08.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenney:impactSoft_heavy_004.ogg"
+],
+"schleife": false
+},
+"riss-auf-1": {
+"quellen": [
+"bang:cannon_02.ogg",
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"chant:chant12.wav",
+"chant:chant20.wav",
+"kenney:impactMining_002.ogg",
+"owl:earthquake.wav",
+"schleif:scrape-1.ogg",
+"schleif:scrape-2.ogg",
+"schwung:Twirl 1.wav",
+"vcsl:gong_f.wav",
+"vcsl:susCymb1_cresc_1.5s.wav"
+],
+"schleife": false
+},
+"ritter-knurren-1": {
+"quellen": [
+"kenney:impactPlate_medium_000.ogg",
+"kenney:impactPlate_medium_003.ogg",
+"rpg:chain_01.ogg",
+"stoehnen:undead-3.ogg"
+],
+"schleife": false
+},
+"ritter-knurren-2": {
+"quellen": [
+"kenney:impactPlate_medium_001.ogg",
+"kenney:impactPlate_medium_004.ogg",
+"moans:darsycho__zombie-moans_0.ogg",
+"rpg:chain_02.ogg"
+],
+"schleife": false
+},
+"ritter-knurren-3": {
+"quellen": [
+"kenney:impactPlate_light_000.ogg",
+"kenney:impactPlate_medium_002.ogg",
+"rpg:chain_03.ogg",
+"stoehnen:undead-4.ogg"
+],
+"schleife": false
+},
+"ritter-knurren-4": {
+"quellen": [
+"kenney:impactPlate_light_001.ogg",
+"kenney:impactPlate_medium_003.ogg",
+"moans:darsycho__zombie-moans_0.ogg",
+"rpg:chain_01.ogg"
+],
+"schleife": false
+},
+"ritter-knurren-5": {
+"quellen": [
+"kenney:impactPlate_light_002.ogg",
+"kenney:impactPlate_medium_004.ogg",
+"rpg:chain_02.ogg",
+"stoehnen:undead-1.ogg"
+],
+"schleife": false
+},
+"ritter-tod-1": {
+"quellen": [
+"bruch:bfh1_metal_falling_01.ogg",
+"kenney:impactMetal_heavy_000.ogg",
+"kenney:impactPlate_medium_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"rpg:chain_01.ogg",
+"tod:4.ogg"
+],
+"schleife": false
+},
+"ritter-tod-2": {
+"quellen": [
+"bruch:bfh1_metal_falling_02.ogg",
+"kenney:impactMetal_heavy_001.ogg",
+"kenney:impactPlate_medium_001.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"rpg:chain_02.ogg",
+"tod:6.ogg"
+],
+"schleife": false
+},
+"ritter-tod-3": {
+"quellen": [
+"bruch:bfh1_metal_falling_03.ogg",
+"kenney:impactMetal_heavy_002.ogg",
+"kenney:impactPlate_medium_002.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"rpg:chain_03.ogg",
+"tod:5.ogg"
+],
+"schleife": false
+},
+"ritter-tod-4": {
+"quellen": [
+"bruch:bfh1_metal_falling_04.ogg",
+"kenney:impactMetal_heavy_003.ogg",
+"kenney:impactPlate_medium_003.ogg",
+"kenney:impactPunch_medium_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"rpg:chain_01.ogg",
+"stoehnen:undead-4.ogg"
+],
+"schleife": false
+},
+"ritter-verletzt-1": {
+"quellen": [
+"bolzen:metalhit.mp3",
+"kenney:impactPlate_medium_000.ogg",
+"kenney:impactPunch_heavy_000.ogg",
+"rpg:chain_01.ogg"
+],
+"schleife": false
+},
+"ritter-verletzt-2": {
+"quellen": [
+"bolzen:metalhit.mp3",
+"kenney:impactPlate_medium_001.ogg",
+"kenney:impactPunch_heavy_001.ogg",
+"rpg:chain_02.ogg"
+],
+"schleife": false
+},
+"ritter-verletzt-3": {
+"quellen": [
+"bolzen:metalhit.mp3",
+"kenney:impactPlate_medium_002.ogg",
+"kenney:impactPunch_heavy_002.ogg",
+"rpg:chain_03.ogg"
+],
+"schleife": false
+},
+"ritter-verletzt-4": {
+"quellen": [
+"bolzen:metalhit.mp3",
+"kenney:impactPlate_medium_003.ogg",
+"kenney:impactPunch_heavy_003.ogg",
+"rpg:chain_01.ogg"
+],
+"schleife": false
+},
+"ritter-verletzt-5": {
+"quellen": [
+"bolzen:metalhit.mp3",
+"kenney:impactPlate_medium_004.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"rpg:chain_02.ogg"
+],
+"schleife": false
+},
+"ritter-verletzt-6": {
+"quellen": [
+"bolzen:metalhit.mp3",
+"kenney:impactPlate_light_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"rpg:chain_03.ogg"
+],
+"schleife": false
+},
+"rollstein-1": {
+"quellen": [
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenney:impactSoft_heavy_004.ogg",
+"loops:rolling.ogg",
+"rpg:stones_01.ogg",
+"rpg:stones_02.ogg",
+"rpg:stones_03.ogg",
+"rpg:stones_04.ogg",
+"sfx2:sfx100v2_stones_03.ogg"
+],
+"schleife": true
+},
+"rundumschlag-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenney:impactPunch_heavy_003.ogg",
+"messer:Big Knife - Unsheath 1.wav",
+"schwung:Combo 2.wav",
+"schwung:Twirl Smol 1.wav",
+"wilma:attack1.wav"
+],
+"schleife": false
+},
+"rundumschlag-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"messer:Big Knife - Unsheath 2.wav",
+"schwung:Combo 1.wav",
+"schwung:Twirl Smol 2.wav",
+"wilma:attack2.wav"
+],
+"schleife": false
+},
+"rundumschlag-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"messer:Big Knife - Unsheath 1.wav",
+"schwung:Combo 4.wav",
+"schwung:Twirl Smol 3.wav",
+"wilma:attack3.wav"
+],
+"schleife": false
+},
+"runenkreis-1": {
+"quellen": [
+"schleif:scrape-1.ogg",
+"vcsl:BowedPsaltery_A#3_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_D4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_F#4_Main_LongBow_rr1.wav",
+"vcsl:HB_1.wav",
+"vcsl:TenRecorder_SusVib_D3_rr1_Main.wav",
+"vcsl:chimes_D3_ff_rr1.wav"
+],
+"schleife": false
+},
+"runenkreis-2": {
+"quellen": [
+"schleif:scrape-2.ogg",
+"vcsl:BowedPsaltery_A#3_Main_LongBow_rr2.wav",
+"vcsl:BowedPsaltery_D4_Main_LongBow_rr1.wav",
+"vcsl:BowedPsaltery_F#4_Main_LongBow_rr1.wav",
+"vcsl:HB_2.wav",
+"vcsl:TenRecorder_SusVib_D3_rr1_Main.wav",
+"vcsl:chimes_D3_ff_rr1.wav"
+],
+"schleife": false
+},
+"schaf-maeh-1": {
+"quellen": [
+"hof:sheep-baa.mp3",
+"phonix:sheep.mp3",
+"stall:schaap.mp3"
+],
+"schleife": false
+},
+"schaf-maeh-2": {
+"quellen": [
+"hof:sheep-baa.mp3",
+"phonix:sheep.mp3",
+"stall:schaap.mp3"
+],
+"schleife": false
+},
+"schaf-maeh-3": {
+"quellen": [
+"hof:sheep-baa.mp3",
+"phonix:sheep.mp3",
+"stall:schaap.mp3"
+],
+"schleife": false
+},
+"schaf-maeh-4": {
+"quellen": [
+"hof:sheep-baa.mp3",
+"phonix:sheep.mp3",
+"stall:schaap.mp3"
+],
+"schleife": false
+},
+"schall-stoss-1": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"schwung:Classic Swish 1.wav",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vsco:Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav"
+],
+"schleife": false
+},
+"schall-stoss-2": {
+"quellen": [
+"kenney:impactSoft_heavy_001.ogg",
+"schwung:Classic Swish 2.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav"
+],
+"schleife": false
+},
+"schall-stoss-3": {
+"quellen": [
+"kenney:impactSoft_heavy_002.ogg",
+"schwung:Classic Swish 3.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vsco:Tuba3_sus_A#0_v3_rr1_Mid.wav",
+"vsco:tenortbn_sus_D#1_v3_1.wav"
+],
+"schleife": false
+},
+"schall-stoss-4": {
+"quellen": [
+"kenney:impactSoft_heavy_003.ogg",
+"schwung:Swish 1.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"vsco:tenortbn_sus_A#1_v3_1.wav"
+],
+"schleife": false
+},
+"schall-treffer-1": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"rpg:stones_01.ogg",
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:gong_f.wav",
+"wm:metal_sheet_01.ogg"
+],
+"schleife": false
+},
+"schall-treffer-2": {
+"quellen": [
+"kenney:impactSoft_heavy_001.ogg",
+"rpg:stones_02.ogg",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:gong_mf.wav",
+"wm:metal_sheet_02.ogg"
+],
+"schleife": false
+},
+"schall-treffer-3": {
+"quellen": [
+"kenney:impactSoft_heavy_002.ogg",
+"rpg:stones_03.ogg",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:gong_p.wav",
+"wm:metal_sheet_03.ogg"
+],
+"schleife": false
+},
+"schall-treffer-4": {
+"quellen": [
+"kenney:impactSoft_heavy_003.ogg",
+"rpg:stones_04.ogg",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:gong_2_mp.wav",
+"wm:metal_sheet_06.ogg"
+],
+"schleife": false
+},
+"scharfschuss-1": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"rpg:lock_01.ogg",
+"saege:Wop 01.wav",
+"schwung:Gentle Swish.wav"
+],
+"schleife": false
+},
+"scharfschuss-2": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenney:impactWood_heavy_001.ogg",
+"kenneyrpg:creak2.ogg",
+"rpg:lock_02.ogg",
+"saege:Wobble 07.wav",
+"schwung:Swish 6.wav"
+],
+"schleife": false
+},
+"scharfschuss-3": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:creak3.ogg",
+"rpg:lock_03.ogg",
+"saege:Wobble 02.wav",
+"schwung:Swish 5.wav"
+],
+"schleife": false
+},
+"scharfschuss-4": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenney:impactWood_heavy_003.ogg",
+"rpg:lock_01.ogg",
+"saege:Wop 01.wav",
+"schwung:Swish 3.wav",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"scharfschuss-5": {
+"quellen": [
+"bolzen:crossbow.mp3",
+"kenney:impactWood_heavy_004.ogg",
+"rpg:lock_02.ogg",
+"saege:Wobble 07.wav",
+"schwung:Swish 2.wav",
+"wm:wood_squeak_02.ogg"
+],
+"schleife": false
+},
+"schaufel-1": {
+"quellen": [
+"bruch:bfh1_rock_falling_01.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"messer:Big Knife - Scrape 1.wav",
+"mud:mud_01.ogg",
+"mud:mud_06.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"schaufel-2": {
+"quellen": [
+"bruch:bfh1_rock_falling_02.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"messer:Big Knife - Scrape 2.wav",
+"mud:mud_02.ogg",
+"mud:mud_08.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"schaufel-3": {
+"quellen": [
+"bruch:bfh1_rock_falling_03.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"messer:Big Knife - Scrape 1.wav",
+"mud:mud_04.ogg",
+"mud:mud_09.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"schaufel-4": {
+"quellen": [
+"bruch:bfh1_rock_falling_04.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"messer:Big Knife - Scrape 2.wav",
+"mud:mud_05.ogg",
+"mud:mud_12.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"schritt-1": {
+"quellen": [
+"kenney:footstep_grass_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"kenneyrpg:footstep00.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"owl:grassy-footstep2.wav"
+],
+"schleife": false
+},
+"schritt-10": {
+"quellen": [
+"kenney:footstep_grass_004.ogg",
+"kenneyrpg:cloth2.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:footstep09.ogg",
+"owl:grassy-footstep3.wav"
+],
+"schleife": false
+},
+"schritt-11": {
+"quellen": [
+"kenney:footstep_grass_000.ogg",
+"kenneyrpg:cloth3.ogg",
+"kenneyrpg:footstep00.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"owl:grassy-footstep4.wav"
+],
+"schleife": false
+},
+"schritt-12": {
+"quellen": [
+"kenney:footstep_grass_001.ogg",
+"kenneyrpg:cloth4.ogg",
+"kenneyrpg:footstep01.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"owl:gassy-footstep1.wav"
+],
+"schleife": false
+},
+"schritt-2": {
+"quellen": [
+"kenney:footstep_grass_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"kenneyrpg:footstep01.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"owl:grassy-footstep3.wav"
+],
+"schleife": false
+},
+"schritt-3": {
+"quellen": [
+"kenney:footstep_grass_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:footstep02.ogg",
+"owl:grassy-footstep4.wav"
+],
+"schleife": false
+},
+"schritt-4": {
+"quellen": [
+"kenney:footstep_grass_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:footstep03.ogg",
+"owl:gassy-footstep1.wav"
+],
+"schleife": false
+},
+"schritt-5": {
+"quellen": [
+"kenney:footstep_grass_004.ogg",
+"kenneyrpg:cloth1.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:footstep04.ogg",
+"owl:grassy-footstep2.wav"
+],
+"schleife": false
+},
+"schritt-6": {
+"quellen": [
+"kenney:footstep_grass_000.ogg",
+"kenneyrpg:cloth2.ogg",
+"kenneyrpg:footstep05.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"owl:grassy-footstep3.wav"
+],
+"schleife": false
+},
+"schritt-7": {
+"quellen": [
+"kenney:footstep_grass_001.ogg",
+"kenneyrpg:cloth3.ogg",
+"kenneyrpg:footstep06.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"owl:grassy-footstep4.wav"
+],
+"schleife": false
+},
+"schritt-8": {
+"quellen": [
+"kenney:footstep_grass_002.ogg",
+"kenneyrpg:cloth4.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:footstep07.ogg",
+"owl:gassy-footstep1.wav"
+],
+"schleife": false
+},
+"schritt-9": {
+"quellen": [
+"kenney:footstep_grass_003.ogg",
+"kenneyrpg:cloth1.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:footstep08.ogg",
+"owl:grassy-footstep2.wav"
+],
+"schleife": false
+},
+"schritt-nass-1": {
+"quellen": [
+"kenney:footstep_grass_000.ogg",
+"kenneyrpg:footstep00.ogg",
+"mud:mud_01.ogg",
+"sfx2:sfx100v2_footstep_wet_01.ogg"
+],
+"schleife": false
+},
+"schritt-nass-10": {
+"quellen": [
+"kenney:footstep_grass_004.ogg",
+"kenneyrpg:footstep09.ogg",
+"mud:mud_14.ogg",
+"sfx2:sfx100v2_footstep_wet_01.ogg"
+],
+"schleife": false
+},
+"schritt-nass-2": {
+"quellen": [
+"kenney:footstep_grass_001.ogg",
+"kenneyrpg:footstep01.ogg",
+"mud:mud_02.ogg",
+"sfx2:sfx100v2_footstep_wet_02.ogg"
+],
+"schleife": false
+},
+"schritt-nass-3": {
+"quellen": [
+"kenney:footstep_grass_002.ogg",
+"kenneyrpg:footstep02.ogg",
+"mud:mud_04.ogg",
+"sfx2:sfx100v2_footstep_wet_03.ogg"
+],
+"schleife": false
+},
+"schritt-nass-4": {
+"quellen": [
+"kenney:footstep_grass_003.ogg",
+"kenneyrpg:footstep03.ogg",
+"mud:mud_05.ogg",
+"sfx2:sfx100v2_footstep_wet_01.ogg"
+],
+"schleife": false
+},
+"schritt-nass-5": {
+"quellen": [
+"kenney:footstep_grass_004.ogg",
+"kenneyrpg:footstep04.ogg",
+"mud:mud_06.ogg",
+"sfx2:sfx100v2_footstep_wet_02.ogg"
+],
+"schleife": false
+},
+"schritt-nass-6": {
+"quellen": [
+"kenney:footstep_grass_000.ogg",
+"kenneyrpg:footstep05.ogg",
+"mud:mud_08.ogg",
+"sfx2:sfx100v2_footstep_wet_03.ogg"
+],
+"schleife": false
+},
+"schritt-nass-7": {
+"quellen": [
+"kenney:footstep_grass_001.ogg",
+"kenneyrpg:footstep06.ogg",
+"mud:mud_09.ogg",
+"sfx2:sfx100v2_footstep_wet_01.ogg"
+],
+"schleife": false
+},
+"schritt-nass-8": {
+"quellen": [
+"kenney:footstep_grass_002.ogg",
+"kenneyrpg:footstep07.ogg",
+"mud:mud_12.ogg",
+"sfx2:sfx100v2_footstep_wet_02.ogg"
+],
+"schleife": false
+},
+"schritt-nass-9": {
+"quellen": [
+"kenney:footstep_grass_003.ogg",
+"kenneyrpg:footstep08.ogg",
+"mud:mud_13.ogg",
+"sfx2:sfx100v2_footstep_wet_03.ogg"
+],
+"schleife": false
+},
+"schritt-stein-1": {
+"quellen": [
+"kenney:footstep_concrete_000.ogg",
+"kenneyrpg:footstep03.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"schritt-stein-10": {
+"quellen": [
+"kenney:footstep_concrete_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:footstep02.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"schritt-stein-11": {
+"quellen": [
+"kenney:footstep_concrete_000.ogg",
+"kenneyrpg:footstep03.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"schritt-stein-12": {
+"quellen": [
+"kenney:footstep_concrete_001.ogg",
+"kenneyrpg:footstep04.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"schritt-stein-2": {
+"quellen": [
+"kenney:footstep_concrete_001.ogg",
+"kenneyrpg:footstep04.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"schritt-stein-3": {
+"quellen": [
+"kenney:footstep_concrete_002.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:footstep05.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"schritt-stein-4": {
+"quellen": [
+"kenney:footstep_concrete_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:footstep06.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"schritt-stein-5": {
+"quellen": [
+"kenney:footstep_concrete_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:footstep07.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"schritt-stein-6": {
+"quellen": [
+"kenney:footstep_concrete_000.ogg",
+"kenneyrpg:footstep08.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"schritt-stein-7": {
+"quellen": [
+"kenney:footstep_concrete_001.ogg",
+"kenneyrpg:footstep09.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"sfx2:sfx100v2_stones_03.ogg"
+],
+"schleife": false
+},
+"schritt-stein-8": {
+"quellen": [
+"kenney:footstep_concrete_002.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:footstep00.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"schritt-stein-9": {
+"quellen": [
+"kenney:footstep_concrete_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:footstep01.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"schwert-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"rpg:blade_01.ogg",
+"schwung:Classic Swish 1.wav"
+],
+"schleife": false
+},
+"schwert-10": {
+"quellen": [
+"kenney:impactPunch_medium_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"rpg:blade_01.ogg",
+"schwung:Classic Swish 1.wav",
+"wilma:jump2.wav"
+],
+"schleife": false
+},
+"schwert-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"rpg:blade_02.ogg",
+"schwung:Classic Swish 2.wav",
+"wilma:attack1.wav"
+],
+"schleife": false
+},
+"schwert-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"rpg:blade_03.ogg",
+"schwung:Classic Swish 3.wav"
+],
+"schleife": false
+},
+"schwert-4": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"rpg:blade_01.ogg",
+"schwung:Swish 1.wav",
+"wilma:attack2.wav"
+],
+"schleife": false
+},
+"schwert-5": {
+"quellen": [
+"kenney:impactPunch_heavy_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"rpg:blade_02.ogg",
+"schwung:Swish 2.wav"
+],
+"schleife": false
+},
+"schwert-6": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"rpg:blade_03.ogg",
+"schwung:Swish 3.wav",
+"wilma:attack3.wav"
+],
+"schleife": false
+},
+"schwert-7": {
+"quellen": [
+"kenney:impactPunch_medium_001.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"rpg:blade_01.ogg",
+"schwung:Swish 5.wav"
+],
+"schleife": false
+},
+"schwert-8": {
+"quellen": [
+"kenney:impactPunch_medium_002.ogg",
+"kenneyrpg:dropLeather.ogg",
+"kenneyrpg:knifeSlice2.ogg",
+"rpg:blade_02.ogg",
+"schwung:Swish 6.wav",
+"wilma:jump1.wav"
+],
+"schleife": false
+},
+"schwert-9": {
+"quellen": [
+"kenney:impactPunch_medium_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"kenneyrpg:knifeSlice.ogg",
+"rpg:blade_03.ogg",
+"schwung:Gentle Swish.wav"
+],
+"schleife": false
+},
+"seuche-platzt-1": {
+"quellen": [
+"kenney:impactSoft_heavy_000.ogg",
+"mud:mud_01.ogg",
+"nass:slime_01.ogg",
+"nass:slime_04.ogg",
+"nass:splash_02.ogg",
+"nass:splash_04.ogg",
+"tier:burble_01.ogg"
+],
+"schleife": false
+},
+"seuche-platzt-2": {
+"quellen": [
+"kenney:impactSoft_heavy_001.ogg",
+"mud:mud_02.ogg",
+"nass:slime_02.ogg",
+"nass:slime_05.ogg",
+"nass:splash_06.ogg",
+"nass:splash_10.ogg",
+"tier:burble_02.ogg"
+],
+"schleife": false
+},
+"seuche-platzt-3": {
+"quellen": [
+"kenney:impactSoft_heavy_002.ogg",
+"mud:mud_04.ogg",
+"nass:slime_03.ogg",
+"nass:slime_06.ogg",
+"nass:splash_09.ogg",
+"nass:splash_14.ogg",
+"tier:burble_01.ogg"
+],
+"schleife": false
+},
+"seuche-platzt-4": {
+"quellen": [
+"kenney:impactSoft_heavy_003.ogg",
+"mud:mud_05.ogg",
+"mud:mud_19.ogg",
+"nass:slime_04.ogg",
+"nass:slime_09.ogg",
+"nass:splash_15.ogg",
+"tier:burble_02.ogg"
+],
+"schleife": false
+},
+"seuche-stimme-1": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"nass:bubble_01.ogg",
+"nass:loop_bubbles_1.ogg",
+"nass:slime_01.ogg"
+],
+"schleife": false
+},
+"seuche-stimme-2": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"nass:bubble_02.ogg",
+"nass:loop_bubbles_1.ogg",
+"nass:slime_02.ogg"
+],
+"schleife": false
+},
+"seuche-stimme-3": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"nass:bubble_01.ogg",
+"nass:loop_bubbles_1.ogg",
+"nass:slime_03.ogg"
+],
+"schleife": false
+},
+"seuche-stimme-4": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"nass:bubble_02.ogg",
+"nass:loop_bubbles_1.ogg",
+"nass:slime_04.ogg"
+],
+"schleife": false
+},
+"seuche-stimme-5": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"nass:bubble_01.ogg",
+"nass:loop_bubbles_1.ogg",
+"nass:slime_05.ogg"
+],
+"schleife": false
+},
+"stab-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"schwung:Swish 2.wav",
+"vcsl:HB_1.wav",
+"vcsl:glass1_D#4_Slow_1_Main.wav",
+"wm:wood_hit_01.ogg"
+],
+"schleife": false
+},
+"stab-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"schwung:Swish 3.wav",
+"vcsl:HB_2.wav",
+"vcsl:glass3_A#4_Fast_1_Main.wav",
+"wilma:attack1.wav",
+"wm:wood_hit_02.ogg"
+],
+"schleife": false
+},
+"stab-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"schwung:Swish 5.wav",
+"vcsl:HB_3.wav",
+"vcsl:glass2_F#4_Fast_1_Main.wav",
+"wm:wood_hit_03.ogg"
+],
+"schleife": false
+},
+"stab-4": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"schwung:Swish 6.wav",
+"vcsl:HB_1.wav",
+"vcsl:glass1_D#4_Slow_1_Main.wav",
+"wilma:attack2.wav",
+"wm:wood_hit_04.ogg"
+],
+"schleife": false
+},
+"stab-5": {
+"quellen": [
+"kenney:impactPunch_heavy_004.ogg",
+"schwung:Gentle Swish.wav",
+"vcsl:HB_2.wav",
+"vcsl:glass3_A#4_Fast_1_Main.wav",
+"wm:wood_hit_06.ogg"
+],
+"schleife": false
+},
+"stab-6": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"schwung:Classic Swish 1.wav",
+"vcsl:HB_3.wav",
+"vcsl:glass1_D#4_Slow_1_Main.wav",
+"wilma:attack3.wav",
+"wm:wood_hit_07.ogg"
+],
+"schleife": false
+},
+"stein-bruch-1": {
+"quellen": [
+"bang:bang_03.ogg",
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"bruch:bfh1_rock_falling_09.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"rpg:stones_01.ogg",
+"rpg:stones_02.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"stein-bruch-2": {
+"quellen": [
+"bang:bang_07.ogg",
+"bruch:bfh1_rock_breaking_02.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"bruch:bfh1_rock_falling_08.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"rpg:stones_02.ogg",
+"rpg:stones_03.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"stein-bruch-3": {
+"quellen": [
+"bang:bang_08.ogg",
+"bruch:bfh1_rock_breaking_03.ogg",
+"bruch:bfh1_rock_falling_02.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"bruch:bfh1_rock_falling_08.ogg",
+"bruch:bfh1_rock_falling_09.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"rpg:stones_03.ogg",
+"rpg:stones_04.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"stein-bruch-4": {
+"quellen": [
+"bang:bang_10.ogg",
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_01.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"bruch:bfh1_rock_falling_08.ogg",
+"bruch:bfh1_rock_falling_09.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactMining_004.ogg",
+"rpg:stones_04.ogg",
+"sfx2:sfx100v2_stones_01.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"stein-gebaut-1": {
+"quellen": [
+"kenney:impactMining_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"owl:scrape1.wav",
+"rpg:stones_01.ogg",
+"schleif:scrape-1.ogg",
+"wm:tools_04.ogg"
+],
+"schleife": false
+},
+"stein-gebaut-2": {
+"quellen": [
+"kenney:impactMining_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"owl:scrape2.wav",
+"rpg:stones_02.ogg",
+"schleif:scrape-2.ogg",
+"wm:tools_08.ogg"
+],
+"schleife": false
+},
+"stein-gebaut-3": {
+"quellen": [
+"kenney:impactMining_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"owl:scrape1.wav",
+"rpg:stones_03.ogg",
+"schleif:scrape-1.ogg",
+"wm:tools_09.ogg"
+],
+"schleife": false
+},
+"stein-gebaut-4": {
+"quellen": [
+"kenney:impactMining_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"owl:scrape2.wav",
+"rpg:stones_04.ogg",
+"schleif:scrape-2.ogg",
+"wm:tools_04.ogg"
+],
+"schleife": false
+},
+"stein-gebaut-5": {
+"quellen": [
+"kenney:impactMining_004.ogg",
+"kenney:impactSoft_heavy_004.ogg",
+"owl:scrape1.wav",
+"schleif:scrape-1.ogg",
+"sfx2:sfx100v2_stones_01.ogg",
+"wm:tools_08.ogg"
+],
+"schleife": false
+},
+"stein-schlag-1": {
+"quellen": [
+"bruch:bfh1_rock_falling_04.ogg",
+"kenney:impactMining_000.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"stein-schlag-2": {
+"quellen": [
+"bruch:bfh1_rock_falling_05.ogg",
+"kenney:impactMining_001.ogg",
+"rpg:stones_02.ogg"
+],
+"schleife": false
+},
+"stein-schlag-3": {
+"quellen": [
+"bruch:bfh1_rock_falling_06.ogg",
+"kenney:impactMining_002.ogg",
+"rpg:stones_03.ogg"
+],
+"schleife": false
+},
+"stein-schlag-4": {
+"quellen": [
+"bruch:bfh1_rock_falling_07.ogg",
+"kenney:impactMining_003.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"stein-schlag-5": {
+"quellen": [
+"bruch:bfh1_rock_falling_08.ogg",
+"kenney:impactMining_004.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"stein-schlag-6": {
+"quellen": [
+"bruch:bfh1_rock_falling_09.ogg",
+"kenney:impactMining_000.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"stein-schlag-7": {
+"quellen": [
+"bruch:bfh1_rock_falling_04.ogg",
+"kenney:impactMining_001.ogg",
+"sfx2:sfx100v2_stones_03.ogg"
+],
+"schleife": false
+},
+"stein-schlag-8": {
+"quellen": [
+"bruch:bfh1_rock_falling_05.ogg",
+"kenney:impactMining_002.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"stein-treffer-1": {
+"quellen": [
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_03.ogg",
+"kenney:impactMining_000.ogg",
+"rpg:stones_04.ogg"
+],
+"schleife": false
+},
+"stein-treffer-2": {
+"quellen": [
+"bruch:bfh1_rock_breaking_02.ogg",
+"bruch:bfh1_rock_falling_04.ogg",
+"kenney:impactMining_001.ogg",
+"sfx2:sfx100v2_stones_01.ogg"
+],
+"schleife": false
+},
+"stein-treffer-3": {
+"quellen": [
+"bruch:bfh1_rock_breaking_03.ogg",
+"bruch:bfh1_rock_falling_05.ogg",
+"kenney:impactMining_002.ogg",
+"sfx2:sfx100v2_stones_02.ogg"
+],
+"schleife": false
+},
+"stein-treffer-4": {
+"quellen": [
+"bruch:bfh1_rock_breaking_01.ogg",
+"bruch:bfh1_rock_falling_06.ogg",
+"kenney:impactMining_003.ogg",
+"sfx2:sfx100v2_stones_03.ogg"
+],
+"schleife": false
+},
+"stein-treffer-5": {
+"quellen": [
+"bruch:bfh1_rock_breaking_02.ogg",
+"bruch:bfh1_rock_falling_07.ogg",
+"kenney:impactMining_004.ogg",
+"rpg:stones_01.ogg"
+],
+"schleife": false
+},
+"sternchen-1": {
+"quellen": [
+"kenney:impactGlass_light_000.ogg",
+"vcsl:BowedPsaltery_D5_Main_Pluck_rr1.wav",
+"vcsl:HB_1.wav"
+],
+"schleife": false
+},
+"sternchen-2": {
+"quellen": [
+"kenney:impactGlass_light_001.ogg",
+"vcsl:BowedPsaltery_E5_Main_Pluck_rr1.wav",
+"vcsl:HB_2.wav"
+],
+"schleife": false
+},
+"sternchen-3": {
+"quellen": [
+"kenney:impactGlass_light_002.ogg",
+"vcsl:BowedPsaltery_C5_Main_Pluck_rr1.wav",
+"vcsl:HB_3.wav"
+],
+"schleife": false
+},
+"sternchen-4": {
+"quellen": [
+"kenney:impactGlass_light_003.ogg",
+"vcsl:BowedPsaltery_F#5_Main_Pluck_rr3.wav",
+"vcsl:HB_1.wav"
+],
+"schleife": false
+},
+"tor-auf-1": {
+"quellen": [
+"kenney:impactWood_heavy_000.ogg",
+"kenneyrpg:creak1.ogg",
+"rpg:lock_01.ogg",
+"sfx:door_01.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"tor-auf-2": {
+"quellen": [
+"kenney:impactWood_heavy_001.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:doorOpen_2.ogg",
+"rpg:lock_02.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"tor-auf-3": {
+"quellen": [
+"kenney:impactWood_heavy_002.ogg",
+"kenneyrpg:creak3.ogg",
+"rpg:lock_03.ogg",
+"sfx:door_02.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"tor-zu-1": {
+"quellen": [
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenneyrpg:creak2.ogg",
+"kenneyrpg:doorOpen_1.ogg",
+"rpg:chain_01.ogg",
+"wm:metal_close_01.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"tor-zu-2": {
+"quellen": [
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"kenneyrpg:creak3.ogg",
+"rpg:chain_02.ogg",
+"sfx:door_02.ogg",
+"wm:metal_close_01.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"tor-zu-3": {
+"quellen": [
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"rpg:chain_03.ogg",
+"sfx:door_01.ogg",
+"wm:metal_close_01.ogg",
+"wm:wood_slam_03.ogg",
+"wm:wood_squeak_01.ogg"
+],
+"schleife": false
+},
+"totengraeber-1": {
+"quellen": [
+"bestie:Voice 3.wav",
+"kenney:impactPlate_light_000.ogg",
+"mud:mud_01.ogg"
+],
+"schleife": false
+},
+"totengraeber-2": {
+"quellen": [
+"bestie:Voice.wav",
+"kenney:impactPlate_light_001.ogg",
+"mud:mud_02.ogg"
+],
+"schleife": false
+},
+"totengraeber-3": {
+"quellen": [
+"bestie:Voice 1.wav",
+"kenney:impactPlate_light_002.ogg",
+"mud:mud_04.ogg"
+],
+"schleife": false
+},
+"totengraeber-4": {
+"quellen": [
+"bestie:Voice 2.wav",
+"kenney:impactPlate_light_003.ogg",
+"mud:mud_05.ogg"
+],
+"schleife": false
+},
+"trommler-1": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr2.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr3.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr2.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr2.wav"
+],
+"schleife": false
+},
+"trommler-2": {
+"quellen": [
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr2.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr3.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr2.wav"
+],
+"schleife": false
+},
+"trommler-3": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr2.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr2.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr2.wav"
+],
+"schleife": false
+},
+"trommler-4": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr2.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr3.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr2.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr2.wav"
+],
+"schleife": false
+},
+"trommler-5": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl3_rr3.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr1.wav",
+"vcsl:RopeSnare_hi_sn_Main_vl4_rr2.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr1.wav",
+"vcsl:RopeSnare_low_ns_Main_vl2_rr2.wav"
+],
+"schleife": false
+},
+"tubist-1": {
+"quellen": [
+"vsco:Tuba3_sus_A#1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav"
+],
+"schleife": false
+},
+"tubist-2": {
+"quellen": [
+"vsco:Tuba3_stac_D#1_v2_rr3_Sum.wav",
+"vsco:Tuba3_sus_A#0_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav"
+],
+"schleife": false
+},
+"tubist-3": {
+"quellen": [
+"vsco:Tuba3_sus_A#0_v2_rr1_Mid.wav",
+"vsco:Tuba3_sus_A#0_v3_rr1_Mid.wav"
+],
+"schleife": false
+},
+"tubist-4": {
+"quellen": [
+"vsco:Tuba3_stac_D#1_v2_rr1_Sum.wav",
+"vsco:Tuba3_stac_F1_v2_rr3_Sum.wav",
+"vsco:Tuba3_sus_A#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_F1_v2_rr1_Mid.wav"
+],
+"schleife": false
+},
+"tubist-5": {
+"quellen": [
+"vsco:Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"vsco:Tuba3_sus_F1_v3_rr1_Mid.wav"
+],
+"schleife": false
+},
+"turm-gebaut-1": {
+"quellen": [
+"kenney:impactMining_000.ogg",
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenneyrpg:creak1.ogg",
+"rpg:chain_01.ogg",
+"rpg:stones_01.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_hit_01.ogg",
+"wm:wood_hit_02.ogg",
+"wm:wood_hit_03.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_slam_01.ogg"
+],
+"schleife": false
+},
+"turm-gebaut-2": {
+"quellen": [
+"bruch:bfh1_wood_hit_03.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"kenneyrpg:creak2.ogg",
+"rpg:chain_02.ogg",
+"rpg:stones_02.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_hit_04.ogg",
+"wm:wood_hit_06.ogg",
+"wm:wood_hit_07.ogg",
+"wm:wood_hit_08.ogg",
+"wm:wood_slam_02.ogg"
+],
+"schleife": false
+},
+"turm-gebaut-3": {
+"quellen": [
+"bruch:bfh1_wood_hit_03.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"kenneyrpg:creak3.ogg",
+"rpg:chain_03.ogg",
+"rpg:stones_03.ogg",
+"sfx2:sfx100v2_wood_01.ogg",
+"sfx2:sfx100v2_wood_02.ogg",
+"wm:hammer_01.ogg",
+"wm:hammer_02.ogg",
+"wm:hammer_03.ogg",
+"wm:hammer_04.ogg",
+"wm:wood_hit_08.ogg",
+"wm:wood_slam_03.ogg"
+],
+"schleife": false
+},
+"umgebung-abend-1": {
+"quellen": [
+"natur:crickets.m4a",
+"natur:forest.m4a",
+"natur:wind.m4a"
+],
+"schleife": false
+},
+"umgebung-abend-2": {
+"quellen": [
+"natur:crickets.m4a",
+"natur:forest.m4a",
+"natur:wind.m4a"
+],
+"schleife": false
+},
+"umgebung-abend-3": {
+"quellen": [
+"natur:crickets.m4a",
+"natur:forest.m4a",
+"natur:wind.m4a"
+],
+"schleife": false
+},
+"umgebung-bach-1": {
+"quellen": [
+"natur:birds.m4a",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"umgebung-bach-2": {
+"quellen": [
+"natur:birds.m4a",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"umgebung-bach-3": {
+"quellen": [
+"natur:birds.m4a",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"umgebung-bach-nacht-1": {
+"quellen": [
+"natur:crickets.m4a",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"umgebung-bach-nacht-2": {
+"quellen": [
+"natur:crickets.m4a",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"umgebung-berg-1": {
+"quellen": [
+"natur:forest.m4a",
+"natur:wind.m4a",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-berg-2": {
+"quellen": [
+"natur:forest.m4a",
+"natur:wind.m4a",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-gruft-1": {
+"quellen": [
+"terra:cave.ogg",
+"tropfen:water drops.mp3"
+],
+"schleife": false
+},
+"umgebung-gruft-2": {
+"quellen": [
+"terra:cave.ogg",
+"tropfen:water drops.mp3"
+],
+"schleife": false
+},
+"umgebung-heute-1": {
+"quellen": [
+"natur:birds.m4a",
+"natur:night_city.m4a",
+"sfx2:sfx100v2_loop_highway.ogg"
+],
+"schleife": false
+},
+"umgebung-heute-2": {
+"quellen": [
+"natur:birds.m4a",
+"natur:night_city.m4a",
+"sfx2:sfx100v2_loop_highway.ogg"
+],
+"schleife": false
+},
+"umgebung-hoehle-1": {
+"quellen": [
+"terra:cave.ogg",
+"tropfen:water drops.mp3",
+"weichsel:VistulaShort_0.mp3"
+],
+"schleife": false
+},
+"umgebung-hoehle-2": {
+"quellen": [
+"terra:cave.ogg",
+"tropfen:water drops.mp3",
+"weichsel:VistulaShort_0.mp3"
+],
+"schleife": false
+},
+"umgebung-kapelle-1": {
+"quellen": [
+"natur:singing_bowl.m4a",
+"terra:waves.ogg",
+"tropfen:water drops.mp3"
+],
+"schleife": false
+},
+"umgebung-kapelle-2": {
+"quellen": [
+"natur:singing_bowl.m4a",
+"terra:waves.ogg",
+"tropfen:water drops.mp3"
+],
+"schleife": false
+},
+"umgebung-keller-1": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"natur:wind.m4a",
+"terra:indoor.ogg"
+],
+"schleife": false
+},
+"umgebung-keller-2": {
+"quellen": [
+"fackel:torchBurning.ogg",
+"natur:wind.m4a",
+"terra:indoor.ogg"
+],
+"schleife": false
+},
+"umgebung-nacht-1": {
+"quellen": [
+"natur:crickets.m4a",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-nacht-2": {
+"quellen": [
+"natur:crickets.m4a",
+"owl:night-crickets-ambience-on-rural-property.wav",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-nacht-3": {
+"quellen": [
+"natur:crickets.m4a",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-nacht-4": {
+"quellen": [
+"natur:crickets.m4a",
+"owl:night-crickets-ambience-on-rural-property.wav",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-nebel-1": {
+"quellen": [
+"natur:singing_bowl.m4a",
+"natur:wind.m4a",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-nebel-2": {
+"quellen": [
+"natur:singing_bowl.m4a",
+"natur:wind.m4a",
+"terra:wind.ogg"
+],
+"schleife": false
+},
+"umgebung-regen-1": {
+"quellen": [
+"natur:rain_heavy.m4a",
+"natur:rain_light.m4a"
+],
+"schleife": false
+},
+"umgebung-regen-2": {
+"quellen": [
+"natur:rain_light.m4a",
+"natur:rain_roof.m4a"
+],
+"schleife": false
+},
+"umgebung-regen-3": {
+"quellen": [
+"natur:rain_heavy.m4a",
+"natur:rain_light.m4a"
+],
+"schleife": false
+},
+"umgebung-stollen-1": {
+"quellen": [
+"nass:loop_water_01.ogg",
+"terra:indoor.ogg",
+"tropfen:water drops.mp3"
+],
+"schleife": false
+},
+"umgebung-stollen-2": {
+"quellen": [
+"nass:loop_water_02.ogg",
+"terra:cave.ogg",
+"tropfen:water drops.mp3"
+],
+"schleife": false
+},
+"umgebung-tag-1": {
+"quellen": [
+"natur:birds.m4a",
+"natur:wind.m4a"
+],
+"schleife": false
+},
+"umgebung-tag-2": {
+"quellen": [
+"natur:forest.m4a",
+"natur:wind.m4a"
+],
+"schleife": false
+},
+"umgebung-tag-3": {
+"quellen": [
+"natur:wind.m4a",
+"vogel:birds-isaiah658_0.ogg"
+],
+"schleife": false
+},
+"umgebung-tag-4": {
+"quellen": [
+"natur:wind.m4a",
+"terra:forest.ogg"
+],
+"schleife": false
+},
+"walkuere-treffer-1": {
+"quellen": [
+"kenney:impactMetal_heavy_000.ogg",
+"kenney:impactMining_000.ogg",
+"kenney:impactPunch_heavy_000.ogg",
+"rpg:blade_01.ogg",
+"schwung:Twirl Smol 1.wav",
+"vcsl:HB_1.wav"
+],
+"schleife": false
+},
+"walkuere-treffer-2": {
+"quellen": [
+"kenney:impactMetal_heavy_001.ogg",
+"kenney:impactMining_001.ogg",
+"kenney:impactPunch_heavy_001.ogg",
+"rpg:blade_02.ogg",
+"schwung:Twirl Smol 2.wav",
+"vcsl:HB_2.wav"
+],
+"schleife": false
+},
+"walkuere-treffer-3": {
+"quellen": [
+"kenney:impactMetal_heavy_002.ogg",
+"kenney:impactMining_002.ogg",
+"kenney:impactPunch_heavy_002.ogg",
+"rpg:blade_03.ogg",
+"schwung:Twirl Smol 3.wav",
+"vcsl:HB_3.wav"
+],
+"schleife": false
+},
+"walkuere-treffer-4": {
+"quellen": [
+"kenney:impactMetal_heavy_003.ogg",
+"kenney:impactMining_003.ogg",
+"kenney:impactPunch_heavy_003.ogg",
+"rpg:blade_01.ogg",
+"schwung:Twirl Smol 4.wav",
+"vcsl:HB_1.wav"
+],
+"schleife": false
+},
+"walkuere-treffer-5": {
+"quellen": [
+"kenney:impactMetal_heavy_004.ogg",
+"kenney:impactMining_004.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"rpg:blade_02.ogg",
+"schwung:Twirl Smol 5.wav",
+"vcsl:HB_2.wav"
+],
+"schleife": false
+},
+"walkuerensturm-1": {
+"quellen": [
+"ruf:weirdwarriornosieslol.mp3",
+"schwung:Twirl Smol 1.wav",
+"schwung:Twirl Smol 2.wav",
+"schwung:Twirl Smol 3.wav",
+"schwung:Twirl Smol 4.wav",
+"schwung:Twirl Smol 5.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr2_Sum.wav",
+"vcsl:susCymb1_cresc_2s.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:MOHorn_sus_F2_v3_1.wav",
+"vsco:VlnEns_Trem_A3_v2.wav",
+"vsco:VlnEns_Trem_C4_v2.wav",
+"vsco:VlnEns_Trem_E4_v2.wav",
+"vsco:tenortbn_sus_A#1_v2_1.wav",
+"vsco:tenortbn_sus_D#1_v3_1.wav",
+"vsco:tenortbn_sus_D2_v3_1.wav",
+"vsco:tenortbn_sus_F1_v3_1.wav",
+"vsco:tenortbn_sus_F2_v2_1.wav"
+],
+"schleife": false
+},
+"wilma-faellt-1": {
+"quellen": [
+"bruch:bfh1_metal_falling_02.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"owl:breath-female2.wav",
+"wilma:damaged1.wav",
+"wm:metal_falling_02.ogg"
+],
+"schleife": false
+},
+"wilma-faellt-2": {
+"quellen": [
+"bruch:bfh1_metal_falling_01.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"owl:breath-female2.wav",
+"wilma3:damaged1.wav",
+"wm:metal_falling_01.ogg"
+],
+"schleife": false
+},
+"wilma-verletzt-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"wilma:damaged1.wav"
+],
+"schleife": false
+},
+"wilma-verletzt-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenneyrpg:handleSmallLeather2.ogg",
+"wilma:damaged2.wav"
+],
+"schleife": false
+},
+"wilma-verletzt-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenneyrpg:dropLeather.ogg",
+"wilma:damaged3.wav"
+],
+"schleife": false
+},
+"wilma-verletzt-4": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"kenneyrpg:clothBelt.ogg",
+"wilma3:damaged1.wav"
+],
+"schleife": false
+},
+"wilma-verletzt-5": {
+"quellen": [
+"kenney:impactPunch_heavy_004.ogg",
+"kenneyrpg:clothBelt2.ogg",
+"wilma3:damaged2.wav"
+],
+"schleife": false
+},
+"wilma-verletzt-6": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"kenneyrpg:handleSmallLeather.ogg",
+"wilma3:damaged3.wav"
+],
+"schleife": false
+},
+"windschritt-1": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"schwung:Classic Swish 1.wav",
+"schwung:Twirl 2.wav",
+"wind1:wind woosh loop.ogg"
+],
+"schleife": false
+},
+"windschritt-2": {
+"quellen": [
+"kenneyrpg:cloth2.ogg",
+"schwung:Classic Swish 2.wav",
+"schwung:Twirl 3.wav",
+"wind1:wind woosh loop.ogg"
+],
+"schleife": false
+},
+"windschritt-3": {
+"quellen": [
+"kenneyrpg:cloth3.ogg",
+"schwung:Classic Swish 3.wav",
+"schwung:Combo 2.wav",
+"wind1:wind woosh loop.ogg"
+],
+"schleife": false
+},
+"wut-voll-1": {
+"quellen": [
+"vcsl:BDrumNew_hit_v5_rr1_Sum.wav",
+"vcsl:BDrumNew_hit_v5_rr2_Sum.wav",
+"vcsl:BDrumNew_hit_v7_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr1_Sum.wav",
+"vcsl:HDrumL_Hit_v2_rr2_Sum.wav",
+"vcsl:HDrumL_Hit_v3_rr1_Sum.wav",
+"vsco:MOHorn_sus_A2_v3_1.wav",
+"vsco:MOHorn_sus_C3_v4_1.wav",
+"vsco:MOHorn_sus_D2_v4_1.wav",
+"vsco:tenortbn_sus_C#1_v2_1.wav"
+],
+"schleife": false
+},
+"zombie-atem-1": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"kenneyrpg:cloth1.ogg",
+"mud:mud_01.ogg"
+],
+"schleife": false
+},
+"zombie-atem-2": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"kenneyrpg:cloth2.ogg",
+"mud:mud_02.ogg"
+],
+"schleife": false
+},
+"zombie-atem-3": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"kenneyrpg:cloth3.ogg",
+"mud:mud_04.ogg"
+],
+"schleife": false
+},
+"zombie-atem-4": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"kenneyrpg:cloth4.ogg",
+"mud:mud_05.ogg"
+],
+"schleife": false
+},
+"zombie-atem-5": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"kenneyrpg:cloth1.ogg",
+"mud:mud_06.ogg"
+],
+"schleife": false
+},
+"zombie-atem-6": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg",
+"kenneyrpg:cloth2.ogg",
+"mud:mud_08.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-1": {
+"quellen": [
+"moans:darsycho__zombie-moans_0.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-10": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-2": {
+"quellen": [
+"moans:darsycho__zombie-moans_0.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-3": {
+"quellen": [
+"bestie:Voice 3.wav"
+],
+"schleife": false
+},
+"zombie-murmeln-4": {
+"quellen": [
+"moans:darsycho__zombie-moans_0.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-5": {
+"quellen": [
+"bestie:Voice 3.wav"
+],
+"schleife": false
+},
+"zombie-murmeln-6": {
+"quellen": [
+"bestie:Voice.wav"
+],
+"schleife": false
+},
+"zombie-murmeln-7": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-8": {
+"quellen": [
+"ghoul:hungry-ghoul_0.ogg"
+],
+"schleife": false
+},
+"zombie-murmeln-9": {
+"quellen": [
+"bestie:Voice 2.wav"
+],
+"schleife": false
+},
+"zombie-stoehnen-1": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"stoehnen:undead-1.ogg"
+],
+"schleife": false
+},
+"zombie-stoehnen-2": {
+"quellen": [
+"kenneyrpg:cloth2.ogg",
+"stoehnen:undead-2.ogg"
+],
+"schleife": false
+},
+"zombie-stoehnen-3": {
+"quellen": [
+"kenneyrpg:cloth3.ogg",
+"stoehnen:undead-3.ogg"
+],
+"schleife": false
+},
+"zombie-stoehnen-4": {
+"quellen": [
+"kenneyrpg:cloth4.ogg",
+"stoehnen:undead-4.ogg"
+],
+"schleife": false
+},
+"zombie-stoehnen-5": {
+"quellen": [
+"kenneyrpg:cloth1.ogg",
+"moans:darsycho__zombie-moans_0.ogg"
+],
+"schleife": false
+},
+"zombie-stoehnen-6": {
+"quellen": [
+"kenneyrpg:cloth2.ogg",
+"moans:darsycho__zombie-moans_0.ogg"
+],
+"schleife": false
+},
+"zombie-tod-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth1.ogg",
+"zyell:zombieDeath1.wav"
+],
+"schleife": false
+},
+"zombie-tod-10": {
+"quellen": [
+"fauchen:monster-snarl-attack.ogg",
+"kenney:impactPunch_heavy_004.ogg",
+"kenney:impactPunch_medium_004.ogg",
+"kenney:impactSoft_heavy_004.ogg",
+"kenneyrpg:cloth2.ogg"
+],
+"schleife": false
+},
+"zombie-tod-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth2.ogg",
+"zyell:zombieDeath2.wav"
+],
+"schleife": false
+},
+"zombie-tod-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenneyrpg:cloth3.ogg",
+"zyell:zombieDeath3.wav"
+],
+"schleife": false
+},
+"zombie-tod-4": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"kenney:impactPunch_medium_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenneyrpg:cloth4.ogg",
+"zyell:zombieDeath4.wav"
+],
+"schleife": false
+},
+"zombie-tod-5": {
+"quellen": [
+"kenney:impactPunch_heavy_004.ogg",
+"kenney:impactPunch_medium_004.ogg",
+"kenney:impactSoft_heavy_004.ogg",
+"kenneyrpg:cloth1.ogg",
+"tod:2.ogg"
+],
+"schleife": false
+},
+"zombie-tod-6": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"kenney:impactPunch_medium_000.ogg",
+"kenney:impactSoft_heavy_000.ogg",
+"kenneyrpg:cloth2.ogg",
+"tod:4.ogg"
+],
+"schleife": false
+},
+"zombie-tod-7": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"kenney:impactPunch_medium_001.ogg",
+"kenney:impactSoft_heavy_001.ogg",
+"kenneyrpg:cloth3.ogg",
+"tod:5.ogg"
+],
+"schleife": false
+},
+"zombie-tod-8": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"kenney:impactPunch_medium_002.ogg",
+"kenney:impactSoft_heavy_002.ogg",
+"kenneyrpg:cloth4.ogg",
+"tod:6.ogg"
+],
+"schleife": false
+},
+"zombie-tod-9": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"kenney:impactPunch_medium_003.ogg",
+"kenney:impactSoft_heavy_003.ogg",
+"kenneyrpg:cloth1.ogg",
+"moans:darsycho__zombie-moans_0.ogg"
+],
+"schleife": false
+},
+"zombie-verletzt-1": {
+"quellen": [
+"kenney:impactPunch_heavy_000.ogg",
+"nass:slime_01.ogg",
+"zyell:zombieYell1.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-2": {
+"quellen": [
+"kenney:impactPunch_heavy_001.ogg",
+"nass:slime_02.ogg",
+"zyell:zombieYell2.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-3": {
+"quellen": [
+"kenney:impactPunch_heavy_002.ogg",
+"nass:slime_03.ogg",
+"zyell:zombieYell3.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-4": {
+"quellen": [
+"kenney:impactPunch_heavy_003.ogg",
+"nass:slime_04.ogg",
+"zyell:zombieYell4.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-5": {
+"quellen": [
+"kenney:impactPunch_heavy_004.ogg",
+"nass:slime_05.ogg",
+"zyell:zombieYell5.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-6": {
+"quellen": [
+"kenney:impactPunch_medium_000.ogg",
+"nass:slime_06.ogg",
+"zyell:zombieYell8.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-7": {
+"quellen": [
+"kenney:impactPunch_medium_001.ogg",
+"nass:slime_09.ogg",
+"zyell:zombieYell9.wav"
+],
+"schleife": false
+},
+"zombie-verletzt-8": {
+"quellen": [
+"kenney:impactPunch_medium_002.ogg",
+"nass:slime_10.ogg",
+"zyell:zombieYell10.wav"
+],
+"schleife": false
+}
+}

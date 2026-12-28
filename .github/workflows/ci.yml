@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Projekt, Level und Prefabs prüfen
-        run: python3 tests/check_project.py
+        run: python3 tests/check_project.py && python3 tests/check_audio.py
       - name: Handbuch, Verweise und Bilder prüfen
         run: python3 tests/check_docs.py
       - name: Geodaten-Download testen
@@ -40,7 +40,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test story_test sturm_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/story_test && build/sturm_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test story_test sturm_test audio_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/story_test && build/sturm_test && build/audio_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
