@@ -1,3 +1,4 @@
+#include <fuhglgraphics/procedural/detail_materials.hpp>
 // Modelle: vorhanden, animiert und innerhalb des Dreiecksbudgets.
 #include "../balance.hpp"
 #include "../models.hpp"
@@ -48,11 +49,21 @@ int main() {
     ok &= hasMaterial("archer", .18f, .30f, .16f, "cloth") && hasMaterial("sniper", .10f, .16f, .34f, "cloth");
     ok &= hasMaterial("villager-woman-walk", .78f, .58f, .44f, "skin");
     ok &= hasMaterial("villager-woman-walk", .13f, .24f, .38f, "cloth");
-    ok &= hasMaterial("villager-walk", .80f, .60f, .18f, "iron");
-    ok &= hasMaterial("cow-brown-walk", .13f, .10f, .08f, "plain");
+    ok &= hasMaterial("villager-walk", .80f, .60f, .18f, "brass");
+    ok &= hasMaterial("cow-brown-walk", .20f, .18f, .16f, "horn");
     for (const char* model : {"cow", "cow-brown-walk", "sheep", "sheep-one-walk", "deer", "stag-walk", "dog-walk", "chickens", "horse-team"}) {
         ok &= hasMaterial(model, .03f, .025f, .02f, "plain") && hasMaterial(model, .95f, .90f, .80f, "plain");
     }
+    // Jede Familie erhält ihre eigenen Oberflächen; die Animation nutzt dieselben Materialanker.
+    for (const char* clip : {"", "-walk"}) {
+        ok &= hasMaterial(std::string("sheep-one") + clip, .96f, .93f, .84f, "wool");
+        ok &= hasMaterial(std::string("dog") + clip, .46f, .30f, .17f, "fur");
+        ok &= hasMaterial(std::string("horse") + clip, .46f, .27f, .15f, "fur");
+    }
+    ok &= hasMaterial("chickens", .72f, .24f, .08f, "feathers");
+    ok &= hasMaterial("archer", .16f, .10f, .06f, "leather");
+    ok &= hasMaterial("dragon-attack", .52f, .17f, .09f, "scales");
+    ok &= hasMaterial("dragon-death", .86f, .80f, .64f, "horn");
     ok &= towerdefense::materials("plague-hit").empty() && towerdefense::materials("archer-shot").empty();
     { // Das Auge bleibt auch auf der Gegen-/Seitenfläche richtig herum und benötigt exakt vier Dreiecke.
         for (const float side : {-1.f, 1.f}) {
@@ -242,6 +253,24 @@ int main() {
         }
         std::cout << name << ": " << landscape.at("fields").size() << " Felder, " << houses << " Höfe\n";
         ok &= landscape.at("fields").size() >= 8 && houses >= 3 && strolling >= 30 && strolling <= 90;
+    }
+    { // Die Reliefpipeline muss auch neu gerasterte Tierbilder abdecken.
+        namespace detail = fuhglgraphics::procedural;
+        auto frames = towerdefense::farm::cow(false, true);
+        std::vector<std::size_t> counts;
+        for (const auto& frame : frames) counts.push_back(frame.indices.size());
+        std::vector<detail::DetailRule> rules;
+        for (const auto& entry : towerdefense::materials("cow-walk"))
+            for (int kind = 0; kind < static_cast<int>(detail::DetailMaterial::Count); ++kind)
+                if (entry.material == detail::detailMaterialName(static_cast<detail::DetailMaterial>(kind)))
+                    rules.push_back({{entry.color[0], entry.color[1], entry.color[2]}, static_cast<detail::DetailMaterial>(kind)});
+        detail::projectDetail(frames, rules);
+        for (std::size_t frame = 0; frame < frames.size(); ++frame) {
+            bool fur = false;
+            for (std::size_t v = 0; v < frames[frame].vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex)
+                fur |= std::lround(frames[frame].vertices[v + 9] / detail::kDetailStride) == static_cast<int>(detail::DetailMaterial::Fur);
+            ok &= fur && frames[frame].indices.size() == counts[frame];
+        }
     }
     ok &= check("kuh", towerdefense::farm::cow(false), 2500);
     ok &= check("schafe", towerdefense::farm::sheep(), 3200);

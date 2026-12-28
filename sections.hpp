@@ -1,6 +1,8 @@
 // M3.1/M3.4: Feste Bauabschnitte (Mauern, Tore, Gräben) und ihre Ausbaustufen. Geprüft in tests/sections_test.cpp.
 #pragma once
 
+#include "texts.hpp"
+
 #include <array>
 #include <cmath>
 #include <string>
@@ -11,18 +13,18 @@ namespace towerdefense {
 struct Materials { int wood = 0, stone = 0, iron = 0; };
 
 struct WallStage {
-    const char* name;
+    Word name;
     const char* model;
     Materials cost{}; // für den Ausbau von der Stufe davor
     float health = 0.f; // 0: nicht einzuschlagen; ein Zombie schlägt 1 je Sekunde ab, ein Tank 8 (enemies.hpp)
 };
 
 /// Stufe 0 ist der abgesteckte, noch leere Abschnitt. Kosten und Leben lädt loadBalance() aus balance.json.
-inline std::array<WallStage, 4> wallStages{{{"leer", "wall-site"}, {"Zaun", "fence"}, {"Palisade", "palisade"}, {"Steinmauer", "stone-wall"}}};
+inline std::array<WallStage, 4> wallStages{{{"section.empty", "wall-site"}, {"section.fence", "fence"}, {"section.palisade", "palisade"}, {"section.stone-wall", "stone-wall"}}};
 /// In der Mitte jeder Reihe: nachts (oder tags) mit T auf und zu.
-inline std::array<WallStage, 3> gateStages{{{"leer", "wall-site"}, {"Holztor", "gate"}, {"Eisentor", "iron-gate"}}};
+inline std::array<WallStage, 3> gateStages{{{"section.empty", "wall-site"}, {"section.gate", "gate"}, {"section.iron-gate", "iron-gate"}}};
 /// Vor den Mauern: Kein Zombie kommt hinüber, aber vor dem Tor bleibt immer der Weg frei.
-inline std::array<WallStage, 3> ditchStages{{{"leer", "ditch-site"}, {"Spießgraben", "ditch"}, {"Ölgraben", "oil-ditch"}}};
+inline std::array<WallStage, 3> ditchStages{{{"section.empty", "ditch-site"}, {"section.ditch", "ditch"}, {"section.oil-ditch", "oil-ditch"}}};
 
 // Zwei Reihen quer über den Markt, je fünf Abschnitte von Nord nach Süd: wall-1 bis wall-5 vor dem
 // Markt, wall-6 bis wall-10 vor der Basis. wall-3 und wall-8 sind Tore; vor allen anderen liegt ein
@@ -82,11 +84,11 @@ inline int chestGold = 0;
 inline std::string costText(const Materials& cost) {
     std::string text;
     const auto add = [&](int amount, const char* name) {
-        if (amount > 0) text += (text.empty() ? "" : ", ") + std::to_string(amount) + " " + name;
+        if (amount > 0) text += (text.empty() ? "" : ", ") + tr(name, {{"count", amount}});
     };
-    add(cost.wood, "Holz");
-    add(cost.stone, "Stein");
-    add(cost.iron, "Eisen");
+    add(cost.wood, "goods.wood");
+    add(cost.stone, "goods.stone");
+    add(cost.iron, "goods.iron");
     return text;
 }
 

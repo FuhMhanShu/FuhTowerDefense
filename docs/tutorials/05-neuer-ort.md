@@ -26,6 +26,7 @@ Das Spiel prüft `reise.json` beim Start und nennt bei einem Fehler die Stelle. 
 
 ## Wissen
 
+- **Englisch:** `python3 tests/check_texts.py` nennt die neuen Sätze, die in `texts/en/orte.json` noch fehlen ([Texte und Sprachen](../concepts/texte.md)).
 - **Ende der Reise:** Die Kampagne endet in Plauen. Neue Orte sind Zusatz und können immer gehalten werden.
 - **Ladebildschirm:** Name und Unterzeile in `assets/laden.json` eintragen, dann `python3 tools/make_loading_pictures.py ORT` für das Bild. Ohne Eintrag stehen Spielname und Balken da.
 - **Offene Welt:** Ein neuer Ort ist zuerst nur über die Reisekarte erreichbar. Sein Tor im [Land](../concepts/offene-welt.md#das-land) entsteht, wenn `tools/make_land.py` neu läuft.

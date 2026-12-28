@@ -292,7 +292,7 @@ Darum **Bronzezeit statt Antike**: Sie ist hier belegt, passt zum Erz und zu den
 
 ### Eine Szene ändern oder hinzufügen
 
-Alle Texte stehen in `assets/geschichte.json`, Code ist dafür nicht nötig. Jede Szene kommt höchstens einmal, und zwar die erste, die gerade passt.
+Alle Texte stehen in `assets/geschichte.json`, die englischen in `texts/en/geschichte.json` ([Texte und Sprachen](texte.md)); Code ist dafür nicht nötig. Jede Szene kommt höchstens einmal, und zwar die erste, die gerade passt.
 
 ```json
 {"id": "greiz-ankunft", "when": "arrival", "place": "greiz", "lines": [{"who": "wilma", "text": "Hier riecht es nach Fluss."}]}

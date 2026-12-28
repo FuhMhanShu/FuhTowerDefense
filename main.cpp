@@ -72,6 +72,9 @@ int main(int argc, char** argv) {
         if (const auto beside = project::executablePath(argv[0]).parent_path() / "game"; std::filesystem::exists(beside / "project.json", ignored)) folder = beside;
     for (int i = 1; i < argc; ++i)
         if (argv[i][0] != '-' && std::filesystem::exists(std::filesystem::path(argv[i]) / "project.json")) { folder = argv[i]; break; }
+    if (runtime::loadTexts(folder, error) && runtime::languages().empty()) error = "texts/languages.json fehlt";
+    if (!error.empty()) { std::cerr << "Texte ungültig: " << error << '\n'; return 1; }
+    runtime::setLanguage(runtime::wantedLanguage(runtime::saveGameDirectory("fuh-tower-defense"))); // für den Startbildschirm, der Player wählt gleich selbst
     if (!towerdefense::loadBalance((folder / "balance.json").string(), error)) {
         std::cerr << "Spielwerte ungültig: " << error << '\n';
         return 1;
@@ -173,7 +176,7 @@ int main(int argc, char** argv) {
         if (const auto story = towerdefense::storyText(registry); !story.empty()) lines.push_back(story);
         if (const auto storm = towerdefense::endlessText(registry); !storm.empty()) lines.push_back(storm);
         auto loot = towerdefense::lootText(registry);
-        if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size());
+        if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size()); // Protokoll
         if (const auto rage = towerdefense::rageText(registry); !rage.empty()) loot.front() += ", " + rage;
         for (auto& line : loot) lines.push_back(std::move(line));
         shortened(lines);
@@ -191,7 +194,7 @@ int main(int argc, char** argv) {
         return all;
     };
     module.hudFont = towerdefense::comicfont::font;
-    module.openStarts = [](const std::string&) { return project::OpenStarts{towerdefense::freedPlaces(), "Befreie zuerst einen Ort in der Kampagne"}; };
+    module.openStarts = [](const std::string&) { return project::OpenStarts{towerdefense::freedPlaces(), towerdefense::tr("storm.locked")}; };
     module.loading = [screens = towerdefense::readLoadingScreens(folder), folder](const project::LoadingLevel& level) { return towerdefense::loadingScreen(screens, folder, level.id); };
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';

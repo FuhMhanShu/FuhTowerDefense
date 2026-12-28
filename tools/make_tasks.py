@@ -7,7 +7,7 @@ Für die großen Orte stehen sie unten von Hand (PLACES), Dörfer und Mühlen be
 Werkzeug in assets/land.json: das nächste passende Rudel, Versteck oder Nachbardorf. Nach make_land.py noch einmal aufrufen.
 
 Arten: jagd = ein Rudel vertreiben, suche = etwas zurückholen (dort lauert ein Rudel), gang = etwas in ein Nachbardorf bringen.
-{ort} = eigener Ort, {ziel} = Dorf am Ziel. Alles frei erfunden, nur die Orte gibt es wirklich.
+{ort} = eigener Ort, {ziel} = Dorf am Ziel, eingesetzt erst im Spiel: So genügt je Satz eine Übersetzung (texts/en/auftraege.json). Alles frei erfunden, nur die Orte gibt es wirklich.
 """
 import json
 import math
@@ -114,9 +114,8 @@ def main():
             used.add(target["id"])
             near = min((v for v in villages if v is not stop), key=lambda v: away(v, target))["name"]
         way = away(target, stop)
-        fill = lambda text: text.replace("{ziel}", near).replace("{ort}", stop["name"])
         tasks.append({"id": f"{stop['id']}-{number}", "stop": stop["id"], "who": who, "woman": woman, "title": title, "kind": kind, "target": target["id"], "near": near, "thing": thing,
-                      "ask": fill(ask), "thanks": fill(thanks), "gold": int(round((18 + way / 14) * (1.5 if better else 1) / 5) * 5), "xp": int(20 + way / 12) * (2 if better else 1), "gear": better})
+                      "ask": ask, "thanks": thanks, "gold": int(round((18 + way / 14) * (1.5 if better else 1) / 5) * 5), "xp": int(20 + way / 12) * (2 if better else 1), "gear": better})
 
     for place, own in PLACES.items():
         stop = next(s for s in stops if s.get("place") == place)

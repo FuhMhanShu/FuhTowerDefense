@@ -889,7 +889,8 @@ inline Frames cow(bool brown, bool walking = false) {
             m.add(sc::capsule(hip, knee, fore ? .13f : .17f, .095f), fore ? coat : patch, 0, .04f);
             m.add(sc::capsule(knee, hock, .092f, .065f), coat, 0, .025f);
             m.add(sc::capsule(hock, hoof, .067f, .061f), coat, 0, .014f);
-            m.add(sc::box(hoof + Vec3{0, 0, .025f}, {.155f, .13f, .19f}, .025f), {.13f, .10f, .08f});
+            // Farbton der Hufe vom schwarzen Fell unterscheidbar halten (Materialatlas).
+            m.add(sc::box(hoof + Vec3{0, 0, .025f}, {.155f, .13f, .19f}, .025f), {.20f, .18f, .16f});
         }
         m.add(sc::ball({.3f, 1.2f, -.35f}, {.2f, .26f, .34f}), patch);
         m.add(sc::ball({-.3f, 1.15f, .25f}, {.2f, .24f, .3f}), patch);

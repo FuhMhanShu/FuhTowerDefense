@@ -96,9 +96,9 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 
 | Anforderung | Stand | Was da ist, was fehlt | Paket |
 | --- | --- | --- | --- |
-| Abstrahierte Texte | ⬜ | Rund 600 Anzeigetexte stehen im Spielcode, weitere im Menü der Engine | S4 |
-| Deutsch und Englisch | ⬜ | Nur Deutsch | S4 |
-| Weitere Sprachen ohne Umbau | ⬜ | Folgt aus S4: eine Datei je Sprache | S4 |
+| Abstrahierte Texte | ✅ | Kein Text für den Spieler im Code, geprüft von `tests/check_texts.py` ([Texte und Sprachen](concepts/texte.md)) | S4 |
+| Deutsch und Englisch | ◐ | Menüs, Dialoge, Tutorial, Gegenstände, Fähigkeiten, Aufträge und Meldungen in beiden Sprachen, Wahl im Menü. Englisch ist noch nicht von einem Menschen lektoriert; Handbuch und Beilagen des Pakets nur auf Deutsch | S4 |
+| Weitere Sprachen ohne Umbau | ✅ | Ein Ordner unter `texts/` je Sprache. Schriften für andere Alphabete fehlen | S4 |
 
 ## 9. Leistung und Stabilität
 
@@ -153,7 +153,7 @@ abschließende Prüfung ist S15.
 
 ## Was als Nächstes kommt
 
-1. **S4 Sprache:** je später, desto teurer, weil jede neue Funktion weitere feste Texte bringt.
+1. **S4 Sprache:** umgesetzt, es fehlt das Lektorat durch einen Menschen.
 2. **S3 Rest:** Tastenbelegung und Gamepad. Beides braucht übersetzbare Namen aus S4.
 3. **S5 Einstellungen und Barrierearmut.**
 4. **S9 Balancing-Simulation,** weil S7 und S10 ohne sie blind an den Werten drehen.

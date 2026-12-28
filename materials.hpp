@@ -25,14 +25,14 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
     // Haut, Metall und Augen eigene Anker. Keine zusätzliche Geometrie oder Material-Draw-Calls.
     if (is({"archer", "sniper"}))
         return {{{.18f, .30f, .16f}, "cloth"}, {{.55f, .10f, .08f}, "cloth"}, {{.10f, .16f, .34f}, "cloth"},
-                {{.14f, .20f, .32f}, "cloth"}, {{.72f, .52f, .38f}, "skin"}, {{.16f, .10f, .06f}, "plain"},
-                {{.30f, .18f, .09f}, "timber"}, {{.22f, .23f, .26f}, "iron"}, {{.80f, .60f, .18f}, "iron"},
+                {{.14f, .20f, .32f}, "cloth"}, {{.72f, .52f, .38f}, "skin"}, {{.16f, .10f, .06f}, "leather"},
+                {{.30f, .18f, .09f}, "timber"}, {{.22f, .23f, .26f}, "iron"}, {{.80f, .60f, .18f}, "brass"},
                 {{.30f, .29f, .30f}, "iron"}, {{.05f, .04f, .04f}, "plain"}};
     if (is({"villager"}))
         return {{{.78f, .58f, .44f}, "skin"}, {{.40f, .27f, .17f}, "cloth"}, {{.24f, .38f, .58f}, "cloth"},
                 {{.90f, .87f, .78f}, "cloth"}, {{.50f, .40f, .24f}, "cloth"}, {{.86f, .70f, .34f}, "thatch"},
-                {{.45f, .30f, .16f}, "cloth"}, {{.30f, .17f, .10f}, "plain"}, {{.12f, .09f, .08f}, "plain"},
-                {{.95f, .90f, .80f}, "plain"}, {{.03f, .025f, .02f}, "plain"}, {{.46f, .24f, .18f}, "plain"}, {{.80f, .74f, .56f}, "cloth"}, {{.13f, .24f, .38f}, "cloth"}, {{.24f, .14f, .08f}, "plain"}, {{.80f, .60f, .18f}, "iron"}};
+                {{.45f, .30f, .16f}, "fur"}, {{.30f, .17f, .10f}, "leather"}, {{.12f, .09f, .08f}, "plain"},
+                {{.95f, .90f, .80f}, "plain"}, {{.03f, .025f, .02f}, "plain"}, {{.46f, .24f, .18f}, "plain"}, {{.80f, .74f, .56f}, "cloth"}, {{.13f, .24f, .38f}, "cloth"}, {{.24f, .14f, .08f}, "leather"}, {{.80f, .60f, .18f}, "brass"}};
     if (is({"zombie", "thrower", "runner", "tank", "king", "crawler", "plague", "knight", "crypt-lord", "digger", "hound", "ram", "hunter", "prince", "giant", "torchbearer"}))
     {
         std::vector<fuhgame::project::ModelMaterial> all{{{.43f, .55f, .32f}, "skin"}, {{.26f, .33f, .18f}, "skin"}, {{.78f, .58f, .44f}, "skin"}, {{.36f, .21f, .12f}, "cloth"}, {{.13f, .16f, .23f}, "cloth"},
@@ -57,9 +57,10 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         for (auto& part : all) part.material = part.material == "skin" ? "decay" : part.material == "cloth" ? "rags" : part.material;
         // Fell, Stein und Holz behalten ihre eigene Oberfläche, statt wie Menschenhaut zu wirken.
         for (auto& part : all) {
-            if (is({"hound"}) && part.color[0] == .27f && part.color[1] == .22f && part.color[2] == .18f) part.material = "cloth";
+            if (is({"hound"}) && part.color[0] == .27f && part.color[1] == .22f && part.color[2] == .18f) part.material = "fur";
             if (is({"giant"}) && part.material == "decay") part.material = "rock";
-            if (is({"hunter", "prince"}) && part.color[0] == .27f && part.color[1] == .22f && part.color[2] == .18f) part.material = "cloth";
+            if (part.color[0] == .80f && part.color[1] == .60f && part.color[2] == .18f) part.material = "brass";
+            if (is({"hunter", "prince"}) && part.color[0] == .27f && part.color[1] == .22f && part.color[2] == .18f) part.material = "fur";
         }
         return all;
     }
@@ -92,24 +93,29 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.42f, .23f, .11f}, "plain"}, {{.24f, .13f, .07f}, "plain"}, {{.60f, .37f, .19f}, "plain"}, {{.23f, .19f, .20f}, "plain"}, {{.93f, .70f, .57f}, "plain"}, {{.80f, .30f, .29f}, "plain"},
                 {{1.f, .66f, .30f}, "plain"}, {{.88f, .44f, .15f}, "plain"}, {{.58f, .23f, .07f}, "plain"}, {{.92f, .70f, .22f}, "plain"}, {{.95f, .96f, .98f}, "plain"}, {{.60f, .67f, .78f}, "plain"},
                 {{.80f, .76f, .69f}, "plain"}, {{.60f, .54f, .47f}, "plain"}, {{.72f, .75f, .80f}, "plain"}, {{.96f, .93f, .84f}, "plain"}};
-    // Fell/Federn mit vorhandenem feinem Stoffrelief (keine neuen Texturen); Augen, Nase und Horn bleiben glatt.
-    if (is({"cow", "sheep", "deer", "stag", "dog", "chickens"}))
-        return {{{.96f, .93f, .84f}, "cloth"}, {{.97f, .96f, .92f}, "cloth"}, {{.50f, .30f, .18f}, "cloth"},
-                {{.62f, .42f, .27f}, "cloth"}, {{.13f, .10f, .09f}, "cloth"}, {{.20f, .15f, .12f}, "cloth"},
-                {{.58f, .36f, .19f}, "cloth"}, {{.86f, .76f, .60f}, "cloth"}, {{.46f, .30f, .17f}, "cloth"},
-                {{.88f, .80f, .66f}, "cloth"}, {{.72f, .24f, .08f}, "cloth"}, {{.62f, .38f, .18f}, "cloth"},
-                {{.30f, .20f, .15f}, "cloth"}, {{.08f, .28f, .20f}, "cloth"}, {{.90f, .84f, .68f}, "plain"},
-                {{.62f, .50f, .34f}, "plain"}, {{.95f, .66f, .60f}, "skin"}, {{.93f, .68f, .62f}, "skin"},
-                {{.82f, .16f, .10f}, "skin"}, {{.98f, .70f, .14f}, "plain"}, {{.03f, .025f, .02f}, "plain"},
-                {{.95f, .90f, .80f}, "plain"}, {{.13f, .10f, .08f}, "plain"}, {{.2852f, .186f, .1054f}, "cloth"}};
+    // Farbregeln gelten pro Tierfamilie: weisse Wolle ist kein weisses Federkleid.
+    if (is({"cow", "sheep", "deer", "stag", "dog", "chickens"})) {
+        const std::string coat = is({"sheep"}) ? "wool" : is({"chickens"}) ? "feathers" : "fur";
+        std::vector<fuhgame::project::ModelMaterial> parts{
+            {{.96f, .93f, .84f}, coat}, {{.97f, .96f, .92f}, coat}, {{.50f, .30f, .18f}, coat},
+            {{.62f, .42f, .27f}, coat}, {{.13f, .10f, .09f}, coat}, {{.20f, .15f, .12f}, is({"sheep"}) ? "skin" : coat},
+            {{.58f, .36f, .19f}, coat}, {{.86f, .76f, .60f}, coat}, {{.46f, .30f, .17f}, coat},
+            {{.88f, .80f, .66f}, coat}, {{.72f, .24f, .08f}, coat}, {{.62f, .38f, .18f}, coat},
+            {{.30f, .20f, .15f}, coat}, {{.08f, .28f, .20f}, coat}, {{.90f, .84f, .68f}, "horn"},
+            {{.62f, .50f, .34f}, "horn"}, {{.95f, .66f, .60f}, "skin"}, {{.93f, .68f, .62f}, "skin"},
+            {{.82f, .16f, .10f}, "skin"}, {{.98f, .70f, .14f}, "horn"}, {{.03f, .025f, .02f}, "plain"},
+            {{.95f, .90f, .80f}, "plain"}, {{.13f, .10f, .08f}, "horn"}, {{.20f, .18f, .16f}, "horn"},
+            {{.2852f, .186f, .1054f}, coat}};
+        return parts;
+    }
     if (is({"siedlung-"})) // Kleinteile an den Häusern; Putz und Ziegel sind eigene Texturen
         return {{{.44f, .15f, .09f}, "masonry"}, {{.46f, .44f, .41f}, "rock"}, {{.66f, .45f, .27f}, "planks"}, {{.36f, .21f, .09f}, "planks"}, {{.36f, .62f, .16f}, "leaves"}, {{1.f, .78f, .15f}, "glow"},
                 {{.30f, .30f, .30f}, "plain"}, {{.40f, .40f, .40f}, "plain"}, {{.50f, .50f, .50f}, "plain"}, {{.20f, .21f, .24f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};
     if (is({"cave-light"})) return {{{1.f, .45f, .10f}, "glow"}, {{1.f, .84f, .30f}, "glow"}};
-    if (is({"dragon"})) // Schuppen und Horn glatt mit Licht, Haut der Flügel wie Leder; Augen und Feuer leuchten
-        return {{{.52f, .17f, .09f}, "skin"}, {{.30f, .09f, .07f}, "skin"}, {{.80f, .60f, .30f}, "skin"}, {{.62f, .26f, .12f}, "skin"}, {{.533f, .224f, .103f}, "skin"}, {{.23f, .42f, .33f}, "plain"}, {{.86f, .80f, .64f}, "plain"},
+    if (is({"dragon"})) // Schuppen, Horn und ledrige Flügelhaut; Augen und Feuer leuchten
+        return {{{.52f, .17f, .09f}, "scales"}, {{.30f, .09f, .07f}, "scales"}, {{.80f, .60f, .30f}, "scales"}, {{.62f, .26f, .12f}, "leather"}, {{.533f, .224f, .103f}, "leather"}, {{.23f, .42f, .33f}, "horn"}, {{.86f, .80f, .64f}, "horn"},
                 {{.36f, .05f, .05f}, "plain"}, {{1.f, .62f, .08f}, "glow"}, {{1.f, .45f, .10f}, "glow"}, {{1.f, .84f, .30f}, "glow"}, {{.50f, .27f, .14f}, "rock"}, {{.40f, .216f, .112f}, "rock"}, {{.30f, .56f, .46f}, "rock"},
-                {{.66f, .69f, .72f}, "iron"}, {{.88f, .68f, .20f}, "iron"}, {{.80f, .76f, .62f}, "plain"}, {{.36f, .21f, .09f}, "planks"}, {{.24f, .25f, .28f}, "iron"}, {{.02f, .02f, .025f}, "plain"}};
+                {{.66f, .69f, .72f}, "iron"}, {{.88f, .68f, .20f}, "brass"}, {{.80f, .76f, .62f}, "plain"}, {{.36f, .21f, .09f}, "planks"}, {{.24f, .25f, .28f}, "iron"}, {{.02f, .02f, .025f}, "plain"}};
     if (is({"riss", "crypt-light"})) return {{{.72f, 1.f, .45f}, "glow"}, {{.35f, .95f, .22f}, "glow"}, {{.50f, 1.f, .20f}, "glow"}, {{.80f, 1.f, .62f}, "glow"}, {{.55f, .20f, .72f}, "glow"}, {{.34f, .10f, .48f}, "glow"}, {{.16f, .04f, .26f}, "glow"}, {{.17f, .16f, .18f}, "rock"}};
     if (is({"plopp", "sternchen", "erdpuff"})) return {{{1.f, .97f, .86f}, "glow"}, {{1.f, .78f, .15f}, "glow"}, {{.42f, .32f, .22f}, "plain"}};
     if (is({"zeiger"})) return {{{.50f, 1.f, .20f}, "glow"}, {{1.f, .78f, .15f}, "glow"}, {{.34f, .10f, .48f}, "glow"}};
@@ -120,8 +126,8 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
     if (is({"planwagen", "kobelwagen"})) // Leinen, Bretter, Lack und Gold; Laternen leuchten
         return {{{.86f, .80f, .66f}, "cloth"}, {{.55f, .36f, .24f}, "cloth"}, {{.40f, .46f, .52f}, "cloth"}, {{.66f, .45f, .27f}, "planks"}, {{.33f, .19f, .10f}, "timber"}, {{.30f, .16f, .08f}, "timber"}, {{.36f, .21f, .12f}, "timber"},
                 {{.22f, .23f, .26f}, "iron"}, {{.62f, .13f, .10f}, "planks"}, {{.20f, .30f, .52f}, "planks"}, {{.86f, .64f, .20f}, "iron"}, {{.62f, .52f, .33f}, "cloth"}, {{.06f, .045f, .035f}, "plain"}, flame};
-    if (is({"horse"})) return {{{.46f, .27f, .15f}, "cloth"}, {{.253f, .149f, .083f}, "cloth"}, {{.70f, .69f, .66f}, "cloth"}, {{.385f, .38f, .363f}, "cloth"}, {{.24f, .16f, .11f}, "cloth"}, {{.12f, .09f, .07f}, "cloth"}, {{.70f, .62f, .46f}, "cloth"},
-                               {{.36f, .35f, .34f}, "cloth"}, {{.36f, .21f, .12f}, "plain"}, {{.86f, .64f, .20f}, "iron"}, {{.13f, .10f, .08f}, "plain"}, {{.03f, .025f, .02f}, "plain"}, {{.95f, .90f, .80f}, "plain"}};
+    if (is({"horse"})) return {{{.46f, .27f, .15f}, "fur"}, {{.253f, .149f, .083f}, "fur"}, {{.70f, .69f, .66f}, "fur"}, {{.385f, .38f, .363f}, "fur"}, {{.24f, .16f, .11f}, "fur"}, {{.12f, .09f, .07f}, "fur"}, {{.70f, .62f, .46f}, "fur"},
+                               {{.36f, .35f, .34f}, "fur"}, {{.36f, .21f, .12f}, "leather"}, {{.86f, .64f, .20f}, "brass"}, {{.13f, .10f, .08f}, "horn"}, {{.03f, .025f, .02f}, "plain"}, {{.95f, .90f, .80f}, "plain"}};
     if (is({"garden"})) // Flechtwerk, Erde, Stroh; Früchte und Blüten bleiben glatt
         return {{{.33f, .21f, .11f}, "bark"}, {{.45f, .30f, .16f}, "bark"}, {{.33f, .19f, .10f}, "timber"}, {{.66f, .45f, .27f}, "planks"}, {{.27f, .16f, .09f}, "soil"}, {{.64f, .61f, .56f}, "rock"}, {{.66f, .54f, .33f}, "thatch"},
                 {{.22f, .23f, .26f}, "iron"}, {{.36f, .62f, .16f}, "leaves"}, {{.40f, .60f, .34f}, "leaves"}, {{.46f, .24f, .44f}, "leaves"}, {{.92f, .46f, .10f}, "plain"}, {{.98f, .74f, .16f}, "plain"}, {{.82f, .16f, .10f}, "plain"},

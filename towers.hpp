@@ -1,6 +1,8 @@
 // M4: Turmarten und ihre Stufen. Geprüft in tests/towers_test.cpp.
 #pragma once
 
+#include "texts.hpp"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -27,14 +29,13 @@ struct TowerLevel {
 /// Eine Richtung für die Stufen 4 und 5. Den Bauplan dafür muss Wilma finden (plans.hpp).
 struct TowerPath {
     const char* id = nullptr;
-    const char* name = "";
-    const char* text = "";
+    Word name, text;
     std::array<TowerLevel, pathLevels> levels{};
 };
 
 struct TowerType {
     const char* id;    ///< Modelle "<id>" (obendrauf), "<id>-shot" (Geschoss) und "<id>-hit" (Einschlag)
-    const char* name;
+    Word name;
     float minRange = 0.f, speed = 0.f, arc = 0.f, muzzle = 0.f; ///< kleinster Abstand, Geschoss: m/s, Bogenhöhe, Abschusshöhe
     std::array<TowerLevel, towerLevels> levels{};
     float push = 0.f; ///< so weit schleudert der Einschlag die Getroffenen weg, Meter
@@ -46,9 +47,9 @@ struct TowerType {
 // Magie: viel Schaden am stärksten Gegner, solange das gemeinsame Mana reicht.
 // Hier stehen nur Namen, die Zahlen lädt loadBalance() aus balance.json.
 inline std::array<TowerType, 4> towerTypes{{
-    {"archer", "Armbrust", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"volley", "Salve", "Fünf Schützen, jeder zielt für sich.", {}}, {"sniper", "Scharfschütze", "Der Bolzen durchschlägt eine ganze Reihe.", {}}}}},
-    {"catapult", "Katapult", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"firebomb", "Feuerkugeln", "Wo sie einschlagen, brennt der Boden.", {}}, {"hail", "Hagelschlag", "Der Stein zerspringt in schwere Brocken.", {}}}}},
-    {"frost", "Frost"}, {"magic", "Magie"}}};
+    {"archer", "tower.archer", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"volley", "tower.volley", "tower.volley.text", {}}, {"sniper", "tower.sniper", "tower.sniper.text", {}}}}},
+    {"catapult", "tower.catapult", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"firebomb", "tower.firebomb", "tower.firebomb.text", {}}, {"hail", "tower.hail", "tower.hail.text", {}}}}},
+    {"frost", "tower.frost"}, {"magic", "tower.magic"}}};
 constexpr int magicTower = 3;
 
 /// Freies Bauen, aus balance.json ("free"): so viele mehr als vorbereitete Plätze, und so viel teurer wird jeder davon.
@@ -95,7 +96,7 @@ inline void stepMana(float& mana, std::vector<ManaUser>& users, float seconds) {
     }
 }
 
-inline std::string levelText(int level) { return " Stufe " + std::to_string(level + 1); }
+inline std::string levelText(int level) { return " " + tr("tower.level", {{"level", level + 1}}); }
 
 /// Schaden je Sekunde aller Schützen zusammen.
 constexpr float damagePerSecond(const TowerLevel& level) { return float(level.crew) * level.damage / level.interval; }

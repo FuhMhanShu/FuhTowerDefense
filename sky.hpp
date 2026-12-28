@@ -23,9 +23,9 @@ inline Weather weatherLook(WeatherKind kind) {
     case WeatherKind::Sunny: return {"sonnig", 0.25f, 0.f, 0.f};
     case WeatherKind::Cloudy: return {"wolkig", 0.52f, 0.f, 0.f};
     case WeatherKind::Overcast: return {"bedeckt", 0.85f, 0.f, 0.f};
-    case WeatherKind::Rain: return {"Regen", 0.9f, 0.55f, 0.f};
-    case WeatherKind::Thunder: return {"Gewitter", 0.95f, 1.f, 1.f};
-    case WeatherKind::Fog: return {"Nebel", 0.45f, 0.f, 0.f, 1.f};
+    case WeatherKind::Rain: return {"Regen", 0.9f, 0.55f, 0.f}; // Protokoll
+    case WeatherKind::Thunder: return {"Gewitter", 0.95f, 1.f, 1.f}; // Protokoll
+    case WeatherKind::Fog: return {"Nebel", 0.45f, 0.f, 0.f, 1.f}; // Protokoll
     }
     return {"sonnig", 0.2f, 0.f, 0.f};
 }

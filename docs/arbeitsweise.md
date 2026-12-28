@@ -10,6 +10,7 @@
 
 - [ ] Feature läuft und erfüllt das Abnahmekriterium
 - [ ] Test vorhanden
+- [ ] Neue Texte in `texts/de` und `texts/en`, keine im Code ([Texte und Sprachen](concepts/texte.md))
 - [ ] Doku angepasst, inkl. „Stand heute“ in der README
 - [ ] Bei sichtbaren Änderungen: echter Screenshot
 - [ ] Größere Entscheidung als ADR festgehalten

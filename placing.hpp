@@ -4,6 +4,7 @@
 #pragma once
 
 #include "slots.hpp"
+#include "texts.hpp"
 #include "traps.hpp"
 #include "walls.hpp"
 
@@ -24,8 +25,8 @@ namespace towerdefense {
 struct Spot { float x = 0.f, y = 0.f, z = 0.f, turn = 0.f; };
 
 /// Was sich ziehen lässt; gebaut wird immer die erste Stufe.
-struct LineKind { const char* id; const char* name; const char* prefix; bool one; };
-constexpr LineKind lineKinds[]{{"wall", "Zaun", "wall-", false}, {"gate", "Holztor", "gate-", true}, {"ditch", "Spießgraben", "ditch-", false}};
+struct LineKind { const char* id; Word name; const char* prefix; bool one; };
+constexpr LineKind lineKinds[]{{"wall", "section.fence", "wall-", false}, {"gate", "section.gate", "gate-", true}, {"ditch", "section.ditch", "ditch-", false}};
 inline const WallStage& firstStage(const LineKind& kind) { return stageOf(std::string(kind.prefix) + std::to_string(wallCount + 1), 1); }
 
 struct FreePlaces {
@@ -166,9 +167,9 @@ inline fuhgame::project::NativeSystem placingSystem() {
                     if (spent.paid) {
                         opened.push_back(spent.id);
                         places.spots[spent.id] = order->second;
-                        places.message = trapKind(spent.id) ? "Scharf" : "Gebaut"; // die Vorschau bleibt für den nächsten
+                        places.message = tr(trapKind(spent.id) ? "place.armed" : "place.built"); // die Vorschau bleibt für den nächsten
                         if (const auto old = places.instead.find(spent.id); old != places.instead.end()) walls->stage[old->second] = 0;
-                    } else if (isSection(spent.id)) places.message = "Zu wenig Material";
+                    } else if (isSection(spent.id)) places.message = tr("build.no-goods");
                     places.instead.erase(spent.id);
                     places.pending.erase(order);
                 });
@@ -178,7 +179,7 @@ inline fuhgame::project::NativeSystem placingSystem() {
                     const bool again = mine == kind;
                     places.stop();
                     places.message.clear();
-                    if (!again) mine = kind, places.message = "Klick auf den Boden baut";
+                    if (!again) mine = kind, places.message = tr("place.click-ground");
                 };
                 for (int type = 0; type < int(towerTypes.size()); ++type)
                     if (clock.pushed("tower-" + std::to_string(type)) && (towers->slot.empty() || towers->built.count(towers->slot))) choose(places.tower, type), places.group = 0;
@@ -188,15 +189,15 @@ inline fuhgame::project::NativeSystem placingSystem() {
                     if (clock.pushed(std::string("place-") + lineKinds[kind].id)) {
                         choose(places.line, kind);
                         places.group = 2;
-                        if (places.line >= 0) places.turn = 0.f, places.message = "Klick setzt den Anfang";
+                        if (places.line >= 0) places.turn = 0.f, places.message = tr("place.click-start");
                     }
                 for (int group = 0; group < 3; ++group)
                     if (clock.pushed("group-" + std::to_string(group))) places.stop(), places.group = group;
                 if (clock.pushed("place-turn") && places.active()) places.turn = std::fmod(places.turn + (places.started ? 180.f : placeTurn), 360.f);
                 if (clock.pushed("place-stop") || !clock.build) places.stop();
                 if (!clock.build) places.group = 0;
-                if (places.line >= 0 && !day) places.stop(), walls->message = "Bauen geht nur am Tag";
-                if (places.trap >= 0 && !day) places.stop(), traps->message = "Bauen geht nur am Tag";
+                if (places.line >= 0 && !day) places.stop(), walls->message = tr("build.only-day");
+                if (places.trap >= 0 && !day) places.stop(), traps->message = tr("build.only-day");
                 if (places.active()) {
                     towers->slot.clear();
                     traps->selected.clear();
@@ -214,7 +215,7 @@ inline fuhgame::project::NativeSystem placingSystem() {
                         for (const auto entity : gone) registry.destroy(entity);
                         towers->built.erase(tower);
                         towers->slot.clear();
-                        towers->message = "Abgerissen";
+                        towers->message = tr("place.removed");
                     } else if (const auto wall = walls->stage.find(walls->selected); wall != walls->stage.end() && wall->second > 0 && walls->pending.empty()) {
                         const auto worth = sectionWorth(wall->first, wall->second, walls->health[wall->first]);
                         give("game.wood", worth.wood), give("game.stone", worth.stone), give("game.iron", worth.iron);
@@ -257,13 +258,13 @@ inline fuhgame::project::NativeSystem placingSystem() {
                     if (!picked.ground || !places.pending.empty()) continue;
                     if (places.line >= 0) {
                         const auto& kind = lineKinds[places.line];
-                        if (!places.started) { places.started = true, places.from = picked.at, places.message = "Klick aufs Ende baut"; continue; }
+                        if (!places.started) { places.started = true, places.from = picked.at, places.message = tr("place.click-end"); continue; }
                         int room = moreSections - int(std::count_if(places.spots.begin(), places.spots.end(), [](const auto& spot) { return isSection(spot.first); }));
-                        places.message = picked.fits ? "" : "Hier ist kein Platz";
+                        places.message = picked.fits ? "" : tr("place.no-room");
                         int lift = 0;
                         for (const auto& piece : picked.pieces) {
                             if (!piece.fits) continue;
-                            if (room-- <= 0) { places.message = "Mehr Mauern gehen hier nicht"; break; }
+                            if (room-- <= 0) { places.message = tr("place.most-walls"); break; }
                             const std::string id = nextPlace(places, kind.prefix, wallCount);
                             places.pending[id] = {piece.at.x, piece.at.y + .012f * float(lift++ % 2), piece.at.z, piece.turn}; // überlappende Stücke flimmern sonst
                             registry.emplace<runtime::SpendRequest>(registry.create(), sectionPayment(id, firstStage(kind).cost));
@@ -271,10 +272,10 @@ inline fuhgame::project::NativeSystem placingSystem() {
                         if (picked.fits) places.from = picked.at, places.started = !kind.one; // die Mauer geht am Ende weiter
                         continue;
                     }
-                    if (!picked.fits) { places.message = "Hier ist kein Platz"; continue; }
+                    if (!picked.fits) { places.message = tr("place.no-room"); continue; }
                     const bool tower = places.tower >= 0;
                     const int standing = tower ? int(towers->built.size()) : int(traps->armed.size());
-                    if (standing >= (tower ? mostTowers() : mostTraps())) { places.message = tower ? "Mehr Türme gehen hier nicht" : "Mehr Fallen gehen hier nicht"; continue; }
+                    if (standing >= (tower ? mostTowers() : mostTraps())) { places.message = tower ? tr("place.most-towers") : tr("place.most-traps"); continue; }
                     const Spot spot{picked.at.x, picked.at.y, picked.at.z, tower ? 0.f : places.turn};
                     const std::string id = tower ? nextPlace(places, "tower-slot-", towerSlots) : nextPlace(places, std::string(trapKinds[std::size_t(places.trap)].id) + "-", trapKinds[std::size_t(places.trap)].places);
                     places.pending[id] = spot;
@@ -368,13 +369,14 @@ inline fuhgame::project::NativeSystem placingSystem() {
             }};
 }
 
+/// Protokoll (NativeModule::readout), nicht für den Spieler.
 /// Leer, solange nichts gesetzt wird.
 inline std::string placingText(const fuhgame::entity::Registry& registry) {
     FreePlaces places;
     registry.each<FreePlaces>([&](fuhgame::entity::Entity, const FreePlaces& value) { places = value; });
     std::string text;
     if (places.active()) {
-        text = std::string("Setzen: ") + (places.line >= 0 ? lineKinds[places.line].name : places.tower >= 0 ? towerTypes[std::size_t(places.tower)].name : trapKinds[std::size_t(places.trap)].name);
+        text = std::string("Setzen: ") + (places.line >= 0 ? lineKinds[places.line].name.str() : places.tower >= 0 ? towerTypes[std::size_t(places.tower)].name.str() : trapKinds[std::size_t(places.trap)].name.str());
         if (!places.message.empty()) text += ", " + places.message;
     }
     if (!places.spots.empty()) text += (text.empty() ? "" : ", ") + std::string("frei gebaut: ") + std::to_string(places.spots.size());

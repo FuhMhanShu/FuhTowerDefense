@@ -5,6 +5,7 @@
 
 #include "kept.hpp"
 #include "sections.hpp"
+#include "texts.hpp"
 
 #include <fuhgame/runtime/save_game.hpp>
 
@@ -23,9 +24,11 @@ namespace towerdefense {
 struct Supply { int gold = 0; Materials stock; };
 /// Orte und Dungeons am Weg stehen in assets/reise.json (balance.hpp: readJourney). Ein Ort ist spielbar, sobald es levels/<id>.json gibt.
 struct Place {
-    std::string id, name, about;      ///< `about`: zweite Zeile auf der Karte
+    std::string id, name;
+    Told about;                       ///< zweite Zeile auf der Karte
     std::string level;                ///< Level-ID, leer: angekündigt, noch nicht spielbar
-    std::string picture, call, thanks;///< Bild auf der Karte, Hilferuf und Dank
+    std::string picture;              ///< auf der Karte
+    Told call, thanks;                ///< Hilferuf und Dank
     std::string music;                ///< eigenes Stück für die Nacht (audio.json), leer: wie überall
     float x = 0.f, y = 0.f;           ///< auf assets/hud/reisekarte.png, 0..1
     int needs = 0;                    ///< so viele gehaltene Orte, bis der Hilferuf kommt
@@ -35,8 +38,9 @@ struct Place {
 };
 /// Kleiner Dungeon an einer Straße: einmal zu erkunden, die Uhr steht so lange. Gebaut von tools/make_ways.py.
 struct Way {
-    std::string level, name, about, text;
-    std::string keeper;               ///< wer ganz hinten wartet
+    std::string level;
+    Told name, about, text;
+    Told keeper;                      ///< wer ganz hinten wartet
     std::array<int, 2> road{};        ///< liegt zwischen diesen Orten
     float x = 0.f, y = 0.f;
     bool left = false;
@@ -44,12 +48,13 @@ struct Way {
 /// Unterwelt unter einem Ort: Der Eingang heißt oben immer „gruft“, unten führt „treppe“ zurück. Die Uhr läuft weiter.
 struct Cellar {
     const char *owner, *level;        ///< Ort oben, Level unten
-    const char *name, *part;          ///< für den Spieler; Fach im Spielstand und in balance.json
-    const char *room, *keeper, *find; ///< Fundorte 1 und 2, der Boss am dritten, sein Schatz
-    const char *shut;                 ///< Antwort bei Nacht
+    Word name;
+    const char* part;                 ///< Fach im Spielstand und in balance.json
+    Word room, keeper, find;          ///< Fundorte 1 und 2, der Boss am dritten, sein Schatz
+    Word shut;                        ///< Antwort bei Nacht
 };
-inline constexpr std::array<Cellar, 2> cellars{{{"adorf", "gruft", "Gruft", "crypt", "Sarkophag", "Gruftherr", "Glockenklöppel", "Die Gruft bleibt nachts zu"},
-                                                {"syrau", "drachenhoehle", "Drachenhöhle", "cave", "Knochenlager", "Drache", "Glockenerz", "Nachts bleibt die Höhle zu"}}};
+inline constexpr std::array<Cellar, 2> cellars{{{"adorf", "gruft", "cellar.crypt", "crypt", "cellar.crypt.room", "cellar.crypt.keeper", "cellar.crypt.find", "cellar.crypt.shut"},
+                                                {"syrau", "drachenhoehle", "cellar.cave", "cave", "cellar.cave.room", "cellar.cave.keeper", "cellar.cave.find", "cellar.cave.shut"}}};
 inline int cellarOf(const std::string& level) { ///< Nummer der Unterwelt, oben wie unten; sonst -1
     for (std::size_t i = 0; i < cellars.size(); ++i) if (level == cellars[i].owner || level == cellars[i].level) return int(i);
     return -1;
