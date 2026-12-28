@@ -91,6 +91,13 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **F5**, **F9** | speichern (nur am Tag), laden |
 | **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
+### Tasten ändern
+
+**Steuerung** im Startbildschirm oder in der Pause (**Esc**) zeigt alle Tasten. Eintrag anklicken, neue Taste drücken, fertig. War die Taste schon vergeben, tauschen
+beide. **Alles zurücksetzen** stellt die Tabelle oben wieder her. Knöpfe und Hinweise im Spiel zeigen immer deine Tasten. **Esc**, **Enter** und **F11** bleiben fest.
+
+![Tastenbelegung](../images/steuerung.jpg)
+
 ## Sprache wählen
 
 Im Startbildschirm oder in der Pause (**Esc**) wechselt **Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start

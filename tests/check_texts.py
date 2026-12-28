@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
+CONTROLS = []  # aus game.json: Ihre Titel sind Schlüssel aus spiel.json
 FILES = sorted(ROOT.glob("*.hpp")) + [ROOT / "main.cpp", ROOT / "startup/splash.cpp"]  # im Startbild stehen sonst nur Namen und Lizenzkürzel
 
 
@@ -39,7 +40,7 @@ def language(name):
 
 
 def holders(text):
-    return set(re.findall(r"\{(\w+)\}", text))
+    return set(re.findall(r"\{([\w:]+)\}", text))
 
 
 def data_texts():
@@ -57,6 +58,7 @@ def data_texts():
     loading = load(ROOT / "assets/laden.json")
     out |= {word for pair in loading["levels"].values() for word in pair} | set(loading["hints"])
     game = load(ROOT / "game.json")
+    CONTROLS.extend(game.get("controls", []))
     out |= set(game["credits"]) | {mode["title"] for mode in game["modes"]} | {start["title"] for mode in game["modes"] for start in mode["starts"]}
     for task in load(ROOT / "assets/auftraege.json")["tasks"]:
         out |= {task[key] for key in ("who", "title", "thing", "ask", "thanks")}
@@ -115,7 +117,7 @@ def main():
     saved = set(re.findall(r'\{"([^"]+)", "unique\.', (ROOT / "items.hpp").read_text(encoding="utf-8")))  # Namen aus alten Spielständen
     sources = "\n".join(path.read_text(encoding="utf-8") for path in FILES)
     for name in re.findall(r'\btr\("([^"]+)"', sources):
-        if name not in german and not name.startswith("engine."):
+        if name not in german and not name.startswith(("engine.", "{key:")):
             errors.append(f"Schlüssel „{name}“ steht im Code, aber nicht in texts/de")
     for name in re.findall(r'\btrn\("([^"]+)"', sources):
         for form in (".one", ".other"):
@@ -125,6 +127,15 @@ def main():
         used.add(text)
         if not log and text not in NAMES and text not in saved and text not in german and not KEY.fullmatch(text) and GERMAN.search(text):
             errors.append(f"{file}:{number}: Text im Code: „{text}“")
+    for control in CONTROLS:
+        used.add(control["title"])
+        if control["title"] not in german:
+            errors.append(f"game.json: Taste {control['key']}: „{control['title']}“ fehlt in texts/de")
+    keys = {control["key"] for control in CONTROLS}
+    for key, value in [*german.items(), *english.items()]:
+        for name in holders(key) | holders(value):
+            if name.startswith("key:") and name[4:] not in keys:
+                errors.append(f"„{key}“ nennt die Taste {name[4:]}, die nicht in game.json steht")
     for key in sorted(german):
         if key not in used and re.sub(r"\.(one|other)$", "", key) not in used:
             errors.append(f"texts/de: „{key}“ benutzt niemand")
