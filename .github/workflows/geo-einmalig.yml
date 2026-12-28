@@ -22,12 +22,8 @@ jobs:
             echo "::warning::$1 ohne Karte"
           }
           set +e
-          ort falkenstein 12.350 50.465 12.390 50.490
-          ort schneckenstein 12.440 50.412 12.480 50.438
-          ort steinicht 12.145 50.560 12.190 50.590
-          ort schoeneck 12.307 50.380 12.347 50.405
-          ort landwuest 12.320 50.262 12.362 50.290
-          ort erlbach 12.345 50.300 12.385 50.326
+          ort badelster 12.215 50.270 12.257 50.297
+          ort aschberg 12.445 50.350 12.487 50.377
           ls -la geo-raw/*
           git config user.name geo-einmalig
           git config user.email geo-einmalig@users.noreply.github.com
