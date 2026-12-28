@@ -130,7 +130,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 
 ## M6 · Release 1.0 – vollständiges Mittelalter-Spiel
 
-Die [Release-Checkliste](release-1.0.md) fasst den aktuellen Stand und die Abnahme für diesen Meilenstein zusammen.
+Die Arbeitspakete dafür stehen in [Weg zur Steam-Qualität](steam-qualitaet.md). Die [Release-Checkliste](release-1.0.md) fasst den aktuellen Stand und die Abnahme für diesen Meilenstein zusammen.
 
 Ziel ist ein eigenständiges, kostenpflichtiges Action-RPG mit Tower Defense im Jahr 1354. Keine Demo und kein Early-Access-Zwang; die Käufer erhalten eine vollständige Geschichte mit eigenem Ende und Abspann.
 

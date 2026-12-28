@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
-project(FuhTowerDefense LANGUAGES CXX)
+# Ein Paket soll ohne weitere Installation laufen: Laufzeitbibliotheken kommen mit ins Programm.
+option(TD_PAKET "Für die Auslieferung bauen" OFF)
+if(TD_PAKET)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+project(FuhTowerDefense VERSION 0.9.0 LANGUAGES C CXX)
+if(MSVC)
+    add_compile_options(/utf-8 /bigobj)
+endif()
 
 set(FUHGAME_ENGINE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../FuhGameEngine" CACHE PATH "FuhGameEngine-Quellen")
 add_subdirectory("${FUHGAME_ENGINE_DIR}" engine)
@@ -26,6 +34,7 @@ target_compile_definitions(td_startup PRIVATE
 add_executable(fuh_tower_defense main.cpp)
 target_compile_features(fuh_tower_defense PRIVATE cxx_std_17)
 target_link_libraries(fuh_tower_defense PRIVATE FuhGameEngine::fuhgame_hosts td_startup)
+include(cmake/paket.cmake)
 
 # Prüfen die Spielwerte aus balance.json, Aufruf im Projektordner: cmake --build build --target towers_test sections_test
 foreach(test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test)

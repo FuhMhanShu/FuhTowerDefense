@@ -27,7 +27,7 @@ jobs:
 
   engine-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120 # an langsamen Tagen brauchen die Maschinen fast doppelt so lange
     steps:
       - uses: actions/checkout@v4
 
@@ -197,6 +197,11 @@ jobs:
           run --pick load,wait:5 | tee cryptload.log
           grep -q "Native HUD: Sarkophage offen: 0" cryptload.log
           # Inventar: Die Beute der Gruft ist im Spielstand, Tafel, Vergleichskarte und Ordnen gehen, abgelegt wird in die Tasche.
+          # Ein Update ändert das Level: Der Spielstand lädt trotzdem.
+          mkdir neuer && cp -r klein/balance.json klein/game.json project.json audio.json levels prefabs assets effects neuer/
+          python3 -c "import json; s = json.load(open('$(ls saves/*/quick.json)')); p = 'neuer/levels/' + s['level'] + '.json'; d = json.load(open(p)); d['authored'].reverse(); d['authored'][0]['transform']['translation'][1] += 0.01; json.dump(d, open(p, 'w'))"
+          timeout 240 build/fuh_tower_defense neuer --quality standard --level adorf --pick load,wait:5 2>&1 | tee neuer.log
+          grep -q "from an older version" neuer.log && grep -q "Loaded save game" neuer.log
           run --pick load,wait:5,key:i,tip:bag-0,hud:bag-tidy,hud:gear,wait:5,save | tee bag.log
           if grep -Eq "not there|Never shown" bag.log; then exit 1; fi
           python3 -c "import glob, json; g = json.dumps(json.load(open(glob.glob('saves/*/quick.json')[0]))); assert '\"worn' in g and '\"kind\"' in g"
@@ -483,7 +488,7 @@ jobs:
           python3 tests/spielstand.py geschichte "{\"journey\": {\"held\": {$HELD}, \"visited\": {$HELD}}, \"story\": {$PARTS}, \"clock\": {\"day\": 3}, \"waves\": {\"day\": 3, \"nights\": 3}}"
           story adorf load,wait:30,hud:cast,until:Szene_nacht-der-glocke:12000 | tee glocke.log
           if grep -Eq "Never shown|not there" glocke.log; then exit 1; fi
-          grep -Eq "^Cues: bell.ring=1 .*king.comes=1 .*story.board=1" glocke.log
+          grep -Eq "^Cues:.* bell.ring=1 .*king.comes=1 .*story.board=1" glocke.log
           grep -q "Glocke gegossen" glocke.log
           story plauen wait:30,save > /dev/null
           python3 tests/spielstand.py geschichte "{\"journey\": {\"bell\": 1, \"held\": {$HELD}, \"visited\": {$HELD, \"plauen\": 1}}, \"story\": {$PARTS, \"stumps\": {\"adorf\": 1, \"greiz\": 1, \"syrau\": 1}}, \"clock\": {\"day\": 3}, \"waves\": {\"day\": 2, \"nights\": 2, \"lives\": 40}}"

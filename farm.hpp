@@ -262,7 +262,7 @@ inline fuhgl::render::MeshData waterMillBody() {
 
     // Dach: Stroh in Streifen, First und Traufe hängen durch, der Rand ist ausgefranst
     constexpr int strips = 14;
-    constexpr float over = .75f, rx = hx + .85f, thick = .36f;
+    static constexpr float over = .75f, rx = hx + .85f, thick = .36f;
     const auto sag = [](float x) { return .55f * std::cos(1.5f * x / rx) - .12f * std::sin(2.6f * x + .6f); };
     for (const float s : {-1.f, 1.f})
         for (int i = 0; i < strips; ++i) {

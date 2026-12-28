@@ -25,7 +25,9 @@
 - Benchmark: zwei Grafikstufen nacheinander mit Bericht
 - Gruft, Spielstand, Stufen, Fähigkeiten und Ausrüstung
 
-Das Spiel selbst prüft die CI nur unter Linux x64. Die Engine baut und testet sie zusätzlich unter Linux ARM64, Windows und macOS.
+- Pakete: Windows-Installer und Linux-Archiv in einen leeren Ordner, zweimal starten ([Pakete](paket.md))
+
+Ganze Partien spielt die CI nur unter Linux x64; unter Windows prüft sie Installation, Start und ein Bild. Die Engine baut und testet sie zusätzlich unter Linux ARM64, Windows und macOS.
 
 ## Zusätzliche Abnahme für Version 1.0 (noch offen)
 
