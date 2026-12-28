@@ -164,7 +164,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     bonus("mana", manaBonus, .9);
     bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
 
-    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "fiddler", "drummer", "tubist", "maestro", "king"});
+    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "fiddler", "drummer", "tubist", "maestro", "hound", "torchbearer", "digger", "ram", "king"});
     for (auto* type : enemyTypes) {
         const std::string path = std::string("enemies.") + type->id;
         std::set<std::string> keys{"health", "lives", "gold", "points", "arriveDistance", "strength"};
@@ -172,7 +172,9 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         if (playsMusic(*type)) keys.insert("aura");
         if (type == &siegeType) keys.insert({"rounds", "cargoEvery"});
         if (throws) keys.insert({"throwRange", "throwDamage", "throwInterval"});
-        if (type == &plagueType) keys.insert({"burstRadius", "burstDamage"});
+        if (type == &plagueType || type == &torchType) keys.insert({"burstRadius", "burstDamage"});
+        if (type == &torchType) keys.insert("fireSeconds");
+        if (type == &diggerType) keys.insert("raise");
         if (type == &kingType) keys.insert({"helpers", "ragePace", "rageStrength"});
         const auto& json = in.object(enemies, "enemies", type->id, keys);
         in.number(json, path, "health", type->health, .1, 1e6);
@@ -197,7 +199,14 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             in.number(aura, path + ".aura", "strength", type->auraStrength, 1, 20);
             in.number(aura, path + ".aura", "armour", type->auraArmour, 0, .9);
         }
-        if (type == &plagueType) {
+        if (type == &torchType) in.number(json, path, "fireSeconds", type->fireSeconds, 0, 60);
+        if (type == &diggerType) {
+            const auto& raise = in.object(json, path, "raise", {"seconds", "count", "most"});
+            in.number(raise, path + ".raise", "seconds", type->raiseSeconds, 1, 600);
+            in.number(raise, path + ".raise", "count", type->raiseCount, 1, 20);
+            in.number(raise, path + ".raise", "most", type->raiseMost, 0, 100);
+        }
+        if (type == &plagueType || type == &torchType) {
             in.number(json, path, "burstRadius", type->burstRadius, 0, 20);
             in.number(json, path, "burstDamage", type->burstDamage, 0, 1e5);
         }

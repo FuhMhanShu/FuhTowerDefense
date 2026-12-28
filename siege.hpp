@@ -93,7 +93,7 @@ inline MeshData armMesh(float swing, bool loaded) {
     return m.build().mesh;
 }
 
-inline sc::Model crewBody() { return lighten(zombie::sculpt().build(.02f, zombie::paint), .003f, true); }
+inline sc::Model crewBody() { return lighten(zombie::sculpt().build(.022f, zombie::paint), .0050f, true); }
 
 inline Vec3 place(float side) { return {side * 1.45f, 0.f, 1.25f}; }
 

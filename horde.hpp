@@ -113,14 +113,14 @@ inline Vec3 kingPaint(const Vec3& p, const Vec3& colour) {
     if (same(colour, zombie::eye)) return gem;
     if (same(colour, zombie::shirt)) return {.34f, .40f, .36f};
     if (same(colour, zombie::trousers)) return {.26f, .10f, .14f};
-    if (same(colour, zombie::skin)) return same(zombie::paint(p, colour), zombie::rot) ? Vec3{.36f, .16f, .14f} : Vec3{.52f, .60f, .55f};
+    if (same(colour, zombie::skin)) return same(zombie::paint(p, colour), zombie::blotch) ? Vec3{.44f, .50f, .46f} : Vec3{.52f, .60f, .55f};
     return colour;
 }
 
 // ---- Bilder ----
 
 inline Frames frames(const sc::Sculpt& body, Vec3 (*paint)(const Vec3&, const Vec3&), Poses at, int count, float last, float scale = 1.f) {
-    auto out = zombie::posed(lighten(body.build(.018f, paint), .0022f, true), count, at, last);
+    auto out = zombie::posed(lighten(body.build(zombie::voxel, paint), zombie::tolerance, true), count, at, last);
     for (auto& mesh : out)
         for (std::size_t v = 0; v < mesh.vertexCount(); ++v)
             for (int k = 0; k < 3; ++k) mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + std::size_t(k)] *= scale;

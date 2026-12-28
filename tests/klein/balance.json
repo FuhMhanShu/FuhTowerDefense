@@ -124,6 +124,10 @@
     "drummer": {"health": 14, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 0.8, "aura": {"radius": 7, "speed": 1, "strength": 2, "armour": 0}},
     "tubist": {"health": 20, "lives": 2, "gold": 14, "points": 0, "arriveDistance": 3, "strength": 1.5, "throwRange": 15, "throwDamage": 6, "throwInterval": 3},
     "maestro": {"health": 110, "lives": 6, "gold": 60, "points": 1, "arriveDistance": 3.3, "strength": 7, "aura": {"radius": 10, "speed": 1.25, "strength": 1.6, "armour": 0.35}},
+    "hound": {"health": 3, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 1.2},
+    "torchbearer": {"health": 7, "lives": 1, "gold": 14, "points": 0, "arriveDistance": 2.9, "strength": 4, "burstRadius": 2.6, "burstDamage": 6, "fireSeconds": 5},
+    "digger": {"health": 16, "lives": 2, "gold": 30, "points": 0, "arriveDistance": 2.9, "strength": 1, "raise": {"seconds": 7, "count": 2, "most": 4}},
+    "ram": {"health": 30, "lives": 4, "gold": 35, "points": 0, "arriveDistance": 4, "strength": 18},
     "king": {
       "health": 90,
       "lives": 10,

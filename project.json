@@ -84,6 +84,22 @@
       "path": "prefabs/enemies/thrower.json"
     },
     {
+      "id": "hound",
+      "path": "prefabs/enemies/hound.json"
+    },
+    {
+      "id": "torchbearer",
+      "path": "prefabs/enemies/torchbearer.json"
+    },
+    {
+      "id": "digger",
+      "path": "prefabs/enemies/digger.json"
+    },
+    {
+      "id": "ram",
+      "path": "prefabs/enemies/ram.json"
+    },
+    {
       "id": "siege",
       "path": "prefabs/enemies/siege.json"
     },
@@ -312,6 +328,14 @@
       "path": "effects/sternchen.vfx.json"
     },
     {
+      "id": "erd-auf",
+      "path": "effects/erd-auf.vfx.json"
+    },
+    {
+      "id": "hero-hurt",
+      "path": "effects/hero-hurt.vfx.json"
+    },
+    {
       "id": "erdpuff",
       "path": "effects/erdpuff.vfx.json"
     },
@@ -370,46 +394,6 @@
     {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
-    }
-  ],
-  "meshes": [
-    {
-      "id": "runner",
-      "file": "assets/models/runner_lod1.glb",
-      "percent": 65,
-      "animation": "run",
-      "stride": 2.4
-    },
-    {
-      "id": "runner-attack",
-      "file": "assets/models/runner_lod1.glb",
-      "percent": 65,
-      "animation": "attack"
-    },
-    {
-      "id": "runner-death",
-      "file": "assets/models/runner_lod1.glb",
-      "percent": 65,
-      "animation": "death"
-    },
-    {
-      "id": "tank",
-      "file": "assets/models/tank_lod1.glb",
-      "percent": 32,
-      "animation": "walk",
-      "stride": 1.5
-    },
-    {
-      "id": "tank-attack",
-      "file": "assets/models/tank_lod1.glb",
-      "percent": 32,
-      "animation": "attack"
-    },
-    {
-      "id": "tank-death",
-      "file": "assets/models/tank_lod1.glb",
-      "percent": 32,
-      "animation": "death"
     }
   ]
 }

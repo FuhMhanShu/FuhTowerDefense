@@ -89,6 +89,7 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.wears = wearsOf(currentGrowth(registry));
     hero.guard = heroGuard;
     hero.notice = level.dungeon ? cryptNotice : heroNotice;
+    hero.hurtImpact = "hero-hurt";
     hero.sight = std::max(abilityValues[Bolt].reach, abilityValues[Thunder].reach);
     hero.lantern = level.dungeon ? 9.f : 0.f; // unten ist es finster, sie trägt eine Laterne
     registry.each<Kept>([&](fuhgame::entity::Entity, const Kept& from) {

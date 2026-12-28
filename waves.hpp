@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -23,6 +24,8 @@ namespace horde {
 constexpr const char* start = "zombie-spawn";
 inline std::vector<std::string> route() { return {"waypoint-1", "waypoint-2", "base"}; }
 } // namespace horde
+
+struct Digging { double next = 0.0; int left = 0; }; ///< ein Totengräber: wann er wieder gräbt, wie viele er noch holt
 
 struct Waves {
     double time = 0.0, begun = 0.0; // Sekunden im Level, Beginn der laufenden Welle
@@ -37,6 +40,7 @@ struct Waves {
     float kingShare() const { return king / (tough * crown * kingType.health); }
     int kingStep(float health) const { return towerdefense::kingPhase(health / (tough * crown)); }
     bool fallen = false;   // keine Leben mehr: Der Ort ist verloren
+    std::map<std::string, Digging> diggers; ///< nach dem Namen; nur in der Nacht, also nie gespeichert
     int alive() const { return left + number - arrived - defeated; }
 };
 
@@ -99,8 +103,8 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number,
     }
     request.aura = {type.auraRadius, type.auraSpeed, type.auraStrength, type.auraArmour};
     request.reportHurt = &type == &kingType;
-    request.burst = {type.burstRadius, type.burstDamage, type.burstRadius > 0.f ? "plague-hit" : ""};
-    request.space = &type == &kingType || &type == &siegeType ? 3.f : &type == &tankType || &type == &maestroType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
+    request.burst = {type.burstRadius, type.burstDamage, type.burstRadius > 0.f ? &type == &torchType ? "fire-hit" : "plague-hit" : ""};
+    request.space = &type == &kingType || &type == &siegeType || &type == &ramType ? 3.f : &type == &tankType || &type == &maestroType ? 1.8f : 1.f; // Schwarm: nebeneinander statt ineinander
     return request;
 }
 
@@ -118,6 +122,9 @@ inline fuhgame::project::NativeSystem waveSystem() {
                 }
                 Waves waves = *registry.get<Waves>(state);
                 waves.time += step.seconds;
+
+                std::vector<runtime::SpawnRequest> raised;
+                std::vector<fuhgl::math::Vec3> dug;
 
                 // Der König: Leben für die Anzeige, Verstärkung und Wut.
                 std::vector<entity::Entity> reports;
@@ -153,6 +160,35 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(flung));
                 }
 
+                // Totengräber: Ringsum steigen Zombies aus der Erde, solange er steht und noch welche findet.
+                if (!waves.diggers.empty() && currentClock(registry).phase != Phase::Day)
+                    registry.each<runtime::Lookout>([&](entity::Entity, const runtime::Lookout& lookout) {
+                        for (const auto& foe : lookout.seen) {
+                            const auto found = waves.diggers.find(foe.id);
+                            if (found == waves.diggers.end() || found->second.left <= 0) continue;
+                            auto& digging = found->second;
+                            if (digging.next == 0.0) digging.next = waves.time + .5 * double(diggerType.raiseSeconds);
+                            if (waves.time < digging.next) continue;
+                            digging.next = waves.time + double(diggerType.raiseSeconds);
+                            for (int k = 0; k < diggerType.raiseCount && digging.left > 0; ++k, --digging.left) {
+                                auto risen = spawnOf(k % 2 ? crawlerType : zombieType, ++waves.number, waves.tough);
+                                risen.near = foe.id;
+                                risen.route.clear();
+                                raised.push_back(std::move(risen));
+                            }
+                            dug.push_back(foe.feet);
+                        }
+                    });
+                for (auto& risen : raised) registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(risen));
+                for (const auto& at : dug) {
+                    runtime::Blast earth;
+                    earth.point = at;
+                    earth.radius = .01f;
+                    earth.damage = 0.f;
+                    earth.impact = "erd-auf";
+                    registry.emplace<runtime::Blast>(registry.create(), std::move(earth));
+                }
+
                 // Angekommene Gegner: entfernen und Leben abziehen.
                 std::vector<std::pair<entity::Entity, std::string>> arrivals;
                 registry.each<runtime::Arrived>([&](entity::Entity entity, runtime::Arrived& arrived) {
@@ -176,11 +212,23 @@ inline fuhgame::project::NativeSystem waveSystem() {
 
                 // Besiegte Gegner: entfernen und Gold geben.
                 std::vector<std::pair<entity::Entity, std::string>> defeated;
+                std::vector<fuhgl::math::Vec3> ablaze;
                 registry.each<runtime::Defeated>([&](entity::Entity entity, runtime::Defeated& event) {
                     if (event.id.rfind("wave-", 0) == 0) defeated.emplace_back(entity, event.id); // Wächter: lairs.hpp
+                    if (event.id.rfind("wave-", 0) == 0 && &enemyByName(event.id) == &torchType) ablaze.push_back(event.at);
                 });
+                for (const auto& at : ablaze) { // seine Fackeln setzen Zombies und Öl in Brand
+                    runtime::Blast fire;
+                    fire.point = at;
+                    fire.radius = torchType.burstRadius;
+                    fire.damage = 0.f;
+                    fire.flames.seconds = torchType.fireSeconds;
+                    fire.flames.damage = 1.f;
+                    registry.emplace<runtime::Blast>(registry.create(), std::move(fire));
+                }
                 const Growth growth = currentGrowth(registry);
                 for (const auto& [entity, name] : defeated) {
+                    waves.diggers.erase(name);
                     registry.destroy(entity);
                     if (&enemyByName(name) == &kingType) waves.king = -1.f;
                     const auto despawn = registry.create();
@@ -231,6 +279,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     ++waves.number;
                     --waves.left;
                     waves.sieges += &type == &siegeType;
+                    if (&type == &diggerType) waves.diggers[enemyName(type, waves.number)] = {0.0, type.raiseMost};
                     auto enemy = spawnOf(type, waves.number, waves.tough);
                     if (&type == &kingType) {
                         waves.crown = finaleHere(registry) ? finalKingHealth : 1.f;

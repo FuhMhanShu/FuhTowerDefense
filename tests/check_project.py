@@ -40,16 +40,11 @@ assert named == stored, f"Klänge: {sorted(named ^ stored)} fehlen oder werden n
 
 assert "native.tower-defense" in project["modules"], "Spielmodul fehlt"
 
-# Gegner: Prefab und drei Modelle je Typ; Zombie-Modelle baut models.hpp selbst
+# Gegner: ein Prefab je Typ; die Modelle baut models.hpp selbst
 meshes = {m["id"]: m for m in project.get("meshes", [])}
 for m in meshes.values():
     assert "file" not in m or (root / m["file"]).is_file(), f"Mesh {m['id']} fehlt: {m['file']}"
-for i in ["runner", "tank"]:
-    assert i in assets, f"Prefab {i} fehlt"
-    for mesh in [i, i + "-attack", i + "-death"]:
-        assert mesh in meshes, f"Mesh {mesh} fehlt"
-
-for i in ["thrower", "siege", "king"]:
+for i in load("balance.json")["enemies"]:
     assert i in assets, f"Prefab {i} fehlt"
 
 # Spielwerte: gültige Form, die Zahlen prüfen das Spiel und tests/towers_test.cpp

@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "name": "Eine Klaue trifft Wilma",
+  "duration": 1.15,
+  "layers": [
+    {
+      "id": "1-riss",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.46,
+      "size": 0.3,
+      "color": [
+        1,
+        0.16,
+        0.06,
+        0.85
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 650,
+        "speed": 8,
+        "spread": 1.1,
+        "lifetime": 0.28,
+        "grow": 0.0,
+        "gravity": -2,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 2.2,
+        "blend": "additive",
+        "streak": 0.06
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.087,
+          1
+        ],
+        [
+          0.089,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sizeOverLife": [
+        [
+          0,
+          1
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "2-tropfen",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 1.15,
+      "size": 0.13,
+      "color": [
+        0.62,
+        0.03,
+        0.02,
+        0.95
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "direction": [
+          0,
+          0.8,
+          0
+        ],
+        "rate": 260,
+        "speed": 4.2,
+        "spread": 1.3,
+        "lifetime": 0.7,
+        "grow": 0.0,
+        "gravity": -13,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 0.4,
+        "blend": "alpha"
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.087,
+          1
+        ],
+        [
+          0.089,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}
