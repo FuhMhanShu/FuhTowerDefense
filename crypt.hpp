@@ -4,6 +4,7 @@
 
 #include "held.hpp"
 #include "lairs.hpp"
+#include "land.hpp"
 
 #include <string>
 #include <vector>
@@ -21,7 +22,7 @@ inline fuhgame::project::NativeSystem cryptSystem() {
             [](entity::Registry& registry, const entity::SystemStep&) {
                 const auto level = currentLevel(registry);
                 const int below = cellarOf(level.id);
-                if (!level.dungeon && below < 0) return;
+                if (onLand(registry) || (!level.dungeon && below < 0)) return;
                 const bool cave = below == 1;
                 const std::string door = level.dungeon ? cryptStairs : cryptDoor;
                 entity::Entity state{};
@@ -63,6 +64,7 @@ inline fuhgame::project::NativeSystem cryptSystem() {
                 crypt.going = true;
                 if (wayOf(level.id) >= 0) { // ein Dungeon am Weg führt ans Ziel der Reise
                     const auto next = currentJourney(registry).next;
+                    if (const auto* stop = next.rfind("land:", 0) == 0 ? land.stop(next.substr(5)) : nullptr; stop && goLand(registry, *stop)) return; // zu Fuß gekommen
                     registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{placeOf(next) >= 0 ? next : cellars.front().owner, "held"});
                 } else registry.emplace<runtime::TravelRequest>(registry.create(), level.dungeon ? runtime::TravelRequest{cellars[std::size_t(std::max(0, below))].owner, cryptDoor}
                                                                                          : runtime::TravelRequest{cellars[std::size_t(below)].level, cryptArrival});

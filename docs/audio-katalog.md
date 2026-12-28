@@ -4,7 +4,7 @@ Erzeugt von `tools/make_recorded_audio.py --katalog`, nicht von Hand ändern. Wi
 
 **Für alle Klänge gilt:** Herkunft: Aufnahmen aus den [Quellen](#quellen) unten, geschichtet und bearbeitet mit den Rezepten in `tools/audio/aufnahmen.py`, Musik mit `tools/audio/musik.py`. Lizenz aller Aufnahmen: CC0 1.0. Welche Aufnahme in welcher Datei steckt: `tools/audio/herkunft.json`. Master: WAV, 48 kHz, 24 Bit; Spiel: OGG Vorbis.
 
-**Prüfstand:** Technik (Format, Spitzen, Stille, Schleifen, Unterschied der Varianten): automatisch, `tests/check_audio.py`. Eingebunden: alle, `tests/check_project.py` und `tests/audio_test.cpp`. **Hörprüfung durch Menschen: steht für alle Klänge noch aus.**
+**Prüfstand:** Technik (Format, Spitzen, Stille, Schleifen, Unterschied der Varianten): automatisch, `tests/check_audio.py`. Eingebunden: alle, `tests/check_project.py` und `tests/audio_test.cpp`. **Hörprüfung:** Geräusche in der Hörprobe abgenommen (Projektinhaber, 28.12.2026, je bis zu drei Varianten), außer `muehlrad`, `auftrag-neu`, `auftrag-erledigt` und `pferd`. Musik und das Hören im laufenden Spiel stehen aus: [Abnahme](audio-abnahme.md).
 
 ## Musik
 
@@ -158,6 +158,9 @@ Erzeugt von `tools/make_recorded_audio.py --katalog`, nicht von Hand ändern. Wi
 | `hund-bellen` | 4 | Dorfhund | 0.4 bis 1.0 s | Mono, 24 kHz | `voice.dog`, `detail.day-milmesgrund` | stall |
 | `kuh-muh` | 3 | Kuh auf der Weide | 1.3 bis 2.1 s | Mono, 24 kHz | `voice.cow`, `voice.cow-brown` | hof, phonix, stall |
 | `schaf-maeh` | 4 | Schaf auf der Weide | 0.5 bis 1.8 s | Mono, 24/32/44.1 kHz | `voice.sheep-one` | hof, phonix, stall |
+| `muehlrad` | 3 | Mühlrad: Wasser rauscht, Schaufeln platschen, die Welle knarrt | 3.3 s | Mono, 32 kHz | `mill.turns` | kenney, kenneyrpg, nass, natur |
+| `auftrag-neu` | 1 | Neuer Auftrag: Pergament, zwei gezupfte Töne der Laute | 2.3 s | Mono, 32 kHz | `errand.taken` | gitarre, kenneyrpg |
+| `auftrag-erledigt` | 1 | Auftrag erledigt: Laute im Dreiklang, Münzen | 2.4 s | Mono, 44.1 kHz | `errand.done` | gitarre, muenze, rpg |
 | `umgebung-tag` | 4 | Tag auf dem Land: Vögel, Wind im Laub | 14.0 s | Stereo, 32 kHz | `ambience.day`, `ambience.day-plauen`, `ambience.day-greiz`, `ambience.day-elsterberg`, `ambience.day-osterburg` und 3 weitere | natur, terra, vogel |
 | `umgebung-abend` | 3 | Dämmerung: die Vögel verstummen, Wind und erste Grillen | 14.0 s | Stereo, 24 kHz | `ambience.dusk`, `ambience.dusk-schneckenstein`, `ambience.dusk-aschberg`, `ambience.dusk-schoeneck`, `ambience.dusk-milmesgrund` | natur |
 | `umgebung-nacht` | 4 | Nacht: Grillen, kühler Wind | 14.0 s | Stereo, 24 kHz | `ambience.night`, `ambience.night-plauen`, `ambience.night-greiz`, `ambience.night-elsterberg`, `ambience.night-osterburg` und 3 weitere | natur, owl, terra |
@@ -179,6 +182,8 @@ Erzeugt von `tools/make_recorded_audio.py --katalog`, nicht von Hand ändern. Wi
 | `fern-knarren` | 4 | Holz und Stein arbeiten in der Nacht | 2.2 bis 2.5 s | Mono, 24 kHz | `detail.dusk`, `detail.night`, `detail.cave`, `detail.rain` | kenneyrpg, sfx, wm |
 | `fern-geroell` | 3 | Unter Tage löst sich irgendwo ein Stein | 2.7 bis 3.0 s | Mono, 24 kHz | `detail.cave`, `detail.cave-versunkene-kapelle`, `detail.day-schneckenstein`, `detail.day-aschberg` | bruch, kenney, rpg |
 | `fern-ahnen` | 3 | Stimmen der Ahnen, kaum zu fassen | 7.2 bis 7.6 s | Mono, 24 kHz | `detail.fog`, `detail.cave-versunkene-kapelle` | chant |
+
+Noch berechnet, ohne Aufnahme (`tools/make_audio.py`): `pferd`.
 
 Absichtlich stumm: `hero.step` und `hero.strike`. Statt ihrer meldet `audio.hpp` `step.<Untergrund>` und `swing.<Waffe>`.
 

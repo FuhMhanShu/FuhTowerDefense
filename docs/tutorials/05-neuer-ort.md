@@ -28,6 +28,7 @@ Das Spiel prüft `reise.json` beim Start und nennt bei einem Fehler die Stelle. 
 
 - **Ende der Reise:** Die Kampagne endet in Plauen. Neue Orte sind Zusatz und können immer gehalten werden.
 - **Ladebildschirm:** Name und Unterzeile in `assets/laden.json` eintragen, dann `python3 tools/make_loading_pictures.py ORT` für das Bild. Ohne Eintrag stehen Spielname und Balken da.
+- **Offene Welt:** Ein neuer Ort ist zuerst nur über die Reisekarte erreichbar. Sein Tor im [Land](../concepts/offene-welt.md#das-land) entsteht, wenn `tools/make_land.py` neu läuft.
 - **Alte Spielstände** laufen weiter. Nur eine schon gewonnene Reise bleibt gewonnen.
 - **Schwierigkeit:** Sie wächst höchstens bis `toughPlaces` in `balance.json`, damit viele Orte spielbar bleiben.
 - **Eigene Burgen und Ruinen** sind Modelle in C++, Vorbild sind `osterburg.hpp` und `elsterberg.hpp`. Alles andere geht ohne.

@@ -40,7 +40,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test story_test sturm_test audio_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/story_test && build/sturm_test && build/audio_test
+        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test && build/audio_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:
@@ -232,7 +232,8 @@ jobs:
           assert all(a["modules"]["native.tower-defense"][k] == b["modules"]["native.tower-defense"][k] for k in ("towers", "walls", "waves", "loot", "journey"))
           print("Gleiche Nacht:", a["values"])
           PY
-          run --pick key:n,wait:300,save | grep -q "Not saved: Speichern geht nur am Tag"
+          run --pick key:n,wait:300,save | tee nosave.log
+          grep -q "Not saved: Speichern geht nur am Tag" nosave.log
           run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
           grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
           python3 -c "import json; b = json.load(open('klein/balance.json')); b['hero'].update(health=2, damage=0.2); json.dump(b, open('weak.json', 'w'))" && mkdir weak && cp -r klein/game.json project.json audio.json levels prefabs assets effects weak/ && mv weak.json weak/balance.json

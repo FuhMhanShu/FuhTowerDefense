@@ -160,7 +160,7 @@ Siehe [Fortsetzungen](concepts/fortsetzungen.md).
 ## Offene Welt
 
 Das ganze Vogtland als Sandkasten, viele feste Orte verteidigen, am Ende Plauen: [Konzept](concepts/offene-welt.md). Die Reise gibt es seit M5,
-das Umland beginnt mit Adorf (5.8), die zusammenhängende Welt wird als Teil des Mittelalter-Spiels in sinnvoller Ausbaustufe angestrebt; sie blockiert den Release nicht, wenn die Reisekarte eine vollständige und abwechslungsreiche Kampagne ermöglicht. **Abnahme je Stufe:** für sich spielbar.
+seit dem 28.12.2026 auch das ganze Land zu Fuß mit Dörfern und Aufträgen. Offen: Wechsel ganz ohne Standbild, fahrende Wagen, Messung auf Mac und Pi. Die zusammenhängende Welt wird als Teil des Mittelalter-Spiels in sinnvoller Ausbaustufe angestrebt; sie blockiert den Release nicht, wenn die Reisekarte eine vollständige und abwechslungsreiche Kampagne ermöglicht. **Abnahme je Stufe:** für sich spielbar.
 
 **Reihenfolge ab 27.12.2026:** 5.10 Türme, 5.11 Fallen, 5.12 Ausrüstung, 5.13 Orte halten, 5.8 Umland, dazwischen die Kapitel der Story. Erst wenn Beute sich lohnt, lohnt sich mehr Land.
 

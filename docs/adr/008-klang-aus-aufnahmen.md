@@ -1,6 +1,6 @@
 # ADR 008: Klang aus freien Aufnahmen statt berechnet
 
-Stand: 28.12.2026. Vorschlag, gilt mit der Hörprüfung in der [Abnahme](../audio-abnahme.md).
+Stand: 28.12.2026. Akzeptiert, Geräusche vom Projektinhaber gehört ([Abnahme](../audio-abnahme.md)).
 
 **Lage:** Alle Klänge und die Musik wurden berechnet (`tools/make_audio.py`). Stimmen, Holz und Streicher klangen künstlich.
 

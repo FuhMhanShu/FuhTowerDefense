@@ -8,7 +8,7 @@ Die [proprietäre Lizenz des Spiels](LICENSE) (alle Rechte vorbehalten, [Kurzfas
 (`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Kompositionen und Abmischungen aus freien Aufnahmen, siehe [Aufnahmen](#aufnahmen)) und die Bilder (`docs/images/`). Die Bilder im Handbuch
 und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
-**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen, Syrau, Plauen, Greiz, Voigtsberg, Mylau, Pöhl, Schöneck, Schneckenstein, Erlbach, Landwüst, Bad Elster und Aschberg (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/syrau*`, `assets/geo/plauen*`, `assets/geo/greiz*`, `assets/geo/voigtsberg*`, `assets/geo/mylau*`, `assets/geo/poehl*`, `assets/geo/schoeneck*`, `assets/geo/schneckenstein*`, `assets/geo/erlbach*`, `assets/geo/landwuest*`, `assets/geo/badelster*`, `assets/geo/aschberg*`, `assets/geo/milmesgrund*`, `geo-raw/`). Dafür gelten die Lizenzen unten.
+**Nicht** darunter fallen die Geodaten von Adorf, Markneukirchen, Syrau, Plauen, Greiz, Voigtsberg, Mylau, Pöhl, Schöneck, Schneckenstein, Erlbach, Landwüst, Bad Elster und Aschberg (`assets/geo/adorf*`, `assets/geo/markneukirchen*`, `assets/geo/syrau*`, `assets/geo/plauen*`, `assets/geo/greiz*`, `assets/geo/voigtsberg*`, `assets/geo/mylau*`, `assets/geo/poehl*`, `assets/geo/schoeneck*`, `assets/geo/schneckenstein*`, `assets/geo/erlbach*`, `assets/geo/landwuest*`, `assets/geo/badelster*`, `assets/geo/aschberg*`, `assets/geo/milmesgrund*`) und der offenen Welt (`assets/geo/land-*`, `assets/land.json`, `geo-raw/`). Dafür gelten die Lizenzen unten.
 
 ## Im Repo enthaltene Daten
 
@@ -54,6 +54,11 @@ Das Luftbild selbst liegt nicht im Repo. Hausnummern und Namen fehlen; Wände, F
 `assets/geo/elsterberg_features.json` (Burgruine Elsterberg) sind eigene Arbeit aus `tools/make_osterburg.py` und `tools/make_elsterberg.py`: frei nachgebaut, ohne Karten- oder Vermessungsdaten. Dafür gilt die Spiel-Lizenz.
 
 ## Vorgesehene Daten für Adorf (noch nicht im Repo)
+
+Die offene Welt (`assets/geo/land-*`, 84 Abschnitte, dazu `assets/land.json`) ist aus denselben beiden Quellen gebaut: Höhen aus den
+Terrain Tiles, Straßen, Flüsse, Teiche, Wälder und Ortsnamen aus OpenStreetMap (© OpenStreetMap contributors, ODbL), Stand 28.12.2026.
+`tools/make_land.py` verkleinert sie auf 1:8, verlegt Straßen neu und lässt Dörfer weg; Häuser, Mühlen, Stege und Felder sind erfunden.
+`tools/make_tasks.py` erfindet die Aufträge dazu.
 
 `tools/fetch_adorf_geo.py` lädt sie (und die OSM-Rohdaten) nach `geo-raw/`; der Ordner wird nicht eingecheckt.
 

@@ -6,7 +6,7 @@ Alles, was im Spiel passiert, ist zu hören. Das Spiel liefert Dateien und Zuord
 | Wo | Was |
 | --- | --- |
 | `audio.json` | welcher Klang bei welchem Ereignis, Lautstärke, Reichweite, Mischung |
-| `assets/audio/` | 625 Geräusche und zehn Musikstücke, OGG |
+| `assets/audio/` | 633 Geräusche und zehn Musikstücke, OGG |
 | `audio.hpp` | meldet, was nur das Spiel weiß: Kiste, Tor, Stufe, Horn, Musikwechsel, Umgebung, Schritte, Hiebe |
 | `tools/make_recorded_audio.py`, `tools/audio/` | baut alle Dateien aus freien Aufnahmen |
 | [Audiokatalog](../audio-katalog.md) | jeder Klang mit Ereignis, Länge, Varianten und Quellen |

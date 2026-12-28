@@ -1,12 +1,14 @@
 # Abnahme des Klangs
 
-Stand: 28.12.2026. **Noch niemand hat die neuen Klänge angehört und freigegeben.** Sie sind nach Messwerten, Spektrogrammen und den Beschreibungen der Quellen gebaut.
+Stand: 28.12.2026. **Geräusche: abgenommen.** Der Projektinhaber hat am 28.12.2026 alle 154 Familien in der Hörprobe gehört, je bis zu drei Varianten, einzeln und nicht im Spiel. Ergebnis: alle passen, nichts zu ändern.
+
+**Offen:** die zehn Musikstücke, die danach ergänzten `muehlrad`, `auftrag-neu` und `auftrag-erledigt` und alles im laufenden Spiel.
 
 ## Geprüft (automatisch)
 
 | Was | Ergebnis | Womit |
 | --- | --- | --- |
-| Alle 635 Dateien vorhanden, benutzt, mit Herkunft | bestanden | `tests/check_project.py`, `tests/check_audio.py` |
+| Alle 643 Dateien vorhanden, benutzt, mit Herkunft | bestanden | `tests/check_project.py`, `tests/check_audio.py` |
 | Format, Kanäle, Spitzen, Stille am Rand, Enden ohne Klick, Schleifennaht | bestanden | `tests/check_audio.py` |
 | Keine zwei fast gleichen Varianten | bestanden | `tests/check_audio.py` |
 | Quellen nicht übersteuert | bestanden | einmalige Messung |
@@ -14,9 +16,9 @@ Stand: 28.12.2026. **Noch niemand hat die neuen Klänge angehört und freigegebe
 | Jeder Ort klingt zu jeder Tageszeit und bei jedem Wetter; Schritte, Waffen | bestanden | `tests/audio_test.cpp` |
 | Nacht in Adorf (Testwerte) und Markneukirchen (echte Werte), Gruft, je rund 2 Minuten, ohne Bild | läuft, kein Name fehlt, kein hartes Übersteuern | Spiel mit `--audio` |
 
-## Offen (nur mit Ohren)
+## Offen: im laufenden Spiel hören
 
-Je Zeile abhaken, wer und wann. Am besten mit Kopfhörer, PC-Lautsprechern und kleinen Lautsprechern, und mit jemandem, der nicht weiß, wie die Klänge entstanden sind.
+Als Einzelklang passt alles; hier geht es um Zusammenspiel, Lautstärke und Zeitpunkt. Je Zeile abhaken, wer und wann. Am besten mit Kopfhörer, PC-Lautsprechern und kleinen Lautsprechern, und mit jemandem, der nicht weiß, wie die Klänge entstanden sind.
 
 | Situation | Worauf achten | Gehört von, am |
 | --- | --- | --- |
@@ -38,7 +40,7 @@ Je Zeile abhaken, wer und wann. Am besten mit Kopfhörer, PC-Lautsprechern und k
 ## Nicht enthalten
 
 Gesprochene Dialoge (Deutsch, Englisch), Chor, Drehleier, eigene Musik für Hordensturm, Epilog und Abspann, Schritte je Bodenart über drei hinaus, neue Tonspur für das Spielintro,
-eigene Klänge für Rückkehr nach der Niederlage, Kauf und Verkauf, Moosmann-Stimme, Klang beim Öffnen einzelner Menüs.
+Aufnahme eines Pferdeschnaubens (noch berechnet), eigene Klänge für Rückkehr nach der Niederlage, Kauf und Verkauf, Moosmann-Stimme, Klang beim Öffnen einzelner Menüs.
 
 ## Rechte
 

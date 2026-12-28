@@ -19,6 +19,9 @@
 
 namespace towerdefense {
 
+/// Abschnitte der offenen Welt sind für die Engine Dungeons ohne Horde, klingen aber nach draußen.
+inline bool underground(const std::string& level, bool dungeon) { return dungeon && !isLand(level); }
+
 /// Was die Umgebung klingen lässt. Aus Ort, Tageszeit und Wetter wird ein Name wie „day-greiz“ oder „cave-alter-stollen“;
 /// fehlt er in audio.json, sucht die Engine das kürzere „day“. Ein neuer Ort klingt also ohne Eintrag schon richtig.
 inline std::string surroundingsOf(const std::string& level, bool dungeon, Phase phase, WeatherKind weather) {
@@ -106,6 +109,7 @@ inline Heard listen(const fuhgame::entity::Registry& registry) {
 }
 
 inline std::string trackOf(const fuhgame::entity::Registry& registry, const Heard& now) {
+    if (onLand(registry)) return "tag";
     if (currentLevel(registry).dungeon) return "gruft";
     if (now.king) return "koenig";
     if (const int at = placeOf(currentLevel(registry).id); now.clock.phase == Phase::Night && at >= 0 && !places[std::size_t(at)].music.empty()) return places[std::size_t(at)].music;
@@ -181,13 +185,14 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 // Wilmas Schritte und Hiebe, dann die Umgebung
                 now.around = before.around, now.hero = before.hero;
                 const auto level = currentLevel(registry);
-                const WeatherKind weather = level.dungeon ? WeatherKind::Sunny : currentWeather(now.clock);
+                const bool below = underground(level.id, level.dungeon);
+                const WeatherKind weather = below ? WeatherKind::Sunny : currentWeather(now.clock);
                 std::optional<fuhgl::math::Vec3> feet;
                 registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& hero) {
                     if (hero.placed && !now.clock.build) feet = hero.feet;
-                    for (auto& name : now.hero.step(hero.placed && hero.health > 0.f, hero.walked, hero.cooldown, groundOf(level.dungeon, weather), weaponOf(grown))) sounds.push_back({std::move(name), {}, hero.feet});
+                    for (auto& name : now.hero.step(hero.placed && hero.health > 0.f, hero.walked, hero.cooldown, groundOf(below, weather), weaponOf(grown))) sounds.push_back({std::move(name), {}, hero.feet});
                 });
-                for (auto& name : now.around.step(surroundingsOf(level.id, level.dungeon, now.clock.phase, weather), float(step.seconds))) {
+                for (auto& name : now.around.step(surroundingsOf(level.id, below, now.clock.phase, weather), float(step.seconds))) {
                     std::optional<fuhgl::math::Vec3> at;
                     if (feet && name.rfind("detail.", 0) == 0) { // irgendwo ringsum, damit man hinhört
                         const float angle = 6.2832f * now.around.roll();

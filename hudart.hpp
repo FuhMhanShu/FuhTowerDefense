@@ -114,6 +114,17 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         }
         p.polygon(line, red).dot({.33f, .32f}, {.07f, .05f}, {1.f, .72f, .68f});
     });
+    // Leute im Land
+    add("villager", [](auto& p) {
+        p.ellipse({.5f, .98f}, {.36f, .24f}, {.36f, .48f, .30f}).ellipse({.5f, .56f}, {.23f, .27f}, {.92f, .70f, .54f});
+        p.ellipse({.5f, .76f}, {.17f, .11f}, {.48f, .30f, .16f}).ellipse({.5f, .36f}, {.42f, .10f}, gold).ellipse({.5f, .26f}, {.23f, .15f}, gold);
+        p.dot({.42f, .54f}, {.028f, .04f}, {.12f, .08f, .06f}).dot({.58f, .54f}, {.028f, .04f}, {.12f, .08f, .06f}).ellipse({.5f, .62f}, {.045f, .05f}, {.90f, .58f, .44f});
+    });
+    add("villager-woman", [](auto& p) {
+        p.ellipse({.5f, .98f}, {.35f, .25f}, {.62f, .24f, .22f}).ellipse({.5f, .50f}, {.33f, .36f}, cream).ellipse({.5f, .55f}, {.22f, .26f}, {.96f, .76f, .62f});
+        p.dot({.42f, .53f}, {.028f, .04f}, {.12f, .08f, .06f}).dot({.58f, .53f}, {.028f, .04f}, {.12f, .08f, .06f});
+        p.dot({.37f, .63f}, {.045f, .03f}, {.95f, .52f, .46f}).dot({.63f, .63f}, {.045f, .03f}, {.95f, .52f, .46f}).capsule({.45f, .70f}, {.55f, .70f}, .016f, .016f, red);
+    });
     add("star", [](auto& p) { star(p, .5f, .53f, .40f, gold); });
     add("mana", [](auto& p) { p.polygon({{.5f, .08f}, {.76f, .48f}, {.5f, .92f}, {.24f, .48f}}, violet, .01f).polygon({{.5f, .12f}, {.6f, .48f}, {.5f, .84f}, {.4f, .48f}}, {.84f, .62f, 1.f}); });
 

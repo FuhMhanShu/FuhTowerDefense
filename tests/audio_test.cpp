@@ -33,6 +33,8 @@ int main() {
                 check(known("ambience." + kind) && known("detail." + kind), kind + " klingt");
                 check(known("step." + groundOf(dungeon, weather)), "Schritte in " + level);
             }
+    check(!underground("land-0304", true) && underground("gruft", true) && !underground("adorf", false), "die offene Welt klingt nach draußen");
+    check(known("ambience." + surroundingsOf("land-0304", false, Phase::Day, WeatherKind::Sunny)), "offene Welt klingt");
     for (const auto& kind : gearKinds) if (kind.slot == WeaponGear) check(known(std::string("swing.") + kind.id), std::string("Hieb: ") + kind.id);
     for (const auto& place : places) check(place.music.empty() || audio.music.count(place.music), place.id + ": Musik");
     for (const char* name : {"hero.step", "hero.strike"}) check(fuhgame::project::findCue(audio, name) && !known(name), std::string(name) + " bleibt stumm, sonst klingt es doppelt");

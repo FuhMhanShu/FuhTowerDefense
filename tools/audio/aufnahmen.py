@@ -908,6 +908,21 @@ def _(i): return [S(('stall:koe', 'hof:cow-moo', 'phonix:cow')[i], 0, 1., end=.2
 def _(i): return [[S('stall:schaap', 0, 1., end=.1)], [S('hof:sheep-baa', 0, 1., end=.08)], [S('phonix:sheep', 0, 1., part=0, end=.15)], [S('phonix:sheep', 0, 1., part=1, end=.15)]][i]
 
 
+# ---- Offene Welt ----
+@klang('muehlrad', 3, about='Mühlrad: Wasser rauscht, Schaufeln platschen, die Welle knarrt')
+def _(i):
+    paddles = [p for k in range(4) for p in (S(one(nums('nass:splash_{:02}', 2, 4, 9, 12, 13), i * 2 + k), .2 + .72 * k, .5, st=-4), S(one(HOLZ_TIEF, i + k), .22 + .72 * k, .3))]
+    return [S('natur:stream', 0, .5, cut=(8 + 9 * i, 11.3 + 9 * i), start=.5, end=.6, high=5000)] + paddles + [S(one(KNARREN, i), .9 + .4 * i, .25, st=-7, high=2500)]
+
+
+@klang('auftrag-neu', 1, room=.18, size=1., about='Neuer Auftrag: Pergament, zwei gezupfte Töne der Laute')
+def _(i): return [S('kenneyrpg:bookFlip2', 0, .35), N('laute', 62, .16, .6, .8, .6, 1), N('laute', 69, .30, .6, .9, .6, 2)]
+
+
+@klang('auftrag-erledigt', 1, room=.22, size=1.3, about='Auftrag erledigt: Laute im Dreiklang, Münzen')
+def _(i): return [N('laute', n, .1 * k, .6, 1.1, .7, k) for k, n in enumerate((62, 66, 69, 74))] + [(x, at + .5, g * .35) for x, at, g in muenzen(2, 3, .12)]
+
+
 # ---- Umgebung: Stücke von rund 14 s, die audio.hpp überlappend abspielt. So wiederholt sich nichts im Takt. ----
 LANG, BLENDE = 14., 3.
 

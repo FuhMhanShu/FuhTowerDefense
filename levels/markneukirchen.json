@@ -1180,6 +1180,7 @@
     "grid": 401,
     "worldSize": 800,
     "landscape": {
+      "roadWear": 1,
       "era": "medieval",
       "trees": 6000,
       "bushes": 6500,
@@ -1189,6 +1190,7 @@
       "treeSize": 1.5,
       "variants": 3,
       "grass": 150000,
+      "flowers": 15000,
       "clearRadius": 10,
       "wind": 5,
       "windDirection": 250,
@@ -1198,10 +1200,10 @@
       "fields": [
         {
           "crop": "wheat",
-          "x": 269.6,
-          "z": 321.3,
-          "width": 41.2,
-          "length": 66.3,
+          "x": 268.8,
+          "z": 321.0,
+          "width": 39.5,
+          "length": 66.0,
           "turn": 350.5,
           "seed": 1144
         },

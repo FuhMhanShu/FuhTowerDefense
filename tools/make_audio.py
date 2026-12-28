@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Früherer, rein berechneter Klangsatz. Heute kommen alle Klänge aus Aufnahmen: tools/make_recorded_audio.py.
 
-    python3 tools/make_audio.py                         berechnet nur, was keine Aufnahme hat (zurzeit nichts)
+    python3 tools/make_audio.py                         berechnet nur, was keine Aufnahme hat (zurzeit pferd)
     python3 tools/make_audio.py schwert --ueberschreiben  ersetzt die Aufnahme bewusst durch den berechneten Klang
 
 Dateien aus tools/audio/herkunft.json bleiben ohne --ueberschreiben unberührt. Braucht numpy, scipy, ffmpeg.
@@ -23,7 +23,7 @@ OUT = Path(__file__).parent.parent / 'assets' / 'audio'
 
 
 ORIGIN = Path(__file__).parent / 'audio' / 'herkunft.json'
-RECORDED = {n.rsplit('-', 1)[0] for n in json.loads(ORIGIN.read_text())} if ORIGIN.exists() else set()  # ganze Familien
+RECORDED = {n.rsplit('-', 1)[0] for n, entry in json.loads(ORIGIN.read_text()).items() if entry['quellen']} if ORIGIN.exists() else set()  # ganze Familien
 FORCE = '--ueberschreiben' in sys.argv
 
 

@@ -165,6 +165,26 @@
 ],
 "schleife": false
 },
+"auftrag-erledigt-1": {
+"quellen": [
+"gitarre:A#4.flac",
+"gitarre:D#4.flac",
+"gitarre:D5.flac",
+"gitarre:F#4.flac",
+"muenze:Money_26.wav",
+"muenze:Money_33.wav",
+"rpg:item_coins_03.ogg"
+],
+"schleife": false
+},
+"auftrag-neu-1": {
+"quellen": [
+"gitarre:A#4.flac",
+"gitarre:D4.flac",
+"kenneyrpg:bookFlip2.ogg"
+],
+"schleife": false
+},
 "ausruesten-1": {
 "quellen": [
 "kenney:impactPlate_light_000.ogg",
@@ -3307,6 +3327,51 @@
 ],
 "schleife": false
 },
+"muehlrad-1": {
+"quellen": [
+"kenney:impactWood_heavy_000.ogg",
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenneyrpg:creak1.ogg",
+"nass:splash_02.ogg",
+"nass:splash_04.ogg",
+"nass:splash_09.ogg",
+"nass:splash_12.ogg",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"muehlrad-2": {
+"quellen": [
+"kenney:impactWood_heavy_001.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"kenneyrpg:creak2.ogg",
+"nass:splash_02.ogg",
+"nass:splash_09.ogg",
+"nass:splash_12.ogg",
+"nass:splash_13.ogg",
+"natur:stream.m4a"
+],
+"schleife": false
+},
+"muehlrad-3": {
+"quellen": [
+"kenney:impactPlank_medium_000.ogg",
+"kenney:impactWood_heavy_002.ogg",
+"kenney:impactWood_heavy_003.ogg",
+"kenney:impactWood_heavy_004.ogg",
+"kenneyrpg:creak3.ogg",
+"nass:splash_02.ogg",
+"nass:splash_04.ogg",
+"nass:splash_09.ogg",
+"nass:splash_13.ogg",
+"natur:stream.m4a"
+],
+"schleife": false
+},
 "muenzen-1": {
 "quellen": [
 "muenze:Money_01.wav",
@@ -4312,6 +4377,18 @@
 "wm:wood_hit_07.ogg",
 "wm:wood_hit_08.ogg"
 ],
+"schleife": false
+},
+"pferd-1": {
+"quellen": [],
+"schleife": false
+},
+"pferd-2": {
+"quellen": [],
+"schleife": false
+},
+"pferd-3": {
+"quellen": [],
 "schleife": false
 },
 "plopp-1": {

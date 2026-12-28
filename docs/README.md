@@ -55,4 +55,4 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | [005](adr/005-kartenmassstab.md) | Kartenmaßstab 1 : 1 | Akzeptiert |
 | [006](adr/006-lizenz.md) | Lizenz: nichtkommerziell frei | Ersetzt durch 007 |
 | [007](adr/007-lizenz-proprietaer.md) | Lizenz: proprietär, keine kostenlose Nutzung | Akzeptiert |
-| [008](adr/008-klang-aus-aufnahmen.md) | Klang aus freien Aufnahmen statt berechnet | Vorschlag |
+| [008](adr/008-klang-aus-aufnahmen.md) | Klang aus freien Aufnahmen statt berechnet | Akzeptiert |

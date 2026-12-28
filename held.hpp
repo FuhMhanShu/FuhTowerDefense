@@ -75,7 +75,8 @@ inline std::vector<fuhgame::runtime::Wear> wearsOf(const Growth& growth) {
 inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry) {
     fuhgame::runtime::Hero hero;
     const auto level = currentLevel(registry);
-    hero.at = !level.at.empty() ? level.at : level.dungeon ? "ankunft" : "held"; // nach einem Levelwechsel an der Tür, durch die er kam
+    const bool below = level.dungeon && !isLand(level.id);
+    hero.at = !level.at.empty() ? level.at : below ? "ankunft" : "held"; // nach einem Levelwechsel an der Tür, durch die er kam
     hero.model = "hero";
     hero.idleModel = "hero-idle";
     hero.attackModel = "hero-attack";
@@ -88,10 +89,10 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.armour = stats.armour;
     hero.wears = wearsOf(currentGrowth(registry));
     hero.guard = heroGuard;
-    hero.notice = level.dungeon ? cryptNotice : heroNotice;
+    hero.notice = below ? cryptNotice : heroNotice;
     hero.hurtImpact = "hero-hurt";
     hero.sight = std::max(abilityValues[Bolt].reach, abilityValues[Thunder].reach);
-    hero.lantern = level.dungeon ? 9.f : 0.f; // unten ist es finster, sie trägt eine Laterne
+    hero.lantern = below ? 9.f : 0.f; // unten ist es finster, sie trägt eine Laterne
     registry.each<Kept>([&](fuhgame::entity::Entity, const Kept& from) {
         if (!from.all.contains("hero")) return;
         const auto& before = from.all.at("hero");
@@ -104,6 +105,11 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
         readNumber(before, "yaw", hero.yaw);
         hero.post = hero.feet;
         hero.placed = true;
+        if (before.contains("toX")) { // über die Grenze eines Abschnitts: Sie geht weiter, wohin sie wollte
+            fuhgl::math::Vec3 goal{};
+            readNumber(before, "toX", goal.x), readNumber(before, "toY", goal.y), readNumber(before, "toZ", goal.z);
+            fuhgame::runtime::sendTo(hero, goal);
+        }
     });
     return hero;
 }
@@ -152,14 +158,14 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 std::vector<runtime::Picked> clicks;
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked& picked) { clicks.push_back(picked); });
                 for (const auto& click : clicks) {
-                    const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe" || click.id == "riss" || click.id == stump;
+                    const bool chest = click.id.rfind("chest-", 0) == 0, lair = click.id.rfind("lair-", 0) == 0, door = click.id == "gruft" || click.id == "treppe" || click.id == "riss" || click.id == stump || startsWith(click.id, {"tor-", "dorf-", "muehle-", "weg-", "truhe-"});
                     if (!chest && !lair && !door && (heroMode(registry) ? click.npc.empty() && !click.ground : true)) continue; // Boden und Gegner nur in der Betriebsart Held
                     if (hero.health <= 0.f) { orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis"; continue; }
                     orders.message = door && !day ? click.id == "riss" ? "Dort kommen sie heraus!" : click.id == stump ? "Der Stumpf muss bis zum Morgen warten" : cellars[std::size_t(std::max(0, cellarOf(currentLevel(registry).id)))].shut : "";
                     if (!chest) {
                         orders.chests.clear();
                         orders.door = door ? click.id : std::string();
-                        if (lair || door) runtime::sendTo(hero, click.id, 2.5f);
+                        if (lair || door) runtime::sendTo(hero, click.id, click.id.rfind("tor-", 0) == 0 && click.id.find("-bogen") != std::string::npos ? 3.4f : 2.5f);
                         else if (click.ground) runtime::sendTo(hero, click.at);
                         else runtime::sendAgainst(hero, click.npc);
                     } else if (orders.door.clear(); day && std::find(orders.chests.begin(), orders.chests.end(), click.id) == orders.chests.end()) {
@@ -189,7 +195,8 @@ inline fuhgame::project::NativeSystem heroSystem() {
                     orders.message = "findet keinen Weg";
                     hero.failed = false;
                 }
-                if (hero.health <= 0.f) orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis";
+                if (hero.health <= 0.f && onLand(registry)) orders.message = "ist gefallen, die Leute tragen sie ins nächste Dorf";
+                else if (hero.health <= 0.f) orders.message = "ist gefallen, am Morgen steht sie wieder an der Basis";
                 *registry.get<runtime::Hero>(state) = std::move(hero);
                 *registry.get<HeroOrders>(state) = std::move(orders);
             }};
