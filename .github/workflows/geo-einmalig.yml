@@ -1,8 +1,8 @@
-# Einmalig: lädt Karten- und Höhendaten für die Orte der Storyline auf diesen Branch. Nicht mergen, danach löschen.
+# Einmalig: lädt Karten- und Höhendaten für die Sagen und Oberland auf diesen Branch. Nicht mergen, danach löschen.
 name: geo-einmalig
 on:
   push:
-    branches: [geo/storyline]
+    branches: [geo/sagen]
 permissions:
   contents: write
 jobs:
@@ -22,15 +22,15 @@ jobs:
             echo "::warning::$1 ohne Karte"
           }
           set +e
-          ort plauen 12.120 50.484 12.158 50.508
-          ort syrau 12.060 50.530 12.100 50.555
-          ort greiz 12.180 50.644 12.220 50.668
-          ort voigtsberg 12.155 50.405 12.200 50.435
-          ort mylau 12.245 50.605 12.285 50.630
-          ort poehl 12.160 50.525 12.205 50.555
+          ort falkenstein 12.350 50.465 12.390 50.490
+          ort schneckenstein 12.440 50.412 12.480 50.438
+          ort steinicht 12.145 50.560 12.190 50.590
+          ort schoeneck 12.307 50.380 12.347 50.405
+          ort landwuest 12.320 50.262 12.362 50.290
+          ort erlbach 12.345 50.300 12.385 50.326
           ls -la geo-raw/*
           git config user.name geo-einmalig
           git config user.email geo-einmalig@users.noreply.github.com
           git add -f geo-raw
-          git commit -m "Geodaten: Orte der Storyline"
+          git commit -m "Geodaten: Sagen und Oberland"
           git push
