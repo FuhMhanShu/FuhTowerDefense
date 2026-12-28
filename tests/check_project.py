@@ -104,4 +104,10 @@ for path, (level, ids) in levels.items():
     if level["world"]["featuresAsset"]:
         assert "OpenStreetMap" in shown, f"{path}: OSM-Quellenangabe fehlt auf dem Startbildschirm"
 
+loading = load("assets/laden.json")  # ein Ort ohne Eintrag lädt mit Balken und Spielnamen
+for name, words in loading["levels"].items():
+    assert (root / f"levels/{name}.json").exists() and len(words) == 2, f"laden.json: {name}"
+    assert (root / f"assets/hud/laden-{name}.jpg").exists(), f"assets/hud/laden-{name}.jpg fehlt: tools/make_loading_pictures.py {name}"
+assert loading["hints"] and all(len(h) < 110 for h in loading["hints"]), "laden.json: Tipps fehlen oder sind zu lang"
+
 print(f"OK: {len(assets)} Assets, {len(levels)} Level, {sum(len(ids) for _, ids in levels.values())} Objekte")

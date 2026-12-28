@@ -26,6 +26,11 @@ Dort wartet die Uhr auf dich. Wer alles kennt, klickt oben rechts auf **Überspr
 
 ![Schritt für Schritt](../images/milmesgrund-riss.jpg)
 
+Beim Start, auf Reisen und vor jedem Dungeon zeigt ein Ladebildschirm, wohin es geht, wie weit das Laden ist, und einen Tipp.
+Der allererste Start dauert länger, danach geht es schneller.
+
+![Ladebildschirm von Adorf](../images/ladebildschirm.jpg)
+
 ## Ablauf
 
 | Phase | Dauer | Was du tust |

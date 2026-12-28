@@ -11,6 +11,7 @@
 #include "journeymap.hpp"
 #include "hud.hpp"
 #include "lairs.hpp"
+#include "loading.hpp"
 #include "loot.hpp"
 #include "models.hpp"
 #include "placing.hpp"
@@ -166,6 +167,7 @@ int main(int argc, char** argv) {
         return all;
     };
     module.hudFont = towerdefense::comicfont::font;
+    module.loading = [screens = towerdefense::readLoadingScreens(folder), folder](const project::LoadingLevel& level) { return towerdefense::loadingScreen(screens, folder, level.id); };
     if (!catalog.add(std::move(module), error)) {
         std::cerr << "Spielmodul ungültig: " << error << '\n';
         return 1;

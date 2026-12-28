@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "levels": {
+    "milmesgrund": ["Am Milmesgrund", "Plauen, heute"],
+    "adorf": ["Adorf", "Marktstadt im Jahr 1354"],
+    "syrau": ["Syrau", "Das Dorf über der Drachenhöhle"],
+    "osterburg": ["Osterburg", "Stammsitz der Vögte in Weida"],
+    "elsterberg": ["Elsterberg", "Die zerstörte Burg über der Elster"],
+    "markneukirchen": ["Markneukirchen", "Hier spielen die Toten auf"],
+    "greiz": ["Greiz", "Burg und Flussübergang"],
+    "voigtsberg": ["Voigtsberg", "Feste über Oelsnitz"],
+    "mylau": ["Mylau", "Burg auf der anderen Seite des Krieges"],
+    "poehl": ["Pöhl", "Das Dorf, das heute unter Wasser liegt"],
+    "plauen": ["Plauen 1354", "Die Stadt der Vögte"],
+    "gruft": ["Gruft unter Adorf", "Es riecht nach Keller und schlechtem Gewissen"],
+    "drachenhoehle": ["Drachenhöhle", "Tief unter Syrau"],
+    "raubritterkeller": ["Raubritterkeller", "Alte Beute, alte Wächter"],
+    "versunkene-kapelle": ["Versunkene Kapelle", "Unten beten sie noch"],
+    "alter-stollen": ["Alter Stollen", "Das Klopfen ist geblieben"]
+  },
+  "hints": [
+    "Ein Ölgraben im dichten Pulk ersetzt einen ausgebauten Turm.",
+    "Weiter draußen liegt bessere Beute, aber auch mehr Gefahr.",
+    "Zur Dämmerung ruft die Glocke dich aus jedem Dungeon hinaus.",
+    "Untote suchen sich einen Weg um deine Mauern. Lass ihnen eine Lücke, in der deine Fallen warten.",
+    "Frost bremst, Katapulte treffen viele auf einmal. Zusammen sind sie am stärksten.",
+    "Ein Baumstumpf mit drei Kreuzen hält nachts Untote fest.",
+    "Baupläne liegen an festen Orten und verändern, was deine Türme können.",
+    "Vor dem Weiterziehen: Repariere die Mauern, der Ort wartet genau so auf dich.",
+    "Volle Wut? Mit Y löst du die Superkraft aus, die du zuletzt gewählt hast.",
+    "Trägst du alle vier Teile eines Sets, bekommst du seine besondere Wirkung.",
+    "Gehaltene Orte schicken dir jeden Morgen Nachschub.",
+    "Gespeichert wird am Tag. Nachts gibt es kein Zurück."
+  ]
+}
