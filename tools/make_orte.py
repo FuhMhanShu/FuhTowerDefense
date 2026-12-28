@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die Level aus echten Karten, die nur eine Beschreibung brauchen: Plauen, Greiz, Voigtsberg, Mylau, Pöhl.
+"""Baut die Level aus echten Karten, die nur eine Beschreibung brauchen: Plauen, Greiz, Voigtsberg, Mylau, Pöhl und die Orte der Sagen.
 
     git archive origin/geo/storyline geo-raw | tar -xf - -C /tmp     # nur wenn der Ausschnitt neu entstehen soll
     python3 tools/make_orte.py --roh /tmp/geo-raw plauen greiz       # schneidet aus und baut
@@ -25,7 +25,7 @@ NEW = {"garage", "garages", "shed", "carport", "industrial", "commercial", "ware
        "transformer_tower", "train_station", "fire_station", "public", "allotment_house", "bungalow", "hut", "service", "roof", "parking", "hospital", "university", "sports_hall", "hotel", "castle"}
 
 # mitte: Mitte des Ausschnitts in Pixeln der Rohkarte. feld: Mitte des Schlachtfelds in Metern von dort, richtung: wohin die Horde herkommt (0 = Osten, 90 = Süden).
-# burg: (x, z, Drehung, Größe) auf geebnetem Grund. see: Stauseen von heute werden wieder Tal.
+# burg: (x, z, Drehung, Größe) auf geebnetem Grund. wahrzeichen: (Modell, längs, quer, Drehung) am Schlachtfeld. see: Stauseen von heute werden wieder Tal.
 PLACES = {
     "plauen": {"name": "Plauen", "mitte": (385, 520), "feld": (-60, -6), "richtung": 0, "burg": (-215, 40, 90, "gross"), "saat": 1122, "kirche": (-170, -75),
                "gruss": "Plauen: Der letzte Ruf. Haltet die Stadt!", "wald": {"trees": 2600, "bushes": 2600}, "mauer": True, "dorf": 150,
@@ -42,6 +42,15 @@ PLACES = {
     "poehl": {"name": "Pöhl", "mitte": (585, 470), "feld": (0, -40), "richtung": 0, "saat": 1964, "see": True, "kirche": (-120, 30),
               "gruss": "Pöhl: Haltet das Dorf im Tal!", "wald": {"trees": 6000, "bushes": 6500}, "dorf": 0, "hoefe": 34,
               "himmel": {"weather": "rain", "timeOfDay": 11, "wind": 0.3}, "kulisse": {"fields": 18, "farms": 5, "herds": 6, "orchards": 5}},
+    "schoeneck": {"name": "Schöneck", "mitte": (470, 500), "feld": (-100, -120), "richtung": 210, "saat": 1370, "wahrzeichen": [("drei-kreuze", -72, 17, 90)],
+                  "gruss": "Schöneck: Der Wilde Jäger reitet. Haltet die drei Kreuze!", "wald": {"trees": 7000, "bushes": 5500, "conifers": .85}, "dorf": 70,
+                  "himmel": {"weather": "clear", "timeOfDay": 16, "wind": 0.55}, "kulisse": {"fields": 7, "farms": 2, "herds": 3, "orchards": 1}},
+    "schneckenstein": {"name": "Schneckenstein", "mitte": (583, 523), "feld": (20, -160), "richtung": 165, "saat": 1535, "wahrzeichen": [("topasfelsen", -84, -23, 40)],
+                       "gruss": "Schneckenstein: Im Felsen weint es. Haltet die Bergleute und die Nixen am Leben!", "wald": {"trees": 8500, "bushes": 6000, "conifers": .92}, "dorf": 0, "hoefe": 14,
+                       "himmel": {"weather": "cloudy", "timeOfDay": 13, "wind": 0.4}, "kulisse": {"fields": 2, "farms": 1, "herds": 1, "orchards": 0}},
+    "erlbach": {"name": "Erlbach", "mitte": (600, 480), "feld": (-160, 80), "richtung": 255, "saat": 1303, "wahrzeichen": [("hoher-stein", -84, 25, 0)],
+                "gruss": "Erlbach: Unterm Hohen Stein singt einer. Haltet das Tal!", "wald": {"trees": 6500, "bushes": 6000, "conifers": .6}, "dorf": 70,
+                "himmel": {"weather": "clear", "timeOfDay": 17, "wind": 0.3}, "kulisse": {"fields": 8, "farms": 3, "herds": 3, "orchards": 3}},
 }
 
 
@@ -195,7 +204,7 @@ def shape(ident, spec):
             v = np.array([-u[1], u[0]]) * rng.choice([-1, 1])
             w, d = rng.uniform(9, 15), rng.uniform(7, 9.5)
             c = a + (b - a) * rng.random() + v * (4.5 + d / 2 + rng.uniform(0, 9))
-            if clear(*c, 6) or any(math.dist(c, middle(o["ring"])) < 17 for o in kept) or math.dist(c, spec["kirche"]) < 26:
+            if clear(*c, 6) or any(math.dist(c, middle(o["ring"])) < 17 for o in kept) or math.dist(c, spec.get("kirche", (9e3, 9e3))) < 26:
                 continue
             ring = [c + u * s * w / 2 + v * t * d / 2 for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
             if min(to_line(np.array([p[0]]), np.array([p[1]]), l)[0][0] for p in ring for l in lanes) < 3.4:
@@ -263,6 +272,8 @@ def build(ident, spec):
     place("fackel-1", "waypoint", -52, -7)
     place("fackel-2", "waypoint", -52, 7)
     scenery = list(castle(*spec["burg"])[0]) if "burg" in spec else []
+    for model, a, b, turn in spec.get("wahrzeichen", ()):
+        scenery.append((model, *field.at(a, b), round((turn - field.turn) % 360, 1)))
     if spec.get("mauer"):  # ein Stück Stadtmauer hinter der Basis, der Weg führt durchs Tor
         for i in range(-4, 5):
             if i:
@@ -274,6 +285,7 @@ def build(ident, spec):
     # Höfe, Weiden und die Mühle halten Abstand von Burg und Stadtmauer
     keep = [(spec["burg"][0], spec["burg"][1], 45)] if "burg" in spec else []
     keep += [(x, z, 14) for model, x, z, _ in scenery if model.startswith("castle-") and spec.get("mauer")]
+    keep += [(*field.at(a, b), 14) for _, a, b, _ in spec.get("wahrzeichen", ())]
     write_level(ident, objects, spec["saat"], {"clearRadius": 10, "wind": 6, "windDirection": 100, **spec["wald"]}, [spec["gruss"]], spec["himmel"],
                 look=field.at(-60, 0), size=SIZE, scenery=scenery, spread=1.1, keep=keep, **spec["kulisse"])
 

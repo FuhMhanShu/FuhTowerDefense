@@ -117,7 +117,11 @@ int main() {
             names.insert(figure.name);
             ok &= check(figure.name.c_str(), figure.frames, figure.name.rfind("ram", 0) == 0 ? 8000 : 4000);
         }
-        for (const auto* type : {&towerdefense::houndType, &towerdefense::torchType, &towerdefense::diggerType, &towerdefense::ramType, &towerdefense::runnerType, &towerdefense::tankType})
+        for (const auto& figure : towerdefense::sagen::models()) { // jede nur einmal im Bild, darum darf sie feiner sein
+            names.insert(figure.name);
+            ok &= check(figure.name.c_str(), figure.frames, 9000);
+        }
+        for (const auto* type : {&towerdefense::hunterType, &towerdefense::giantType, &towerdefense::princeType, &towerdefense::houndType, &towerdefense::torchType, &towerdefense::diggerType, &towerdefense::ramType, &towerdefense::runnerType, &towerdefense::tankType})
             for (const char* part : {"", "-death", "-attack"})
                 if (!names.count(std::string(type->id) + part)) std::cerr << "Modell fehlt: " << type->id << part << '\n', ok = false;
         for (const char* look : towerdefense::zombieLooks)
@@ -221,7 +225,7 @@ int main() {
             plagues += &type == &towerdefense::plagueType;
             knights += &type == &towerdefense::knightType;
             sieges += &type == &towerdefense::siegeType;
-            kings += &type == &towerdefense::kingType;
+            kings += towerdefense::isLeader(type);
             ok &= &towerdefense::enemyByName(towerdefense::enemyName(type, i + 1)) == &type;
         }
         std::cout << "nacht " << day << ": " << runners << " Runner, " << tanks << " Tanks, " << throwers << " Werfer, " << crawlers << " Kriecher, "
@@ -231,8 +235,8 @@ int main() {
     }
     // Der König wird nach und nach gefährlicher, seine Phasen kommen in Reihenfolge.
     const float full = towerdefense::kingType.health;
-    ok &= towerdefense::kingPhase(full) == 0 && towerdefense::kingPhase(.6f * full) == 1 && towerdefense::kingPhase(.3f * full) == 2;
-    ok &= towerdefense::kingRagePace > 1.f && towerdefense::kingRageStrength > towerdefense::kingType.strength;
+    ok &= towerdefense::leaderPhase(towerdefense::kingType, full) == 0 && towerdefense::leaderPhase(towerdefense::kingType, .6f * full) == 1 && towerdefense::leaderPhase(towerdefense::kingType, .3f * full) == 2;
+    ok &= towerdefense::kingType.ragePace > 1.f && towerdefense::kingType.rageStrength > towerdefense::kingType.strength;
     // Durch Burgen, Ruinen und Häuser läuft niemand.
     int solid = 0;
     for (const auto& model : towerdefense::gameModels())

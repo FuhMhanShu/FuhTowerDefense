@@ -135,9 +135,51 @@
       "points": 2,
       "arriveDistance": 3.8,
       "strength": 20,
+      "helper": "zombie",
       "helpers": 10,
       "ragePace": 1.6,
       "rageStrength": 35
+    },
+    "hunter": {
+      "health": 210,
+      "lives": 12,
+      "gold": 100,
+      "points": 2,
+      "arriveDistance": 4.2,
+      "strength": 18,
+      "helper": "hound",
+      "helpers": 8,
+      "ragePace": 2.6,
+      "rageStrength": 30
+    },
+    "giant": {
+      "health": 330,
+      "lives": 15,
+      "gold": 110,
+      "points": 2,
+      "arriveDistance": 5,
+      "strength": 26,
+      "throwRange": 30,
+      "throwDamage": 14,
+      "throwInterval": 5,
+      "rounds": 8,
+      "helper": "crawler",
+      "helpers": 8,
+      "ragePace": 1.5,
+      "rageStrength": 44
+    },
+    "prince": {
+      "health": 230,
+      "lives": 14,
+      "gold": 100,
+      "points": 2,
+      "arriveDistance": 3.6,
+      "strength": 20,
+      "aura": {"radius": 9, "speed": 1.1, "strength": 1.4, "armour": 0.3},
+      "helper": "knight",
+      "helpers": 3,
+      "ragePace": 1.7,
+      "rageStrength": 34
     }
   },
   "nights": [
@@ -233,6 +275,147 @@
         {"at": 98, "knight": 8, "zombie": 18, "drummer": 2},
         {"at": 116, "zombie": 24, "runner": 14, "tubist": 2, "fiddler": 2},
         {"at": 136, "zombie": 30, "knight": 4, "tank": 1, "drummer": 2, "maestro": 1, "king": 1}
+      ]
+    ],
+    "schoeneck": [
+      [
+        {"at": 0, "zombie": 8, "hound": 2},
+        {"at": 14, "zombie": 12, "hound": 2},
+        {"at": 32, "zombie": 13, "hound": 3},
+        {"at": 50, "zombie": 13, "hound": 3},
+        {"at": 68, "zombie": 13, "hound": 3}
+      ],
+      [
+        {"at": 0, "zombie": 14, "hound": 3},
+        {"at": 14, "runner": 15, "crawler": 2},
+        {"at": 30, "zombie": 13, "hound": 8, "thrower": 2},
+        {"at": 48, "zombie": 15, "plague": 4, "siege": 1, "hound": 3},
+        {"at": 64, "runner": 17, "zombie": 5, "hound": 1},
+        {"at": 82, "zombie": 23, "thrower": 2, "crawler": 2, "hound": 4, "runner": 4}
+      ],
+      [
+        {"at": 0, "zombie": 21, "hound": 4},
+        {"at": 12, "runner": 23, "crawler": 3},
+        {"at": 28, "zombie": 24, "tank": 1, "thrower": 2, "hound": 4},
+        {"at": 46, "zombie": 17, "plague": 6, "knight": 2, "torchbearer": 5, "siege": 1, "hound": 3},
+        {"at": 62, "runner": 17, "hound": 8},
+        {"at": 76, "zombie": 25, "tank": 1, "thrower": 3, "hound": 5},
+        {"at": 94, "zombie": 17, "knight": 5, "crawler": 4, "digger": 1, "siege": 1, "hound": 3, "runner": 6}
+      ],
+      [
+        {"at": 0, "zombie": 23, "runner": 7, "hound": 4},
+        {"at": 13, "knight": 6, "crawler": 4, "runner": 7},
+        {"at": 28, "zombie": 24, "thrower": 4, "tank": 1, "hound": 5},
+        {"at": 46, "runner": 16, "hound": 12, "torchbearer": 2},
+        {"at": 60, "zombie": 18, "plague": 10, "torchbearer": 4, "siege": 1, "hound": 4},
+        {"at": 78, "knight": 7, "zombie": 12, "tank": 1, "ram": 1, "hound": 2},
+        {"at": 94, "zombie": 20, "thrower": 4, "crawler": 4, "digger": 1, "hound": 4, "runner": 5},
+        {"at": 112, "zombie": 23, "tank": 2, "siege": 1, "runner": 9, "hound": 4, "torchbearer": 2}
+      ],
+      [
+        {"at": 0, "zombie": 26, "crawler": 4, "hound": 5, "runner": 6},
+        {"at": 12, "runner": 21, "hound": 10, "knight": 4},
+        {"at": 27, "zombie": 29, "thrower": 4, "tank": 1, "siege": 1, "hound": 5},
+        {"at": 44, "zombie": 18, "plague": 12, "knight": 6, "torchbearer": 7, "hound": 3},
+        {"at": 60, "runner": 41, "crawler": 5},
+        {"at": 74, "zombie": 24, "tank": 2, "thrower": 4, "ram": 1, "siege": 1, "hound": 4},
+        {"at": 92, "knight": 11, "zombie": 12, "plague": 6, "digger": 2, "hound": 2},
+        {"at": 110, "zombie": 26, "runner": 9, "hound": 15, "tank": 2, "torchbearer": 2},
+        {"at": 130, "zombie": 34, "knight": 5, "tank": 1, "hound": 7, "hunter": 1}
+      ]
+    ],
+    "schneckenstein": [
+      [
+        {"at": 0, "zombie": 8, "crawler": 2},
+        {"at": 14, "zombie": 11, "crawler": 3},
+        {"at": 32, "zombie": 12, "crawler": 4},
+        {"at": 50, "zombie": 12, "crawler": 4},
+        {"at": 68, "zombie": 12, "crawler": 4}
+      ],
+      [
+        {"at": 0, "zombie": 13, "crawler": 4},
+        {"at": 14, "runner": 8, "crawler": 4, "zombie": 5},
+        {"at": 30, "zombie": 12, "hound": 5, "thrower": 2, "crawler": 4},
+        {"at": 48, "zombie": 14, "plague": 4, "siege": 1, "crawler": 4},
+        {"at": 64, "runner": 10, "zombie": 12, "crawler": 1, "digger": 1},
+        {"at": 82, "zombie": 21, "thrower": 2, "crawler": 12}
+      ],
+      [
+        {"at": 0, "zombie": 19, "crawler": 6},
+        {"at": 12, "runner": 11, "crawler": 8, "zombie": 7},
+        {"at": 28, "zombie": 22, "tank": 1, "thrower": 2, "crawler": 6},
+        {"at": 46, "zombie": 16, "plague": 6, "knight": 2, "torchbearer": 3, "siege": 1, "crawler": 4, "tank": 1},
+        {"at": 62, "runner": 10, "hound": 8, "zombie": 7, "digger": 1},
+        {"at": 76, "zombie": 23, "tank": 1, "thrower": 3, "crawler": 7},
+        {"at": 94, "zombie": 16, "knight": 5, "crawler": 14, "digger": 1, "siege": 1}
+      ],
+      [
+        {"at": 0, "zombie": 24, "runner": 4, "crawler": 6},
+        {"at": 13, "knight": 6, "crawler": 11},
+        {"at": 28, "zombie": 23, "thrower": 4, "tank": 1, "crawler": 6},
+        {"at": 46, "runner": 10, "hound": 12, "zombie": 6, "tank": 1},
+        {"at": 60, "zombie": 17, "plague": 10, "torchbearer": 4, "siege": 1, "crawler": 5, "digger": 1},
+        {"at": 78, "knight": 7, "zombie": 11, "tank": 1, "ram": 1, "crawler": 3},
+        {"at": 94, "zombie": 19, "thrower": 4, "crawler": 14, "digger": 1},
+        {"at": 112, "zombie": 25, "tank": 3, "siege": 1, "runner": 5, "crawler": 6}
+      ],
+      [
+        {"at": 0, "zombie": 24, "crawler": 17},
+        {"at": 12, "runner": 13, "hound": 10, "knight": 4, "zombie": 8},
+        {"at": 27, "zombie": 27, "thrower": 4, "tank": 1, "siege": 1, "crawler": 7},
+        {"at": 44, "zombie": 16, "plague": 12, "knight": 6, "torchbearer": 5, "crawler": 5, "tank": 1},
+        {"at": 60, "runner": 20, "crawler": 12, "zombie": 14, "digger": 1},
+        {"at": 74, "zombie": 22, "tank": 2, "thrower": 4, "ram": 1, "siege": 1, "crawler": 6},
+        {"at": 92, "knight": 11, "zombie": 11, "plague": 6, "digger": 2, "crawler": 3},
+        {"at": 110, "zombie": 28, "runner": 5, "hound": 10, "tank": 3, "crawler": 7},
+        {"at": 130, "zombie": 32, "knight": 5, "tank": 1, "crawler": 9, "giant": 1}
+      ]
+    ],
+    "erlbach": [
+      [
+        {"at": 0, "zombie": 10},
+        {"at": 14, "zombie": 14},
+        {"at": 32, "zombie": 16},
+        {"at": 50, "zombie": 16},
+        {"at": 68, "zombie": 16}
+      ],
+      [
+        {"at": 0, "zombie": 16, "knight": 1},
+        {"at": 14, "runner": 7, "crawler": 3, "zombie": 6, "torchbearer": 1},
+        {"at": 30, "zombie": 15, "hound": 5, "thrower": 2, "knight": 1},
+        {"at": 48, "zombie": 17, "plague": 4, "siege": 1, "knight": 1},
+        {"at": 64, "runner": 9, "zombie": 13, "knight": 1},
+        {"at": 82, "zombie": 25, "thrower": 2, "crawler": 4, "knight": 2, "torchbearer": 2}
+      ],
+      [
+        {"at": 0, "zombie": 23, "knight": 2},
+        {"at": 12, "runner": 9, "crawler": 5, "zombie": 9, "torchbearer": 3},
+        {"at": 28, "zombie": 26, "tank": 1, "thrower": 2, "knight": 2},
+        {"at": 46, "zombie": 19, "plague": 6, "knight": 3, "torchbearer": 3, "siege": 1, "thrower": 1},
+        {"at": 62, "runner": 9, "hound": 8, "zombie": 8},
+        {"at": 76, "zombie": 28, "tank": 1, "thrower": 3, "knight": 2},
+        {"at": 94, "zombie": 19, "knight": 6, "crawler": 6, "digger": 1, "siege": 1, "torchbearer": 4}
+      ],
+      [
+        {"at": 0, "zombie": 29, "runner": 3, "knight": 2},
+        {"at": 13, "knight": 6, "crawler": 7, "torchbearer": 4},
+        {"at": 28, "zombie": 27, "thrower": 4, "tank": 1, "knight": 2},
+        {"at": 46, "runner": 8, "hound": 12, "zombie": 8, "thrower": 1},
+        {"at": 60, "zombie": 20, "plague": 10, "torchbearer": 4, "siege": 1, "knight": 2},
+        {"at": 78, "knight": 8, "zombie": 13, "tank": 1, "ram": 1},
+        {"at": 94, "zombie": 22, "thrower": 4, "crawler": 6, "digger": 1, "knight": 2, "torchbearer": 3},
+        {"at": 112, "zombie": 29, "tank": 2, "siege": 1, "runner": 5, "knight": 2, "thrower": 1}
+      ],
+      [
+        {"at": 0, "zombie": 29, "crawler": 6, "knight": 2, "torchbearer": 4},
+        {"at": 12, "runner": 11, "hound": 10, "knight": 4, "zombie": 10},
+        {"at": 27, "zombie": 32, "thrower": 4, "tank": 1, "siege": 1, "knight": 2},
+        {"at": 44, "zombie": 20, "plague": 12, "knight": 7, "torchbearer": 5, "thrower": 1},
+        {"at": 60, "runner": 17, "crawler": 8, "zombie": 17, "torchbearer": 4},
+        {"at": 74, "zombie": 26, "tank": 2, "thrower": 4, "ram": 1, "siege": 1, "knight": 2},
+        {"at": 92, "knight": 12, "zombie": 13, "plague": 6, "digger": 2},
+        {"at": 110, "zombie": 33, "runner": 5, "hound": 10, "tank": 2, "knight": 2, "thrower": 1},
+        {"at": 130, "zombie": 38, "knight": 8, "tank": 1, "prince": 1}
       ]
     ],
     "nacht-der-glocke": [

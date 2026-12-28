@@ -120,7 +120,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                     sound("bell.ring");
                     send(wave(base, 1000.f, journey.calling ? 999.f : bellDamage * waves.tough, bellPush, "bell-wave"));
                     if (journey.calling) { // alle fallen um, nur er dreht sich um und geht
-                        if (waves.king >= 0.f) registry.emplace<runtime::DespawnRequest>(registry.create(), runtime::DespawnRequest{enemyName(kingType, waves.kingNumber)});
+                        if (waves.king >= 0.f) registry.emplace<runtime::DespawnRequest>(registry.create(), runtime::DespawnRequest{enemyName(*waves.leader, waves.kingNumber)});
                         registry.each<Waves>([&](entity::Entity, Waves& value) {
                             value.left = 0;
                             if (value.king < 0.f) return;
@@ -158,7 +158,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                 moment.held = !level.dungeon && journey.held.count(level.id) > 0;
                 moment.bell = journey.bell;
                 moment.places = int(journey.held.size());
-                moment.lastDay = !level.dungeon && finaleHere(registry) && clock.day == lastDay();
+                moment.lastDay = !level.dungeon && clock.day == lastDay(); // welche Orte dazu etwas sagen, steht bei der Szene ("place")
                 registry.each<Lairs>([&](entity::Entity, const Lairs& lairs) { moment.looted = level.dungeon && lairs.places.back().looted; });
                 if (finaleHere(registry) && waves.king >= 0.f && waves.crown > 1.f) moment.king = waves.kingPhase;
 

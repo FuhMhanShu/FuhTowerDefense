@@ -160,6 +160,45 @@ inline void pictures(std::vector<fuhgame::hud::HudPicture>& all) {
         p.ellipse({.5f, .575f}, {.052f, .046f}, {.76f, .54f, .36f});
         p.ellipse({.68f, .16f}, {.075f, .045f}, red).capsule({.68f, .18f}, {.68f, .25f}, .020f, .024f, cream).dot({.655f, .15f}, {.012f, .010f}, cream).dot({.70f, .16f}, {.012f, .010f}, cream);
     });
+    add("face-holz", [&](auto& p) { // Holzweibchen: klein, grau, Kopftuch aus Laub, Korb mit Zweigen
+        const Face f{{.80f, .62f, .46f}, {.68f, .66f, .60f}, {.34f, .30f, .20f}, {.36f, .52f, .20f}, 1.06f, .3f, 1, false, false, true};
+        shoulders(p, f.cloth);
+        for (int i = 0; i < 4; ++i) p.stroke({.76f + .04f * float(i), .92f}, {.80f + .05f * float(i), .52f + .06f * float(i % 2)}, .018f, bark).ellipse({.80f + .05f * float(i), .50f + .06f * float(i % 2)}, {.030f, .045f}, i == 1 ? gold : moss);
+        back(p, f);
+        head(p, f);
+        p.polygon({{.24f, .62f}, {.22f, .32f}, {.36f, .15f}, {.64f, .15f}, {.78f, .32f}, {.76f, .62f}, {.70f, .38f}, {.5f, .30f}, {.30f, .38f}}, moss * .85f, .02f);
+        for (int i = 0; i < 8; ++i) { const float a = 3.6f + .33f * float(i); leaf(p, .5f + .27f * std::cos(a), .42f + .25f * std::sin(a), .10f * std::cos(a), .10f * std::sin(a), i % 2 ? moss : lichen); }
+    });
+    add("face-hunter", [&](auto& p) { // Wilder Jäger: Schädel unter der Kapuze, Geweih, kaltes Licht
+        const Vec3 coat{.13f, .22f, .16f}, pale{.86f, .84f, .72f}, cold{.45f, .95f, 1.f};
+        for (const float s : {-1.f, 1.f}) p.capsule({.5f + s * .12f, .24f}, {.5f + s * .34f, .12f}, .030f, .026f, straw).capsule({.5f + s * .34f, .12f}, {.5f + s * .38f, .02f}, .024f, .012f, straw).capsule({.5f + s * .25f, .17f}, {.5f + s * .22f, .03f}, .022f, .012f, straw);
+        shoulders(p, coat);
+        p.polygon({{.18f, .90f}, {.20f, .40f}, {.36f, .18f}, {.64f, .18f}, {.80f, .40f}, {.82f, .90f}, {.5f, .97f}}, coat * .9f, .03f);
+        p.ellipse({.5f, .50f}, {.21f, .24f}, dark).ellipse({.5f, .49f}, {.17f, .19f}, pale).polygon({{.40f, .60f}, {.60f, .60f}, {.57f, .78f}, {.43f, .78f}}, pale, .02f);
+        for (const float s : {-1.f, 1.f}) p.dot({.5f + s * .075f, .49f}, {.055f, .050f}, dark).dot({.5f + s * .075f, .49f}, {.026f, .026f}, cold);
+        p.polygon({{.48f, .58f}, {.52f, .58f}, {.53f, .63f}, {.47f, .63f}}, dark, .004f);
+        for (int i = 0; i < 4; ++i) p.stroke({.445f + .037f * float(i), .69f}, {.445f + .037f * float(i), .76f}, .010f, dark);
+    });
+    add("face-nixe", [&](auto& p) { // drei Nixen im Topas
+        const Vec3 topaz{1.f, .74f, .26f}, water{.30f, .66f, .74f};
+        p.polygon({{.10f, .92f}, {.04f, .46f}, {.26f, .10f}, {.5f, .03f}, {.74f, .10f}, {.96f, .46f}, {.90f, .92f}, {.5f, .99f}}, topaz * .8f, .02f);
+        p.polygon({{.18f, .86f}, {.13f, .46f}, {.31f, .17f}, {.5f, .11f}, {.69f, .17f}, {.87f, .46f}, {.82f, .86f}, {.5f, .92f}}, {1.f, .88f, .56f}, .02f);
+        for (const auto& [x, y, s, hair] : {std::tuple{.28f, .52f, .72f, Vec3{.20f, .50f, .52f}}, {.72f, .52f, .72f, Vec3{.30f, .44f, .66f}}, {.5f, .50f, 1.f, Vec3{.18f, .58f, .48f}}}) {
+            p.capsule({x - .13f * s, y}, {x - .18f * s, y + .34f * s}, .07f * s, .04f * s, hair).capsule({x + .13f * s, y}, {x + .18f * s, y + .34f * s}, .07f * s, .04f * s, hair);
+            p.polygon({{x - .15f * s, y + .42f * s}, {x - .08f * s, y + .20f * s}, {x + .08f * s, y + .20f * s}, {x + .15f * s, y + .42f * s}}, water, .02f).ellipse({x, y - .03f * s}, {.17f * s, .19f * s}, hair).ellipse({x, y + .02f * s}, {.125f * s, .155f * s}, {.86f, .92f, .86f});
+            for (const float e : {-1.f, 1.f}) p.dot({x + e * .050f * s, y}, {.024f * s, .028f * s}, {.12f, .34f, .40f}).dot({x + e * .050f * s + .006f, y - .008f}, {.008f * s, .008f * s}, cream).dot({x + e * .055f * s, y + .055f * s}, {.012f * s, .020f * s}, topaz);
+            p.stroke({x - .03f * s, y + .095f * s}, {x + .03f * s, y + .095f * s}, .014f * s, {.70f, .34f, .36f});
+        }
+    });
+    add("face-singer", [&](auto& p) { // der Sänger vom Hohen Stein: ein Geist mit Harfe
+        const Face f{{.66f, .80f, .88f}, {.36f, .50f, .64f}, {.26f, .38f, .54f}, {.94f, .98f, 1.f}, .96f, .5f, 0, true};
+        shoulders(p, f.cloth);
+        back(p, f);
+        head(p, f);
+        fringe(p, f);
+        p.stroke({.72f, .96f}, {.70f, .54f}, .040f, gold * .8f).stroke({.70f, .54f}, {.96f, .62f}, .040f, gold * .8f).stroke({.96f, .62f}, {.74f, .97f}, .034f, gold * .8f);
+        for (int i = 0; i < 4; ++i) p.stroke({.755f + .045f * float(i), .58f + .012f * float(i)}, {.755f + .040f * float(i), .92f - .075f * float(i)}, .008f, cream);
+    });
     add("bell", [&](auto& p) { bellShape(p, .5f, .46f, .56f, bronze); });
     add("horn", [&](auto& p) {
         p.capsule({.18f, .30f}, {.34f, .62f}, .05f, .08f, cream).capsule({.34f, .62f}, {.66f, .66f}, .08f, .13f, cream).capsule({.66f, .66f}, {.80f, .34f}, .13f, .17f, cream);

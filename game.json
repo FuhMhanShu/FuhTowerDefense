@@ -23,6 +23,9 @@
         {"level": "voigtsberg", "title": "Voigtsberg"},
         {"level": "mylau", "title": "Mylau"},
         {"level": "poehl", "title": "Pöhl"},
+        {"level": "schoeneck", "title": "Schöneck"},
+        {"level": "schneckenstein", "title": "Schneckenstein"},
+        {"level": "erlbach", "title": "Erlbach"},
         {"level": "plauen", "title": "Plauen 1354"}
       ]
     }

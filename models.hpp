@@ -18,6 +18,7 @@
 #include "powermodels.hpp"
 #include "storyart.hpp"
 #include "props.hpp"
+#include "sagen.hpp"
 #include "siedlung.hpp"
 #include "siege.hpp"
 #include "tower.hpp"
@@ -81,7 +82,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames13 = job([] { return props::chestFrames(); });
     struct Siege { siege::Frames walk, die, attack, fly; };
     auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
-    auto figures = job(undead::models), others = job(nachtvolk::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
+    auto figures = job(undead::models), others = job(nachtvolk::models), legends = job(sagen::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
     auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2), keep4 = tower::mesh(3), keep5 = tower::mesh(4);
     const auto castle = props::baseParts();
@@ -237,6 +238,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     models.push_back(Model{"siege-zombie", std::move(siegeParts.fly), 0.f});
     for (auto& model : figures.get()) models.push_back(std::move(model));
     for (auto& model : others.get()) models.push_back(std::move(model));
+    for (auto& model : legends.get()) models.push_back(std::move(model));
     Model blaze{"oil-ditch-fire", trapmodels::burningGround(3.3f, .6f, 21, 1.9f), 0.f}; // der verkohlte Graben mit Flammen darin
     for (auto& frame : blaze.frames) fuhgl::render::sculpt::append(frame, barriers::oilDitch(true));
     models.push_back(std::move(blaze));
