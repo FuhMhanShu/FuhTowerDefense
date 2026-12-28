@@ -80,7 +80,7 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Tutorial | ◐ | Sieben Schritte, überspringbar. Nie ohne Entwicklerhilfe geprüft | S15 |
 | Auflösungen | ◐ | Vollbild (F11), 50 bis 150 %. Nicht geprüft: 4K, 16:10, Ultrabreit | S5 |
 | Schriftgröße, Farbsehschwäche | ⬜ | Gibt es nicht | S5 |
-| Freie Tastenbelegung, Gamepad | ⬜ | Tasten stehen fest im Code | S3 |
+| Freie Tastenbelegung, Gamepad | ◐ | Alle Tasten im Menü änderbar und gespeichert, Knöpfe und Hinweise ziehen mit. Gamepad fehlt | S3 |
 
 ## 7. Audio und Musik
 
@@ -154,7 +154,7 @@ abschließende Prüfung ist S15.
 ## Was als Nächstes kommt
 
 1. **S4 Sprache:** umgesetzt, es fehlt das Lektorat durch einen Menschen.
-2. **S3 Rest:** Tastenbelegung und Gamepad. Beides braucht übersetzbare Namen aus S4.
+2. **S3 Rest:** Gamepad, die Tastenbelegung ist fertig.
 3. **S5 Einstellungen und Barrierearmut.**
 4. **S9 Balancing-Simulation,** weil S7 und S10 ohne sie blind an den Werten drehen.
 5. **S6 bis S8, S10:** Bewegung, Kampfgefühl, Figuren, Bosse.

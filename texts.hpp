@@ -26,6 +26,9 @@ struct Told {
     bool empty() const { return words.empty(); }
 };
 
+/// Beschriftung der Taste, die der Spieler für diese Aktion gewählt hat ("K" -> vielleicht "P"). In Texten genügt {key:k}.
+inline std::string shownKey(const std::string& first) { return tr("{key:" + std::string(1, char(first[0] - 'A' + 'a')) + "}"); }
+
 /// "2,5" oder "2.5"; ohne `always` fällt eine Null weg.
 inline std::string decimal(float value, bool always = true) {
     const int tenths = int(std::lround(value * 10.f));

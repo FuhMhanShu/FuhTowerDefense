@@ -56,7 +56,7 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             if (r == learned + 1 && points > 0) mark.button.badge = "+";
             mark.x = .047f + .25f * float(b);
             mark.y = .90f - .165f * float(r - 1); // von unten nach oben
-            if (ability) mark.text = tr("aspect.key", {{"key", ability->key}});
+            if (ability) mark.text = tr("aspect.key", {{"key", shownKey(ability->key)}});
             else if (r == heroSkillLevels) mark.text = tr("aspect.mastery");
             board.marks.push_back(std::move(mark));
             if (r > 1) board.links.push_back({idOf(b, r - 1), idOf(b, r), r <= learned});

@@ -176,7 +176,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                         growth.rank = std::min(steps + 1, heroSkillLevels);
                         growth.message = tr("aspect.branch-rank", {{"aspect", heroBranchNames[std::size_t(branch)]}, {"rank", steps}});
                         for (const auto& kind : abilityKinds)
-                            if (kind.branch == branch && kind.rank == steps) growth.message += ": " + kind.name.str() + " (" + kind.key + ")";
+                            if (kind.branch == branch && kind.rank == steps) growth.message += ": " + kind.name.str() + " (" + shownKey(kind.key) + ")";
                         if (steps == heroSkillLevels) growth.message += ": " + masteryNames[std::size_t(branch)].str();
                     }
                 // Inventar: Linksklick legt an oder ab, Rechtsklick verkauft.

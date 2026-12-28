@@ -28,6 +28,8 @@ struct TrapKind { const char* id; Word name; };                          // Tabe
 Die Prüfung meldet fehlende, überflüssige und doppelte Schlüssel, abweichende Platzhalter, unübersetzte Sätze aus den Daten und Text im Code.
 Ausgenommen sind Fehlermeldungen beim Laden der Daten und die Zeilen für Protokoll und Tests; sie sind mit `Protokoll` gekennzeichnet und bleiben deutsch.
 
+Tasten nie als Buchstaben schreiben, sondern als `{key:n}`: Spieler können sie ändern. Neue Tasten kommen in `game.json` unter `controls`.
+
 ## Begriffe im Englischen
 
 | Deutsch | Englisch | Warum |
