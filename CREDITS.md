@@ -84,7 +84,7 @@ Fremdbibliotheken der Engine (u. a. Bullet, miniaudio, stb_vorbis) stehen mit Li
   [Vollständiger MIT-Lizenztext](licenses/PL_MPEG-MIT.txt). Kommerziell verwendbar unter Beibehaltung der Lizenzhinweise.
 - FuhGameEngine-Logo: vom Projektinhaber bereitgestellt, unverändert in `assets/startup/FuhGameEngine.png`.
 - Ninja-Animation: eigene prozedurale Grafik, Spiel-Lizenz.
-- Trailer-Prototyp: eigens generierte Konzeptgrafiken, Musik, deutsche fiktionale Erzählerstimme und Atmosphäre; Schnitt und Medien siehe [Spielintro](docs/concepts/spielintro.md).
+- Trailer-Prototypen 01/02: eigens generierte Konzeptgrafiken, Musik, deutsche fiktionale Erzählerstimme und Atmosphäre; Schnitt und Medien siehe [Spielintro](docs/concepts/spielintro.md).
 - Im GL-Core eingebettete 8×8-Schrift: Daniel Hepper, basierend auf der IBM VGA-Schrift von Marcel Sondaar, Public Domain.
 - FFmpeg ist ausschließlich ein Autorenwerkzeug zur Offline-Konvertierung, keine Laufzeitabhängigkeit.
 

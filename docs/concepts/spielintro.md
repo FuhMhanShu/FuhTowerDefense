@@ -1,68 +1,50 @@
-# Spielintro – Trailer-Prototyp 01: Der Ruf der Ahnen
+# Spielintro – Prototyp 02: Der Ruf der Ahnen
 
-> **Status: erster audiovisueller Trailer-Prototyp für das Spielintro**, erstellt am 27.12.2026. Als erster nativer Startsequenz-Prototyp ins Spiel eingebunden. Kein finaler Release-Trailer und kein Mitschnitt des Gameplays.
+> **Status: zweiter audiovisueller Startsequenz-Prototyp**, 28.12.2026. Comic-Abenteuer statt düsterem Historienfilm. Kein finaler Store-Trailer, keine Aufzeichnung des Gameplays.
 
-**[Trailer-Prototyp 01 als MP4 ansehen oder herunterladen](../media/trailers/Call_of_the_Vogt_Spielintro.mp4)**
+**[Neues Spielintro (MP4)](../media/trailers/Call_of_the_Vogt_Spielintro_02.mp4)** · [Archiv: Prototyp 01](spielintro-prototyp-01.md)
 
-## Ziel und Inszenierung
+## Regie und Figuren
 
-Der erste Prototyp vermittelt in 90 Sekunden die düstere Atmosphäre von *Call of the Vogt*, erklärt den erzählerischen Einstieg und weckt Neugier auf die Kampagne im Vogtland des Jahres 1354. Er dient als Regie- und Stilreferenz für die spätere Produktion des eigentlichen Spielintros.
+Der neue Film orientiert sich an [Stilblatt](stil.md), [Wilmas Aussehen](held.md#aussehen) und der [Story](story.md). Er zeigt eine hochwertige stilisierte 3D-Ästhetik mit warmen Farben und ausdrucksstarken Gesichtern, nicht fotorealistischen Horror. Wilma (19) trägt kupferrote Zöpfe, geflügelten Reif, rot-goldenen Umhang, blaue Wangenzeichen, Hammer, Bandmaß und moderne Armbanduhr. Ihre Begeisterung für Belagerungsmaschinen wirkt sowohl in Plauen 2026 als auch im Jahr 1354 ungewöhnlich. Die Figuren bleiben sympathisch; der Witz geht nicht auf Kosten der bedrohten Menschen.
 
-Die Bilder wechseln vom mittelalterlichen Vogtland zur Gegenwart in Plauen und folgen Wilma durch den Zeitriss. Das Intro endet mit der Ankunft im Mittelalter und der Titeleinblendung. Es verrät weder die Identität des Untotenkönigs noch Wilmas wahre Natur oder die Auflösung der Zeitreiseschleife. Maßgeblich für die weitere Handlung bleibt die [Story](story.md).
+Die bestehende deutsche Erzählerstimme wird mit wärmerer, verschmitzter Regie neu aufgenommen. Gezupfte Streicher, Holzbläser, Laute und ein abenteuerlicher Orchestersatz ersetzen die düstere Musik. Die Ahnenerscheinung bleibt ein emotionaler Wendepunkt; Identität des Königs, göttlicher Funke und Zeitreiseschleife werden nicht enthüllt.
 
-## Dramaturgie
+## Szenen und Ton
 
-| Zeit | Szene | Erzählerische Funktion |
-| --- | --- | --- |
-| 00:00–00:16 | Vogtland 1354, Burglandschaft und Glocke | Heimat und Schutzversprechen etablieren, die Stille bedrohlich machen |
-| 00:16–00:32 | Hornruf, Untotenheer, bedrohte Stadt | Gefahr sichtbar machen, ohne die Identität des Königs aufzudecken |
-| 00:32–00:51 | Plauen in der Gegenwart, Wilmas Werkstatt | Wilmas Herkunft, ihre Verbundenheit mit den Ahnen und ihr Handwerk zeigen |
-| 00:51–01:10 | Zeitriss und Erscheinung einer Ahnin | Die beiden Welten verbinden und Wilmas Motivation für die Reise begründen |
-| 01:10–01:25 | Wilma tritt durch den Riss und erreicht das Mittelalter | Ihre eigene Entscheidung als Wendepunkt der Geschichte inszenieren |
-| 01:25–01:30 | Titel: Call of the Vogt – Der Ruf der Ahnen | Spannung in den Beginn des Spiels überleiten |
-
-## Technische Daten
-
-| Eigenschaft | Wert |
+| Zeit | Bild und Regie |
 | --- | --- |
-| Dateiname | Call_of_the_Vogt_Spielintro.mp4 |
-| Version | Prototyp 01 |
-| Format | MP4, H.264 (High Profile), AAC-Stereo |
-| Auflösung und Bildrate | 1280 × 720, 24 Bilder/s (2.160 Bilder) |
-| Länge | 1:30 Minuten |
-| Dateigröße | 11.337.818 Byte (ca. 10,8 MiB) |
-| Sprache | Deutsch, dunkle und ruhige fiktionale Erzählerstimme |
-| Ton | Eigens generierte orchestrale Musik, Erzählerstimme und Atmosphäre/Geräusche |
-| Bild | Eigens generierte fotorealistische Konzeptgrafiken, Kamerafahrten, Parallaxe, Nebel, Regen, Licht- und Partikeleffekte |
+| 00:00–00:13 | Plauen 2026: Wilma baut ein Katapult in ihrem Garten. |
+| 00:13–00:31 | Überdimensionierter Bogenschützenturm und ein verdutzter Nachbar; Wilmas handwerklicher Eifer wird zum Running Gag. |
+| 00:31–00:42 | Der Riss öffnet sich; eine Ahnin erscheint. Wilma folgt freiwillig. |
+| 00:42–00:56 | Adorf im Jahr 1354: skeptische Blicke auf ihre ungewöhnliche Ausrüstung und Baupläne. |
+| 00:56–01:07 | Wilma organisiert die Verteidigung: Türme, Palisaden und Katapult. |
+| 01:07–01:20 | Untote rücken nachts an; die Abenteuerspannung steigt. |
+| 01:20–01:30 | Wilma blickt entschlossen über das Vogtland; Titel. |
 
-Die Repository-Fassung ist eine stark komprimierte Vorschaufassung für die Projektdokumentation. Auflösung (720p), Bildrate, Schnitt, Dauer und AAC-Audiospur sind unverändert; das ursprüngliche MP4 mit höherer Bildbitrate bleibt die Qualitätsreferenz. Die Vorschaufassung ist nicht als finales Auslieferungsmedium gedacht. Das MP4 wurde technisch vollständig dekodiert und geprüft; die visuelle Stichprobenkontrolle ist erfolgt. Die Sprachverständlichkeit, Aussprache und Audiomischung müssen noch durch Hören überprüft werden. Es handelt sich nicht um vollständig animierte 3D-Charaktere. Die Schauplätze sind künstlerische Interpretationen, keine exakten historischen Rekonstruktionen.
+Der Film ist ein Motion-Comic aus sieben eigens erzeugten, hochwertigen stilisierten Konzeptgrafiken, 13 Kameraschnitten und einem neu komponierten und gemischten Ton. Figuren sind nicht vollständig geriggte und animierte 3D-Modelle. Die Schauplätze sind künstlerische Interpretationen.
 
-## Nächste Schritte zur finalen Fassung
+## Wiedergabe
 
-- [ ] Inhalt und Dramaturgie mit der Story sowie dem spielbaren [Tutorial am Milmesgrund](milmesgrund.md) abgleichen, damit der Riss und Wilmas Ankunft nicht doppelt erzählt werden.
-- [ ] Sprecherleistung, Musikmischung, Figurenkonsistenz und regionale Bilddetails mit Testspielern prüfen.
-- [ ] Bewegungen der Figuren und Kamerainszenierung für die finale Fassung weiterentwickeln.
-- [ ] Untertitel und englische Lokalisierung vorsehen; Nutzungsrechte der finalen Medien für den Verkauf prüfen.
-- [x] Native Videowiedergabe und überspringbare Startsequenz implementieren.
-- [ ] Start, Wiedergabe mit Ton, Übergang ins Hauptmenü und Fensterwechsel auf den Zielplattformen testen.
+- 90 Sekunden, 1280 × 720, 24 Bilder/s, H.264 / AAC im MP4 mit optionaler deutscher Untertitelspur (Skriptfassung).
+- Native Laufzeitfassung in `assets/startup/` (MPEG-1 und Ogg Vorbis). Die vorhandenen ersten beiden Splash-Screens bleiben unverändert.
+- Derselbe MIT-Decoder PL_MPEG und die vorhandene Audio-Engine; keine neuen Laufzeitbibliotheken.
+- Leertaste, Enter und Escape überspringen den aktuellen Abschnitt.
+- Offline-Konvertierung über `python tools/make_startup_media.py <master.mp4>`.
 
-Das MP4 bleibt als eigenständige Referenz in der Dokumentation erhalten. Die entsprechende Laufzeitfassung ist in assets/startup eingebunden. Ein fertiger Werbetrailer für den Store und das veröffentlichungsreife Intro bleiben getrennte Aufgaben der [Release-Planung](../release-1.0.md).
+## Technische Integration und Abnahme
 
-## Dreistufiger Splash Screen
-
-1. **FuhGameEngine (6,5 s):** Ein kleiner Ninja erscheint, schwingt zwei Schwerter mit goldenen Bewegungsspuren und verschwindet. Die Schwerter kreuzen sich exakt entlang der Klingen des bereitgestellten Logos. Das unveränderte PNG wird eingeblendet, gefolgt von Engine-Name, Urheber und Lizenz.
-2. **Technologie (8 s):** Engine, Grafik, GL-Core, Bullet, miniaudio, stb_vorbis, PL_MPEG und Comic Relief mit Lizenzangaben; optionale Bibliotheken werden gemäß Build-Konfiguration angezeigt. Auch die Geodaten werden gewürdigt. Vollständige Texte siehe [CREDITS.md](../../CREDITS.md).
-3. **Trailer (90 s):** Vollbild innerhalb des Splash-Fensters; Seitenverhältnis bleibt erhalten, deutsche Originaltonspur über die vorhandene Audio-Engine. Danach startet der normale Player mit Hauptmenü.
-
-Leertaste, Enter und Escape überspringen jeweils den aktuellen Abschnitt; Schließen beendet den Start. Fehlende Trailer-Dateien führen nicht zum Abbruch des Spiels. Wenn Audio nicht verfügbar ist, wird der Film stumm abgespielt.
-
-### Technische Integration
 
 - `startup/sequence.hpp`: separat testbarer Zustandsautomat und Animation mit fester virtueller 1280×720-Leinwand.
 - `startup/splash.cpp`: bestehende FuhGLCore-Fenster und FuhGlGraphics-Batch2D; keine weiteren Grafik- oder Animationsbibliotheken.
-- `startup/movie.cpp`: [PL_MPEG](https://github.com/phoboslab/pl_mpeg), MIT, fest gepinnter unveränderter Header. MPEG-1/PS, 1280×720 bei 24 fps. Der Stream liegt byteweise in vier Teilen unter `assets/startup/`. Originalton als Ogg Vorbis, 48 kHz stereo; keine neue Audiobibliothek.
+- `startup/movie.cpp`: [PL_MPEG](https://github.com/phoboslab/pl_mpeg), MIT, fest gepinnter unveränderter Header. MPEG-1/PS, 1280×720 bei 24 fps. Der Stream liegt byteweise in mehreren Teilen unter `assets/startup/`. Neue deutsche Tonspur als Ogg Vorbis, 48 kHz stereo; keine neue Audiobibliothek.
 - FFmpeg wird **nur** zur Offline-Konvertierung benötigt: `python tools/make_startup_media.py /pfad/zum/original.mp4`. Keine FFmpeg-DLL, kein externer Player, keine Internetverbindung beim Start.
 - Für den Prototyp wird vor dem normalen Player ein eigenes Fenster geöffnet und anschließend vollständig freigegeben. Ein nahtloser Übergang im selben Fenster und die plattformspezifische Release-Abnahme bleiben offen.
 - `--no-splash`: direkt zum Spiel; Editor und bekannte automatisierte CLI-Aufrufe überspringen die Sequenz ebenfalls. `--splash-only`: nur Splash. `--splash-preview <ordner>`: fünf reproduzierbare PPM-Bilder.
 - Test: `cmake --build build --target startup_test`, danach `ctest --test-dir build -R startup_sequence --output-on-failure`. Testet Zustände, Überspringen, Logo-Position, Seitenverhältnis, fehlende Ressource und vollständiges Dekodieren.
 - Bei Auslieferung alle Dateien aus `assets/startup/` und die Lizenztexte mitliefern. Die Hinweise im Splash ersetzen nicht die Lizenztexte. Die MIT-Lizenz gestattet kommerzielle Nutzung des Decoders; die Rechte an den Medien, eigene Engine-Lizenz und sonstige Abhängigkeiten sind separat zu prüfen.
+
+### Noch offen
+- Figurenanimation, detaillierte Kamerainszenierung und Abgleich mit dem spielbaren Tutorial.
+- Hörabnahme der Sprecherleistung und Mischung auf Zielgeräten, vollständiger Windows-Test.
+- Untertitel in der nativen Wiedergabe und weitere Lokalisierung, abschließende Rechteprüfung für den Verkauf.
