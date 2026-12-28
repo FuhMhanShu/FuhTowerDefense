@@ -65,3 +65,4 @@ Reihenfolge: zuerst, was Tests durch Fremde ermöglicht und was sich später nur
 | 28.12.2026 | S1 | Linux-Paket baut, startet und speichert in der CI; Windows in Arbeit |
 | 28.12.2026 | S2 | Ältere Spielstände laden, Sicherungskopie, Prüfung mit geändertem Level in der CI |
 | 28.12.2026 | S3 | Vollbild (F11, Menü) fertig, geprüft unter X11; Windows und macOS nur übersetzt. Tasten und Gamepad offen |
+| 28.12.2026 | S11 | Indirektes Licht (Voxel-GI) an auf Grafikkarten mit OpenGL 4.3, der Raspberry Pi zeichnet wie bisher. Messung auf echter Karte und Schutzrechtsprüfung offen |
