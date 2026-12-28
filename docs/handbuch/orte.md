@@ -86,8 +86,8 @@ desto besser die Beute:
 | --- | --- | --- |
 | ![Eingang](../images/handbuch/gruft-eingang.jpg) | ![Sarkophag](../images/handbuch/sarkophag.jpg) | ![Gruftherr](../images/handbuch/gruftherr.jpg) |
 
-Eine Säule aus grünem Licht und Nebel steigt über dem Eingang auf, nördlich der Basis hinter den Häusern am Markt. Sie ist über die Dächer
-hinweg zu sehen. Klick den Eingang an: Wilma geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
+Grünes Licht und Nebel steigen haushoch über dem Eingang auf, nördlich der Basis hinter den Häusern am Markt.
+Klick den Eingang an: Wilma geht hin und steigt hinab. Die Treppe im ersten Raum führt zurück.
 
 <!-- zahlen:gruft -->
 | Fundort | Wächter | Beute | Skillpunkte |
