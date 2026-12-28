@@ -12,6 +12,7 @@
 #include "band.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
+#include "wagon.hpp"
 #include "wayside.hpp"
 #include "horde.hpp"
 #include "musikstadt.hpp"
@@ -50,7 +51,7 @@ inline void standing(fuhgame::project::ModelMesh& model) {
         return std::any_of(names.begin(), names.end(), [&](const char* name) { return model.name.rfind(name, 0) == 0; });
     };
     if (is({"farmhouse", "barn", "stable", "siedlung-", "castle-", "ruin-", "hunger-tower", "land-gate"})) model.solid = ModelSolid::Mesh; // die Wände, nicht das Dach mit Überstand als Klotz
-    else if (is({"hedge", "hay-cart", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock", "sitzgruppe"})) {
+    else if (is({"hedge", "hay-cart", "planwagen", "kobelwagen", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock", "sitzgruppe"})) {
         model.solid = ModelSolid::Box;
         model.stand = ModelStand::Lean;
     } else if (is({"haystack", "wohnmobil", "glocke"})) model.solid = ModelSolid::Box;
@@ -220,6 +221,10 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             glowing("lost-thing", wayside::lostThing(), {.10f, .07f, .02f}, false),
             Model{"haystack", {farm::haystack()}, 0.f},
             Model{"hay-cart", {farm::cart()}, 0.f},
+            Model{"planwagen", {wagon::covered()}, 0.f}, Model{"kobelwagen", {wagon::coach()}, 0.f},
+            Model{"horse", wagon::horse({.46f, .27f, .15f}, {.12f, .09f, .07f}, false), 0.f}, Model{"horse-walk", wagon::horse({.46f, .27f, .15f}, {.12f, .09f, .07f}, false, true), 1.5f},
+            Model{"horse-grey", wagon::horse({.70f, .69f, .66f}, {.36f, .35f, .34f}, false), 0.f}, Model{"horse-grey-walk", wagon::horse({.70f, .69f, .66f}, {.36f, .35f, .34f}, false, true), 1.5f},
+            Model{"horse-team", wagon::horse({.46f, .27f, .15f}, {.12f, .09f, .07f}, true), 0.f}, Model{"horse-team-2", wagon::horse({.24f, .16f, .11f}, {.70f, .62f, .46f}, true), 0.f},
             Model{"field-tools", {farm::tools()}, 0.f},
             Model{"paddock", {farm::paddock()}, 0.f},
             Model{"garden", {farm::garden()}, 0.f},

@@ -136,7 +136,7 @@ def write_level(name, objects, seed, landscape, messages, ambience, look, size=S
         "world": {"kind": "geo", "heightmapAsset": f"{name}-heightmap", "featuresAsset": f"{name}-features", "seed": seed, "grid": 401,
                   "worldSize": size,
                   "landscape": {"era": "medieval", "trees": 4500, "bushes": 4500, "treeSpacing": 4, "climate": "temperate", "conifers": 0.35, "treeSize": 1.5, "variants": 3,
-                                "grass": 150000, "clearRadius": 9, "wind": 6, "windDirection": 60, "life": True, **landscape}},
+                                "grass": 150000, "flowers": 15000, "clearRadius": 9, "wind": 6, "windDirection": 60, "life": True, "roadWear": 1, **landscape}},
         "logic": {"variables": [], "timers": [], "rules": [
             {"id": "level-start", "when": {"event": "start"}, "then": [say(m) for m in messages]}, *outcome()]},
         "ambience": ambience}

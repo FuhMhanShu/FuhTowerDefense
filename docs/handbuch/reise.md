@@ -5,6 +5,8 @@
 Das Vogtland ist dein Spielfeld. Orte rufen um Hilfe, du ziehst hin und verteidigst sie. **M** oder der Knopf **Karte** öffnet am Tag die Reisekarte;
 solange sie offen ist, steht die Zeit.
 
+Lieber laufen? [Zu Fuß durchs Land](land.md).
+
 ## Ein Ort ruft
 
 1. **Hinreisen:** Ort anklicken, dann **Nach … reisen**. Zuerst ruft Adorf, danach nach und nach alle anderen Orte. Die Reihenfolge bestimmst du.

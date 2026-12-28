@@ -551,6 +551,7 @@
       "treeSize": 1.5,
       "variants": 3,
       "grass": 170000,
+      "flowers": 3000,
       "clearRadius": 5,
       "wind": 3.5,
       "windDirection": 70,

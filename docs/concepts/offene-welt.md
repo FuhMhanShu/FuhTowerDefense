@@ -1,6 +1,6 @@
 # Offenes Vogtland
 
-> Status: **in Arbeit**. Stufe 1 ist im Spiel: [Reise](../handbuch/reise.md) mit Karte, Hilferufen, gehaltenen und gefallenen Orten und kleinen Dungeons am Weg.
+> Status: **im Spiel**, Ausbau läuft. Das Land lässt sich [zu Fuß](../handbuch/land.md) von Adorf bis Greiz durchqueren. Dazu gibt es die [Reise](../handbuch/reise.md) mit Karte, Hilferufen, gehaltenen und gefallenen Orten und kleinen Dungeons am Weg.
 
 **Ziel ist ein Open-World-Spiel** (27.12.2026): laufen statt nur reisen, Beute überall, jeder Ort bleibt erreichbar.
 
@@ -54,11 +54,28 @@ Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vor
 | Stufe | Inhalt | Stand |
 | --- | --- | --- |
 | 1 | **Reisekarte:** Hilferufe, eigener Zustand je Ort, Nachschub, Dungeons am Weg | im Spiel |
-| 2 | **Umland:** Rund um jeden Ort liegt mehr Gelände zum Erkunden, zuerst um Adorf, mit Gräbern, Höhlen und Höfen | offen |
+| 2 | **Umland:** geht in Stufe 3 auf | ersetzt |
 | 2b | **[Orte auf Dauer halten](orte-halten.md):** Angriffe in der Ferne, Warnung auf der Karte, Rückkehr und Ausbau | offen |
-| 3 | **Zusammenhängende Welt:** ein verkleinertes Vogtland von etwa 3 × 3 km zum Durchlaufen, Gelände wird nachgeladen. Die Orte darin bleiben 1 : 1 und laden mit kurzer Blende | offen |
+| 3 | **Zusammenhängende Welt:** 84 Abschnitte, Dörfer, Mühlen, 332 Aufträge, Rudel, Truhen. Orte bleiben 1 : 1 und laden hinter ihrem Tor | im Spiel |
 
 Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: Adorf allein hat gut drei Millionen Dreiecke.
+
+## Das Land
+
+| Frage | Antwort |
+| --- | --- |
+| Woher? | Echte Höhen (Terrain Tiles) und OpenStreetMap, waagerecht 1 : 8, senkrecht 1 : 4 verkleinert, erzeugt von `tools/make_land.py` |
+| Aufbau | 7 × 12 Abschnitte `land-SSZZ` (Spalte, Zeile) mit 640 m Kern und 80 m Rand, der sich mit dem Nachbarn deckt |
+| Übergang | 12 m hinter der Kerngrenze an dieselbe Stelle des Nachbarn; er wird ab 170 m vom Mittelpunkt im Hintergrund gebaut |
+| Regeln | `land.hpp`, Karte und Ziele in `assets/land.json`, Aufträge in `assets/auftraege.json` |
+| Aufträge | 48 für die großen Orte von Hand geschrieben, die übrigen setzt `tools/make_tasks.py` aus Bausteinen zusammen |
+| Am Weg | Mühle (`farm.hpp`), Planwagen, Kobelwagen und Pferde (`wagon.hpp`), Tor und Zeichen (`wayside.hpp`) |
+| Prüfung | `land_test alle`: Jedes Ziel jedes Abschnitts ist erreichbar, Adorf und Greiz hängen zusammen. `tools/clear_ways.py`: kein Feld und kein Beet auf einem Weg |
+
+**Neu erzeugen** (braucht die Rohdaten aus dem Branch `geo/vogtland`): `python3 tools/make_land.py --roh ORDNER`, danach immer `python3 tools/make_tasks.py`.
+
+**Gemessen** (28.12.2026, zwei langsame Kerne ohne Grafikkarte): Welt eines Abschnitts 1,1–1,5 s im Hintergrund, danach steht das Bild rund 2 s,
+zurück in den letzten Abschnitt ohne neuen Weltbau. MacBook und Raspberry Pi sind noch nicht gemessen.
 
 ## Technik
 
@@ -68,8 +85,8 @@ Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: A
 | `journey.hpp`: was mitreist und was wartet; geprüft in `tests/journey_test.cpp` | |
 | `journeymap.hpp`: Karte als Tafel der Engine (`GameHud::board`), Grund aus `tools/make_map.py` | |
 | `tools/make_ways.py`: kleine Dungeons aus Seeds | Dungeons mit eigenen Regeln oder Rätseln |
-| Geländestücke werden beim Laufen nachgeladen | Wegsuche über das Umland: Heute deckt sie höchstens 192 × 192 m ab |
-| Import echter Orte aus OpenStreetMap und Höhendaten | Geodaten für das ganze Gebiet, samt Quellenangaben |
+| Wegsuche über den ganzen Abschnitt (600 × 600 m in 0,07 s) | Wechsel ganz ohne Standbild: Modelle und Häuser laden noch im Hauptthread |
+| Import echter Orte aus OpenStreetMap und Höhendaten, auch für das ganze Gebiet | fahrende Wagen, Begegnungen unterwegs |
 
 **Neuer Ort:** ein Befehl, kein C++: [Tutorial 5](../tutorials/05-neuer-ort.md). Alte Spielstände laufen weiter, der neue Ort ruft einfach mit.
 

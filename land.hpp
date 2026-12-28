@@ -48,6 +48,7 @@ struct LandMap {
     std::map<std::string, float> low;   ///< Höhe des Nullpunkts je Abschnitt
     std::vector<LandStop> stops;
     std::vector<LandSpot> spots;
+    std::vector<std::pair<float, float>> wagons; ///< Pferde vor den Wagen am Weg
     std::vector<Errand> errands;
 
     const LandStop* stop(const std::string& id) const {
@@ -115,6 +116,7 @@ inline bool loadLand(const std::filesystem::path& folder, std::string& error) {
             if (from.contains("wheel")) one.wheelX = float(from.at("wheel").arr.at(0).number), one.wheelZ = float(from.at("wheel").arr.at(1).number);
             out.stops.push_back(std::move(one));
         }
+        if (map.contains("wagons")) for (const auto& at : map.at("wagons").arr) out.wagons.emplace_back(float(at.arr.at(0).number), float(at.arr.at(1).number));
         for (const auto& from : map.at("spots").arr) {
             LandSpot one;
             one.id = text(from, "id");
@@ -156,7 +158,7 @@ struct Land {
     // Nur im Abschnitt:
     std::map<std::string, std::vector<std::string>> alive;
     std::string who, face, text, message;
-    float talking = 0.f, noting = 0.f, milling = 0.f;
+    float talking = 0.f, noting = 0.f, milling = 0.f, snort = 4.f;
     std::string chosen, around;
     fuhgl::math::Vec2 at{};
     bool leaving = false;
@@ -500,6 +502,14 @@ inline fuhgame::project::NativeSystem landSystem() {
                         sound("mill.turns", stop.id);
                         now.milling = 2.9f;
                     }
+                // Vor den Wagen am Weg schnauben die Pferde, alle paar Sekunden
+                now.snort -= seconds;
+                if (now.snort <= 0.f)
+                    for (const auto& [x, z] : land.wagons)
+                        if (here(x, z) && away(x, z) < 26.f) {
+                            sound("horse.snort", "held");
+                            now.snort = 8.5f + 3.5f * std::sin(x + 13.7f * now.snort);
+                        }
 
                 // Gefallen: Im nächsten Dorf kommt sie wieder zu sich
                 registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& hero) {

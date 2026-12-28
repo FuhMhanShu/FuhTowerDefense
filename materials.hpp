@@ -78,8 +78,17 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         return {{{1.f, .78f, .15f}, "glow"}, {{.66f, .45f, .27f}, "planks"}, {{.62f, .52f, .10f}, "plain"}, {{.95f, .93f, .86f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};
     if (is({"hecke", "fichte", "laubbaum"}))
         return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.13f, .27f, .13f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}};
+    if (is({"planwagen", "kobelwagen"})) // Leinen, Bretter, Lack und Gold; Laternen leuchten
+        return {{{.86f, .80f, .66f}, "cloth"}, {{.55f, .36f, .24f}, "cloth"}, {{.40f, .46f, .52f}, "cloth"}, {{.66f, .45f, .27f}, "planks"}, {{.33f, .19f, .10f}, "timber"}, {{.30f, .16f, .08f}, "timber"}, {{.36f, .21f, .12f}, "timber"},
+                {{.22f, .23f, .26f}, "iron"}, {{.62f, .13f, .10f}, "planks"}, {{.20f, .30f, .52f}, "planks"}, {{.86f, .64f, .20f}, "iron"}, {{.62f, .52f, .33f}, "cloth"}, {{.06f, .045f, .035f}, "plain"}, flame};
+    if (is({"horse"})) return {{{.46f, .27f, .15f}, "skin"}, {{.253f, .149f, .083f}, "skin"}, {{.70f, .69f, .66f}, "skin"}, {{.385f, .38f, .363f}, "skin"}, {{.24f, .16f, .11f}, "skin"}, {{.12f, .09f, .07f}, "cloth"}, {{.70f, .62f, .46f}, "cloth"},
+                               {{.36f, .35f, .34f}, "cloth"}, {{.36f, .21f, .12f}, "plain"}, {{.86f, .64f, .20f}, "plain"}};
+    if (is({"garden"})) // Flechtwerk, Erde, Stroh; Früchte und Blüten bleiben glatt
+        return {{{.33f, .21f, .11f}, "bark"}, {{.45f, .30f, .16f}, "bark"}, {{.33f, .19f, .10f}, "timber"}, {{.66f, .45f, .27f}, "planks"}, {{.27f, .16f, .09f}, "soil"}, {{.64f, .61f, .56f}, "rock"}, {{.66f, .54f, .33f}, "thatch"},
+                {{.22f, .23f, .26f}, "iron"}, {{.36f, .62f, .16f}, "leaves"}, {{.40f, .60f, .34f}, "leaves"}, {{.46f, .24f, .44f}, "leaves"}, {{.92f, .46f, .10f}, "plain"}, {{.98f, .74f, .16f}, "plain"}, {{.82f, .16f, .10f}, "plain"},
+                {{.50f, .32f, .70f}, "plain"}, {{.92f, .52f, .60f}, "plain"}, {{.20f, .30f, .40f}, "plain"}, {{.06f, .045f, .035f}, "plain"}};
     if (is({"hedge", "apple-tree", "blossom-tree"}))
-        return {{{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.96f, .78f, .84f}, "leaves"}, {{.98f, .94f, .92f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}, {{.45f, .42f, .38f}, "rock"}, {{.82f, .16f, .10f}, "plain"}};
+        return {{{.66f, .45f, .27f}, "timber"}, {{.64f, .61f, .56f}, "rock"}, {{.92f, .70f, .16f}, "plain"}, {{.36f, .62f, .16f}, "leaves"}, {{.22f, .40f, .12f}, "leaves"}, {{.96f, .78f, .84f}, "leaves"}, {{.98f, .94f, .92f}, "leaves"}, {{.33f, .21f, .11f}, "bark"}, {{.45f, .42f, .38f}, "rock"}, {{.82f, .16f, .10f}, "plain"}};
     std::vector<fuhgame::project::ModelMaterial> result{
         {{.33f, .21f, .11f}, "bark"}, {{.36f, .21f, .09f}, "planks"}, {{.45f, .30f, .16f}, "planks"}, {{.66f, .45f, .27f}, "planks"}, {{.30f, .17f, .10f}, "timber"},
         {{.72f, .54f, .32f}, "timber"}, {{.66f, .54f, .33f}, "thatch"}, {{.48f, .37f, .21f}, "thatch"}, {{.88f, .72f, .34f}, "hay"}, {{.62f, .52f, .33f}, "cloth"},

@@ -596,12 +596,27 @@ def write(land, only, rivers, lakes, roads, tracks, houses, churches, forest, fi
                 return px, pz, cell
         return None
 
+    field = np.zeros(land.shape, np.uint8)  # Felder mit ihrer ganzen Fläche
+    for f in fields:
+        c, s = math.cos(math.radians(f["turn"])), math.sin(math.radians(f["turn"]))
+        corners = [(f["x"] + c * a * f["width"] / 2 + s * b * f["length"] / 2, f["z"] - s * a * f["width"] / 2 + c * b * f["length"] / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        cv2.fillPoly(field, [np.round((np.array(corners) + RIM) / CELL).astype(np.int32)], 1)
+    crops = land.distance(field)
+    # So weit reicht ein Ding um seinen Mittelpunkt: Niemand stellt sein Beet auf den Weg
+    REACH = {"garden": 5.4, "hay-cart": 3.2, "planwagen": 3.4, "kobelwagen": 3.6, "haystack": 2.6, "apple-tree": 2.2, "blossom-tree": 2.2, "chickens": 1.6, "windmill": 5.5, "dorflinde": 3.4, "brunnenhaus": 4.4, "water-mill": 7.0}
+
+    def room(model, more=lambda c: True):
+        r = REACH[model]
+        near_house = r + 5 if model == "garden" else 1e9  # der Bauerngarten liegt am Haus
+        return lambda c: built[c] < near_house and paved[c] > 3.7 + r and built[c] > r + .8 and wet[c] > r + 2.5 and crops[c] > r and land.slope[c] < .22 and more(c)
+
     def put(model, x, z, turn=None, **more):
         scenery.append({"model": model, "x": round(float(x), 1), "z": round(float(z), 1), "turn": round(float(rng.uniform(0, 360) if turn is None else turn), 1), **more})
 
     verge = lambda c: 3.6 < paved[c] < 7 and built[c] > 3.5 and wet[c] > 5 and land.slope[c] < .3
     street = lambda c: 3.0 < paved[c] < 4.4 and built[c] > 1.2 and wet[c] > 4
     meadow = lambda c: paved[c] > 9 and built[c] > 7 and wet[c] > 7 and land.slope[c] < .2 and not busy[c] and not wood[c]
+    wagons = []  # wo Pferde schnauben
     for s in settled:
         x, z = s["x"], s["z"]
         if "place" in s:  # das Tor steht auf der Straße
@@ -619,8 +634,9 @@ def write(land, only, rivers, lakes, roads, tracks, houses, churches, forest, fi
             s["x"], s["z"] = hx - 2.9 * c + 6.6 * t, hz + 2.9 * t + 6.6 * c  # neben der Tür
             s["turn"] = math.degrees(s["face"]) % 360
             for model, low, high in (("hay-cart", 9, 20), ("haystack", 14, 30), ("lantern", 6, 12), ("garden", 12, 26), ("apple-tree", 12, 30)):
-                if spot := near(s["x"], s["z"], low, high, lambda k: paved[k] > 4 and built[k] > 3 and wet[k] > 6 and land.slope[k] < .25, 120, 6):
-                    put(model, spot[0], spot[1])
+                test = street if model == "lantern" else room(model)
+                if spot := near(s["x"], s["z"], low, high + 8, test, 300, 4 + REACH.get(model, 1)):
+                    put(model, spot[0], spot[1], facing(spot[2]) if model == "garden" else None)
                     taken.append(spot[:2])
             continue
         if "way" in s:
@@ -639,8 +655,8 @@ def write(land, only, rivers, lakes, roads, tracks, houses, churches, forest, fi
                 spot = near(s["x"], s["z"], 5, 24, verge, 900, 4.5) or near(s["x"], s["z"], 3, 30, lambda c: built[c] > 1.5 and wet[c] > 4, 2000, 4)
                 s["more"].append((*spot[:2], facing(spot[2])))
                 taken.append(spot[:2])
-        if s["size"] >= 7 and (spot := near(x, z, 6, 26, lambda c: 6 < paved[c] < 14 and built[c] > 5 and wet[c] > 6, 300, 6)):
-            put(pick(["dorflinde", "brunnenhaus", "dorflinde"]), spot[0], spot[1], facing(spot[2]))
+        if s["size"] >= 7 and (spot := near(x, z, 6, 32, room(centre := pick(["dorflinde", "brunnenhaus", "dorflinde"]), lambda c: paved[c] < 16), 500, 7)):
+            put(centre, spot[0], spot[1], facing(spot[2]))
             taken.append(spot[:2])
         for _ in range(4):
             if spot := near(x, z, 4, 40, street, 120, 12):
@@ -652,16 +668,32 @@ def write(land, only, rivers, lakes, roads, tracks, houses, churches, forest, fi
                 put(kind, spot[0], spot[1], roam=9, speed=1.0, walk=kind + "-walk")
                 taken.append(spot[:2])
         for model, low, high in (("chickens", 8, 30), ("hay-cart", 8, 34), ("haystack", 24, 60), ("haystack", 24, 70), ("garden", 14, 40), ("apple-tree", 14, 44), ("blossom-tree", 14, 44), ("apple-tree", 14, 50)):
-            if rng.random() < .75 and (spot := near(x, z, low, high, lambda c: paved[c] > 6.5 and built[c] > 4.5 and wet[c] > 6 and land.slope[c] < .22 and not (model != "chickens" and busy[c]), 80, 6)):
-                put(model, spot[0], spot[1])
+            if rng.random() < .75 and (spot := near(x, z, low, high + 8, room(model), 220, 3.5 + REACH[model])):
+                put(model, spot[0], spot[1], facing(spot[2]) if model == "garden" else None)
                 taken.append(spot[:2])
+        # Fuhrwerk am Straßenrand, längs zum Weg, zwei Pferde davor: Händler im Dorf, Reisekutsche vor den großen Orten
+        for model in ["kobelwagen", "planwagen"] if "place" in s else ["planwagen"] if rng.random() < .3 else ["kobelwagen"] if rng.random() < .06 else []:
+            pull = lambda c: 4.4 < paved[c] < 8 and built[c] > 4.6 and wet[c] > 7 and crops[c] > 4 and land.slope[c] < .16
+            for _ in range(40):
+                if not (spot := near(x, z, 6, 60, pull, 60, 8)):
+                    break
+                turn = facing(spot[2]) + pick([90, -90])
+                ahead = lambda far, side=0.0: (spot[0] + far * math.sin(math.radians(turn)) + side * math.cos(math.radians(turn)), spot[1] + far * math.cos(math.radians(turn)) - side * math.sin(math.radians(turn)))
+                if all(paved[c := land.cell(*ahead(far, side))] > 3.4 and built[c] > 1.6 and wet[c] > 4 and crops[c] > 1 for far in (-2.6, 0, 2.5, 5) for side in (-1.3, 1.3)) and all(math.dist(ahead(4), t) > 4 for t in taken):
+                    put(model, spot[0], spot[1], turn % 360)
+                    for side in (-.62, .62):
+                        px, pz = ahead(4.15, side)
+                        put(pick(["horse-team", "horse-team-2"]), px, pz, turn % 360)
+                    taken += [spot[:2], ahead(4)]
+                    wagons.append([round(v, 1) for v in ahead(4.1)])
+                    break
         if rng.random() < .7 and (spot := near(x, z, 40, 95, meadow, 150, 10)):
-            kind = pick(["cow", "cow-brown", "sheep-one", "sheep-one"])
+            kind = pick(["cow", "cow-brown", "sheep-one", "sheep-one", "horse", "horse-grey"])
             for _ in range(4):
                 if one := near(spot[0], spot[1], 1.5, 8, meadow, 40, 2.2):
                     put(kind, one[0], one[1], roam=5, speed=.5, walk=kind + "-walk")
                     taken.append(one[:2])
-        if rng.random() < .14 and (spot := near(x, z, 45, 110, lambda c: meadow(c) and paved[c] > 14, 200, 14)):
+        if rng.random() < .14 and (spot := near(x, z, 45, 110, room("windmill", meadow), 300, 14)):
             put("windmill", spot[0], spot[1])
             taken.append(spot[:2])
     for _ in range(land.columns * land.rows * 2):  # Rehe
@@ -685,6 +717,7 @@ def write(land, only, rivers, lakes, roads, tracks, houses, churches, forest, fi
         if "gate" in s:
             stop["gate"] = [round(v, 1) for v in s["gate"]]
         index["stops"].append(stop)
+    index["wagons"] = wagons
     index["spots"] = [{"id": s["id"], "x": s["x"], "z": s["z"]} for s in spots]
     for old in [*(ROOT / "levels").glob("land-*.json"), *(ROOT / "assets/geo").glob("land-*")]:
         if not only:
@@ -769,10 +802,11 @@ def section(land, name, column, row, only, index, project, rivers, lakes, roads,
         if core(s["x"], s["z"]):
             place(s["id"], "waypoint", s["x"], s["z"], (s["x"] * 7 + s["z"] * 3) % 360)
             pads.append({"x": round(s["x"] - middle[0], 1), "z": round(s["z"] - middle[1], 1), "radius": 2.4})
+    pads += [{"x": round(g["x"] - middle[0], 1), "z": round(g["z"] - middle[1], 1), "radius": 5.2} for g in scenery if g["model"] == "garden" and within(g["x"], g["z"], half - 10)]  # Beete liegen eben
     move = lambda thing: {**thing, "x": round(thing["x"] - middle[0], 1), "z": round(thing["z"] - middle[1], 1)}
     mean = float(part.mean())
     landscape = {"era": "medieval", "trees": 6000, "bushes": 5000, "treeSpacing": 4, "climate": "temperate", "conifers": round(min(.75, .3 + mean / 300), 2), "treeSize": 1.5, "variants": 3,
-                 "grass": 150000, "clearRadius": 7, "wind": 5, "windDirection": 60, "life": True, "colour": 1.14, "mood": 1, "settle": 3, "walkAll": True,
+                 "grass": 150000, "flowers": 15000, "clearRadius": 7, "wind": 5, "windDirection": 60, "life": True, "roadWear": 1, "colour": 1.14, "mood": 1, "settle": 3, "walkAll": True,
                  "fields": [move(f) for f in fields if within(f["x"], f["z"], half - 34)], "scenery": [move(m) for m in scenery if within(m["x"], m["z"], half - 10)], "pads": pads}
     level = {"formatVersion": 2, "id": name, "mode": "authored", "authored": objects, "generator": None, "overrides": [],
              "world": {"kind": "geo", "heightmapAsset": f"{name}-heightmap", "featuresAsset": f"{name}-features", "seed": 100 + column + 20 * row, "grid": side, "worldSize": FULL, "landscape": landscape},

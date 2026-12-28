@@ -25,6 +25,13 @@ for path in [project["startLevel"], *project["levels"]]:
         assert o["prefabAsset"] in assets, f"{path}: {o['id']}: unbekanntes Prefab"
         x, _, z = o["transform"]["translation"]
         assert abs(x) <= 0.9 * half and abs(z) <= 0.9 * half, f"{path}: {o['id']}: außerhalb der Welt"
+    if path.startswith("levels/land-"):  # offene Welt: keine Horde; Dörfer, Tore und Rudel prüft tests/land_test.cpp
+        for i in ["spawn", "kamera", "held"]:
+            assert i in ids, f"{path}: {i} fehlt"
+        assert level["world"]["landscape"]["walkAll"], f"{path}: Wilma könnte nicht überall laufen"
+        source = load(Path(assets[level["world"]["heightmapAsset"]]).with_suffix(".json"))
+        assert "Terrain Tiles" in source["attribution"] and "OpenStreetMap" in load(assets[level["world"]["featuresAsset"]])["attribution"], f"{path}: Quelle fehlt"
+        continue
     if dungeon:  # keine Wellen und keine Bauplätze, dafür Treppe und Fundorte
         for i in ["spawn", "kamera", "treppe", "ankunft", "lair-1", "lair-2", "lair-3"]:
             assert i in ids, f"{path}: {i} fehlt"
@@ -86,7 +93,7 @@ assert "Comic Relief" in shown, "Startbildschirm: Schrift fehlt"
 credits = (root / "CREDITS.md").read_text(encoding="utf-8")
 for path in assets.values():
     if path.startswith("assets/geo/"):
-        assert path in credits, f"{path} fehlt in CREDITS.md"
+        assert path in credits or (path.startswith("assets/geo/land-") and "assets/geo/land-*" in credits), f"{path} fehlt in CREDITS.md"
 for path, (level, ids) in levels.items():
     source = load(Path(assets[level["world"]["heightmapAsset"]]).with_suffix(".json"))
     assert source["attribution"], f"{path}: Quellenangabe der Höhenkarte fehlt"
@@ -101,8 +108,27 @@ for path, (level, ids) in levels.items():
 
 loading = load("assets/laden.json")  # ein Ort ohne Eintrag lädt mit Balken und Spielnamen
 for name, words in loading["levels"].items():
-    assert (root / f"levels/{name}.json").exists() and len(words) == 2, f"laden.json: {name}"
+    assert (name == "land" or (root / f"levels/{name}.json").exists()) and len(words) == 2, f"laden.json: {name}"
     assert (root / f"assets/hud/laden-{name}.jpg").exists(), f"assets/hud/laden-{name}.jpg fehlt: tools/make_loading_pictures.py {name}"
 assert loading["hints"] and all(len(h) < 110 for h in loading["hints"]), "laden.json: Tipps fehlen oder sind zu lang"
+
+# Kein Feld und kein Beet liegt auf einem Weg (braucht numpy; der erste CI-Schritt hat keines)
+try:
+    import sys
+    sys.path.insert(0, str(root / "tools"))
+    from clear_ways import shortfalls
+except ImportError:
+    print("Wege nicht geprüft: numpy fehlt")
+else:
+    for path in project["levels"]:
+        level = load(path)
+        if level["world"].get("landscape") and level["world"].get("featuresAsset"):
+            assert not (found := shortfalls(level, load(assets[level["world"]["featuresAsset"]]))), f"{path}: {found[0]}: tools/clear_ways.py --schreiben"
+
+# Offene Welt: Abschnitte, Orte und Aufträge gehören zusammen (das Spiel prüft es beim Start noch einmal)
+land, tasks = load("assets/land.json"), load("assets/auftraege.json")["tasks"]
+assert {f"levels/{i}.json" for i in land["low"]} == {p for p in project["levels"] if p.startswith("levels/land-")}, "Abschnitte und project.json passen nicht zusammen"
+assert {s["place"] for s in land["stops"] if "place" in s} == stops, "Jeder Ort braucht ein Tor im Land"
+assert {t["stop"] for t in tasks} == {s["id"] for s in land["stops"] if "way" not in s}, "Jedes Dorf braucht einen Auftrag: tools/make_tasks.py"
 
 print(f"OK: {len(assets)} Assets, {len(levels)} Level, {sum(len(ids) for _, ids in levels.values())} Objekte")

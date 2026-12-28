@@ -1136,6 +1136,7 @@
     "grid": 401,
     "worldSize": 800,
     "landscape": {
+      "roadWear": 1,
       "era": "medieval",
       "trees": 5200,
       "bushes": 5200,
@@ -1145,6 +1146,7 @@
       "treeSize": 1.5,
       "variants": 3,
       "grass": 150000,
+      "flowers": 15000,
       "clearRadius": 10,
       "wind": 6,
       "windDirection": 100,
@@ -1154,10 +1156,10 @@
       "fields": [
         {
           "crop": "wheat",
-          "x": 83.4,
-          "z": -62.6,
-          "width": 44.7,
-          "length": 87.2,
+          "x": 82.6,
+          "z": -62.4,
+          "width": 43.0,
+          "length": 87.0,
           "turn": 17.3,
           "seed": 3816
         },
@@ -1199,28 +1201,28 @@
         },
         {
           "crop": "wheat",
-          "x": 105.7,
-          "z": -345.0,
-          "width": 40.7,
+          "x": 105.4,
+          "z": -344.2,
+          "width": 39.0,
           "length": 59.0,
           "turn": 70.8,
           "seed": 1292
         },
         {
           "crop": "stubble",
-          "x": 259.5,
-          "z": -219.0,
+          "x": 260.5,
+          "z": -219.5,
           "width": 27.5,
-          "length": 41.7,
+          "length": 39.5,
           "turn": 294.2,
           "seed": 8144
         },
         {
           "crop": "rye",
-          "x": -351.1,
-          "z": -117.3,
-          "width": 19.8,
-          "length": 35.3,
+          "x": -348.3,
+          "z": -119.9,
+          "width": 17.5,
+          "length": 27.5,
           "turn": 151.0,
           "seed": 9318
         },

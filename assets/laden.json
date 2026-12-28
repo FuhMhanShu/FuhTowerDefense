@@ -2,6 +2,7 @@
   "formatVersion": 1,
   "levels": {
     "milmesgrund": ["Am Milmesgrund", "Plauen, heute"],
+    "land": ["Unterwegs", "Zu Fuß durchs Vogtland"],
     "adorf": ["Adorf", "Marktstadt im Jahr 1354"],
     "syrau": ["Syrau", "Das Dorf über der Drachenhöhle"],
     "osterburg": ["Osterburg", "Stammsitz der Vögte in Weida"],
@@ -25,6 +26,8 @@
     "alter-stollen": ["Alter Stollen", "Das Klopfen ist geblieben"]
   },
   "hints": [
+    "Durchs Tor geht es ins Land: „Ins Land“ oben rechts, am Tag.",
+    "Ein gelbes Ausrufezeichen heißt: Hier braucht jemand Hilfe.",
     "Ein Ölgraben im dichten Pulk ersetzt einen ausgebauten Turm.",
     "Weiter draußen liegt bessere Beute, aber auch mehr Gefahr.",
     "Zur Dämmerung ruft die Glocke dich aus jedem Dungeon hinaus.",

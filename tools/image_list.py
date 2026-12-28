@@ -184,5 +184,9 @@ def pictures():
     add("oberland", *[ort(name, early=False) for name in ("landwuest", "badelster", "aschberg")], columns=1, size=(1100, 1900))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
+    def land(section, spot, view, *more):
+        return (f"land-{section}", ["--quality", "high", "--no-hud", "--size", "1100x640", "--pick", f"wait:60,look:{spot},view:{view},wait:2"])
+
+    add("land", land("0303", "-152/36:44", "19/300/26"), land("0309", "-225/77:22", "34/60/45"), land("0005", "-21/340:24", "24/50/26"), land("0005", "-197/47:24", "24/20/26"), columns=2, size=(1280, 745))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "until:Tag_2:16000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))
     return p
