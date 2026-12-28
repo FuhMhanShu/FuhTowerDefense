@@ -28,12 +28,13 @@ OUT = Path(os.environ.get("BILDER", ROOT / "docs/images"))
 MORNING = "wait:2500"  # gegen 10 Uhr: Sonne von der Seite
 
 # ---- Fotostudio ----
-FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king", "fiddler", "drummer", "tubist", "maestro", "hound", "torchbearer", "digger", "ram"]
+FIGURES = ["zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "crawler", "runner", "thrower", "plague", "knight", "tank", "king", "fiddler", "drummer", "tubist", "maestro", "hound", "torchbearer", "digger", "ram", "prince"]
 HELD = "hero-idle"
 HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 0, "castle-old-palace": 0, "castle-new-palace": 0, "castle-tower": 0,
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
 SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens",
-         "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil", "siege", "riesengeige", "musikpavillon"]
+         "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil", "siege", "riesengeige", "musikpavillon", "drei-kreuze"]
+HUGE = ["hunter", "giant", "topasfelsen", "hoher-stein"]
 
 
 def spot(name):
@@ -45,6 +46,8 @@ def spot(name):
     if name in HOUSES:
         i = list(HOUSES).index(name)
         return -240 + 80 * (i % 7), -110 - 90 * (i // 7)
+    if name in HUGE:
+        return -150 + 60 * HUGE.index(name), 160
     return -90 + 16 * SMALL.index(name), 60
 
 
@@ -95,7 +98,7 @@ def studio(folder):
         put(f"barrel-{n + 1}", "waypoint", -80 + 7 * n, 150)
     put("beam-1", "waypoint", -30, 150, 40)
     put("beam-2", "waypoint", -10, 150, 40)
-    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 20.0 if n.startswith("villager") else 200.0} for n in [HELD, *FIGURES, *SMALL]]
+    scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 20.0 if n.startswith("villager") else 200.0} for n in [HELD, *FIGURES, *SMALL, *HUGE]]
     scenery += [{"model": n, "x": -200 + 1.55 * (i % 6), "z": 60.0 * (i // 6), "turn": 190.0} for i, n in enumerate(FIGURES)]  # Gruppenbild
     scenery += [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": float(turn)} for n, turn in HOUSES.items()]
     level = json.loads((ROOT / "levels/adorf.json").read_text(encoding="utf-8"))
@@ -169,10 +172,12 @@ def looted(folder):
 
 
 def parade(folder):
-    """In Markneukirchen marschiert in Nacht 1 nur die Totenkapelle."""
+    """In Markneukirchen marschiert in Nacht 1 nur die Totenkapelle, an den Orten der Sagen kommt gleich ihr Anführer."""
     rich(folder)
     balance = json.loads((folder / "balance.json").read_text(encoding="utf-8"))
     balance["placeNights"]["markneukirchen"][0] = [{"at": 0, "zombie": 5, "fiddler": 2, "drummer": 2, "tubist": 2, "maestro": 1}]
+    for place, pack in {"schoeneck": {"zombie": 3, "hound": 7, "hunter": 1}, "schneckenstein": {"zombie": 7, "crawler": 5, "giant": 1}, "erlbach": {"zombie": 5, "knight": 6, "prince": 1}}.items():
+        balance["placeNights"][place][0] = [{"at": 0, **pack}]
     (folder / "balance.json").write_text(json.dumps(balance))
 
 

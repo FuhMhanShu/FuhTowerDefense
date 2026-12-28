@@ -24,6 +24,9 @@ solange sie offen ist, steht die Zeit.
 | Voigtsberg | 4 Stein, 6 Eisen |
 | Mylau | 10 Gold, 6 Eisen |
 | Pöhl | 14 Holz |
+| Schöneck | 45 Gold, 4 Holz |
+| Schneckenstein | 25 Gold, 8 Stein |
+| Erlbach | 8 Stein, 4 Eisen |
 <!-- /zahlen -->
 
 **Das Ziel ist Plauen im Jahr 1354.** Es ruft, sobald fünf andere Orte gehalten sind und die [Glocke](geschichte.md#die-glocke) gegossen ist. Dort endet die Geschichte. Jeder befreite Ort steht danach auch im [Hordensturm](hordensturm.md) offen.

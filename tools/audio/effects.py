@@ -650,6 +650,34 @@ def _(i):
     return mono(reverb(out, .4, size=3., dark=2200))
 
 
+# ---- Gestalten der Sagen (sagen.hpp) ----
+@effect('jagdhorn', 1, .95)
+def _(i):
+    out = np.zeros(int(5.2 * RATE))
+    for n, at, length in (('d3', 0, .28), ('d3', .32, .28), ('a3', .64, 1.1), ('f3', 1.85, .3), ('d3', 2.2, 1.9)):
+        for k, d in enumerate((0, .08, -.07)): place(out, brass(hertz(note(n) + d), length, k + 3, .95), at + .015 * k, .4)
+    for k in range(9): place(out, wood(.8 + .1 * (k % 3), .12, 700 + k), 2.3 + .17 * k + .05 * (k % 3), .35)  # Hufe
+    return mono(reverb(out, .5, size=3.4, dark=2600))
+
+
+@effect('riese-stampft', 2, .95)
+def _(i):
+    out = np.zeros(int(4. * RATE))
+    for k in range(3): place(out, boom(30 + 2 * i, 1.2, 720 + k + 5 * i, 500, .5), .85 * k, .7 + .15 * k), place(out, rubble(.7, 26, 730 + k + 5 * i), .85 * k + .04, .5)
+    return mono(reverb(out, .3, size=2.4, dark=2000))
+
+
+@effect('fuerst-kommt', 1, .9)
+def _(i):
+    t = seconds(4.4)
+    out = np.zeros(int(5.2 * RATE))
+    place(out, noise(4.4, 740, 1500, 6000) * np.sin(np.pi * t / 4.4) ** 2 * (.6 + .4 * np.sin(2 * np.pi * .7 * t)), 0, .16)  # Wind
+    for k, n in enumerate(('d4', 'f4', 'a4', 'g#4')): place(out, pluck(hertz(note(n)), 2.2, .5, .997, 740 + k), .38 * k, .5)  # eine Harfe, der letzte Ton ist falsch
+    place(out, metal(196, 2.6, 745, 1.4), 1.9, .5)
+    for k, n in enumerate(('d2', 'a2')): place(out, brass(hertz(note(n)), 2., k), 2., .3)
+    return mono(reverb(out, .5, size=3.4, dark=3000))
+
+
 # ---- Anzeige ----
 @effect('klick', 2, .5)
 def _(i):

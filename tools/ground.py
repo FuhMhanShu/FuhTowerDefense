@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Halbe Breite dessen, was dort steht, in Metern (Name der Platzierung ohne Nummer).
 PLACES = {"tower-slot": 3.4, "wall": 3.5, "ditch": 3.5, "boulder": 2.2, "beam": 2.8, "barrel": 1, "chest": 1, "lair": 3, "lair-rock": 4.2,
           "gruft": 3.4, "burg": 3.4, "base": 3.6, "zombie-spawn": 3.4, "fackel": 1}
-SCENERY = {"farmhouse": 6.5, "barn": 7, "stable": 5.5, "windmill": 3, "haystack": 2, "garden": 4, "riesengeige": 4.2, "musikpavillon": 4.2}
+SCENERY = {"farmhouse": 6.5, "barn": 7, "stable": 5.5, "windmill": 3, "haystack": 2, "garden": 4, "riesengeige": 4.2, "musikpavillon": 4.2, "drei-kreuze": 3.4, "topasfelsen": 6.4, "hoher-stein": 7.4}
 # Am Milmesgrund liegen Gehwege und Einfahrten als eigene Flächen auf dem vermessenen Gelände. Dort ebnet terraces() die
 # Höhenkarte selbst und lässt alles Gepflasterte, wie es ist.
 OWN_MAP = {"milmesgrund": ("tower-slot", "wall-1", "wall-4", "chest")}

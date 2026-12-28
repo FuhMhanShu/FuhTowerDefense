@@ -135,9 +135,51 @@
       "points": 2,
       "arriveDistance": 3.8,
       "strength": 20,
+      "helper": "zombie",
       "helpers": 3,
       "ragePace": 1.6,
       "rageStrength": 35
+    },
+    "hunter": {
+      "health": 210,
+      "lives": 12,
+      "gold": 100,
+      "points": 2,
+      "arriveDistance": 4.2,
+      "strength": 18,
+      "helper": "hound",
+      "helpers": 8,
+      "ragePace": 2.6,
+      "rageStrength": 30
+    },
+    "giant": {
+      "health": 330,
+      "lives": 15,
+      "gold": 110,
+      "points": 2,
+      "arriveDistance": 5,
+      "strength": 26,
+      "throwRange": 30,
+      "throwDamage": 14,
+      "throwInterval": 5,
+      "rounds": 8,
+      "helper": "crawler",
+      "helpers": 8,
+      "ragePace": 1.5,
+      "rageStrength": 44
+    },
+    "prince": {
+      "health": 230,
+      "lives": 14,
+      "gold": 100,
+      "points": 2,
+      "arriveDistance": 3.6,
+      "strength": 20,
+      "aura": {"radius": 9, "speed": 1.1, "strength": 1.4, "armour": 0.3},
+      "helper": "knight",
+      "helpers": 3,
+      "ragePace": 1.7,
+      "rageStrength": 34
     }
   },
   "nights": [
@@ -157,6 +199,9 @@
         {"at": 0, "zombie": 4, "fiddler": 1, "drummer": 1, "maestro": 1, "king": 1}
       ]
     ],
+    "schoeneck": [[{"at": 0, "zombie": 5, "hound": 2, "hunter": 1}]],
+    "schneckenstein": [[{"at": 0, "zombie": 5, "crawler": 2, "giant": 1}]],
+    "erlbach": [[{"at": 0, "zombie": 5, "knight": 2, "prince": 1}]],
     "nacht-der-glocke": [
       [
         {"at": 0, "zombie": 4, "runner": 2},

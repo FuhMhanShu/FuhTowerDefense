@@ -12,7 +12,8 @@ Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den v
 | [Geschichte](geschichte.md) | Gespräche, die Teile der Glocke, der Moosmann, das Ende |
 | [Hordensturm](hordensturm.md) | Endlosmodus: Nächte ohne Ende, Belohnungen, Rekorde |
 | [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
-| [Gegner](gegner.md) | alle acht Typen, Stärken und Schwächen |
+| [Gegner](gegner.md) | alle Typen, Stärken und Schwächen |
+| [Sagengestalten](sagen.md) | der Wilde Jäger, der Riese vom Schneckenstein, der Fürst vom Hohen Stein |
 | [Türme und Skills](tuerme.md) | vier Waffen, bis zu fünf Stufen, Baupläne, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Ölfass, Balkenfalle |

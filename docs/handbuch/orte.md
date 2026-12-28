@@ -14,9 +14,12 @@
 | **Voigtsberg (Oelsnitz)** | `--level voigtsberg` | Burgweg zwischen Fachwerkhäusern |
 | **Mylau** | `--level mylau` | Straße zur Reichsburg, viel Wald |
 | **Pöhl** | `--level poehl` | Dorf im Tal, das heute unter der Talsperre liegt |
+| **Schöneck** | `--level schoeneck` | Fichtenwald am Stadtrand, hier reitet der [Wilde Jäger](sagen.md#der-wilde-jäger-bei-schöneck) |
+| **Schneckenstein** | `--level schneckenstein` | Bergmannssiedlung im Wald, der [Riese](sagen.md#der-riese-vom-schneckenstein) wirft mit Felsen |
+| **Erlbach** | `--level erlbach` | Tal unter dem Hohen Stein, Reich des [verfluchten Fürsten](sagen.md#der-fürst-vom-hohen-stein) |
 | **Plauen 1354** | `--level plauen` | Ziel der Reise: Vorstadt vor Mauer, Tor und Schloss |
 
-Regeln und Preise sind überall gleich. Eigene Nächte haben das Tutorial und Markneukirchen.
+Regeln und Preise sind überall gleich. Eigene Nächte haben das Tutorial, Markneukirchen und die drei Orte der [Sagen](sagen.md).
 
 ![Am Milmesgrund](../images/milmesgrund.jpg)
 
@@ -66,7 +69,7 @@ desto besser die Beute:
 | Syrau | nördlich der Burg | südlich hinter der Kalkrippe | im Norden hinter der Rippe |
 | Markneukirchen | nördlich in der Seitenstraße | südlich in der Hohen Gasse | südwestlich hinter der Breiten Straße |
 | Greiz | gleich nördlich der Basis | im Westen | weit im Westen |
-| Plauen, Voigtsberg, Mylau, Pöhl | gleich südlich der Basis | im Osten | weit im Osten |
+| Plauen, Voigtsberg, Mylau, Pöhl, Schöneck, Schneckenstein, Erlbach | gleich südlich der Basis | im Osten | weit im Osten |
 
 - **Wecken:** Kommt [Wilma](held.md) näher als 14 m, stehen die Wächter auf. Laufen sie ihr nach und sie entkommt, kehren sie um.
 - **Beute:** Sie gehört Wilma, sobald alle Wächter liegen und sie in der Nähe steht. Der goldene Schatz verschwindet dann.

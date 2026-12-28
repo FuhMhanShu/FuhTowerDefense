@@ -47,6 +47,26 @@
    "picture": "face-moss"
   },
   {
+   "id": "holz",
+   "name": "Das Holzweibchen",
+   "picture": "face-holz"
+  },
+  {
+   "id": "jaeger",
+   "name": "Der Wilde Jäger",
+   "picture": "face-hunter"
+  },
+  {
+   "id": "nixe",
+   "name": "Die Nixen",
+   "picture": "face-nixe"
+  },
+  {
+   "id": "saenger",
+   "name": "Der Sänger",
+   "picture": "face-singer"
+  },
+  {
    "id": "ahnen",
    "name": "Die Ahnen",
    "picture": "face-ahnen"
@@ -442,6 +462,185 @@
    ]
   },
   {
+   "id": "schoeneck-ankunft",
+   "when": "arrival",
+   "place": "schoeneck",
+   "lines": [
+    [
+     "holz",
+     "Schnell, stell dich hinter die Kreuze! Er kommt!"
+    ],
+    [
+     "wilma",
+     "Wer kommt?"
+    ],
+    [
+     "holz",
+     "Der Wilde Jäger. Seit der Riss offen ist, hetzt er nicht mehr nur uns Holzweibchen, sondern alles, was Beine hat."
+    ],
+    [
+     "wilma",
+     "Dann bleiben wir stehen. Wer nicht rennt, wird auch nicht gejagt."
+    ]
+   ]
+  },
+  {
+   "id": "schoeneck-letzter-tag",
+   "when": "last-day",
+   "place": "schoeneck",
+   "lines": [
+    [
+     "holz",
+     "Heute Nacht reitet er selbst. Erst kommen die Hunde, dann das Horn, dann er."
+    ],
+    [
+     "holz",
+     "Drei Kreuze hat ein Holzhauer einmal für mich in eine Fichte geschlagen. Daran kam er nicht vorbei. An dir hoffentlich auch nicht."
+    ]
+   ]
+  },
+  {
+   "id": "schoeneck-gehalten",
+   "when": "held",
+   "place": "schoeneck",
+   "lines": [
+    [
+     "jaeger",
+     "Drei Kreuze und eine Frau mit Blechflügeln. Diese Jagd ist verdorben."
+    ],
+    [
+     "holz",
+     "Hast du gehört, wie er geflucht hat? Hier, ein Zweig. Nicht wegwerfen!"
+    ],
+    [
+     "wilma",
+     "Ein Zweig. Danke?"
+    ],
+    [
+     "holz",
+     "Warte bis morgen. Seine Blätter sind aus Gold. Und grüß mir den Moosmann, er schuldet mir einen Sack Laub."
+    ]
+   ]
+  },
+  {
+   "id": "schneckenstein-ankunft",
+   "when": "arrival",
+   "place": "schneckenstein",
+   "lines": [
+    [
+     "leute",
+     "Hört Ihr das? Im Felsen weint es. Mein Großvater sagt: Ein Riese hat die Nixen dort eingesperrt, weil sie ihm zu fröhlich waren."
+    ],
+    [
+     "wilma",
+     "Und die gelben Steine?"
+    ],
+    [
+     "leute",
+     "Das sind ihre Tränen. Der Riese will sie zählen kommen. Er wirft mit Felsen, wenn er schlechte Laune hat. Er hat immer schlechte Laune."
+    ]
+   ]
+  },
+  {
+   "id": "schneckenstein-letzter-tag",
+   "when": "last-day",
+   "place": "schneckenstein",
+   "lines": [
+    [
+     "nixe",
+     "Du da draußen! Wir spüren seine Schritte im Stein. Heute Nacht kommt er selbst."
+    ],
+    [
+     "nixe",
+     "Er wirft weit, aber er hat nur acht Felsen. Danach muss er laufen, und laufen kann er nicht gut."
+    ]
+   ]
+  },
+  {
+   "id": "schneckenstein-gehalten",
+   "when": "held",
+   "place": "schneckenstein",
+   "lines": [
+    [
+     "nixe",
+     "Der Spalt ist offen! Wasser! Richtiges, kaltes, nasses Wasser!"
+    ],
+    [
+     "wilma",
+     "Ihr wart die ganze Zeit da drin und habt geweint?"
+    ],
+    [
+     "nixe",
+     "Gesungen auch. Unsere Tränen lassen wir euch da, ihr nennt sie Topas."
+    ],
+    [
+     "nixe",
+     "Ganz frei sind wir erst, wenn die Menschen einander wie Geschwister begegnen, heißt es."
+    ],
+    [
+     "wilma",
+     "Dann fange ich in Plauen damit an."
+    ]
+   ]
+  },
+  {
+   "id": "erlbach-ankunft",
+   "when": "arrival",
+   "place": "erlbach",
+   "lines": [
+    [
+     "saenger",
+     "Du hörst mich? Dann hör zu. Auf dem Hohen Stein stand ein Schloss über einem See. Ich habe die Tochter des Fürsten geliebt, und er hat es uns nicht verziehen."
+    ],
+    [
+     "saenger",
+     "Sie ist tot, durch seine Hand. Ich habe ihn verflucht, und Schloss und See wurden zu Stein."
+    ],
+    [
+     "wilma",
+     "Und seit dem Riss hält der Fluch nicht mehr."
+    ],
+    [
+     "saenger",
+     "Der Fürst ist aufgewacht. Er sucht sie noch immer."
+    ]
+   ]
+  },
+  {
+   "id": "erlbach-letzter-tag",
+   "when": "last-day",
+   "place": "erlbach",
+   "lines": [
+    [
+     "saenger",
+     "Heute Nacht kommt er vom Hohen Stein herab. Wer dicht bei ihm steht, spürt kaum einen Schlag. So hat er früher Schlachten gewonnen."
+    ],
+    [
+     "wilma",
+     "Also erst die Leute weg, dann er. Wie bei jeder Familienfeier."
+    ]
+   ]
+  },
+  {
+   "id": "erlbach-gehalten",
+   "when": "held",
+   "place": "erlbach",
+   "lines": [
+    [
+     "saenger",
+     "Er hat ihren Namen gesagt. Zum ersten Mal, seit er Stein ist. Dann hat er das Schwert hingelegt."
+    ],
+    [
+     "saenger",
+     "Jetzt schlafen wir alle drei. Das Lied schenke ich dir. Sing es ruhig schief."
+    ],
+    [
+     "wilma",
+     "Schief kann ich. Versprochen."
+    ]
+   ]
+  },
+  {
    "id": "moosmann-ruf",
    "when": "moss",
    "lines": [
@@ -757,7 +956,7 @@
   "Gebaut mit FuhGameEngine, FuhGlGraphics und FuhGLCore",
   "Karten und Gelände: siehe Startbildschirm und CREDITS.md",
   "Nach echten Orten und Sagen des Vogtlands",
-    "Wilma, die Toten und der Schwur sind erfunden",
+  "Wilma, die Toten und der Schwur sind erfunden",
   "Danke fürs Spielen!"
  ]
 }

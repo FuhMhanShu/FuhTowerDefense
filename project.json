@@ -19,7 +19,10 @@
     "levels/greiz.json",
     "levels/voigtsberg.json",
     "levels/mylau.json",
-    "levels/poehl.json"
+    "levels/poehl.json",
+    "levels/schoeneck.json",
+    "levels/schneckenstein.json",
+    "levels/erlbach.json"
   ],
   "game": "game.json",
   "audio": "audio.json",
@@ -106,6 +109,18 @@
     {
       "id": "king",
       "path": "prefabs/enemies/king.json"
+    },
+    {
+      "id": "prince",
+      "path": "prefabs/enemies/prince.json"
+    },
+    {
+      "id": "giant",
+      "path": "prefabs/enemies/giant.json"
+    },
+    {
+      "id": "hunter",
+      "path": "prefabs/enemies/hunter.json"
     },
     {
       "id": "adorf-markt-heightmap",
@@ -394,6 +409,30 @@
     {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
+    },
+    {
+      "id": "schoeneck-heightmap",
+      "path": "assets/geo/schoeneck.png"
+    },
+    {
+      "id": "schoeneck-features",
+      "path": "assets/geo/schoeneck_features.json"
+    },
+    {
+      "id": "schneckenstein-heightmap",
+      "path": "assets/geo/schneckenstein.png"
+    },
+    {
+      "id": "schneckenstein-features",
+      "path": "assets/geo/schneckenstein_features.json"
+    },
+    {
+      "id": "erlbach-heightmap",
+      "path": "assets/geo/erlbach.png"
+    },
+    {
+      "id": "erlbach-features",
+      "path": "assets/geo/erlbach_features.json"
     }
   ]
 }

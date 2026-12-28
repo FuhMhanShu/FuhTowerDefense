@@ -23,6 +23,7 @@ struct Heard {
     std::set<std::string> chests, gates;
     int arrived = 0, defeated = 0, kingPhase = 0, sieges = 0;
     bool king = false, map = false;
+    const EnemyType* leader = &kingType;
     std::size_t held = 0, lost = 0; ///< Orte
     std::size_t plans = 0;
 };
@@ -39,6 +40,7 @@ inline Heard listen(const fuhgame::entity::Registry& registry) {
         now.arrived = waves.arrived;
         now.defeated = waves.defeated;
         now.king = waves.king >= 0.f;
+        now.leader = waves.leader;
         now.kingPhase = waves.kingPhase;
         now.sieges = waves.sieges;
     });
@@ -110,8 +112,8 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 if (now.arrived > before.arrived) play("base.hit", "base");
                 if (now.defeated > before.defeated) play("coins");
                 if (now.sieges > before.sieges) play("siege.comes", "zombie-spawn");
-                if (now.king && !before.king) play("king.comes");
-                else if (now.king && now.kingPhase > before.kingPhase) play("king.rage");
+                if (now.king && !before.king) play(std::string(now.leader->id) + ".comes");
+                else if (now.king && now.kingPhase > before.kingPhase) play(std::string(now.leader->id) + ".rage");
 
                 for (auto& sound : sounds) registry.emplace<runtime::PlaySound>(registry.create(), std::move(sound));
                 registry.get<runtime::Music>(state)->track = trackOf(registry, now);

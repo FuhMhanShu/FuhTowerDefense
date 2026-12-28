@@ -178,6 +178,8 @@ Den Kapellmeister hebst du dir für Rollstein und Fässer auf: Um ihn herum stec
 | 5 | 9 | 168 | 18 | 66 | 12 | 16 | 4 | 1 | 8 | 8 | 8 | 2 | 311 |
 <!-- /zahlen -->
 
+Drei Orten gehört statt des Königs ein eigener Anführer: [Sagengestalten](sagen.md).
+
 ## König
 
 ![König](../images/handbuch/king.jpg)

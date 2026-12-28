@@ -122,7 +122,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.12 ✅ | [Ausrüstung](concepts/beute-ausbau.md#wilmas-ausrüstung) mit acht Plätzen, Inventar mit Vergleich, Sets und Einzelstücken, als 3D-Modelle an Wilma und Wächtern | GE-07 | Beute aus jeder Gegend lohnt sich |
 | 5.13 | [Orte halten](concepts/orte-halten.md): ferne Orte verteidigen sich selbst, Rückkehr und Ausbau jederzeit | GE-01 | Ein gut gebauter Ort hält zehn Nächte ohne Wilma, ein schwacher warnt zwei Nächte vorher |
 | 5.14 ◐ | [Düstere Dungeons](concepts/dungeons.md#düster-groß-und-unberechenbar): Dunkelheit, große Räume und Bosse fertig (27.12.2026); offen sind Ebenen, schiefe Wände, Höhlen, Tiere und Zwerge | TD-08 | Kein Gang gleicht dem anderen |
-| 5.15 | [Der Moosmann](concepts/story.md#der-moosmann) und der Wilde Jäger | Spiel | Der Wald wird zum Verbündeten |
+| 5.15 ✅ | [Der Moosmann](concepts/story.md#der-moosmann) und [drei Sagen](concepts/sagen.md): Wilder Jäger, Riese, Fürst (28.12.2026) | Spiel | Der Wald wird zum Verbündeten |
 | 5.8 | Umland von Adorf zum Erkunden (Offenes Vogtland, Stufe 2) | AI-3 | Wilma läuft über die Ortsgrenze hinaus und zurück |
 | 5.7 | Geweihte Glocke: Teile finden, bauen, auslösen ([Story](concepts/story.md)) | TD-07 | In einem Durchlauf erreichbar |
 

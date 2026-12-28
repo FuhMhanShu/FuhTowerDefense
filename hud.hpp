@@ -406,7 +406,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         if (clock.phase == Phase::Day && !resting) hud.corner.push_back({"night", "moon", "Nacht starten", "N"});
         // Mauer, König und Turm: was nachts am dringendsten ist.
         const auto walls = hudState<Walls>(registry);
-        if (waves.king >= 0.f) hud.warning = "König: " + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %";
+        if (waves.king >= 0.f) hud.warning = std::string(leaderName(*waves.leader)) + ": " + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %";
         else if (waves.sieges > 0 && clock.phase == Phase::Night && std::fmod(waves.time, 8.0) < 4.0) hud.warning = "Zombie-Katapult! Schick Wilma hinaus"; // im Wechsel mit dem Angriff
         else if (!walls.attacked.empty())
             hud.warning = walls.stage.at(walls.attacked) > 0 ? "Angriff auf " + std::string(isGate(walls.attacked) ? "Tor " : "Mauer ") + std::to_string(numberOf(walls.attacked)) + "!" : "Durchbruch!";

@@ -27,6 +27,11 @@ def pictures():
     for name, high in looks.items():
         add(f"handbuch/{name}", figure(name, high, middle=.3 if name in ("crawler", "hound") else .5), crop=.8, size=(400, 500))
     add("handbuch/ram", model("ram", 4.4, 300, middle=.28, away=60), crop=1.0, size=(480, 480))
+    add("handbuch/prince", figure("prince", 3.5), crop=.8, size=(400, 500))
+    add("handbuch/hunter", model("hunter", 4.6, 40, middle=.42, away=60), crop=.8, size=(400, 500))
+    add("handbuch/giant", model("giant", 6.8, 20, middle=.45, away=60), crop=.8, size=(400, 500))
+    for name, source, high in (("drei-kreuze", "drei-kreuze", 5.4), ("topasfelsen", "topasfelsen", 16), ("hoher-stein", "hoher-stein", 12)):
+        add(f"handbuch/{name}", model(source, high, 200, middle=.40, away=110), crop=1.5, size=(480, 320))
     add("handbuch/siege", model("siege", 4.6, 300, middle=.36, away=60), crop=1.0, size=(480, 480))
     add("wilma", figure("hero-idle", 2.15, 20), figure("hero-idle", 2.15, 200), model("hero-idle", .95, 12, away=36, middle=1.74), crop=.62, size=(1240, 660))
     # ---- Handbuch: Türme, je Stufe 1 bis 3 ----
@@ -169,6 +174,10 @@ def pictures():
     add("geschichte-gespraech", scene("adorf", "wait:120", hud=True, extra=big))
     add("geschichte-chronik", scene("adorf", "wait:120", "key:m", "wait:5", "hud:chronicle", "wait:5", hud=True, extra=big))
     add("geschichte-moosmann", scene("syrau", "stumpf", "until:Stümpfe_1:3000", "wait:200", "look:stumpf:32", "view:26/200/11", "wait:2", hud=True, extra=big))
+    for name, ticks, along in (("schoeneck", 1000, 82), ("schneckenstein", 2180, 84), ("erlbach", 1600, 80)):  # der Anführer im Fackelschein
+        x, z = Field(PLACES[name]).at(along, 0)
+        add(f"sage-{name}", scene(name, "key:n", f"wait:{ticks}", f"look:{x:g}/{z:g}:30", f"view:13/{(250 - PLACES[name]['richtung']) % 360}/22", band=True, extra=("--size", "1280x720")), size=(1280, 720))
+    add("sagenorte", *[ort(name) for name in ("schoeneck", "schneckenstein", "erlbach")], columns=1, size=(1100, 1900))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))
     add("skillbaum", scene("adorf", twice("tower-slot-1", "tower-slot-2"), "key:n", "until:Tag_2:16000", "hud:skills", "wait:20", hud=True, extra=("--size", "1280x720")))

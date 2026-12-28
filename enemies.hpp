@@ -27,6 +27,8 @@ struct EnemyType {
     float auraRadius = 0.f, auraSpeed = 1.f, auraStrength = 1.f, auraArmour = 0.f; ///< spielt auf: so viel schneller, stärker und zäher werden andere ringsum
     float raiseSeconds = 0.f; int raiseCount = 0, raiseMost = 0; ///< gräbt alle paar Sekunden so viele Zombies aus, insgesamt höchstens
     float fireSeconds = 0.f; ///< fällt er, brennt der Boden so lange: Zombies ringsum und Öl fangen Feuer
+    int helpers = 0; const EnemyType* helper = nullptr; ///< Anführer: ruft so viele bei zwei und bei einem Drittel seines Lebens
+    float ragePace = 1.f, rageStrength = 0.f;           ///< und wird danach schnell und stark
     float burstRadius = 0.f, burstDamage = 0.f; ///< platzt, wenn er fällt: trifft Zombies, Mauern und Türme ringsum
 };
 
@@ -42,9 +44,14 @@ inline EnemyType zombieType{"zombie"}, runnerType{"runner"}, tankType{"tank"},
     torchType{"torchbearer"}, // legt Feuer an Mauern und geht in Flammen auf
     diggerType{"digger"},   // Totengräber: holt immer neue Zombies aus der Erde
     ramType{"ram"},         // Rammbock mit vier Trägern: bricht Tore
-    kingType{"king"};       // Boss, höchstens einer je Nacht
-inline const std::array<EnemyType*, 17> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &fiddlerType, &drummerType, &tubistType, &maestroType, &houndType, &torchType, &diggerType, &ramType, &kingType};
-inline bool throwsAt(const EnemyType& type) { return &type == &throwerType || &type == &siegeType || &type == &tubistType; }
+    kingType{"king"},       // Anführer, höchstens einer je Nacht
+    hunterType{"hunter"},   // Gestalten aus Sagen des Vogtlands (sagen.hpp), jede nur an ihrem Ort: der Wilde Jäger bei Schöneck
+    giantType{"giant"},     // der Riese vom Schneckenstein, wirft Felsen
+    princeType{"prince"};   // der verfluchte Fürst vom Hohen Stein
+inline const std::array<EnemyType*, 20> enemyTypes{&zombieType, &runnerType, &tankType, &throwerType, &crawlerType, &plagueType, &knightType, &siegeType, &fiddlerType, &drummerType, &tubistType, &maestroType, &houndType, &torchType, &diggerType, &ramType, &kingType, &hunterType, &giantType, &princeType};
+inline bool isLeader(const EnemyType& type) { return &type == &kingType || &type == &hunterType || &type == &giantType || &type == &princeType; }
+inline const char* leaderName(const EnemyType& type) { return &type == &hunterType ? "Wilder Jäger" : &type == &giantType ? "Riese" : &type == &princeType ? "Fürst" : "König"; }
+inline bool throwsAt(const EnemyType& type) { return &type == &throwerType || &type == &siegeType || &type == &tubistType || &type == &giantType; }
 inline bool playsMusic(const EnemyType& type) { return &type == &fiddlerType || &type == &drummerType || &type == &maestroType; }
 
 // Der einfache Zombie trägt fünf verschiedene Kleider; Werte und Tempo sind gleich.
@@ -59,11 +66,9 @@ inline std::vector<fuhgame::runtime::Wear> guardWears(int number) {
     return sets[std::size_t(number) % sets.size()];
 }
 
-// Der König ruft bei zwei und bei einem Drittel seines Lebens Zombies; danach wird er schnell und stark.
-inline int kingHelpers = 0;
-inline float kingRagePace = 1.f, kingRageStrength = 0.f;
-inline int kingPhase(float health) {
-    return health <= kingType.health / 3.f ? 2 : health <= kingType.health * 2.f / 3.f ? 1 : 0;
+// Ein Anführer ruft bei zwei und bei einem Drittel seines Lebens Helfer; danach wird er schnell und stark.
+inline int leaderPhase(const EnemyType& type, float health) {
+    return health <= type.health / 3.f ? 2 : health <= type.health * 2.f / 3.f ? 1 : 0;
 }
 
 /// Ein Gegner einer Nacht und wann er kommt, in Sekunden ab der Dämmerung.

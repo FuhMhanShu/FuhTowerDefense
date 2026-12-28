@@ -164,18 +164,20 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     bonus("mana", manaBonus, .9);
     bonus("slow", slowBonus, .15); // mit höchstens 0,8 je Turm bleibt niemand ganz stehen
 
-    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "fiddler", "drummer", "tubist", "maestro", "hound", "torchbearer", "digger", "ram", "king"});
+    const auto& enemies = in.object(root, "", "enemies", {"zombie", "runner", "tank", "thrower", "crawler", "plague", "knight", "siege", "fiddler", "drummer", "tubist", "maestro", "hound", "torchbearer", "digger", "ram", "king", "hunter", "giant", "prince"});
     for (auto* type : enemyTypes) {
         const std::string path = std::string("enemies.") + type->id;
         std::set<std::string> keys{"health", "lives", "gold", "points", "arriveDistance", "strength"};
         const bool throws = throwsAt(*type);
-        if (playsMusic(*type)) keys.insert("aura");
+        const bool drives = playsMusic(*type) || type == &princeType;
+        if (drives) keys.insert("aura");
+        if (type == &giantType) keys.insert("rounds");
         if (type == &siegeType) keys.insert({"rounds", "cargoEvery"});
         if (throws) keys.insert({"throwRange", "throwDamage", "throwInterval"});
         if (type == &plagueType || type == &torchType) keys.insert({"burstRadius", "burstDamage"});
         if (type == &torchType) keys.insert("fireSeconds");
         if (type == &diggerType) keys.insert("raise");
-        if (type == &kingType) keys.insert({"helpers", "ragePace", "rageStrength"});
+        if (isLeader(*type)) keys.insert({"helper", "helpers", "ragePace", "rageStrength"});
         const auto& json = in.object(enemies, "enemies", type->id, keys);
         in.number(json, path, "health", type->health, .1, 1e6);
         in.number(json, path, "lives", type->lives, 0, 99);
@@ -192,7 +194,8 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             in.number(json, path, "throwDamage", type->throwDamage, .1, 1e5); // 0 bliebe ewig vor einem Turm stehen
             in.number(json, path, "throwInterval", type->throwInterval, .2, 60);
         }
-        if (playsMusic(*type)) {
+        if (type == &giantType) in.number(json, path, "rounds", type->rounds, 1, 1000);
+        if (drives) {
             const auto& aura = in.object(json, path, "aura", {"radius", "speed", "strength", "armour"});
             in.number(aura, path + ".aura", "radius", type->auraRadius, .5, 60);
             in.number(aura, path + ".aura", "speed", type->auraSpeed, 1, 4);
@@ -210,10 +213,14 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             in.number(json, path, "burstRadius", type->burstRadius, 0, 20);
             in.number(json, path, "burstDamage", type->burstDamage, 0, 1e5);
         }
-        if (type == &kingType) {
-            in.number(json, path, "helpers", kingHelpers, 0, 60);
-            in.number(json, path, "ragePace", kingRagePace, .1, 5);
-            in.number(json, path, "rageStrength", kingRageStrength, .01, 1e5);
+        if (isLeader(*type)) {
+            type->helper = nullptr;
+            for (const auto* other : enemyTypes)
+                if (!isLeader(*other) && json.at("helper").asString() == other->id) type->helper = other;
+            if (in.ok() && !type->helper) in.fail(path + ".helper", "unbekannter Gegner \"" + json.at("helper").asString() + "\"");
+            in.number(json, path, "helpers", type->helpers, 0, 60);
+            in.number(json, path, "ragePace", type->ragePace, .1, 5);
+            in.number(json, path, "rageStrength", type->rageStrength, .01, 1e5);
         }
     }
 
@@ -235,8 +242,8 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
                 if (!keys.count(type->id)) continue;
                 int count = 0;
                 in.number(pack, path, type->id, count, 1, 500);
-                kings += type == &kingType ? count : 0;
-                for (int k = 0; k < count; ++k) order.emplace_back(type == &kingType ? 2.0 : (double(k) + .5) / double(count), type); // der König kommt zuletzt
+                kings += isLeader(*type) ? count : 0;
+                for (int k = 0; k < count; ++k) order.emplace_back(isLeader(*type) ? 2.0 : (double(k) + .5) / double(count), type); // der Anführer kommt zuletzt
             }
             if (in.ok() && order.empty()) in.fail(path, "braucht mindestens einen Gegner");
             std::stable_sort(order.begin(), order.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
@@ -244,7 +251,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
         }
         std::stable_sort(night.begin(), night.end(), [](const Arrival& a, const Arrival& b) { return a.at < b.at; });
         if (in.ok() && night.size() > 500) in.fail(here, "hat mehr als 500 Gegner");
-        if (in.ok() && kings > 1) in.fail(here, "höchstens ein König je Nacht");
+        if (in.ok() && kings > 1) in.fail(here, "höchstens ein Anführer je Nacht");
     };
     const auto readNights = [&](const Json& list, const std::string& path, Nights& all) { // die Zahl der Nächte steht in der Datei
         if (!list.isArray() || list.arr.empty() || list.arr.size() > 14) { in.fail(path, "braucht 1 bis 14 Nächte"); return; }
@@ -398,7 +405,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             for (const auto& name : json.at("guards").arr) {
                 const EnemyType* found = nullptr;
                 for (const auto* type : enemyTypes)
-                    if (name.asString() == type->id && type != &kingType) found = type;
+                    if (name.asString() == type->id && !isLeader(*type)) found = type;
                 if (!found) { in.fail(here + ".guards", "unbekannter Gegner \"" + name.asString() + "\""); break; }
                 kind.guards.push_back(found);
             }

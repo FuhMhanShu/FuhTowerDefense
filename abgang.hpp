@@ -22,7 +22,7 @@ inline fuhgame::runtime::Leave leaveOf(const EnemyType& type, int number) {
     else if (&type == &knightType) way = Way::Pancake;                   // Blech wird platt
     else if (&type == &fiddlerType || &type == &maestroType) way = Way::Shrink, seconds = 1.4f; // eine letzte Pirouette
     else if (&type == &crawlerType || &type == &siegeType || &type == &ramType || &type == &houndType || &type == &diggerType || &type == &plagueType) way = Way::Sink;
-    else if (&type == &kingType) way = Way::Balloon, rest = 2.6f, seconds = 2.8f;
+    else if (isLeader(type)) way = Way::Balloon, rest = 2.6f, seconds = 2.8f;
     const char* end = way == Way::Rocket ? "sternchen" : way == Way::Sink ? "erdpuff" : "plopp";
     return {way, rest, seconds, end};
 }

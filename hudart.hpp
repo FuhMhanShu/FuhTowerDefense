@@ -303,6 +303,20 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.polygon({{.06f, .86f}, {.14f, .46f}, {.34f, .20f}, {.60f, .16f}, {.84f, .40f}, {.94f, .86f}}, stone * .85f, .015f);
         p.polygon({{.28f, .86f}, {.30f, .58f}, {.5f, .40f}, {.70f, .58f}, {.72f, .86f}}, dark).dot({.43f, .62f}, {.045f, .03f}, fire).dot({.57f, .62f}, {.045f, .03f}, fire);
     });
+    add("legend-hunter", [](auto& p) { // Geweih über drei Kreuzen
+        for (const float s : {-1.f, 1.f}) p.capsule({.5f, .42f}, {.5f + s * .26f, .28f}, .045f, .035f, straw).capsule({.5f + s * .26f, .28f}, {.5f + s * .34f, .06f}, .035f, .016f, straw).capsule({.5f + s * .18f, .32f}, {.5f + s * .14f, .10f}, .030f, .014f, straw);
+        for (int i = 0; i < 3; ++i) { const float x = .24f + .26f * float(i), y = i == 1 ? .52f : .60f; p.stroke({x, y}, {x, .95f}, .055f, bark).stroke({x - .09f, y + .13f}, {x + .09f, y + .13f}, .055f, bark); }
+    });
+    add("legend-topaz", [](auto& p) {
+        const Vec3 topaz{1.f, .74f, .26f};
+        p.polygon({{.06f, .94f}, {.18f, .60f}, {.40f, .70f}, {.62f, .58f}, {.94f, .94f}}, stone * .8f, .02f);
+        p.polygon({{.36f, .80f}, {.30f, .32f}, {.46f, .06f}, {.62f, .30f}, {.60f, .80f}}, topaz, .012f).polygon({{.46f, .12f}, {.58f, .32f}, {.56f, .76f}, {.48f, .76f}}, {1.f, .90f, .62f}, .006f);
+        p.polygon({{.66f, .82f}, {.68f, .54f}, {.78f, .40f}, {.86f, .56f}, {.80f, .84f}}, topaz * .9f, .01f).polygon({{.16f, .84f}, {.12f, .60f}, {.20f, .48f}, {.28f, .62f}, {.28f, .84f}}, topaz * .85f, .01f);
+    });
+    add("legend-harp", [](auto& p) {
+        p.stroke({.24f, .92f}, {.20f, .16f}, .09f, gold).stroke({.20f, .16f}, {.84f, .30f}, .09f, gold).stroke({.84f, .30f}, {.26f, .92f}, .08f, gold * .8f);
+        for (int i = 0; i < 5; ++i) p.stroke({.32f + .09f * float(i), .24f + .02f * float(i)}, {.32f + .085f * float(i), .82f - .095f * float(i)}, .016f, cream);
+    });
     add("violin", [](auto& p) {
         const Vec3 varnish{.80f, .36f, .12f};
         p.stroke({.62f, .38f}, {.90f, .10f}, .07f, dark).ellipse({.36f, .64f}, {.25f, .25f}, varnish).ellipse({.56f, .44f}, {.18f, .18f}, varnish).dot({.45f, .55f}, {.17f, .17f}, varnish);
