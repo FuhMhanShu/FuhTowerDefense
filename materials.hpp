@@ -32,7 +32,7 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
         return {{{.78f, .58f, .44f}, "skin"}, {{.40f, .27f, .17f}, "cloth"}, {{.24f, .38f, .58f}, "cloth"},
                 {{.90f, .87f, .78f}, "cloth"}, {{.50f, .40f, .24f}, "cloth"}, {{.86f, .70f, .34f}, "thatch"},
                 {{.45f, .30f, .16f}, "cloth"}, {{.30f, .17f, .10f}, "plain"}, {{.12f, .09f, .08f}, "plain"},
-                {{.95f, .90f, .80f}, "plain"}, {{.03f, .025f, .02f}, "plain"}, {{.46f, .24f, .18f}, "plain"}, {{.80f, .74f, .56f}, "cloth"}};
+                {{.95f, .90f, .80f}, "plain"}, {{.03f, .025f, .02f}, "plain"}, {{.46f, .24f, .18f}, "plain"}, {{.80f, .74f, .56f}, "cloth"}, {{.13f, .24f, .38f}, "cloth"}, {{.24f, .14f, .08f}, "plain"}, {{.80f, .60f, .18f}, "iron"}};
     if (is({"zombie", "thrower", "runner", "tank", "king", "crawler", "plague", "knight", "crypt-lord", "digger", "hound", "ram", "hunter", "prince", "giant", "torchbearer"}))
     {
         std::vector<fuhgame::project::ModelMaterial> all{{{.43f, .55f, .32f}, "skin"}, {{.26f, .33f, .18f}, "skin"}, {{.78f, .58f, .44f}, "skin"}, {{.36f, .21f, .12f}, "cloth"}, {{.13f, .16f, .23f}, "cloth"},
@@ -101,7 +101,7 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.30f, .20f, .15f}, "cloth"}, {{.08f, .28f, .20f}, "cloth"}, {{.90f, .84f, .68f}, "plain"},
                 {{.62f, .50f, .34f}, "plain"}, {{.95f, .66f, .60f}, "skin"}, {{.93f, .68f, .62f}, "skin"},
                 {{.82f, .16f, .10f}, "skin"}, {{.98f, .70f, .14f}, "plain"}, {{.03f, .025f, .02f}, "plain"},
-                {{.95f, .90f, .80f}, "plain"}};
+                {{.95f, .90f, .80f}, "plain"}, {{.13f, .10f, .08f}, "plain"}, {{.2852f, .186f, .1054f}, "cloth"}};
     if (is({"siedlung-"})) // Kleinteile an den Häusern; Putz und Ziegel sind eigene Texturen
         return {{{.44f, .15f, .09f}, "masonry"}, {{.46f, .44f, .41f}, "rock"}, {{.66f, .45f, .27f}, "planks"}, {{.36f, .21f, .09f}, "planks"}, {{.36f, .62f, .16f}, "leaves"}, {{1.f, .78f, .15f}, "glow"},
                 {{.30f, .30f, .30f}, "plain"}, {{.40f, .40f, .40f}, "plain"}, {{.50f, .50f, .50f}, "plain"}, {{.20f, .21f, .24f}, "plain"}, {{.95f, .95f, .93f}, "plain"}, {{.62f, .65f, .70f}, "plain"}};

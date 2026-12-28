@@ -876,17 +876,27 @@ inline Frames cow(bool brown, bool walking = false) {
         const float nod = .5f - .5f * std::cos(.6283185f * float(k)), y = walking ? 1.02f + .05f * nod : .38f + .16f * nod;
         sc::Sculpt m;
         m.add(sc::ball({0, 1.05f, -.1f}, {.44f, .46f, .92f}), coat);
-        m.add(sc::ball({0, 1.12f, .62f}, {.36f, .4f, .42f}), coat, 0, .1f);
+        m.add(sc::ball({0, 1.12f, .62f}, {.37f, .44f, .42f}), coat, 0, .1f);
+        m.add(sc::ball({0, 1.10f, -.75f}, {.38f, .39f, .33f}), coat, 0, .035f);
         for (const float s : {-1.f, 1.f}) for (const float z : {-.72f, .58f}) {
             const float step = .6283185f * float(k) + ((s > 0) == (z > 0) ? 0.f : 3.1415927f), reach = walking ? .26f * std::sin(step) : .02f, lift = walking ? .13f * std::max(0.f, std::cos(step)) : 0.f;
-            m.add(sc::capsule({.24f * s, .8f, z}, {.25f * s, .06f + lift, z + reach}, .12f, .075f), z > 0 ? coat : patch, 0, .04f);
+            // Vorder- und Hinterbein haben verschiedene Gelenkwinkel; alle Segmente folgen dem Schritt.
+            const bool fore = z > 0.f;
+            const Vec3 hip{.24f * s, .85f, z};
+            const Vec3 knee{.26f * s, .47f + lift * .45f, z + reach * .35f + (fore ? -.04f : .16f)};
+            const Vec3 hock{.26f * s, .25f + lift * .8f, z + reach * .7f - (fore ? 0.f : .12f)};
+            const Vec3 hoof{.25f * s, .07f + lift, z + reach};
+            m.add(sc::capsule(hip, knee, fore ? .13f : .17f, .095f), fore ? coat : patch, 0, .04f);
+            m.add(sc::capsule(knee, hock, .092f, .065f), coat, 0, .025f);
+            m.add(sc::capsule(hock, hoof, .067f, .061f), coat, 0, .014f);
+            m.add(sc::box(hoof + Vec3{0, 0, .025f}, {.155f, .13f, .19f}, .025f), {.13f, .10f, .08f});
         }
         m.add(sc::ball({.3f, 1.2f, -.35f}, {.2f, .26f, .34f}), patch);
         m.add(sc::ball({-.3f, 1.15f, .25f}, {.2f, .24f, .3f}), patch);
         m.add(sc::ball({0, .68f, -.42f}, {.17f, .13f, .19f}), Vec3{.95f, .66f, .60f});
         m.add(sc::capsule({0, 1.15f, .85f}, {0, y + .22f, 1.42f}, .22f, .15f), coat, 0, .06f);
         m.add(sc::capsule({0, y + .2f, 1.42f}, {0, y, 1.72f}, .16f, .11f), patch, 0, .04f);
-        m.add(sc::ball({0, y - .05f, 1.78f}, {.12f, .1f, .09f}), Vec3{.93f, .68f, .62f});
+        m.add(sc::ball({0, y - .05f, 1.78f}, {.16f, .105f, .095f}), Vec3{.93f, .68f, .62f});
         for (const float s : {-1.f, 1.f}) {
             m.add(sc::capsule({.12f * s, y + .34f, 1.38f}, {.3f * s, y + .52f, 1.42f}, .045f, .015f), horn);
             m.add(sc::ball({.24f * s, y + .26f, 1.34f}, {.12f, .045f, .07f}), patch);
@@ -920,10 +930,16 @@ inline Frames sheep() {
             const Vec3 at{1.5f * std::cos(2.1f * float(n)), 0, 1.5f * std::sin(2.1f * float(n))};
             const auto p = [&](float x, float y, float z) { return at + Vec3{c * x + s * z, y, c * z - s * x}; };
             for (int i = 0; i < 6; ++i) m.add(sc::ball(p(.13f * (i % 2 ? 1.f : -1.f), .62f + .05f * float(i % 3), -.36f + .15f * float(i)), .27f), wool * (.93f + .07f * float(i % 2)), 0, .06f);
-            for (const float x : {-.14f, .14f}) for (const float z : {-.28f, .28f}) m.add(sc::capsule(p(x, .4f, z), p(x, .03f, z), .06f, .045f), face);
+            for (const float x : {-.14f, .14f}) for (const float z : {-.28f, .28f}) {
+                m.add(sc::capsule(p(x, .43f, z), p(x, .23f, z + (z < 0.f ? .04f : -.02f)), .078f, .047f), wool, 0, .016f);
+                m.add(sc::capsule(p(x, .23f, z + (z < 0.f ? .04f : -.02f)), p(x, .045f, z), .047f, .038f), face);
+                m.add(sc::ball(p(x, .045f, z + .018f), {.05f, .042f, .06f}), {.13f, .10f, .08f});
+            }
             const float y = n == 0 ? .92f : .32f + .07f * std::sin(ph);
             m.add(sc::capsule(p(0, .74f, .42f), p(0, y, .68f), .14f, .11f), n == 0 ? wool : face, 0, .03f);
             m.add(sc::ball(p(0, y - .02f, .74f), {.11f, .12f, .12f}), face);
+            m.add(sc::capsule(p(0, y - .04f, .78f), p(0, y - .105f, .90f), .076f, .055f), face, 0, .01f);
+            m.add(sc::ball(p(0, y + .07f, .71f), .09f), wool, 0, .015f);
             for (const float x : {-1.f, 1.f}) {
                 m.add(sc::ball(p(.14f * x, y + .07f, .64f), {.09f, .035f, .05f}), face);
                 const Vec3 eye = p(.110f * x, y + .012f, .77f);
@@ -947,18 +963,32 @@ inline Frames chickens() {
             const Vec3 at{r * std::cos(a), 0, r * std::sin(a)}, coat = n == 0 ? Vec3{.72f, .24f, .08f} : n % 3 == 1 ? white : n % 3 == 2 ? Vec3{.62f, .38f, .18f} : Vec3{.30f, .20f, .15f};
             const auto p = [&](float x, float y, float z) { return at + Vec3{c * x + s * z, y, c * z - s * x} * size; };
             const float peck = std::max(0.f, std::sin(.7853982f * float(k) + 1.9f * float(n))) * .2f;
-            b.cylinder(p(0, .26f, -.2f), p(0, .28f, .14f), .09f * size, .13f * size, 7, coat);
+            // Runder Rumpf mit breiter Brust, schmaler Schwanzwurzel und getrenntem Kopf.
+            b.cylinder(p(0, .27f, -.24f), p(0, .28f, -.08f), .055f * size, .135f * size, 8, coat, false);
+            b.cylinder(p(0, .28f, -.08f), p(0, .29f, .11f), .135f * size, .145f * size, 8, coat, false);
+            b.cylinder(p(0, .29f, .11f), p(0, .32f, .23f), .145f * size, .045f * size, 8, coat);
             b.cylinder(p(0, .28f, -.18f), p(0, .46f, -.36f), .09f * size, .03f, 5, n == 0 ? Vec3{.08f, .28f, .20f} : coat * .85f);
             b.cylinder(p(0, .3f, .1f), p(0, .48f - peck, .2f + .4f * peck), .08f * size, .055f * size, 6, coat);
+            b.cylinder(p(0, .42f - peck, .23f + .4f * peck), p(0, .50f - peck, .23f + .4f * peck),
+                       .061f * size, .047f * size, 7, coat);
             b.cylinder(p(0, .47f - peck, .22f + .4f * peck), p(0, .45f - peck, .32f + .4f * peck), .03f, .008f, 4, Vec3{.98f, .70f, .14f});
-            b.box(p(0, .56f - peck, .19f + .4f * peck), {.025f, .05f * size, .045f}, red);
-            for (const float x : {-.06f, .06f}) b.cylinder(p(x, .18f, 0), p(x, 0, .02f), .012f, .012f, 3, Vec3{.98f, .70f, .14f});
+            for (int spike = 0; spike < 3; ++spike) {
+                const float z = .17f + .026f * float(spike) + .4f * peck;
+                b.cylinder(p(0, .50f - peck, z), p(0, .55f - peck + (spike == 1 ? .022f : 0.f), z),
+                           .021f * size, .006f * size, 4, red);
+            }
+            const Vec3 foot{.98f, .70f, .14f};
+            for (const float x : {-.06f, .06f}) {
+                b.cylinder(p(x, .18f, 0), p(x, .018f, .02f), .013f * size, .012f * size, 4, foot);
+                for (float toe : {-.023f, .023f})
+                    b.cylinder(p(x, .018f, .02f), p(x + toe, .012f, .075f), .009f * size, .004f * size, 3, foot, false);
+            }
             for (const float side : {-1.f, 1.f}) {
-                npcdetail::eye(b, p(side * .052f, .466f - peck, .215f + .4f * peck),
+                npcdetail::eye(b, p(side * .061f, .463f - peck, .243f + .4f * peck),
                                p(0, 0, .014f) - at, {0, .012f * size, 0}, {c * side, 0, -s * side});
                 // Gefaltete Flügel als zwei flache Farbfelder je Seite.
-                b.quadOut(p(.105f * side, .27f, .10f), p(.125f * side, .35f, -.02f),
-                          p(.095f * side, .30f, -.17f), p(.112f * side, .23f, -.09f), coat * .76f, at + Vec3{0, .27f, 0});
+                b.quadOut(p(.143f * side, .28f, .10f), p(.135f * side, .35f, -.02f),
+                          p(.100f * side, .30f, -.17f), p(.128f * side, .23f, -.09f), coat * .76f, at + Vec3{0, .27f, 0});
             }
         }
         frames.push_back(std::move(b.data));

@@ -178,12 +178,15 @@ inline Frames horse(const Vec3& coat, const Vec3& mane, bool harness, bool walki
         m.add(sc::capsule({0, 1.28f, .34f}, {0, 1.27f, -.42f}, .32f, .33f), coat);
         m.add(sc::ball({0, 1.34f, -.62f}, {.32f, .35f, .36f}), coat, 0, .08f);
         m.add(sc::ball({0, 1.26f, .52f}, {.29f, .36f, .30f}), coat, 0, .08f);
+        // Etwas Bauchvolumen und höherer Widerrist geben dem Pferd eine klarere Silhouette.
+        m.add(sc::ball({0, 1.14f, -.06f}, {.30f, .25f, .52f}), coat, 0, .035f);
+        m.add(sc::ball({0, 1.53f, .40f}, {.21f, .18f, .33f}), coat, 0, .04f);
         m.add(sc::capsule({0, 1.42f, .58f}, {0, 1.98f + y, 1.06f}, .25f, .145f), coat, 0, .1f); // Hals
         m.add(sc::ball({0, 2.03f + y, 1.14f}, {.13f, .16f, .18f}), coat, 0, .04f);
         m.add(sc::capsule({0, 1.98f + y, 1.22f}, {0, 1.76f + y, 1.53f}, .115f, .088f), coat, 0, .04f);
         m.add(sc::ball({0, 1.73f + y, 1.58f}, {.085f, .08f, .075f}), low, 0, .03f);
         for (const float s : {-1.f, 1.f}) {
-            m.add(sc::capsule({.075f * s, 2.14f + y, 1.08f}, {.095f * s, 2.32f + y, 1.07f}, .05f, .015f), coat, 0, .02f);
+            m.add(sc::capsule({.075f * s, 2.14f + y, 1.08f}, {.115f * s, 2.32f + y, 1.07f}, .052f, .019f), coat, 0, .02f);
             // Die Augen werden unten als scharfe, kleine Flächen statt im groben Voxelraster erzeugt.
             for (const float z : {-.66f, .5f}) {
                 const float step = phase + ((s > 0) == (z > 0) ? 0.f : 3.1415927f), reach = walking ? .3f * std::sin(step) : 0.f, lift = walking ? .15f * std::max(0.f, std::cos(step)) : (z < 0 && s > 0 ? .04f : 0.f);
@@ -197,7 +200,9 @@ inline Frames horse(const Vec3& coat, const Vec3& mane, bool harness, bool walki
         for (int i = 0; i < 8; ++i) { // Mähne fällt zur Seite
             const float t = float(i) / 7.f;
             const Vec3 at{0, 1.68f + (.46f + y) * t, .56f + .48f * t};
-            m.add(sc::capsule(at, at + Vec3{.17f + .03f * std::sin(2.6f * float(i) + phase), -.2f, -.07f}, .06f, .035f), mane, 0, .02f);
+            m.add(sc::capsule(at + Vec3{.055f, .045f, -.075f},
+                              at + Vec3{.22f + .03f * std::sin(2.6f * float(i) + phase), -.23f, -.10f},
+                              .085f, .041f), mane, 0, .025f);
         }
         m.add(sc::capsule({0, 2.2f + y, 1.1f}, {.03f, 2.06f + y, 1.3f}, .05f, .025f), mane, 0, .02f);
         m.add(sc::capsule({0, 1.52f, -.9f}, {tail * .5f, 1.12f, -1.1f}, .075f, .1f), mane, 0, .03f);

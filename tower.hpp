@@ -111,7 +111,11 @@ inline sc::Sculpt archer() {
     m.add(sc::capsule({0, 1.02f, 0}, {0, 1.34f, 0}, .15f, .19f), green, Spine, .05f);
     m.add(sc::capsule({-.2f, 1.42f, 0}, {.2f, 1.42f, 0}, .09f, .09f), green, Spine, .06f);
     m.add(sc::box({0, 1.03f, 0}, {.34f, .07f, .27f}, .03f), leather, Hips);
-    m.add(sc::box({0, 1.03f, .14f}, {.08f, .07f, .03f}), iron, Hips);
+    m.add(sc::box({0, 1.03f, .14f}, {.08f, .07f, .03f}), brass, Hips);
+    // Köchertragegurt, Riemen und Tasche: dem jeweiligen Skelettteil zugeordnet.
+    m.add(sc::capsule({-.15f, 1.45f, .12f}, {.13f, 1.13f, .16f}, .036f, .031f), leather, Spine);
+    m.add(sc::box({-.02f, 1.30f, .19f}, {.065f, .055f, .025f}, .008f), brass, Spine);
+    m.add(sc::box({.17f, .97f, -.035f}, {.12f, .15f, .15f}, .02f), wood, Hips);
     m.add(sc::capsule({-.12f, 1.45f, -.17f}, {.12f, 1.05f, -.19f}, .08f, .07f), wood, Spine); // Köcher
     for (const float x : {-.17f, -.12f, -.07f}) m.add(sc::capsule({x, 1.45f, -.18f}, {x - .05f, 1.62f, -.2f}, .014f, .014f), cloth, Spine);
     m.add(sc::ball({0, 1.68f, .02f}, {.13f, .15f, .13f}), skin, Head, .02f);
@@ -125,10 +129,14 @@ inline sc::Sculpt archer() {
     for (const float s : {1.f, -1.f}) {
         const int a = s > 0 ? ArmL : ArmR, f = s > 0 ? ForeL : ForeR, l = s > 0 ? LegL : LegR;
         m.add(sc::capsule({s * .24f, 1.42f, 0}, {s * .32f, 1.13f, 0}, .08f, .06f), green, a, .03f);
+        m.add(sc::ball({s * .24f, 1.39f, -.01f}, {.115f, .105f, .13f}), leather, a, .015f);
+        m.add(sc::ball({s * .25f, 1.43f, .02f}, {.085f, .065f, .114f}), iron, a, .01f);
         m.add(sc::capsule({s * .32f, 1.13f, 0}, {s * .34f, .87f, 0}, .062f, .048f), leather, f, .02f);
+        m.add(sc::capsule({s * .33f, 1.07f, .0f}, {s * .34f, 1.03f, 0}, .074f, .07f), iron, f);
         m.add(sc::ball({s * .345f, .81f, .005f}, {.045f, .065f, .055f}), skin, f, .015f);
         m.add(sc::capsule({s * .1f, .92f, 0}, {s * .13f, .5f, 0}, .095f, .07f), leather, l, .03f);
         m.add(sc::capsule({s * .13f, .5f, 0}, {s * .14f, .1f, 0}, .072f, .06f), leather, l, .02f);
+        m.add(sc::capsule({s * .135f, .31f, 0}, {s * .14f, .27f, 0}, .08f, .078f), black, l);
         m.add(sc::box({s * .14f, .06f, .05f}, {.14f, .12f, .26f}, .04f), black, l);
     }
     return m;

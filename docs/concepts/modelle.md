@@ -46,8 +46,10 @@ Bilder aller Modelle zeigt das [Handbuch](../handbuch/README.md).
 - Die Engine bestimmt Detailstufen und das Relief im High-Profil unverändert; die Farb- und Geometriedetails bleiben auch in Standard sichtbar. Keine Änderung an Modell-IDs, Animationstakt, Haltepunkten, Kollisionsregeln oder Dreiecksbudgets.
 
 Prüfung: `tests/models_test.cpp` kontrolliert Materialanker, Augengeometrie und die bestehenden Polygonbudgets.
-Lokaler CPU-Test mit den festgepinnten Core-/Graphics-Quellen: Zombie 3.324, Schütze/Scharfschütze 1.610, Dorfbewohner 1.562,
-Dorfbewohnerin 2.012, Kuh (gehend, braun) 1.036, Hund (gehend) 1.026 Dreiecke (jeweils höchster Wert der geprüften Bilder).
+Zweite Detailrunde:
+- Schützen erhalten Schulterpanzer, Köcherriemen, Schnallen und Beinschutz. Die Dorfbewohner tragen Weste bzw. Mieder, Kragen, Verschlüsse, Manschetten und Gürtelzubehör; die flachen Akzente bleiben fest an ihren bisherigen Gelenken.
+- Vierbeiner haben unterschiedlich geformte Brust, Keulen, Schnauzen und Gelenke, die im Kreuzgang mitbewegt werden. Kühe erhalten Hufe, Schafe rundere Köpfe und Pferde ausgeprägtere Mähnen. Hühner erhalten dreiteilige Rümpfe, Schwanzfedern, Kammspitzen und Zehen.
+- Lokaler CPU-Test mit festgepinnten Core-/Graphics-Quellen: Zombie 3.324, Schütze/Scharfschütze 2.006, Dorfbewohner 1.698, Dorfbewohnerin 2.112, Kuh (grasend) 1.294, Hund (gehend) 1.106, Hirsch (gehend) 1.140, Pferd (gehend) 974 und Hühnergruppe 1.608 Dreiecke (höchster Wert der jeweils lokal geprüften Bilder). Die bisherigen Budgets bleiben bestehen; 15 lokale Modellprüfungen erfolgreich. Die zusätzlichen Tests prüfen außerdem die Materialzuordnung und das Vorhandensein der Verschlüsse in den Dorfbewohner-Animationsbildern.
 Die tatsächliche Optik im Spiel und die Bildzeiten sind gesondert abzunehmen; dies sind keine GPU-Benchmarks.
 
 **Herkunft:** eigene Anpassungen der vorhandenen Modelle und Farbzuordnung. Routineänderung gemäß AGENTS.md: nur bereits im Projekt eingesetzte CSG-Formen, MeshBuilder-Quads, Vertexfarben und bestehende Engine-Materialien; kein neues Rendering-, Animations- oder Vereinfachungsverfahren, keine externen Assets oder Abhängigkeiten. Keine rechtliche Freigabe.

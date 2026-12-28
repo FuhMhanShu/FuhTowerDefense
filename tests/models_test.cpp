@@ -47,6 +47,9 @@ int main() {
     ok &= hasMaterial("giant-attack", .52f, .50f, .46f, "rock");
     ok &= hasMaterial("archer", .18f, .30f, .16f, "cloth") && hasMaterial("sniper", .10f, .16f, .34f, "cloth");
     ok &= hasMaterial("villager-woman-walk", .78f, .58f, .44f, "skin");
+    ok &= hasMaterial("villager-woman-walk", .13f, .24f, .38f, "cloth");
+    ok &= hasMaterial("villager-walk", .80f, .60f, .18f, "iron");
+    ok &= hasMaterial("cow-brown-walk", .13f, .10f, .08f, "plain");
     for (const char* model : {"cow", "cow-brown-walk", "sheep", "sheep-one-walk", "deer", "stag-walk", "dog-walk", "chickens", "horse-team"}) {
         ok &= hasMaterial(model, .03f, .025f, .02f, "plain") && hasMaterial(model, .95f, .90f, .80f, "plain");
     }
@@ -260,6 +263,13 @@ int main() {
                 frame.indices.size() % 3 == 0 && frame.indices.size() / 3 <= budget &&
                 std::all_of(frame.indices.begin(), frame.indices.end(), [&](unsigned i) { return i < frame.vertexCount(); }) &&
                 std::all_of(frame.vertices.begin(), frame.vertices.end(), [](float v) { return std::isfinite(v); });
+            if (model.name.rfind("villager", 0) == 0) {
+                bool hasClasp = false;
+                for (std::size_t v = 0; v < frame.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex)
+                    if (frame.vertices[v + 6] == .80f && frame.vertices[v + 7] == .60f && frame.vertices[v + 8] == .18f)
+                        hasClasp = true;
+                ok &= hasClasp;
+            }
             if (!valid) { std::cerr << "NPC-Animationsbild ungültig: " << model.name << '\n'; ok = false; }
         }
     }
