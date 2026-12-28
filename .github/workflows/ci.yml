@@ -143,6 +143,7 @@ jobs:
           grep -q "Level land-0309 was built ahead" land.log
           grep -q "^Travel: land-0310" land.log
           if grep -Eq "unable to|Never shown|Cannot" land.log; then exit 1; fi
+          (unset FUHGAME_SAVE_DIR; tests/querfeldein.sh land-0302 290 -300 290 -345 land-0301) # fern jeder Straße
           # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
           start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
           Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")
