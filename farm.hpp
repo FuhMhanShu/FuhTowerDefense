@@ -6,7 +6,10 @@
 
 #include <fuhglgraphics/procedural/mesh_builder.hpp>
 
+#include <algorithm>
+#include <array>
 #include <cmath>
+#include <utility>
 #include <vector>
 
 namespace towerdefense::farm {
@@ -169,6 +172,275 @@ inline Frames millFrames(const fuhgl::render::MeshData& rest, int count = 24) {
             Vec3 cloth[8] = {at(1.6f, .1f, .05f), at(7.1f, .1f, .05f), at(7.1f, 1.5f, .25f), at(1.6f, 1.5f, .25f), at(1.6f, .1f, .1f), at(7.1f, .1f, .1f), at(7.1f, 1.5f, .3f), at(1.6f, 1.5f, .3f)};
             b.hexa(cloth, white);
             for (int n = 0; n < 6; ++n) b.cylinder(at(1.6f + 1.1f * float(n), -.1f, .12f), at(1.6f + 1.1f * float(n), 1.55f, .32f), .04f, .04f, 4, beam);
+        }
+        frames.push_back(std::move(b.data));
+    }
+    return frames;
+}
+
+/// Wassermühle, alt und krumm: Bretterhaus auf einem Sockel aus Wackersteinen, durchhängendes Strohdach, hinten (-Z) das Rad im
+/// Fluss (eigenes Modell „mill-wheel“ am selben Platz). Die Tür zeigt vom Wasser weg.
+constexpr float wheelRadius = 2.7f, wheelHeight = 1.25f, wheelSide = -4.75f; ///< Achse über dem Boden, Mitte des Rads hinter dem Haus
+const Vec3 plank{.52f, .36f, .22f}, timber{.33f, .19f, .10f}, cobble{.50f, .48f, .44f}, moss{.36f, .46f, .20f};
+
+/// Immer gleiche Zufallszahl 0..1 zu einer Nummer.
+inline float chance(int n) { const float v = std::sin(float(n) * 12.9898f + 4.1414f) * 43758.5453f; return v - std::floor(v); }
+
+/// Ein Wackerstein an der Wand: rundlich, 18 Dreiecke. `side` und `up` spannen die Wand auf, `out` zeigt heraus.
+inline void wackerstein(Builder& to, const Vec3& at, const Vec3& side, const Vec3& up, const Vec3& out, float wide, float high, float deep, int seed, const Vec3& colour) {
+    Vec3 outer[6], inner[6];
+    const float roll = chance(seed) * 1.0472f;
+    for (int i = 0; i < 6; ++i) {
+        const float a = roll + 1.0471976f * float(i), r = .95f + .12f * chance(seed * 7 + i);
+        const Vec3 flat = side * (std::cos(a) * wide * r) + up * (std::sin(a) * high * r);
+        outer[i] = at + flat;
+        inner[i] = at + flat * .68f + out * (deep * (.92f + .12f * chance(seed * 5 + i)));
+    }
+    const Vec3 top = at + out * deep * 1.12f, inside = at - out;
+    for (int i = 0; i < 6; ++i) {
+        const int n = (i + 1) % 6;
+        to.quadOut(outer[i], outer[n], inner[n], inner[i], colour * (.86f + .1f * float(i % 2)), inside);
+        to.quadOut(inner[i], inner[n], top, top, colour, inside);
+    }
+}
+
+inline fuhgl::render::MeshData waterMillBody() {
+    Builder b;
+    constexpr float hx = 4.7f, hz = 3.4f, floor = 2.35f, eave = 5.3f, ridge = 9.3f;
+    int n = 1;
+    // Sockel: dunkler Mörtelkern, davor Steine in unruhigen Lagen, unten die dicksten
+    b.post(0, 0, -3.4f, floor, hx, hz, cobble * .62f);
+    for (int wall = 0; wall < 4; ++wall) {
+        const bool along = wall < 2;
+        const float s = wall % 2 ? -1.f : 1.f, length = along ? hx : hz;
+        const Vec3 out = along ? Vec3{0, 0, s} : Vec3{s, 0, 0}, side = along ? Vec3{1, 0, 0} : Vec3{0, 0, 1}, foot = along ? Vec3{0, 0, s * hz} : Vec3{s * hx, 0, 0};
+        float y = -1.9f;
+        for (int row = 0; y < floor - .2f; ++row) {
+            const float high = row < 3 ? .50f : .39f;
+            for (float x = -length - .1f + .5f * chance(n); x < length + .15f; ++n) {
+                const float wide = high * (1.05f + .55f * chance(n * 3));
+                const Vec3 tone = chance(n * 11) < .16f ? moss : cobble * (.80f + .42f * chance(n * 13));
+                wackerstein(b, foot + side * std::min(x + wide * .9f, length) + Vec3{0, y + high + .08f * (chance(n * 17) - .5f), 0}, side, {0, 1, 0}, out, wide * 1.06f, high * 1.06f, .17f + .09f * chance(n * 19), n, tone);
+                x += wide * 1.86f;
+            }
+            y += high * 1.72f;
+        }
+    }
+    for (int i = 0; i < 9; ++i) // Findlinge am Fuß
+        wackerstein(b, {-hx + 1.1f * float(i) + .5f * chance(i), .08f, hz + .42f + .3f * chance(i * 3)}, {1, 0, 0}, {0, 0, 1}, {0, 1, 0}, .3f + .22f * chance(i * 5), .26f, .26f, 900 + i, cobble * (.9f + .2f * chance(i * 7)));
+
+    // Obergeschoss: ein Balkenrahmen, dahinter Dunkel, davor einzelne Bretter, keins wie das andere
+    b.box({0, floor + .08f, 0}, {hx + .42f, .16f, hz + .42f}, timber);
+    b.post(0, 0, floor + .2f, eave - .25f, hx + .1f, hz + .1f, dark);
+    b.gable({0, 0, 0}, hx - .35f, hz + .1f, eave, ridge - .35f, dark);
+    const auto board_ = [&](Vec3 foot, const Vec3& side, const Vec3& out, float wide, float high, float slant, int seed) {
+        const Vec3 tone = plank * (.72f + .5f * chance(seed)), up{0, 1, 0}, lean = side * slant;
+        const float thick = .06f + .05f * chance(seed * 3);
+        const Vec3 a = foot - side * wide, c = foot + side * wide, top = up * high + lean;
+        const Vec3 slab[8] = {a, c, c + top, a + top, a + out * thick, c + out * thick, c + top + out * thick, a + top + out * thick};
+        b.hexa(slab, tone);
+    };
+    for (int wall = 0; wall < 4; ++wall) {
+        const bool along = wall < 2;
+        const float s = wall % 2 ? -1.f : 1.f, length = along ? hx + .1f : hz + .1f;
+        const Vec3 out = along ? Vec3{0, 0, s} : Vec3{s, 0, 0}, side = along ? Vec3{1, 0, 0} : Vec3{0, 0, 1}, foot = along ? Vec3{0, 0, s * (hz + .1f)} : Vec3{s * (hx + .1f), 0, 0};
+        for (float x = -length; x < length - .1f; ++n) {
+            const float wide = .17f + .10f * chance(n * 3), middle = std::min(x + wide, length - .12f);
+            // An den Giebeln reichen die Bretter bis unters Dach
+            const float reach = along ? eave - floor - .30f : eave - floor - .2f + (ridge - eave - .5f) * std::max(0.f, 1.f - std::abs(middle) / hz);
+            board_(foot + side * middle + Vec3{0, floor + .14f - .16f * chance(n * 7), 0}, side, out, wide - .012f, reach + .12f * chance(n * 5), .10f * (chance(n * 11) - .5f), n);
+            x += 2.f * wide + .015f;
+        }
+        for (const float e : {-1.f, 0.f, 1.f}) { // Ständer und eine schräge Strebe, von Hand behauen
+            const Vec3 at = foot + side * (e * (length - .05f)) + out * .09f;
+            b.cylinder(at + Vec3{0, floor, 0}, at + Vec3{0, along || e != 0.f ? eave - .6f : eave + .1f, 0} + side * (.14f * (chance(n + int(e * 3.f)) - .5f)), .17f, .14f, 5, timber);
+        }
+        const float e = wall % 2 ? -1.f : 1.f;
+        b.cylinder(foot + side * (e * (length - .2f)) + out * .13f + Vec3{0, floor + .25f, 0}, foot + side * (e * (length - 2.1f)) + out * .13f + Vec3{0, eave - .7f, 0}, .11f, .09f, 5, timber);
+        b.cylinder(foot - side * (length + .25f) + out * .12f + Vec3{0, eave - .62f, 0}, foot + side * (length + .3f) + out * .12f + Vec3{0, eave - .55f, 0}, .13f, .15f, 5, timber);
+    }
+
+    // Dach: Stroh in Streifen, First und Traufe hängen durch, der Rand ist ausgefranst
+    constexpr int strips = 14;
+    constexpr float over = .75f, rx = hx + .85f, thick = .36f;
+    const auto sag = [](float x) { return .55f * std::cos(1.5f * x / rx) - .12f * std::sin(2.6f * x + .6f); };
+    for (const float s : {-1.f, 1.f})
+        for (int i = 0; i < strips; ++i) {
+            const float x0 = -rx + 2.f * rx * float(i) / strips, x1 = -rx + 2.f * rx * float(i + 1) / strips, slope = (ridge - eave) / hz;
+            const auto low = [&](float x, int k) { const float more = over + .22f * chance(k * 3 + (s > 0 ? 50 : 0)); return Vec3{x, eave - slope * more * .8f - .35f * sag(x), s * (hz + more)}; };
+            const auto mid = [&](float x) { return Vec3{x, eave + slope * hz * .5f - .8f * sag(x) + .1f, s * hz * .5f}; };
+            const auto top = [&](float x) { return Vec3{std::clamp(x, -rx + .5f, rx - .5f), ridge - sag(x), 0}; };
+            const Vec3 up{0, thick, 0}, tone = thatch * (.84f + .26f * chance(i * 5 + (s > 0 ? 7 : 0)));
+            const Vec3 below{0, 0, 0};
+            b.quadOut(low(x0, i) + up, low(x1, i + 1) + up, mid(x1) + up, mid(x0) + up, tone, below);
+            b.quadOut(mid(x0) + up, mid(x1) + up, top(x1) + up, top(x0) + up, tone * 1.05f, below);
+            b.quadOut(low(x0, i), low(x1, i + 1), low(x1, i + 1) + up, low(x0, i) + up, thatchDark * (.9f + .2f * chance(i)), below);
+            b.quadOut(low(x0, i), low(x1, i + 1), top(x1), top(x0), timber * .7f, {0, 100.f, 0});
+            if (i == 0 || i == strips - 1) { // Ortgang mit Windbrett
+                const float x = i == 0 ? x0 : x1;
+                const int k = i == 0 ? i : i + 1;
+                b.quadOut(low(x, k), mid(x), mid(x) + up, low(x, k) + up, thatchDark, below);
+                b.quadOut(mid(x), top(x), top(x) + up, mid(x) + up, thatchDark, below);
+                b.cylinder(low(x, k) + Vec3{0, .05f, 0}, top(x) + Vec3{i == 0 ? -.3f : .3f, .05f, 0}, .1f, .1f, 4, timber);
+            }
+            if (i % 2 == 0) b.cylinder(top(x0) + up * 1.1f, top(x0 + 2.f * (x1 - x0)) + up * 1.1f, .25f, .23f, 6, thatchDark);
+            if (i % 2 && s > 0) { // gekreuzte Reiter auf dem First
+                const Vec3 r = top(x0) + up;
+                for (const float e : {-1.f, 1.f}) b.cylinder(r + Vec3{.05f * e, -.35f, -.55f * e}, r + Vec3{0, .55f, .22f * e}, .055f, .045f, 4, timber);
+            }
+        }
+    for (const auto& [x, z, turn] : {std::array{-2.3f, 2.2f, .08f}, {1.5f, 1.4f, -.13f}, {2.7f, -2.1f, .1f}}) // Flicken aus Brettern und Moos
+        for (int k = 0; k < 3; ++k) {
+            const float slope = (ridge - eave) / hz, zz = z + .34f * float(k) * (z > 0 ? 1.f : -1.f), y = ridge - slope * std::abs(zz) - .8f * sag(x) + thick + .16f, s = z > 0 ? 1.f : -1.f;
+            const Vec3 along{1.f, turn, 0}, down{0, -slope * .16f, .16f * s}, at{x, y, zz}, lift{0, .07f, 0};
+            const Vec3 slab[8] = {at - along * .65f - down, at + along * .65f - down, at + along * .65f + down, at - along * .65f + down,
+                                  at - along * .65f - down + lift, at + along * .65f - down + lift, at + along * .65f + down + lift, at - along * .65f + down + lift};
+            b.hexa(slab, x > 2.f ? moss * 1.1f : plank * (.8f + .15f * float(k)));
+        }
+
+    // Schornstein aus Feldsteinen, schief, mit Brett obendrauf
+    for (int i = 0; i < 7; ++i)
+        b.cylinder({-2.6f + .05f * float(i), 6.3f + .55f * float(i), -.9f}, {-2.57f + .05f * float(i), 6.86f + .55f * float(i), -.9f}, .52f - .02f * float(i) + .06f * chance(i), .5f - .02f * float(i), 7, cobble * (.8f + .3f * chance(i * 3)));
+    b.box({-2.22f, 10.45f, -.9f}, {.5f, .05f, .5f}, timber);
+    for (const float x : {-2.6f, -1.86f}) b.box({x, 10.3f, -.9f}, {.06f, .2f, .06f}, cobble);
+
+    // Vorderseite: Bohlentür im Sockel, Fenster, Laterne, Schild
+    const float front = hz + .3f;
+    b.box({-1.f, 1.02f, front - .1f}, {.86f, 1.15f, .12f}, dark);
+    for (int i = 0; i < 5; ++i) b.box({-1.62f + .31f * float(i), 1.f, front + .03f}, {.145f, 1.02f - .04f * chance(i), .05f}, plank * (.75f + .3f * chance(i * 9)));
+    for (const float y : {.45f, 1.5f}) b.box({-1.f, y, front + .1f}, {.7f, .09f, .03f}, iron);
+    for (const float x : {-1.95f, -.05f}) b.cylinder({x, -.2f, front}, {x + .05f, 2.2f, front + .02f}, .15f, .13f, 5, timber);
+    b.cylinder({-2.2f, 2.2f, front + .04f}, {.2f, 2.3f, front + .04f}, .17f, .15f, 5, timber);
+    wackerstein(b, {-1.f, -.06f, front + .55f}, {1, 0, 0}, {0, 0, 1}, {0, 1, 0}, 1.05f, .5f, .2f, 777, cobble * 1.1f);
+    const auto lookout = [&](float x, float y, float z, float hang, bool lit) { // Fenster mit Läden, einer hängt nur noch an einer Angel
+        const float s = z > 0 ? 1.f : -1.f;
+        b.box({x, y, z}, {.46f, .5f, .07f}, timber);
+        b.box({x, y, z + .03f * s}, {.36f, .40f, .07f}, lit ? Vec3{1.f, .78f, .15f} * .9f : glass);
+        b.box({x, y, z + .05f * s}, {.03f, .40f, .07f}, timber);
+        b.box({x, y, z + .05f * s}, {.36f, .03f, .07f}, timber);
+        for (const float e : {-1.f, 1.f}) {
+            const float drop = e > 0 ? hang : 0.f;
+            const Vec3 at{x + .74f * e, y - .3f * drop, z + .06f * s}, side{.24f, -.3f * drop, 0}, up{.3f * drop * .6f, .48f, 0}, out{0, 0, .05f * s};
+            const Vec3 slab[8] = {at - side - up, at + side - up, at + side + up, at - side + up, at - side - up + out, at + side - up + out, at + side + up + out, at - side + up + out};
+            b.hexa(slab, green * .8f);
+        }
+    };
+    lookout(2.6f, 3.95f, hz + .24f, .9f, true);
+    lookout(-3.f, 3.9f, hz + .24f, 0.f, false);
+    lookout(-2.7f, 4.1f, -hz - .24f, .6f, false);
+    b.box({2.2f, 1.25f, front - .05f}, {.4f, .32f, .1f}, dark);
+    for (const float x : {2.05f, 2.35f}) b.box({x, 1.25f, front + .06f}, {.035f, .34f, .035f}, iron);
+    b.cylinder({-.1f, 2.75f, hz + .2f}, {-.1f, 2.95f, hz + 1.25f}, .06f, .05f, 5, timber); // Schild mit Rad
+    b.cylinder({-.1f, 2.28f, hz + .98f}, {.0f, 2.28f, hz + .98f}, .42f, .42f, 10, plank * 1.15f);
+    b.cylinder({-.13f, 2.28f, hz + .98f}, {.03f, 2.28f, hz + .98f}, .12f, .12f, 6, timber);
+    for (const float z : {.75f, 1.2f}) b.cylinder({-.05f, 2.6f, hz + z}, {-.05f, 2.88f, hz + z}, .02f, .02f, 3, iron);
+
+    // Ladeluke im Dachraum mit Kranbalken, Seil und schaukelndem Sack
+    b.box({.9f, 6.35f, hz + .12f}, {.72f, .85f, .55f}, timber);
+    b.box({.9f, 6.25f, hz + .66f}, {.54f, .66f, .05f}, dark);
+    b.box({.36f, 6.2f, hz + .95f}, {.05f, .66f, .28f}, plank);
+    for (const float s : {-1.f, 1.f}) b.quadOut({.9f + s * 1.02f, 7.02f, hz - .9f}, {.9f + s * 1.02f, 6.96f, hz + 1.f}, {.9f, 7.72f, hz + 1.05f}, {.9f, 7.72f, hz - 1.4f}, thatch * .92f, {.9f, 6.f, hz});
+    b.quadOut({-.1f, 7.f, hz + .68f}, {1.9f, 7.f, hz + .68f}, {.9f, 7.66f, hz + .68f}, {.9f, 7.66f, hz + .68f}, plank, {.9f, 7.f, hz});
+    b.cylinder({.9f, 7.32f, hz - .2f}, {.95f, 7.5f, hz + 2.1f}, .12f, .09f, 5, timber);
+    b.cylinder({.95f, 7.42f, hz + 1.95f}, {1.02f, 4.3f, hz + 1.95f}, .025f, .025f, 4, hay * .8f);
+    b.cylinder({1.02f, 3.5f, hz + 1.95f}, {1.02f, 4.1f, hz + 1.95f}, .26f, .32f, 7, white * .9f);
+    b.cylinder({1.02f, 4.1f, hz + 1.95f}, {1.02f, 4.34f, hz + 1.95f}, .32f, .06f, 7, white * .9f);
+
+    // Anbau mit Brennholz auf der Seite, Treppe zum Obergeschoss auf der anderen
+    const Vec3 shed[8] = {{hx, 3.05f, -2.7f}, {hx, 2.85f, 2.3f}, {hx + 2.7f, 1.75f, 2.45f}, {hx + 2.6f, 2.1f, -2.8f}, {hx, 3.27f, -2.7f}, {hx, 3.08f, 2.3f}, {hx + 2.7f, 1.95f, 2.45f}, {hx + 2.6f, 2.3f, -2.8f}};
+    b.hexa(shed, thatch * .82f);
+    for (int i = 0; i < 3; ++i) b.cylinder({hx + 2.45f, -1.f, -2.5f + 2.3f * float(i)}, {hx + 2.38f + .1f * chance(i), 2.12f - .12f * float(i), -2.5f + 2.3f * float(i)}, .13f, .11f, 5, timber);
+    for (int row = 0; row < 4; ++row)
+        for (int i = 0; i < 6 - row % 2; ++i)
+            b.cylinder({hx + .35f, .2f + .30f * float(row), -2.2f + .38f * float(i) + .19f * float(row % 2)}, {hx + 1.45f + .2f * chance(row * 9 + i), .2f + .30f * float(row), -2.2f + .38f * float(i) + .19f * float(row % 2)}, .17f, .16f, 6, (i + row) % 3 ? plank * .9f : timber * 1.2f);
+    b.cylinder({hx + 1.2f, 0, 1.3f}, {hx + 1.2f, .55f, 1.3f}, .34f, .32f, 7, timber * 1.2f); // Hackklotz mit Axt
+    b.cylinder({hx + 1.15f, .5f, 1.25f}, {hx + 1.75f, 1.15f, 1.5f}, .035f, .03f, 4, plank);
+    b.box({hx + 1.16f, .6f, 1.27f}, {.05f, .14f, .1f}, iron);
+    for (int i = 0; i < 8; ++i) b.box({-hx - .75f, .22f + .3f * float(i), 2.9f - .42f * float(i)}, {.55f + .06f * chance(i * 3), .05f, .22f}, plank * (.8f + .3f * chance(i * 7)));
+    for (const float x : {-hx - 1.3f, -hx - .25f}) b.cylinder({x, -.3f, 3.2f}, {x, 2.5f, -.55f}, .1f, .1f, 4, timber);
+    b.box({-hx - .8f, 2.55f, -1.2f}, {.72f, .07f, .85f}, plank * .9f);
+    for (const float z : {-1.95f, -.45f}) b.cylinder({-hx - 1.4f, -1.4f, z}, {-hx - 1.42f, 3.6f, z + .06f}, .1f, .08f, 5, timber);
+    b.cylinder({-hx - 1.42f, 3.5f, -2.f}, {-hx - 1.42f, 3.42f, -.35f}, .06f, .06f, 4, timber);
+    b.cylinder({-hx - 1.42f, 3.42f, -.4f}, {-hx - 1.36f, 1.2f, 3.1f}, .055f, .055f, 4, timber);
+    b.box({-hx - .28f, 3.55f, -1.2f}, {.05f, .95f, .5f}, timber);
+    b.box({-hx - .33f, 3.52f, -1.2f}, {.05f, .85f, .4f}, plank * 1.15f);
+
+    // Mehlsäcke, Mühlstein, Fass und Handkarrenrad vor der Wand
+    for (int i = 0; i < 6; ++i) {
+        const float x = .75f + .62f * float(i % 3) + (i > 2 ? .3f : 0.f), y = i > 2 ? .58f : 0.f, z = front + .5f + .12f * float(i % 2);
+        if (i == 5) break;
+        b.cylinder({x, y, z}, {x + .04f, y + .5f, z}, .30f, .33f, 7, white * (.84f + .1f * chance(i)));
+        b.cylinder({x + .04f, y + .5f, z}, {x + .08f, y + .74f, z}, .33f, .07f, 7, white * .88f);
+    }
+    b.cylinder({3.75f, .66f, front + .05f}, {3.8f, .76f, front + .32f}, .76f, .76f, 14, cobble * 1.25f);
+    b.cylinder({3.77f, .68f, front + .08f}, {3.83f, .79f, front + .37f}, .14f, .14f, 6, dark);
+    for (int i = 0; i < 6; ++i) { const float a = 1.0472f * float(i); b.box({3.81f + .42f * std::cos(a), .74f + .42f * std::sin(a), front + .34f}, {.05f + .16f * std::abs(std::cos(a)), .05f + .16f * std::abs(std::sin(a)), .015f}, cobble * .7f); }
+    b.cylinder({-3.4f, 0, front + .45f}, {-3.4f, .5f, front + .45f}, .34f, .42f, 9, plank * .9f);
+    b.cylinder({-3.4f, .5f, front + .45f}, {-3.4f, 1.f, front + .45f}, .42f, .34f, 9, plank * .9f);
+    for (const float y : {.22f, .76f}) b.cylinder({-3.4f, y, front + .45f}, {-3.4f, y + .07f, front + .45f}, .42f, .42f, 9, iron);
+
+    // Wasserseite: Wellenbaum, Bock, Steg mit Geländer und Schütz
+    b.cylinder({0, wheelHeight, -hz + .1f}, {.06f, wheelHeight - .05f, wheelSide - 1.3f}, .23f, .19f, 8, timber);
+    b.box({0, wheelHeight, -hz - .28f}, {.46f, .46f, .16f}, timber);
+    for (const float x : {-1.f, 1.f}) b.cylinder({x * 1.3f, -3.f, wheelSide - 1.15f}, {x * .1f, wheelHeight + .2f, wheelSide - 1.15f}, .16f, .13f, 6, timber);
+    b.cylinder({-.75f, wheelHeight - .42f, wheelSide - 1.15f}, {.8f, wheelHeight - .32f, wheelSide - 1.15f}, .12f, .12f, 5, timber);
+    for (int i = 0; i < 7; ++i) b.box({3.f + .06f * chance(i), .52f, -hz - .5f - .34f * float(i)}, {.62f + .08f * chance(i * 3), .05f, .15f}, plank * (.75f + .3f * chance(i * 5)));
+    for (const float z : {-hz - .5f, -hz - 2.6f}) for (const float x : {2.5f, 3.55f}) b.cylinder({x, -3.f, z}, {x + .04f, x > 3.f ? 1.55f : .55f, z}, .09f, .08f, 5, timber);
+    b.cylinder({3.58f, 1.5f, -hz - .4f}, {3.6f, 1.38f, -hz - 2.7f}, .055f, .055f, 4, timber);
+    for (const float e : {-1.f, 1.f}) b.cylinder({-3.9f, -3.f, wheelSide + 1.f * e}, {-3.86f, 1.25f, wheelSide + 1.f * e}, .13f, .11f, 5, timber);
+    b.cylinder({-3.88f, 1.1f, wheelSide - 1.2f}, {-3.88f, 1.2f, wheelSide + 1.2f}, .11f, .11f, 5, timber);
+    for (int i = 0; i < 4; ++i) b.box({-3.9f, -.05f, wheelSide - .66f + .44f * float(i)}, {.05f, .58f, .2f}, plank * (.55f + .2f * chance(i)));
+    b.cylinder({-3.9f, .5f, wheelSide}, {-3.87f, 1.75f, wheelSide}, .06f, .05f, 4, timber);
+
+    // Und nun das Alter: Alles über dem Sockel lehnt sich zum Wasser hin, verdreht sich etwas und wölbt sich
+    auto& v = b.data.vertices;
+    for (std::size_t i = 0; i < v.size(); i += fuhgl::render::MeshData::kFloatsPerVertex) {
+        const float up = std::max(0.f, v[i + 1] - floor), x = v[i], z = v[i + 2];
+        if (up <= 0.f) continue;
+        const float turn = .012f * up;
+        v[i] = x + z * turn + .055f * up + .05f * std::sin(1.3f * v[i + 1]);
+        v[i + 2] = z - x * turn - .035f * up + .06f * std::sin(.9f * x + v[i + 1]);
+        v[i + 1] += .05f * std::sin(.8f * x + .4f) + .025f * x * std::min(1.f, up); // eine Ecke hat sich gesetzt
+    }
+    return std::move(b.data);
+}
+
+/// Das Mühlrad allein, ein wenig windschief. Eine Schaufel weiter sieht es wieder gleich aus: acht Bilder genügen.
+inline Frames millWheelFrames(int count = 8) {
+    constexpr int blades = 12;
+    constexpr float step = 6.2831853f / float(blades);
+    const Vec3 foam{.90f, .96f, 1.f};
+    Frames frames;
+    for (int k = 0; k < count; ++k) {
+        Builder b;
+        const float turn = step * float(k) / float(count);
+        const auto at = [&](float angle, float radius, float side) {
+            const float y = -radius * std::cos(angle);
+            return Vec3{radius * std::sin(angle), wheelHeight + y, wheelSide + side + .045f * y};
+        };
+        for (int i = 0; i < blades; ++i) {
+            const float a = turn + step * float(i);
+            for (const float side : {-.55f, .55f}) {
+                const float in = wheelRadius - .54f, out = wheelRadius - .2f;
+                const Vec3 rim[8] = {at(a, in, side - .07f), at(a + step, in, side - .07f), at(a + step, out, side - .07f), at(a, out, side - .07f),
+                                     at(a, in, side + .07f), at(a + step, in, side + .07f), at(a + step, out, side + .07f), at(a, out, side + .07f)};
+                b.hexa(rim, plank * .85f);
+                const Vec3 joint[8] = {at(a - .05f, in - .05f, side - .1f), at(a + .05f, in - .05f, side - .1f), at(a + .05f, out + .03f, side - .1f), at(a - .05f, out + .03f, side - .1f),
+                                       at(a - .05f, in - .05f, side + .1f), at(a + .05f, in - .05f, side + .1f), at(a + .05f, out + .03f, side + .1f), at(a - .05f, out + .03f, side + .1f)};
+                b.hexa(joint, timber); // Lasche über dem Stoß
+                if (i % 2 == 0) b.cylinder(at(a, .1f, side), at(a, wheelRadius - .42f, side), .10f, .08f, 5, timber);
+            }
+            const float w = .035f, under = std::cos(a);
+            const Vec3 blade[8] = {at(a - w, wheelRadius - .66f, -.68f), at(a + w, wheelRadius - .66f, -.68f), at(a + w, wheelRadius + .04f, -.68f), at(a - w, wheelRadius + .04f, -.68f),
+                                   at(a - w, wheelRadius - .66f, .68f), at(a + w, wheelRadius - .66f, .68f), at(a + w, wheelRadius + .04f, .68f), at(a - w, wheelRadius + .04f, .68f)};
+            b.hexa(blade, under > .2f ? timber * .85f : plank);
+            if (std::sin(a) > .1f && under > -.35f && under < .85f) // Tropfen von den nassen Schaufeln
+                for (int n = 0; n < 3; ++n) b.box(at(a, wheelRadius - .1f, -.45f + .42f * float(n)) - Vec3{0, .3f + .12f * float((k + i + n) % 3), 0}, {.03f, .09f, .03f}, foam);
+        }
+        for (const float side : {-.72f, .72f}) b.cylinder(at(0, 0, side - .1f), at(0, 0, side + .1f), .36f, .36f, 8, iron);
+        for (int n = 0; n < 11; ++n) { // Gischt hinter dem Rad, bei jedem Bild anders
+            const float t = float((n * 5 + k * 3) % 8) / 8.f;
+            b.box({.5f + 2.1f * t, -.62f + .34f * std::sin(3.14f * t) + .05f * float(n % 3), wheelSide - .6f + .12f * float(n)}, Vec3{.13f, .06f, .1f} * (1.1f - .6f * t), foam);
         }
         frames.push_back(std::move(b.data));
     }

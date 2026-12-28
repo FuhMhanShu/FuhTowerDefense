@@ -5,6 +5,7 @@
 #include "held.hpp"
 #include "journey.hpp"
 #include "lairs.hpp"
+#include "land.hpp"
 #include "loot.hpp"
 #include "placing.hpp"
 #include "plans.hpp"
@@ -40,6 +41,14 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<Journey>([&](entity::Entity, const Journey& value) { out.obj["journey"] = writeKept(value); });
                 registry.each<Clock>([&](entity::Entity, const Clock& value) { out.obj["clock"] = writeKept(value); });
                 registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& value) { out.obj["hero"] = writeKept(value); });
+                registry.each<Land>([&](entity::Entity, const Land& value) { out.obj["land"] = writeKept(value); });
+                if (leaving) registry.each<LandGo>([&](entity::Entity, const LandGo& go) { // drüben steht sie an derselben Stelle
+                    Json hero = out.obj["hero"];
+                    if (go.rested || !hero.isObject() || hero.at("health").number <= 0.0) hero = jsonObject();
+                    for (const auto& [key, value] : {std::pair{"x", go.feet.x}, {"y", go.feet.y}, {"z", go.feet.z}, {"yaw", go.yaw}}) hero.obj[key] = json(double(value));
+                    if (go.goal) for (const auto& [key, value] : {std::pair{"toX", go.goal->x}, {"toY", go.goal->y}, {"toZ", go.goal->z}}) hero.obj[key] = json(double(value));
+                    out.obj["hero"] = std::move(hero);
+                });
                 registry.each<Growth>([&](entity::Entity, const Growth& value) { out.obj["growth"] = writeKept(value); });
                 registry.each<Rage>([&](entity::Entity, const Rage& value) { out.obj["rage"] = writeKept(value); });
                 registry.each<Endless>([&](entity::Entity, const Endless& value) { out.obj["endless"] = writeKept(value); });

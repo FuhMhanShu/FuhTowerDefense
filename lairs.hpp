@@ -67,6 +67,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
     using namespace fuhgame;
     return {{"tower-defense.lairs", entity::Phase::Fixed, -1, {entity::ComponentAccess::write<Lairs>()}},
             [](entity::Registry& registry, const entity::SystemStep&) {
+                if (onLand(registry)) return;
                 const bool crypt = currentLevel(registry).dungeon;
                 const int way = wayOf(currentLevel(registry).id);
                 const int cellar = crypt && way < 0 ? std::max(0, cellarOf(currentLevel(registry).id)) : -1;
@@ -201,6 +202,7 @@ inline fuhgame::project::NativeSystem lairSystem() {
 
 /// Meldung, solange es eine gibt, sonst wie viele Fundorte noch unberührt sind.
 inline std::string lairText(const fuhgame::entity::Registry& registry) {
+    if (onLand(registry)) return {};
     const bool crypt = currentLevel(registry).dungeon;
     const int way = wayOf(currentLevel(registry).id);
     Lairs lairs;

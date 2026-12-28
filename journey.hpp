@@ -206,7 +206,7 @@ inline bool heldHere(const fuhgame::entity::Registry& registry) {
 }
 
 /// Die Uhr gehört zu einem Ort; unterwegs steht sie.
-inline bool onTheWay(const fuhgame::entity::Registry& registry) { return wayOf(currentLevel(registry).id) >= 0; }
+inline bool onTheWay(const fuhgame::entity::Registry& registry) { return wayOf(currentLevel(registry).id) >= 0 || onLand(registry); }
 /// Unerkundete Dungeons zwischen zwei Orten.
 inline std::vector<int> waysBetween(const Journey& journey, const std::string& from, const std::string& to) {
     const auto route = routeBetween(placeOf(from), placeOf(to));
@@ -232,7 +232,8 @@ constexpr std::array<const char*, 9> placeParts{"clock", "waves", "loot", "lairs
 
 /// Vor dem ersten Schritt eines Levels: legt den verlassenen Ort ab und holt den neuen hervor. Ein Dungeon gehört zum Ort darüber.
 inline Json keepPlaces(Json all, const fuhgame::runtime::CurrentLevel& level) {
-    if (level.dungeon || placeOf(level.id) < 0) return all;
+    const bool outside = isLand(level.id); // der Ort dahinter bleibt, wie er ist
+    if (!outside && (level.dungeon || placeOf(level.id) < 0)) return all;
     if (!all.isObject()) all = jsonObject();
     Journey journey;
     if (all.contains("journey")) readKept(all.at("journey"), journey);
@@ -254,6 +255,10 @@ inline Json keepPlaces(Json all, const fuhgame::runtime::CurrentLevel& level) {
     if (!journey.next.empty()) { // aus einem Dungeon am Weg: Wer dort fiel, kommt am Ziel wieder zu sich
         journey.next.clear();
         if (all.contains("hero") && all.at("hero").at("health").number <= 0.0) all.obj.erase("hero");
+    }
+    if (outside) {
+        all.obj["journey"] = writeKept(journey);
+        return all;
     }
     if (!first && (journey.here != level.id || journey.lost.count(level.id))) all.obj.erase("hero"); // unterwegs ausgeruht
     if (!first && journey.here != level.id) {

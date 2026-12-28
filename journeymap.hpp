@@ -4,6 +4,7 @@
 
 #include "daycycle.hpp"
 #include "journey.hpp"
+#include "land.hpp"
 #include "plans.hpp"
 #include "slots.hpp"
 #include "walls.hpp"
@@ -99,6 +100,8 @@ inline fuhgame::project::NativeSystem journeySystem() {
                     now.chosen.clear();
                     if (!day) now.message = "Reisen geht nur am Tag";
                 }
+                if (clock.pushed("walk") && day && health > 0.f && !now.forced && !now.leaving) // durchs Tor hinaus
+                    if (const auto* gate = land.gateOf(level); gate && goLand(registry, *gate)) now.leaving = true;
                 if (!now.open || now.leaving) return;
                 if (now.chosen.empty()) { // der nächste Hilferuf, sonst hier
                     now.chosen = level;
@@ -138,6 +141,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     const Place& here = places[std::size_t(placeOf(level))];
     if (clock.phase == Phase::Day && now.time < 14.0 && waves.nights == 0 && !now.held.count(level))
         hud.guide = fuhgame::hud::HudGuide{"map", "Hilferuf aus " + here.name, here.call, waves.nights, lastDay()};
+    if (clock.phase == Phase::Day && !now.forced && land.gateOf(level)) hud.corner.push_back({"walk", "learn-1", "Ins Land"});
     if (!now.open) return;
 
     using fuhgl::math::Vec3;

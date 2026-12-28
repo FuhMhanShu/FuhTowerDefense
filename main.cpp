@@ -12,6 +12,7 @@
 #include "journeymap.hpp"
 #include "hud.hpp"
 #include "lairs.hpp"
+#include "land.hpp"
 #include "loading.hpp"
 #include "loot.hpp"
 #include "models.hpp"
@@ -51,6 +52,16 @@ static fuhgame::project::NativeSystem outdoors(fuhgame::project::NativeSystem sy
     return system;
 }
 
+/// Mehr als 120 Zeichen je Zeile lehnt die Engine ab, dann stünde das Spiel still.
+static void shortened(std::vector<std::string>& lines) {
+    for (auto& line : lines) {
+        if (line.size() <= 120) continue;
+        std::size_t end = 117;
+        while (end > 0 && (static_cast<unsigned char>(line[end]) & 0xC0) == 0x80) --end;
+        line = line.substr(0, end) + "...";
+    }
+}
+
 int main(int argc, char** argv) {
     using namespace fuhgame;
     std::string error;
@@ -63,6 +74,10 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    if (!towerdefense::loadLand(folder, error)) {
+        std::cerr << "Offene Welt ungültig: " << error << '\n';
+        return 1;
+    }
     towerdefense::siedlung::file() = (folder / towerdefense::siedlung::file()).string();
 
     // Splash is a desktop-only presentation; editor and automated CLI runs
@@ -105,6 +120,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::storySystem());
     module.systems.push_back(towerdefense::lairSystem());
     module.systems.push_back(towerdefense::cryptSystem());
+    module.systems.push_back(towerdefense::landSystem());
     module.systems.push_back(towerdefense::tutorialSystem());
     module.systems.push_back(outdoors(towerdefense::journeySystem()));
     module.state = towerdefense::nativeState();
@@ -129,6 +145,13 @@ int main(int argc, char** argv) {
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
+        if (towerdefense::onLand(registry)) {
+            lines.push_back(towerdefense::landText(registry));
+            if (const auto task = towerdefense::landTask(registry); !task.empty()) lines.push_back(task);
+            lines.push_back(towerdefense::heroText(registry));
+            shortened(lines);
+            return lines;
+        }
         if (towerdefense::currentLevel(registry).dungeon) {
             lines.push_back(towerdefense::lairText(registry));
             lines.push_back(towerdefense::heroText(registry));
@@ -150,12 +173,7 @@ int main(int argc, char** argv) {
         if (const auto plans = towerdefense::currentPlans(registry).found.size(); plans > 0) loot.front() += ", Baupläne " + std::to_string(plans) + "/" + std::to_string(towerdefense::planKinds.size());
         if (const auto rage = towerdefense::rageText(registry); !rage.empty()) loot.front() += ", " + rage;
         for (auto& line : loot) lines.push_back(std::move(line));
-        for (auto& line : lines) { // mehr als 120 Zeichen lehnt die Engine ab, dann stünde das Spiel still
-            if (line.size() <= 120) continue;
-            std::size_t end = 117;
-            while (end > 0 && (static_cast<unsigned char>(line[end]) & 0xC0) == 0x80) --end;
-            line = line.substr(0, end) + "...";
-        }
+        shortened(lines);
         while (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
         return lines;
     };

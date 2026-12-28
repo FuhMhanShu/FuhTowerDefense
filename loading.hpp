@@ -39,12 +39,17 @@ inline LoadingScreens readLoadingScreens(const std::filesystem::path& folder) {
 
 inline fuhgame::hud::HudLoading loadingScreen(const LoadingScreens& screens, const std::filesystem::path& folder, const std::string& level) {
     fuhgame::hud::HudLoading view;
+    static std::string before;
+    view.quiet = isLand(level) && isLand(before); // zu Fuß weiter: Das letzte Bild bleibt stehen
+    before = level;
+    if (view.quiet) return view;
     view.style = comicStyle();
     view.title = "Call of the Vogt";
-    if (const auto found = screens.levels.find(level); found != screens.levels.end()) view.title = found->second.first, view.subtitle = found->second.second;
+    const std::string shown = isLand(level) ? "land" : level;
+    if (const auto found = screens.levels.find(shown); found != screens.levels.end()) view.title = found->second.first, view.subtitle = found->second.second;
     static std::size_t next = std::size_t(std::chrono::system_clock::now().time_since_epoch() / std::chrono::seconds(1)); // jedes Mal ein anderer
     if (!screens.hints.empty()) view.hint = "Tipp: " + screens.hints[next++ % screens.hints.size()];
-    view.image = fuhgame::hud::loadHudPicture((folder / "assets/hud" / ("laden-" + level + ".jpg")).string(), "laden");
+    view.image = fuhgame::hud::loadHudPicture((folder / "assets/hud" / ("laden-" + shown + ".jpg")).string(), "laden");
     return view;
 }
 

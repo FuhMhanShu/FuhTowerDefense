@@ -45,6 +45,9 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
                 {{.88f, .84f, .74f}, "plain"}, {{.95f, .70f, .20f}, "plain"}, {{.80f, .16f, .12f}, "cloth"}, {{.93f, .87f, .70f}, "cloth"}};
     if (is({"dorflinde", "brunnenhaus", "berghuette"}))
         return {{{.52f, .50f, .46f}, "rock"}, {{.40f, .39f, .37f}, "rock"}, {{.36f, .62f, .16f}, "leaves"}, {{.42f, .26f, .13f}, "timber"}, {{.336f, .208f, .104f}, "planks"}, {{.86f, .70f, .34f}, "timber"}, {{.45f, .95f, 1.f}, "glow"}, flame};
+    if (is({"water-mill", "mill-wheel"})) // Bretter, behauene Balken, Wackersteine, Stroh; Gischt und Mehlsäcke
+        return {{{.52f, .36f, .22f}, "planks"}, {{.33f, .19f, .10f}, "timber"}, {{.50f, .48f, .44f}, "rock"}, {{.36f, .46f, .20f}, "leaves"}, {{.66f, .54f, .33f}, "thatch"}, {{.48f, .37f, .21f}, "thatch"},
+                {{.97f, .96f, .92f}, "cloth"}, {{.90f, .96f, 1.f}, "plain"}, {{.22f, .23f, .26f}, "iron"}, {{.06f, .045f, .035f}, "plain"}, {{.20f, .30f, .40f}, "plain"}, {{.22f, .52f, .26f}, "planks"}, {{.88f, .72f, .34f}, "cloth"}, flame};
     if (is({"blumenwiese"})) return {};
     if (is({"drei-kreuze", "topasfelsen", "hoher-stein"}))
         return {{{.52f, .50f, .46f}, "rock"}, {{.40f, .39f, .37f}, "rock"}, {{.27f, .33f, .16f}, "leaves"}, {{.42f, .26f, .13f}, "timber"}, {{.336f, .208f, .104f}, "planks"}, {{1.f, .62f, .08f}, "glow"}, flame};
