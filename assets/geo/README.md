@@ -41,3 +41,8 @@ Quellen: © OpenStreetMap contributors (ODbL); GeoSN, dl-de/by-2-0, Daten verän
 ## Elsterberg
 
 `elsterberg.png`, `elsterberg.json` und `elsterberg_features.json`: wie bei der Osterburg, erzeugt mit `python3 tools/make_elsterberg.py`.
+
+## Offene Welt
+
+`land-SSZZ.png`, `.json` und `_features.json` (84 Abschnitte, je 800 × 800 m, 1 Pixel = 2 m), erzeugt mit `python3 tools/make_land.py`, Stand 28.12.2026.
+Quellen: Terrain Tiles (Höhen), © OpenStreetMap contributors (ODbL), verkleinert und verändert. Siehe [Offenes Vogtland](../../docs/concepts/offene-welt.md#das-land).

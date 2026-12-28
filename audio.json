@@ -154,6 +154,10 @@
     "prince.comes": {"files": ["assets/audio/fuerst-kommt-1.ogg"], "gain": 0.8, "pitchSpread": 0},
     "prince.rage": {"files": ["assets/audio/koenig-bruellen-1.ogg", "assets/audio/koenig-bruellen-2.ogg"], "gain": 0.8, "pitch": 1.15, "pitchSpread": 0},
     "king.rage": {"files": ["assets/audio/koenig-bruellen-1.ogg", "assets/audio/koenig-bruellen-2.ogg"], "gain": 0.8, "pitchSpread": 0},
+    "horse.snort": {"files": ["assets/audio/pferd-1.ogg", "assets/audio/pferd-2.ogg", "assets/audio/pferd-3.ogg"], "gain": 0.4, "cooldown": 3, "bus": "ambient"},
+    "mill.turns": {"files": ["assets/audio/muehlrad-1.ogg", "assets/audio/muehlrad-2.ogg", "assets/audio/muehlrad-3.ogg"], "gain": 0.55, "near": 12, "far": 60, "cooldown": 1, "bus": "ambient"},
+    "errand.taken": {"files": ["assets/audio/auftrag-neu-1.ogg"], "gain": 0.6, "pitchSpread": 0},
+    "errand.done": {"files": ["assets/audio/auftrag-erledigt-1.ogg"], "gain": 0.7, "pitchSpread": 0},
     "ui.click": {"files": ["assets/audio/klick-1.ogg", "assets/audio/klick-2.ogg"], "gain": 0.5},
     "ui.denied": {"files": ["assets/audio/nein-1.ogg"], "gain": 0.6},
     "ui.mode": {"files": ["assets/audio/modus-1.ogg"], "gain": 0.4}

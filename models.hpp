@@ -12,6 +12,8 @@
 #include "band.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
+#include "wagon.hpp"
+#include "wayside.hpp"
 #include "horde.hpp"
 #include "musikstadt.hpp"
 #include "oberland.hpp"
@@ -48,12 +50,12 @@ inline void standing(fuhgame::project::ModelMesh& model) {
     const auto is = [&](std::initializer_list<const char*> names) {
         return std::any_of(names.begin(), names.end(), [&](const char* name) { return model.name.rfind(name, 0) == 0; });
     };
-    if (is({"farmhouse", "barn", "stable", "siedlung-", "castle-", "ruin-", "hunger-tower"})) model.solid = ModelSolid::Mesh; // die Wände, nicht das Dach mit Überstand als Klotz
-    else if (is({"hedge", "hay-cart", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock", "sitzgruppe"})) {
+    if (is({"farmhouse", "barn", "stable", "siedlung-", "castle-", "ruin-", "hunger-tower", "land-gate"})) model.solid = ModelSolid::Mesh; // die Wände, nicht das Dach mit Überstand als Klotz
+    else if (is({"hedge", "hay-cart", "planwagen", "kobelwagen", "zaun-", "mauer-niedrig", "hecke", "auto-", "gewaechshaus", "pool", "trampolin", "tonnen", "paddock", "sitzgruppe"})) {
         model.solid = ModelSolid::Box;
         model.stand = ModelStand::Lean;
     } else if (is({"haystack", "wohnmobil", "glocke"})) model.solid = ModelSolid::Box;
-    else if (model.name == "windmill") model.solid = ModelSolid::Mesh;
+    else if (is({"windmill", "water-mill"})) model.solid = ModelSolid::Mesh;
     else if (is({"field-tools", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch",
              "stumpf", "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
     else if (model.name == "lantern") model.stand = ModelStand::Follow; // steht neben dem Weg
@@ -92,7 +94,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     const auto ruinHigh = elsterberg::ruinWall(false), ruinLow = elsterberg::ruinWall(true), hunger = elsterberg::hungerTower();
     const auto tall = elsterberg::ruinTower(9.5f, 3.f, 1), stump = elsterberg::ruinTower(5.6f, 2.8f, 4), rebuilt = elsterberg::ruinTower(7.f, 1.4f, 2, true);
     const auto palas = elsterberg::palas(), chapel = elsterberg::chapel(), well = elsterberg::well();
-    const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody();
+    const auto house = farm::farmhouse(0), house2 = farm::farmhouse(1), house3 = farm::farmhouse(2), barn = farm::barn(), stable = farm::stable(), mill = farm::millBody(), landGate = wayside::gate();
     const auto wall = barriers::stoneWall(), ruin = barriers::stoneWall(true);
     const auto glowing = [](const char* name, std::vector<fuhgl::render::MeshData> frames, fuhgl::math::Vec3 light, bool beside = false) {
         Model model{name, std::move(frames), 0.f};
@@ -212,8 +214,17 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"barn", {barn.rest}, 0.f, barn.surface, "wood"},
             Model{"stable", {stable.rest}, 0.f, stable.surface, "wood"},
             Model{"windmill", farm::millFrames(mill.rest), 0.f, mill.surface, "wood"},
+            Model{"water-mill", {farm::waterMillBody()}, 0.f}, Model{"mill-wheel", farm::millWheelFrames(), 0.f},
+            Model{"land-gate", {landGate.rest}, 0.f, landGate.surface, "stone"}, // offene Welt, siehe wayside.hpp
+            glowing("sign-errand", wayside::sign(false), {.30f, .20f, .02f}, false),
+            glowing("sign-deliver", wayside::sign(true), {.30f, .20f, .02f}, false),
+            glowing("lost-thing", wayside::lostThing(), {.10f, .07f, .02f}, false),
             Model{"haystack", {farm::haystack()}, 0.f},
             Model{"hay-cart", {farm::cart()}, 0.f},
+            Model{"planwagen", {wagon::covered()}, 0.f}, Model{"kobelwagen", {wagon::coach()}, 0.f},
+            Model{"horse", wagon::horse({.46f, .27f, .15f}, {.12f, .09f, .07f}, false), 0.f}, Model{"horse-walk", wagon::horse({.46f, .27f, .15f}, {.12f, .09f, .07f}, false, true), 1.5f},
+            Model{"horse-grey", wagon::horse({.70f, .69f, .66f}, {.36f, .35f, .34f}, false), 0.f}, Model{"horse-grey-walk", wagon::horse({.70f, .69f, .66f}, {.36f, .35f, .34f}, false, true), 1.5f},
+            Model{"horse-team", wagon::horse({.46f, .27f, .15f}, {.12f, .09f, .07f}, true), 0.f}, Model{"horse-team-2", wagon::horse({.24f, .16f, .11f}, {.70f, .62f, .46f}, true), 0.f},
             Model{"field-tools", {farm::tools()}, 0.f},
             Model{"paddock", {farm::paddock()}, 0.f},
             Model{"garden", {farm::garden()}, 0.f},

@@ -42,11 +42,16 @@ template <class T> T kept(const fuhgame::entity::Registry& registry, const char*
     return value;
 }
 
+inline bool isLand(const std::string& level) { return level.rfind("land-", 0) == 0; }
+
 inline fuhgame::runtime::CurrentLevel currentLevel(const fuhgame::entity::Registry& registry) {
     fuhgame::runtime::CurrentLevel level;
     registry.each<fuhgame::runtime::CurrentLevel>([&](fuhgame::entity::Entity, const fuhgame::runtime::CurrentLevel& value) { level = value; });
+    level.dungeon = level.dungeon || isLand(level.id); // unterwegs wird nicht gebaut und keine Horde kommt, wie unter der Erde
     return level;
 }
+/// Zu Fuß zwischen den Orten (land.hpp).
+inline bool onLand(const fuhgame::entity::Registry& registry) { return isLand(currentLevel(registry).id); }
 
 /// Das Tutorial (tutorial.hpp): eigene Nacht, die Uhr wartet, danach beginnt das Spiel frisch.
 constexpr const char* tutorialLevel = "milmesgrund";

@@ -1136,6 +1136,7 @@
     "grid": 401,
     "worldSize": 800,
     "landscape": {
+      "roadWear": 1,
       "era": "medieval",
       "trees": 4300,
       "bushes": 4200,
@@ -1145,6 +1146,7 @@
       "treeSize": 1.5,
       "variants": 3,
       "grass": 150000,
+      "flowers": 15000,
       "clearRadius": 10,
       "wind": 6,
       "windDirection": 100,
@@ -1172,28 +1174,28 @@
         },
         {
           "crop": "wheat",
-          "x": -268.8,
-          "z": -107.4,
-          "width": 56.2,
+          "x": -269.4,
+          "z": -107.5,
+          "width": 55.0,
           "length": 84.0,
           "turn": 346.7,
           "seed": 3837
         },
         {
           "crop": "wheat",
-          "x": -85.7,
-          "z": -119.5,
-          "width": 22.8,
-          "length": 45.7,
+          "x": -85.3,
+          "z": -114.7,
+          "width": 20.0,
+          "length": 36.5,
           "turn": 168.1,
           "seed": 7751
         },
         {
           "crop": "strips",
-          "x": 18.7,
-          "z": -345.0,
-          "width": 24.1,
-          "length": 45.1,
+          "x": 18.5,
+          "z": -343.9,
+          "width": 22.0,
+          "length": 44.0,
           "turn": 54.8,
           "seed": 9969
         }

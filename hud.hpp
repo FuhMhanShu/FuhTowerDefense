@@ -422,6 +422,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "map"; }), hud.corner.end());
     }
     if (!dungeon) rageHud(registry, hud);
+    if (onLand(registry)) landHud(registry, hud);
     if (!dungeon) journeyHud(registry, hud);
     storyHud(registry, hud);
     endlessHud(registry, hud);

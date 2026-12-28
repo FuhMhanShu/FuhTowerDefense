@@ -865,3 +865,46 @@ def _(i):
     ice = band(noise(1.8, 925), 1800, 8000) * curve(1.8, (0, 0), (.12, 1), (.6, .45), (1.8, 0))
     parts = [(metal(2100 + 330 * k, .8, 926 + k, .2), .08 + .11 * k, .3) for k in range(7)]
     return mix(2.2, (whoosh(1.2, 300, 5200, 924, .3), 0, .6), (ice, 0, .45), *parts)
+
+
+# ---- Offene Welt ----
+@effect('muehlrad', 3, .8)
+def _(i):
+    out = np.zeros(int(3.3 * RATE))  # Wasser rauscht durchs Rad, jede Schaufel platscht, die Welle knarrt
+    rush = band(noise(3.3, 940 + i), 260, 2600) * curve(3.3, (0, 0), (.5, .8), (2.7, .8), (3.3, 0)) * (1 + .3 * np.sin(2 * np.pi * 1.05 * seconds(3.3) + i))
+    place(out, rush, 0, .5)
+    r = rng(943 + i)
+    for k in range(4):
+        at = .2 + .72 * k + r.uniform(-.04, .04)
+        place(out, band(noise(.35, 950 + 10 * i + k), 350, 3600) * np.exp(-seconds(.35) / .09), at, .55)
+        place(out, wood(.55, .2, 980 + 10 * i + k), at + .02, .35)
+    place(out, creak(.5, 16, 34, 990 + i), .9 + .4 * i, .35)
+    return out
+
+
+@effect('auftrag-neu', 1, .8)
+def _(i):
+    out = np.zeros(int(1.3 * RATE))  # Pergament, dann zwei gezupfte Töne
+    place(out, band(noise(.3, 995), 1500, 7000) * curve(.3, (0, 0), (.05, 1), (.14, .3), (.2, .8), (.3, 0)), 0, .25)
+    for k, n in enumerate(('d4', 'a4')): place(out, pluck(hertz(note(n)), 1., .5, .996, 996 + k), .16 + .13 * k, .6)
+    return mono(reverb(out, .2, size=1., dark=5000))
+
+
+@effect('auftrag-erledigt', 1, .85)
+def _(i):
+    out = np.zeros(int(2. * RATE))
+    for k, n in enumerate(('d4', 'f#4', 'a4', 'd5')): place(out, pluck(hertz(note(n)), 1.3, .6, .996, 1001 + k), .1 * k, .55)
+    place(out, coins(5, .4, 1006), .5, .35)
+    return mono(reverb(out, .25, size=1.3, dark=6000))
+
+
+@effect('pferd', 3, .8)
+def _(i):
+    length = (.9, .7, 1.1)[i]
+    out = np.zeros(int((length + .5) * RATE))  # Schnauben: Luft durch flatternde Nüstern, dann ein Huf
+    t = seconds(length)
+    flutter = .5 + .5 * np.sin(2 * np.pi * np.cumsum(30 - 13 * t / length) / RATE + i)
+    air = band(noise(length, 1010 + i), 180, 2400) * (.25 + .75 * flutter ** 2) * curve(length, (0, 0), (.05, 1), (length * .5, .7), (length, 0))
+    place(out, air, 0, .7)
+    place(out, wood(.25, .1, 1020 + i), length + .1, .4)
+    return out

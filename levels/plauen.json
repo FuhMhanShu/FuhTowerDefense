@@ -1158,6 +1158,7 @@
     "grid": 401,
     "worldSize": 800,
     "landscape": {
+      "roadWear": 1,
       "era": "medieval",
       "trees": 2600,
       "bushes": 2600,
@@ -1167,6 +1168,7 @@
       "treeSize": 1.5,
       "variants": 3,
       "grass": 150000,
+      "flowers": 15000,
       "clearRadius": 10,
       "wind": 6,
       "windDirection": 100,
@@ -1203,10 +1205,10 @@
         },
         {
           "crop": "rye",
-          "x": -134.3,
-          "z": -182.7,
-          "width": 36.8,
-          "length": 62.4,
+          "x": -134.8,
+          "z": -183.3,
+          "width": 36.0,
+          "length": 61.0,
           "turn": 9.8,
           "seed": 3441
         },

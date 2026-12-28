@@ -154,7 +154,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                 moment.tutorial = tutorial;
                 registry.each<Tutorial>([&](entity::Entity, const Tutorial& value) { moment.tutorialEnd = value.step == Tutorial::Leave; });
                 moment.day = day;
-                moment.cellar = level.dungeon;
+                moment.cellar = level.dungeon && !onLand(registry);
                 moment.held = !level.dungeon && journey.held.count(level.id) > 0;
                 moment.bell = journey.bell;
                 moment.places = int(journey.held.size());

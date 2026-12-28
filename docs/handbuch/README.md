@@ -9,6 +9,7 @@ Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den v
 | Kapitel | Inhalt |
 | --- | --- |
 | [Reise](reise.md) | Karte des Vogtlands, Hilferufe, Dungeons am Weg, gehaltene und gefallene Orte |
+| [Zu Fuß durchs Land](land.md) | die offene Welt: Tore, Dörfer, kleine Aufträge, Rudel, Truhen |
 | [Geschichte](geschichte.md) | Gespräche, die Teile der Glocke, der Moosmann, das Ende |
 | [Hordensturm](hordensturm.md) | Endlosmodus: Nächte ohne Ende, Belohnungen, Rekorde |
 | [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |

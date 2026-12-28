@@ -50,6 +50,7 @@ inline Heard listen(const fuhgame::entity::Registry& registry) {
 }
 
 inline std::string trackOf(const fuhgame::entity::Registry& registry, const Heard& now) {
+    if (onLand(registry)) return "tag";
     if (currentLevel(registry).dungeon) return "gruft";
     if (now.king) return "koenig";
     if (const int at = placeOf(currentLevel(registry).id); now.clock.phase == Phase::Night && at >= 0 && !places[std::size_t(at)].music.empty()) return places[std::size_t(at)].music;
