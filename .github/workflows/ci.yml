@@ -137,6 +137,12 @@ jobs:
           grep -q "Travel: adorf at held" lost.log
           grep -q "Native HUD: Türme: 0" lost.log
           grep -Eq "Native HUD: Besiegt: 0, durchgebrochen: 0, Leben 5," lost.log
+          # Offene Welt: hinüber in den Nachbarabschnitt und zurück; er ist vorbereitet, und niemand wartet auf ihn.
+          timeout 400 build/fuh_tower_defense . --quality standard --level land-0310 --pick wait:30,go:-66/-335,wait:1100,live:20,wait:6500,go:-66/340,live:20,wait:2000 2>&1 | tee land.log
+          test "$(grep -c "^Groundwork: [1-9]" land.log)" = 2
+          grep -q "Level land-0309 was built ahead" land.log
+          grep -q "^Travel: land-0310" land.log
+          if grep -Eq "unable to|Never shown|Cannot" land.log; then exit 1; fi
           # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
           start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
           Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")

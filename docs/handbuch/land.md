@@ -28,4 +28,4 @@ Fällt Wilma, wacht sie im nächsten Dorf auf, das sie schon kennt.
 ## Wie groß ist das?
 
 4,5 mal 7,7 Kilometer in 84 Abschnitten, mit 16 großen Orten und über 280 Dörfern und Mühlen. Von Adorf nach Greiz läufst du auf direktem Weg rund 20 Minuten, mit
-Aufträgen ein paar Stunden. Beim Wechsel in den nächsten Abschnitt bleibt das Bild kurz stehen.
+Aufträgen ein paar Stunden. Der Übergang in den nächsten Abschnitt geschieht im Laufen.
