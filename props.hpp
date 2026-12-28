@@ -42,7 +42,7 @@ inline fuhgl::render::MeshData chestBody() {
 /// Halbe Tonne auf Höhe 0,7; das Scharnier sitzt hinten.
 inline fuhgl::render::MeshData chestLid() {
     fuhglgraphics::procedural::MeshBuilder m;
-    constexpr int steps = 7;
+    static constexpr int steps = 7;
     const auto rim = [](int i, float r, float x) { const float a = 3.1415927f * float(i) / steps; return Vec3{x, .7f + r * std::sin(a), -r * std::cos(a)}; };
     const auto arch = [&](float x0, float x1, float r, const Vec3& colour) {
         for (int i = 0; i < steps; ++i) {
