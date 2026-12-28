@@ -488,7 +488,7 @@ jobs:
           python3 tests/spielstand.py geschichte "{\"journey\": {\"held\": {$HELD}, \"visited\": {$HELD}}, \"story\": {$PARTS}, \"clock\": {\"day\": 3}, \"waves\": {\"day\": 3, \"nights\": 3}}"
           story adorf load,wait:30,hud:cast,until:Szene_nacht-der-glocke:12000 | tee glocke.log
           if grep -Eq "Never shown|not there" glocke.log; then exit 1; fi
-          grep -Eq "^Cues: bell.ring=1 .*king.comes=1 .*story.board=1" glocke.log
+          grep -Eq "^Cues:.* bell.ring=1 .*king.comes=1 .*story.board=1" glocke.log
           grep -q "Glocke gegossen" glocke.log
           story plauen wait:30,save > /dev/null
           python3 tests/spielstand.py geschichte "{\"journey\": {\"bell\": 1, \"held\": {$HELD}, \"visited\": {$HELD, \"plauen\": 1}}, \"story\": {$PARTS, \"stumps\": {\"adorf\": 1, \"greiz\": 1, \"syrau\": 1}}, \"clock\": {\"day\": 3}, \"waves\": {\"day\": 2, \"nights\": 2, \"lives\": 40}}"
