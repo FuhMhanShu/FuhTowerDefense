@@ -35,7 +35,7 @@ Als Einzelklang passt alles; hier geht es um Zusammenspiel, Lautstärke und Zeit
 | Alle acht Fähigkeiten, Wut und Superkräfte | verständlich mitten in der Schlacht? | |
 | Musik: alle zehn Stücke | Balance, Spielweise, Länge | |
 | Tutorial, Finale in Plauen, Hordensturm, Gewitter, Menüs | noch nicht einmal im Lauf geprüft | |
-| Raspberry Pi 5, Windows, MacBook | Ladezeit und rund 240 MB für Geräusche | |
+| Raspberry Pi 5, Windows, MacBook | Ladezeit und rund 120 MB für Geräusche | |
 
 ## Nicht enthalten
 

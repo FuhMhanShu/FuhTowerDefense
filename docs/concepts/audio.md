@@ -70,7 +70,7 @@ Regen, Donner, Vögel und Grillen erzeugt auch die Engine selbst, Donner passend
 - **Pegel:** Jede Klangfamilie ist so laut wie ihr Vorgänger (`tools/audio/pegel.json`), Spitzen im Master höchstens -1,5 dBTP.
 - **Viele Gegner:** Die Engine spielt höchstens 48 Klänge, der leiseste weicht. `cooldown` begrenzt Häufiges, `every` die Stimmen.
 - **Nähe:** Bis `near` voll, ab `far` still. Als Wilma hört man, was sie hört, beim Bauen das, worauf die Kamera schaut.
-- **Speicher:** Geräusche liegen entpackt im Arbeitsspeicher, zusammen rund 240 MB (früher 64). Dumpfe Klänge haben deshalb eine kleinere Abtastrate. Musik wird gestreamt.
+- **Speicher:** Geräusche liegen entpackt mit 16 Bit je Wert im Arbeitsspeicher, zusammen rund 120 MB. Dumpfe Klänge haben deshalb eine kleinere Abtastrate. Musik wird gestreamt.
 
 ## Ändern
 
