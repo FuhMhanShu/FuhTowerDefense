@@ -43,6 +43,9 @@ inline std::vector<fuhgame::project::ModelMaterial> materials(const std::string&
     if (is({"riesengeige", "musikpavillon"}))
         return {{{.50f, .47f, .43f}, "masonry"}, {{.60f, .57f, .52f}, "rock"}, {{.42f, .26f, .13f}, "planks"}, {{.72f, .30f, .08f}, "timber"}, {{.504f, .21f, .056f}, "timber"}, {{.07f, .05f, .05f}, "plain"},
                 {{.88f, .84f, .74f}, "plain"}, {{.95f, .70f, .20f}, "plain"}, {{.80f, .16f, .12f}, "cloth"}, {{.93f, .87f, .70f}, "cloth"}};
+    if (is({"dorflinde", "brunnenhaus", "berghuette"}))
+        return {{{.52f, .50f, .46f}, "rock"}, {{.40f, .39f, .37f}, "rock"}, {{.36f, .62f, .16f}, "leaves"}, {{.42f, .26f, .13f}, "timber"}, {{.336f, .208f, .104f}, "planks"}, {{.86f, .70f, .34f}, "timber"}, {{.45f, .95f, 1.f}, "glow"}, flame};
+    if (is({"blumenwiese"})) return {};
     if (is({"drei-kreuze", "topasfelsen", "hoher-stein"}))
         return {{{.52f, .50f, .46f}, "rock"}, {{.40f, .39f, .37f}, "rock"}, {{.27f, .33f, .16f}, "leaves"}, {{.42f, .26f, .13f}, "timber"}, {{.336f, .208f, .104f}, "planks"}, {{1.f, .62f, .08f}, "glow"}, flame};
     if (is({"siege"})) { // Holz und Seile wie das Katapult, die Mannschaft wie Zombies

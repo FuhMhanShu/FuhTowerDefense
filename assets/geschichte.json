@@ -641,6 +641,120 @@
    ]
   },
   {
+   "id": "landwuest-ankunft",
+   "when": "arrival",
+   "place": "landwuest",
+   "lines": [
+    [
+     "leute",
+     "Willkommen! Setzt Euch unter die Linde. Der Kuchen ist gleich fertig, die Toten kommen erst heute Abend."
+    ],
+    [
+     "wilma",
+     "Ihr habt Kuchen. Warum war ich nicht zuerst hier?"
+    ],
+    [
+     "leute",
+     "Drei Nächte, mehr kommen hier nicht herauf. Der Berg ist ihnen zu steil."
+    ]
+   ]
+  },
+  {
+   "id": "landwuest-gehalten",
+   "when": "held",
+   "place": "landwuest",
+   "lines": [
+    [
+     "leute",
+     "Kommt mit auf den Wirtsberg! Von dort seht Ihr das ganze Land, für das Ihr Euch so abmüht."
+    ],
+    [
+     "wilma",
+     "So ruhig sieht es von oben aus. Man möchte fast glauben, es wäre schon vorbei."
+    ],
+    [
+     "leute",
+     "Bleibt bis zum Abend. Morgen dürft Ihr wieder die Welt retten."
+    ]
+   ]
+  },
+  {
+   "id": "badelster-ankunft",
+   "when": "arrival",
+   "place": "badelster",
+   "lines": [
+    [
+     "leute",
+     "Trinkt einen Schluck! Schmeckt nach rostigem Nagel, aber morgens tut Euch nichts mehr weh."
+    ],
+    [
+     "wilma",
+     "Das werdet ihr später einmal sehr teuer verkaufen, glaubt mir."
+    ],
+    [
+     "leute",
+     "Wasser verkaufen? Ihr seid ja lustig."
+    ]
+   ]
+  },
+  {
+   "id": "badelster-gehalten",
+   "when": "held",
+   "place": "badelster",
+   "lines": [
+    [
+     "leute",
+     "Die Quelle sprudelt wieder klar. Setzt Euch, streckt die Füße hinein."
+    ],
+    [
+     "wilma",
+     "Nur fünf Minuten."
+    ],
+    [
+     "leute",
+     "Das haben bisher alle gesagt. Der Letzte ist drei Wochen geblieben."
+    ]
+   ]
+  },
+  {
+   "id": "aschberg-ankunft",
+   "when": "arrival",
+   "place": "aschberg",
+   "lines": [
+    [
+     "leute",
+     "Vorsicht, was Ihr hier ruft. Der Berg antwortet."
+    ],
+    [
+     "wilma",
+     "Hallo? Er hat Hallo gesagt. Höflicher als die meisten in Plauen."
+    ],
+    [
+     "leute",
+     "Seit gestern sagt er manchmal auch: Hunger. Das war früher nicht so."
+    ]
+   ]
+  },
+  {
+   "id": "aschberg-gehalten",
+   "when": "held",
+   "place": "aschberg",
+   "lines": [
+    [
+     "leute",
+     "Hört Ihr das?"
+    ],
+    [
+     "wilma",
+     "Ich höre nichts."
+    ],
+    [
+     "leute",
+     "Eben. Die Bank vor der Hütte gehört Euch. Wenn unten alles zu laut wird, wisst Ihr jetzt, wohin."
+    ]
+   ]
+  },
+  {
    "id": "moosmann-ruf",
    "when": "moss",
    "lines": [

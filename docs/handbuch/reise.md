@@ -8,7 +8,7 @@ solange sie offen ist, steht die Zeit.
 ## Ein Ort ruft
 
 1. **Hinreisen:** Ort anklicken, dann **Nach … reisen**. Zuerst ruft Adorf, danach nach und nach alle anderen Orte. Die Reihenfolge bestimmst du.
-2. **Fünf Nächte halten.** Jeder Ort hat eigene Leben, eigene Tage und eigene Bauplätze.
+2. **Fünf Nächte halten,** in den [beschaulichen Orten](oberland.md) nur drei. Jeder Ort hat eigene Leben, eigene Tage und eigene Bauplätze.
 3. **Gehalten:** Der Ort ist sicher, dort kommt keine Nacht mehr. Er schickt dir ab jetzt jeden Morgen Nachschub, wo immer du bist.
 
 <!-- zahlen:nachschub -->
@@ -27,6 +27,9 @@ solange sie offen ist, steht die Zeit.
 | Schöneck | 45 Gold, 4 Holz |
 | Schneckenstein | 25 Gold, 8 Stein |
 | Erlbach | 8 Stein, 4 Eisen |
+| Landwüst | 15 Gold, 10 Holz |
+| Elster | 30 Gold, 2 Eisen |
+| Aschberg | 12 Holz, 4 Stein |
 <!-- /zahlen -->
 
 **Das Ziel ist Plauen im Jahr 1354.** Es ruft, sobald fünf andere Orte gehalten sind und die [Glocke](geschichte.md#die-glocke) gegossen ist. Dort endet die Geschichte. Jeder befreite Ort steht danach auch im [Hordensturm](hordensturm.md) offen.

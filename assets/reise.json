@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "map": {
-    "west": 11.8,
-    "east": 12.52,
-    "south": 50.26,
-    "north": 50.83
+    "west": 11.95,
+    "east": 12.54,
+    "south": 50.215,
+    "north": 50.81
   },
   "places": [
     {
@@ -144,7 +144,7 @@
       "name": "Schöneck",
       "about": "Der Wilde Jäger",
       "lon": 12.328,
-      "lat": 50.392,
+      "lat": 50.4,
       "label": "right",
       "picture": "legend-hunter",
       "needs": 1,
@@ -177,6 +177,45 @@
       "call": "Unterm Hohen Stein singt einer, den man nicht sieht. Seit gestern antwortet ihm jemand mit dem Schwert. Haltet unser Tal fünf Nächte!",
       "thanks": "Das Lied ist zu Ende, und das Tal schläft. Die Steinbrecher arbeiten jetzt für dich.",
       "supply": {"gold": 0, "wood": 0, "stone": 8, "iron": 4}
+    },
+    {
+      "id": "landwuest",
+      "name": "Landwüst",
+      "about": "Dorf mit Weitblick",
+      "lon": 12.34,
+      "lat": 50.25,
+      "label": "left",
+      "picture": "home",
+      "needs": 1,
+      "call": "Bei uns ist es eigentlich zu schön für Untote. Drei Nächte nur, dann gibt es Kuchen unter der Linde. Eigentlich gibt es den auch vorher.",
+      "thanks": "Die Kühe geben wieder Milch, und die Linde steht. Jeden Morgen fährt ein Wagen mit Holz und Butter los. Die Butter ist unterwegs leider weg.",
+      "supply": {"gold": 15, "wood": 10, "stone": 0, "iron": 0}
+    },
+    {
+      "id": "badelster",
+      "name": "Elster",
+      "about": "Dorf an der Quelle",
+      "lon": 12.235,
+      "lat": 50.283,
+      "label": "left",
+      "picture": "legend-spring",
+      "needs": 1,
+      "call": "Unser Wasser schmeckt nach Nagel und macht müde Beine munter. Leider auch tote. Haltet sie drei Nächte von der Quelle fern!",
+      "thanks": "Die Quelle ist sauber. Wer hier badet, bezahlt gern. Ihr badet umsonst.",
+      "supply": {"gold": 30, "wood": 0, "stone": 0, "iron": 2}
+    },
+    {
+      "id": "aschberg",
+      "name": "Aschberg",
+      "about": "Berghütte",
+      "lon": 12.475,
+      "lat": 50.363,
+      "label": "left",
+      "picture": "legend-hut",
+      "needs": 2,
+      "call": "Hier oben sind nur wir, die Ziegen und das Echo. Seit gestern antwortet noch jemand. Bleibt drei Nächte bei uns!",
+      "thanks": "Jetzt antwortet wieder nur der Berg. Die Bank vor der Hütte gehört dir, das Holz auch.",
+      "supply": {"gold": 0, "wood": 12, "stone": 4, "iron": 0}
     }
   ],
   "roads": [
@@ -193,7 +232,10 @@
     ["plauen", "poehl"],
     ["adorf", "schoeneck"],
     ["schoeneck", "schneckenstein"],
-    ["markneukirchen", "erlbach"]
+    ["markneukirchen", "erlbach"],
+    ["markneukirchen", "landwuest"],
+    ["adorf", "badelster"],
+    ["schneckenstein", "aschberg"]
   ],
   "ways": [
     {

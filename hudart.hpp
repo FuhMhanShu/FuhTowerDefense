@@ -317,6 +317,15 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.stroke({.24f, .92f}, {.20f, .16f}, .09f, gold).stroke({.20f, .16f}, {.84f, .30f}, .09f, gold).stroke({.84f, .30f}, {.26f, .92f}, .08f, gold * .8f);
         for (int i = 0; i < 5; ++i) p.stroke({.32f + .09f * float(i), .24f + .02f * float(i)}, {.32f + .085f * float(i), .82f - .095f * float(i)}, .016f, cream);
     });
+    add("legend-spring", [](auto& p) { // Brunnenhaus
+        p.polygon({{.06f, .42f}, {.5f, .06f}, {.94f, .42f}}, bark, .02f).stroke({.18f, .42f}, {.18f, .90f}, .06f, bark).stroke({.82f, .42f}, {.82f, .90f}, .06f, bark);
+        p.polygon({{.28f, .94f}, {.24f, .66f}, {.76f, .66f}, {.72f, .94f}}, stone, .015f).ellipse({.5f, .66f}, {.24f, .06f}, {.45f, .85f, .95f}).stroke({.5f, .64f}, {.5f, .48f}, .05f, {.60f, .92f, 1.f});
+        p.stroke({.5f, .48f}, {.40f, .60f}, .03f, {.60f, .92f, 1.f}).stroke({.5f, .48f}, {.60f, .60f}, .03f, {.60f, .92f, 1.f});
+    });
+    add("legend-hut", [](auto& p) { // Hütte vor einem Berg
+        p.polygon({{.30f, .80f}, {.66f, .08f}, {.98f, .80f}}, stone * .8f, .01f).polygon({{.56f, .28f}, {.66f, .08f}, {.75f, .28f}, {.66f, .34f}}, cream, .005f);
+        p.polygon({{.14f, .92f}, {.14f, .60f}, {.58f, .60f}, {.58f, .92f}}, bark, .01f).polygon({{.05f, .64f}, {.36f, .36f}, {.67f, .64f}}, red * .8f, .015f).polygon({{.29f, .92f}, {.29f, .70f}, {.43f, .70f}, {.43f, .92f}}, straw, .006f);
+    });
     add("violin", [](auto& p) {
         const Vec3 varnish{.80f, .36f, .12f};
         p.stroke({.62f, .38f}, {.90f, .10f}, .07f, dark).ellipse({.36f, .64f}, {.25f, .25f}, varnish).ellipse({.56f, .44f}, {.18f, .18f}, varnish).dot({.45f, .55f}, {.17f, .17f}, varnish);

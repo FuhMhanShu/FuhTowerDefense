@@ -14,6 +14,7 @@ Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den v
 | [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
 | [Gegner](gegner.md) | alle Typen, Stärken und Schwächen |
 | [Sagengestalten](sagen.md) | der Wilde Jäger, der Riese vom Schneckenstein, der Fürst vom Hohen Stein |
+| [Beschauliche Orte](oberland.md) | Landwüst, Elster und Aschberg: drei Nächte zum Durchatmen |
 | [Türme und Skills](tuerme.md) | vier Waffen, bis zu fünf Stufen, Baupläne, Skillbaum |
 | [Mauern, Tore, Gräben](mauern.md) | die Horde lenken und aufhalten |
 | [Fallen](fallen.md) | Rollstein, Ölfass, Balkenfalle |

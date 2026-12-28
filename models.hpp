@@ -14,6 +14,7 @@
 #include "farm.hpp"
 #include "horde.hpp"
 #include "musikstadt.hpp"
+#include "oberland.hpp"
 #include "osterburg.hpp"
 #include "powermodels.hpp"
 #include "storyart.hpp"
@@ -238,6 +239,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     models.push_back(Model{"siege-zombie", std::move(siegeParts.fly), 0.f});
     for (auto& model : figures.get()) models.push_back(std::move(model));
     for (auto& model : others.get()) models.push_back(std::move(model));
+    for (auto& model : oberland::models()) models.push_back(std::move(model));
     for (auto& model : legends.get()) models.push_back(std::move(model));
     Model blaze{"oil-ditch-fire", trapmodels::burningGround(3.3f, .6f, 21, 1.9f), 0.f}; // der verkohlte Graben mit Flammen darin
     for (auto& frame : blaze.frames) fuhgl::render::sculpt::append(frame, barriers::oilDitch(true));
