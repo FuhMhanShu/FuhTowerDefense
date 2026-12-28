@@ -93,9 +93,8 @@ Mehr dazu: [Dokumentation](docs/README.md) und [Entwickler-Doku](docs/entwickler
 
 ## Lizenz
 
-Code, Level und eigene Modelle: [PolyForm Noncommercial 1.0.0](LICENSE), kostenlos für Privatleute, Schulen und andere
-nichtkommerzielle Nutzung. Wer damit Geld verdienen will, braucht eine kostenpflichtige Lizenz: [Wer darf was?](LICENSING.md)
-Für die Engine gilt dasselbe. Geodaten haben eigene Lizenzen, siehe [Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
+Alle Rechte vorbehalten: Das Spiel steht niemandem kostenlos zur Verfügung, jede Nutzung braucht eine bezahlte [Lizenz](LICENSE). [Wer darf was?](LICENSING.md)
+Die Engine bleibt unter PolyForm Noncommercial. Geodaten haben eigene Lizenzen, siehe [Lizenzen und Quellen](CREDITS.md). Kartendaten © OpenStreetMap contributors (ODbL).
 Höhendaten: Terrain Tiles (AWS Open Data, Mapzen/Tilezen), u. a.
 mit EU-DEM/Copernicus. Gelände und Häuser in Plauen: GeoSN, dl-de/by-2-0, Daten verändert.
 

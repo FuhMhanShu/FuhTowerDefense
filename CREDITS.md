@@ -4,7 +4,7 @@ Diese Datei ist die zentrale Quelle für alle Lizenzangaben des Spiels. Stand: 2
 
 ## Was die Spiel-Lizenz abdeckt
 
-Die [PolyForm Noncommercial License 1.0.0](LICENSE) ([Kurzfassung](LICENSING.md)) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
+Die [proprietäre Lizenz des Spiels](LICENSE) (alle Rechte vorbehalten, [Kurzfassung](LICENSING.md)) gilt für den eigenen Code, die Level und Spielregeln, die eigenen Modelle
 (`assets/models/`), die Klänge und die Musik (`assets/audio/`, eigene Arbeit aus `tools/make_audio.py`, keine fremden Aufnahmen) und die Bilder (`docs/images/`). Die Bilder im Handbuch
 und in der Doku stammen aus dem Spiel (`tools/make_images.py`), Konzeptbilder unter `docs/images/vision/` aus Skripten.
 
@@ -74,7 +74,7 @@ Regeln, sobald daraus Spieldaten werden:
 - Powered by [FuhGlGraphics](https://github.com/FuhMhanShu/FuhGlGraphics) by FuhMhanShu
 - Powered by [FuhGLCore](https://github.com/FuhMhanShu/FuhGLCore) by FuhMhanShu
 
-Alle drei stehen wie das Spiel unter PolyForm Noncommercial 1.0.0 (Quelltext einsehbar, nicht Open Source).
+Alle drei stehen, anders als das Spiel, unter PolyForm Noncommercial 1.0.0 (Quelltext einsehbar, nicht Open Source).
 Kommerzielle Nutzung braucht eine kostenpflichtige Lizenz des Rechteinhabers.
 Schrift der Anzeige: [Comic Relief](https://github.com/loudifier/Comic-Relief), SIL Open Font License 1.1
 ([Lizenztext](licenses/ComicRelief-OFL.txt)), als Bilddaten in `comicfont.hpp`.
