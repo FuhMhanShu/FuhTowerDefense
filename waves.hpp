@@ -27,6 +27,9 @@ inline std::vector<std::string> route() { return {"waypoint-1", "waypoint-2", "b
 
 struct Digging { double next = 0.0; int left = 0; }; ///< ein Totengräber: wann er wieder gräbt, wie viele er noch holt
 
+/// Was eine Nacht gebracht hat. Nur für die Anzeige am Morgen, wird nicht gespeichert.
+struct NightResult { int day = 0, defeated = 0, lives = 0; double gold = 0.0, ended = 0.0; };
+
 struct Waves {
     double time = 0.0, begun = 0.0; // Sekunden im Level, Beginn der laufenden Welle
     int number = 0, arrived = 0, defeated = 0;
@@ -41,6 +44,7 @@ struct Waves {
     float kingShare() const { return king / (tough * crown * leader->health); }
     int kingStep(float health) const { return leaderPhase(*leader, health / (tough * crown)); }
     bool fallen = false;   // keine Leben mehr: Der Ort ist verloren
+    NightResult night, last; ///< die laufende Nacht (Stand zu Beginn: defeated, lives) und die letzte
     std::map<std::string, Digging> diggers; ///< nach dem Namen; nur in der Nacht, also nie gespeichert
     int alive() const { return left + number - arrived - defeated; }
 };
@@ -252,7 +256,9 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     if (hers && growth.has(HarvestPower)) registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) { if (value.health > 0.f) value.health = std::min(currentStats(growth).health, value.health + gearPowerValues.harvest); });
                     const double lucky = hers && growth.has(DwarfPower) ? double(gearPowerValues.dwarfGold) : 0.0;
                     const auto reward = registry.create();
-                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", lucky + std::round(enemyByName(name).gold * (growth.active[Haul] > 0.f ? 1.0 + double(abilityValues[Haul].share * growth.power(Haul)) : 1.0))});
+                    const double gold = lucky + std::round(enemyByName(name).gold * (growth.active[Haul] > 0.f ? 1.0 + double(abilityValues[Haul].share * growth.power(Haul)) : 1.0));
+                    registry.emplace<runtime::VariableRequest>(reward, runtime::VariableRequest{"game.gold", gold});
+                    waves.night.gold += gold;
                     if (const int points = enemyByName(name).points; points > 0)
                         registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(points)});
                     waves.sieges -= &enemyByName(name) == &siegeType;
@@ -266,6 +272,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     waves.left = waveSize(clock.day);
                     waves.begun = waves.time;
                     waves.tough = toughness(registry, clock.day);
+                    waves.night = {clock.day, waves.defeated, waves.lives};
                 }
                 // Alle Gegner weg: nächster Tag.
                 if (!waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
@@ -280,6 +287,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                         value.hour = 7.f;
                     });
                     ++waves.nights;
+                    waves.last = {waves.night.day, waves.defeated - waves.night.defeated, waves.night.lives - waves.lives, waves.night.gold, waves.time};
                     registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.skillpoints", double(nightPoints)});
                 }
                 while (waves.left > 0) {

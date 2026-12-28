@@ -150,6 +150,13 @@ Mit **Auflösung** bestimmst du, wie fein das Bild gezeichnet wird: 100 % ist am
 
 ![Grafikmenü im einfachen Bild](../images/grafikmenue.jpg)
 
+## Was tut dieser Knopf?
+
+Lass die Maus darauf ruhen (mit Controller den Zeiger): Eine Karte zeigt, was er bewirkt. Bei Türmen stehen Schaden, Reichweite und Leben dabei, beim Ausbau
+vorher und nachher. Am Morgen steht unter der Uhr kurz, was die Nacht gebracht hat: besiegte Untote, Gold, verlorene Leben und beschädigte Mauern.
+
+![Karte zu einem Turm, Vergleich beim Ausbau und Ergebnis der Nacht](../images/knopfkarten.jpg)
+
 ## Anzeige
 
 | Wo | Bedeutung |

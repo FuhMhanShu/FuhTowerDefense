@@ -11,6 +11,7 @@
 #include "held.hpp"
 #include "journeymap.hpp"
 #include "hud.hpp"
+#include "tips.hpp"
 #include "lairs.hpp"
 #include "land.hpp"
 #include "loading.hpp"
@@ -183,7 +184,7 @@ int main(int argc, char** argv) {
         while (lines.size() > 8) lines.erase(lines.begin() + 1); // welcher Bauplatz gewählt ist, zeigt auch der grüne Kreis
         return lines;
     };
-    module.hud = towerdefense::gameHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
+    module.hud = towerdefense::explainedHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
     module.hudPictures = [art = folder / "assets/hud"] {
         auto all = towerdefense::hudart::pictures();
         towerdefense::hudart::itemPictures(all);

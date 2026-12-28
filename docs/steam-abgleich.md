@@ -76,7 +76,7 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | --- | --- | --- | --- |
 | Hauptmenü, Einstellungen | ✅ | Eine Seite „Einstellungen“ mit Gruppen, je Schalter für Bild und Anzeige ein erklärender Satz | – |
 | HUD, Inventar, Vergleich, Skillbaum, Karte, Baumenü | ✅ | Einheitlich, mit Vergleichskarte beim Überfahren | S5 prüft |
-| Dialoge, Tooltips, Ergebnis | ◐ | Dialoge überspringbar. Tooltips nur bei Ausrüstung, Ergebnis der Nacht knapp | S5 |
+| Dialoge, Tooltips, Ergebnis | ✅ | Dialoge überspringbar, Karte zu jedem Knopf mit Vergleich beim Ausbau, Ergebnis der Nacht am Morgen | S15 prüft |
 | Tutorial | ◐ | Sieben Schritte, überspringbar. Nie ohne Entwicklerhilfe geprüft | S15 |
 | Auflösungen | ◐ | Vollbild (F11), 50 bis 150 %. Anzeige mit Bildern geprüft in 720p, 1080p, 4K, 16:10 und 21:9, aber auf keinem echten Bildschirm | S15 |
 | Schriftgröße, Farbsehschwäche | ◐ | [Lesen und Sehen](handbuch/README.md#lesen-und-sehen): drei Größen, Blau und Orange, Blitze aus. Mit Betroffenen nicht geprüft; bei 130 % und 720p stehen die Orte im Süden der Karte eng | S15 |
@@ -155,7 +155,7 @@ abschließende Prüfung ist S15.
 
 1. **S4 Sprache:** umgesetzt, es fehlt das Lektorat durch einen Menschen.
 2. **S3 Rest:** Probe mit echten Controllern, danach Feinschliff.
-3. **S5 Rest:** Tooltips für Türme und Knöpfe, ausführlicheres Ergebnis der Nacht. Einstellungen, Größen, Farben und Blitze sind umgesetzt.
+3. **S5 Einstellungen und Barrierearmut:** umgesetzt, es fehlt die Probe mit Betroffenen.
 4. **S9 Balancing-Simulation,** weil S7 und S10 ohne sie blind an den Werten drehen.
 5. **S6 bis S8, S10:** Bewegung, Kampfgefühl, Figuren, Bosse.
 6. **S11 bis S15.**
