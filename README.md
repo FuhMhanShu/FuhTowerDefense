@@ -58,6 +58,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | [Deutsch und Englisch](docs/concepts/texte.md), Wahl im Menü | Lektorat des Englischen durch einen Menschen |
 | [Klänge und Musik](docs/concepts/audio.md): fast 200 Ereignisse aus echten Aufnahmen, zehn Stücke, Umgebung je Ort, Lautstärke im Menü | [Hörprüfung](docs/audio-abnahme.md), gesprochene Texte, Chor |
 | [Animationen S6.1](docs/concepts/modelle.md#bewegungen-s61): dichtere Wilma-Zyklen und überarbeiteter Standardangriff der Untoten; [Gangbrücken](docs/concepts/modelle.md#gangübergänge-s62) mit neuer Engine; [individuelle Gegnerbewegungen S6.3](docs/concepts/gegner.md#eigene-bewegungen-s63) | Laufzeit-Blending, weitere Figuren, Leistungsmessung |
+| [Kampfgefühl S7.1](docs/concepts/balance.md#s71-kritische-nahkampftreffer): Wilmas Nahkampf kann kritisch treffen, mit größerer Schadenszahl und Ausrufezeichen | Kamerareaktion, Trefferpause, gerichtete Trefferreaktion, Sichtprüfung |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |
 | Freies Bauen: Türme, Fallen, Zaun, Palisade, Steinmauer, Tore und Gräben; freie Wegsuche der Horde | Balancing, Verteidigung gehaltener Orte in Wilmas Abwesenheit |
