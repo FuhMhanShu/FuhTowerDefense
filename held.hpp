@@ -95,6 +95,8 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.damage = stats.damage;
     hero.criticalHits.chance = heroCriticalChance;
     hero.criticalHits.multiplier = heroCriticalMultiplier;
+    hero.criticalCameraKick = combatFeedback::critical;
+    hero.hurtCameraKick = combatFeedback::hurt;
     hero.interval = stats.interval;
     hero.speed = stats.speed;
     hero.armour = stats.armour;
