@@ -34,7 +34,7 @@ Nächste Schritte: [Abgleich](steam-abgleich.md#was-als-nächstes-kommt). Reihen
 | S2 | **Spielstände überleben Updates** | M | – | Ein Spielstand aus einer älteren Version lädt; Test mit einer geänderten Levelfassung; Sicherungskopie bei jedem Speichern |
 | S3 | **Vollbild, Tasten, Gamepad** | L | FuhGLCore | Vollbild auf Windows, Linux, macOS; jede Taste änderbar und gespeichert; Mensch: Gamepad |
 | S4 | **Deutsch und Englisch** | L | – | Kein Anzeigetext im Code (CI-Prüfung), jeder Schlüssel in beiden Sprachen, Umschalten im Menü. Mensch: Lektorat Englisch. **Umgesetzt, Lektorat offen** ([Texte und Sprachen](concepts/texte.md)) |
-| S5 | **Einstellungen und Barrierearmut** | M | S3, S4 | Gruppen mit Erklärung, Schriftgröße in drei Stufen, Farben für Farbsehschwäche; Bilder in 720p, 1080p, 4K und 16:10. **Umgesetzt bis auf Tooltips und Ergebnis der Nacht** ([Abgleich](steam-abgleich.md)) |
+| S5 | **Einstellungen und Barrierearmut** | M | S3, S4 | Gruppen mit Erklärung, Schriftgröße in drei Stufen, Farben für Farbsehschwäche; Bilder in 720p, 1080p, 4K und 16:10. **Umgesetzt, Probe mit Betroffenen offen** ([Abgleich](steam-abgleich.md)) |
 | S6 | **Animation** | L | Engine | Zwischenbilder und Übergänge für Wilma und alle Gegner; Horde mit 200 höchstens 10 % teurer; Vergleichsfilm |
 | S7 | **Kampfgefühl** | M | S6 | Kritische Treffer, Kamerareaktion (abschaltbar), Innehalten, gerichtete Trefferreaktion; Mensch: „fühlt sich gut an“ |
 | S8 | **Figuren** | L | S6 | Je Gegnerart eigene Silhouette, Haltung und Kleidung; Gesichter mit Ausdruck; Bildvergleich |

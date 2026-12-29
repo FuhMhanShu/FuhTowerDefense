@@ -2,6 +2,8 @@
 // Umschalten: Reiter unten links, Tasten B und H, oder von selbst durch einen Klick auf Bauplatz, Kiste, Grab. Die Bilder malt hudart.hpp.
 #pragma once
 
+#include <fuhgame/hud/comfort.hpp>
+
 #include "aspects.hpp"
 #include "daycycle.hpp"
 #include "fire.hpp"
@@ -246,7 +248,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             const bool turns = places.trap >= 0 && std::string(trapKinds[std::size_t(places.trap)].id) != "barrel";
             info = places.tower >= 0 ? fuhgame::hud::HudInfo{towerTypes[std::size_t(places.tower)].id, tr("place.placing", {{"what", towerTypes[std::size_t(places.tower)].name}}), "", -1.f, ""}
                                      : fuhgame::hud::HudInfo{trapKinds[std::size_t(places.trap)].id, tr("place.placing", {{"what", trapKinds[std::size_t(places.trap)].name}}), "", -1.f, ""};
-            info.text = tr("place.how") + (turns ? " " + tr("place.how-turn") : "");
+            info.text = tr(fuhgame::hud::comfort().clearColours ? "place.how-clear" : "place.how") + (turns ? " " + tr("place.how-turn") : "");
             if (turns) hud.actions.push_back({"place-turn", "turn", tr("place.turn"), "R"});
             hud.actions.push_back({"place-stop", "close", tr("place.cancel")});
         } else if (std::any_of(walls.stage.begin(), walls.stage.end(), [](const auto& wall) { return isGate(wall.first) && wall.second > 0; }))
