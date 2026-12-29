@@ -169,8 +169,13 @@ jobs:
           grep -q "Menu pause: 10 items" look.log
           run --size 480x270 --pick wait:30 --menu graphics --graphics all=off --screenshot plain.ppm > plain.log
           if cmp -s look.ppm plain.ppm; then exit 1; fi
+          # Lesen und Sehen: Die große Anzeige ist ein anderes Bild, unbekannte Größen werden gemeldet.
+          run --size 480x270 --pick wait:5 --screenshot size100.ppm > size.log
+          run --size 480x270 --pick wait:5 --comfort textsize=130 --screenshot size130.ppm > size.log
+          if cmp -s size100.ppm size130.ppm; then exit 1; fi
+          if run --ticks 1 --comfort textsize=200 > wrong.log 2>&1; then exit 1; fi
           if run --ticks 1 --graphics mond=on > wrong.log; then exit 1; fi
-          grep -q "Unknown graphics option" wrong.log
+          grep -q "Unknown option" wrong.log
           # Benchmark: zwei Stufen nacheinander, mit Bericht (Zahlen von llvmpipe sagen nichts über echte Geräte).
           run --size 320x180 --pick key:n,wait:200 --benchmark 3 --benchmark-stages minimal,standard --report bench.json | tee bench.log
           grep -Eq "^minimal +240x135" bench.log

@@ -67,19 +67,19 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Materialien, Landschaft, Gebäude | ✅ | Relief ohne Dreiecke, Wege, Brücken, Mühlen, Wildblumen, Wind | S11 prüft |
 | Wasser, Nebel, Wetter, Tag und Nacht | ✅ | Regen mit nassem Boden, Bodennebel, Uhrzeit | – |
 | Dungeons | ◐ | Fünf, dunkel, große Hallen. Offen: mehrere Ebenen, Tiere, Zwerge ([Roadmap 5.14](roadmap.md)) | S11 |
-| Ladebild, Menüs | ◐ | Ladebild mit Fortschritt; Menüs sind Listen | S5 |
+| Ladebild, Menüs | ◐ | Ladebild mit Fortschritt; Menüs sind geordnete Listen, aber schlicht | S11 |
 | Verbindliches Stilhandbuch | ◐ | [Stilblatt](concepts/stil.md) mit Merkmalen. Fehlt: Farbpaletten, Musterbilder, Prüfliste | S11 |
 
 ## 6. Oberfläche und Bedienung
 
 | Anforderung | Stand | Was da ist, was fehlt | Paket |
 | --- | --- | --- | --- |
-| Hauptmenü, Einstellungen | ◐ | Funktionieren, ohne Gruppen und Erklärung | S5 |
+| Hauptmenü, Einstellungen | ✅ | Eine Seite „Einstellungen“ mit Gruppen, je Schalter für Bild und Anzeige ein erklärender Satz | – |
 | HUD, Inventar, Vergleich, Skillbaum, Karte, Baumenü | ✅ | Einheitlich, mit Vergleichskarte beim Überfahren | S5 prüft |
 | Dialoge, Tooltips, Ergebnis | ◐ | Dialoge überspringbar. Tooltips nur bei Ausrüstung, Ergebnis der Nacht knapp | S5 |
 | Tutorial | ◐ | Sieben Schritte, überspringbar. Nie ohne Entwicklerhilfe geprüft | S15 |
-| Auflösungen | ◐ | Vollbild (F11), 50 bis 150 %. Nicht geprüft: 4K, 16:10, Ultrabreit | S5 |
-| Schriftgröße, Farbsehschwäche | ⬜ | Gibt es nicht | S5 |
+| Auflösungen | ◐ | Vollbild (F11), 50 bis 150 %. Anzeige mit Bildern geprüft in 720p, 1080p, 4K, 16:10 und 21:9, aber auf keinem echten Bildschirm | S15 |
+| Schriftgröße, Farbsehschwäche | ◐ | [Lesen und Sehen](handbuch/README.md#lesen-und-sehen): drei Größen, Blau und Orange, Blitze aus. Mit Betroffenen nicht geprüft; bei 130 % und 720p stehen die Orte im Süden der Karte eng | S15 |
 | Freie Tastenbelegung, Gamepad | ◐ | Alle Tasten im Menü änderbar und gespeichert, Knöpfe und Hinweise ziehen mit. Gamepad eingebaut, aber noch mit keinem echten Controller ausprobiert | S3 |
 
 ## 7. Audio und Musik
@@ -155,7 +155,7 @@ abschließende Prüfung ist S15.
 
 1. **S4 Sprache:** umgesetzt, es fehlt das Lektorat durch einen Menschen.
 2. **S3 Rest:** Probe mit echten Controllern, danach Feinschliff.
-3. **S5 Einstellungen und Barrierearmut.**
+3. **S5 Rest:** Tooltips für Türme und Knöpfe, ausführlicheres Ergebnis der Nacht. Einstellungen, Größen, Farben und Blitze sind umgesetzt.
 4. **S9 Balancing-Simulation,** weil S7 und S10 ohne sie blind an den Werten drehen.
 5. **S6 bis S8, S10:** Bewegung, Kampfgefühl, Figuren, Bosse.
 6. **S11 bis S15.**
