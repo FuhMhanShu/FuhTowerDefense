@@ -285,10 +285,10 @@ inline std::vector<fuhgame::runtime::Model> models() {
     add("zombie-farmer", animate(farmer(), clothPaint), 1.1f);
     add("zombie-monk", animate(monk(), palePaint), 1.1f);
     add("zombie-maid", animate(maid(), palePaint, .96f), 1.05f);
-    add("zombie-guard", animate(guard(), clothPaint, 1.03f), 1.1f);
+    add("zombie-guard", animate(guard(), clothPaint, 1.03f, enemy_motion::guardWalk, zombie::die, enemy_motion::guardStrike), 1.1f);
     add("crawler", animate(crawler(), clothPaint, 1.05f, crawl, crawlDie, crawlAttack), .9f);
-    add("plague", animate(plague(), plaguePaint, 1.12f), 1.0f);
-    const auto rider = animate(knight(), clothPaint, 1.15f);
+    add("plague", animate(plague(), plaguePaint, 1.12f, enemy_motion::plagueWalk, zombie::die, enemy_motion::plagueStrike), 1.0f);
+    const auto rider = animate(knight(), clothPaint, 1.15f, enemy_motion::knightWalk, zombie::die, enemy_motion::knightStrike);
     add("knight", rider, 1.2f);
     // Der Gruftherr (crypt.hpp): derselbe Ritter, größer und in schwarzem Eisen.
     auto lord = rider;

@@ -5,6 +5,7 @@
 #include "daycycle.hpp"
 #include "growth.hpp"
 #include "enemies.hpp"
+#include "npc_transition_profile.hpp"
 #include "skillkinds.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
@@ -82,6 +83,11 @@ inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number,
     const std::string model = modelOf(type, number);
     fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health * tough, model, model + "-death",
                                            model + "-attack", type.arriveDistance, type.strength * (.5f + .5f * tough)}; // greift vor der Burgmauer an
+#if TD_HAS_NPC_MOTION
+    // Pilot: der einfache Zombie. Andere Kostüme und Gegner behalten ihre
+    // bisherigen Clips, bis die passenden S6.3-Posen wieder verfügbar sind.
+    if (model == "zombie") request.motion = npc_transitions::zombieProfile();
+#endif
     request.leave = leaveOf(type, number);
     request.ranged.range = type.throwRange;
     request.ranged.damage = type.throwDamage;

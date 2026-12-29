@@ -37,6 +37,69 @@ Bilder aller Modelle zeigt das [Handbuch](../handbuch/README.md).
 
 `tests/models_test.cpp` hält die Obergrenzen fest.
 
+## Bewegungen (S6.1)
+
+Wilmas Skelett wird wie bisher beim Start in fertige Mesh-Bilder umgerechnet. Die
+gemeinsame Clip-Beschreibung in `heromodel.hpp` bestimmt die Phasen für Netz und
+Ausrüstung gleichermaßen.
+
+| Bewegung | Bisherige Bilder | Neue Bilder |
+| --- | ---: | ---: |
+| Laufen | 16 | 32 |
+| Ruhe | 10 | 20 |
+| Angriff | 12 | 24 |
+| Sterben | 10 | 20 |
+
+Schleifen enthalten das abschließende, identische Bild nicht doppelt. Der einmalige
+Sturz enthält dagegen die Endpose. Wilmas Schlag beginnt am Treffer, schwingt aus,
+erreicht bei 40 % die Bereitschaftspose und holt zum nächsten Treffer aus. Der
+Sturz beginnt in ihrer eigenen Ruhepose. Der gemeinsame Standardangriff der Untoten
+holt aus, trifft bei etwa 72 % der Phase und kehrt in die Ausgangspose zurück.
+Die bisherigen Bildzahlen der Horde bleiben erhalten; Schaden, Schlagdauer und
+Spielwerte ändern sich nicht.
+
+`tests/animation_test.cpp` prüft Zyklusgrenzen, Schlüsselposen, kleinere
+Gelenksprünge gegenüber der gröberen Abtastung derselben Bewegung, identische
+Netztopologie, Dreiecksbudgets und die elf Ausrüstungshaltepunkte. Die zusätzlichen
+Wilma-Bilder benötigen mehr vorberechnete Mesh-Daten. Eine Messung auf Zielhardware
+mit 200 Gegnern steht noch aus. Zustandsübergreifende Übergänge, Zwischenbilder
+zur Laufzeit, IK und ein Vergleichsfilm gehören zu den offenen S6-Arbeiten.
+
+![Wilma und Untote im Kampf in Adorf (Standard-Grafikprofil)](../images/s6-kampf.jpg)
+
+**Herkunft:** eigene Anpassung vorhandener Posen, Phasen und Abtastung; dieselbe
+Mesh-Erzeugung und Rendertechnik wie zuvor, keine fremden Assets oder neuen
+Abhängigkeiten. Routineänderung gemäß AGENTS.md, kein neues Animationsverfahren
+und keine kommerzielle Freigabe.
+
+## Gangübergänge (S6.2)
+
+Wilma erhält acht feste Ganganker (alle 4 der 32 Gangbilder) und je sechs
+vorbereitete Brückenbilder von ihrer Ruhepose zum jeweiligen Anker. Beim Anlaufen
+wird die erste Brücke vorwärts abgespielt, beim Anhalten die zur nächstliegenden
+Gangphase rückwärts. Ein neuer Laufbefehl während des Anhaltens dreht die
+Abspielrichtung derselben Brücke um. Anschließend beginnt der normale Clip exakt
+an seinem Endpunkt; Netz und Ausrüstung nutzen dieselbe Pose. Dauer: 0,18 s.
+
+Die Brücken sind eine Erweiterung der bisherigen Modell-Aufbereitung mit
+vorhandenen Gelenktransformationen und Core-Mathematik. Es gibt keine automatische
+Mesh-Interpolation zur Laufzeit. Beim Wechsel zur nächsten Gangphase kann ein
+Restposensprung von bis zu zwei Gangbildern entstehen; der Ausschlag des Atems
+beim Anlaufen ist ebenfalls nicht vollständig abgeglichen. Angriff und Tod bleiben
+direkt an die Spielereignisse gekoppelt. Die Horde erhält keine weiteren Bilder
+oder Zeichenaufrufe. 48 zusätzliche Mesh-Bilder werden für Wilma vorbereitet;
+eine Messung der Ladezeit, des Speichers und der Bildzeiten auf Zielhardware fehlt.
+
+![Wilma nach einem Laufbefehl in Adorf (Standard-Grafikprofil)](../images/s62-anlaufen.jpg)
+
+Die Funktion wird nur mit einer Engine aktiviert, die
+`FUHGAME_HERO_LOCOMOTION` bereitstellt; mit dem bisherigen Pin spielt das Spiel
+die bisherigen Clips ab. Der Engine-Pin enthält die S6.2- und S6.4-Erweiterungen.
+`tests/animation_test.cpp` vergleicht Netz- und Ausrüstungsendpunkte aller acht
+Brücken mit dem Gang- und Ruheclip. Das Laufzeit-Blending aller Figuren und der
+200-Gegner-Vergleich bleiben offen. Eigene Posen, keine fremden Assets oder neuen
+Abhängigkeiten, keine kommerzielle Freigabe.
+
 ## NPC-Details
 
 - Gegner inklusive Gruftherr, Totenkapelle, Nachtvolk, Sagengestalten und Belagerungsmannschaft erhalten genauer zu ihren Modellfarben passende Anker für die vorhandenen Materialreliefs (Stoff/Lumpen, Haut/Fäulnis, Metall, Stein, Holz und leuchtende Augen). Das korrigiert unter anderem die vorher zu allgemeine Zuordnung des Gruftherrn.
