@@ -114,3 +114,7 @@ Danke an rubberduck, Kenney, Versilian Studios (VCSL, VSCO 2 CE), FreePats, Owli
 - [ ] `LICENSE`, `LICENSING.md`, `CREDITS.md`, `assets/geo/README.md` und die Lizenztexte der Engine liegen dem Spiel bei
 - [ ] Alle verwendeten Datenquellen werden im Spiel genannt
 - [ ] Herkunft und Lizenz neuer Modelle, Klänge und Schriften sind hier eingetragen
+
+## Grenze der offenen Welt
+
+- `assets/land-grenze.json`: GeoBasis-DE / Bundesamt für Kartographie und Geodäsie (BKG), 2021, über geoBoundaries, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). [Datensatz DEU-ADM0-19620994](https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/DEU/ADM0/geoBoundaries-DEU-ADM0.geojson). Daten verändert: auf das Spielgebiet zugeschnitten, gerundet und in Spielkoordinaten projiziert. Kein amtlicher Grenznachweis.

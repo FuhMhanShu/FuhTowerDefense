@@ -96,3 +96,10 @@ MacBook und Raspberry Pi sind noch nicht gemessen. Technik: [Welt aus Abschnitte
 - **Maßstab:** Orte bleiben 1 : 1 ([ADR-005](../adr/005-kartenmassstab.md)). Die Strecken dazwischen müssen kürzer sein als in echt, sonst dauert
   jede Reise Stunden.
 - **Epochen:** Grundspiel mit Mittelalter 1354, kurzem Prolog und Epilog in der Gegenwart ([Story](story.md#ablauf)). Bronzezeit und Zukunft sind mögliche [Fortsetzungen](fortsetzungen.md) nach Verkaufserfolg. Spätere Epochen können dieselbe Landschaft mit anderen Bauwerken nutzen.
+
+## Korrekturen: Grenze, Kartensymbole und Abschnittswechsel
+
+- Die Reisekarte benutzt die inverse Mercator-Projektion des Geländes für Wilma, Tore und Aufträge. Der bereits erzeugte Geländestand wurde anhand der 16 Ortsanker kalibriert; neue Generierungen speichern die exakten Projektionsparameter.
+- Die Deutschland/Tschechien-Grenze basiert auf dem eigens zugeschnittenen BKG-/geoBoundaries-Datensatz (siehe [CREDITS](../../CREDITS.md)). Der äußere Geländerand sowie die Staatsgrenze begrenzen die Figur; auch Kampfpfade und alte Spielstände werden geprüft. Die Grenze ist eine Spielgrenze, keine amtliche Vermessung.
+- `tools/land_border.py` verlegt unzulässige Auftragsanker, Fundorte und den Erlbacher Zugang auf die deutsche Seite, ohne deren IDs und damit Spielstände zu ändern. Nach einer Neugenerierung des Lands das Werkzeug erneut mit der dokumentierten GB-Quelldatei aufrufen und den vollständigen Landtest ausführen. Die tschechische Landschaft darf in der Ferne sichtbar bleiben.
+- Beim Wechsel basiert die Vorladeposition auf dem laufenden Navigationspfad. Die gespeicherte Fußposition und Kamera beziehen sich auf denselben Simulationsstand. Der Wechsel lädt weiterhin einen separaten Level; eine vollständig nahtlose Welt ist damit noch nicht garantiert.

@@ -31,6 +31,71 @@ int main(int argc, char** argv) {
     }
     for (const auto& stop : land.stops) check(!stop.way.empty() || asked.count(stop.id) > 0, "Auftrag in " + stop.name);
     check(land.section(-5.f, 5.f).empty() && land.section(5.f, 5.f) == "land-0000", "Abschnitte");
+    // Map center positions must use the same calibration as world markers across both axes.
+    check(land.projection.valid(), "Terrainprojektion");
+    for (const auto& place : places) {
+        const auto* stop = land.gateOf(place.id);
+        if (!stop) continue;
+        const auto pin = land.projection.onMap({stop->gateX, stop->gateZ});
+        check(land.allows({stop->gateX, stop->gateZ}), "Tor innerhalb der Grenze " + place.id);
+        if (place.id != "erlbach") check(std::hypot(pin.x - place.x, pin.y - place.y) < .04f, "Kartenposition " + place.id);
+    }
+    {
+        runtime::Hero hero;
+        hero.feet = {-325.f, 0.f, 0.f};
+        runtime::sendTo(hero, fuhgl::math::Vec3{-390.f, 0.f, 0.f});
+        check(limitLandEdge(land, land.middle("land-0000"), hero) &&
+              hero.feet.x == -320.f + landEdgeInset && hero.done, "Außenrand sperrt Geländeüberhang");
+        hero.feet = {310.f, 0.f, 0.f};
+        runtime::sendTo(hero, fuhgl::math::Vec3{350.f, 0.f, 0.f});
+        check(!limitLandEdge(land, land.middle("land-0000"), hero) &&
+              hero.point.x == 350.f, "Innere Abschnittsgrenze bleibt offen");
+    }
+    for (const auto& stop : land.stops) check(land.allows({stop.x, stop.z}), "Ort innerhalb der Grenze " + stop.id);
+    for (const auto& spot : land.spots) check(land.allows({spot.x, spot.z}), "Fundort innerhalb der Grenze " + spot.id);
+    {
+        LandMap simple;
+        simple.columns = simple.rows = 1;
+        simple.border = {{0, 0}, {400, 0}, {400, 640}, {0, 640}};
+        runtime::Hero hero;
+        const fuhgl::math::Vec2 middle{320, 320};
+        hero.feet = {70, 0, 0};
+        std::optional<fuhgl::math::Vec3> safe;
+        runtime::sendTo(hero, fuhgl::math::Vec3{200, 0, 0});
+        check(limitLandBorder(simple, middle, hero, safe) && hero.point.x < 80.f && hero.point.x > 79.f, "Auftrag endet vor Landesgrenze");
+        hero.feet = {85, 0, 0};
+        check(limitLandBorder(simple, middle, hero, safe) && hero.feet.x == 70.f && hero.done, "NPC-Kampf oder Weg überschreitet Grenze nicht");
+    }
+    {
+        runtime::Hero hero;
+        hero.feet = {200, 0, 100};
+        hero.path = {{300, 0, 190}, {350, 0, 240}};
+        const auto crossing = landCrossing(hero, 320.f);
+        check(crossing && std::abs(crossing->x - 332.f) < .01f &&
+              std::abs(crossing->z - 222.f) < .01f, "Vorladen anhand des tatsächlichen Weges");
+    }
+    {
+        // The destination saves an identical global position and walking goal,
+        // merely translated into the new tile's origin and elevation datum.
+        entity::Registry registry;
+        const auto* stop = land.gateOf("adorf");
+        const fuhgl::math::Vec3 global{stop->gateX, stop->y, stop->gateZ};
+        const fuhgl::math::Vec3 goal{global.x+8.f, global.y, global.z+8.f};
+        check(goLand(registry, global, .5f, goal), "Reise an eine gültige Koordinate");
+        const auto section = land.section(global.x, global.z);
+        const auto middle = land.middle(section);
+        bool found = false;
+        registry.each<LandGo>([&](entity::Entity, const LandGo& go) {
+            found = true;
+            check(std::abs(go.feet.x + middle.x - global.x) < .001f &&
+                  std::abs(go.feet.z + middle.y - global.z) < .001f &&
+                  std::abs(go.feet.y + land.low.at(section) - global.y) < .001f &&
+                  go.goal && std::abs(go.goal->x + middle.x - goal.x) < .001f &&
+                  std::abs(go.goal->z + middle.y - goal.z) < .001f && go.yaw == .5f,
+                  "Abschnittswechsel erhält Position, Richtung und Gehziel");
+        });
+        check(found, "Reiseanfrage speichert Füße");
+    }
     check(wayText({0, 0}, {300, -300}) == "420 m nach Nordosten" && wayText({0, 0}, {0, 1240}) == "1,2 km nach Süden", "Himmelsrichtung");
     Land before, after;
     before.errands = {{land.errands.front().id, Land::Ready}};
@@ -65,6 +130,26 @@ int main(int argc, char** argv) {
         if (!npcs.build({}, collision, error, {}, false, true)) { check(false, level + ": " + error); continue; }
         const auto& grid = npcs.grid();
         std::vector<int> part(std::size_t(grid.width()) * std::size_t(grid.depth()), -1);
+        std::vector<bool> permitted(part.size(), false);
+        // Precompute the polygon's intersections once per grid row. The
+        // flood-fill below then tests only a bit, not every border segment.
+        for (int z = 0; z < grid.depth(); ++z) {
+            const float worldZ = grid.center(0,z).z + middle.y;
+            std::vector<float> crossings;
+            for (std::size_t i = 0, j = land.border.size()-1; i < land.border.size(); j = i++) {
+                const auto a = land.border[i], b = land.border[j];
+                if ((a.y > worldZ) != (b.y > worldZ))
+                    crossings.push_back(a.x + (b.x-a.x)*(worldZ-a.y)/(b.y-a.y));
+            }
+            std::sort(crossings.begin(), crossings.end());
+            for (int x = 0; x < grid.width(); ++x) {
+                const float worldX = grid.center(x,z).x + middle.x;
+                permitted[std::size_t(z)*grid.width()+x] = worldX >= 0 && worldX < land.size*land.columns &&
+                    worldZ >= 0 && worldZ < land.size*land.rows &&
+                    (std::distance(std::upper_bound(crossings.begin(), crossings.end(), worldX), crossings.end()) % 2 != 0);
+            }
+        }
+        const auto legal = [&](int x, int z) { return permitted[std::size_t(z)*grid.width()+x]; };
         const auto fill = [&](int x, int z) {
             const auto at = [&](int a, int b) -> int& { return part[std::size_t(b) * std::size_t(grid.width()) + std::size_t(a)]; };
             if (at(x, z) >= 0) return at(x, z);
@@ -77,14 +162,19 @@ int main(int argc, char** argv) {
             while (!next.empty()) {
                 const auto [a, b] = next.front();
                 next.pop();
-                for (int d = 0; d < 4; ++d)
-                    if (grid.linked(a, b, d * 2) && at(a + dx[d], b + dz[d]) < 0) at(a + dx[d], b + dz[d]) = id, next.push({a + dx[d], b + dz[d]});
+                for (int d = 0; d < 4; ++d) {
+                    if (!grid.linked(a, b, d * 2) || at(a + dx[d], b + dz[d]) >= 0) continue;
+                    if (!legal(a + dx[d], b + dz[d])) continue;
+                    at(a + dx[d], b + dz[d]) = id;
+                    next.push({a + dx[d], b + dz[d]});
+                }
             }
             return id;
         };
         const auto areaAt = [&](float x, float z, int rings) {
             int a, b;
-            return grid.nearestWalkable({x - middle.x, world.heightAt(x - middle.x, z - middle.y), z - middle.y}, rings, a, b) ? fill(a, b) : -1;
+            if (!grid.nearestWalkable({x - middle.x, world.heightAt(x - middle.x, z - middle.y), z - middle.y}, rings, a, b)) return -1;
+            return legal(a,b) ? fill(a, b) : -1;
         };
         const float half = land.size * .5f;
         for (int side = 0; side < 4; ++side)
@@ -92,7 +182,8 @@ int main(int argc, char** argv) {
                 const float along = -half + 2.f + 4.f * float(i), edge = side % 2 ? half : -half;
                 const float x = middle.x + (side < 2 ? edge : along), z = middle.y + (side < 2 ? along : edge);
                 int a, b;
-                if (!grid.cellAt({x - middle.x, 0.f, z - middle.y}, a, b) || !grid.walkable(a, b)) continue;
+                if (!land.allows({x, z}) || !grid.cellAt({x - middle.x, 0.f, z - middle.y}, a, b) || !grid.walkable(a, b)) continue;
+                if (!legal(a,b)) continue;
                 const int here = fill(a, b);
                 const auto [known, fresh] = seams.try_emplace({int(x), int(z)}, here);
                 if (!fresh) parent[std::size_t(root(here))] = root(known->second);
@@ -101,6 +192,13 @@ int main(int argc, char** argv) {
             if (std::abs(x - middle.x) > half || std::abs(z - middle.y) > half) return;
             const int found = areaAt(x, z, rings);
             check(found >= 0, level + ": " + id + " steht nicht auf festem Boden");
+            if (found < 0) {
+                int a, b;
+                if (grid.nearestWalkable({x-middle.x, world.heightAt(x-middle.x, z-middle.y), z-middle.y}, 24, a, b)) {
+                    const auto cell = grid.center(a,b);
+                    std::cerr << "  Nächster begehbarer Punkt: " << cell.x + middle.x << "/" << cell.z + middle.y << '\n';
+                }
+            }
             if (found >= 0) area[id] = found;
         };
         for (const auto& stop : land.stops) {

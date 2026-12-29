@@ -105,6 +105,13 @@ class Land:
         self.west = (min(xs) + max(xs) - self.columns * CORE) / 2
         self.north = (min(zs) + max(zs) - self.rows * CORE) / 2
         self.wide, self.deep = self.columns * CORE, self.rows * CORE
+        # Inverse of the terrain projection; all map pins use these same coordinates.
+        lon_per_meter = (east - west) / ((wide - 1) * self.per)
+        mercator_per_meter = -(top - bottom) / ((high - 1) * self.per)
+        self.projection = {"lonOrigin": west + self.west * lon_per_meter,
+                           "lonPerMeter": lon_per_meter,
+                           "mercatorOrigin": top + self.north * mercator_per_meter,
+                           "mercatorPerMeter": mercator_per_meter}
         self.shape = (self.deep + 2 * RIM) // CELL + 1, (self.wide + 2 * RIM) // CELL + 1
         gz, gx = np.mgrid[0:self.shape[0], 0:self.shape[1]].astype(np.float32)
         smooth = cv2.GaussianBlur(real, (0, 0), 1.3)
@@ -706,7 +713,7 @@ def write(land, only, rivers, lakes, roads, tracks, houses, churches, forest, fi
     project = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))
     project["assets"] = [a for a in project["assets"] if not a["id"].startswith("land-")]
     project["levels"] = [l for l in project["levels"] if not l.startswith("levels/land-")]
-    index = {"formatVersion": 1, "scale": SCALE, "size": CORE, "rim": RIM, "columns": land.columns, "rows": land.rows, "low": {}, "stops": [], "spots": []}
+    index = {"formatVersion": 1, "projection": land.projection, "scale": SCALE, "size": CORE, "rim": RIM, "columns": land.columns, "rows": land.rows, "low": {}, "stops": [], "spots": []}
     for s in settled:
         stop = {"id": s["id"], "name": s["name"], "x": round(s["x"], 1), "z": round(s["z"], 1), "y": round(float(land.height[land.cell(*s.get("gate", (s["x"], s["z"])))]), 2)}
         for key in ("place", "way", "mill"):
