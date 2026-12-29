@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Spielt Orte mit verschiedenen Taktiken durch und zeigt, welche hält: das echte Spiel, ohne Bild, Nacht für Nacht mit Spielstand.
+
+Aufruf im Projektordner:
+  tools/simulate_balance.py --spiel build/fuh_tower_defense --orte adorf,osterburg --taktiken armbrust,gemischt --parallel 2 --ziel ergebnis.csv
+Zusätze: armbrust:ohne-kraft (nie eine Superkraft), armbrust:ruhig (nachts nichts bauen), auch beide.
+Vorhandene Zeilen in --ziel werden nicht noch einmal gespielt. Jede Partie beginnt frisch, wie der erste Ort einer Kampagne.
+Die Taktiken klicken der Reihe nach alles an; gekauft wird, was das Gold hergibt. Sie sind weder klug noch schnell: ein Vergleich, kein Spieler.
+"""
+import argparse, csv, json, os, re, shutil, subprocess, tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ORTE = "adorf osterburg markneukirchen elsterberg syrau greiz voigtsberg mylau poehl plauen schneckenstein schoeneck aschberg erlbach landwuest badelster".split()
+NAECHTE = 5
+ARMBRUST, KATAPULT, FROST, MAGIE = range(4)
+
+
+def tuerme(arten):
+    """Erst auf jeden Platz einen Turm, dann alle ausbauen; `arten` wiederholt sich."""
+    bau = [f"tower-slot-{i + 1},hud:tower-{arten[i % len(arten)]}" for i in range(5)]
+    return ",".join(["key:b"] + bau + [f"tower-slot-{i + 1},hud:upgrade" for i in range(5)] * 2)
+
+
+def zweimal(*namen):
+    return ",".join(f"{name},{name}" for name in namen)
+
+
+MAUERN = zweimal(*(f"wall-{i}" for i in range(1, 11)))
+FALLEN = zweimal("barrel-1", "barrel-2", "barrel-3", "barrel-4", "boulder-1", "boulder-2")
+AUSLOESEN = ["barrel-1", "barrel-2", "boulder-1", "barrel-3", "barrel-4", "boulder-2"]
+KAMPF = "key:h,go:foe,key:f,key:q,key:g,key:x,key:j,key:p"
+
+# Name: (am Tag, nachts alle zehn Sekunden, zusätzlich einmal der Reihe nach)
+TAKTIKEN = {
+    "nichts": ("", "", []),
+    "kraft": ("", "", []),
+    "armbrust": (tuerme([ARMBRUST]), tuerme([ARMBRUST]), []),
+    "katapult": (tuerme([KATAPULT]), tuerme([KATAPULT]), []),
+    "frost": (tuerme([FROST]), tuerme([FROST]), []),
+    "magie": (tuerme([MAGIE]), tuerme([MAGIE]), []),
+    "mauern": (MAUERN + "," + tuerme([ARMBRUST]), tuerme([ARMBRUST]), []),
+    "fallen": (FALLEN + "," + tuerme([ARMBRUST]), tuerme([ARMBRUST]), AUSLOESEN),
+    "wilma": ("", KAMPF, []),
+    "gemischt": (tuerme([ARMBRUST, KATAPULT, FROST, ARMBRUST, KATAPULT]) + "," + MAUERN, tuerme([ARMBRUST, KATAPULT, FROST, ARMBRUST, KATAPULT]), []),
+    "alles": (tuerme([ARMBRUST, KATAPULT, FROST, ARMBRUST, KATAPULT]) + "," + FALLEN + "," + MAUERN, tuerme([ARMBRUST, KATAPULT, FROST, ARMBRUST, KATAPULT]) + "," + KAMPF, AUSLOESEN),
+}
+KISTEN = "chest-1,chest-2,chest-3,until:Kisten_voll:_0:5000"
+LERNEN = ",".join(f"hud:aspect-{zweig}-1,hud:learn-{zweig}" for zweig in range(4))
+
+
+def nacht(taktik, tag):
+    """Zusätze nach dem Namen: „:ohne-kraft“ löst nie eine Superkraft aus, „:ruhig“ baut nachts nichts."""
+    taktik, *zusatz = taktik.split(":")
+    am_tag, nachts, der_reihe = TAKTIKEN[taktik]
+    schritte = ["load,wait:5" if tag > 1 else "wait:5"]
+    if taktik != "nichts":
+        schritte += [KISTEN, "key:b,key:k,key:l,key:l,key:k", "key:h,key:k," + LERNEN + ",key:k"]
+    if am_tag: schritte.append(am_tag)
+    schritte.append("key:n,wait:1500")
+    for runde in range(16):
+        schritte.append("wait:600")
+        if taktik != "nichts" and "ohne-kraft" not in zusatz: schritte.append("hud:power-arrows")
+        if runde < len(der_reihe): schritte.append(der_reihe[runde])
+        if nachts and "ruhig" not in zusatz: schritte.append(nachts)
+    ende = f"Tag_{tag + 1}" if tag < NAECHTE else "gehalten:_1"
+    return ",".join(schritte + [f"until:{ende}:9000", "wait:30", "save", "wait:5"])
+
+
+def zahl(muster, text):
+    treffer = re.findall(muster, text)
+    return int(treffer[-1]) if treffer else 0
+
+
+def partie(spiel, ort, taktik):
+    ordner = Path(tempfile.mkdtemp(prefix="partie-"))
+    zeile = {"ort": ort, "taktik": taktik, "naechte": 0, "gehalten": 0, "leben": 0, "besiegt": 0, "verlauf": "", "fehler": ""}
+    verlauf = []
+    try:
+        for tag in range(1, NAECHTE + 1):
+            lauf = subprocess.run([str(spiel), ".", "--quality", "standard", "--size", "320x180", "--level", ort, "--pick", nacht(taktik, tag)],
+                                  capture_output=True, text=True, errors="replace", timeout=900, env={**os.environ, "FUHGAME_SAVE_DIR": str(ordner)})
+            text = lauf.stdout + lauf.stderr
+            if lauf.returncode:
+                zeile["fehler"] = f"Abbruch {lauf.returncode} in Nacht {tag}"
+                break
+            zeile["leben"] = zahl(r"Leben (\d+), Gräber", text)
+            zeile["besiegt"] = zahl(r"Besiegt: (\d+)", text)
+            verlauf.append(str(zeile["leben"]))
+            if "ist gefallen" in text: break
+            ist_gehalten = "ist gehalten" in text
+            if tag < NAECHTE and not re.search(rf"Native HUD: Tag {tag + 1} ", text):
+                zeile["fehler"] = f"Nacht {tag} endet nicht"
+                break
+            zeile["naechte"] = tag
+            if ist_gehalten: zeile["gehalten"] = 1
+    except subprocess.TimeoutExpired:
+        zeile["fehler"] = "zu lang"
+    finally:
+        shutil.rmtree(ordner, ignore_errors=True)
+    zeile["verlauf"] = " ".join(verlauf)
+    return zeile
+
+
+def main():
+    eingabe = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    eingabe.add_argument("--spiel", type=Path, default=Path("build/fuh_tower_defense"))
+    eingabe.add_argument("--orte", default=",".join(ORTE))
+    eingabe.add_argument("--taktiken", default=",".join(TAKTIKEN))
+    eingabe.add_argument("--parallel", type=int, default=1)
+    eingabe.add_argument("--ziel", type=Path, default=Path("balance-simulation.csv"))
+    wahl = eingabe.parse_args()
+    fertig = set()
+    if wahl.ziel.exists():
+        fertig = {(z["ort"], z["taktik"]) for z in csv.DictReader(wahl.ziel.open(encoding="utf-8"))}
+    offen = [(ort, taktik) for ort in wahl.orte.split(",") for taktik in wahl.taktiken.split(",") if (ort, taktik) not in fertig]
+    with ThreadPoolExecutor(wahl.parallel) as arbeiter:
+        for zeile in arbeiter.map(lambda paar: partie(wahl.spiel.resolve(), *paar), offen):
+            print(*zeile.values(), sep=" | ", flush=True)
+            if zeile["fehler"]: continue # zählt nicht, beim nächsten Aufruf noch einmal
+            neu = not wahl.ziel.exists()
+            with wahl.ziel.open("a", encoding="utf-8", newline="") as datei:
+                schreiber = csv.DictWriter(datei, fieldnames=list(zeile))
+                if neu: schreiber.writeheader()
+                schreiber.writerow(zeile)
+
+
+if __name__ == "__main__":
+    main()
