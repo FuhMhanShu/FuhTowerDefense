@@ -50,13 +50,13 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Anforderung | Stand | Was da ist, was fehlt | Paket |
 | --- | --- | --- | --- |
 | Alle Werte an einer Stelle | ✅ | `balance.json`, Tabellen im Handbuch werden daraus geprüft | – |
-| Gegner, Kosten, Fähigkeiten, Belohnungen | ◐ | Sechs Taktiken in ganzen Nächten. Keine Aussage, ob eine überall gewinnt | S9 |
+| Gegner, Kosten, Fähigkeiten, Belohnungen | ◐ | Simulation: Armbrüste, Katapulte oder Frost gewinnen jeweils allein, Magie nie. Werte noch nicht angepasst | S9 |
 | Ausrüstung und Seltenheit | ◐ | Vier Seltenheiten, Zusatzeigenschaften, Sets. Nutzen je Bauart nicht vermessen | S9 |
 | Schwierigkeitsgrade | ◐ | Drei im Hordensturm. **In der Kampagne keine Wahl** | S9 |
 | Bossmechaniken | ⬜ | siehe 3 | S10 |
 | Kampagnenfortschritt | ◐ | Zehn Orte, beide Enden im Test erreichbar. Spieldauer und Tempo unbekannt | S9, S15 |
 | Endlosmodus | ◐ | Wellen bis Nacht 999.999 berechnet, gespielt nur wenige | S9, S12 |
-| Automatische Simulation | ⬜ | Gibt es nicht | S9 |
+| Automatische Simulation | ◐ | [`tools/simulate_balance.py`](concepts/balance.md#ganze-partien-simulieren) spielt ganze Partien. Vier von sechzehn Orten geprüft, Hordensturm offen | S9 |
 | Menschliche Spieltests | ⬜ | Keine | S15 |
 
 ## 5. Grafikstil

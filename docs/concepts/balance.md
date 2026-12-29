@@ -50,4 +50,44 @@ build/towers_test && build/sections_test && build/growth_test && build/journey_t
 Die Tests lesen dieselbe Datei und prüfen die Spielidee: Jede Stufe ist besser als die davor, jeder Turm behält seine Rolle, die
 Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Danach spielt die CI schwache und starke Taktiken über alle fünf Nächte: Die schwachen müssen verlieren, die starken gewinnen.
 
+## Ganze Partien simulieren
+
+`tools/simulate_balance.py` spielt Orte mit festen Taktiken durch: das echte Spiel ohne Bild, Nacht für Nacht mit Spielstand. Eine Partie dauert
+eine bis drei Minuten.
+
+```sh
+python3 tools/simulate_balance.py --orte adorf,syrau --taktiken armbrust,magie,gemischt:ohne-kraft --parallel 2 --ziel ergebnis.csv
+```
+
+Stand 29.12.2026, je eine Partie. „hält, 40“ heißt: alle fünf Nächte überstanden, 40 von 40 Leben übrig.
+
+| Taktik | Adorf | Osterburg | Markneukirchen | Syrau |
+| --- | --- | --- | --- | --- |
+| nichts tun | fällt in Nacht 1 | fällt in Nacht 1 | fällt in Nacht 1 | – |
+| nur Wilma | fällt in Nacht 1 | fällt in Nacht 1 | fällt in Nacht 1 | – |
+| nur Armbrüste | hält, 40 | hält, 40 | hält, 40 | hält, 40 |
+| nur Katapulte | hält, 40 | hält, 40 | hält, 40 | hält, 40 |
+| nur Frost | hält, 15 | hält, 40 | hält, 34 | hält, 40 |
+| nur Magie | fällt in Nacht 4 | fällt in Nacht 5 | fällt in Nacht 5 | fällt in Nacht 4 |
+| Mauern und Armbrüste | hält, 40 | hält, 40 | hält, 40 | hält, 40 |
+| Fallen und Armbrüste | hält, 40 | hält, 40 | hält, 40 | hält, 40 |
+| Armbrust, Katapult, Frost, Mauern | hält, 8 | hält, 40 | hält, 40 | hält, 40 |
+| nur Armbrüste, ohne Superkraft | hält, 40 | hält, 40 | – | – |
+| nur Katapulte, ohne Superkraft | hält, 40 | hält, 40 | – | – |
+| nur Frost, ohne Superkraft | hält, 14 | hält, 25 | – | – |
+| gemischt, ohne Superkraft | fällt in Nacht 5 | hält, 40 | – | – |
+
+Zwei Partien derselben Taktik gleichen sich nicht ganz, weil es auf Sekunden ankommt: In Adorf hielt die gemischte Taktik einmal mit 8 und einmal mit 28 Leben, Magie
+fiel einmal in Nacht 4 und einmal in Nacht 5.
+
+**Was daraus folgt:**
+
+- **Eine Turmart reicht.** Fünf Armbrüste oder Katapulte auf Stufe 3 halten alle vier Orte samt König, ohne ein verlorenes Leben. Niemand muss mischen.
+- **Magie hält keinen der vier Orte,** obwohl sie am teuersten ist.
+- **Mischen lohnt sich nicht:** In Adorf kostet die gemischte Taktik mehr Leben als Armbrüste oder Katapulte allein.
+- **Die Superkraft entscheidet selten:** Armbrüste, Katapulte und Frost halten Adorf und Osterburg auch ohne sie.
+
+**Grenzen:** Jede Partie beginnt frisch, wie der erste Ort einer Kampagne. Mit gehaltenen Orten werden die Untoten zäher, das ist hier nicht gespielt.
+Die Taktiken klicken stur der Reihe nach und ersetzen keinen Menschen. Zwölf der sechzehn Orte und der Hordensturm sind noch nicht simuliert.
+
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.
