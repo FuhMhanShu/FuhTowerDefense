@@ -89,11 +89,11 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **Rechte Maustaste**, **Bild auf/ab** | Kamera drehen und neigen |
 | **Linke Maustaste halten** | mit Wilma: Sie läuft dem Mauszeiger nach |
 | **F5**, **F9** | speichern (nur am Tag), laden |
-| **R**, **Esc** | Neustart, Pausenmenü (dort auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
+| **R**, **Esc** | Neustart, Pausenmenü (dort unter **Einstellungen** auch die Lautstärke von Musik und Klängen: Pfeil links/rechts oder Klick) |
 
 ### Tasten ändern
 
-**Steuerung** im Startbildschirm oder in der Pause (**Esc**) zeigt alle Tasten. Eintrag anklicken, neue Taste drücken, fertig. War die Taste schon vergeben, tauschen
+**Einstellungen → Steuerung** im Startbildschirm oder in der Pause (**Esc**) zeigt alle Tasten. Eintrag anklicken, neue Taste drücken, fertig. War die Taste schon vergeben, tauschen
 beide. **Alles zurücksetzen** stellt die Tabelle oben wieder her. Knöpfe und Hinweise im Spiel zeigen immer deine Tasten. **Esc**, **Enter** und **F11** bleiben fest.
 
 ![Tastenbelegung](../images/steuerung.jpg)
@@ -121,22 +121,46 @@ Unter Windows gehen Xbox-kompatible Controller direkt, andere über Steam.
 
 ![Wilma mit Controller gesteuert, der Kreis ist der Zeiger](../images/controller.jpg)
 
+## Lesen und Sehen
+
+**Einstellungen → Lesen und Sehen** im Startbildschirm oder in der Pause (**Esc**):
+
+- **Größe der Anzeige**: Schrift, Knöpfe und Tafeln auf 100, 115 oder 130 %. Karte und Skillbaum wachsen höchstens auf 115 %, sie füllen das Bild schon.
+- **Blau und Orange**: Gut und Schlecht in Blau und Orange statt Grün und Rot. Die Wegpfeile der Untoten werden gelb.
+- **Helle Blitze**: ausgeschaltet leuchten Gewitter und Riss nicht mehr auf. Der Donner bleibt.
+
+Unter jedem Eintrag steht, was er bewirkt. Die Wahl gilt sofort und bleibt gespeichert.
+
+![Große Anzeige mit gelben Wegpfeilen und die Seite „Lesen und Sehen“](../images/lesen-und-sehen.jpg)
+
 ## Sprache wählen
 
-Im Startbildschirm oder in der Pause (**Esc**) wechselt **Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start
+Im Startbildschirm oder in der Pause (**Esc**) wechselt **Einstellungen → Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start
 gilt die Sprache deines Systems, wenn es sie hier gibt, sonst Deutsch.
 
 ![Reisekarte und Aspekte auf Englisch](../images/englisch.jpg)
 
 ## Grafik einstellen
 
-Im Startbildschirm oder in der Pause (**Esc**) führt **Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur, Partikel und mehr. Die Wirkung ist
+Im Startbildschirm oder in der Pause (**Esc**) führt **Einstellungen → Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur, Partikel und mehr. Die Wirkung ist
 sofort zu sehen, die Wahl bleibt gespeichert. Mit `--quality high` gibt es andere Schalter als mit `--quality standard`. **Automatisch anpassen** lässt
 Teile weg, wenn das Bild ruckelt; ausgeschaltet bleibt alles, wie es gewählt ist.
 
 Mit **Auflösung** bestimmst du, wie fein das Bild gezeichnet wird: 100 % ist am schärfsten, 50 % am schnellsten, „automatisch“ passt es dem Rechner an.
 
+**Relief auf Häusern und Wegen** lässt Ziegel, Fugen und Pflastersteine auch im einfachen Bild plastisch wirken. Es kostet etwas Leistung und fällt mit
+„Automatisch anpassen“ weg, wenn das Bild ruckelt.
+
+![Dieselben Dächer ohne und mit Relief](../images/relief-haeuser.jpg)
+
 ![Grafikmenü im einfachen Bild](../images/grafikmenue.jpg)
+
+## Was tut dieser Knopf?
+
+Lass die Maus darauf ruhen (mit Controller den Zeiger): Eine Karte zeigt, was er bewirkt. Bei Türmen stehen Schaden, Reichweite und Leben dabei, beim Ausbau
+vorher und nachher. Am Morgen steht unter der Uhr kurz, was die Nacht gebracht hat: besiegte Untote, Gold, verlorene Leben und beschädigte Mauern.
+
+![Karte zu einem Turm, Vergleich beim Ausbau und Ergebnis der Nacht](../images/knopfkarten.jpg)
 
 ## Anzeige
 

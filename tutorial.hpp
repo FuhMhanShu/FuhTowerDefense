@@ -3,6 +3,7 @@
 // nur die Erfahrung des Helden kommt mit. Jeder Schritt gilt als erledigt, sobald sein Ziel erreicht ist, auch nach dem Laden.
 #pragma once
 
+#include <fuhgame/hud/comfort.hpp>
 #include <fuhgame/runtime/game_sounds.hpp>
 #include <fuhgame/runtime/leaving.hpp>
 #include "daycycle.hpp"
@@ -213,7 +214,7 @@ inline fuhgame::project::NativeSystem tutorialSystem() {
                     if (auto* effect = registry.get<runtime::LastingEffect>(entity)) effect->offset = {(1.5f + 1.1f * std::sin(3.1415927f * up)) * std::cos(a), .6f + 6.8f * up, 1.5f * std::sin(a)};
                 });
                 registry.each<runtime::Lamp>([&](entity::Entity, runtime::Lamp& lamp) { // flackert wie ein Gewitter
-                    if (lamp.at == rift) lamp.intensity = (clock.phase == Phase::Night ? .4f : 1.f) * (27.f + 5.f * float(std::sin(now.time * 9.0)) + 4.f * float(std::sin(now.time * 23.7)) + (std::fmod(now.time, 2.7) < .09 ? 26.f : 0.f));
+                    if (lamp.at == rift) lamp.intensity = (clock.phase == Phase::Night ? .4f : 1.f) * (27.f + 5.f * float(std::sin(now.time * 9.0)) + 4.f * float(std::sin(now.time * 23.7)) + (hud::comfort().flashes && std::fmod(now.time, 2.7) < .09 ? 26.f : 0.f));
                 });
                 registry.each<Pointer>([&](entity::Entity entity, Pointer& value) { pointer = entity; pointing = value.at == tutorialText(now.step).target; });
                 if (!pointing) {
