@@ -541,7 +541,7 @@
     "beam": {"wood": 8, "stone": 0, "iron": 2, "damage": 8, "radius": 4.6, "push": 4}
   },
   "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1},
-  "hero": {"health": 60, "damage": 4, "interval": 0.7, "speed": 5.5, "restPerSecond": 2, "guard": 6, "notice": 14},
+  "hero": {"health": 60, "damage": 4, "interval": 0.7, "speed": 5.5, "restPerSecond": 2, "guard": 6, "notice": 14, "criticalChance": 0.1, "criticalMultiplier": 1.5},
   "lairs": [
     {"guards": ["zombie", "zombie", "crawler"], "boss": 1, "gold": 40, "wood": 12, "stone": 8, "iron": 2, "points": 0},
     {"guards": ["zombie", "zombie", "zombie", "runner", "runner", "plague", "plague"], "boss": 1, "gold": 70, "wood": 20, "stone": 15, "iron": 4, "points": 0},

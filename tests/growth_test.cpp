@@ -31,6 +31,16 @@ int main() {
     }
     fuhgame::runtime::setLanguage("de");
     const HeroStats base{heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f};
+    fuhgame::entity::Registry heroRegistry;
+    auto criticalHero = newHero(heroRegistry);
+    check(criticalHero.criticalHits.seed == fuhgame::runtime::CriticalHits::defaultSeed, "Standardsaat für neuen Spielstand");
+    check(criticalHero.criticalHits.chance == heroCriticalChance && criticalHero.criticalHits.multiplier == heroCriticalMultiplier,
+          "kritische Treffer aus Balance");
+    criticalHero.criticalHits.seed = 0xfedcba98u;
+    Json saved = jsonObject();
+    saved.obj["hero"] = writeKept(criticalHero);
+    heroRegistry.emplace<Kept>(heroRegistry.create(), Kept{saved});
+    check(newHero(heroRegistry).criticalHits.seed == criticalHero.criticalHits.seed, "kritische Zufallsfolge über Spielstand");
     Growth growth;
     check(growth.level() == 1 && growth.points() == 0 && growth.progress() == 0.f && heroStats(base, growth).damage == heroDamage, "Anfang");
     growth.xp = levelXp[0];

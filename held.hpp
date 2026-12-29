@@ -20,6 +20,9 @@ namespace towerdefense {
 // Aus balance.json
 inline float heroHealth = 40.f, heroDamage = 3.f, heroInterval = .7f, heroSpeed = 5.5f, heroRest = 2.f, heroGuard = 6.f, heroNotice = 14.f; ///< heroRest: Leben je Sekunde am Tag
 
+/// Kritische Treffer nur bei Wilmas normalen Nahkampfschlägen; getrennte Zufallsfolge vom Beutesystem.
+inline float heroCriticalChance = .10f, heroCriticalMultiplier = 1.5f;
+
 inline HeroStats baseStats() { return {heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f}; }
 /// Werte des Helden mit Können, Ausrüstung und Kriegsruf.
 inline HeroStats currentStats(const Growth& growth) {
@@ -51,6 +54,7 @@ inline Json writeKept(const fuhgame::runtime::Hero& hero) {
     out.obj["y"] = json(hero.feet.y);
     out.obj["z"] = json(hero.feet.z);
     out.obj["yaw"] = json(hero.yaw);
+    out.obj["criticalSeed"] = json(double(hero.criticalHits.seed));
     return out;
 }
 
@@ -89,6 +93,8 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     const HeroStats stats = currentStats(currentGrowth(registry));
     hero.health = stats.health;
     hero.damage = stats.damage;
+    hero.criticalHits.chance = heroCriticalChance;
+    hero.criticalHits.multiplier = heroCriticalMultiplier;
     hero.interval = stats.interval;
     hero.speed = stats.speed;
     hero.armour = stats.armour;
@@ -101,6 +107,10 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     registry.each<Kept>([&](fuhgame::entity::Entity, const Kept& from) {
         if (!from.all.contains("hero")) return;
         const auto& before = from.all.at("hero");
+        // JSON-Zahlen bewahren alle 32 Bits exakt. Alte oder ungültige Spielstände behalten die Standard-Saat.
+        const auto& seed = before.at("criticalSeed");
+        if (seed.isNumber() && seed.number >= 1. && seed.number <= 4294967295. &&
+            seed.number == std::floor(seed.number)) hero.criticalHits.seed = static_cast<std::uint32_t>(seed.number);
         readNumber(before, "health", hero.health);
         hero.health = std::clamp(hero.health, 0.f, currentStats(currentGrowth(registry)).health);
         if (!level.at.empty()) return;

@@ -6,6 +6,7 @@ on:
     paths:
       - balance.json
       - tools/simulate_balance.py
+      - tools/prepare_balance_baseline.py
       - .github/workflows/balance-vergleich.yml
 
 permissions:
@@ -37,7 +38,11 @@ jobs:
         if: matrix.variante == 'vorher'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: git show "${BASE_SHA}:balance.json" > balance.json
+        # Der aktuelle Spielbuild prüft die Pflichtfelder streng. Neue Felder
+        # müssen für die alte Messung neutral bleiben, nicht den neuen Werten entsprechen.
+        run: |
+          set -o pipefail
+          git show "${BASE_SHA}:balance.json" | python3 tools/prepare_balance_baseline.py > balance.json
       - name: Adorf je Taktik zweimal spielen
         # Ein Spielprozess gleichzeitig: Modelle und Gelände belegen erheblichen Arbeitsspeicher.
         run: >-

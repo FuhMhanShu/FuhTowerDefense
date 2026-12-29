@@ -19,7 +19,7 @@ Ein neuer Build ist nicht nötig.
 | `chest` | Inhalt einer Kiste |
 | `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der vier Aspekte je Rang (`blade`, `storm`, `guard`, `scout`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |
 | `gear` | [Ausrüstung](beute-ausbau.md#wilmas-ausrüstung): Fundchance in Grab 1, Grab 2, Höhle; `drop`: Chance je Untotem, den Wilma besiegt; mittlerer Wert je Eigenschaft und Seltenheit, `perLevel`: Zuwachs je Stufe; `extra`: Anteil einer Zusatzeigenschaft; `set`: Setteil statt Episch; `mostArmour`, `mostReady`: Obergrenzen; `powers`: Wirkungen der Einzelstücke |
-| `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter |
+| `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter; `criticalChance`: Chance (0–1) je normalem Nahkampfschlag, `criticalMultiplier`: Schadensfaktor (1–3) |
 | `fire` | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer): Schaden, Dauer, Überspringen, Anteil bei Regen |
 | `rage` | [Wut](../handbuch/wut.md): `need` Punkte bis voll; Serie: Pause in Sekunden, alle `seriesStep` Besiegte `seriesBonus` mehr, höchstens `seriesMost`-mal; je Superkraft Dauer, Takt oder Tempo, Schaden, Umkreis, Stoß, `heal` |
 | `bonus` | `every`: ungefähr nach so vielen Besiegten einer, `seconds`: so lange liegt er, dazu Gold, Dauer und Stärke von doppeltem Schaden und Frost |
@@ -108,3 +108,21 @@ Der separate GitHub-Actions-Workflow `balance-vergleich.yml` startet bei Änderu
 Die neuen Werte sind ein erster Versuch; die Abnahme von S9 setzt reale Partien aller Orte und Hordensturm voraus. Keine neue Technologie, keine fremden Bestandteile: reine Anpassung vorhandener Spielwerte und Tests.
 
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.
+
+
+### S7.1: Kritische Nahkampftreffer
+
+Wilma hat bei gewöhnlichen Nahkampfschlägen eine Chance von 10 %, 150 % des aktuellen Schadens
+(inklusive Ausrüstung und Kriegsruf) anzurichten. Das erhöht den rechnerischen mittleren
+Nahkampfschaden um 5 % vor Rüstung und Übertrefferschaden; die angezeigten Grundwerte bleiben
+unverändert. Magie, Türme, Gift und Feuer würfeln nicht mit. Die Engine kennzeichnet tatsächliche
+kritische Schadensereignisse durch eine um 25 % größere Zahl und ein Ausrufezeichen, auch ohne
+Farberkennung. Gleichzeitige Schäden können in derselben Zahl zusammengefasst werden.
+Die unabhängige Zufallsfolge verwendet den schon für Beutefunde eingesetzten xorshift32 und
+bleibt beim Speichern und Reisen erhalten (alte Spielstände starten mit Standard-Saat).
+Die Testwelt `tests/klein` schaltet kritische Treffer aus, damit bestehende Smoke-Tests unverändert bleiben.
+
+Der S9-CI-Vergleich mit dem Stand vor S7.1 ergänzt ausschließlich die damals fehlenden
+Pflichtfelder mit neutralen Werten (Chance 0, Faktor 1, siehe `tools/prepare_balance_baseline.py`).
+Vorhandene Werte werden nicht überschrieben; dadurch bleibt die alte Taktikmessung mit dem
+aktuellen, streng prüfenden Spielbuild vergleichbar.

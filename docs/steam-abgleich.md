@@ -38,7 +38,7 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Physikalische Reaktionen, Rückstoß, Druckwellen | ✅ | Fässer, Rollsteine, Balken und Katapult schleudern Getroffene | – |
 | Partikel, Feuer, Magie | ✅ | Eigene Effekte je Waffe, brennendes Öl springt über | – |
 | Waffen- und Gegnerklänge | ✅ | 201 Klänge aus freien Aufnahmen | S13 |
-| Kritische Treffer | ⬜ | Gibt es nicht | S7 |
+| Kritische Treffer | ✅ | Wilmas Nahkampf: 10 % Chance, 150 % Schaden, größere Schadenszahl mit `!` | S7.1 |
 | Fähigkeiten gegen viele | ✅ | Rundumschlag, Kreis, drei Superkräfte | S9 |
 | Zerstörung der Verteidigung | ◐ | Mauern und Türme nehmen Schaden und fallen. Keine Zwischenstufen im Aussehen | S7 |
 | Bosskämpfe | ◐ | Ankunft mit Glocke und Klang. Keine angekündigten Angriffe, keine Phasen | S10 |
