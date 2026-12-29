@@ -64,9 +64,9 @@
       "muzzle": 2.1,
       "push": 1.5,
       "levels": [
-        {"cost": 160, "damage": 12, "interval": 2, "range": 20, "splash": 3, "slow": 0, "slowSeconds": 0, "mana": 16},
-        {"cost": 130, "damage": 20, "interval": 1.9, "range": 22, "splash": 3.4, "slow": 0, "slowSeconds": 0, "mana": 20},
-        {"cost": 180, "damage": 34, "interval": 1.8, "range": 24, "splash": 4, "slow": 0, "slowSeconds": 0, "mana": 24}
+        {"cost": 140, "damage": 15, "interval": 2, "range": 20, "splash": 3, "slow": 0, "slowSeconds": 0, "mana": 16},
+        {"cost": 110, "damage": 27, "interval": 1.9, "range": 22, "splash": 3.4, "slow": 0, "slowSeconds": 0, "mana": 20},
+        {"cost": 160, "damage": 45, "interval": 1.8, "range": 24, "splash": 4, "slow": 0, "slowSeconds": 0, "mana": 24}
       ]
     }
   },

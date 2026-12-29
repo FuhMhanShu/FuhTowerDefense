@@ -1,0 +1,53 @@
+name: S9 Balancing-Vergleich
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - balance.json
+      - tools/simulate_balance.py
+      - .github/workflows/balance-vergleich.yml
+
+permissions:
+  contents: read
+
+jobs:
+  magie-vergleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [vorher, nachher]
+    env:
+      FUHGL_BACKEND: surfaceless
+      EGL_PLATFORM: surfaceless
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Mesa installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil python3-numpy
+      - name: Spiel mit festgepinnter Engine bauen
+        run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
+      - name: Spielwerte des Ausgangsstands verwenden
+        if: matrix.variante == 'vorher'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git show "${BASE_SHA}:balance.json" > balance.json
+      - name: Adorf je Taktik zweimal spielen
+        # Ein Spielprozess gleichzeitig: Modelle und Gelände belegen erheblichen Arbeitsspeicher.
+        run: >-
+          python3 tools/simulate_balance.py --orte adorf
+          --taktiken magie:ohne-kraft,gemischt-magie:ohne-kraft,gemischt-ohne-magie:ohne-kraft
+          --wiederholungen 2 --parallel 1 --ziel magie-${{ matrix.variante }}.csv
+      - name: Messergebnisse ablegen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: magie-${{ matrix.variante }}
+          path: magie-${{ matrix.variante }}.csv
+          if-no-files-found: warn

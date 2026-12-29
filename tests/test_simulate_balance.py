@@ -1,0 +1,80 @@
+"""Regressionsprüfungen für den Taktikvergleich, ohne Grafik oder Spielbuild."""
+import csv
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import simulate_balance as balance
+
+
+def lauf(tag, leben=40, zusatz=""):
+    """Nachbildung der abschließenden Debug-Zeilen des nativen Spielhosts."""
+    return subprocess.CompletedProcess([], 0,
+        f"Native HUD: Tag {tag} (7 Uhr)\n"
+        f"Native HUD: Besiegt: 12, durchgebrochen: 0, Leben {leben}, Gräber offen: 0\n"
+        f"Native HUD: {zusatz}\n", "")
+
+
+class SimulationTest(unittest.TestCase):
+    def test_wilmas_tod_ist_keine_niederlage(self):
+        naechte = [lauf(tag + 1, zusatz="Wilma ist gefallen") for tag in range(1, 5)]
+        naechte.append(lauf(5, zusatz="Karte: Adorf, gehalten: 1, Adorf ist gehalten!"))
+        with patch.object(balance.subprocess, "run", side_effect=naechte) as prozess:
+            zeile = balance.partie(Path("spiel"), Path("projekt"), "adorf", "magie", 1, "abc")
+        self.assertEqual(prozess.call_count, 5)
+        self.assertEqual((zeile["gehalten"], zeile["naechte"], zeile["fehler"]), (1, 5, ""))
+        self.assertIn("--language", prozess.call_args.args[0])
+
+    def test_basis_verloren(self):
+        with patch.object(balance.subprocess, "run", return_value=lauf(1, leben=0)):
+            zeile = balance.partie(Path("spiel"), Path("projekt"), "adorf", "nichts", 1, "abc")
+        self.assertEqual((zeile["gehalten"], zeile["leben"], zeile["fehler"]), (0, 0, ""))
+
+    def test_unvollstaendige_letzte_nacht_ist_fehler(self):
+        with patch.object(balance.subprocess, "run", side_effect=[lauf(tag) for tag in (2, 3, 4, 5, 5)]):
+            zeile = balance.partie(Path("spiel"), Path("projekt"), "adorf", "magie", 1, "abc")
+        self.assertIn("ohne bestätigten Sieg", zeile["fehler"])
+
+    def test_fehlendes_protokoll_ist_fehler(self):
+        with patch.object(balance.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            zeile = balance.partie(Path("spiel"), Path("projekt"), "adorf", "magie", 1, "abc")
+        self.assertIn("ohne Basisleben", zeile["fehler"])
+
+    def test_resume_pro_messung_und_wiederholung(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            ziel = Path(ordner) / "messung.csv"
+            with ziel.open("w", encoding="utf-8", newline="") as datei:
+                writer = csv.writer(datei)
+                writer.writerow(["ort", "taktik", "wiederholung", "messung", "fehler"])
+                writer.writerow(["adorf", "magie", 1, "abc", ""])
+                writer.writerow(["adorf", "magie", 2, "abc", "Abbruch"])
+            self.assertEqual(balance.fertige_partien(ziel, "abc"), {("adorf", "magie", 1)})
+            with self.assertRaises(ValueError):
+                balance.fertige_partien(ziel, "andere")
+
+    def test_geaenderte_spielwerte_erhalten_neue_kennung(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            projekt = Path(ordner)
+            spiel = projekt / "spiel"
+            spiel.write_bytes(b"Spielbuild")
+            werte = projekt / "balance.json"
+            werte.write_text("{}", encoding="utf-8")
+            vorher = balance.messungskennung(spiel, projekt)
+            self.assertEqual(vorher, balance.messungskennung(spiel, projekt))
+            werte.write_text('{"magic":15}', encoding="utf-8")
+            self.assertNotEqual(vorher, balance.messungskennung(spiel, projekt))
+
+    def test_gemischte_taktiken_unterscheiden_sich_nur_durch_einen_turm(self):
+        ohne = balance.nacht("gemischt-ohne-magie:ohne-kraft", 1)
+        mit = balance.nacht("gemischt-magie:ohne-kraft", 1)
+        self.assertIn("tower-slot-2,hud:tower-3", mit)
+        self.assertEqual(mit.replace("tower-slot-2,hud:tower-3", "tower-slot-2,hud:tower-1"), ohne)
+        self.assertNotIn("hud:power-arrows", mit)
+
+
+if __name__ == "__main__":
+    unittest.main()

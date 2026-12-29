@@ -122,9 +122,9 @@ Trifft den stärksten Gegner in Reichweite und alle dicht um ihn herum. Alle Mag
 <!-- zahlen:turm-magic -->
 | Stufe | Kosten | Schaden je Schuss | Schuss alle | Reichweite | Umkreis | Mana je Schuss | Hält aus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 160 Gold | 12 | 2 s | 20 m | 3 m | 16 | 110 |
-| 2 | 130 Gold | 20 | 1,9 s | 22 m | 3,4 m | 20 | 180 |
-| 3 | 180 Gold | 34 | 1,8 s | 24 m | 4 m | 24 | 280 |
+| 1 | 140 Gold | 15 | 2 s | 20 m | 3 m | 16 | 110 |
+| 2 | 110 Gold | 27 | 1,9 s | 22 m | 3,4 m | 20 | 180 |
+| 3 | 160 Gold | 45 | 1,8 s | 24 m | 4 m | 24 | 280 |
 <!-- /zahlen -->
 
 ![Magie-Turm hinter der Mauer](../images/magie.jpg)
