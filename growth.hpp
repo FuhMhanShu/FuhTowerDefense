@@ -19,6 +19,8 @@ namespace towerdefense {
 // Wiederkehrende Zauberpulse bleiben ruhig; nur der Auftakt wird betont.
 namespace combatFeedback {
 inline constexpr float critical = .75f, hurt = .45f, whirl = .9f, bolt = .6f, thunder = 1.f;
+// S7.3: Trefferpause in Sekunden, unabhängig von Kamera, Schaden und Zauberzeit.
+inline constexpr float criticalHold = .065f, whirlHold = .060f, boltHold = .050f, thunderHold = .065f;
 }
 
 
@@ -215,7 +217,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     for (float* time : {&growth.left[std::size_t(i)], &growth.active[std::size_t(i)]}) *time = std::max(0.f, *time - seconds);
                 const bool alive = hero.placed && hero.health > 0.f;
                 if (!alive) growth.active = {};
-                const auto blast = [&](fuhgl::math::Vec3 at, const AbilityValues& values, float power, const char* impact, float cameraKick = 0.f) {
+                const auto blast = [&](fuhgl::math::Vec3 at, const AbilityValues& values, float power, const char* impact, float cameraKick = 0.f, float hitstopSeconds = 0.f) {
                     runtime::Blast blow;
                     blow.point = at;
                     blow.radius = values.radius;
@@ -223,12 +225,13 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     blow.push = values.push;
                     blow.impact = impact;
                     blow.cameraKick = cameraKick;
+                    blow.hitstopSeconds = hitstopSeconds;
                     if (std::string(impact) == "hero-bolt") blow.flames.seconds = .2f, blow.flames.damage = 0.f; // zündet Öl an, sonst nichts
                     registry.emplace<runtime::Blast>(registry.create(), std::move(blow));
                 };
                 const auto picture = [&](fuhgl::math::Vec3 at, const char* impact) { blast(at, AbilityValues{}, 0.f, impact); };
-                const auto strike = [&](const runtime::Hero::Seen& foe, float damage, float cameraKick = 0.f) {
-                    registry.emplace<runtime::Strike>(registry.create(), runtime::Strike{foe.id, damage, {}, false, cameraKick});
+                const auto strike = [&](const runtime::Hero::Seen& foe, float damage, float cameraKick = 0.f, float hitstopSeconds = 0.f) {
+                    registry.emplace<runtime::Strike>(registry.create(), runtime::Strike{foe.id, damage, {}, false, cameraKick, hitstopSeconds});
                     foes.struck.insert(foe.id);
                 };
                 const auto use = [&](HeroAbility ability) {
@@ -245,13 +248,13 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     growth.beat[ability] += abilityValues[ability].beat;
                     return true;
                 };
-                if (use(Whirl)) blast(hero.feet, abilityValues[Whirl], growth.power(Whirl), "hero-whirl", combatFeedback::whirl);
+                if (use(Whirl)) blast(hero.feet, abilityValues[Whirl], growth.power(Whirl), "hero-whirl", combatFeedback::whirl, combatFeedback::whirlHold);
                 use(BladeStorm);
                 if (beats(BladeStorm)) blast(hero.feet, abilityValues[BladeStorm], growth.power(BladeStorm), "hero-whirl");
                 if (use(Bolt)) {
                     const auto& values = abilityValues[Bolt];
                     for (std::size_t i = 0; i < std::min<std::size_t>(hero.seen.size(), std::size_t(values.targets)); ++i) {
-                        strike(hero.seen[i], hero.damage * values.damage * growth.power(Bolt), combatFeedback::bolt);
+                        strike(hero.seen[i], hero.damage * values.damage * growth.power(Bolt), combatFeedback::bolt, combatFeedback::boltHold);
                         picture(hero.seen[i].feet, "hero-bolt");
                     }
                 }
@@ -260,7 +263,8 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     for (int i = 0; i < abilityValues[Thunder].targets && !hero.seen.empty(); ++i) {
                         const auto& foe = hero.seen[std::min(hero.seen.size() - 1, std::size_t(roll(growth.seed) * float(hero.seen.size())))];
                         foes.struck.insert(foe.id);
-                        blast(foe.feet, abilityValues[Thunder], growth.power(Thunder), "hero-bolt", thunderStarted ? combatFeedback::thunder : 0.f);
+                        blast(foe.feet, abilityValues[Thunder], growth.power(Thunder), "hero-bolt", thunderStarted ? combatFeedback::thunder : 0.f,
+                              thunderStarted ? combatFeedback::thunderHold : 0.f);
                     }
                 if (use(Cry)) picture(hero.feet, "hero-cry");
                 if (use(Circle)) {

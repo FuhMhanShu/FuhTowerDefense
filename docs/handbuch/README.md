@@ -129,12 +129,15 @@ Unter Windows gehen Xbox-kompatible Controller direkt, andere über Steam.
 - **Blau und Orange**: Gut und Schlecht in Blau und Orange statt Grün und Rot. Die Wegpfeile der Untoten werden gelb.
 - **Helle Blitze**: ausgeschaltet leuchten Gewitter und Riss nicht mehr auf. Der Donner bleibt.
 - **Kamerareaktionen**: kurz bei schweren Treffern im sichtbaren Kampf; ausgeschaltet bleibt das Bild ruhig. Schaden, Bewegung und Steuerung bleiben gleich.
+- **Trefferpause**: kritische Hiebe und ausgewählte Zauber halten die Figurenpose kurz an. Aus: Animationen laufen ohne diese Betonung weiter. Spielzeit, Bewegung und Schaden bleiben gleich.
 
 Unter jedem Eintrag steht, was er bewirkt. Die Wahl gilt sofort und bleibt gespeichert.
 
 ![Große Anzeige mit gelben Wegpfeilen und die Seite „Lesen und Sehen“](../images/lesen-und-sehen.jpg)
 
-![Kamerareaktionen im echten Spielmenü in Adorf (Standardprofil)](../images/s72-kamerareaktionen.jpg)
+![Kamerareaktionen im echten Spielmenü in Adorf (S7.2)](../images/s72-kamerareaktionen.jpg)
+
+![Trefferpause und Kamerareaktionen im echten Spielmenü in Adorf (Standardprofil)](../images/s73-trefferpause.jpg)
 
 ## Sprache wählen
 
