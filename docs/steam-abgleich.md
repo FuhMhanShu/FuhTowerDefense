@@ -42,7 +42,7 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Fähigkeiten gegen viele | ✅ | Rundumschlag, Kreis, drei Superkräfte | S9 |
 | Zerstörung der Verteidigung | ◐ | Mauern und Türme nehmen Schaden und fallen. Keine Zwischenstufen im Aussehen | S7 |
 | Bosskämpfe | ◐ | Ankunft mit Glocke und Klang. Keine angekündigten Angriffe, keine Phasen | S10 |
-| Kamerareaktionen | ⬜ | Gibt es nicht, muss abschaltbar sein | S7 |
+| Kamerareaktionen | ◐ | S7.2: kurze, begrenzte Reaktionen auf Treffer; abschaltbar unter Lesen und Sehen. Visuelle Abnahme offen | S7 |
 | Übersicht in der Horde | ◐ | Heller Rand um Gegner bei Nacht, Zahlen zusammengefasst. Nie mit Spielern geprüft | S7, S15 |
 
 ## 4. Balancing und Langzeitmotivation

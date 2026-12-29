@@ -33,6 +33,7 @@ int main() {
     const HeroStats base{heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f};
     fuhgame::entity::Registry heroRegistry;
     auto criticalHero = newHero(heroRegistry);
+    check(criticalHero.criticalCameraKick == combatFeedback::critical && criticalHero.hurtCameraKick == combatFeedback::hurt, "Kamerareaktionen rein optisch konfiguriert");
     check(criticalHero.criticalHits.seed == fuhgame::runtime::CriticalHits::defaultSeed, "Standardsaat für neuen Spielstand");
     check(criticalHero.criticalHits.chance == heroCriticalChance && criticalHero.criticalHits.multiplier == heroCriticalMultiplier,
           "kritische Treffer aus Balance");

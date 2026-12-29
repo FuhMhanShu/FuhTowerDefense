@@ -126,3 +126,17 @@ Der S9-CI-Vergleich mit dem Stand vor S7.1 ergänzt ausschließlich die damals f
 Pflichtfelder mit neutralen Werten (Chance 0, Faktor 1, siehe `tools/prepare_balance_baseline.py`).
 Vorhandene Werte werden nicht überschrieben; dadurch bleibt die alte Taktikmessung mit dem
 aktuellen, streng prüfenden Spielbuild vergleichbar.
+
+
+### S7.2: Kamerareaktionen
+
+Ein sichtbarer kritischer Nahkampftreffer, Wilmas erlittene Treffer, Rundumschlag, Blitz und
+der erste Puls von Donnerwetter können einen kurzen Bildversatz auslösen. Er dauert 180 ms,
+mit mindestens 360 ms zwischen Impulsen. Die optischen Stärken sind in `growth.hpp` unter
+`combatFeedback` definiert, ändern keinen Schaden, keine Abklingzeit und keine Zufallsfolge.
+Dauerschaden und automatische Türme fordern keinen Impuls an. Die Engine verarbeitet nur
+Schaden im Sichtfeld, bis höchstens 30 m vom Kamerafokus; mehrere Treffer addieren sich nicht.
+**Einstellungen → Lesen und Sehen → Kamerareaktionen** schaltet die Darstellung unabhängig von Blitzen ab.
+Die Einstellung wird gespeichert, beim Reisen und in Menüs klingt der Effekt nicht nach.
+Die Weltprojektion der Schadenszahlen folgt dem Bildversatz; Klickstrahlen und Kameraführung bleiben stabil.
+Die Sichtprüfung am Zielgerät steht aus.
