@@ -57,13 +57,13 @@ def nacht(taktik, tag):
     if taktik != "nichts":
         schritte += [KISTEN, "key:b,key:k,key:l,key:l,key:k", "key:h,key:k," + LERNEN + ",key:k"]
     if am_tag: schritte.append(am_tag)
+    ende = f"Tag_{tag + 1}" if tag < NAECHTE else "gehalten:_1"
     schritte.append("key:n,wait:1500")
     for runde in range(16):
-        schritte.append("wait:600")
+        schritte.append(f"until:{ende}:600") # ist die Nacht früher vorbei, geht es ohne Warten weiter
         if taktik != "nichts" and "ohne-kraft" not in zusatz: schritte.append("hud:power-arrows")
         if runde < len(der_reihe): schritte.append(der_reihe[runde])
         if nachts and "ruhig" not in zusatz: schritte.append(nachts)
-    ende = f"Tag_{tag + 1}" if tag < NAECHTE else "gehalten:_1"
     return ",".join(schritte + [f"until:{ende}:9000", "wait:30", "save", "wait:5"])
 
 
