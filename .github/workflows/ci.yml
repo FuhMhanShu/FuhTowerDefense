@@ -166,7 +166,7 @@ jobs:
           test "$(grep "^Hero at" pad.log | head -2 | cut -d' ' -f3 | sort -u | wc -l)" = 2
           # Grafikschalter: Das Bild ohne Extras ist ein anderes, unbekannte Namen werden gemeldet.
           run --size 480x270 --pick wait:30 --menu graphics --screenshot look.ppm | tee look.log
-          grep -q "Menu pause: 10 items" look.log
+          grep -q "Menu pause: 11 items" look.log
           run --size 480x270 --pick wait:30 --menu graphics --graphics all=off --screenshot plain.ppm > plain.log
           if cmp -s look.ppm plain.ppm; then exit 1; fi
           # Lesen und Sehen: Die große Anzeige ist ein anderes Bild, unbekannte Größen werden gemeldet.

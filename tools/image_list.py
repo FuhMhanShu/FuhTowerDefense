@@ -187,6 +187,7 @@ def pictures():
     add("knopfkarten", scene("adorf", "wait:200", "hud:mode-build", "tip:tower-1", hud=True, extra=("--size", "1280x720")),
         scene("adorf", "wait:60", "tower-slot-2", "wait:5", "tip:upgrade", hud=True, towers={"tower-slot-2": (0, 1, -1)}, extra=("--size", "1280x720")),
         scene("adorf", "wait:300", twice("tower-slot-1"), twice("tower-slot-2"), "key:n", "until:Tag_2:9000", "wait:120", hud=True, extra=("--size", "1280x720")), columns=1, size=(1000, 1700))
+    add("relief-haeuser", *(scene("adorf", "wait:60", "look:-14/-20:30", "view:30/200/45", extra=("--quality", "standard", "--graphics", f"relief={on}", "--size", "1280x720")) for on in ("off", "on")))
     add("lesen-und-sehen", *(("adorf", ["--comfort", "textsize=130,clearcolours=on", "--size", "1280x720", *more]) for more in (["--pick", "wait:5,key:h,wait:20"], ["--menu", "comfort"])))
     add("englisch", *((level, ["--language", "en", "--size", "1280x720", "--pick", steps]) for level, steps in (("adorf", "wait:20,key:m,wait:5"), ("adorf", "wait:20,key:h,key:k,wait:5"))))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
