@@ -57,6 +57,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, Drachenhöhle unter Syrau, drei Dungeons am Weg, Speichern am Tag | freies Umland |
 | [Deutsch und Englisch](docs/concepts/texte.md), Wahl im Menü | Lektorat des Englischen durch einen Menschen |
 | [Klänge und Musik](docs/concepts/audio.md): fast 200 Ereignisse aus echten Aufnahmen, zehn Stücke, Umgebung je Ort, Lautstärke im Menü | [Hörprüfung](docs/audio-abnahme.md), gesprochene Texte, Chor |
+| [Animationen S6.1](docs/concepts/modelle.md#bewegungen-s61): dichtere Wilma-Zyklen und überarbeiteter Standardangriff der Untoten; [Gangbrücken](docs/concepts/modelle.md#gangübergänge-s62) mit neuer Engine; [individuelle Gegnerbewegungen S6.3](docs/concepts/gegner.md#eigene-bewegungen-s63) | Laufzeit-Blending, weitere Figuren, Leistungsmessung |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |
 | Freies Bauen: Türme, Fallen, Zaun, Palisade, Steinmauer, Tore und Gräben; freie Wegsuche der Horde | Balancing, Verteidigung gehaltener Orte in Wilmas Abwesenheit |
@@ -65,6 +66,8 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | Tag, Dämmerung, Nacht, Regen, Gewitter, Laternen und Fackeln mit Schatten | Einfluss des Wetters auf das Spiel |
 | Comic-Look mit Relief, [NPC-Oberflächen und Gesichtsdetails](docs/concepts/modelle.md#npc-details), Felder, Höfe, Vieh, Wind | Visuelle NPC-Abnahme, Messwerte vom PC und Raspberry Pi 5 |
 | [Spielwerte](docs/concepts/balance.md) in `balance.json`, Modelle im Editor änderbar | – |
+
+**Animationsentwicklung:** [S6.4-Pilot für den Standardzombie](docs/concepts/gegner.md#animationsübergänge-s64-pilot), nur mit neuer Engine; weitere Gegnertypen und Leistungsabnahme offen.
 
 **Das Ziel:** Tower Defense trifft Action-Rollenspiel im mittelalterlichen Vogtland, mit Dungeons, freier Erkundung und einem eigenständigen Finale in Plauen 1354.
 

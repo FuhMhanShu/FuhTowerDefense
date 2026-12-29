@@ -3,6 +3,7 @@
 #pragma once
 
 #include "zombie.hpp"
+#include "enemy_motion.hpp"
 
 namespace towerdefense::horde_models {
 
@@ -47,7 +48,7 @@ inline std::vector<sc::JointPose> throwStone(float ph) {
         return fromAxisAngle(z, {0, 0, 1}) * fromAxisAngle(y, {0, 1, 0}) * fromAxisAngle(x, {1, 0, 0});
     };
     const auto ease = [](float t) { t = std::clamp(t, 0.f, 1.f); return t * t * (3.f - 2.f * t); };
-    const float after = 1.f - ease(ph / .3f);                       // Schwung nach dem Loslassen
+    const float after = 1.f - ease(ph / .3f) + ease((ph - .92f) / .08f);                       // Schwung nach dem Loslassen
     const float bend = ease((ph - .2f) / .2f) * (1.f - ease((ph - .5f) / .2f));
     const float wind = ease((ph - .6f) / .25f) * (1.f - ease((ph - .92f) / .08f)); // Arm hinter dem Kopf
     auto p = zombie::walk(0.f);
@@ -127,7 +128,7 @@ inline Frames frames(const sc::Sculpt& body, Vec3 (*paint)(const Vec3&, const Ve
     return out;
 }
 
-inline Frames throwerWalk(int n = 14) { return frames(thrower(true), throwerPaint, zombie::walk, n, float(n)); }
+inline Frames throwerWalk(int n = 14) { return frames(thrower(true), throwerPaint, enemy_motion::throwerWalk, n, float(n)); }
 inline Frames throwerDie(int n = 10) { return frames(thrower(false), throwerPaint, zombie::die, n, float(n - 1)); }
 inline Frames throwerThrow(int n = 16) {
     auto all = frames(thrower(true), throwerPaint, throwStone, n, float(n));
@@ -135,8 +136,8 @@ inline Frames throwerThrow(int n = 16) {
     for (int k = 0; k < n * 2 / 5; ++k) all[std::size_t(k)] = empty[std::size_t(k)]; // geworfen, noch kein neuer Stein
     return all;
 }
-inline Frames kingWalk(int n = 16) { return frames(king(), kingPaint, zombie::walk, n, float(n), kingScale); }
+inline Frames kingWalk(int n = 16) { return frames(king(), kingPaint, enemy_motion::kingWalk, n, float(n), kingScale); }
 inline Frames kingDie(int n = 12) { return frames(king(), kingPaint, zombie::die, n, float(n - 1), kingScale); }
-inline Frames kingAttack(int n = 12) { return frames(king(), kingPaint, zombie::attack, n, float(n - 1), kingScale); }
+inline Frames kingAttack(int n = 12) { return frames(king(), kingPaint, enemy_motion::kingStrike, n, float(n - 1), kingScale); }
 
 } // namespace towerdefense::horde_models

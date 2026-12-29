@@ -14,7 +14,9 @@
 - Wut und Boni: Alle drei Superkräfte zünden und treffen, Wilma holt einen Bonus; Regeln der Serie in `tests/growth_test.cpp`
 - Level Markneukirchen: Mauern neben Riesengeige und Pavillon sind dicht, die Totenkapelle spielt und schießt, Wilma erreicht Kisten, Gräber und Höhle
 - Level Osterburg und Elsterberg: Nacht ohne Türme, Rollstein, eine Taktik bis zum Sieg
+- S6.4-Pilot: Modell- und Haltepunktprüfung der Übergangsclips (`tests/npc_transition_test.cpp`, mit neuer Engine); [200-NPC-Vergleich](concepts/gegner.md#animationsübergänge-s64-pilot)
 - Horden mit 60, 120 und 200 Gegnern gegen sechs Taktiken, die Mechanik mit kleinen Nächten aus `tests/klein`
+- Bewegungszyklen, Schlüsselposen, Gelenksprünge, Netztopologie und Ausrüstungshaltepunkte (`tests/animation_test.cpp`); individuelle Gegnerzyklen und Trefferphasen (`tests/enemy_animation_test.cpp`)
 - Modelle, Maßstab und Dreiecke (`tests/models_test.cpp`), Spielwerte (`tests/towers_test.cpp`, `tests/sections_test.cpp`), Stufen und Ausrüstung von Wilma (`tests/growth_test.cpp`)
 - Klänge: Jede Datei aus `audio.json` ist da und wird gebraucht (`tests/check_project.py`); in ganzen Nächten klingen Horn, Schüsse, Tode, Treffer der Basis und der Morgen (Ausgabezeile `Cues:`)
 - Klangdateien: Format, Spitzen, Stille, Schleifen, Unterschied der Varianten, Katalog (`tests/check_audio.py`); Umgebung, Schritte und Waffen (`tests/audio_test.cpp`)

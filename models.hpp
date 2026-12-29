@@ -7,6 +7,7 @@
 #include "dragon.hpp"
 #include "heromodel.hpp"
 #include "nachtvolk.hpp"
+#include "npc_transitions.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
 #include "band.hpp"
@@ -243,6 +244,9 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
         models[1].sockets = worn::sockets(places, 10, zombie::die, 9.f);
         models[2].sockets = worn::sockets(places, 12, zombie::attack, 11.f);
     }
+#if TD_HAS_NPC_MOTION
+    for (auto& model : npc_transitions::models()) models.push_back(std::move(model));
+#endif
     auto siegeParts = engine.get();
     models.push_back(Model{"siege", std::move(siegeParts.walk), siege::stride});
     models.push_back(Model{"siege-death", std::move(siegeParts.die), 0.f});

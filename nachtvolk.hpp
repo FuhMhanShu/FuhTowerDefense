@@ -199,16 +199,6 @@ inline Vec3 charredPaint(const Vec3& p, const Vec3& colour) {
     if (same(colour, zombie::shirt)) return {.17f, .12f, .09f};
     return colour;
 }
-inline Pose carryTorches(float ph) {
-    auto p = zombie::walk(ph);
-    const float s = std::sin(6.2831853f * ph);
-    p[zombie::ArmL].rotation = turn(-.95f + .10f * s, 0, .22f);
-    p[zombie::ArmR].rotation = turn(-1.15f - .10f * s, 0, -.22f);
-    p[zombie::ForeL].rotation = turn(-.75f);
-    p[zombie::ForeR].rotation = turn(-.80f);
-    return p;
-}
-
 // ---- Zombiehund ----
 enum HoundJoint { Trunk, Neck, Skull, Jaw, FrontL, PawL, FrontR, PawR, HindL, HockL, HindR, HockR, Tail };
 inline std::vector<sc::Bone> houndBones() {
@@ -385,8 +375,8 @@ inline std::vector<fuhgame::runtime::Model> models() {
     };
     add("runner", undead::animate(runner(), barePaint, .98f, run, zombie::die, claw), 2.4f);
     add("tank", undead::animate(tank(), zombie::paint, 1.22f, stomp, zombie::die, smash), 1.6f);
-    add("digger", undead::animate(digger(), undead::palePaint, 1.06f), 1.1f);
-    add("torchbearer", undead::animate(torchbearer(), charredPaint, 1.02f, carryTorches), 1.2f);
+    add("digger", undead::animate(digger(), undead::palePaint, 1.06f, enemy_motion::diggerWalk, zombie::die, enemy_motion::diggerStrike), 1.1f);
+    add("torchbearer", undead::animate(torchbearer(), charredPaint, 1.02f, enemy_motion::torchWalk, zombie::die, enemy_motion::torchStrike), 1.2f);
     const auto beast = lighten(hound().build(.0125f), .0016f, true);
     all.push_back(Model{"hound", houndFrames(beast, 12, gallop, 12.f, 1.12f), 2.2f});
     all.push_back(Model{"hound-death", houndFrames(beast, 10, tumble, 9.f, 1.12f), 0.f});

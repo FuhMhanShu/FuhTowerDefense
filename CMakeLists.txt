@@ -37,7 +37,7 @@ target_link_libraries(fuh_tower_defense PRIVATE FuhGameEngine::fuhgame_hosts td_
 include(cmake/paket.cmake)
 
 # Prüfen die Spielwerte aus balance.json, Aufruf im Projektordner: cmake --build build --target towers_test sections_test
-foreach(test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test)
+foreach(test animation_test enemy_animation_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test)
     add_executable(${test} EXCLUDE_FROM_ALL tests/${test}.cpp)
     target_compile_features(${test} PRIVATE cxx_std_17)
     target_link_libraries(${test} PRIVATE FuhGameEngine::fuhgame_hosts)
@@ -47,6 +47,11 @@ endforeach()
 add_executable(models_test EXCLUDE_FROM_ALL tests/models_test.cpp)
 target_compile_features(models_test PRIVATE cxx_std_17)
 target_link_libraries(models_test PRIVATE FuhGameEngine::fuhgame_hosts)
+
+# S6.4: Quell- und Zielposen plus Meshes/Haltepunkte der Übergänge.
+add_executable(npc_transition_test EXCLUDE_FROM_ALL tests/npc_transition_test.cpp)
+target_compile_features(npc_transition_test PRIVATE cxx_std_17)
+target_link_libraries(npc_transition_test PRIVATE FuhGameEngine::fuhgame_hosts)
 
 # Spiel mit Entwurfsmodellen für die Konzeptgrafiken: tools/make_konzept_held.py
 add_executable(fuh_konzept EXCLUDE_FROM_ALL main.cpp)

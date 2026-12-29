@@ -3,6 +3,7 @@
 #pragma once
 
 #include "growth.hpp"
+#include "hero_motion.hpp"
 #include "rage.hpp"
 #include "texts.hpp"
 
@@ -82,6 +83,9 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     hero.idleModel = "hero-idle";
     hero.attackModel = "hero-attack";
     hero.deathModel = "hero-death";
+#if defined(FUHGAME_HERO_LOCOMOTION) && !defined(TD_KONZEPT)
+    hero.locomotion = held::locomotion();
+#endif
     const HeroStats stats = currentStats(currentGrowth(registry));
     hero.health = stats.health;
     hero.damage = stats.damage;
