@@ -382,7 +382,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(chest, "chest", "gold", chestGold, 0, 99999);
     materials(chest, "chest", chestMaterials);
 
-    const auto& hero = in.object(root, "", "hero", {"health", "damage", "interval", "speed", "restPerSecond", "guard", "notice"});
+    const auto& hero = in.object(root, "", "hero", {"health", "damage", "interval", "speed", "restPerSecond", "guard", "notice", "criticalChance", "criticalMultiplier"});
     in.number(hero, "hero", "health", heroHealth, 1, 1e5);
     in.number(hero, "hero", "damage", heroDamage, 0, 1e5);
     in.number(hero, "hero", "interval", heroInterval, .1, 60);
@@ -390,6 +390,8 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(hero, "hero", "restPerSecond", heroRest, 0, 1e4);
     in.number(hero, "hero", "guard", heroGuard, 0, 50);
     in.number(hero, "hero", "notice", heroNotice, 3, 40);
+    in.number(hero, "hero", "criticalChance", heroCriticalChance, 0, 1);
+    in.number(hero, "hero", "criticalMultiplier", heroCriticalMultiplier, 1, 3);
 
     const auto finds = [&](const char* name, std::array<LairKind, lairCount>& kinds) {
         const auto& list = in.list(root, "", name, kinds.size());

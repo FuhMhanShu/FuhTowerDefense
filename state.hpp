@@ -45,7 +45,11 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<Land>([&](entity::Entity, const Land& value) { out.obj["land"] = writeKept(value); });
                 if (leaving) registry.each<LandGo>([&](entity::Entity, const LandGo& go) { // drüben steht sie an derselben Stelle
                     Json hero = out.obj["hero"];
-                    if (go.rested || !hero.isObject() || hero.at("health").number <= 0.0) hero = jsonObject();
+                    if (go.rested || !hero.isObject() || hero.at("health").number <= 0.0) {
+                        const Json criticalSeed = hero.at("criticalSeed");
+                        hero = jsonObject();
+                        if (criticalSeed.isNumber()) hero.obj["criticalSeed"] = criticalSeed;
+                    }
                     for (const auto& [key, value] : {std::pair{"x", go.feet.x}, {"y", go.feet.y}, {"z", go.feet.z}, {"yaw", go.yaw}}) hero.obj[key] = json(double(value));
                     if (go.goal) for (const auto& [key, value] : {std::pair{"toX", go.goal->x}, {"toY", go.goal->y}, {"toZ", go.goal->z}}) hero.obj[key] = json(double(value));
                     out.obj["hero"] = std::move(hero);
