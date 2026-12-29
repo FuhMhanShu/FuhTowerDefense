@@ -12,6 +12,24 @@ int main() {
     if (!fuhgame::runtime::loadTexts(".", error) || !loadBalance("balance.json", error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
     int failures = 0;
     const auto check = [&](bool ok, const char* what) { if (!ok) { std::cerr << "FEHLER: " << what << '\n'; ++failures; } };
+    // Namen der normalen und epischen Ausrüstung müssen in beiden Sprachen
+    // aufgelöst werden, nicht erst beim Anzeigen eines einzigartigen Stücks.
+    GearItem axe;
+    axe.slot = WeaponGear;
+    axe.kind = kindAt("axe");
+    for (const auto& language : {std::string("de"), std::string("en")}) {
+        check(fuhgame::runtime::setLanguage(language), "Sprache für Inventar");
+        for (std::size_t kindIndex = 0; kindIndex < gearKinds.size(); ++kindIndex) {
+            GearItem item;
+            item.kind = int(kindIndex);
+            item.slot = item.type().slot;
+            check(gearName(item) == item.type().name.str() && gearName(item).find("item.") == std::string::npos, "Grundtyp übersetzt");
+            item.rarity = Epic;
+            check(gearName(item) == item.type().fine.str() && gearName(item).find("item.") == std::string::npos, "Epischer Grundtyp übersetzt");
+        }
+        check(gearName(axe) == (language == "de" ? "Streitaxt" : "Battle Axe"), "Axt im Inventar");
+    }
+    fuhgame::runtime::setLanguage("de");
     const HeroStats base{heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f};
     Growth growth;
     check(growth.level() == 1 && growth.points() == 0 && growth.progress() == 0.f && heroStats(base, growth).damage == heroDamage, "Anfang");

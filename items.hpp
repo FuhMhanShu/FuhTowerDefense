@@ -45,7 +45,8 @@ constexpr std::array<GearPowerKind, gearPowers> powerKindsOfGear{{
 struct Share { int stat = -1; float share = 0.f; };
 /// Grundtyp: was er immer kann (Anteil am Tabellenwert) und was er kostet (negativ, wächst nicht mit der Seltenheit).
 struct GearKind {
-    const char *id, *name, *fine; ///< Bild `item-<id>`, Name, Name der epischen Fassung
+    const char* id; ///< Bild `item-<id>`
+    Word name, fine; ///< Übersetzungsschlüssel für Grundtyp und epische Fassung
     GearSlot slot;
     int w, h;                     ///< Fächer in der Tasche
     std::array<Share, 3> stats;
@@ -221,7 +222,7 @@ inline std::string gearName(const GearItem& piece) {
         const auto& set = gearSets[std::size_t(piece.set)];
         for (std::size_t i = 0; i < 4; ++i) if (kindAt(set.kinds[i]) == piece.kind) return set.pieces[i];
     }
-    std::string name = piece.rarity >= Epic ? kind.fine : kind.name;
+    const std::string name = (piece.rarity >= Epic ? kind.fine : kind.name).str();
     if (piece.rarity == Common) return name;
     int best = -1; // die stärkste Eigenschaft, die nicht vom Grundtyp kommt
     float most = 0.f;

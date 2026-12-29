@@ -44,7 +44,46 @@ struct Errand {
     int number = 1, gold = 0, xp = 0, gear = 0;
     std::string stand() const { return number > 1 ? stop + "-" + std::to_string(number) : stop; } ///< Platzierung, an der dieser Mensch steht
 };
+/// Shared inverse terrain projection and the exact geographic bounds of the painted travel map.
+struct LandProjection {
+    double lonOrigin = 0, lonPerMeter = 0, mercatorOrigin = 0, mercatorPerMeter = 0;
+    double west = 0, east = 0, south = 0, north = 0;
+    bool valid() const {
+        return lonPerMeter > 0 && mercatorPerMeter < 0 && west < east && south < north;
+    }
+    fuhgl::math::Vec2 fromGeographic(double lon, double lat) const {
+        constexpr double radians = 3.14159265358979323846 / 180.0;
+        return {float((lon - lonOrigin) / lonPerMeter),
+                float((std::asinh(std::tan(lat * radians)) - mercatorOrigin) / mercatorPerMeter)};
+    }
+    fuhgl::math::Vec2 onMap(fuhgl::math::Vec2 world) const {
+        constexpr double degrees = 180.0 / 3.14159265358979323846;
+        const double lon = lonOrigin + world.x * lonPerMeter;
+        const double lat = std::atan(std::sinh(mercatorOrigin + world.y * mercatorPerMeter)) * degrees;
+        return {float((lon - west) / (east - west)), float((north - lat) / (north - south))};
+    }
+};
+
 struct LandMap {
+    LandProjection projection;
+    std::vector<fuhgl::math::Vec2> border; ///< BKG boundary in continuous world metres.
+    /// The country polygon intersects the rectangle of authored terrain. The
+    /// overlapping terrain rim is visible scenery, never additional game area.
+    bool allows(fuhgl::math::Vec2 at) const {
+        if (at.x < 0 || at.y < 0 || at.x >= columns * size || at.y >= rows * size || border.size() < 3) return false;
+        bool inside = false;
+        for (std::size_t i = 0, j = border.size() - 1; i < border.size(); j = i++) {
+            const auto& a = border[i];
+            const auto& b = border[j];
+            if ((a.y > at.y) != (b.y > at.y) && at.x < a.x + (b.x - a.x) * (at.y - a.y) / (b.y - a.y)) inside = !inside;
+        }
+        return inside;
+    }
+    fuhgl::math::Vec2 mapPin(fuhgl::math::Vec2 at) const {
+        const auto pin = projection.onMap(at);
+        return {std::clamp(pin.x, .02f, .98f), std::clamp(pin.y, .03f, .97f)};
+    }
+
     float size = 640.f;
     int columns = 0, rows = 0;
     std::map<std::string, float> low;   ///< Höhe des Nullpunkts je Abschnitt
@@ -100,14 +139,28 @@ inline bool loadLand(const std::filesystem::path& folder, std::string& error) {
         if (!fuhglgraphics::io::parseJson(text, root, &error) || !root.isObject()) { error = std::string(name) + ": " + (error.empty() ? "fehlt oder ist nicht lesbar" : error); return false; }
         return true;
     };
-    Json map, tasks;
-    if (!read("land.json", map) || !read("auftraege.json", tasks)) return false;
+    Json map, tasks, journeyMap, boundary;
+    if (!read("land.json", map) || !read("auftraege.json", tasks) || !read("reise.json", journeyMap) || !read("land-grenze.json", boundary)) return false;
     try {
         LandMap out;
         const auto text = [](const Json& from, const char* key) { return from.contains(key) ? from.at(key).asString() : std::string(); };
         readNumber(map, "size", out.size);
         readNumber(map, "columns", out.columns);
         readNumber(map, "rows", out.rows);
+        const auto& projection = map.at("projection");
+        readNumber(projection, "lonOrigin", out.projection.lonOrigin);
+        readNumber(projection, "lonPerMeter", out.projection.lonPerMeter);
+        readNumber(projection, "mercatorOrigin", out.projection.mercatorOrigin);
+        readNumber(projection, "mercatorPerMeter", out.projection.mercatorPerMeter);
+        const auto& bounds = journeyMap.at("map");
+        readNumber(bounds, "west", out.projection.west);
+        readNumber(bounds, "east", out.projection.east);
+        readNumber(bounds, "south", out.projection.south);
+        readNumber(bounds, "north", out.projection.north);
+        if (!out.projection.valid()) { error = "land.json: Kartenprojektion ungültig"; return false; }
+        for (const auto& point : boundary.at("polygon").arr)
+            out.border.push_back(out.projection.fromGeographic(point.arr.at(0).number, point.arr.at(1).number));
+        if (out.border.size() < 3) { error = "land-grenze.json: Grenzpolygon fehlt"; return false; }
         for (const auto& [id, low] : map.at("low").obj) out.low[id] = float(low.number);
         for (const auto& from : map.at("stops").arr) {
             LandStop one;
@@ -143,6 +196,7 @@ inline bool loadLand(const std::filesystem::path& folder, std::string& error) {
     return true;
 }
 
+constexpr float landEdgeInset = 0.5f; ///< the overlapping terrain rim is not part of the outer world
 constexpr float landOver = 12.f;       ///< so weit hinter der Grenze wechselt der Abschnitt: kein Hin und Her auf der Linie
 constexpr float landAhead = 170.f;     ///< ab hier (vom Mittelpunkt) wird der nächste Abschnitt vorbereitet, eine halbe Minute vorher
 constexpr float packWakes = 40.f, packSleeps = 95.f; ///< Meter bis zu einem Rudel
@@ -165,6 +219,7 @@ struct Land {
     std::string chosen, around;
     fuhgl::math::Vec2 at{};
     bool leaving = false;
+    std::optional<fuhgl::math::Vec3> lastLegalFeet; ///< local, only during this section
     int step(const std::string& id) const { const auto found = errands.find(id); return found == errands.end() ? 0 : found->second; }
 };
 inline Json writeKept(const Land& now) {
@@ -191,10 +246,90 @@ inline void readKept(const Json& from, Land& now) {
 /// Wo Wilma nach dem Wechsel steht. nativeState() schreibt es statt ihres jetzigen Platzes.
 struct LandGo { fuhgl::math::Vec3 feet{}; float yaw = 0.f; std::optional<fuhgl::math::Vec3> goal; bool rested = false; };
 
+/// Limit orders and old saves to the actual land grid, never to its decorative terrain rim.
+inline bool limitLandEdge(const LandMap& map, fuhgl::math::Vec2 middle, fuhgame::runtime::Hero& hero) {
+    using fuhgl::math::Vec3;
+    const auto clamp = [&](Vec3 at) {
+        at.x = std::clamp(at.x, landEdgeInset - middle.x, map.columns * map.size - landEdgeInset - middle.x);
+        at.z = std::clamp(at.z, landEdgeInset - middle.y, map.rows * map.size - landEdgeInset - middle.y);
+        return at;
+    };
+    const Vec3 feet = clamp(hero.feet);
+    const bool outside = feet.x != hero.feet.x || feet.z != hero.feet.z;
+    if (outside) {
+        hero.feet = hero.post = feet;
+        hero.order = fuhgame::runtime::Hero::Order::Stay;
+        hero.done = true;
+        hero.walking = false;
+        hero.path.clear();
+    }
+    if (hero.order == fuhgame::runtime::Hero::Order::Ground && !hero.done) {
+        const auto goal = clamp(hero.point);
+        if (goal.x != hero.point.x || goal.z != hero.point.z) {
+            fuhgame::runtime::sendTo(hero, goal);
+            return true;
+        }
+    }
+    return outside;
+}
+
+/// Stop a ground order at the first geographic border crossing. The previous
+/// legal feet also protect against AI pursuit and paths which curve outside.
+inline bool limitLandBorder(const LandMap& map, fuhgl::math::Vec2 middle, fuhgame::runtime::Hero& hero,
+                            std::optional<fuhgl::math::Vec3>& lastLegalFeet) {
+    using fuhgl::math::Vec3;
+    const auto allowed = [&](Vec3 at) { return map.allows({at.x + middle.x, at.z + middle.y}); };
+    if (!allowed(hero.feet)) {
+        if (!lastLegalFeet || !allowed(*lastLegalFeet)) return false; // old save: caller must recover at a legal stop
+        hero.feet = hero.post = *lastLegalFeet;
+        hero.order = fuhgame::runtime::Hero::Order::Stay;
+        hero.done = true;
+        hero.walking = false;
+        hero.path.clear();
+        return true;
+    }
+    lastLegalFeet = hero.feet;
+    if (hero.order != fuhgame::runtime::Hero::Order::Ground || hero.done || allowed(hero.point)) return false;
+    // Ground orders beyond the border end on its near side. AI paths are also
+    // checked at each fixed tick, so no concavity or detour permits trespass.
+    Vec3 good = hero.feet, bad = hero.point;
+    for (int i = 0; i < 20; ++i) {
+        const Vec3 between = good + (bad - good) * .5f;
+        if (allowed(between)) good = between;
+        else bad = between;
+    }
+    // Leave half a metre on the safe side so the nav grid cannot round outside.
+    const float distance = std::hypot(good.x - hero.feet.x, good.z - hero.feet.z);
+    const float share = distance > landEdgeInset ? (distance - landEdgeInset) / distance : 0.f;
+    fuhgame::runtime::sendTo(hero, hero.feet + (good - hero.feet) * share);
+    return true;
+}
+
+/// Predict the actual seam crossing from the navigation path, not the
+/// hero's current parallel offset. A diagonal path may enter a diagonal tile.
+inline std::optional<fuhgl::math::Vec3> landCrossing(const fuhgame::runtime::Hero& hero, float half) {
+    using fuhgl::math::Vec3;
+    const float limit = half + landOver;
+    Vec3 from = hero.feet;
+    for (std::size_t i = hero.next; i < hero.path.size(); ++i) {
+        const auto to = hero.path[i];
+        float share = 2.f;
+        const auto axis = [&](float a, float b) {
+            if (std::abs(a) < limit && std::abs(b) >= limit && b != a)
+                share = std::min(share, (std::copysign(limit, b) - a) / (b - a));
+        };
+        axis(from.x, to.x);
+        axis(from.z, to.z);
+        if (share <= 1.f) return from + (to - from) * share;
+        from = to;
+    }
+    return std::nullopt;
+}
+
 /// Schickt Wilma an diese Stelle des Landes (Meter des ganzen Landes, y wie LandStop::y).
 inline bool goLand(fuhgame::entity::Registry& registry, fuhgl::math::Vec3 at, float yaw, std::optional<fuhgl::math::Vec3> goal = std::nullopt, bool rested = false) {
     const auto section = land.section(at.x, at.z);
-    if (section.empty()) return false;
+    if (section.empty() || !land.allows({at.x, at.z})) return false;
     const auto middle = land.middle(section);
     const float low = land.low.at(section);
     LandGo go{{at.x - middle.x, at.y - low, at.z - middle.y}, yaw, std::nullopt, rested};
@@ -324,7 +459,34 @@ inline fuhgame::project::NativeSystem landSystem() {
                 for (const auto entity : done) registry.destroy(entity);
                 Vec3 feet{};
                 bool standing = false;
-                registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& hero) { feet = hero.feet; standing = hero.placed && hero.health > 0.f; });
+                registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& hero) {
+                    if (hero.placed && hero.health > 0.f) {
+                        const bool edge = limitLandEdge(land, middle, hero);
+                        const bool boundary = limitLandBorder(land, middle, hero, now.lastLegalFeet);
+                        if ((edge || boundary) && now.message.empty()) note(tr("land.end"));
+                        if (!land.allows({hero.feet.x + middle.x, hero.feet.z + middle.y}) && !now.leaving) {
+                            // Existing saves made in the formerly accessible Czech region:
+                            // keep experience, equipment and quests, return to a legal village.
+                            const LandStop* nearest = nullptr;
+                            float best = 1e30f;
+                            for (const auto& stop : land.stops) {
+                                if (!stop.way.empty()) continue;
+                                const auto at = stop.place.empty() ? Vec2{stop.x + 3.f, stop.z + 3.f} : Vec2{stop.gateX, stop.gateZ};
+                                if (!land.allows(at)) continue;
+                                const float distance = std::hypot(at.x - hero.feet.x - middle.x, at.y - hero.feet.z - middle.y);
+                                if (distance < best) nearest = &stop, best = distance;
+                            }
+                            if (nearest) now.leaving = goLand(registry, *nearest);
+                            if (now.leaving) {
+                                hero.order = runtime::Hero::Order::Stay;
+                                hero.done = true;
+                                hero.path.clear();
+                            }
+                        }
+                    }
+                    feet = hero.feet;
+                    standing = hero.placed && hero.health > 0.f;
+                });
                 now.at = {feet.x + middle.x, feet.z + middle.y};
                 const auto away = [&](float x, float z) { return std::hypot(x - now.at.x, z - now.at.y); };
                 const float tough = toughness(registry, 1), more = currentStats(currentGrowth(registry)).loot;
@@ -546,12 +708,22 @@ inline fuhgame::project::NativeSystem landSystem() {
                 // Über die Grenze: im Nachbarabschnitt steht dasselbe, dort geht es weiter
                 if (now.leaving || !standing) return;
                 const float x = std::abs(feet.x), z = std::abs(feet.z);
-                const float outX = feet.x > 0.f ? land.size : -land.size, outZ = feet.z > 0.f ? land.size : -land.size;
                 if (std::max(x, z) > landAhead) {
                     if (std::abs(x - z) > 20.f || now.aheadX == now.aheadZ) now.aheadX = x > z, now.aheadZ = !now.aheadX; // in der Ecke nicht hin und her
-                    const auto next = now.aheadX ? land.section(middle.x + outX, middle.y) : land.section(middle.x, middle.y + outZ);
-                    if (!next.empty()) { // dort kommt sie etwa an: ihr gegenüber, gleich hinter der Grenze
-                        const Vec3 there = now.aheadX ? Vec3{feet.x > 0.f ? landOver - half : half - landOver, feet.y, feet.z} : Vec3{feet.x, feet.y, feet.z > 0.f ? landOver - half : half - landOver};
+                    // Predict where the current path actually intersects the seam.
+                    // The old estimate used the current sideways offset, which could
+                    // miss the prefetched chunks by hundreds of metres on diagonal walks.
+                    std::optional<Vec3> crossing;
+                    registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& hero) { crossing = landCrossing(hero, half); });
+                    const Vec3 predicted = crossing.value_or(now.aheadX
+                        ? Vec3{std::copysign(half + landOver, feet.x), feet.y, feet.z}
+                        : Vec3{feet.x, feet.y, std::copysign(half + landOver, feet.z)});
+                    const auto next = land.section(predicted.x + middle.x, predicted.z + middle.y);
+                    if (!next.empty() && next != level && land.allows({predicted.x + middle.x, predicted.z + middle.y})) {
+                        const auto nextMiddle = land.middle(next);
+                        const Vec3 there{predicted.x + middle.x - nextMiddle.x,
+                            predicted.y + land.low.at(level) - land.low.at(next),
+                            predicted.z + middle.y - nextMiddle.y};
                         registry.emplace<runtime::PrepareLevel>(registry.create(), runtime::PrepareLevel{next, there});
                     }
                     else if (std::max(x, z) > half - 8.f && now.message.empty()) note(tr("land.end"));
@@ -565,6 +737,16 @@ inline fuhgame::project::NativeSystem landSystem() {
                     if (hero.order == runtime::Hero::Order::Ground && !hero.done) goal = Vec3{hero.point.x + middle.x, hero.point.y + low, hero.point.z + middle.y};
                 });
                 now.leaving = goLand(registry, {now.at.x, feet.y + low, now.at.y}, yaw, goal);
+                // The host processes TravelRequest on the next fixed tick. Freeze now,
+                // after recording the order, so the hero and camera use the same feet.
+                if (now.leaving) registry.each<runtime::Hero>([](entity::Entity, runtime::Hero& hero) {
+                    hero.order = runtime::Hero::Order::Stay;
+                    hero.done = true;
+                    hero.walking = false;
+                    hero.guard = 0.f; // no automatic pursuit during the final fixed tick
+                    hero.post = hero.feet;
+                    hero.path.clear();
+                });
             }};
 }
 
@@ -587,22 +769,8 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
     HudBoard board;
     board.title = tr("land.title");
     board.picture = "reisekarte";
-    // Die Karte und das Land zeigen dieselbe Gegend: Zwei Orte genügen als Maßstab.
-    const LandStop *west = nullptr, *east = nullptr, *north = nullptr, *south = nullptr;
-    for (const auto& stop : land.stops) {
-        if (placeOf(stop.place) < 0) continue;
-        if (!west || stop.x < west->x) west = &stop;
-        if (!east || stop.x > east->x) east = &stop;
-        if (!north || stop.z < north->z) north = &stop;
-        if (!south || stop.z > south->z) south = &stop;
-    }
-    const auto on = [&](fuhgl::math::Vec2 at) {
-        const auto& w = places[std::size_t(placeOf(west->place))];
-        const auto& e = places[std::size_t(placeOf(east->place))];
-        const auto& n = places[std::size_t(placeOf(north->place))];
-        const auto& s = places[std::size_t(placeOf(south->place))];
-        return fuhgl::math::Vec2{std::clamp(w.x + (at.x - west->x) / (east->x - west->x) * (e.x - w.x), .02f, .98f), std::clamp(n.y + (at.y - north->z) / (south->z - north->z) * (s.y - n.y), .03f, .97f)};
-    };
+    // Wilma, Aufträge und tatsächliche Ortsmittelpunkte teilen die Terrainprojektion.
+    const auto on = [](fuhgl::math::Vec2 at) { return land.mapPin(at); };
     for (const auto& place : places) {
         const auto status = place.level.empty() ? Journey::Waiting : journey.status(place.level);
         HudBoard::Mark mark;
@@ -611,7 +779,9 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
         mark.button.title = place.name;
         mark.button.tint = colours[status];
         mark.button.chosen = now.chosen == place.id;
-        mark.x = place.x, mark.y = place.y, mark.left = place.left;
+        const auto* stop = land.gateOf(place.id);
+        const auto position = stop ? on({stop->gateX, stop->gateZ}) : fuhgl::math::Vec2{place.x, place.y};
+        mark.x = position.x, mark.y = position.y, mark.left = place.left;
         mark.text = status == Journey::Held ? tr("place.held") : status == Journey::Called ? tr("place.calls") : status == Journey::Lost ? tr("place.lost") : place.about.str();
         board.marks.push_back(std::move(mark));
     }
@@ -639,7 +809,12 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
         me.button.picture = "hero";
         me.button.title = "Wilma";
         me.button.tint = Vec3{.42f, .70f, .98f};
-        const auto spot = on(now.at);
+        auto world = now.at;
+        const auto middle = land.middle(currentLevel(registry).id);
+        registry.each<fuhgame::runtime::Hero>([&](fuhgame::entity::Entity, const fuhgame::runtime::Hero& hero) {
+            if (hero.placed) world = {hero.feet.x + middle.x, hero.feet.z + middle.y};
+        });
+        const auto spot = on(world);
         me.x = spot.x, me.y = spot.y;
         board.marks.push_back(std::move(me));
     }

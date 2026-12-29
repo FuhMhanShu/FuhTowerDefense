@@ -163,8 +163,10 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
         mark.button.chosen = now.chosen == place.id;
         if (mark.button.chosen) chosen = i;
         if (status == Journey::Called && place.level != level) mark.button.badge = "!";
-        mark.x = place.x;
-        mark.y = place.y;
+        const auto* stop = land.gateOf(place.id);
+        const auto pin = stop ? land.mapPin({stop->gateX, stop->gateZ}) : fuhgl::math::Vec2{place.x, place.y};
+        mark.x = pin.x;
+        mark.y = pin.y;
         mark.text = place.level == level ? tr("place.here") : status == Journey::Held ? tr("place.held") : status == Journey::Lost ? tr("place.lost") : status == Journey::Called ? tr("place.calls") : place.about.str();
         mark.left = place.left;
         board.marks.push_back(std::move(mark));
