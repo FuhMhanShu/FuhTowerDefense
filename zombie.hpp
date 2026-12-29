@@ -244,20 +244,27 @@ inline std::vector<sc::JointPose> die(float ph) {
     return p;
 }
 
-// Angriff, ph in 0..1: ausholen, mit beiden Armen zuschlagen.
-inline std::vector<sc::JointPose> attack(float ph) {
+// Angriff mit Ausholen, Treffer und Rückkehr in die Ausgangshaltung.
+// Die Host-NPCs treffen bei blowLands/blowSeconds (.68/.95 ≈ .716).
+// Die ursprüngliche Zahl vorgebackener Frames bleibt unverändert.
+inline std::vector<sc::JointPose> attack(float phase) {
     using fuhgl::math::fromAxisAngle;
-    auto p = walk(0.f);
     const auto turn = [](float x, float z = 0.f) { return fromAxisAngle(z, {0, 0, 1}) * fromAxisAngle(x, {1, 0, 0}); };
-    const float up = ph < .6f ? std::sin(ph / .6f * 1.5707963f) : std::max(0.f, 1.f - (ph - .6f) / .2f);
-    const float hit = ph < .6f ? 0.f : std::min(1.f, (ph - .6f) / .2f);
-    p[Spine].rotation = turn(.26f - .45f * up + .4f * hit);
-    p[Head].rotation = turn(-.16f - .3f * up + .35f * hit, .16f);
-    p[ArmL].rotation = turn(-1.45f - 1.45f * up + .8f * hit, -.12f);
-    p[ArmR].rotation = turn(-1.15f - 1.65f * up + .55f * hit, .14f);
-    p[LegL].rotation = turn(-.35f * hit);
-    p[ShinL].rotation = turn(.3f * hit);
-    p[LegR].rotation = turn(.2f * hit);
+    // Easing nur für die Stützpunkte der vorhandenen, analytischen Gelenkbewegung.
+    const auto ease = [](float begin, float end, float at) {
+        const float t = std::clamp((at - begin) / (end - begin), 0.f, 1.f);
+        return t * t * (3.f - 2.f * t);
+    };
+    const float windUp = ease(0.f, .56f, phase) * (1.f - ease(.56f, .72f, phase));
+    const float hit = ease(.56f, .72f, phase) * (1.f - ease(.72f, 1.f, phase));
+    auto p = walk(0.f);
+    p[Spine].rotation = turn(-.45f * windUp + .40f * hit) * p[Spine].rotation;
+    p[Head].rotation = turn(-.30f * windUp + .35f * hit) * p[Head].rotation;
+    p[ArmL].rotation = turn(-1.45f * windUp + .80f * hit) * p[ArmL].rotation;
+    p[ArmR].rotation = turn(-1.65f * windUp + .55f * hit) * p[ArmR].rotation;
+    p[LegL].rotation = turn(-.35f * hit) * p[LegL].rotation;
+    p[ShinL].rotation = turn(.30f * hit) * p[ShinL].rotation;
+    p[LegR].rotation = turn(.20f * hit) * p[LegR].rotation;
     return p;
 }
 

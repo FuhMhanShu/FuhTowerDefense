@@ -18,6 +18,8 @@ jobs:
         run: python3 tests/check_project.py && python3 tests/check_audio.py && python3 tests/check_texts.py
       - name: Handbuch, Verweise und Bilder prüfen
         run: python3 tests/check_docs.py
+      - name: Balancing-Simulation testen
+        run: python3 tests/test_simulate_balance.py
       - name: Geodaten-Download testen
         run: python3 tests/test_fetch_geo.py
       - name: Splash-Zustände und vollständigen Trailer testen
@@ -40,7 +42,10 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test && build/models_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test && build/audio_test
+        run: cmake --build build --parallel 4 --target models_test animation_test enemy_animation_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test && build/models_test && build/animation_test && build/enemy_animation_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test && build/audio_test
+
+      - name: NPC-Übergangsclips prüfen (mit passender Engine)
+        run: cmake --build build --parallel 4 --target npc_transition_test && build/npc_transition_test
 
       - name: Level in hoher und Standard-Qualität laden
         env:

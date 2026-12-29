@@ -90,4 +90,21 @@ fiel einmal in Nacht 4 und einmal in Nacht 5.
 **Grenzen:** Jede Partie beginnt frisch, wie der erste Ort einer Kampagne. Mit gehaltenen Orten werden die Untoten zäher, das ist hier nicht gespielt.
 Die Taktiken klicken stur der Reihe nach und ersetzen keinen Menschen. Zwölf der sechzehn Orte und der Hordensturm sind noch nicht simuliert.
 
+### S9 – erster Spielwert-Versuch: Magie
+
+Die Ergebnisse oben gelten für die bisherigen Werte. Magie richtet sich gegen starke Gegner und soll einen gemischten Aufbau ergänzen, nicht die anderen Türme verdrängen. Der gemeinsame Manavorrat bleibt unverändert (100, Regeneration 7/s). Die Kosten der drei Stufen sinken von 160/130/180 auf 140/110/160 Gold, der Schaden steigt von 12/20/34 auf 15/27/45. Reichweite, Flächengröße und Schussabstände bleiben unverändert. Armbrust, Katapult und Frost bleiben zunächst unverändert, damit die Wirkung der Magie isoliert messbar ist.
+
+Die beiden neuen Taktiken `gemischt-magie` und `gemischt-ohne-magie` unterscheiden sich ausschließlich im zweiten Turm (Magie statt Katapult). Sie verzichten auf Mauern, damit deren Kosten den Vergleich nicht verzerren. Mit `:ohne-kraft` kann die Rolle der Türme getrennt von Superkräften geprüft werden. `--wiederholungen` wiederholt jede Kombination mit einem eigenen Spielstand. Die CSV speichert die Wiederholungsnummer und eine Prüfsumme über Programm, `balance.json` und Simulationsskript; Ergebnisse anderer Werte werden nicht stillschweigend weiterverwendet. Bei geändertem Inhalt anderer Projektdateien ebenfalls eine neue CSV wählen.
+
+```sh
+FUHGL_BACKEND=surfaceless EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
+  python3 tools/simulate_balance.py --orte adorf,syrau --taktiken magie:ohne-kraft,gemischt-magie:ohne-kraft,gemischt-ohne-magie:ohne-kraft --wiederholungen 2 --parallel 2 --ziel magie-neu.csv
+```
+
+Für einen Vergleich mit den bisherigen Werten dieselben Taktiken auf einer Projektkopie mit der vorherigen `balance.json` spielen (`--projekt PFAD`, `--spiel PFAD`, neues `--ziel`). Die Simulation unterscheidet den Tod Wilmas von einer verlorenen Basis; fehlende oder unvollständige Spielprotokolle gelten als technische Fehler und werden erneut versucht. Ein technischer Fehler führt zu Exitcode 1, nicht zu einem gezählten Verlust.
+
+Der separate GitHub-Actions-Workflow `balance-vergleich.yml` startet bei Änderungen an den Spielwerten oder der Simulation je zwei Adorf-Partien pro Taktik und Variante (Basis des PRs und neue Werte). Beide CSV-Dateien werden als Artefakte abgelegt; technische Fehler lassen den Lauf scheitern, das spielerische Ergebnis muss ausgewertet werden.
+
+Die neuen Werte sind ein erster Versuch; die Abnahme von S9 setzt reale Partien aller Orte und Hordensturm voraus. Keine neue Technologie, keine fremden Bestandteile: reine Anpassung vorhandener Spielwerte und Tests.
+
 **Neuer Wert:** in `balance.json` eintragen und in `balance.hpp` mit seinen Grenzen lesen.

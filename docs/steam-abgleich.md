@@ -20,11 +20,11 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | --- | --- | --- | --- |
 | Wilma | ◐ | Detaillierte Figur mit sichtbarer Ausrüstung. Fehlt: Mimik, Umgang mit Technik in Gesten | S6, S8 |
 | Untote und Spezialgegner | ◐ | 20 Gegnerarten, Verkleidungen. Gewöhnliche ähneln sich in Hose, Haltung und Gesicht | S8 |
-| Endgegner | ◐ | König, Fürst, Riese, Drache mit eigener Gestalt. Fehlt: eigene Bewegungen | S6, S8, S10 |
+| Endgegner | ◐ | König, Fürst, Riese, Drache mit eigener Gestalt. König und Fürst mit eigenen Bewegungen; weitere Bossphasen offen | S6, S8, S10 |
 | Bogenschützen | ◐ | Stehen auf den Türmen. Fehlt: Spannen, Zielen, Reaktion | S6 |
 | Einwohner, Tiere, Sagengestalten | ◐ | Dorfleute, Vieh, Wild, Moosmann. Einfache Bewegung | S6, S8 |
-| Gehen, Laufen, Richtungswechsel | ◐ | Schrittfolgen aus Einzelbildern, keine Zwischenbilder, keine Drehung im Schritt | S6 |
-| Kampfbewegungen, Ausweichen, Treffer | ◐ | Hieb, Rundumschlag, Ausweichen, Zucken. Ohne Übergänge | S6, S7 |
+| Gehen, Laufen, Richtungswechsel | ◐ | Wilma mit doppelt so vielen Einzelbildern; Gangbrücken mit neuer Engine; keine Zwischenbilder zur Laufzeit, keine Drehung im Schritt | S6 |
+| Kampfbewegungen, Ausweichen, Treffer | ◐ | Hieb, Rundumschlag, Ausweichen, Zucken. Wilmas Hieb und Standardangriff der Untoten mit überarbeiteten Phasen, acht eigene Gegnerprofile; keine zustandsübergreifenden Übergänge | S6, S7 |
 | Fähigkeiten, Superkräfte | ◐ | Wirkung sichtbar, Wilmas Haltung dazu kaum | S6 |
 | Interaktionen, Ruhe, Gesichter | ⬜ | Keine Geste an Kisten und bei Leuten, keine Mimik | S6, S8 |
 | Zustandsautomat, Blending, Skelett, IK | ⬜ | Figuren sind vorgerechnete Einzelbilder. Skelette gibt es nur beim Erzeugen in FuhGlGraphics | S6 |
@@ -50,13 +50,13 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Anforderung | Stand | Was da ist, was fehlt | Paket |
 | --- | --- | --- | --- |
 | Alle Werte an einer Stelle | ✅ | `balance.json`, Tabellen im Handbuch werden daraus geprüft | – |
-| Gegner, Kosten, Fähigkeiten, Belohnungen | ◐ | Simulation: Armbrüste, Katapulte oder Frost gewinnen jeweils allein, Magie nie. Werte noch nicht angepasst | S9 |
+| Gegner, Kosten, Fähigkeiten, Belohnungen | ◐ | Simulation: Armbrüste, Katapulte oder Frost gewinnen jeweils allein, Magie nie. Erster gezielter Magie-Versuch, noch keine Abnahme | S9 |
 | Ausrüstung und Seltenheit | ◐ | Vier Seltenheiten, Zusatzeigenschaften, Sets. Nutzen je Bauart nicht vermessen | S9 |
 | Schwierigkeitsgrade | ◐ | Drei im Hordensturm. **In der Kampagne keine Wahl** | S9 |
 | Bossmechaniken | ⬜ | siehe 3 | S10 |
 | Kampagnenfortschritt | ◐ | Zehn Orte, beide Enden im Test erreichbar. Spieldauer und Tempo unbekannt | S9, S15 |
 | Endlosmodus | ◐ | Wellen bis Nacht 999.999 berechnet, gespielt nur wenige | S9, S12 |
-| Automatische Simulation | ◐ | [`tools/simulate_balance.py`](concepts/balance.md#ganze-partien-simulieren) spielt ganze Partien. Vier von sechzehn Orten geprüft, Hordensturm offen | S9 |
+| Automatische Simulation | ◐ | [`tools/simulate_balance.py`](concepts/balance.md#ganze-partien-simulieren) spielt ganze Partien mit Wiederholungen und getrennten Vergleichsdateien. Vier von sechzehn Orten im Ausgangsstand geprüft, Hordensturm offen | S9 |
 | Menschliche Spieltests | ⬜ | Keine | S15 |
 
 ## 5. Grafikstil

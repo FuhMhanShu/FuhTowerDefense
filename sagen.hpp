@@ -361,7 +361,7 @@ inline std::vector<fuhgame::runtime::Model> models() {
         all.push_back(Model{name + "-attack", std::move(set.attack), 0.f});
     };
     add("giant", undead::animate(giant(), stonePaint, 3.0f, nachtvolk::stomp, zombie::die, nachtvolk::smash), 4.2f);
-    add("prince", undead::animate(prince(), frozenPaint, 1.75f), 1.9f);
+    add("prince", undead::animate(prince(), frozenPaint, 1.75f, enemy_motion::princeWalk, zombie::die, enemy_motion::princeStrike), 1.9f);
     for (std::size_t i = 3; i < 9; ++i) all[i].shine[0] = i < 6 ? .05f : .02f, all[i].shine[1] = .04f, all[i].shine[2] = i < 6 ? .01f : .07f;
     all.push_back(Model{"giant-rock", flyingRock(), 0.f});
     Model holy{"drei-kreuze", {crosses()}, 0.f}, topaz{"topasfelsen", {topazRock()}, 0.f}, sunken{"hoher-stein", {sunkenCastle()}, 0.f};

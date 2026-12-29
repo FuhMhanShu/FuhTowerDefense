@@ -137,6 +137,7 @@ def pictures():
     guard = "tower-slot-2,tower-slot-2,tower-slot-2,key:b,tower-slot-4,tower-slot-4"
     stone = twice(*[f"wall-{n}" for n in range(1, 6)], times=4)
     add("angriff", scene("adorf", walls, "key:n", "wait:3300", "look:-28/6:26", "view:32/250/45", full=True))
+    add("s64-uebergang", scene("adorf", walls, "key:n", "wait:3300", "look:-28/6:26", "view:32/250/45", full=True, extra=("--size", "1280x720", "--quality", "standard")))
     add("kampf", scene("adorf", guard, stone, "key:n", "wait:3500", "look:-26/3:30", "view:32/262/48", everyone=True))
     add("magie", scene("adorf", "key:b,key:b,key:b", twice("tower-slot-2", times=4), stone, "key:n", "wait:3080", "look:-24/1:27", "view:32/258/45", everyone=True))
     add("koenig", scene("adorf", stone, "key:n", "wait:5600", "look:-30/3:22", "view:35/250/45", everyone=True))
@@ -161,6 +162,10 @@ def pictures():
         add(name, scene("adorf", tower, "wait:60,key:h", look, view, f"hud:power-{kind}", f"wait:{wait}", rage=True, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
     add("wut-boni", scene("adorf", tower, "until:Boni_0/4:4000,wait:120,key:h", "look:-20/-5:25", "view:46/60/45", hud=True, loot=True, extra=("--ticks", "1", "--size", "1280x720")), size=(1280, 720))
     add("held", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40"))
+    add("s6-kampf", scene("adorf", "wait:300", "key:h", "go:-40/7", "key:n", "wait:1980", "key:h", "go:foe", "wait:60", "look:-36/4:17", "view:36/60/40", extra=("--size", "1280x720", "--quality", "standard")))
+    # Ein kurzer Laufbefehl nach der Ruhephase: Bild mitten in der Gangbrücke.
+    add("s63-gegner", figure("knight", 2.4), figure("king", 3.5), crop=.8, size=(1000, 650))
+    add("s62-anlaufen", scene("adorf", "wait:300", "key:h", "go:-40/7", "wait:1500", "go:-46/7", "wait:3", "look:-40/7:10", "view:35/60/45", extra=("--size", "1280x720", "--quality", "standard", "--ticks", "1")))
     add("graeber", scene("adorf", "wait:300", "key:h", "go:11/-78", "until:Grab_2:_noch:3000", "wait:120", "look:12/-77.5:15", "view:30/15/42", everyone=True),
         scene("osterburg", "wait:300", "key:h", "go:-88/69", "until:Wächter:3000", "wait:125", "look:-88.5/69.5:16", "view:22/140/45", everyone=True), columns=1, size=(1000, 1200))
     add("gruft", scene("gruft", "wait:60", "key:h", "wait:150", "look:-6/-4:58", "view:58/0/45"),

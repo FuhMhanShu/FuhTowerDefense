@@ -1,6 +1,7 @@
 // Bewegungen der Heldin und ihre Fähigkeiten im Bild. Die Figur selbst steht in wilma.hpp, das Skelett ist das des Zombies (zombie.hpp).
 #pragma once
 
+#include "hero_motion.hpp"
 #include "undead.hpp"
 #include "wilma.hpp"
 #include "worn.hpp"
@@ -48,28 +49,45 @@ inline std::vector<sc::JointPose> stand(float ph) {
     p[ShinR].rotation = turn(.04f);
     return p;
 }
-/// Schwerthieb: Der Schlag sitzt am Anfang (die Engine beginnt die Runde mit dem Treffer), dann zurück und neu ausholen.
-inline std::vector<sc::JointPose> strike(float ph) {
-    const float up = ph < .15f ? 1.f - ph / .15f : ph < .45f ? 0.f : .5f - .5f * std::cos((ph - .45f) / .55f * 3.1415927f);
-    std::vector<sc::JointPose> p(11);
-    p[Hips].rotation = turn(.05f, .25f - .5f * up);
-    p[Hips].offset = {0, -.05f, 0};
-    p[Spine].rotation = turn(.25f - .30f * up, .35f - .7f * up);
-    p[Head].rotation = turn(-.1f, -.3f + .6f * up);
-    p[ArmL].rotation = turn(-.4f - .5f * up, 0, .35f);
-    p[ForeL].rotation = turn(-1.0f);
-    p[ArmR].rotation = turn(-.9f - 1.6f * up, 0, .25f - .4f * up);
-    p[ForeR].rotation = turn(-.15f - .9f * up);
-    p[LegL].rotation = turn(-.45f);
-    p[ShinL].rotation = turn(.40f);
-    p[LegR].rotation = turn(.40f);
-    p[ShinR].rotation = turn(.20f);
+/// Der Host trifft zu Beginn einer Schlagrunde (Phase 0). Die erste und letzte
+/// Haltung sind deshalb dieselbe Durchschlagpose. Dazwischen erholt sich Wilma,
+/// nimmt die Bereitschaftshaltung ein, holt aus und führt den nächsten Hieb.
+inline std::vector<sc::JointPose> strike(float phase) {
+    phase = std::clamp(phase, 0.f, 1.f);
+    const float windUp = wilma::ease(.50f, .82f, phase) * (1.f - wilma::ease(.82f, 1.f, phase));
+    const float followThrough = 1.f - wilma::ease(0.f, .26f, phase) + wilma::ease(.82f, 1.f, phase);
+    const float active = windUp + followThrough;
+    auto p = stand(0.f);
+    // Relative Bewegungen zur Bereitschaftspose: in Ruhe kehren auch Hände und Füße dorthin zurück.
+    p[Hips].rotation = turn(.05f * active, .25f * (followThrough - windUp)) * p[Hips].rotation;
+    p[Hips].offset = {0, -.05f * active, 0};
+    p[Spine].rotation = turn(.18f * followThrough - .10f * windUp, .35f * (followThrough - windUp)) * p[Spine].rotation;
+    p[Head].rotation = turn(-.1f * active, -.30f * (followThrough - windUp)) * p[Head].rotation;
+    p[ArmL].rotation = turn(-.45f * followThrough - .75f * windUp, 0, .20f * active) * p[ArmL].rotation;
+    p[ForeL].rotation = turn(-.75f * active) * p[ForeL].rotation;
+    p[ArmR].rotation = turn(-.95f * followThrough - 2.45f * windUp, 0, .35f * followThrough - .15f * windUp) * p[ArmR].rotation;
+    p[ForeR].rotation = turn(.15f * followThrough - .75f * windUp) * p[ForeR].rotation;
+    p[LegL].rotation = turn(-.40f * active) * p[LegL].rotation;
+    p[ShinL].rotation = turn(.40f * active) * p[ShinL].rotation;
+    p[LegR].rotation = turn(.32f * active) * p[LegR].rotation;
+    p[ShinR].rotation = turn(.16f * active) * p[ShinR].rotation;
     return p;
 }
-inline std::vector<sc::JointPose> fall(float ph) {
-    auto p = zombie::die(ph);
-    p[ArmL].rotation = turn(.05f - .8f * std::sin(3.1415927f * ph), 0, .15f + .8f * ph);
-    p[ArmR].rotation = turn(.05f - .8f * std::sin(3.1415927f * ph), 0, -.15f - .8f * ph);
+/// Einmaliger Sturz aus Wilmas eigener Ruhepose, nicht aus der Zombie-Haltung.
+inline std::vector<sc::JointPose> fall(float phase) {
+    phase = std::clamp(phase, 0.f, 1.f);
+    const float descent = phase * phase, knees = std::sin(wilma::pi * phase);
+    auto p = stand(0.f);
+    p[Hips].rotation = turn(-1.5707963f * descent);
+    p[Hips].offset = {0, -.78f * descent - .10f * knees, -.55f * descent};
+    p[Spine].rotation = turn(.15f * knees - .10f * descent) * p[Spine].rotation;
+    p[Head].rotation = turn(-.25f * knees, 0, .30f * descent) * p[Head].rotation;
+    p[ArmL].rotation = turn(-.80f * knees, 0, .80f * descent) * p[ArmL].rotation;
+    p[ArmR].rotation = turn(-.80f * knees, 0, -.80f * descent) * p[ArmR].rotation;
+    p[LegL].rotation = turn(-.5f * knees, 0, .12f * descent) * p[LegL].rotation;
+    p[LegR].rotation = turn(-.3f * knees, 0, -.14f * descent) * p[LegR].rotation;
+    p[ShinL].rotation = turn(.9f * knees) * p[ShinL].rotation;
+    p[ShinR].rotation = turn(.7f * knees) * p[ShinR].rotation;
     return p;
 }
 inline Vec3 plain(const Vec3&, const Vec3& colour) { return colour; }
@@ -182,23 +200,90 @@ inline Frames rising(bool coins) {
     return frames;
 }
 
+/// Eine Quelle für Clip-Sampling von Netz und Haltepunkten. Schleifen enthalten
+/// kein doppeltes Endbild, einmalige Bewegungen schließen die Endpose ein.
+struct MotionClip {
+    const char* name;
+    std::vector<sc::JointPose> (*poseAt)(float);
+    int frames;
+    float stride;
+    bool looping;
+    constexpr float denominator() const { return float(looping ? frames : frames - 1); }
+};
+inline constexpr std::array<MotionClip, 4> motionClips{{
+    {"hero", run, 32, walkStride, true},
+    {"hero-idle", stand, 20, 0.f, true},
+    {"hero-attack", strike, 24, 0.f, true},
+    {"hero-death", fall, 20, 0.f, false}
+}};
+
+/// Fest ausgearbeitete Brücke von der Bereitschaft zu einer Ganghaltung.
+/// Die acht Ganganker sind Teil dieses Modells; beim Spielen wird nur ein
+/// bereits vorhandenes Mesh-Bild ausgewählt. Netz und Ausrüstung nutzen die
+/// gleiche vorab berechnete Gelenkpose wie bei den gewöhnlichen Clips.
+template<std::size_t anchor>
+inline std::vector<sc::JointPose> bridge(float phase) {
+    static_assert(anchor < bridgeNames.size());
+    const auto idle = stand(0.f);
+    const auto walking = run(float(anchor) / float(bridgeNames.size()));
+    const float weight = wilma::ease(0.f, 1.f, phase);
+    auto pose = idle;
+    for (std::size_t joint = 0; joint < pose.size(); ++joint) {
+        pose[joint].rotation = fuhgl::math::slerp(idle[joint].rotation, walking[joint].rotation, weight);
+        pose[joint].offset = fuhgl::math::lerp(idle[joint].offset, walking[joint].offset, weight);
+    }
+    return pose;
+}
+inline constexpr std::array<decltype(MotionClip::poseAt), bridgeNames.size()> bridgePoses{{
+    bridge<0>, bridge<1>, bridge<2>, bridge<3>, bridge<4>, bridge<5>, bridge<6>, bridge<7>
+}};
+
+inline fuhgame::runtime::Model motionModel(const sc::Model& body, const std::vector<worn::SocketPlace>& places, const MotionClip& clip) {
+    fuhgame::runtime::Model model{clip.name, zombie::posed(body, clip.frames, clip.poseAt, clip.denominator()), clip.stride};
+    model.sockets = worn::sockets(places, clip.frames, clip.poseAt, clip.denominator());
+    return model;
+}
+
+/// Nur Wilmas Bewegungen dichter abtasten; die Horde behält ihre vorhandenen Frames.
+inline std::vector<fuhgame::runtime::Model> motionModels(const sc::Model& body, const std::vector<worn::SocketPlace>& places) {
+    std::vector<fuhgame::runtime::Model> all;
+    for (const auto& clip : motionClips) all.push_back(motionModel(body, places, clip));
+    return all;
+}
+inline std::vector<fuhgame::runtime::Model> motionModels() {
+    return motionModels(wilma::model(), worn::reference());
+}
+inline std::vector<fuhgame::runtime::Model> bridgeModels(const sc::Model& body, const std::vector<worn::SocketPlace>& places) {
+    std::vector<fuhgame::runtime::Model> all;
+    for (std::size_t anchor = 0; anchor < bridgeNames.size(); ++anchor)
+        all.push_back(motionModel(body, places, {bridgeNames[anchor], bridgePoses[anchor], bridgeFrames, 0.f, false}));
+    return all;
+}
+inline std::vector<fuhgame::runtime::Model> bridgeModels() {
+    return bridgeModels(wilma::model(), worn::reference());
+}
+
 inline std::vector<fuhgame::runtime::Model> models() {
     using fuhgame::runtime::Model;
-    const auto wilma = wilma::model();
     const auto shining = [](const char* name, Frames frames, Vec3 light) {
         Model model{name, std::move(frames), 0.f};
         model.shine[0] = light.x; model.shine[1] = light.y; model.shine[2] = light.z;
         model.besideEffect = true; // der Strahl, der Kreis: dazu kommen Partikel (effects/)
         return model;
     };
-    std::vector<Model> all{Model{"hero", zombie::posed(wilma, 16, run, 16.f), 2.6f}, Model{"hero-idle", zombie::posed(wilma, 10, stand, 10.f), 0.f},
-            shining("hero-whirl", whirl(), {.35f, .20f, .02f}), shining("hero-cry", cry(), {.35f, .20f, .02f}), shining("hero-bolt", bolt(9.f), {.35f, .75f, .85f}), shining("hero-spark", bolt(0.f), {.35f, .75f, .85f}),
-            shining("hero-circle", circle(), {.15f, .55f, .45f}), shining("hero-wind", rising(false), {.35f, .45f, .50f}), shining("hero-gold", rising(true), {.55f, .35f, .04f}),
-            Model{"hero-attack", zombie::posed(wilma, 12, strike, 11.f), 0.f}, Model{"hero-death", zombie::posed(wilma, 10, fall, 9.f), 0.f}};
-    all[0].sockets = worn::sockets(worn::reference(), 16, run, 16.f);
-    all[1].sockets = worn::sockets(worn::reference(), 10, stand, 10.f);
-    all[all.size() - 2].sockets = worn::sockets(worn::reference(), 12, strike, 11.f);
-    all[all.size() - 1].sockets = worn::sockets(worn::reference(), 10, fall, 9.f);
+    const auto body = wilma::model();
+    const auto places = worn::reference();
+    auto all = motionModels(body, places);
+#if defined(FUHGAME_HERO_LOCOMOTION)
+    for (auto& clip : bridgeModels(body, places)) all.push_back(std::move(clip));
+#endif
+    all.push_back(shining("hero-whirl", whirl(), {.35f, .20f, .02f}));
+    all.push_back(shining("hero-cry", cry(), {.35f, .20f, .02f}));
+    all.push_back(shining("hero-bolt", bolt(9.f), {.35f, .75f, .85f}));
+    all.push_back(shining("hero-spark", bolt(0.f), {.35f, .75f, .85f}));
+    all.push_back(shining("hero-circle", circle(), {.15f, .55f, .45f}));
+    all.push_back(shining("hero-wind", rising(false), {.35f, .45f, .50f}));
+    all.push_back(shining("hero-gold", rising(true), {.55f, .35f, .04f}));
     // Ausrüstung: eigene Modelle, die jede Figur mit Haltepunkten tragen kann.
     std::vector<std::string> names{"circlet"};
     for (const auto& kind : gearKinds) names.push_back(kind.id);
