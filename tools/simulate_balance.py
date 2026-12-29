@@ -86,7 +86,11 @@ def partie(spiel, projekt, ort, taktik, wiederholung, messung):
                                   capture_output=True, text=True, errors="replace", timeout=900, env={**os.environ, "FUHGAME_SAVE_DIR": str(ordner)})
             text = lauf.stdout + lauf.stderr
             if lauf.returncode:
-                zeile["fehler"] = f"Abbruch {lauf.returncode} in Nacht {tag}"
+                # Bei einem Startfehler (z. B. ungültige Werte) die Ursache in CI
+                # ausgeben, statt nur den allgemeinen Rückgabecode zu melden.
+                ausgabe = lauf.stderr.strip() or lauf.stdout.strip()
+                detail = " ".join(ausgabe.splitlines()[-3:])[-600:]
+                zeile["fehler"] = f"Abbruch {lauf.returncode} in Nacht {tag}" + (f": {detail}" if detail else "")
                 break
             hud = "\n".join(zeile for zeile in text.splitlines() if zeile.startswith("Native HUD: "))
             if not re.search(r"Besiegt: \d+, durchgebrochen: \d+, Leben \d+", hud):

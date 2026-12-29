@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import simulate_balance as balance
+from prepare_balance_baseline import compatible_baseline
 
 
 def lauf(tag, leben=40, zusatz=""):
@@ -20,6 +21,25 @@ def lauf(tag, leben=40, zusatz=""):
 
 
 class SimulationTest(unittest.TestCase):
+    def test_baseline_vor_s71_bleibt_neutral(self):
+        original = {"hero": {"damage": 4}, "towers": [{"damage": 2}]}
+        result = compatible_baseline(original)
+        self.assertEqual(result, {"hero": {"damage": 4, "criticalChance": 0, "criticalMultiplier": 1},
+                                  "towers": [{"damage": 2}]})
+        self.assertNotIn("criticalChance", original["hero"])
+
+    def test_baseline_mit_s71_behaelt_werte(self):
+        original = {"hero": {"damage": 7, "criticalChance": .2, "criticalMultiplier": 2}}
+        self.assertEqual(compatible_baseline(original), original)
+        with self.assertRaises(ValueError):
+            compatible_baseline({"hero": {"criticalChance": .2}})
+
+    def test_abbruch_zeigt_fehlerursache(self):
+        failure = subprocess.CompletedProcess([], 1, "", "Spielwerte ungültig: hero.criticalChance")
+        with patch.object(balance.subprocess, "run", return_value=failure):
+            zeile = balance.partie(Path("spiel"), Path("projekt"), "adorf", "magie", 1, "abc")
+        self.assertIn("hero.criticalChance", zeile["fehler"])
+
     def test_wilmas_tod_ist_keine_niederlage(self):
         naechte = [lauf(tag + 1, zusatz="Wilma ist gefallen") for tag in range(1, 5)]
         naechte.append(lauf(5, zusatz="Karte: Adorf, gehalten: 1, Adorf ist gehalten!"))

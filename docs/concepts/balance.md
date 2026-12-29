@@ -121,3 +121,8 @@ Farberkennung. Gleichzeitige Schäden können in derselben Zahl zusammengefasst 
 Die unabhängige Zufallsfolge verwendet den schon für Beutefunde eingesetzten xorshift32 und
 bleibt beim Speichern und Reisen erhalten (alte Spielstände starten mit Standard-Saat).
 Die Testwelt `tests/klein` schaltet kritische Treffer aus, damit bestehende Smoke-Tests unverändert bleiben.
+
+Der S9-CI-Vergleich mit dem Stand vor S7.1 ergänzt ausschließlich die damals fehlenden
+Pflichtfelder mit neutralen Werten (Chance 0, Faktor 1, siehe `tools/prepare_balance_baseline.py`).
+Vorhandene Werte werden nicht überschrieben; dadurch bleibt die alte Taktikmessung mit dem
+aktuellen, streng prüfenden Spielbuild vergleichbar.
