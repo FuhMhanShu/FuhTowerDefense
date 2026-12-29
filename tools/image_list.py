@@ -195,6 +195,7 @@ def pictures():
     add("relief-haeuser", *(scene("adorf", "wait:60", "look:-14/-20:30", "view:30/200/45", extra=("--quality", "standard", "--graphics", f"relief={on}", "--size", "1280x720")) for on in ("off", "on")))
     add("lesen-und-sehen", *(("adorf", ["--comfort", "textsize=130,clearcolours=on", "--size", "1280x720", *more]) for more in (["--pick", "wait:5,key:h,wait:20"], ["--menu", "comfort"])))
     add("s72-kamerareaktionen", ("adorf", ["--quality", "standard", "--menu", "comfort", "--once", "--size", "1280x720"]), size=(1280, 720))
+    add("s73-trefferpause", ("adorf", ["--quality", "standard", "--menu", "comfort", "--once", "--size", "1280x720"]), size=(1280, 720))
     add("englisch", *((level, ["--language", "en", "--size", "1280x720", "--pick", steps]) for level, steps in (("adorf", "wait:20,key:m,wait:5"), ("adorf", "wait:20,key:h,key:k,wait:5"))))
     add("hordensturm", ("adorf", ["--mode", "hordensturm", "--size", "1280x720", "--pick", "wait:20"]))
     add("weitere-orte", *[ort(name) for name in ("greiz", "voigtsberg", "mylau", "poehl")], columns=2, size=(1280, 720))

@@ -140,3 +140,17 @@ Schaden im Sichtfeld, bis höchstens 30 m vom Kamerafokus; mehrere Treffer addie
 Die Einstellung wird gespeichert, beim Reisen und in Menüs klingt der Effekt nicht nach.
 Die Weltprojektion der Schadenszahlen folgt dem Bildversatz; Klickstrahlen und Kameraführung bleiben stabil.
 Die Sichtprüfung am Zielgerät steht aus.
+
+
+### S7.3 Trefferpause
+
+Kritische Nahkampftreffer halten Wilmas Kontaktpose und bei überlebenden Gegnern
+die zuletzt gezeigte Pose für 65 ms. Rundumschlag (60 ms), Blitz (50 ms) und
+der erste Puls von Gewitterschlag (65 ms) halten nur die getroffenen Gegnerposen.
+Wiederkehrende Pulse und normale Treffer lösen keine Pause aus. Pro Figur
+gilt eine Mindestzeit von 250 ms zwischen Pausen und die Engine begrenzt sie
+auf 75 ms. Tod und Bewegung haben Vorrang; die Welt, Schadensregeln,
+Abklingzeiten und Eingaben laufen weiter. Keine zusätzlichen Modelle, Effekte
+oder Warteaufrufe. Unter Einstellungen → Lesen und Sehen kann die Trefferpause
+unabhängig von Kamerareaktionen abgeschaltet werden. Die gefühlte Wirkung
+im laufenden Spiel muss noch auf Zielhardware geprüft werden.

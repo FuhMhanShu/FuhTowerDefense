@@ -34,7 +34,7 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 
 | Anforderung | Stand | Was da ist, was fehlt | Paket |
 | --- | --- | --- | --- |
-| Treffer sichtbar | ◐ | Schadenszahlen, Aufleuchten, Zucken. Keine Richtung, kein Innehalten | S7 |
+| Treffer sichtbar | ◐ | Schadenszahlen, Aufleuchten, Zucken. S7.3: kurze lokale Pose-Pause bei schweren Treffern, abschaltbar. Keine Richtung; Sichtprüfung offen | S7 |
 | Physikalische Reaktionen, Rückstoß, Druckwellen | ✅ | Fässer, Rollsteine, Balken und Katapult schleudern Getroffene | – |
 | Partikel, Feuer, Magie | ✅ | Eigene Effekte je Waffe, brennendes Öl springt über | – |
 | Waffen- und Gegnerklänge | ✅ | 201 Klänge aus freien Aufnahmen | S13 |

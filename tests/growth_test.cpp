@@ -34,6 +34,7 @@ int main() {
     fuhgame::entity::Registry heroRegistry;
     auto criticalHero = newHero(heroRegistry);
     check(criticalHero.criticalCameraKick == combatFeedback::critical && criticalHero.hurtCameraKick == combatFeedback::hurt, "Kamerareaktionen rein optisch konfiguriert");
+    check(criticalHero.criticalHitstopSeconds == combatFeedback::criticalHold && combatFeedback::criticalHold <= fuhgame::runtime::Hitstop::maximum, "Trefferpause rein optisch konfiguriert und begrenzt");
     check(criticalHero.criticalHits.seed == fuhgame::runtime::CriticalHits::defaultSeed, "Standardsaat für neuen Spielstand");
     check(criticalHero.criticalHits.chance == heroCriticalChance && criticalHero.criticalHits.multiplier == heroCriticalMultiplier,
           "kritische Treffer aus Balance");
