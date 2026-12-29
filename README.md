@@ -45,7 +45,7 @@ die Nacht. Alle Tasten: [Steuerung](docs/handbuch/README.md#steuerung).
 
 ## Stand heute
 
-Spielbar sind das Tutorial in Plauen und danach die [Reise](docs/handbuch/reise.md) durch zehn mittelalterliche Orte bis zum Finale in Plauen, mit [Gesprächen, Glocke und zwei Enden](docs/handbuch/geschichte.md). Dazu kommen die Gruft unter Adorf, die Drachenhöhle unter Syrau und drei Dungeons am Weg. Jeder Ort hat fünf Nächte; gespeichert wird am Tag. Das Kampfsystem ist spielbar, wird aber weiter ausgebaut und ausbalanciert.
+Spielbar sind das Tutorial in Plauen und danach die [Reise](docs/handbuch/reise.md) durch zehn mittelalterliche Orte bis zum Finale in Plauen, mit [Gesprächen, Glocke und zwei Enden](docs/handbuch/geschichte.md). Dazu kommen die Gruft unter Adorf, die Drachenhöhle unter Syrau und drei Dungeons am Weg. Jeder Ort hat fünf Nächte; gespeichert wird am Tag. Das Kampfsystem ist spielbar, wird aber weiter ausgebaut und ausbalanciert. Die [Balancing-Simulation](docs/concepts/balance.md#s9--erster-spielwert-versuch-magie) vergleicht wiederholt reine und gemischte Turmtaktiken; Magie wird zuerst gezielt angepasst.
 
 Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an jedem befreiten Ort. Spieltests mit fremden Spielern und fertige Installationspakete fehlen noch. Der aktuelle Entwicklungsstand ist nicht der geplante Verkaufsumfang. [Release-Checkliste 1.0](docs/release-1.0.md).
 

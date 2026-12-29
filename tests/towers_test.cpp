@@ -86,6 +86,18 @@ int main() {
         check(level.mana / level.interval > manaPerSecond, "Dauerfeuer leert das Mana");
         check(level.damage > zombieType.health && level.mana * 3.f <= manaMax, "ein Treffer tötet einen Zombie, volles Mana reicht für drei");
     }
+    // Magie ergänzt die Dauerschützen gegen starke Einzelziele. Ein Ausbau
+    // muss zudem mehr Schaden aus dem begrenzten, gemeinsamen Mana herausholen.
+    const auto& magic = towerTypes[magicTower].levels;
+    for (int i = 0; i < towerLevels; ++i) {
+        const auto& mage = magic[std::size_t(i)];
+        const auto& stone = towerTypes[1].levels[std::size_t(i)];
+        check(mage.damage > 2.f * stone.damage, "Magie: Schwerpunkt auf starken Einzeltreffern");
+        if (i > 0) {
+            const auto& before = magic[std::size_t(i - 1)];
+            check(mage.damage / mage.mana > before.damage / before.mana, "Magie-Ausbau steigert Manaeffizienz");
+        }
+    }
     {
         // Zwei Türme, Mana für drei Schüsse: Der vierte wartet, bis genug nachgeladen ist.
         const float cost = manaMax / 3.f;
