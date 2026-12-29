@@ -134,6 +134,8 @@ Unter jedem Eintrag steht, was er bewirkt. Die Wahl gilt sofort und bleibt gespe
 
 ![Große Anzeige mit gelben Wegpfeilen und die Seite „Lesen und Sehen“](../images/lesen-und-sehen.jpg)
 
+![Kamerareaktionen im echten Spielmenü in Adorf (Standardprofil)](../images/s72-kamerareaktionen.jpg)
+
 ## Sprache wählen
 
 Im Startbildschirm oder in der Pause (**Esc**) wechselt **Einstellungen → Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start
