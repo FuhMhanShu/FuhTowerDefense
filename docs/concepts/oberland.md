@@ -16,4 +16,4 @@ Starten: `build/fuh_tower_defense . --level landwuest` (ebenso `badelster`, `asc
 - **Modelle:** `oberland.hpp`. Blumenwiesen (`blumenwiese`) stehen an sieben Stellen am Rand des Schlachtfelds, je 1.560 Dreiecke.
 - **Dorflinde:** ein echter Baum aus der Landschaft (`plants`, in `PLACES` als `baum`). Bank und Laternen sind ein eigenes Modell daneben, denn die
   Engine räumt Bäume rund um jede Kulisse.
-- **Neuer Ort:** wie bei den [Sagen](sagen.md#neue-sage), ohne Anführer.
+- **Neuer Ort:** wie bei den [Sagen](story.md#neue-sage), ohne Anführer.

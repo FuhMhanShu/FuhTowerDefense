@@ -1,5 +1,5 @@
 // Gestalten und Kulissen aus Sagen des Vogtlands: der Wilde Jäger bei Schöneck, der Riese vom Schneckenstein, der verfluchte Fürst
-// vom Hohen Stein bei Erlbach. Quellen und was daran erfunden ist: docs/concepts/sagen.md.
+// vom Hohen Stein bei Erlbach. Quellen und was daran erfunden ist: docs/concepts/story.md.
 #pragma once
 
 #include "nachtvolk.hpp"

@@ -96,4 +96,4 @@ verfluchte ihn, und Schloss und See wurden zu Stein.
 | 5 | 9 | 218 | 14 | 33 | 10 | 18 | 39 | 6 | 2 | 20 | 13 | 2 | 1 | 1 | 377 |
 <!-- /zahlen -->
 
-Woher die Sagen stammen und was das Spiel dazuerfindet: [Sagen: Technik und Quellen](../concepts/sagen.md).
+Woher die Sagen stammen und was das Spiel dazuerfindet: [Sagen und Sagengestalten](../concepts/story.md#sagen-und-sagengestalten).
