@@ -19,6 +19,7 @@
 #include "models.hpp"
 #include "placing.hpp"
 #include "powers.hpp"
+#include "quest_objectives.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "state.hpp"
@@ -115,6 +116,7 @@ int main(int argc, char** argv) {
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
+    towerdefense::registerQuestObjectives(module);
     module.systems.push_back(outdoors(towerdefense::waveSystem()));
     module.systems.push_back(towerdefense::endlessSystem());
     module.systems.push_back(towerdefense::daySystem());

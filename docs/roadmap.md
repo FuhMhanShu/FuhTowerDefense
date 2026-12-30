@@ -185,3 +185,10 @@ Browser-Version (Engine-Stufen W0–W4), Gamepad (CO-01), weitere Vogtland-Orte.
 | Vier Epochen sind sehr viel Inhalt | Kein fertiges Spiel | Vollwertiges Mittelalter-Spiel 1.0 zuerst; weitere Epochen nur nach Verkaufserfolg |
 | Mauern und Wegfindung | Zombies bleiben hängen | Feste Bauabschnitte, Headless-Tests je Kombination |
 | Comic-Look auf Pi 5 zu teuer | Stil nicht haltbar | GE-12 früh messen |
+
+
+## Engine-Quest-Referenz (QE-03B.2b.3)
+
+- [x] Optionaler lesender Objective-Adapter für konkrete Wellengegner und isolierter [Referenzgraph](concepts/quest-referenz.md).
+- [ ] Engine-Pin übernehmen, Referenztest und bisherige Spiel-CI vollständig abnehmen.
+- [ ] Kampagnen-Quests, Belohnungen und Spielstand erst nach den entsprechenden Engine-Verträgen (QE-05/QE-10).

@@ -67,3 +67,10 @@ add_test(NAME startup_sequence COMMAND startup_test "${CMAKE_CURRENT_SOURCE_DIR}
 add_executable(startup_preview EXCLUDE_FROM_ALL tests/startup_preview.cpp)
 target_compile_features(startup_preview PRIVATE cxx_std_17)
 target_link_libraries(startup_preview PRIVATE td_startup)
+
+# QE-03B.2b.3: Referenzquest ohne Änderung der Kampagne/Spielstände.
+add_executable(quest_reference_test EXCLUDE_FROM_ALL tests/quest_reference_test.cpp)
+target_compile_features(quest_reference_test PRIVATE cxx_std_17)
+target_link_libraries(quest_reference_test PRIVATE FuhGameEngine::fuhgame_hosts)
+add_test(NAME vogtland_quest_reference COMMAND quest_reference_test)
+set_tests_properties(vogtland_quest_reference PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" LABELS unit)
