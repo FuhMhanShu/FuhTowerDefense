@@ -1,18 +1,8 @@
 {
   "formatVersion": 1,
-  "time": {
-    "daySeconds": 150,
-    "duskSeconds": 10,
-    "spawnSeconds": 3
-  },
+  "time": {"daySeconds": 150, "duskSeconds": 10, "spawnSeconds": 3},
   "towers": {
-    "health": [
-      40,
-      65,
-      100,
-      130,
-      170
-    ],
+    "health": [40, 65, 100, 130, 170],
     "manaMax": 100,
     "manaPerSecond": 3,
     "archer": {
@@ -22,84 +12,17 @@
       "muzzle": 1.5,
       "push": 0,
       "levels": [
-        {
-          "cost": 100,
-          "crew": 1,
-          "damage": 1,
-          "interval": 1,
-          "range": 18,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0
-        },
-        {
-          "cost": 80,
-          "crew": 1,
-          "damage": 1.5,
-          "interval": 0.85,
-          "range": 19,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0
-        },
-        {
-          "cost": 120,
-          "crew": 1,
-          "damage": 2.2,
-          "interval": 0.7,
-          "range": 21,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0
-        }
+        {"cost": 100, "crew": 1, "damage": 1, "interval": 1, "range": 18, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 80, "crew": 1, "damage": 1.5, "interval": 0.85, "range": 19, "splash": 0, "slow": 0, "slowSeconds": 0},
+        {"cost": 120, "crew": 1, "damage": 2.2, "interval": 0.7, "range": 21, "splash": 0, "slow": 0, "slowSeconds": 0}
       ],
       "volley": [
-        {
-          "cost": 200,
-          "iron": 6,
-          "damage": 3.4,
-          "interval": 0.95,
-          "range": 22,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "crew": 5
-        },
-        {
-          "cost": 300,
-          "iron": 12,
-          "damage": 4.6,
-          "interval": 0.9,
-          "range": 23,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "crew": 5
-        }
+        {"cost": 200, "iron": 6, "damage": 3.4, "interval": 0.95, "range": 22, "splash": 0, "slow": 0, "slowSeconds": 0, "crew": 5},
+        {"cost": 300, "iron": 12, "damage": 4.6, "interval": 0.9, "range": 23, "splash": 0, "slow": 0, "slowSeconds": 0, "crew": 5}
       ],
       "sniper": [
-        {
-          "cost": 200,
-          "iron": 6,
-          "damage": 17,
-          "interval": 1.15,
-          "range": 27,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "pierce": 5
-        },
-        {
-          "cost": 300,
-          "iron": 12,
-          "damage": 26,
-          "interval": 1.1,
-          "range": 31,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "pierce": 7
-        }
+        {"cost": 200, "iron": 6, "damage": 17, "interval": 1.15, "range": 27, "splash": 0, "slow": 0, "slowSeconds": 0, "pierce": 5},
+        {"cost": 300, "iron": 12, "damage": 26, "interval": 1.1, "range": 31, "splash": 0, "slow": 0, "slowSeconds": 0, "pierce": 7}
       ]
     },
     "catapult": {
@@ -109,81 +32,17 @@
       "muzzle": 1.9,
       "push": 0,
       "levels": [
-        {
-          "cost": 140,
-          "damage": 3,
-          "interval": 3.5,
-          "range": 26,
-          "splash": 2.6,
-          "slow": 0,
-          "slowSeconds": 0
-        },
-        {
-          "cost": 110,
-          "damage": 5,
-          "interval": 3.3,
-          "range": 28,
-          "splash": 2.9,
-          "slow": 0,
-          "slowSeconds": 0
-        },
-        {
-          "cost": 160,
-          "damage": 8,
-          "interval": 3,
-          "range": 30,
-          "splash": 3.3,
-          "slow": 0,
-          "slowSeconds": 0
-        }
+        {"cost": 140, "damage": 3, "interval": 3.5, "range": 26, "splash": 2.6, "slow": 0, "slowSeconds": 0},
+        {"cost": 110, "damage": 5, "interval": 3.3, "range": 28, "splash": 2.9, "slow": 0, "slowSeconds": 0},
+        {"cost": 160, "damage": 8, "interval": 3, "range": 30, "splash": 3.3, "slow": 0, "slowSeconds": 0}
       ],
       "firebomb": [
-        {
-          "cost": 240,
-          "iron": 6,
-          "damage": 15,
-          "interval": 2.6,
-          "range": 31,
-          "splash": 4.3,
-          "slow": 0,
-          "slowSeconds": 0,
-          "fireSeconds": 4
-        },
-        {
-          "cost": 340,
-          "iron": 12,
-          "damage": 20,
-          "interval": 2.5,
-          "range": 32,
-          "splash": 4.8,
-          "slow": 0,
-          "slowSeconds": 0,
-          "fireSeconds": 6
-        }
+        {"cost": 240, "iron": 6, "damage": 15, "interval": 2.6, "range": 31, "splash": 4.3, "slow": 0, "slowSeconds": 0, "fireSeconds": 4},
+        {"cost": 340, "iron": 12, "damage": 20, "interval": 2.5, "range": 32, "splash": 4.8, "slow": 0, "slowSeconds": 0, "fireSeconds": 6}
       ],
       "hail": [
-        {
-          "cost": 240,
-          "iron": 6,
-          "damage": 16,
-          "interval": 2.6,
-          "range": 31,
-          "splash": 4.3,
-          "slow": 0,
-          "slowSeconds": 0,
-          "pieces": 6
-        },
-        {
-          "cost": 340,
-          "iron": 12,
-          "damage": 22,
-          "interval": 2.5,
-          "range": 32,
-          "splash": 4.6,
-          "slow": 0,
-          "slowSeconds": 0,
-          "pieces": 8
-        }
+        {"cost": 240, "iron": 6, "damage": 16, "interval": 2.6, "range": 31, "splash": 4.3, "slow": 0, "slowSeconds": 0, "pieces": 6},
+        {"cost": 340, "iron": 12, "damage": 22, "interval": 2.5, "range": 32, "splash": 4.6, "slow": 0, "slowSeconds": 0, "pieces": 8}
       ]
     },
     "frost": {
@@ -193,77 +52,17 @@
       "muzzle": 1.3,
       "push": 0,
       "levels": [
-        {
-          "cost": 90,
-          "damage": 0.4,
-          "interval": 1.6,
-          "range": 15,
-          "splash": 1.8,
-          "slow": 0.4,
-          "slowSeconds": 2.5
-        },
-        {
-          "cost": 80,
-          "damage": 0.7,
-          "interval": 1.5,
-          "range": 16,
-          "splash": 2.2,
-          "slow": 0.5,
-          "slowSeconds": 2.8
-        },
-        {
-          "cost": 120,
-          "damage": 1.2,
-          "interval": 1.4,
-          "range": 18,
-          "splash": 2.7,
-          "slow": 0.6,
-          "slowSeconds": 3.2
-        }
+        {"cost": 90, "damage": 0.4, "interval": 1.6, "range": 15, "splash": 1.8, "slow": 0.4, "slowSeconds": 2.5},
+        {"cost": 80, "damage": 0.7, "interval": 1.5, "range": 16, "splash": 2.2, "slow": 0.5, "slowSeconds": 2.8},
+        {"cost": 120, "damage": 1.2, "interval": 1.4, "range": 18, "splash": 2.7, "slow": 0.6, "slowSeconds": 3.2}
       ],
       "freeze": [
-        {
-          "cost": 100,
-          "iron": 3,
-          "damage": 1.5,
-          "interval": 1.3,
-          "range": 19,
-          "splash": 2.8,
-          "slow": 0.8,
-          "slowSeconds": 4.0
-        },
-        {
-          "cost": 160,
-          "iron": 6,
-          "damage": 2.0,
-          "interval": 1.2,
-          "range": 20,
-          "splash": 3.2,
-          "slow": 0.8,
-          "slowSeconds": 5.0
-        }
+        {"cost": 100, "iron": 3, "damage": 1.5, "interval": 1.3, "range": 19, "splash": 2.8, "slow": 0.8, "slowSeconds": 4.0},
+        {"cost": 160, "iron": 6, "damage": 2.0, "interval": 1.2, "range": 20, "splash": 3.2, "slow": 0.8, "slowSeconds": 5.0}
       ],
       "shatter": [
-        {
-          "cost": 100,
-          "iron": 3,
-          "damage": 1.8,
-          "interval": 1.3,
-          "range": 19,
-          "splash": 3.5,
-          "slow": 0.6,
-          "slowSeconds": 2.5
-        },
-        {
-          "cost": 160,
-          "iron": 6,
-          "damage": 2.5,
-          "interval": 1.2,
-          "range": 20,
-          "splash": 4.0,
-          "slow": 0.6,
-          "slowSeconds": 3.0
-        }
+        {"cost": 100, "iron": 3, "damage": 1.8, "interval": 1.3, "range": 19, "splash": 3.5, "slow": 0.6, "slowSeconds": 2.5},
+        {"cost": 160, "iron": 6, "damage": 2.5, "interval": 1.2, "range": 20, "splash": 4.0, "slow": 0.6, "slowSeconds": 3.0}
       ]
     },
     "magic": {
@@ -273,150 +72,34 @@
       "muzzle": 2.1,
       "push": 0,
       "levels": [
-        {
-          "cost": 160,
-          "damage": 10,
-          "interval": 2,
-          "range": 20,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "mana": 20
-        },
-        {
-          "cost": 130,
-          "damage": 17,
-          "interval": 1.9,
-          "range": 22,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "mana": 24
-        },
-        {
-          "cost": 180,
-          "damage": 28,
-          "interval": 1.8,
-          "range": 24,
-          "splash": 0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "mana": 28
-        }
+        {"cost": 160, "damage": 10, "interval": 2, "range": 20, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 20},
+        {"cost": 130, "damage": 17, "interval": 1.9, "range": 22, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 24},
+        {"cost": 180, "damage": 28, "interval": 1.8, "range": 24, "splash": 0, "slow": 0, "slowSeconds": 0, "mana": 28}
       ],
       "chain": [
-        {
-          "cost": 140,
-          "iron": 4,
-          "damage": 30,
-          "interval": 1.7,
-          "range": 25,
-          "splash": 3.0,
-          "slow": 0,
-          "slowSeconds": 0,
-          "mana": 18
-        },
-        {
-          "cost": 200,
-          "iron": 8,
-          "damage": 42,
-          "interval": 1.6,
-          "range": 26,
-          "splash": 3.5,
-          "slow": 0,
-          "slowSeconds": 0,
-          "mana": 24
-        }
+        {"cost": 140, "iron": 4, "damage": 30, "interval": 1.7, "range": 25, "splash": 3.0, "slow": 0, "slowSeconds": 0, "mana": 18},
+        {"cost": 200, "iron": 8, "damage": 42, "interval": 1.6, "range": 26, "splash": 3.5, "slow": 0, "slowSeconds": 0, "mana": 24}
       ],
       "hex": [
-        {
-          "cost": 140,
-          "iron": 4,
-          "damage": 28,
-          "interval": 1.7,
-          "range": 25,
-          "splash": 4.0,
-          "slow": 0.5,
-          "slowSeconds": 3.0,
-          "mana": 16
-        },
-        {
-          "cost": 200,
-          "iron": 8,
-          "damage": 38,
-          "interval": 1.6,
-          "range": 26,
-          "splash": 4.5,
-          "slow": 0.55,
-          "slowSeconds": 4.0,
-          "mana": 22
-        }
+        {"cost": 140, "iron": 4, "damage": 28, "interval": 1.7, "range": 25, "splash": 4.0, "slow": 0.5, "slowSeconds": 3.0, "mana": 16},
+        {"cost": 200, "iron": 8, "damage": 38, "interval": 1.6, "range": 26, "splash": 4.5, "slow": 0.55, "slowSeconds": 4.0, "mana": 22}
       ]
     }
   },
   "skills": {
-    "cost": [
-      1,
-      1,
-      2
-    ],
+    "cost": [1, 1, 2],
     "nightPoints": 1,
-    "damage": [
-      0.2,
-      0.4,
-      0.6
-    ],
-    "range": [
-      0.08,
-      0.16,
-      0.25
-    ],
-    "reload": [
-      0.08,
-      0.16,
-      0.25
-    ],
-    "splash": [
-      0.25,
-      0.5,
-      0.8
-    ],
-    "slow": [
-      0.05,
-      0.1,
-      0.15
-    ],
-    "mana": [
-      0.15,
-      0.3,
-      0.45
-    ]
+    "damage": [0.2, 0.4, 0.6],
+    "range": [0.08, 0.16, 0.25],
+    "reload": [0.08, 0.16, 0.25],
+    "splash": [0.25, 0.5, 0.8],
+    "slow": [0.05, 0.1, 0.15],
+    "mana": [0.15, 0.3, 0.45]
   },
   "enemies": {
-    "zombie": {
-      "health": 6,
-      "lives": 1,
-      "gold": 10,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 1
-    },
-    "runner": {
-      "health": 3,
-      "lives": 1,
-      "gold": 8,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 0.7
-    },
-    "tank": {
-      "health": 24,
-      "lives": 3,
-      "gold": 30,
-      "points": 1,
-      "arriveDistance": 3.2,
-      "strength": 8
-    },
+    "zombie": {"health": 6, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 1},
+    "runner": {"health": 3, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 0.7},
+    "tank": {"health": 24, "lives": 3, "gold": 30, "points": 1, "arriveDistance": 3.2, "strength": 8},
     "thrower": {
       "health": 8,
       "lives": 1,
@@ -428,14 +111,7 @@
       "throwDamage": 5,
       "throwInterval": 2.4
     },
-    "crawler": {
-      "health": 4,
-      "lives": 1,
-      "gold": 8,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 1.2
-    },
+    "crawler": {"health": 4, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 1.2},
     "plague": {
       "health": 9,
       "lives": 1,
@@ -446,14 +122,7 @@
       "burstRadius": 3.2,
       "burstDamage": 5
     },
-    "knight": {
-      "health": 14,
-      "lives": 2,
-      "gold": 22,
-      "points": 0,
-      "arriveDistance": 3,
-      "strength": 4
-    },
+    "knight": {"health": 14, "lives": 2, "gold": 22, "points": 0, "arriveDistance": 3, "strength": 4},
     "siege": {
       "health": 45,
       "lives": 3,
@@ -467,99 +136,14 @@
       "rounds": 10,
       "cargoEvery": 2
     },
-    "fiddler": {
-      "health": 9,
-      "lives": 1,
-      "gold": 9,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 0.6,
-      "aura": {
-        "radius": 7,
-        "speed": 1.35,
-        "strength": 1,
-        "armour": 0
-      }
-    },
-    "drummer": {
-      "health": 14,
-      "lives": 1,
-      "gold": 10,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 0.8,
-      "aura": {
-        "radius": 7,
-        "speed": 1,
-        "strength": 2,
-        "armour": 0
-      }
-    },
-    "tubist": {
-      "health": 20,
-      "lives": 2,
-      "gold": 14,
-      "points": 0,
-      "arriveDistance": 3,
-      "strength": 1.5,
-      "throwRange": 15,
-      "throwDamage": 6,
-      "throwInterval": 3
-    },
-    "maestro": {
-      "health": 110,
-      "lives": 6,
-      "gold": 60,
-      "points": 1,
-      "arriveDistance": 3.3,
-      "strength": 7,
-      "aura": {
-        "radius": 10,
-        "speed": 1.25,
-        "strength": 1.6,
-        "armour": 0.35
-      }
-    },
-    "hound": {
-      "health": 3,
-      "lives": 1,
-      "gold": 8,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 1.2
-    },
-    "torchbearer": {
-      "health": 7,
-      "lives": 1,
-      "gold": 14,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 4,
-      "burstRadius": 2.6,
-      "burstDamage": 6,
-      "fireSeconds": 5
-    },
-    "digger": {
-      "health": 16,
-      "lives": 2,
-      "gold": 30,
-      "points": 0,
-      "arriveDistance": 2.9,
-      "strength": 1,
-      "raise": {
-        "seconds": 7,
-        "count": 2,
-        "most": 4
-      }
-    },
-    "ram": {
-      "health": 30,
-      "lives": 4,
-      "gold": 35,
-      "points": 0,
-      "arriveDistance": 4,
-      "strength": 18
-    },
+    "fiddler": {"health": 9, "lives": 1, "gold": 9, "points": 0, "arriveDistance": 2.9, "strength": 0.6, "aura": {"radius": 7, "speed": 1.35, "strength": 1, "armour": 0}},
+    "drummer": {"health": 14, "lives": 1, "gold": 10, "points": 0, "arriveDistance": 2.9, "strength": 0.8, "aura": {"radius": 7, "speed": 1, "strength": 2, "armour": 0}},
+    "tubist": {"health": 20, "lives": 2, "gold": 14, "points": 0, "arriveDistance": 3, "strength": 1.5, "throwRange": 15, "throwDamage": 6, "throwInterval": 3},
+    "maestro": {"health": 110, "lives": 6, "gold": 60, "points": 1, "arriveDistance": 3.3, "strength": 7, "aura": {"radius": 10, "speed": 1.25, "strength": 1.6, "armour": 0.35}},
+    "hound": {"health": 3, "lives": 1, "gold": 8, "points": 0, "arriveDistance": 2.9, "strength": 1.2},
+    "torchbearer": {"health": 7, "lives": 1, "gold": 14, "points": 0, "arriveDistance": 2.9, "strength": 4, "burstRadius": 2.6, "burstDamage": 6, "fireSeconds": 5},
+    "digger": {"health": 16, "lives": 2, "gold": 30, "points": 0, "arriveDistance": 2.9, "strength": 1, "raise": {"seconds": 7, "count": 2, "most": 4}},
+    "ram": {"health": 30, "lives": 4, "gold": 35, "points": 0, "arriveDistance": 4, "strength": 18},
     "king": {
       "health": 90,
       "lives": 10,
@@ -607,12 +191,7 @@
       "points": 2,
       "arriveDistance": 3.6,
       "strength": 20,
-      "aura": {
-        "radius": 9,
-        "speed": 1.1,
-        "strength": 1.4,
-        "armour": 0.3
-      },
+      "aura": {"radius": 9, "speed": 1.1, "strength": 1.4, "armour": 0.3},
       "helper": "knight",
       "helpers": 3,
       "ragePace": 1.7,
@@ -620,299 +199,43 @@
     }
   },
   "nights": [
-    [
-      {
-        "at": 0,
-        "zombie": 1
-      },
-      {
-        "at": 3,
-        "zombie": 1
-      },
-      {
-        "at": 6,
-        "zombie": 1
-      },
-      {
-        "at": 9,
-        "zombie": 1
-      },
-      {
-        "at": 12,
-        "zombie": 1
-      },
-      {
-        "at": 15,
-        "zombie": 1
-      },
-      {
-        "at": 18,
-        "zombie": 1
-      },
-      {
-        "at": 21,
-        "zombie": 1
-      }
-    ],
-    [
-      {
-        "at": 0,
-        "zombie": 1
-      },
-      {
-        "at": 3,
-        "crawler": 1
-      },
-      {
-        "at": 6,
-        "runner": 1
-      },
-      {
-        "at": 9,
-        "zombie": 1
-      },
-      {
-        "at": 12,
-        "thrower": 1
-      },
-      {
-        "at": 15,
-        "runner": 1
-      },
-      {
-        "at": 18,
-        "plague": 1
-      },
-      {
-        "at": 21,
-        "zombie": 1
-      },
-      {
-        "at": 24,
-        "runner": 1
-      },
-      {
-        "at": 27,
-        "crawler": 1
-      },
-      {
-        "at": 30,
-        "thrower": 1
-      },
-      {
-        "at": 33,
-        "runner": 1
-      }
-    ],
-    [
-      {
-        "at": 0,
-        "zombie": 1
-      },
-      {
-        "at": 3,
-        "tank": 1
-      },
-      {
-        "at": 6,
-        "runner": 1
-      },
-      {
-        "at": 9,
-        "knight": 1
-      },
-      {
-        "at": 12,
-        "thrower": 1
-      },
-      {
-        "at": 15,
-        "runner": 1
-      },
-      {
-        "at": 18,
-        "tank": 1
-      },
-      {
-        "at": 21,
-        "plague": 1
-      },
-      {
-        "at": 24,
-        "runner": 1
-      },
-      {
-        "at": 27,
-        "crawler": 1
-      },
-      {
-        "at": 30,
-        "thrower": 1
-      },
-      {
-        "at": 33,
-        "tank": 1
-      },
-      {
-        "at": 36,
-        "zombie": 1
-      },
-      {
-        "at": 39,
-        "knight": 1
-      },
-      {
-        "at": 42,
-        "runner": 1
-      },
-      {
-        "at": 45,
-        "king": 1
-      }
-    ]
+    [{"at": 0, "zombie": 1}, {"at": 3, "zombie": 1}, {"at": 6, "zombie": 1}, {"at": 9, "zombie": 1}, {"at": 12, "zombie": 1}, {"at": 15, "zombie": 1}, {"at": 18, "zombie": 1}, {"at": 21, "zombie": 1}],
+    [{"at": 0, "zombie": 1}, {"at": 3, "crawler": 1}, {"at": 6, "runner": 1}, {"at": 9, "zombie": 1}, {"at": 12, "thrower": 1}, {"at": 15, "runner": 1}, {"at": 18, "plague": 1}, {"at": 21, "zombie": 1}, {"at": 24, "runner": 1}, {"at": 27, "crawler": 1}, {"at": 30, "thrower": 1}, {"at": 33, "runner": 1}],
+    [{"at": 0, "zombie": 1}, {"at": 3, "tank": 1}, {"at": 6, "runner": 1}, {"at": 9, "knight": 1}, {"at": 12, "thrower": 1}, {"at": 15, "runner": 1}, {"at": 18, "tank": 1}, {"at": 21, "plague": 1}, {"at": 24, "runner": 1}, {"at": 27, "crawler": 1}, {"at": 30, "thrower": 1}, {"at": 33, "tank": 1}, {"at": 36, "zombie": 1}, {"at": 39, "knight": 1}, {"at": 42, "runner": 1}, {"at": 45, "king": 1}]
   ],
   "placeNights": {
     "markneukirchen": [
       [
-        {
-          "at": 0,
-          "zombie": 3,
-          "fiddler": 1
-        }
+        {"at": 0, "zombie": 3, "fiddler": 1}
       ],
       [
-        {
-          "at": 0,
-          "zombie": 3,
-          "drummer": 1,
-          "tubist": 1
-        }
+        {"at": 0, "zombie": 3, "drummer": 1, "tubist": 1}
       ],
       [
-        {
-          "at": 0,
-          "zombie": 4,
-          "fiddler": 1,
-          "drummer": 1,
-          "maestro": 1,
-          "king": 1
-        }
+        {"at": 0, "zombie": 4, "fiddler": 1, "drummer": 1, "maestro": 1, "king": 1}
       ]
     ],
-    "schoeneck": [
-      [
-        {
-          "at": 0,
-          "zombie": 5,
-          "hound": 2,
-          "hunter": 1
-        }
-      ]
-    ],
-    "schneckenstein": [
-      [
-        {
-          "at": 0,
-          "zombie": 5,
-          "crawler": 2,
-          "giant": 1
-        }
-      ]
-    ],
-    "erlbach": [
-      [
-        {
-          "at": 0,
-          "zombie": 5,
-          "knight": 2,
-          "prince": 1
-        }
-      ]
-    ],
+    "schoeneck": [[{"at": 0, "zombie": 5, "hound": 2, "hunter": 1}]],
+    "schneckenstein": [[{"at": 0, "zombie": 5, "crawler": 2, "giant": 1}]],
+    "erlbach": [[{"at": 0, "zombie": 5, "knight": 2, "prince": 1}]],
     "nacht-der-glocke": [
       [
-        {
-          "at": 0,
-          "zombie": 4,
-          "runner": 2
-        },
-        {
-          "at": 12,
-          "zombie": 4,
-          "king": 1
-        }
+        {"at": 0, "zombie": 4, "runner": 2},
+        {"at": 12, "zombie": 4, "king": 1}
       ]
     ]
   },
-  "tutorialNight": [
-    {
-      "at": 0,
-      "zombie": 1
-    },
-    {
-      "at": 3,
-      "zombie": 1
-    },
-    {
-      "at": 6,
-      "zombie": 1
-    },
-    {
-      "at": 9,
-      "zombie": 1
-    },
-    {
-      "at": 12,
-      "zombie": 1
-    },
-    {
-      "at": 15,
-      "runner": 1
-    }
-  ],
+  "tutorialNight": [{"at": 0, "zombie": 1}, {"at": 3, "zombie": 1}, {"at": 6, "zombie": 1}, {"at": 9, "zombie": 1}, {"at": 12, "zombie": 1}, {"at": 15, "runner": 1}],
   "walls": {
     "ditchFill": 900,
     "acceptedDetour": 60,
-    "fence": {
-      "wood": 5,
-      "stone": 0,
-      "iron": 0,
-      "health": 30
-    },
-    "palisade": {
-      "wood": 12,
-      "stone": 0,
-      "iron": 0,
-      "health": 120
-    },
-    "stone-wall": {
-      "wood": 0,
-      "stone": 10,
-      "iron": 2,
-      "health": 500
-    },
-    "gate": {
-      "wood": 6,
-      "stone": 0,
-      "iron": 1,
-      "health": 80
-    },
-    "iron-gate": {
-      "wood": 0,
-      "stone": 6,
-      "iron": 3,
-      "health": 350
-    },
-    "ditch": {
-      "wood": 8,
-      "stone": 0,
-      "iron": 0
-    },
-    "oil-ditch": {
-      "wood": 6,
-      "stone": 0,
-      "iron": 2
-    }
+    "fence": {"wood": 5, "stone": 0, "iron": 0, "health": 30},
+    "palisade": {"wood": 12, "stone": 0, "iron": 0, "health": 120},
+    "stone-wall": {"wood": 0, "stone": 10, "iron": 2, "health": 500},
+    "gate": {"wood": 6, "stone": 0, "iron": 1, "health": 80},
+    "iron-gate": {"wood": 0, "stone": 6, "iron": 3, "health": 350},
+    "ditch": {"wood": 8, "stone": 0, "iron": 0},
+    "oil-ditch": {"wood": 6, "stone": 0, "iron": 2}
   },
   "fire": {
     "damage": 2.5,
@@ -925,85 +248,20 @@
     "puddleRadius": 3.5,
     "inRain": 0.4
   },
-  "free": {
-    "towers": 3,
-    "traps": 6,
-    "sections": 30,
-    "rise": 0.4
-  },
+  "free": {"towers": 3, "traps": 6, "sections": 30, "rise": 0.4},
   "rage": {
     "need": 45,
     "seriesSeconds": 2.5,
     "seriesStep": 10,
     "seriesBonus": 0.5,
     "seriesMost": 3,
-    "arrows": {
-      "seconds": 4,
-      "beat": 0.05,
-      "damage": 5,
-      "radius": 1.4,
-      "push": 0
-    },
-    "roller": {
-      "seconds": 8,
-      "speed": 11,
-      "damage": 4,
-      "radius": 1.8,
-      "push": 2
-    },
-    "valkyries": {
-      "seconds": 5,
-      "beat": 0.45,
-      "damage": 45,
-      "radius": 2.6,
-      "push": 4,
-      "heal": 0.5
-    }
+    "arrows": {"seconds": 4, "beat": 0.05, "damage": 5, "radius": 1.4, "push": 0},
+    "roller": {"seconds": 8, "speed": 11, "damage": 4, "radius": 1.8, "push": 2},
+    "valkyries": {"seconds": 5, "beat": 0.45, "damage": 45, "radius": 2.6, "push": 4, "heal": 0.5}
   },
-  "bonus": {
-    "every": 1000,
-    "seconds": 20,
-    "gold": 40,
-    "doubleSeconds": 10,
-    "doubleFactor": 2,
-    "frostSeconds": 6,
-    "frostSlow": 0.7
-  },
-  "story": {
-    "kingHealth": 1.5,
-    "bellDamage": 4,
-    "bellPush": 4,
-    "bellStrokes": 3,
-    "bellBeat": 1.4,
-    "vineRadius": 11,
-    "vineSlow": 0.45,
-    "vineEvery": 22,
-    "vineSeconds": 5
-  },
-  "endless": {
-    "first": 4,
-    "perNight": 2,
-    "most": 12,
-    "bossEvery": 2,
-    "toughPerNight": 0.09,
-    "packSeconds": 6,
-    "gold": [
-      60,
-      12,
-      300
-    ],
-    "lives": 15,
-    "share": [
-      1,
-      1.25,
-      1.6
-    ],
-    "tough": [
-      0,
-      0.25,
-      0.6
-    ]
-  },
+  "bonus": {"every": 1000, "seconds": 20, "gold": 40, "doubleSeconds": 10, "doubleFactor": 2, "frostSeconds": 6, "frostSlow": 0.7},
+  "story": {"kingHealth": 1.5, "bellDamage": 4, "bellPush": 4, "bellStrokes": 3, "bellBeat": 1.4, "vineRadius": 11, "vineSlow": 0.45, "vineEvery": 22, "vineSeconds": 5},
+  "endless": {"first": 4, "perNight": 2, "most": 12, "bossEvery": 2, "toughPerNight": 0.09, "packSeconds": 6, "gold": [60, 12, 300], "lives": 15, "share": [1, 1.25, 1.6], "tough": [0, 0.25, 0.6]},
   "traps": {
     "fuseSeconds": 0.35,
     "boulderSpeed": 11,
@@ -1011,437 +269,72 @@
     "beamTurns": 3,
     "beamReload": 8,
     "beamBrake": 0.12,
-    "boulder": {
-      "wood": 4,
-      "stone": 8,
-      "iron": 0,
-      "damage": 20,
-      "radius": 1.1,
-      "push": 0
-    },
-    "barrel": {
-      "wood": 3,
-      "stone": 0,
-      "iron": 1,
-      "damage": 12,
-      "radius": 4.5,
-      "push": 0
-    },
-    "beam": {
-      "wood": 8,
-      "stone": 0,
-      "iron": 2,
-      "damage": 6,
-      "radius": 3.8,
-      "push": 0
-    }
+    "boulder": {"wood": 4, "stone": 8, "iron": 0, "damage": 20, "radius": 1.1, "push": 0},
+    "barrel": {"wood": 3, "stone": 0, "iron": 1, "damage": 12, "radius": 4.5, "push": 0},
+    "beam": {"wood": 8, "stone": 0, "iron": 2, "damage": 6, "radius": 3.8, "push": 0}
   },
-  "chest": {
-    "gold": 30,
-    "wood": 8,
-    "stone": 5,
-    "iron": 1
-  },
-  "hero": {
-    "health": 40,
-    "damage": 3,
-    "interval": 0.7,
-    "speed": 5.5,
-    "restPerSecond": 2,
-    "guard": 6,
-    "notice": 14,
-    "criticalChance": 0,
-    "criticalMultiplier": 1
-  },
+  "chest": {"gold": 30, "wood": 8, "stone": 5, "iron": 1},
+  "hero": {"health": 40, "damage": 3, "interval": 0.7, "speed": 5.5, "restPerSecond": 2, "guard": 6, "notice": 14, "criticalChance": 0, "criticalMultiplier": 1},
   "lairs": [
-    {
-      "guards": [
-        "zombie",
-        "zombie",
-        "crawler"
-      ],
-      "boss": 1,
-      "gold": 40,
-      "wood": 12,
-      "stone": 8,
-      "iron": 2,
-      "points": 0
-    },
-    {
-      "guards": [
-        "zombie",
-        "zombie",
-        "zombie",
-        "runner",
-        "runner",
-        "plague",
-        "plague"
-      ],
-      "boss": 1,
-      "gold": 70,
-      "wood": 20,
-      "stone": 15,
-      "iron": 4,
-      "points": 0
-    },
-    {
-      "guards": [
-        "knight",
-        "knight",
-        "crawler"
-      ],
-      "boss": 1,
-      "gold": 110,
-      "wood": 30,
-      "stone": 25,
-      "iron": 8,
-      "points": 1
-    }
+    {"guards": ["zombie", "zombie", "crawler"], "boss": 1, "gold": 40, "wood": 12, "stone": 8, "iron": 2, "points": 0},
+    {"guards": ["zombie", "zombie", "zombie", "runner", "runner", "plague", "plague"], "boss": 1, "gold": 70, "wood": 20, "stone": 15, "iron": 4, "points": 0},
+    {"guards": ["knight", "knight", "crawler"], "boss": 1, "gold": 110, "wood": 30, "stone": 25, "iron": 8, "points": 1}
   ],
   "crypt": [
-    {
-      "guards": [
-        "zombie",
-        "zombie",
-        "zombie"
-      ],
-      "boss": 1,
-      "gold": 60,
-      "wood": 0,
-      "stone": 15,
-      "iron": 6,
-      "points": 0
-    },
-    {
-      "guards": [
-        "crawler",
-        "crawler",
-        "plague",
-        "zombie"
-      ],
-      "boss": 1,
-      "gold": 80,
-      "wood": 0,
-      "stone": 20,
-      "iron": 8,
-      "points": 0
-    },
-    {
-      "guards": [
-        "knight",
-        "crawler"
-      ],
-      "boss": 2,
-      "gold": 150,
-      "wood": 0,
-      "stone": 30,
-      "iron": 15,
-      "points": 2
-    }
+    {"guards": ["zombie", "zombie", "zombie"], "boss": 1, "gold": 60, "wood": 0, "stone": 15, "iron": 6, "points": 0},
+    {"guards": ["crawler", "crawler", "plague", "zombie"], "boss": 1, "gold": 80, "wood": 0, "stone": 20, "iron": 8, "points": 0},
+    {"guards": ["knight", "crawler"], "boss": 2, "gold": 150, "wood": 0, "stone": 30, "iron": 15, "points": 2}
   ],
   "cave": [
-    {
-      "guards": [
-        "crawler",
-        "crawler",
-        "zombie"
-      ],
-      "boss": 1,
-      "gold": 70,
-      "wood": 0,
-      "stone": 20,
-      "iron": 8,
-      "points": 0
-    },
-    {
-      "guards": [
-        "plague",
-        "crawler",
-        "crawler"
-      ],
-      "boss": 1,
-      "gold": 95,
-      "wood": 0,
-      "stone": 25,
-      "iron": 12,
-      "points": 0
-    },
-    {
-      "guards": [
-        "knight"
-      ],
-      "boss": 2,
-      "gold": 220,
-      "wood": 0,
-      "stone": 20,
-      "iron": 40,
-      "points": 2
-    }
+    {"guards": ["crawler", "crawler", "zombie"], "boss": 1, "gold": 70, "wood": 0, "stone": 20, "iron": 8, "points": 0},
+    {"guards": ["plague", "crawler", "crawler"], "boss": 1, "gold": 95, "wood": 0, "stone": 25, "iron": 12, "points": 0},
+    {"guards": ["knight"], "boss": 2, "gold": 220, "wood": 0, "stone": 20, "iron": 40, "points": 2}
   ],
   "ways": [
-    {
-      "guards": [
-        "zombie",
-        "zombie",
-        "runner"
-      ],
-      "boss": 1,
-      "gold": 45,
-      "wood": 8,
-      "stone": 6,
-      "iron": 3,
-      "points": 0
-    },
-    {
-      "guards": [
-        "zombie",
-        "crawler",
-        "crawler",
-        "plague"
-      ],
-      "boss": 1,
-      "gold": 55,
-      "wood": 8,
-      "stone": 10,
-      "iron": 4,
-      "points": 0
-    },
-    {
-      "guards": [
-        "knight",
-        "zombie",
-        "zombie"
-      ],
-      "boss": 1.6,
-      "gold": 100,
-      "wood": 10,
-      "stone": 15,
-      "iron": 8,
-      "points": 1
-    }
+    {"guards": ["zombie", "zombie", "runner"], "boss": 1, "gold": 45, "wood": 8, "stone": 6, "iron": 3, "points": 0},
+    {"guards": ["zombie", "crawler", "crawler", "plague"], "boss": 1, "gold": 55, "wood": 8, "stone": 10, "iron": 4, "points": 0},
+    {"guards": ["knight", "zombie", "zombie"], "boss": 1.6, "gold": 100, "wood": 10, "stone": 15, "iron": 8, "points": 1}
   ],
   "growth": {
-    "levels": [
-      20,
-      50,
-      95,
-      150,
-      215,
-      290,
-      375,
-      475,
-      590,
-      720,
-      870,
-      1040,
-      1230,
-      1440,
-      1670,
-      1920,
-      2190,
-      2480,
-      2800
-    ],
+    "levels": [20, 50, 95, 150, 215, 290, 375, 475, 590, 720, 870, 1040, 1230, 1440, 1670, 1920, 2190, 2480, 2800],
     "xpPerGold": 0.5,
     "chestXp": 3,
     "findXp": 10,
-    "blade": {
-      "damage": [
-        0.1,
-        0.2,
-        0.32,
-        0.45,
-        0.6
-      ],
-      "leech": 1.5
-    },
-    "storm": {
-      "spark": [
-        0.25,
-        0.35,
-        0.45,
-        0.55,
-        0.7
-      ],
-      "quicker": 0.2
-    },
-    "guard": {
-      "health": [
-        8,
-        16,
-        26,
-        38,
-        52
-      ],
-      "armour": [
-        0.03,
-        0.06,
-        0.1,
-        0.14,
-        0.18
-      ],
-      "rise": 0.5
-    },
-    "scout": {
-      "speed": [
-        0.06,
-        0.12,
-        0.18,
-        0.24,
-        0.3
-      ],
-      "rest": [
-        0.3,
-        0.6,
-        1,
-        1.4,
-        1.8
-      ],
-      "loot": [
-        0.1,
-        0.2,
-        0.32,
-        0.45,
-        0.6
-      ]
-    },
+    "blade": {"damage": [0.1, 0.2, 0.32, 0.45, 0.6], "leech": 1.5},
+    "storm": {"spark": [0.25, 0.35, 0.45, 0.55, 0.7], "quicker": 0.2},
+    "guard": {"health": [8, 16, 26, 38, 52], "armour": [0.03, 0.06, 0.1, 0.14, 0.18], "rise": 0.5},
+    "scout": {"speed": [0.06, 0.12, 0.18, 0.24, 0.3], "rest": [0.3, 0.6, 1, 1.4, 1.8], "loot": [0.1, 0.2, 0.32, 0.45, 0.6]},
     "betterPerRank": 0.12,
     "abilities": {
-      "whirl": {
-        "damage": 1.3,
-        "radius": 3.4,
-        "push": 0,
-        "wait": 9
-      },
-      "bladestorm": {
-        "seconds": 4,
-        "beat": 0.4,
-        "damage": 0.8,
-        "radius": 3.4,
-        "push": 0.8,
-        "wait": 32
-      },
-      "bolt": {
-        "targets": 4,
-        "reach": 14,
-        "damage": 2,
-        "wait": 8
-      },
-      "thunder": {
-        "seconds": 6,
-        "beat": 0.4,
-        "targets": 2,
-        "reach": 18,
-        "damage": 1.4,
-        "radius": 2.2,
-        "wait": 45
-      },
-      "cry": {
-        "seconds": 8,
-        "pace": 1.5,
-        "armour": 0.35,
-        "wait": 40
-      },
-      "circle": {
-        "share": 0.35,
-        "wait": 35
-      },
-      "dash": {
-        "seconds": 4,
-        "pace": 1.7,
-        "armour": 0.4,
-        "wait": 18
-      },
-      "haul": {
-        "seconds": 12,
-        "share": 0.6,
-        "wait": 50
-      }
+      "whirl": {"damage": 1.3, "radius": 3.4, "push": 0, "wait": 9},
+      "bladestorm": {"seconds": 4, "beat": 0.4, "damage": 0.8, "radius": 3.4, "push": 0.8, "wait": 32},
+      "bolt": {"targets": 4, "reach": 14, "damage": 2, "wait": 8},
+      "thunder": {"seconds": 6, "beat": 0.4, "targets": 2, "reach": 18, "damage": 1.4, "radius": 2.2, "wait": 45},
+      "cry": {"seconds": 8, "pace": 1.5, "armour": 0.35, "wait": 40},
+      "circle": {"share": 0.35, "wait": 35},
+      "dash": {"seconds": 4, "pace": 1.7, "armour": 0.4, "wait": 18},
+      "haul": {"seconds": 12, "share": 0.6, "wait": 50}
     }
   },
   "gear": {
-    "chance": [
-      0.5,
-      0.75,
-      1
-    ],
+    "chance": [0.5, 0.75, 1],
     "drop": 0.03,
     "perLevel": 0.015,
     "extra": 0.6,
     "set": 0.5,
     "mostArmour": 0.6,
     "mostReady": 0.5,
-    "damage": [
-      0.08,
-      0.13,
-      0.2,
-      0.28
-    ],
-    "health": [
-      3,
-      5,
-      8,
-      12
-    ],
-    "armour": [
-      0.025,
-      0.04,
-      0.06,
-      0.08
-    ],
-    "speed": [
-      0.03,
-      0.05,
-      0.07,
-      0.1
-    ],
-    "loot": [
-      0.08,
-      0.14,
-      0.22,
-      0.32
-    ],
-    "pace": [
-      0.04,
-      0.065,
-      0.1,
-      0.14
-    ],
-    "ready": [
-      0.04,
-      0.065,
-      0.1,
-      0.14
-    ],
-    "rest": [
-      0.15,
-      0.3,
-      0.5,
-      0.75
-    ],
-    "leech": [
-      0.2,
-      0.3,
-      0.45,
-      0.65
-    ],
-    "rage": [
-      0.08,
-      0.13,
-      0.2,
-      0.3
-    ],
-    "powers": {
-      "whirlEvery": 8,
-      "flameEvery": 6,
-      "spark": 0.4,
-      "rise": 0.35,
-      "stormSeconds": 7,
-      "berserkBelow": 0.4,
-      "berserk": 1.6,
-      "harvest": 2,
-      "dwarfGold": 3
-    }
+    "damage": [0.08, 0.13, 0.2, 0.28],
+    "health": [3, 5, 8, 12],
+    "armour": [0.025, 0.04, 0.06, 0.08],
+    "speed": [0.03, 0.05, 0.07, 0.1],
+    "loot": [0.08, 0.14, 0.22, 0.32],
+    "pace": [0.04, 0.065, 0.1, 0.14],
+    "ready": [0.04, 0.065, 0.1, 0.14],
+    "rest": [0.15, 0.3, 0.5, 0.75],
+    "leech": [0.2, 0.3, 0.45, 0.65],
+    "rage": [0.08, 0.13, 0.2, 0.3],
+    "powers": {"whirlEvery": 8, "flameEvery": 6, "spark": 0.4, "rise": 0.35, "stormSeconds": 7, "berserkBelow": 0.4, "berserk": 1.6, "harvest": 2, "dwarfGold": 3}
   },
   "journey": {
     "lives": 20,
@@ -1449,11 +342,6 @@
     "toughPerLevel": 0,
     "toughPerNight": 0,
     "toughPlaces": 3,
-    "arrival": {
-      "gold": 200,
-      "wood": 10,
-      "stone": 0,
-      "iron": 0
-    }
+    "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }
 }
