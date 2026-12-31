@@ -117,7 +117,7 @@ Konzepte: [Wilma](concepts/held.md), [Dungeons](concepts/dungeons.md).
 | 5.9a ✅ | [Freies Bauen](concepts/freies-bauen.md), Teil 1: Türme und Fallen beliebig setzen | GE-06 | Türme und Fallen stehen, wo der Spieler will |
 | 5.9b ✅ | [Freies Bauen](concepts/freies-bauen.md#mauern-ziehen), Teil 2: Mauern, Tore und Gräben ziehen | GE-06 | Jede Karte ist ohne feste Bauplätze zu halten |
 | 5.9c ✅ | [Fünf Nächte je Ort](concepts/horden.md) mit 72 bis 386 Untoten, Wilma steigt halb so schnell auf, 40 statt 50 Leben (27.12.2026) | Spiel | Eine Turmart allein verliert, gemischt gewinnt |
-| 5.10 ◐ | (Armbrust, Katapult und Baupläne fertig, 27.12.2026) [Türme](concepts/beute-ausbau.md#türme-fünf-stufen) in fünf Stufen mit zwei Richtungen: mehrere Schützen, Feuerkugeln; Baupläne als Beute | TD-08 | Ein Bauplan verändert messbar, wie ein Ort zu halten ist |
+| 5.10 ✅ | [Türme](concepts/beute-ausbau.md#türme-fünf-stufen) in fünf Stufen mit zwei Richtungen für alle vier Turmarten: Armbrust (Salve/Scharfschütze), Katapult (Feuerkugeln/Hagelschlag), Frost (Eisgefängnis/Splittereis), Magie (Kettenblitz/Bannkreis); Baupläne als Beute | TD-08 | Ein Bauplan verändert messbar, wie ein Ort zu halten ist |
 | 5.11 | [Fallen](concepts/beute-ausbau.md#fallen-drei-stufen) in drei Stufen | TD-08 | Jede Stufe räumt mehr ab |
 | 5.12 ✅ | [Ausrüstung](concepts/beute-ausbau.md#wilmas-ausrüstung) mit acht Plätzen, Inventar mit Vergleich, Sets und Einzelstücken, als 3D-Modelle an Wilma und Wächtern | GE-07 | Beute aus jeder Gegend lohnt sich |
 | 5.13 | [Orte halten](concepts/orte-halten.md): ferne Orte verteidigen sich selbst, Rückkehr und Ausbau jederzeit | GE-01 | Ein gut gebauter Ort hält zehn Nächte ohne Wilma, ein schwacher warnt zwei Nächte vorher |

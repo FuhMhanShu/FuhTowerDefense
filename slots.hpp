@@ -100,6 +100,10 @@ inline fuhgame::runtime::Attacker attackerOf(const std::string& slot, const Towe
         attacker.fireSeconds = level.fireSeconds;
         attacker.fireModel = "oil-fire";
     }
+    if (tower.type == 2 && tower.path == 0 && tower.level >= towerLevels) attacker.turret = "frost-freeze", attacker.projectile = "frost-freeze-shot", attacker.impact = "frost-freeze-hit";
+    if (tower.type == 2 && tower.path == 1 && tower.level >= towerLevels) attacker.turret = "frost-shatter", attacker.projectile = "frost-shatter-shot", attacker.impact = "frost-shatter-hit";
+    if (tower.type == magicTower && tower.path == 0 && tower.level >= towerLevels) attacker.turret = "magic-chain", attacker.projectile = "magic-chain-shot", attacker.impact = "magic-chain-hit";
+    if (tower.type == magicTower && tower.path == 1 && tower.level >= towerLevels) attacker.turret = "magic-hex", attacker.projectile = "magic-hex-shot", attacker.impact = "magic-hex-hit";
     return attacker;
 }
 

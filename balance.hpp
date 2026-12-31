@@ -149,8 +149,9 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             if (!way.id) continue;
             const std::string id = way.id;
             const auto& list = in.list(json, path, way.id, way.levels.size());
+            const std::string special = id == "volley" ? "crew" : id == "sniper" ? "pierce" : id == "hail" ? "pieces" : id == "firebomb" ? "fireSeconds" : "";
             for (std::size_t i = 0; in.ok() && i < way.levels.size(); ++i)
-                read(list[i], path + "." + id + "[" + std::to_string(i) + "]", way.levels[i], id == "volley" ? "crew" : id == "sniper" ? "pierce" : id == "hail" ? "pieces" : "fireSeconds", true);
+                read(list[i], path + "." + id + "[" + std::to_string(i) + "]", way.levels[i], special, true);
         }
     }
 

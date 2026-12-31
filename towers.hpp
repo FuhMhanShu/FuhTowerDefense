@@ -49,7 +49,8 @@ struct TowerType {
 inline std::array<TowerType, 4> towerTypes{{
     {"archer", "tower.archer", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"volley", "tower.volley", "tower.volley.text", {}}, {"sniper", "tower.sniper", "tower.sniper.text", {}}}}},
     {"catapult", "tower.catapult", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"firebomb", "tower.firebomb", "tower.firebomb.text", {}}, {"hail", "tower.hail", "tower.hail.text", {}}}}},
-    {"frost", "tower.frost"}, {"magic", "tower.magic"}}};
+    {"frost", "tower.frost", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"freeze", "tower.freeze", "tower.freeze.text", {}}, {"shatter", "tower.shatter", "tower.shatter.text", {}}}}},
+    {"magic", "tower.magic", 0.f, 0.f, 0.f, 0.f, {}, 0.f, {{{"chain", "tower.chain", "tower.chain.text", {}}, {"hex", "tower.hex", "tower.hex.text", {}}}}}}};
 constexpr int magicTower = 3;
 
 /// Freies Bauen, aus balance.json ("free"): so viele mehr als vorbereitete Plätze, und so viel teurer wird jeder davon.

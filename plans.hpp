@@ -18,8 +18,10 @@ struct PlanKind {
     const char* level; ///< Level, in dem er liegt, immer am hintersten Fundort (lair-3)
     Word where;        ///< für den Spieler
 };
-constexpr std::array<PlanKind, 4> planKinds{{{"volley", "adorf", "plan.volley"}, {"firebomb", "gruft", "plan.firebomb"},
-                                             {"sniper", "raubritterkeller", "plan.sniper"}, {"hail", "alter-stollen", "plan.hail"}}};
+constexpr std::array<PlanKind, 8> planKinds{{{"volley", "adorf", "plan.volley"}, {"firebomb", "gruft", "plan.firebomb"},
+                                             {"sniper", "raubritterkeller", "plan.sniper"}, {"hail", "alter-stollen", "plan.hail"},
+                                             {"freeze", "drachenhoehle", "plan.freeze"}, {"shatter", "versunkene-kapelle", "plan.shatter"},
+                                             {"chain", "voigtsberg", "plan.chain"}, {"hex", "plauen", "plan.hex"}}};
 
 struct Plans {
     std::set<std::string> found;

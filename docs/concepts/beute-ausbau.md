@@ -20,8 +20,8 @@ Stufe 1 bis 3 bleiben, sehen aber künftig nach mehr aus. Mit Stufe 4 wählt man
 | --- | --- | --- | --- | --- |
 | **Armbrust** | ein, zwei, drei **Schützen** auf der Plattform, jeder zielt für sich | **Salve:** fünf Schützen | **Scharfschütze:** Bolzen durchschlägt eine ganze Reihe | im Spiel |
 | **Katapult** | größere Steine | **Feuerkugeln:** brennende Pfütze, Feuer springt über | **Hagelschlag:** Stein zerspringt in sechs bis acht Brocken | im Spiel |
-| **Frost** | größerer Umkreis | **Eisgefängnis:** friert Getroffene kurz ganz ein | **Splittereis:** Gefrorene platzen beim Tod | offen |
-| **Magie** | mehr Schaden | **Kettenblitz:** springt auf vier weitere | **Bannkreis:** schwächt alles im Umkreis, auch den König | offen |
+| **Frost** | größerer Umkreis | **Eisgefängnis:** friert Getroffene kurz ganz ein | **Splittereis:** Gefrorene platzen beim Tod | im Spiel |
+| **Magie** | mehr Schaden | **Kettenblitz:** springt auf vier weitere | **Bannkreis:** schwächt alles im Umkreis, auch den König | im Spiel |
 
 ### So ist es gebaut
 
@@ -90,7 +90,7 @@ Die Funde wachsen mit Wilmas Stufe so langsam, dass Türme die Nacht weiter ents
 
 1. ✅ **Armbrust und Katapult:** mehr Schützen, fünf Stufen, zwei Richtungen.
 2. ✅ **Baupläne** als Beute mit festem Fundort, Anzeige auf der Reisekarte.
-3. **Frost und Magie** mit ihren Richtungen, **Fallen** in drei Stufen.
+3. ✅ **Frost und Magie** mit ihren Richtungen, **Fallen** in drei Stufen.
 4. ✅ **Ausrüstung:** acht Plätze, Tafel mit Figur und Vergleich, Sets, Einzelstücke, sichtbar an Wilma und Wächtern. Offen: Zerlegen, eigene Formen für Sets.
 
 ## Regeln für die Umsetzung

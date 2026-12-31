@@ -29,7 +29,7 @@ int main() {
                 const auto &before = levelOf(type, level - 1, path), &after = levelOf(type, level, path);
                 check(damagePerSecond(after) * float(1 + after.pierce) > damagePerSecond(before) * float(1 + before.pierce) && after.range > before.range && after.splash >= before.splash, "jede Stufe einer Richtung ist besser");
                 check(after.cost > towerTypes[std::size_t(type)].levels[2].cost && after.iron > before.iron, "und kostet mehr, dazu Eisen");
-                check(after.crew > 1 || after.pierce > 0 || after.pieces > 0 || after.fireSeconds > 0.f, "mit einer eigenen Fähigkeit");
+                check(after.crew > 1 || after.pierce > 0 || after.pieces > 0 || after.fireSeconds > 0.f || after.slow >= 0.8f || after.splash > 4.f, "mit einer eigenen Fähigkeit");
             }
             int plans = 0;
             for (const auto& kind : planKinds) plans += std::string(kind.id) == way.id && std::ifstream(std::string("levels/") + kind.level + ".json").good();

@@ -62,7 +62,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | [S7.2: Kamerareaktionen](docs/handbuch/README.md#lesen-und-sehen): kurze Reaktion bei kritischen Schlägen, erlittenen Treffern und ausgewählten Zaubern, abschaltbar | Sichtprüfung |
 | [S7.3: Trefferpause](docs/concepts/balance.md#s73-trefferpause): 50–65 ms lokale Pose, abschaltbar; keine Spielzeitverzögerung | Sichtprüfung |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
-| Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |
+| Armbrust, Katapult, Frost, Magie; alle vier Türme mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Fallenstufen |
 | Freies Bauen: Türme, Fallen, Zaun, Palisade, Steinmauer, Tore und Gräben; freie Wegsuche der Horde | Balancing, Verteidigung gehaltener Orte in Wilmas Abwesenheit |
 | Rollstein, Ölfass, Balkenfalle, Ölgräben und sich ausbreitendes Feuer | weitere Ausbaustufen |
 | [Horden](docs/concepts/horden.md) in Pulks, Druckwellen, Zombie-Katapult, [Wut, Superkräfte und Boni](docs/handbuch/wut.md) | Rammbock, Angriffe aus mehreren Richtungen |
