@@ -11,7 +11,7 @@ import sys
 
 
 def compatible_baseline(original):
-    """Ergänzt die neutralen S7.1-Werte, ohne vorhandene Werte zu überschreiben."""
+    """Ergänzt neutrale Werte für Felder, die der aktuelle Build erwartet, ohne vorhandene zu überschreiben."""
     baseline = copy.deepcopy(original)
     hero = baseline["hero"]
     critical_fields = ("criticalChance", "criticalMultiplier")
@@ -20,6 +20,18 @@ def compatible_baseline(original):
         hero["criticalMultiplier"] = 1
     elif any(key not in hero for key in critical_fields):
         raise ValueError("Unvollständige S7.1-Werte in der Baseline")
+    # Turm-Pfade ab 5.10: Der Build erwartet freeze/shatter/chain/hex mit je 2 Stufen.
+    # Neutrale Werte: identisch mit Stufe 3, damit sich das Spielverhalten nicht ändert.
+    towers = baseline.get("towers", {})
+    for turret, paths in (("frost", ("freeze", "shatter")), ("magic", ("chain", "hex"))):
+        if turret in towers and "levels" in towers[turret]:
+            stage3 = towers[turret]["levels"][2]
+            for path in paths:
+                if path not in towers[turret]:
+                    neutral = copy.deepcopy(stage3)
+                    neutral["cost"] = 1
+                    neutral["iron"] = 0
+                    towers[turret][path] = [neutral, copy.deepcopy(neutral)]
     return baseline
 
 
