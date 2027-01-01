@@ -79,7 +79,7 @@
  "build.repair": "Reparieren",
  "build.row": "Ganze Reihe",
  "build.site": "Bauplatz {number}",
- "build.site-hint": "Wähle einen Turm, er wird sofort gebaut.",
+ "build.site-hint": "Wähle einen Turm. Am Bild steht, wie lange der Bau dauert.",
  "build.stage": "Stufe {level}",
  "build.title": "Baumeister",
  "build.towers": "Türme",

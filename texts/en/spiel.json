@@ -79,7 +79,7 @@
  "build.repair": "Repair",
  "build.row": "Whole row",
  "build.site": "Building site {number}",
- "build.site-hint": "Pick a tower, it is built at once.",
+ "build.site-hint": "Choose a tower. The picture shows how long it takes to build.",
  "build.stage": "Level {level}",
  "build.title": "Master Builder",
  "build.towers": "Towers",

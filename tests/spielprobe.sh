@@ -86,6 +86,7 @@ grep -q "Native HUD: Kisten voll: 0" hudhero.log
 mkdir strong && cp -r klein/game.json project.json audio.json levels prefabs quests assets effects texts strong/
 sed 's/"levels": \[20, 50, 95, 150/"levels": [1, 2, 3, 4/' klein/balance.json > strong/balance.json
 timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:aspect-2-1,hud:learn-2,key:k,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
+grep -Eq "Native HUD: Grab 1: \\+.*1 Bausatz" growth.log # Beute, die eine Baustelle sofort fertigstellt
 test "$(grep -c "HUD button .*: pressed" growth.log)" = 5
 grep -Eq "Native HUD: Wilma .*, Stufe [4-9]" growth.log
 run --pick key:h,hud:whirl | tee novice.log
