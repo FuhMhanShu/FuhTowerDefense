@@ -49,6 +49,9 @@ inline float xpPerGold = 0.f, chestXp = 0.f, findXp = 0.f;
 
 struct HeroStats { float health = 1.f, damage = 1.f, interval = 1.f, speed = 1.f, rest = 0.f, armour = 0.f, loot = 1.f, wait = 1.f, leech = 0.f, rage = 1.f; }; ///< wait: Anteil der Wartezeit, leech: Leben je Hieb, rage: Wut je Besiegtem
 
+constexpr int abilityPlaces = 6; ///< Plätze in der Leiste, Tasten 1 bis 6
+inline std::array<int, abilityPlaces> noPlaces() { std::array<int, abilityPlaces> all{}; all.fill(-1); return all; }
+
 struct Growth {
     float xp = 0.f;
     std::array<int, heroBranches> learned{};
@@ -56,10 +59,12 @@ struct Growth {
     std::vector<GearItem> bag;
     std::uint32_t seed = 2463534242u;
     std::array<float, heroAbilities> left{}, active{}, beat{}; ///< Sekunden: bis sie wieder bereit ist, wie lange sie noch wirkt, bis zum nächsten Schlag
+    std::array<int, abilityPlaces> places = noPlaces(); ///< auf den Tasten 1 bis 6, -1: leer
     int hits = 0;                 ///< Hiebe, für Wirkungen wie „jeder achte“
     float storm = 0.f;            ///< Sekunden bis zum nächsten Blitz des Rabengewitters
     int rose = 0;                 ///< Tag, an dem sie zuletzt wieder aufstand
     int branch = 0, rank = 0;     ///< auf der Tafel gewählt
+    unsigned put = 0;             ///< Fähigkeiten, die schon einmal von selbst einen Platz bekamen
     enum View { Plain, SkillView, GearView } view = Plain;
     std::string message; ///< letzter Fund oder Aufstieg
 
@@ -83,6 +88,28 @@ struct Growth {
     bool knows(HeroAbility ability) const {
         const auto& kind = abilityKinds[std::size_t(ability)];
         return learned[std::size_t(kind.branch)] >= kind.rank;
+    }
+    /// 0..5: Platz in der Leiste, -1: liegt auf keinem.
+    int placeOf(HeroAbility ability) const {
+        for (int i = 0; i < abilityPlaces; ++i) if (places[std::size_t(i)] == int(ability)) return i;
+        return -1;
+    }
+    /// Gelerntes kommt von selbst auf den ersten freien Platz, Vergessenes geht weg. Auch für ältere Spielstände.
+    void settlePlaces() {
+        for (auto& place : places) if (place >= 0 && (place >= heroAbilities || !knows(HeroAbility(place)))) place = -1;
+        for (int i = 0; i < heroAbilities; ++i) {
+            if (!knows(HeroAbility(i)) || placeOf(HeroAbility(i)) >= 0 || (put >> i & 1u)) continue;
+            put |= 1u << i; // nur einmal: Wer sie wegnimmt, will sie nicht gleich wieder dort haben
+            for (auto& place : places) if (place < 0) { place = i; break; }
+        }
+    }
+    /// Einen Platz weiter; was dort lag, tauscht. Nach dem letzten liegt sie auf keinem.
+    void movePlace(HeroAbility ability) {
+        if (!knows(ability)) return;
+        const int from = placeOf(ability), to = from + 1;
+        const int other = to < abilityPlaces ? places[std::size_t(to)] : -1;
+        if (from >= 0) places[std::size_t(from)] = other;
+        if (to < abilityPlaces) places[std::size_t(to)] = int(ability);
     }
     bool mastered(HeroBranch branch) const { return learned[std::size_t(branch)] >= heroSkillLevels; }
     /// So viel stärker wirkt sie durch weitere Ränge.

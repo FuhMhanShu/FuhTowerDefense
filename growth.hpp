@@ -79,6 +79,8 @@ inline Json writeKept(const Growth& growth) {
     out.obj["seed"] = json(double(growth.seed));
     for (int i = 0; i < heroAbilities; ++i) out.obj[std::string("left-") + abilityKinds[std::size_t(i)].id] = json(double(growth.left[std::size_t(i)]));
     out.obj["rose"] = json(growth.rose);
+    for (int i = 0; i < abilityPlaces; ++i) out.obj["place" + std::to_string(i)] = json(growth.places[std::size_t(i)]);
+    out.obj["put"] = json(double(growth.put));
     for (int i = 0; i < heroBranches; ++i) out.obj["skill" + std::to_string(i)] = json(growth.learned[std::size_t(i)]);
     for (int i = 0; i < gearSlots; ++i) if (growth.worn[std::size_t(i)]) out.obj["worn" + std::to_string(i)] = gearJson(growth.worn[std::size_t(i)]);
     for (std::size_t i = 0; i < growth.bag.size(); ++i) out.obj["bag" + std::to_string(i)] = gearJson(growth.bag[i]);
@@ -89,6 +91,8 @@ inline void readKept(const Json& from, Growth& growth) {
     readNumber(from, "seed", growth.seed);
     for (int i = 0; i < heroAbilities; ++i) readNumber(from, (std::string("left-") + abilityKinds[std::size_t(i)].id).c_str(), growth.left[std::size_t(i)]);
     readNumber(from, "rose", growth.rose);
+    for (int i = 0; i < abilityPlaces; ++i) readNumber(from, ("place" + std::to_string(i)).c_str(), growth.places[std::size_t(i)]);
+    readNumber(from, "put", growth.put);
     for (int i = 0; i < heroBranches; ++i) {
         auto& steps = growth.learned[std::size_t(i)];
         readNumber(from, ("skill" + std::to_string(i)).c_str(), steps);
@@ -185,9 +189,11 @@ inline fuhgame::project::NativeSystem growthSystem() {
                         growth.rank = std::min(steps + 1, heroSkillLevels);
                         growth.message = tr("aspect.branch-rank", {{"aspect", heroBranchNames[std::size_t(branch)]}, {"rank", steps}});
                         for (const auto& kind : abilityKinds)
-                            if (kind.branch == branch && kind.rank == steps) growth.message += ": " + kind.name.str() + " (" + shownKey(kind.key) + ")";
+                            if (kind.branch == branch && kind.rank == steps) growth.message += ": " + kind.name.str() + (growth.settlePlaces(), growth.placeOf(HeroAbility(&kind - abilityKinds.data())) >= 0 ? " (" + std::to_string(growth.placeOf(HeroAbility(&kind - abilityKinds.data())) + 1) + ")" : " (" + shownKey(kind.key) + ")");
                         if (steps == heroSkillLevels) growth.message += ": " + masteryNames[std::size_t(branch)].str();
                     }
+                for (int i = 0; i < heroAbilities; ++i) if (clock.pushed(std::string("place-") + abilityKinds[std::size_t(i)].id)) growth.movePlace(HeroAbility(i));
+                growth.settlePlaces();
                 // Inventar: Linksklick legt an oder ab, Rechtsklick verkauft.
                 if (growth.view == Growth::GearView) {
                     const auto sold = [&](int gold, const std::string& what) { if (gold > 0) growth.message = tr("gear.sold", {{"what", what}, {"gold", gold}}), earn(gold); };
@@ -235,7 +241,8 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     foes.struck.insert(foe.id);
                 };
                 const auto use = [&](HeroAbility ability) {
-                    if (!clock.pushed(abilityKinds[std::size_t(ability)].id) || !alive || growth.left[ability] > 0.f || !growth.knows(ability)) return false;
+                    const int place = growth.placeOf(ability);
+                    if (!(clock.pushed(abilityKinds[std::size_t(ability)].id) || (place >= 0 && clock.pushed("slot-" + std::to_string(place + 1)))) || !alive || growth.left[ability] > 0.f || !growth.knows(ability)) return false;
                     if ((ability == Bolt || ability == Thunder) && hero.seen.empty()) { growth.message = tr("hero.no-undead"); return false; }
                     growth.left[ability] = growth.wait(ability);
                     growth.active[ability] = abilityValues[ability].seconds;

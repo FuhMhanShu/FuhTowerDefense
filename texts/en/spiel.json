@@ -38,6 +38,8 @@
  "aspect.title.one": "Wilma's aspects, level {level}: 1 point free",
  "aspect.title.other": "Wilma's aspects, level {level}: {count} points free",
  "aspect.total": "At rank {rank} in total:",
+ "aspect.place": "On key {key}: move on",
+ "aspect.no-place": "On no number: put on 1",
  "aspect.wait": "Ready again after {seconds} s",
  "bell.erz": "Ore",
  "bell.erz.text": "The ore is guarded by the dragon in the cave beneath Syrau.",

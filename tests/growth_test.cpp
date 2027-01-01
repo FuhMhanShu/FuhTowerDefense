@@ -61,6 +61,34 @@ int main() {
             check(b.damage > a.damage || b.speed > a.speed || b.health > a.health || skillSpark[std::size_t(level)] > skillSpark[std::size_t(level - 1)], "jeder Rang bringt etwas");
         }
     // Fähigkeiten: Rang 1 und 3, jeder weitere Rang macht sie stärker; Tasten und Namen kommen nur einmal vor.
+    {   // Plätze 1 bis 6: Gelerntes rückt nach, verschieben tauscht, Weggelegtes bleibt weg.
+        Growth now;
+        now.learned[StormAspect] = 1;
+        now.settlePlaces();
+        check(now.placeOf(Bolt) == 0 && now.placeOf(Whirl) == -1, "das erste Können liegt auf 1");
+        now.learned[BladeAspect] = 3;
+        now.settlePlaces();
+        check(now.placeOf(Bolt) == 0 && now.placeOf(Whirl) == 1 && now.placeOf(BladeStorm) == 2, "Neues kommt dahinter");
+        now.movePlace(Bolt);
+        check(now.placeOf(Bolt) == 1 && now.placeOf(Whirl) == 0, "verschieben tauscht");
+        for (int i = 0; i < abilityPlaces - 1; ++i) now.movePlace(Bolt);
+        now.settlePlaces();
+        check(now.placeOf(Bolt) == -1, "weggelegt bleibt weg");
+        now.movePlace(Bolt);
+        check(now.placeOf(Bolt) == 0, "und kommt auf 1 zurück");
+        const auto saved = writeKept(now);
+        Growth again;
+        readKept(saved, again);
+        check(again.places == now.places && again.put == now.put, "gespeichert");
+        for (auto& steps : now.learned) steps = heroSkillLevels;
+        now.settlePlaces();
+        int filled = 0;
+        for (const int place : now.places) filled += place >= 0;
+        check(filled == abilityPlaces, "acht Fähigkeiten, sechs Plätze");
+        now.learned = {};
+        now.settlePlaces();
+        check(now.places == noPlaces(), "Vergessenes geht weg");
+    }
     std::set<std::string> keys, names;
     for (int i = 0; i < heroAbilities; ++i) {
         const auto& kind = abilityKinds[std::size_t(i)];

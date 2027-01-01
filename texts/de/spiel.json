@@ -38,6 +38,8 @@
  "aspect.title.one": "Wilmas Aspekte, Stufe {level}: 1 Punkt frei",
  "aspect.title.other": "Wilmas Aspekte, Stufe {level}: {count} Punkte frei",
  "aspect.total": "Mit Rang {rank} insgesamt:",
+ "aspect.place": "Auf Taste {key}: weiterschieben",
+ "aspect.no-place": "Auf keiner Zahl: auf 1 legen",
  "aspect.wait": "Wieder bereit nach {seconds} s",
  "bell.erz": "Erz",
  "bell.erz.text": "Das Erz bewacht der Drache in der Höhle unter Syrau.",
