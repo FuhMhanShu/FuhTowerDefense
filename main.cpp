@@ -19,6 +19,8 @@
 #include "models.hpp"
 #include "placing.hpp"
 #include "powers.hpp"
+#include "quest_objectives.hpp"
+#include "quests.hpp"
 #include "skills.hpp"
 #include "slots.hpp"
 #include "state.hpp"
@@ -130,6 +132,9 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::landSystem());
     module.systems.push_back(towerdefense::tutorialSystem());
     module.systems.push_back(outdoors(towerdefense::journeySystem()));
+    module.systems.push_back(towerdefense::questSystem());
+    towerdefense::registerQuests(module);
+    towerdefense::registerQuestObjectives(module);
     module.state = towerdefense::nativeState();
     module.openDoors = true;
     module.systems.push_back(outdoors(towerdefense::lootSystem())); // liest Klicks vor dem Bauplatz-System

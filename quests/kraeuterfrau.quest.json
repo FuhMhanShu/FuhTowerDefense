@@ -1,0 +1,572 @@
+{
+  "formatVersion": 1,
+  "id": "kraeuterfrau",
+  "revision": 1,
+  "parameters": [],
+  "locals": [],
+  "triggers": [
+    {
+      "id": "morning",
+      "event": {
+        "id": "native.tower-defense.morning",
+        "version": 1
+      },
+      "where": {
+        "level": {
+          "literal": "adorf"
+        },
+        "day": {
+          "literal": 3
+        },
+        "storm": {
+          "literal": false
+        }
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start"
+    },
+    {
+      "id": "plea",
+      "kind": "line",
+      "config": {
+        "speaker": "kraeuterfrau",
+        "text": "kraeuter.plea"
+      }
+    },
+    {
+      "id": "choice",
+      "kind": "choice",
+      "config": {
+        "strategy": "player",
+        "speaker": "kraeuterfrau",
+        "text": "kraeuter.ask",
+        "options": [
+          {
+            "id": "shelter",
+            "text": "kraeuter.shelter",
+            "condition": {
+              "formatVersion": 1,
+              "root": {
+                "kind": "compare",
+                "type": "number",
+                "operator": "ge",
+                "left": {
+                  "fact": {
+                    "namespace": "legacy",
+                    "query": "variable",
+                    "scope": {
+                      "kind": "game",
+                      "id": "",
+                      "level": "",
+                      "placement": "",
+                      "owner": ""
+                    },
+                    "subject": "gold"
+                  }
+                },
+                "right": {
+                  "literal": 40
+                }
+              }
+            }
+          },
+          {
+            "id": "drive",
+            "text": "kraeuter.drive"
+          },
+          {
+            "id": "later",
+            "text": "kraeuter.quiet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pay",
+      "kind": "action",
+      "action": {
+        "id": "engine.legacy.variable.add",
+        "version": 1,
+        "arguments": {
+          "scope": "game",
+          "level": "",
+          "id": "gold",
+          "value": -40
+        }
+      }
+    },
+    {
+      "id": "stays",
+      "kind": "line",
+      "config": {
+        "speaker": "kraeuterfrau",
+        "text": "kraeuter.stays"
+      }
+    },
+    {
+      "id": "friend",
+      "kind": "journal",
+      "config": {
+        "entry": "kraeuterfrau",
+        "state": "active",
+        "title": "kraeuter.title",
+        "text": "kraeuter.friend"
+      }
+    },
+    {
+      "id": "next-friend",
+      "kind": "wait-event",
+      "config": {
+        "event": {
+          "id": "native.tower-defense.morning",
+          "version": 1
+        },
+        "where": {
+          "day": {
+            "literal": 2
+          },
+          "storm": {
+            "literal": false
+          }
+        }
+      }
+    },
+    {
+      "id": "heal",
+      "kind": "action",
+      "action": {
+        "id": "native.tower-defense.lives-add",
+        "version": 1,
+        "arguments": {
+          "count": 10
+        }
+      }
+    },
+    {
+      "id": "returns",
+      "kind": "line",
+      "config": {
+        "speaker": "kraeuterfrau",
+        "text": "kraeuter.returns"
+      }
+    },
+    {
+      "id": "friend-over",
+      "kind": "journal",
+      "config": {
+        "entry": "kraeuterfrau",
+        "state": "done",
+        "title": "kraeuter.title",
+        "text": "kraeuter.healed"
+      }
+    },
+    {
+      "id": "bounty",
+      "kind": "action",
+      "action": {
+        "id": "engine.legacy.variable.add",
+        "version": 1,
+        "arguments": {
+          "scope": "game",
+          "level": "",
+          "id": "gold",
+          "value": 40
+        }
+      }
+    },
+    {
+      "id": "leaves",
+      "kind": "line",
+      "config": {
+        "speaker": "kraeuterfrau",
+        "text": "kraeuter.leaves"
+      }
+    },
+    {
+      "id": "enemy",
+      "kind": "journal",
+      "config": {
+        "entry": "kraeuterfrau",
+        "state": "active",
+        "title": "kraeuter.title",
+        "text": "kraeuter.driven"
+      }
+    },
+    {
+      "id": "next-enemy",
+      "kind": "wait-event",
+      "config": {
+        "event": {
+          "id": "native.tower-defense.morning",
+          "version": 1
+        },
+        "where": {
+          "day": {
+            "literal": 2
+          },
+          "storm": {
+            "literal": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lantern",
+      "kind": "action",
+      "action": {
+        "id": "native.tower-defense.wave-add",
+        "version": 1,
+        "arguments": {
+          "count": 8
+        }
+      }
+    },
+    {
+      "id": "revenge",
+      "kind": "line",
+      "config": {
+        "text": "kraeuter.revenge"
+      }
+    },
+    {
+      "id": "enemy-over",
+      "kind": "journal",
+      "config": {
+        "entry": "kraeuterfrau",
+        "state": "done",
+        "title": "kraeuter.title",
+        "text": "kraeuter.lantern"
+      }
+    },
+    {
+      "id": "goes",
+      "kind": "line",
+      "config": {
+        "speaker": "kraeuterfrau",
+        "text": "kraeuter.goes"
+      }
+    },
+    {
+      "id": "done",
+      "kind": "complete"
+    },
+    {
+      "id": "ended",
+      "kind": "cancel"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-next",
+      "from": {
+        "node": "start",
+        "port": "next"
+      },
+      "to": {
+        "node": "plea",
+        "port": "in"
+      }
+    },
+    {
+      "id": "plea-next",
+      "from": {
+        "node": "plea",
+        "port": "next"
+      },
+      "to": {
+        "node": "choice",
+        "port": "in"
+      }
+    },
+    {
+      "id": "choice-shelter",
+      "from": {
+        "node": "choice",
+        "port": "shelter"
+      },
+      "to": {
+        "node": "pay",
+        "port": "in"
+      }
+    },
+    {
+      "id": "choice-drive",
+      "from": {
+        "node": "choice",
+        "port": "drive"
+      },
+      "to": {
+        "node": "bounty",
+        "port": "in"
+      }
+    },
+    {
+      "id": "choice-later",
+      "from": {
+        "node": "choice",
+        "port": "later"
+      },
+      "to": {
+        "node": "goes",
+        "port": "in"
+      }
+    },
+    {
+      "id": "goes-next",
+      "from": {
+        "node": "goes",
+        "port": "next"
+      },
+      "to": {
+        "node": "done",
+        "port": "in"
+      }
+    },
+    {
+      "id": "pay-applied",
+      "from": {
+        "node": "pay",
+        "port": "applied"
+      },
+      "to": {
+        "node": "stays",
+        "port": "in"
+      }
+    },
+    {
+      "id": "pay-rejected",
+      "from": {
+        "node": "pay",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "choice",
+        "port": "in"
+      }
+    },
+    {
+      "id": "pay-error",
+      "from": {
+        "node": "pay",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "stays-next",
+      "from": {
+        "node": "stays",
+        "port": "next"
+      },
+      "to": {
+        "node": "friend",
+        "port": "in"
+      }
+    },
+    {
+      "id": "friend-next",
+      "from": {
+        "node": "friend",
+        "port": "next"
+      },
+      "to": {
+        "node": "next-friend",
+        "port": "in"
+      }
+    },
+    {
+      "id": "next-friend-event",
+      "from": {
+        "node": "next-friend",
+        "port": "event"
+      },
+      "to": {
+        "node": "heal",
+        "port": "in"
+      }
+    },
+    {
+      "id": "heal-applied",
+      "from": {
+        "node": "heal",
+        "port": "applied"
+      },
+      "to": {
+        "node": "returns",
+        "port": "in"
+      }
+    },
+    {
+      "id": "heal-rejected",
+      "from": {
+        "node": "heal",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "next-friend",
+        "port": "in"
+      }
+    },
+    {
+      "id": "heal-error",
+      "from": {
+        "node": "heal",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "returns-next",
+      "from": {
+        "node": "returns",
+        "port": "next"
+      },
+      "to": {
+        "node": "friend-over",
+        "port": "in"
+      }
+    },
+    {
+      "id": "friend-over-next",
+      "from": {
+        "node": "friend-over",
+        "port": "next"
+      },
+      "to": {
+        "node": "done",
+        "port": "in"
+      }
+    },
+    {
+      "id": "bounty-applied",
+      "from": {
+        "node": "bounty",
+        "port": "applied"
+      },
+      "to": {
+        "node": "leaves",
+        "port": "in"
+      }
+    },
+    {
+      "id": "bounty-rejected",
+      "from": {
+        "node": "bounty",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "bounty-error",
+      "from": {
+        "node": "bounty",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "leaves-next",
+      "from": {
+        "node": "leaves",
+        "port": "next"
+      },
+      "to": {
+        "node": "enemy",
+        "port": "in"
+      }
+    },
+    {
+      "id": "enemy-next",
+      "from": {
+        "node": "enemy",
+        "port": "next"
+      },
+      "to": {
+        "node": "next-enemy",
+        "port": "in"
+      }
+    },
+    {
+      "id": "next-enemy-event",
+      "from": {
+        "node": "next-enemy",
+        "port": "event"
+      },
+      "to": {
+        "node": "lantern",
+        "port": "in"
+      }
+    },
+    {
+      "id": "lantern-applied",
+      "from": {
+        "node": "lantern",
+        "port": "applied"
+      },
+      "to": {
+        "node": "revenge",
+        "port": "in"
+      }
+    },
+    {
+      "id": "lantern-rejected",
+      "from": {
+        "node": "lantern",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "next-enemy",
+        "port": "in"
+      }
+    },
+    {
+      "id": "lantern-error",
+      "from": {
+        "node": "lantern",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "revenge-next",
+      "from": {
+        "node": "revenge",
+        "port": "next"
+      },
+      "to": {
+        "node": "enemy-over",
+        "port": "in"
+      }
+    },
+    {
+      "id": "enemy-over-next",
+      "from": {
+        "node": "enemy-over",
+        "port": "next"
+      },
+      "to": {
+        "node": "done",
+        "port": "in"
+      }
+    }
+  ]
+}

@@ -198,6 +198,7 @@ inline void endlessHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     } else if (clock.phase == Phase::Day && !level.dungeon && now.time < 12.0) {
         const auto& theme = sturmThemes()[std::size_t(sturmTheme(now.seed, clock.day))];
         const bool feast = sturmFeastNight(clock.day);
+        hud.notes.push_back(tr("mut.offer"));
         hud.guide = HudGuide{feast ? "face-king" : "moon", tr("storm.tonight", {{"day", clock.day}, {"theme", feast ? Word("storm.prince") : theme.name}}), feast ? tr("storm.prince-hint") : theme.hint.str(), 0, 0};
     }
 }

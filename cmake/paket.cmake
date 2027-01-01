@@ -22,7 +22,7 @@ set(td_name "Call of the Vogt")
 # Die Datei selbst bekommt den Namen des Spiels, das CMake-Ziel behält seinen.
 install(PROGRAMS "$<TARGET_FILE:fuh_tower_defense>" DESTINATION . RENAME "${td_name}${CMAKE_EXECUTABLE_SUFFIX}" COMPONENT Spiel)
 install(FILES project.json game.json audio.json balance.json DESTINATION game COMPONENT Spiel)
-install(DIRECTORY levels prefabs effects assets texts DESTINATION game COMPONENT Spiel PATTERN "*.md" EXCLUDE)
+install(DIRECTORY levels prefabs quests effects assets texts DESTINATION game COMPONENT Spiel PATTERN "*.md" EXCLUDE)
 install(FILES LICENSE CREDITS.md DESTINATION licenses COMPONENT Spiel)
 install(DIRECTORY licenses/ DESTINATION licenses COMPONENT Spiel)
 install(FILES "${FUHGAME_ENGINE_DIR}/LICENSE" "${FUHGAME_ENGINE_DIR}/THIRD_PARTY.md" DESTINATION licenses/FuhGameEngine COMPONENT Spiel)

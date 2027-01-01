@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "id": "defeat-wave-npc",
+  "revision": 1,
+  "parameters": [
+    {
+      "id": "accept",
+      "type": "boolean"
+    },
+    {
+      "id": "level",
+      "type": "string"
+    },
+    {
+      "id": "incarnation",
+      "type": "string"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "begin",
+      "kind": "start"
+    },
+    {
+      "id": "choice",
+      "kind": "branch",
+      "variable": "accept"
+    },
+    {
+      "id": "target",
+      "kind": "objective",
+      "extension": {
+        "id": "native.tower-defense.defeat-spawned-npc",
+        "version": 1
+      }
+    },
+    {
+      "id": "done",
+      "kind": "complete"
+    },
+    {
+      "id": "lost",
+      "kind": "fail"
+    },
+    {
+      "id": "declined",
+      "kind": "cancel"
+    }
+  ],
+  "edges": [
+    {
+      "id": "a",
+      "from": {
+        "node": "begin",
+        "port": "next"
+      },
+      "to": {
+        "node": "choice",
+        "port": "in"
+      }
+    },
+    {
+      "id": "b",
+      "from": {
+        "node": "choice",
+        "port": "true"
+      },
+      "to": {
+        "node": "target",
+        "port": "in"
+      }
+    },
+    {
+      "id": "c",
+      "from": {
+        "node": "choice",
+        "port": "false"
+      },
+      "to": {
+        "node": "declined",
+        "port": "in"
+      }
+    },
+    {
+      "id": "d",
+      "from": {
+        "node": "target",
+        "port": "success"
+      },
+      "to": {
+        "node": "done",
+        "port": "in"
+      }
+    },
+    {
+      "id": "e",
+      "from": {
+        "node": "target",
+        "port": "failure"
+      },
+      "to": {
+        "node": "lost",
+        "port": "in"
+      }
+    }
+  ]
+}
