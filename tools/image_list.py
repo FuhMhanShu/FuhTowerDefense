@@ -1,5 +1,5 @@
 """Liste aller Spielbilder für make_images.py: Name, Aufnahmen und Anordnung."""
-from make_images import figure, model, scene, spot, thing
+from make_images import SIEGE_ROWS, SIEGE_Z, figure, model, scene, spot, thing
 
 SQUARE, WIDE = 1.0, 16 / 9
 CHESTS = "chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600"
@@ -19,6 +19,11 @@ def pictures():
 
     def add(name, *shots, columns=None, crop=None, size=(1280, 1280), trim=None):
         p[name] = {"shots": list(shots), "columns": columns or len(shots), "crop": crop, "size": size, "trim": trim}
+
+    # ---- Belagerungsgeräte: echte Studio-Aufnahmen aller Baustufen ----
+    for device, x in SIEGE_ROWS.items():
+        add(f"belagerung-{device}", thing(x + (.5 if device == "sturmleiter" else 0), SIEGE_Z, 8.6, 0, tilt=22, away=65, middle=.27),
+            crop=WIDE, size=(1280, 720))
 
     # ---- Handbuch: Gegner ----
     looks = {"zombie": 2.0, "zombie-farmer": 2.0, "zombie-monk": 2.0, "zombie-maid": 2.0, "zombie-guard": 2.3, "crawler": 1.3, "runner": 2.0,
