@@ -7,6 +7,7 @@ Die Kampagne beginnt am Milmesgrund, führt durch das Vogtland von 1354 und ende
 ## Gespräche
 
 - **Neben dem Spiel:** Eine Tafel unter der Uhr zeigt, wer spricht. Du kannst weiterlaufen und bauen.
+- Gespräche stehen unten über den Karten, das Spiel läuft weiter.
 - **Weiter** (**C**) zeigt die nächste Zeile, sonst blättert sie von selbst um. **Überspringen** beendet das Gespräch.
 - **Nachts** redet niemand. Die Dämmerung beendet ein Gespräch, es kommt nicht noch einmal.
 - **Bildtafeln** zeigen die wichtigen Momente. Solange eine offen ist, steht die Zeit.
