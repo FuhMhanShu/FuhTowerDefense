@@ -32,6 +32,7 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | Handlung und Figuren | [Story des Mittelalter-Grundspiels](concepts/story.md), [Epochen](concepts/epochen.md), [mögliche Fortsetzungen/DLCs](concepts/fortsetzungen.md) |
 | Cinematic und Spielintro | [Prototyp 02 – Der Ruf der Ahnen](concepts/spielintro.md) (MP4-Referenz und integrierter Splash-Prototyp) |
 | Zahlen ändern | [balance.json](concepts/balance.md) |
+| Orte automatisch durchspielen lassen | [KI-Spieler](concepts/ki-spieler.md) |
 | Spielmechanik | [Gegner](concepts/gegner.md), [Horden und Boni](concepts/horden.md), [Beute und Ausbau](concepts/beute-ausbau.md), [Orte halten](concepts/orte-halten.md), [Türme und Skills](concepts/tuerme-skills.md), [Mauern](concepts/aufbau.md), [Fallen](concepts/physik-fallen.md), [Tag, Nacht, Wetter und Wellen](concepts/tag-nacht.md) |
 | Aussehen | [Stilblatt](concepts/stil.md), [Modelle](concepts/modelle.md), [Landschaft](concepts/landschaft.md), [Effekte](concepts/effekte.md) |
 | Karten | [Am Milmesgrund (Tutorial)](concepts/milmesgrund.md), [Osterburg](concepts/osterburg.md), [Burgruine Elsterberg](concepts/elsterberg.md), [Schöneck, Schneckenstein, Erlbach](concepts/story.md#sagen-und-sagengestalten), [Landwüst, Elster, Aschberg](concepts/oberland.md), [Plauen, Greiz, Voigtsberg, Mylau, Pöhl](concepts/weitere-orte.md), [Markneukirchen](concepts/markneukirchen.md), [Syrau](concepts/syrau.md) |

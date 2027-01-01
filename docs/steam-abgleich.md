@@ -56,7 +56,7 @@ Ein ✅ sagt nichts über Spielspaß: **Kein Punkt ist bisher von fremden Spiele
 | Bossmechaniken | ⬜ | siehe 3 | S10 |
 | Kampagnenfortschritt | ◐ | Zehn Orte, beide Enden im Test erreichbar. Spieldauer und Tempo unbekannt | S9, S15 |
 | Endlosmodus | ◐ | Wellen bis Nacht 999.999 berechnet, gespielt nur wenige | S9, S12 |
-| Automatische Simulation | ◐ | [`tools/simulate_balance.py`](concepts/balance.md#ganze-partien-simulieren) spielt ganze Partien mit Wiederholungen und getrennten Vergleichsdateien. Vier von sechzehn Orten im Ausgangsstand geprüft, Hordensturm offen | S9 |
+| Automatische Simulation | ◐ | [`tools/simulate_balance.py`](concepts/balance.md#ganze-partien-simulieren) spielt ganze Partien mit Wiederholungen und getrennten Vergleichsdateien. Vier von sechzehn Orten im Ausgangsstand geprüft. Dazu der [KI-Spieler](concepts/ki-spieler.md) in drei Spielstärken, der nach Lage entscheidet. Hordensturm und ganze Kampagne offen | S9 |
 | Menschliche Spieltests | ⬜ | Keine | S15 |
 
 ## 5. Grafikstil

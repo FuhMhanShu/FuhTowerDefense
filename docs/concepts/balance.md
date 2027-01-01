@@ -52,6 +52,8 @@ Punkte reichen nicht für alles, und eine Mauerreihe ist an Tag 1 bezahlbar. Dan
 
 ## Ganze Partien simulieren
 
+Wie schwer ein Ort für Anfänger, normale Spieler und Profis ist, zeigt der [KI-Spieler](ki-spieler.md). Hier geht es um einzelne Taktiken.
+
 `tools/simulate_balance.py` spielt Orte mit festen Taktiken durch: das echte Spiel ohne Bild, Nacht für Nacht mit Spielstand. Eine Partie dauert
 eine bis drei Minuten.
 
