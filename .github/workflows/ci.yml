@@ -137,7 +137,7 @@ jobs:
           if grep -Eq "Never shown|not there|disabled" marthe.log; then exit 1; fi
           grep -q "Quest: Vor dem Tor hängt Marthes Laterne" marthe.log
           # Ein neuer Ort: ein Befehl, danach steht er auf der Karte, Wilma findet Kisten und Höhle, und die Horde kommt an.
-          mkdir neu && cp -r assets texts levels prefabs quests effects tools tests docs licenses ./*.json ./*.md items.hpp LICENSE neu/
+          mkdir neu && cp -r assets texts levels prefabs quests effects tools tests docs licenses ./*.json ./*.md items.hpp quests.hpp LICENSE neu/
           (cd neu && python3 tools/new_place.py netzschkau Netzschkau 12.40 50.70 --about Marktflecken --road elsterberg && python3 tests/check_project.py && python3 tests/check_docs.py && ../build/journey_test)
           cp klein/balance.json neu/
           timeout 400 build/fuh_tower_defense neu --quality standard --level netzschkau --pick key:m,hud:place-netzschkau,until:Karte:_Netzschkau:60,key:m,chest-1,chest-2,chest-3,until:Kisten_voll:_0:4000,lair-3,until:Höhle:_+:5400,tower-slot-1,tower-slot-1,key:n,until:Tag_2:9000 2>&1 | tee neu.log
