@@ -32,6 +32,7 @@ struct LandStop {
     std::string place, way;             ///< führt in diesen Ort oder Dungeon; beide leer: Dorf oder Mühle
     bool mill = false;
     float x = 0.f, y = 0.f, z = 0.f;    ///< in Metern des ganzen Landes; y am Tor oder beim Menschen
+    fuhgl::math::Vec2 roadEnd{}; ///< im Ort: das Ende der Straße, auf der auch die Horde kommt; dort geht es zu Fuß hinaus
     float gateX = 0.f, gateZ = 0.f, wheelX = 0.f, wheelZ = 0.f;
 };
 struct LandSpot { std::string id; float x = 0.f, z = 0.f; }; ///< „rudel-N“ oder „truhe-N“
@@ -131,6 +132,16 @@ struct LandMap {
 };
 inline LandMap land;
 
+/// Am Straßenende kommt an, wer zu Fuß kommt. Ist der Tag dort fast vorbei, steht sie gleich an der Basis statt allein vor der Horde.
+inline std::string arrivalOnFoot(const Journey& journey, const std::string& place, const Clock& here) {
+    Clock clock = here;
+    if (place != journey.here) {
+        clock = {};
+        if (const auto kept = journey.stored.find(place); kept != journey.stored.end() && kept->second.contains("clock")) readKept(kept->second.at("clock"), clock);
+    }
+    return clock.phase == Phase::Day && daySeconds - clock.time > 60.0 ? "zombie-spawn" : "held";
+}
+
 /// Liest assets/land.json und assets/auftraege.json. Fehlen sie, gibt es keine offene Welt, der Rest des Spiels läuft.
 inline bool loadLand(const std::filesystem::path& folder, std::string& error) {
     const auto read = [&](const char* name, Json& root) {
@@ -168,6 +179,17 @@ inline bool loadLand(const std::filesystem::path& folder, std::string& error) {
             one.mill = from.contains("mill");
             readNumber(from, "x", one.x), readNumber(from, "y", one.y), readNumber(from, "z", one.z);
             if (from.contains("gate")) one.gateX = float(from.at("gate").arr.at(0).number), one.gateZ = float(from.at("gate").arr.at(1).number);
+            if (!one.place.empty()) { // nur die Stelle, an der die Straße den Ort verlässt
+                std::ifstream file(folder / "levels" / (one.place + ".json"), std::ios::binary);
+                const std::string source{std::istreambuf_iterator<char>(file), {}};
+                Json level;
+                if (fuhglgraphics::io::parseJson(source, level, &error) && level.at("authored").isArray())
+                    for (const auto& piece : level.at("authored").arr)
+                        if (piece.at("id").asString() == "zombie-spawn") {
+                            const auto& at = piece.at("transform").at("translation").arr;
+                            one.roadEnd = {float(at.at(0).number), float(at.at(2).number)};
+                        }
+            }
             if (from.contains("wheel")) one.wheelX = float(from.at("wheel").arr.at(0).number), one.wheelZ = float(from.at("wheel").arr.at(1).number);
             out.stops.push_back(std::move(one));
         }
@@ -219,6 +241,7 @@ struct Land {
     std::string chosen, around;
     fuhgl::math::Vec2 at{};
     bool leaving = false;
+    Threshold gate; ///< das nächste Tor
     std::optional<fuhgl::math::Vec3> lastLegalFeet; ///< local, only during this section
     int step(const std::string& id) const { const auto found = errands.find(id); return found == errands.end() ? 0 : found->second; }
 };
@@ -577,6 +600,17 @@ inline fuhgame::project::NativeSystem landSystem() {
                     if (now.seen.insert(stop.id).second && !stop.mill && stop.way.empty()) note(tr("land.discovered", {{"village", stop.name}})), giveExperience(registry, 5.f);
                 }
 
+                // Durchs Tor geht sie ohne Klick
+                if (standing && !now.leaving && !journey.open) {
+                    const LandStop* gate = nullptr;
+                    float best = 1e30f;
+                    for (const auto& stop : land.stops)
+                        if (!stop.place.empty())
+                            if (const float distance = away(stop.gateX, stop.gateZ); distance < best) best = distance, gate = &stop;
+                    if (!door.empty()) now.gate.armed = false; // angeklickt: nicht gleich noch einmal
+                    else if (gate && now.gate.crossed(best)) door = gate->id + "-bogen";
+                }
+
                 // Jemand spricht mit ihr, eine Truhe geht auf, ein Tor führt in den Ort
                 if (!door.empty()) {
                     if (door.rfind("truhe-", 0) == 0) {
@@ -597,7 +631,7 @@ inline fuhgame::project::NativeSystem landSystem() {
                             sound("ui.denied");
                         } else if (stop && !now.leaving) {
                             now.leaving = true;
-                            registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{stop->place, "held"});
+                            registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{stop->place, arrivalOnFoot(journey, stop->place, clock)});
                         }
                     } else if (door.rfind("weg-", 0) == 0) {
                         const auto* stop = land.stop(door);

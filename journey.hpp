@@ -96,6 +96,18 @@ inline int toughPlaces = 1;                    ///< mehr Orte zählen dafür nic
 inline int arrivalGold = 0;                    ///< gibt der Ort, wenn Wilma dort zum ersten Mal ankommt
 inline Materials arrivalStock;
 
+/// Eine Schwelle, über die Wilma einfach hinwegläuft. Erst wer weit genug weg war, löst sie aus: Sonst führte die Ankunft gleich zurück.
+struct Threshold {
+    static constexpr float inside = 3.3f, outside = 10.f; ///< Meter
+    bool armed = false;
+    bool crossed(float distance) {
+        if (distance > outside) armed = true;
+        if (!armed || distance > inside) return false;
+        armed = false;
+        return true;
+    }
+};
+
 struct Journey {
     enum Status { Waiting, Called, Held, Lost };
     std::string here;                   ///< Level-ID des Ortes, zu dem alles Gebaute gehört
@@ -108,6 +120,8 @@ struct Journey {
     bool calling = false;               ///< die Nacht der Glocke läuft: Der gehaltene Ort wird noch einmal angegriffen
     bool open = false, forced = false;  ///< Karte; `forced`: Der Ort ist gefallen, es bleibt nur die Reise
     bool leaving = false;
+    Threshold road;                     ///< das Straßenende, an dem es hinausgeht
+    float exit = 1e9f;                  ///< Meter bis dorthin
     bool gift = false;                  ///< Ankunft in einem neuen Ort: Die Leute legen zusammen
     int nights = -1;                    ///< hier schon gezählte Nächte
     std::string chosen, message;

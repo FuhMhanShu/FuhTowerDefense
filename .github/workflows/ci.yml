@@ -212,6 +212,11 @@ jobs:
           run --pick look:lair-1:40,lair-1,until:Grab_1:_noch:4000,key:n,wait:5 | tee lairdusk.log
           if grep -q "Never shown" lairdusk.log; then exit 1; fi
           grep -q "removed 3, NPCs present 1" lairdusk.log
+          # Ohne Knopf: die Straße hinaus ins Land und durchs Stadttor wieder hinein
+          run --pick hud:story-skip,wait:5,key:h,wait:3,go:-83/-71.5,until:Unterwegs_im:3000,wait:30,go:-66/-228,wait:400,go:-66/-244,until:Tag_1:3000,wait:5,hero | tee zufuss.log
+          if grep -q "Never shown" zufuss.log; then exit 1; fi
+          grep -q "Travel: land-0310" zufuss.log
+          grep -q "Travel: adorf at zombie-spawn" zufuss.log
           # Gruft und Spielstand (GE-01): Oben Gebautes, Gold und Uhr überstehen Hin- und Rückweg, der Gruftherr ist besiegbar.
           export FUHGAME_SAVE_DIR=$PWD/saves
           run --pick tower-slot-1,tower-slot-1,wall-1,wall-1,wait:5,look:gruft:40,gruft,until:Sarkophage_offen:3000,lair-1,until:Sarkophag_1:_+:3000,lair-2,until:Sarkophag_2:_+:3000,lair-3,until:Gruftherr:_+:4000,save,treppe,until:Kisten_voll:3000,wait:30 | tee crypt.log

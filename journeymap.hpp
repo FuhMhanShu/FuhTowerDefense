@@ -49,6 +49,7 @@ inline fuhgame::project::NativeSystem journeySystem() {
                         begin.message = tr("journey.pool", {{"place", places[std::size_t(placeOf(level))].name}, {"goods", goodsText(arrivalGold, arrivalStock)}});
                     }
                     state = registry.create();
+                    if (land.gateOf(level)) registry.emplace<runtime::Prop>(registry.create(), runtime::Prop{"zombie-spawn#tafel", "way-out"}); // Wegweiser am Straßenende
                     registry.emplace<Journey>(state, std::move(begin));
                     return;
                 }
@@ -57,7 +58,8 @@ inline fuhgame::project::NativeSystem journeySystem() {
                 Waves waves;
                 registry.each<Waves>([&](entity::Entity, const Waves& value) { waves = value; });
                 float health = 0.f;
-                registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& hero) { health = hero.health; });
+                fuhgl::math::Vec3 feet{};
+                registry.each<runtime::Hero>([&](entity::Entity, const runtime::Hero& hero) { health = hero.placed ? hero.health : 0.f, feet = hero.feet; });
                 now.time += step.seconds;
                 const Place& place = places[std::size_t(placeOf(level))];
 
@@ -103,6 +105,10 @@ inline fuhgame::project::NativeSystem journeySystem() {
                 }
                 if (clock.pushed("walk") && day && health > 0.f && !now.forced && !now.leaving) // durchs Tor hinaus
                     if (const auto* gate = land.gateOf(level); gate && goLand(registry, *gate)) now.leaving = true;
+                if (const auto* gate = land.gateOf(level); gate && day && health > 0.f && !now.forced && !now.leaving) { // oder einfach die Straße hinaus
+                    now.exit = std::hypot(feet.x - gate->roadEnd.x, feet.z - gate->roadEnd.y);
+                    if (now.road.crossed(now.exit) && goLand(registry, *gate)) now.leaving = true;
+                } else now.exit = 1e9f;
                 if (!now.open || now.leaving) return;
                 if (now.chosen.empty()) { // der nächste Hilferuf, sonst hier
                     now.chosen = level;
@@ -139,6 +145,7 @@ inline void journeyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::
     Waves waves;
     registry.each<Waves>([&](fuhgame::entity::Entity, const Waves& value) { waves = value; });
     if (!now.message.empty()) hud.notes.push_back(now.message);
+    if (now.road.armed && now.exit < 16.f) hud.notes.push_back(tr("journey.exit"));
     const Place& here = places[std::size_t(placeOf(level))];
     if (clock.phase == Phase::Day && now.time < 14.0 && waves.nights == 0 && !now.held.count(level))
         hud.guide = fuhgame::hud::HudGuide{"map", tr("journey.call", {{"place", here.name}}), here.call, waves.nights, lastDay()};

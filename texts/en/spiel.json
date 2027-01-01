@@ -285,6 +285,7 @@
  "journey.call": "Call for help from {place}",
  "journey.go": "Travel to {place}",
  "journey.leaving": "Wilma is on her way ...",
+ "journey.exit": "This way out into the wild",
  "journey.only-day": "You can only travel by day",
  "journey.pool": "{place} chips in: {goods}",
  "journey.retake": "Take it back",

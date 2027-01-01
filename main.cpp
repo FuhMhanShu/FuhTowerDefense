@@ -1,5 +1,6 @@
 // FuhTowerDefense: eigener Host mit dem Spielmodul "native.tower-defense".
 // Aufruf wie beim Engine-Player, zusätzlich --editor. Grafik: ohne Angabe "high".
+#include "itemshots.hpp"
 #include "aspects.hpp"
 #include "audio.hpp"
 #include "balance.hpp"
@@ -200,6 +201,7 @@ int main(int argc, char** argv) {
     module.hudPictures = [art = folder / "assets/hud"] {
         auto all = towerdefense::hudart::pictures();
         towerdefense::hudart::itemPictures(all);
+        towerdefense::hudart::itemShots(all); // wo es ein Modell gibt, zeigt das Fach das Modell
         towerdefense::storyart::pictures(all);
         for (const char* name : {"reisekarte", "aspekte", "wilma", "tafel-chronik", "tafel-sturm", "tafel-glocke", "tafel-enthuellung", "tafel-wahl", "tafel-entlassen", "tafel-horn", "tafel-epilog"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
             if (auto picture = hud::loadHudPicture((art / (std::string(name) + ".png")).string(), name)) all.push_back(std::move(*picture));

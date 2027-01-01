@@ -104,7 +104,8 @@ inline fuhgame::project::NativeSystem daySystem() {
                 registry.each<Clock>([&](entity::Entity entity, Clock&) { state = entity; found = true; });
                 if (!found) {
                     state = registry.create();
-                    const Clock begin = kept<Clock>(registry, "clock");
+                    Clock begin = kept<Clock>(registry, "clock");
+                    if (currentLevel(registry).at == "zombie-spawn") begin.build = false; // zu Fuß gekommen: Die Kamera bleibt bei Wilma
                     const Weather look = weatherLook(currentWeather(begin));
                     runtime::Daylight sky;
                     if (begin.time > 0.0) sky.clouds = look.clouds, sky.rain = look.rain, sky.storm = look.storm, sky.fog = look.fog;

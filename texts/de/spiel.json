@@ -285,6 +285,7 @@
  "journey.call": "Hilferuf aus {place}",
  "journey.go": "Nach {place} reisen",
  "journey.leaving": "Wilma ist unterwegs ...",
+ "journey.exit": "Hier geht es hinaus ins Land",
  "journey.only-day": "Reisen geht nur am Tag",
  "journey.pool": "{place} legt zusammen: {goods}",
  "journey.retake": "Zurückerobern",

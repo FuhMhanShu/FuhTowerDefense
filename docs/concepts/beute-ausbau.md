@@ -67,7 +67,8 @@ Im Spiel. Bedienung und alle Tabellen: [Handbuch](../handbuch/held.md#ausrüstun
 ### So ist es gebaut
 
 - **`items.hpp`:** Plätze, Grundtypen, Einzelstücke, Sets, Funde und die Fächer der Tasche. Ein neues Stück ist eine Zeile, sein Bild `item-<Grundtyp>`
-  steht in `itemart.hpp`. **`gear.hpp`:** tragen, tauschen, verkaufen und `compareGear()`. **`inventory.hpp`:** beschreibt die Tafel.
+  rechnet `itemshots.hpp` beim Start aus dem Modell in `worn.hpp` (`itemShot()` wählt den Blickwinkel). Ohne Modell, heute nur bei den Stiefeln, gilt das
+  gemalte Bild aus `itemart.hpp`. **`gear.hpp`:** tragen, tauschen, verkaufen und `compareGear()`. **`inventory.hpp`:** beschreibt die Tafel.
 - **`worn.hpp`:** die 3D-Modelle der Stücke und die Haltepunkte der Figuren. `reference()` ist das Grundmaß (Wilma), `measured()` misst jede andere Figur
   am selben Skelett aus. Ein neuer Held braucht nur seine Maße, dann passt ihm alles.
 - **Engine:** Haltepunkte und Strecken stehen in „Tragen“ (`docs/concepts/tragen.md` in FuhGameEngine). `GameHud::inventory` zeichnet Figur, Fächer und Vergleichskarte für jedes Spiel.

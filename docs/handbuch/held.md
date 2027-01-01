@@ -86,6 +86,10 @@ Der Schaden ist ein Vielfaches ihres Hiebs. Waffen und die Klinge machen also au
 
 ![Inventar mit Vergleich: links das getragene Stück, rechts der Fund, darunter jede Änderung](../images/held-ausruestung.jpg)
 
+Jedes Fach zeigt das Stück so, wie Wilma es trägt. Die Farbe dahinter ist die Seltenheit:
+
+![Gefüllte Tasche: Äxte, Rüstungen, Amulette und Tränke als Modelle](../images/held-tasche.jpg)
+
 | So geht es | |
 | --- | --- |
 | **Vergleichen** | Maus auf einen Fund legen. Daneben steht, was sie gerade trägt, darunter jede Änderung: grün mit Pfeil nach oben ist besser, rot mit Pfeil nach unten schlechter |
