@@ -33,7 +33,23 @@ Wilma und Superkräfte. `VOGT_KI_SAAT` ändert den Zufall des Spielers; ganz gle
 
 ## Ergebnisse
 
-ERGEBNIS
+Stand 01.01.2027, je eine Partie, Leben nach den fünf Nächten (Start: 40):
+
+| Ort | Anfänger | Normal | Profi |
+| --- | --- | --- | --- |
+| Adorf | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 37 37 |
+| Osterburg | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 40 40 |
+| Elsterberg | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 40 40 |
+| Syrau | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 40 40 |
+
+**Was daraus folgt:**
+
+- **Zu leicht:** Alle drei halten alle vier Orte. Der Anfänger baut nur Katapulte, leert eine Kiste am Tag und lässt Wilma stehen, trotzdem kommt niemand durch.
+- **Gut spielen lohnt sich nicht:** Der Profi schneidet nicht besser ab, in Adorf sogar etwas schlechter.
+- **Der Tag ist für den Anfänger leer:** In Adorf hat er von 150 Sekunden etwa 120 bis 130 nichts mehr zu tun.
+
+Das ist je eine Partie und nur in vier von sechzehn Orten. Die Folgerung für die Spielwerte gehört zum nächsten Schritt: mehrere Angriffsseiten, längerer Tag und
+Bauzeit, gemeinsam ausbalanciert.
 
 ## Was er nicht kann
 
