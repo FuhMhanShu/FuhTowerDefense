@@ -60,7 +60,7 @@ def nacht(taktik, tag):
     schritte = ["load,wait:5" if tag > 1 else "wait:5"]
     if taktik != "nichts":
         schritte += [KISTEN, "key:b,key:k,key:l,key:l,key:k", "key:h,key:k," + LERNEN + ",key:k"]
-    if am_tag: schritte.append(am_tag)
+    if am_tag: schritte += [am_tag, "wait:2400", am_tag, "wait:2400"] # erst bauen lassen, dann ausbauen: Im Bau nimmt ein Platz nichts an
     ende = f"Tag_{tag + 1}" if tag < NAECHTE else "gehalten:_1"
     schritte.append("key:n,wait:1500")
     for runde in range(16):

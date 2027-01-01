@@ -11,7 +11,7 @@ import sys
 
 
 def compatible_baseline(original):
-    """Ergänzt die neutralen S7.1-Werte, ohne vorhandene Werte zu überschreiben."""
+    """Ergänzt neutrale Werte für spätere Pflichtfelder, ohne vorhandene Werte zu überschreiben."""
     baseline = copy.deepcopy(original)
     hero = baseline["hero"]
     critical_fields = ("criticalChance", "criticalMultiplier")
@@ -20,6 +20,9 @@ def compatible_baseline(original):
         hero["criticalMultiplier"] = 1
     elif any(key not in hero for key in critical_fields):
         raise ValueError("Unvollständige S7.1-Werte in der Baseline")
+    # Vor dem 01.01.2027: keine zweite Angriffsseite, alles sofort fertig gebaut.
+    baseline.setdefault("sides", {})
+    baseline.setdefault("build", {"crews": 2, "help": 1, "tower": [0], "wall": [0], "ditch": [0], "trap": 0, "repair": 0})
     return baseline
 
 
