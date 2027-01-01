@@ -6,6 +6,8 @@
 #include "wilma.hpp"
 #include "worn.hpp"
 
+#include <string_view>
+
 namespace towerdefense::held {
 
 using namespace undead;
@@ -240,7 +242,11 @@ inline constexpr std::array<decltype(MotionClip::poseAt), bridgeNames.size()> br
 
 inline fuhgame::runtime::Model motionModel(const sc::Model& body, const std::vector<worn::SocketPlace>& places, const MotionClip& clip) {
     fuhgame::runtime::Model model{clip.name, zombie::posed(body, clip.frames, clip.poseAt, clip.denominator()), clip.stride};
-    model.sockets = worn::sockets(places, clip.frames, clip.poseAt, clip.denominator());
+    auto held = places;
+    held.push_back({"blade", ForeR, {worn::fistX, worn::fistY, .46f}, {.060f, .060f, .060f}}); // vorn an der Waffe: dort hängt der Schwung
+    model.sockets = worn::sockets(held, clip.frames, clip.poseAt, clip.denominator());
+    // Der Hieb schlägt am Ende der Runde durch (siehe strike).
+    if (std::string_view(clip.name) == "hero-attack") model.marks = {{.80, "hero-blade", "", "blade", {{0.0, 0.0, 0.0}}, true}};
     return model;
 }
 

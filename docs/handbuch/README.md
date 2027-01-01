@@ -127,7 +127,7 @@ Unter Windows gehen Xbox-kompatible Controller direkt, andere über Steam.
 
 - **Größe der Anzeige**: Schrift, Knöpfe und Tafeln auf 100, 115 oder 130 %. Karte und Skillbaum wachsen höchstens auf 115 %, sie füllen das Bild schon.
 - **Blau und Orange**: Gut und Schlecht in Blau und Orange statt Grün und Rot. Die Wegpfeile der Untoten werden gelb.
-- **Helle Blitze**: ausgeschaltet leuchten Gewitter und Riss nicht mehr auf. Der Donner bleibt.
+- **Helle Blitze**: ausgeschaltet leuchten Gewitter und Riss nicht mehr auf, kurze Lichtblitze von Treffern fallen weg. Der Donner bleibt.
 - **Kamerareaktionen**: kurz bei schweren Treffern im sichtbaren Kampf; ausgeschaltet bleibt das Bild ruhig. Schaden, Bewegung und Steuerung bleiben gleich.
 - **Trefferpause**: kritische Hiebe und ausgewählte Zauber halten die Figurenpose kurz an. Aus: Animationen laufen ohne diese Betonung weiter. Spielzeit, Bewegung und Schaden bleiben gleich.
 
@@ -148,7 +148,7 @@ gilt die Sprache deines Systems, wenn es sie hier gibt, sonst Deutsch.
 
 ## Grafik einstellen
 
-Im Startbildschirm oder in der Pause (**Esc**) führt **Einstellungen → Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur, Partikel und mehr. Die Wirkung ist
+Im Startbildschirm oder in der Pause (**Esc**) führt **Einstellungen → Grafik** zu Schaltern für Schatten, Himmel, Dunst, Bodenstruktur, Partikel (auch ihre **Menge**) und mehr. Die Wirkung ist
 sofort zu sehen, die Wahl bleibt gespeichert. Mit `--quality high` gibt es andere Schalter als mit `--quality standard`. **Automatisch anpassen** lässt
 Teile weg, wenn das Bild ruckelt; ausgeschaltet bleibt alles, wie es gewählt ist.
 

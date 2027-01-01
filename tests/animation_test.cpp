@@ -75,7 +75,7 @@ int main() {
             check(std::all_of(frame.vertices.begin(), frame.vertices.end(), [](float value) { return std::isfinite(value); }) &&
                   std::all_of(frame.indices.begin(), frame.indices.end(), [&](unsigned index) { return index < frame.vertexCount(); }), "gültiges Netz: " + model.name);
         }
-        check(model.sockets.size() == 11, "alle elf Haltepunkte: " + model.name);
+        check(model.sockets.size() == 12, "alle elf Haltepunkte und die Klinge: " + model.name);
         for (const auto& socket : model.sockets) {
             check(socket.frames.size() == model.frames.size(), "ein Haltepunkt je Netzbild: " + model.name + "/" + socket.name);
             for (const auto& frame : socket.frames) {
