@@ -48,6 +48,7 @@ grep -q "Spawned 0, removed 0" calm.log
 # Nacht mit N starten, ohne Türme: 8 Zombies brechen durch, danach Tag 2.
 run --pick key:n --ticks 7000 | tee night.log
 grep -q "Spawned 8, removed 8" night.log
+grep -q "NPC steps into water or walls: 0" night.log
 grep -Eq "^Cues:.* base.hit=[1-9].* time.dusk=1 time.morning=1" night.log # Klänge: docs/concepts/audio.md
 if grep -q "^No sound" night.log; then exit 1; fi
 grep -Eq "Native HUD: Besiegt.* Leben 12," night.log
@@ -279,12 +280,14 @@ F=chest-1,chest-2,until:wartet_auf_Befehle:3600,wall-1,wall-1,wall-2,wall-2,wall
 run --pick $F,key:n --ticks 7000 | tee gap.log
 grep -q "Native HUD: Abschnitt 4: Zaun$" gap.log || grep -q "Native HUD: Abschnitt 4: Zaun, gebaut" gap.log
 grep -q "Spawned 8, removed 8" gap.log
+grep -q "NPC steps into water or walls: 0" gap.log
 test "$(grep "Route preview" gap.log | sort -u | wc -l)" -ge 2 # der Weg ändert sich mit dem Bau
 # Reihe geschlossen: Sie schlagen den Zaun ein und kommen durch.
 run --pick $F,wall-5,wall-5,key:n,wait:3000 | tee breach.log
 grep -Eq "Native HUD: (ANGRIFF auf|DURCHBRUCH bei) Abschnitt" breach.log
 run --pick $F,wall-5,wall-5,key:n --ticks 7000 | tee through.log
 grep -q "Spawned 8, removed 8" through.log
+grep -q "NPC steps into water or walls: 0" through.log
 }
 
 teil_mauern() { # Mauern, Fallen, Feuer, Taktiken, weitere Orte
@@ -303,7 +306,7 @@ if grep -q "DURCHBRUCH" gate.log; then exit 1; fi
 G=$(for i in 1 2 4 5; do printf "ditch-$i,ditch-$i,"; done)
 timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick ${G}wall-3,wall-3,key:n --ticks 7000 2>&1 | tee ditch.log
 grep -q "Spawned 8, removed 8" ditch.log
-for log in night gap through gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
+for log in gate ditch; do grep -q "NPC steps into water or walls: 0" $log.log; done
 # Fallen: Der Rollstein überrollt Zombies und zündet zwei Fässer, die Kette lässt drei von sechs Fallen übrig.
 X=boulder-1,boulder-1,boulder-2,boulder-2,barrel-1,barrel-1,barrel-2,barrel-2,barrel-3,barrel-3,barrel-4,barrel-4
 timeout 150 build/fuh_tower_defense rich --quality standard --level adorf --pick $X,key:n,wait:1950,boulder-1,wait:300 2>&1 | tee traps.log
