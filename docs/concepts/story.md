@@ -128,6 +128,7 @@ Alle Figuren sind erfunden. Historische Vorbilder und tatsächliche Ereignisse s
 | **Arus Tochter** | Bronzezeit | Lebte in der Siedlung und liebte eine besondere geschnitzte Tierfigur. Durch Erinnerungsbilder und den Gegenstand wird sie als Mensch greifbar, nicht nur als Anlass für Arus Entscheidung |
 | **Lotte** | 2354 | Wartungsdrohne der Elstertalbrücke. Tut ihren Dienst, obwohl seit hundert Jahren kein Zug mehr fährt. Lernt mit Wilma, dass eine Pflicht ihren ursprünglichen Sinn verlieren kann |
 | **Der Moosmann** | 1354 | Sagengestalt des Waldes zwischen den Orten, eigene Nebenquest. Siehe [Sagen und Sagengestalten](#sagen-und-sagengestalten) |
+| **Marthe** | 1354 | Kräuterfrau in Adorf, erfunden. Pflegt die Gräber und soll deshalb verjagt werden. Ob Wilma sie schützt, merkt der nächste Ort ([Quest](quests.md)) |
 
 ### Wilmas Entwicklung
 

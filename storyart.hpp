@@ -169,6 +169,15 @@ inline void pictures(std::vector<fuhgame::hud::HudPicture>& all) {
         p.polygon({{.24f, .62f}, {.22f, .32f}, {.36f, .15f}, {.64f, .15f}, {.78f, .32f}, {.76f, .62f}, {.70f, .38f}, {.5f, .30f}, {.30f, .38f}}, moss * .85f, .02f);
         for (int i = 0; i < 8; ++i) { const float a = 3.6f + .33f * float(i); leaf(p, .5f + .27f * std::cos(a), .42f + .25f * std::sin(a), .10f * std::cos(a), .10f * std::sin(a), i % 2 ? moss : lichen); }
     });
+    add("speaker.kraeuterfrau", [&](auto& p) { // Kräuterfrau: helles Kopftuch, Zopf, Bündel Kräuter vor der Brust
+        const Face f{{.92f, .72f, .55f}, {.56f, .36f, .20f}, {.36f, .46f, .30f}, {.30f, .48f, .30f}, 1.f, .35f, 0, true, false, true};
+        shoulders(p, f.cloth);
+        back(p, f);
+        head(p, f);
+        fringe(p, f);
+        p.polygon({{.22f, .50f}, {.22f, .30f}, {.36f, .13f}, {.64f, .13f}, {.78f, .30f}, {.78f, .50f}, {.68f, .31f}, {.5f, .25f}, {.32f, .31f}}, cream, .015f);
+        for (int i = 0; i < 5; ++i) { const float x = .40f + .05f * float(i); p.stroke({.5f, .98f}, {x, .80f}, .012f, moss).ellipse({x, .785f}, {.022f, .028f}, i % 2 ? Vec3{.62f, .46f, .78f} : gold); }
+    });
     add("face-hunter", [&](auto& p) { // Wilder Jäger: Schädel unter der Kapuze, Geweih, kaltes Licht
         const Vec3 coat{.13f, .22f, .16f}, pale{.86f, .84f, .72f}, cold{.45f, .95f, 1.f};
         for (const float s : {-1.f, 1.f}) p.capsule({.5f + s * .12f, .24f}, {.5f + s * .34f, .12f}, .030f, .026f, straw).capsule({.5f + s * .34f, .12f}, {.5f + s * .38f, .02f}, .024f, .012f, straw).capsule({.5f + s * .25f, .17f}, {.5f + s * .22f, .03f}, .022f, .012f, straw);

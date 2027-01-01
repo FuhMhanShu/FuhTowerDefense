@@ -1,0 +1,252 @@
+{
+  "formatVersion": 1,
+  "id": "mutprobe",
+  "revision": 1,
+  "parameters": [],
+  "locals": [],
+  "triggers": [
+    {
+      "id": "called",
+      "event": {
+        "id": "native.tower-defense.dusk",
+        "version": 1
+      },
+      "where": {
+        "storm": {
+          "literal": true
+        },
+        "early": {
+          "literal": true
+        }
+      },
+      "once": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start"
+    },
+    {
+      "id": "more",
+      "kind": "action",
+      "action": {
+        "id": "native.tower-defense.wave-add",
+        "version": 1,
+        "arguments": {
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": "say",
+      "kind": "action",
+      "action": {
+        "id": "native.tower-defense.note",
+        "version": 1,
+        "arguments": {
+          "text": "mut.begin"
+        }
+      }
+    },
+    {
+      "id": "held",
+      "kind": "wait-event",
+      "config": {
+        "event": {
+          "id": "native.tower-defense.morning",
+          "version": 1
+        }
+      }
+    },
+    {
+      "id": "reward",
+      "kind": "action",
+      "action": {
+        "id": "engine.legacy.variable.add",
+        "version": 1,
+        "arguments": {
+          "scope": "game",
+          "level": "",
+          "id": "gold",
+          "value": 75
+        }
+      }
+    },
+    {
+      "id": "praise",
+      "kind": "action",
+      "action": {
+        "id": "native.tower-defense.note",
+        "version": 1,
+        "arguments": {
+          "text": "mut.held"
+        }
+      }
+    },
+    {
+      "id": "done",
+      "kind": "complete"
+    },
+    {
+      "id": "ended",
+      "kind": "cancel"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-next",
+      "from": {
+        "node": "start",
+        "port": "next"
+      },
+      "to": {
+        "node": "more",
+        "port": "in"
+      }
+    },
+    {
+      "id": "more-applied",
+      "from": {
+        "node": "more",
+        "port": "applied"
+      },
+      "to": {
+        "node": "say",
+        "port": "in"
+      }
+    },
+    {
+      "id": "more-rejected",
+      "from": {
+        "node": "more",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "more-error",
+      "from": {
+        "node": "more",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "say-applied",
+      "from": {
+        "node": "say",
+        "port": "applied"
+      },
+      "to": {
+        "node": "held",
+        "port": "in"
+      }
+    },
+    {
+      "id": "say-rejected",
+      "from": {
+        "node": "say",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "say-error",
+      "from": {
+        "node": "say",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "reward-applied",
+      "from": {
+        "node": "reward",
+        "port": "applied"
+      },
+      "to": {
+        "node": "praise",
+        "port": "in"
+      }
+    },
+    {
+      "id": "reward-rejected",
+      "from": {
+        "node": "reward",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "reward-error",
+      "from": {
+        "node": "reward",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "praise-applied",
+      "from": {
+        "node": "praise",
+        "port": "applied"
+      },
+      "to": {
+        "node": "done",
+        "port": "in"
+      }
+    },
+    {
+      "id": "praise-rejected",
+      "from": {
+        "node": "praise",
+        "port": "rejected"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "praise-error",
+      "from": {
+        "node": "praise",
+        "port": "error"
+      },
+      "to": {
+        "node": "ended",
+        "port": "in"
+      }
+    },
+    {
+      "id": "held-event",
+      "from": {
+        "node": "held",
+        "port": "event"
+      },
+      "to": {
+        "node": "reward",
+        "port": "in"
+      }
+    }
+  ]
+}

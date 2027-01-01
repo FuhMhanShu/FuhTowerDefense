@@ -62,6 +62,20 @@ In jedem Ort steht ein Baumstumpf in der Nähe einer Kiste. Klicke ihn am Tag an
 
 Für die Kampagne ist der Moosmann nicht nötig.
 
+## Nebenaufgabe: Die Kräuterfrau
+
+![Marthe bittet in Adorf um Hilfe](../images/kraeuterfrau.jpg)
+
+Am dritten Morgen in Adorf bittet dich Marthe um Hilfe. Die Leute wollen sie vor das Tor jagen. Deine Antwort zeigt sich erst im nächsten Ort, am Morgen nach der ersten Nacht:
+
+| Antwort | Sofort | Im nächsten Ort |
+| --- | --- | --- |
+| **Sie bleibt** | kostet 40 Gold | bis zu 10 Leben zurück |
+| **Verjagt sie** | bringt 40 Gold | acht Untote mehr in der nächsten Nacht |
+| **Geht mich nichts an** | nichts | nichts |
+
+Antworten kannst du mit der Maus oder den Tasten **1** bis **3**. Solange steht die Zeit. Was noch aussteht, zeigt der Knopf **Tagebuch** oben rechts.
+
 ## Das Ende
 
 In Plauen hältst du fünf Nächte wie überall. In der letzten kommt der König selbst, mit viel mehr Leben als sonst. Danach triffst du eine Wahl, und es gibt **zwei Enden**.

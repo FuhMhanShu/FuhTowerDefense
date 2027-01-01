@@ -67,3 +67,10 @@ add_test(NAME startup_sequence COMMAND startup_test "${CMAKE_CURRENT_SOURCE_DIR}
 add_executable(startup_preview EXCLUDE_FROM_ALL tests/startup_preview.cpp)
 target_compile_features(startup_preview PRIVATE cxx_std_17)
 target_link_libraries(startup_preview PRIVATE td_startup)
+
+# QE-03B.2b.3 und QE-16: die Quests des Spiels ohne Fenster.
+foreach(test quest_reference_test quests_test)
+    add_executable(${test} EXCLUDE_FROM_ALL tests/${test}.cpp)
+    target_compile_features(${test} PRIVATE cxx_std_17)
+    target_link_libraries(${test} PRIVATE FuhGameEngine::fuhgame_hosts)
+endforeach()

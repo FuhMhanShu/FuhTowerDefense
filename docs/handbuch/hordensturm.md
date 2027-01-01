@@ -36,6 +36,10 @@ Am Morgen steht unter der Uhr, was in der nächsten Nacht kommt.
 | Albtraum | 80 | 208 | 368 | 400 | +60 %, dazu 9 % je Nacht |
 <!-- /zahlen -->
 
+## Mutprobe
+
+Ruf die Nacht mit **N** noch vor Mittag: Dann kommen fünf Untote mehr, und am Morgen gibt es 75 Gold dazu. Das geht jede Nacht.
+
 ## Belohnung
 
 Nach jeder Fürstennacht suchst du dir eines aus:

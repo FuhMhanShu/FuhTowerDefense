@@ -16,6 +16,7 @@
 #include "loot.hpp"
 #include "placing.hpp"
 #include "powers.hpp"
+#include "quests.hpp"
 #include "skills.hpp"
 #include "storyline.hpp"
 #include "slots.hpp"
@@ -426,6 +427,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     if (!dungeon) journeyHud(registry, hud);
     storyHud(registry, hud);
     endlessHud(registry, hud);
+    questHud(registry, hud);
     if (!building && !hud.board) aspectHud(registry, hud), inventoryHud(registry, hud);
     const auto lairs = hudState<Lairs>(registry);
     if (const auto near = lairFight(registry); !near.empty()) hud.warning = near;

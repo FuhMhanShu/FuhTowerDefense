@@ -8,6 +8,7 @@
 #include "sky.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
+#include <fuhgame/runtime/quest_action_host.hpp>
 #include <fuhgame/runtime/spawn.hpp>
 #include <fuhgame/runtime/strategy_view.hpp>
 
@@ -29,6 +30,7 @@ struct Clock {
     int towerOrders = 0; // ebenso B: Turmart wechseln, slots.hpp
     int skillOrders = 0, learnOrders = 0; // ebenso K und L: Skillbaum, skills.hpp
     bool build = true; // Betriebsart: Bauen oder Held (hud.hpp)
+    bool called = false; // die Nacht wurde mit N früh gerufen, als noch mehr als der halbe Tag übrig war
     bool reading = false; // Inventar oder Aspekte offen: am Tag steht die Zeit (growth.hpp)
     std::vector<std::string> pressed; // Knöpfe der Anzeige in diesem Schritt, ohne "hud."
     bool pushed(const std::string& id) const { return std::find(pressed.begin(), pressed.end(), id) != pressed.end(); }
@@ -57,6 +59,15 @@ inline Clock currentClock(const fuhgame::entity::Registry& registry) {
     Clock clock;
     registry.each<Clock>([&](fuhgame::entity::Entity, const Clock& value) { clock = value; });
     return clock;
+}
+
+/// Jemand wartet auf eine Antwort (Quests, quests.hpp).
+inline bool questTalk(const fuhgame::entity::Registry& registry) {
+    bool talking = false;
+    registry.each<fuhgame::runtime::QuestView>([&](fuhgame::entity::Entity, const fuhgame::runtime::QuestView& view) {
+        if (view.quests) for (const auto& offer : view.quests->offers()) talking = talking || offer.audience != "external";
+    });
+    return talking;
 }
 
 /// In einem Dungeon gibt es nur den Helden.
@@ -101,7 +112,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     registry.emplace<runtime::Daylight>(state, sky);
                 }
                 Clock clock = *registry.get<Clock>(state);
-                const bool resting = heldHere(registry), reading = endlessOpen(registry) || mapOpen(registry) || storyOpen(registry) || onTheWay(registry) || clock.reading;
+                const bool resting = heldHere(registry), reading = endlessOpen(registry) || mapOpen(registry) || storyOpen(registry) || onTheWay(registry) || questTalk(registry) || clock.reading;
                 if (!(clock.phase == Phase::Day && (resting || reading))) clock.time += step.seconds; // über der Karte und in Sicherheit steht die Zeit
 
                 // Taste N: „Nacht jetzt starten“, V: Wetter durchschalten, T: Tore, B: Turmart, K und L: Skillbaum.
@@ -150,7 +161,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                 }
                 startNow = startNow && !resting && !reading;
                 if (clock.phase == Phase::Day && (startNow || clock.time >= daySeconds))
-                    clock.phase = Phase::Dusk, clock.time = 0.0;
+                    clock.called = startNow && clock.time < .5 * daySeconds, clock.phase = Phase::Dusk, clock.time = 0.0;
                 else if (clock.phase == Phase::Dusk && clock.time >= duskSeconds)
                     clock.phase = Phase::Night, clock.time = 0.0;
 

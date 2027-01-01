@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
+QUESTS = set()  # Schlüssel aus quests/*.json
 CONTROLS = []  # aus game.json: Ihre Titel sind Schlüssel aus spiel.json
 FILES = sorted(ROOT.glob("*.hpp")) + [ROOT / "main.cpp", ROOT / "startup/splash.cpp"]  # im Startbild stehen sonst nur Namen und Lizenzkürzel
 
@@ -41,6 +42,18 @@ def language(name):
 
 def holders(text):
     return set(re.findall(r"\{([\w:]+)\}", text))
+
+
+def quest_keys(quest):
+    """Textschlüssel eines Questgraphen: Gespräche, Antworten, Tagebuch, Meldungen und Sprecher."""
+    for node in quest["nodes"]:
+        config = node.get("config", {})
+        yield from (config[key] for key in ("text", "title") if key in config)
+        yield from (option["text"] for option in config.get("options", []) if "text" in option)
+        if "speaker" in config:
+            yield "speaker." + config["speaker"]
+        if node.get("action", {}).get("id") == "native.tower-defense.note":
+            yield node["action"]["arguments"]["text"]
 
 
 def data_texts():
@@ -72,6 +85,8 @@ def data_texts():
         elif isinstance(value, list):
             for part in value:
                 messages(part)
+    for path in (ROOT / "quests").glob("*.json"):  # Quests nennen Schlüssel, siehe quest_keys
+        QUESTS.update(quest_keys(load(path)))
     for path in (ROOT / "levels").glob("*.json"):
         messages(json.loads(path.read_text(encoding="utf-8")))
     return out - {""}
@@ -79,7 +94,7 @@ def data_texts():
 
 STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
 GERMAN = re.compile(r"[äöüßÄÖÜ„“–]|^ ?[A-Z][a-z]{2,}|[A-Za-z]{2,}[:!?,.]? [A-Za-z]{2,}|^[ ,:]+[a-z]{3,}")
-DIAGNOSE = re.compile(r"in\.fail\(|\berror = |std::cerr|\bfail\(|return fail|#include")
+DIAGNOSE = re.compile(r"in\.fail\(|\berror = |std::cerr|\bfail\(|return fail|#include|throw std::runtime_error|refused\(")
 NAMES = {"Wilma", "Wilma ", "Call of the Vogt"}  # in jeder Sprache gleich
 KEY = re.compile(r"[a-z][\w-]*(\.[\w-]+)+")
 
@@ -127,6 +142,10 @@ def main():
         used.add(text)
         if not log and text not in NAMES and text not in saved and text not in german and not KEY.fullmatch(text) and GERMAN.search(text):
             errors.append(f"{file}:{number}: Text im Code: „{text}“")
+    for key in sorted(QUESTS):
+        used.add(key)
+        if key not in german:
+            errors.append(f"Quest-Schlüssel „{key}“ fehlt in texts/de")
     for control in CONTROLS:
         used.add(control["title"])
         if control["title"] not in german:

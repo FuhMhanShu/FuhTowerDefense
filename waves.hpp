@@ -38,6 +38,8 @@ struct Waves {
     const EnemyType* leader = &kingType; // wer es ist
     int kingPhase = 0, kingNumber = 0;
     int day = 0, left = 0; // Tag der laufenden Welle, noch nicht erschienene Gegner
+    int extra = 0;         // zusätzliche Zombies für diese oder die nächste Nacht, von Quests (quests.hpp)
+    double extraAt = 0.0;  // wann der nächste davon kommt
     int sieges = 0;        // Zombie-Katapulte im Feld
     int lives = placeLives, nights = 0; // Leben des Ortes, überstandene Nächte
     float tough = 1.f;     // so viel zäher sind die Untoten dieser Nacht
@@ -47,7 +49,7 @@ struct Waves {
     bool fallen = false;   // keine Leben mehr: Der Ort ist verloren
     NightResult night, last; ///< die laufende Nacht (Stand zu Beginn: defeated, lives) und die letzte
     std::map<std::string, Digging> diggers; ///< nach dem Namen; nur in der Nacht, also nie gespeichert
-    int alive() const { return left + number - arrived - defeated; }
+    int alive() const { return left + extra + number - arrived - defeated; }
 };
 
 /// Gespeichert wird nur am Tag, also zwischen zwei Wellen.
@@ -58,6 +60,7 @@ inline Json writeKept(const Waves& waves) {
     out.obj["defeated"] = json(waves.defeated);
     out.obj["day"] = json(waves.day);
     out.obj["lives"] = json(waves.lives);
+    out.obj["extra"] = json(waves.extra);
     out.obj["nights"] = json(waves.nights);
     return out;
 }
@@ -67,6 +70,7 @@ inline void readKept(const Json& from, Waves& waves) {
     readNumber(from, "defeated", waves.defeated);
     readNumber(from, "day", waves.day);
     readNumber(from, "lives", waves.lives);
+    readNumber(from, "extra", waves.extra);
     readNumber(from, "nights", waves.nights);
 }
 
@@ -226,7 +230,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
 
                 if (waves.lives == 0 && !waves.fallen) { // wie es weitergeht, sagt die Reisekarte (journeymap.hpp), im Tutorial die Regel "game-over"
                     waves.fallen = true;
-                    waves.left = 0;
+                    waves.left = waves.extra = 0;
                     if (onTutorial(registry)) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.fallen", 1.0});
                 }
 
@@ -281,7 +285,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     waves.night = {clock.day, waves.defeated, waves.lives};
                 }
                 // Alle Gegner weg: nächster Tag.
-                if (!waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 &&
+                if (!waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.left == 0 && waves.extra == 0 &&
                     waves.number == waves.arrived + waves.defeated) {
                     // Nach der letzten Nacht bleibt der Tag stehen; der Ort ist gehalten.
                     const int day = std::min(clock.day + 1, std::max(clock.day, lastDay()));
@@ -315,6 +319,12 @@ inline fuhgame::project::NativeSystem waveSystem() {
                         if (waves.crown > 1.f) enemy.leave = {}; // hier fliegt er nicht davon, hier fällt sein Helm
                     }
                     registry.emplace<runtime::SpawnRequest>(registry.create(), std::move(enemy));
+                }
+                // Was Quests dazugerufen haben, folgt der Horde einzeln.
+                if (waves.extra > 0 && waves.left == 0 && !waves.fallen && clock.phase == Phase::Night && waves.day == clock.day && waves.time >= waves.extraAt) {
+                    --waves.extra;
+                    waves.extraAt = waves.time + .9;
+                    registry.emplace<runtime::SpawnRequest>(registry.create(), spawnOf(waves.extra % 3 == 2 ? crawlerType : zombieType, ++waves.number, waves.tough));
                 }
                 *registry.get<Waves>(state) = waves;
             }};

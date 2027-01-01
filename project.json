@@ -118,6 +118,14 @@
   ],
   "assets": [
     {
+      "id": "kraeuterfrau",
+      "path": "quests/kraeuterfrau.quest.json"
+    },
+    {
+      "id": "mutprobe",
+      "path": "quests/mutprobe.quest.json"
+    },
+    {
       "id": "spawn_point",
       "path": "prefabs/spawn_point.json"
     },
