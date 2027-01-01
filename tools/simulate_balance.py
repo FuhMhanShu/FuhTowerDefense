@@ -9,7 +9,7 @@ Vorhandene Zeilen derselben Messung werden übersprungen; andere Spielwerte oder
 Jede Partie beginnt frisch, wie der erste Ort einer Kampagne.
 Die Taktiken klicken der Reihe nach alles an; gekauft wird, was das Gold hergibt. Sie sind weder klug noch schnell: ein Vergleich, kein Spieler.
 """
-import argparse, csv, hashlib, os, re, shutil, subprocess, tempfile
+import argparse, csv, hashlib, json, os, re, shutil, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -50,6 +50,14 @@ TAKTIKEN = {
     "alles": (tuerme([ARMBRUST, KATAPULT, FROST, ARMBRUST, KATAPULT]) + "," + FALLEN + "," + MAUERN, tuerme([ARMBRUST, KATAPULT, FROST, ARMBRUST, KATAPULT]) + "," + KAMPF, AUSLOESEN),
 }
 KISTEN = "chest-1,chest-2,chest-3,until:Kisten_voll:_0:5000"
+# Ein Gespräch hält den Tag an. Der Spieler hört zu und lehnt ab wie der KI-Spieler, damit Quests die Türme nicht verfälschen.
+def ablehnen():
+    absagen = [knoten["config"]["options"][-1]["id"] for datei in sorted((Path(__file__).resolve().parent.parent / "quests").glob("*.quest.json"))
+               for knoten in json.loads(datei.read_text(encoding="utf-8"))["nodes"] if knoten["kind"] == "choice"]
+    return ",".join(f"hud:quest.next,hud:quest.{absage},hud:quest.next" for absage in dict.fromkeys(absagen))
+
+
+GESPRAECH = ablehnen()
 LERNEN = ",".join(f"hud:aspect-{zweig}-1,hud:learn-{zweig}" for zweig in range(4))
 
 
@@ -60,9 +68,10 @@ def nacht(taktik, tag):
     schritte = ["load,wait:5" if tag > 1 else "wait:5"]
     if taktik != "nichts":
         schritte += [KISTEN, "key:b,key:k,key:l,key:l,key:k", "key:h,key:k," + LERNEN + ",key:k"]
+    schritte += [GESPRAECH, "wait:60", GESPRAECH]
     if am_tag: schritte += [am_tag, "wait:2400", am_tag, "wait:2400"] # erst bauen lassen, dann ausbauen: Im Bau nimmt ein Platz nichts an
     ende = f"Tag_{tag + 1}" if tag < NAECHTE else "gehalten:_1"
-    schritte.append("key:n,wait:1500")
+    schritte += [GESPRAECH, "key:n,wait:1500"]
     for runde in range(16):
         schritte.append(f"until:{ende}:600") # ist die Nacht früher vorbei, geht es ohne Warten weiter
         if taktik != "nichts" and "ohne-kraft" not in zusatz: schritte.append("hud:power-arrows")
