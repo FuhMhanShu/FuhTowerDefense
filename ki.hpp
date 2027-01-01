@@ -28,7 +28,7 @@ struct Profile {
     float pause;
     int chests;          ///< so viele Kisten am Tag
     bool upgradesEarly;  ///< sonst erst, wenn alle fünf Plätze stehen
-    bool learns, fights, mixes, weighs; ///< Können lernen; Wilma kämpfen lassen; Turmarten mischen; nach Nutzen je Gold kaufen
+    bool learns, fights, mixes, weighs; ///< Können lernen; Wilma kämpfen lassen; Turmarten mischen; Kraft, Zweig und Angriff mit Bedacht wählen
     int walls, traps;    ///< so viele Abschnitte und Fallen will er haben
     int powerAt;         ///< Superkraft erst ab so vielen Untoten
     float powerDelay;    ///< Sekunden, bis er merkt, dass die Wut voll ist
@@ -58,25 +58,12 @@ inline float worth(int type, int level, int path, int mages = 1) {
 inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::string, Tower>& built, const Plans& plans, const std::vector<int>& taste) {
     struct Wish { Goal goal; float value; };
     std::vector<Wish> wishes;
-    int mages = 0;
-    for (const auto& [slot, tower] : built) mages += tower.type == magicTower;
     for (int i = 0; i < towerSlots; ++i) {
         const std::string slot = "tower-slot-" + std::to_string(i + 1);
         const auto found = built.find(slot);
         if (found == built.end()) {
             int type = taste[std::size_t(i) % taste.size()];
             float value = 1000.f - float(i);
-            if (profile.weighs) {
-                value = 0.f;
-                for (int kind = 0; kind < int(towerTypes.size()); ++kind) {
-                    if (kind == magicTower && (mages >= 2 || built.size() < 3)) continue; // mehr trägt das Mana nicht, und zuerst braucht es Türme auf allen Wegen
-                    int same = 0;
-                    for (const auto& [other, tower] : built) same += tower.type == kind;
-                    const float gain = 2.f * worth(kind, 0, -1, mages + 1) / float(towerPrice(kind, int(built.size()))) / (1.f + .9f * float(same)); // ein neuer Platz deckt auch einen neuen Winkel ab, und gemischt hält es besser
-                    if (gain > value) value = gain, type = kind;
-                }
-                if (built.size() < 4) value *= 3.f; // erst in die Breite, dann ausbauen
-            }
             wishes.push_back({{slot + "+", {"@" + slot, "tower-" + std::to_string(type)}}, value});
             continue;
         }
@@ -92,8 +79,7 @@ inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::
             if (path < 0) continue; // der Bauplan fehlt noch
             button += "-" + std::to_string(path);
         }
-        const auto& price = levelOf(tower.type, next, path);
-        const float value = profile.weighs ? (worth(tower.type, next, path, mages) - worth(tower.type, tower.level, tower.path, mages)) / float(std::max(1, price.cost)) : 100.f - 10.f * float(next) - float(i);
+        const float value = 100.f - 10.f * float(next) - float(i); // gleichmäßig ausbauen: gemessen besser als nach Schaden je Goldstück, das überschätzte die Magie
         if (!profile.upgradesEarly && int(built.size()) < towerSlots) continue;
         wishes.push_back({{slot + "^" + std::to_string(next), {"@" + slot, button}}, value});
     }
