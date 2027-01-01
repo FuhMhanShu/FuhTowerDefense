@@ -9,6 +9,7 @@
 #include "sections.hpp"
 #include "texts.hpp"
 #include "waves.hpp"
+#include "works.hpp"
 
 #include <array>
 #include <set>
@@ -184,6 +185,11 @@ inline fuhgame::project::NativeSystem lairSystem() {
                         pay("game.stone", found.stone);
                         pay("game.iron", found.iron);
                         pay("game.skillpoints", kind.points);
+                        if (lairKits > 0) {
+                            const int kits = lairKits + (i == lairCount - 1); // ganz hinten liegt einer mehr
+                            pay(kitVariable, kits);
+                            lairs.message += ", " + trn("goods.kits", kits);
+                        }
                     }
                 }
                 // Der Bauplan liegt beim stärksten Wächter; auch in alten Spielständen, in denen der Ort schon leer ist.

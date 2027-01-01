@@ -266,11 +266,13 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     if (!root.at("placeNights").isObject()) in.fail("placeNights", "fehlt oder ist kein Objekt");
     else
         for (const auto& [place, own] : root.at("placeNights").obj) readNights(own, "placeNights." + place, placeNights[place]);
-    const auto& build = in.object(root, "", "build", {"crews", "help", "tower", "wall", "ditch", "trap", "repair"});
+    const auto& build = in.object(root, "", "build", {"crews", "help", "tower", "wall", "ditch", "trap", "repair", "kitsPerLair", "kitChest"});
     in.number(build, "build", "crews", buildCrews, 1, 8);
     in.number(build, "build", "help", buildHelp, 1, 10);
     in.number(build, "build", "trap", trapSeconds, 0, 600);
     in.number(build, "build", "repair", repairSeconds, 0, 600);
+    in.number(build, "build", "kitsPerLair", lairKits, 0, 9);
+    in.number(build, "build", "kitChest", landKitEvery, 1, 99);
     for (const auto& [key, list] : {std::pair{"tower", &towerSeconds}, {"wall", &wallSeconds}, {"ditch", &ditchBuildSeconds}}) {
         list->clear();
         if (!in.ok()) break;

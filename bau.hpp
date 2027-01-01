@@ -94,6 +94,18 @@ inline fuhgame::project::NativeSystem buildSystem() {
                         if (obstacle.at == work.id) obstacle.health = health->second = std::min(full, obstacle.health + more);
                     });
                 }
+                std::vector<entity::Entity> used; // ein bezahlter Bausatz
+                bool kit = false;
+                registry.each<runtime::Spent>([&](entity::Entity entity, runtime::Spent& spent) { if (spent.id == "kit") used.push_back(entity), kit = kit || spent.paid; });
+                for (const auto entity : used) registry.destroy(entity);
+                if (!used.empty()) works.ordered = false;
+                if (kit) {
+                    if (const auto id = useKit(works); id.empty()) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{kitVariable, 1.0}); // inzwischen fertig: zurück damit
+                    else if (const auto health = walls->health.find(id); health != walls->health.end() && !isDitch(id)) {
+                        health->second = stageOf(id, walls->stage[id]).health;
+                        registry.each<runtime::Obstacle>([&](entity::Entity, runtime::Obstacle& obstacle) { if (obstacle.at == id) obstacle.health = health->second; });
+                    }
+                }
                 const auto finished = stepWorks(works, seconds, [&](const Work& work) {
                     const bool near = beside.count(work.id) > 0;
                     works.helping = works.helping || near;
@@ -149,6 +161,10 @@ inline fuhgame::project::NativeSystem siteSystem() {
                     works->all.push_back(std::move(work));
                 }
                 works->fresh.clear();
+                if (currentClock(registry).pushed("kit") && !works->all.empty() && !works->ordered) {
+                    works->ordered = true;
+                    registry.emplace<runtime::SpendRequest>(registry.create(), runtime::SpendRequest{"kit", kitVariable, 1.0, {}});
+                }
 
                 registry.each<runtime::Attacker>([&](entity::Entity, runtime::Attacker& attacker) {
                     const auto* work = works->at(attacker.at);
@@ -192,6 +208,7 @@ inline void sitesHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
     if (works.all.empty()) return;
     const auto& first = works.all.front();
     fuhgame::hud::HudMeter meter{"hammer", trn("build.sites", long(works.all.size())), tr(works.helping ? "build.left-helped" : "build.left", {{"time", int(std::ceil(worksLeft(works)))}}), std::min(.99f, first.share()), fuhgl::math::Vec3{.80f, .56f, .28f}, {}};
+    meter.buttons.push_back({"kit", "kit", tr("build.kit"), "", {{kitVariable, "kit", 1.0}}, "", !works.ordered});
     hud.meters.push_back(std::move(meter));
 }
 

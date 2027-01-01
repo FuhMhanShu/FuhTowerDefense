@@ -97,6 +97,14 @@
       "label": "Eisen"
     },
     {
+      "id": "kits",
+      "initial": 0,
+      "min": 0,
+      "max": 99,
+      "hud": true,
+      "label": "Bausätze"
+    },
+    {
       "id": "skillpoints",
       "initial": 0,
       "min": 0,

@@ -39,6 +39,20 @@ Was du bezahlst, steht erst als Baustelle da. Zwei Bautrupps arbeiten der Reihe 
 - **Wilma hilft:** Steht sie in der Nähe und kämpft nicht, geht es doppelt so schnell.
 - **Nachts ausbauen** geht, aber der Turm fehlt dir so lange.
 
+### Bausätze
+
+![Zwei Baustellen, darunter der Knopf für einen Bausatz](../images/bausatz.jpg)
+
+Ein Bausatz macht die Baustelle, die als Nächste dran ist, **sofort fertig**. Der Knopf steht unter der Restzeit, dein Vorrat oben rechts bei den Zahlen zum Bauen.
+
+| Fundort | Bausätze |
+| --- | --- |
+| Grab oder Kammer, sobald die Wächter besiegt sind | 1 |
+| Höhle oder letzte Kammer eines Dungeons | 2 |
+| Jede zweite Truhe im [Land](land.md) | 1 |
+
+Am meisten bringt er nachts: Ein Turm auf Stufe 4 oder 5 fehlt sonst bis zu 28 Sekunden.
+
 ## Stufe 4 und 5
 
 Nach Stufe 3 wählst du bei Armbrust und Katapult **eine von zwei Richtungen**. Sie gilt für diesen Turm bis zum Schluss und kostet außer Gold auch Eisen.

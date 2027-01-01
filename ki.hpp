@@ -276,7 +276,7 @@ inline void decide(const fuhgame::entity::Registry& registry, Player& one) {
     if (buy(one, more, now)) return;
     // Nichts mehr zu tun.
     const bool emptied = hudState<Loot>(registry).empty.size() >= std::size_t(std::min(3, profile.chests)) || one.time - one.lootSince > 70.0 || !alive;
-    if (!emptied) return;
+    if (!emptied || !hudState<Works>(registry).all.empty()) return; // wer die Nacht ruft, während noch gebaut wird, steht mit halben Türmen da
     if (one.doneAt < 0.0) one.doneAt = one.time;
     if (profile.callsNight && one.time - one.doneAt > 4.0 && !(clock.day == 1 && clock.time < 20.0)) press({"night"});
 }

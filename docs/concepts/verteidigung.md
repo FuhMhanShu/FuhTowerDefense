@@ -30,9 +30,16 @@ Ziel: Der Tag soll Zeit für Nebenaufgaben lassen, und wo du zuerst baust, soll 
 
 Ein Turm im Bau steht schon im Weg, hat aber Reichweite 0. Ein Mauerstück beginnt mit einem Viertel seiner Kraft. Baustellen bleiben beim Verlassen des Ortes stehen.
 
+## Bausätze
+
+Beute, die das Bauen beschleunigt: Ein Bausatz stellt die vorderste Baustelle sofort fertig (`useKit()` in `works.hpp`).
+
+- **Vorrat:** der Spielwert `kits` in `game.json`. Er reist mit wie Gold; alte Spielstände beginnen bei 0.
+- **Fundorte:** `build.kitsPerLair` (je Lager, im hintersten einer mehr) und `build.kitChest` (jede wievielte Truhe im Land) in `balance.json`.
+- **Kaufen** kann man sie nicht, sonst wäre Gold wieder gleich Bauzeit.
+
 ## Offen
 
-- Beute, die das Bauen beschleunigt
 - Prüfen mit echten Spielern und auf dem Pi 5
 
 **Schutzrechte:** nicht prüfpflichtig, Spielregeln, Zeitgeber und eigene Modelle ohne fremde Bestandteile.

@@ -32,6 +32,14 @@ int main() {
     readKept(broken, none);
     check(none.all.empty(), "kaputter Eintrag zählt nicht");
 
+    // Bausatz: die vorderste Baustelle ist sofort fertig, die anderen bleiben
+    Works kits;
+    check(useKit(kits).empty(), "ohne Baustelle kein Bausatz");
+    for (const char* id : {"tower-slot-1", "wall-1"}) kits.all.push_back({id, 10.f, 1.f, 0.f, false});
+    check(useKit(kits) == "tower-slot-1", "der Bausatz nimmt die vorderste Baustelle");
+    const auto ready = stepWorks(kits, .01f, nobody);
+    check(ready.size() == 1 && ready[0].id == "tower-slot-1" && kits.all.size() == 1 && kits.at("wall-1")->done < 2.f, "nur diese ist fertig");
+
     // Dauern steigen mit der Stufe
     check(buildSeconds("tower-slot-1", 0) > 0.f && buildSeconds("tower-slot-1", 4) > buildSeconds("tower-slot-1", 0) && buildSeconds("wall-1", 2) > buildSeconds("wall-1", 0), "höhere Stufen dauern länger");
     check(buildSeconds("wall-1", 2, true) == repairSeconds && buildSeconds("barrel-1", 0) == trapSeconds && buildSeconds("ditch-1", 0) == ditchBuildSeconds[0], "Reparatur, Falle, Graben");

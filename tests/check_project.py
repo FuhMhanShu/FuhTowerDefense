@@ -86,7 +86,7 @@ stops = {p["id"] for p in journey["places"]}
 for path, (level, ids) in levels.items():
     assert path == project["startLevel"] or level["id"] in stops, f"{path}: Ort fehlt in assets/reise.json"
 variables = {v["id"] for v in load(project["game"])["variables"]}
-assert {"gold", "skillpoints", "journey", "fallen", "wood", "stone", "iron"} <= variables, "HUD-Variablen fehlen"
+assert {"gold", "skillpoints", "journey", "fallen", "wood", "stone", "iron", "kits"} <= variables, "HUD-Variablen fehlen"
 # Geodaten brauchen Quellenangaben, auch im Spiel: auf dem Startbildschirm (game.json, "credits")
 shown = " ".join(load(project["game"]).get("credits", []))
 assert "Comic Relief" in shown, "Startbildschirm: Schrift fehlt"

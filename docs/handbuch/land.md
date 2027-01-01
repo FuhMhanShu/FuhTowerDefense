@@ -20,7 +20,7 @@ Im Land steht die Zeit. Keine Nacht überrascht dich, während du unterwegs bist
 | Mensch mit gelbem **!** | hat einen Auftrag: ein Rudel vertreiben, etwas suchen oder etwas in ein Nachbardorf bringen |
 | Mensch mit **?** | hier gibst du den Auftrag ab: Gold und Erfahrung, manchmal Ausrüstung |
 | Rudel an alten Gräbern | wacht auf, wenn du nahe kommst; ein geräumter Platz bringt Gold |
-| Truhe | Gold, Holz, Stein und Eisen, einmal |
+| Truhe | Gold, Holz, Stein und Eisen, einmal; in jeder zweiten ein [Bausatz](tuerme.md#bausätze) |
 | Höhlentür | führt in einen [kleinen Dungeon](reise.md); danach kommst du hier wieder heraus |
 | Wassermühle, Planwagen, Reisekutsche | Leben am Weg; in jeder Mühle wartet ein Müller mit einem Auftrag |
 

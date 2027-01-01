@@ -10,6 +10,7 @@
 #include "loot.hpp"
 #include "texts.hpp"
 #include "waves.hpp"
+#include "works.hpp"
 
 #include <fuhgame/hud/game_hud.hpp>
 #include <fuhgame/runtime/game_sounds.hpp>
@@ -618,8 +619,10 @@ inline fuhgame::project::NativeSystem landSystem() {
                             const Materials goods = withLoot({10, 8, 3}, more);
                             const int gold = withLoot(28, more);
                             pay("game.gold", gold), pay("game.wood", goods.wood), pay("game.stone", goods.stone), pay("game.iron", goods.iron);
+                            const bool kit = std::stoi(door.substr(6)) % landKitEvery == 0;
+                            if (kit) pay(kitVariable, 1);
                             if (std::stoi(door.substr(6)) % 3 == 0) registry.emplace<GearFind>(registry.create(), GearFind{1, int(Common)});
-                            note(tr("land.chest", {{"gold", gold}, {"goods", costText(goods)}}));
+                            note(tr("land.chest", {{"gold", gold}, {"goods", costText(goods) + (kit ? ", " + trn("goods.kits", 1) : std::string())}}));
                             sound("chest.open", door);
                         } else note(tr("land.chest-empty"));
                     } else if (const auto end = door.rfind("-bogen"); end != std::string::npos && door.rfind("tor-", 0) == 0) {

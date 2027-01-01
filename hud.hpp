@@ -381,7 +381,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     const auto towers = hudState<BuildSelection>(registry);
     if (building && clock.phase != Phase::Day && std::any_of(towers.built.begin(), towers.built.end(), [](const auto& slot) { return slot.second.type == magicTower; }))
         hud.counters.back() = {"", std::floor(double(towers.mana)), {{0, "mana"}}, ""}; // nachts wichtiger als die Zahl der Mauern
-    if (building) hud.counters.push_back({"game.skillpoints", 0, {{0, "star"}}, ""});
+    if (building) hud.counters.push_back({"game.skillpoints", 0, {{0, "star"}}, ""}), hud.counters.push_back({kitVariable, 0, {{0, "kit"}}, ""});
     if (!dungeon) hud.counters.push_back({"", double(waves.lives), {{0, "heart"}}, ""});
 
     // Uhr: am Tag die Zeit bis zur Dämmerung, nachts die besiegten Gegner.
