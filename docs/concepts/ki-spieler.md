@@ -10,13 +10,13 @@ zeigt, und macht einen Handgriff nach dem anderen.
 | | Anfänger | Normal | Profi |
 | --- | --- | --- | --- |
 | Ein Handgriff alle | 3,5 s | 1,4 s | 0,6 s |
-| Türme | eine Lieblingsart, Ausbau erst am Ende | gemischt, dann reihum ausbauen | immer das mit dem meisten Nutzen je Gold |
+| Türme | eine Lieblingsart, Ausbau erst am Ende | gemischt, dann reihum ausbauen, nur am Tag | wie Normal, Ausbau schon vor dem fünften Turm |
 | Kisten am Tag | eine | alle | alle |
 | Mauern und Fallen | keine | Reihe vor der Basis, 2 Fallen | Reihe vor der Basis, 6 Fallen |
 | Können und Aspekte | nein | ja | ja |
 | Wilma im Kampf | nein | ja, mit Fähigkeiten | ja, früher und öfter |
 | Superkraft | nach 12 s | nach 2 s ab 5 Untoten | passend zur Lage ab 8 |
-| Ruft die Nacht | nie | wenn nichts mehr zu tun ist | wenn nichts mehr zu tun ist |
+| Ruft die Nacht | nie | wenn nichts mehr zu tun ist und alles steht | ebenso |
 
 Kann er etwas nicht bezahlen, spart er darauf. In Gesprächen sagt er nein, weil er den Ort nicht verlässt.
 
@@ -33,25 +33,27 @@ Wilma und Superkräfte. `VOGT_KI_SAAT` ändert den Zufall des Spielers; ganz gle
 
 ## Ergebnisse
 
-Stand 01.01.2027 mit Bauzeit, 240 Sekunden Tag, zäheren Nächten und der zweiten Seite in Adorf. Je eine Partie, Leben nach jeder Nacht (Start: 40):
+Stand 01.01.2027, abends: Bauzeit je Turmart, zweite Seite in allen Orten, 70 % zähere Untote je Nacht (Adorf 42 %). Je eine Partie, Leben nach jeder Nacht
+(Start: 40):
 
 | Ort | Anfänger | Normal | Profi |
 | --- | --- | --- | --- |
-| Adorf | 40 30 17 7 **0** | 40 40 40 40 40 | 40 40 40 40 35 |
-| Osterburg | 40 40 40 40 11 | 40 40 40 40 40 | nicht gemessen |
-| Elsterberg | 40 40 40 40 24 | 40 40 40 40 40 | nicht gemessen |
-| Syrau | 40 39 38 38 23 | 40 40 40 40 40 | nicht gemessen |
-| Markneukirchen | 40 40 40 34 **0** | 40 40 40 40 40 | nicht gemessen |
-
-Vorher hielten alle drei Spieler die ersten vier Orte fast ohne Verlust. Nur der Profi in Adorf spielte schon mit dem höheren Mana von 12 statt 7 je Sekunde; die
-anderen Spieler bauen keine Magie.
+| Adorf | 40 26 10 **0** | 40 31 31 31 31 | 40 36 31 31 31 |
+| Osterburg | nicht gemessen | 40 40 40 40 40 | nicht gemessen |
+| Elsterberg | nicht gemessen | 40 40 40 40 25 | nicht gemessen |
+| Syrau | nicht gemessen | 40 37 30 30 15 | nicht gemessen |
+| Markneukirchen | nicht gemessen | 40 40 40 40 40 | nicht gemessen |
+| Greiz | nicht gemessen | 40 38 38 38 23 | nicht gemessen |
+| Landwüst (drei Nächte) | nicht gemessen | 39 32 32 | nicht gemessen |
+| Plauen | nicht gemessen | 37 27 27 27 12 | 37 37 35 35 20 |
 
 **Was daraus folgt:**
 
-- **Wer fast nichts tut, verliert jetzt** Leben, in Adorf und Markneukirchen den Ort.
-- **Für den normalen Spieler ist es weiter zu leicht.** Außerhalb von Adorf fehlt noch die zweite Seite.
-- **Magie war eine Falle:** Zwei Türme teilten sich so wenig Mana, dass der Profi damit in Adorf verlor.
-- **Der Tag des Anfängers bleibt leer,** jetzt etwa 200 von 240 Sekunden. Er nutzt weder Quests noch Gräber noch das Land.
+- **Der normale Spieler verliert jetzt Leben,** hält aber jeden gemessenen Ort. Osterburg und Markneukirchen sind für ihn noch zu leicht.
+- **Wer fast nichts tut, verliert Adorf** in der vierten Nacht.
+- **Zwei Mauerreihen waren schlechter als eine:** Mit denselben Türmen verlor der Profi Adorf, sobald er auch die vordere Reihe baute. Vermutlich reicht das
+  Material dann für keine Reihe richtig, und die Horde bricht gesammelt durch. Er baut deshalb nur noch die hintere.
+- **Frisch begonnen:** Auf der Reise kommen bis zu 40 % für gehaltene Orte dazu, aber auch Ausrüstung, Stufen und Baupläne. Das ist nicht gemessen.
 
 ## Was er nicht kann
 
