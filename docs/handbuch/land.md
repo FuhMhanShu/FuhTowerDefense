@@ -6,8 +6,9 @@ Zwischen den Orten liegt das ganze Vogtland offen, von Adorf bis Greiz. Du kanns
 
 ## Hinaus und hinein
 
-- **Hinaus:** am Tag oben rechts auf **Ins Land**. Wilma steht dann vor dem Tor des Ortes.
-- **Hinein:** auf das Stadttor klicken. Das erste Tor ist Adorf, andere öffnen sich mit gehaltenen Orten wie auf der [Reisekarte](reise.md).
+- **Hinaus:** am Tag mit Wilma die Straße entlanglaufen, auf der nachts die Untoten kommen. Am Wegweiser geht es von selbst hinaus.
+- **Schneller:** oben rechts auf **Ins Land**.
+- **Hinein:** durch das Stadttor laufen. Wilma kommt am Wegweiser an. Ist der Tag dort fast vorbei, steht sie gleich an der Basis. Das erste Tor ist Adorf, andere öffnen sich mit gehaltenen Orten wie auf der [Reisekarte](reise.md).
 - **Karte:** **M** zeigt, wo du bist und wohin dein Auftrag führt.
 
 Im Land steht die Zeit. Keine Nacht überrascht dich, während du unterwegs bist.

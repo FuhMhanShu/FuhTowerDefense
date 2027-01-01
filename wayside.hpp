@@ -45,6 +45,22 @@ inline Masonry gate() {
     return farm::done(p);
 }
 
+/// Wegweiser neben der Straße (2,6 m rechts der Mitte): Pfosten, zwei Bretter mit Spitze und ein kleines Dach.
+inline fuhgl::render::MeshData signpost() {
+    Builder b;
+    const float x = 2.6f;
+    const Vec3 wood = farm::board, dark = farm::beam;
+    b.cylinder({x, -1.f, 0}, {x, 2.9f, 0}, .11f, .09f, 8, dark); // tief im Boden, falls er abfällt
+    for (const float s : {-1.f, 1.f}) b.cylinder({x + s * .22f, -.5f, .1f}, {x + s * .14f, .28f, .02f}, .17f, .10f, 7, farm::rock * (s > 0 ? 1.f : .85f));
+    for (const auto& [y, s] : {std::pair{2.35f, 1.f}, {1.85f, -1.f}}) {
+        b.box({x + s * .38f, y, .11f}, {.52f, .15f, .03f}, wood);
+        for (const float z : {.08f, .14f}) b.quadOut({x + s * .9f, y - .15f, z}, {x + s * .9f, y + .15f, z}, {x + s * 1.15f, y, z}, {x + s * 1.15f, y, z}, wood, {x, y, .11f});
+        for (const float up : {-.05f, .05f}) b.box({x + s * .36f, y + up, .145f}, {.34f, .016f, .006f}, dark);
+    }
+    for (const float s : {-1.f, 1.f}) b.quadOut({x - .3f, 2.82f, s * .3f}, {x + .3f, 2.82f, s * .3f}, {x + .3f, 3.1f, 0}, {x - .3f, 3.1f, 0}, farm::board * .7f, {x, 2.6f, 0});
+    return std::move(b.data);
+}
+
 /// Leuchtendes „!“ oder „?“ über dem Kopf, dreht sich und wippt; 16 Bilder.
 inline Frames sign(bool deliver) {
     const Vec3 gold{1.f, .78f, .14f}, rim{.34f, .16f, .04f};

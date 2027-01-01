@@ -72,6 +72,10 @@ Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: A
 | Am Weg | Mühle (`farm.hpp`), Planwagen, Kobelwagen und Pferde (`wagon.hpp`), Tor und Zeichen (`wayside.hpp`) |
 | Prüfung | `land_test alle`: Jedes Ziel jedes Abschnitts ist erreichbar, Adorf und Greiz hängen zusammen. `tools/clear_ways.py`: kein Feld und kein Beet auf einem Weg |
 
+**Übergang ohne Knopf:** `Threshold` (`journey.hpp`) löst aus, wenn Wilma bis auf 3,3 m herankommt und vorher mehr als 10 m entfernt war. Draußen ist die Stelle das
+Stadttor, im Ort `zombie-spawn`, das Ende der Straße (`LandStop::roadEnd`, beim Start aus dem Level gelesen). `arrivalOnFoot()` wählt die Ankunft: am Straßenende, in den
+letzten 60 Sekunden des Tages an der Basis. Den Ladebildschirm zwischen Ort und Land gibt es weiterhin. `land_test orte` prüft die Straßenenden aller 16 Orte.
+
 **Neu erzeugen** (braucht die Rohdaten aus dem Branch `geo/vogtland`): `python3 tools/make_land.py --roh ORDNER`, danach immer `python3 tools/make_tasks.py`.
 
 **Gemessen** (28.12.2026, zwei langsame Kerne ohne Grafikkarte): Der Wechsel dauert 55 bis 100 ms, vorher waren es rund 2 s. Der Nachbar entsteht ab 170 m vom

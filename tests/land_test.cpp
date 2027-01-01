@@ -1,5 +1,5 @@
 // Offene Welt (land.hpp): Daten passen zusammen, und man kommt zu Fuß überall hin. Mit „alle“ über das ganze Land (rund zwei Minuten),
-// sonst nur entlang der Strecke Adorf–Greiz.
+// sonst nur entlang der Strecke Adorf–Greiz; mit „orte“ nur die Straßenenden aller Orte.
 #include "../balance.hpp"
 #include "../land.hpp"
 
@@ -105,9 +105,46 @@ int main(int argc, char** argv) {
     readKept(writeKept(before), after);
     check(after.errands == before.errands && after.cleared == before.cleared && after.opened == before.opened && after.tracked == before.tracked, "Spielstand");
 
+    // Ohne Knopf hinein und hinaus
+    Threshold gate;
+    check(!gate.crossed(1.f) && !gate.crossed(8.f) && !gate.crossed(2.f), "wer gerade ankam, bleibt");
+    check(!gate.crossed(11.f) && !gate.crossed(5.f) && gate.crossed(3.f) && !gate.crossed(3.f), "wer zurückkommt, geht einmal hindurch");
+    Journey trip;
+    trip.here = "adorf";
+    Clock clock;
+    check(arrivalOnFoot(trip, "adorf", clock) == "zombie-spawn" && arrivalOnFoot(trip, "syrau", clock) == "zombie-spawn", "morgens am Straßenende");
+    clock.time = daySeconds - 20.0;
+    check(arrivalOnFoot(trip, "adorf", clock) == "held" && arrivalOnFoot(trip, "syrau", clock) == "zombie-spawn", "kurz vor der Nacht gleich an der Basis, jeder Ort hat seine eigene Uhr");
+    trip.stored["syrau"] = jsonObject();
+    trip.stored["syrau"].obj["clock"] = writeKept(clock);
+    check(arrivalOnFoot(trip, "syrau", {}) == "held", "die Uhr des anderen Ortes zählt");
+
     // Wege: je Abschnitt die zusammenhängenden Flächen, an den Grenzen verbunden
     project::Manifest manifest;
     if (!project::loadManifest(".", manifest, error)) { std::cerr << "FEHLER: " << error << '\n'; return 1; }
+    // Das Straßenende jedes Ortes ist begehbar, und der Wegweiser daneben steht frei (ohne „orte“ nur Adorf)
+    const bool towns = argc > 1 && std::string(argv[1]) == "orte";
+    for (const auto& stop : land.stops) {
+        if (stop.place.empty()) continue;
+        check(stop.roadEnd.x != 0.f || stop.roadEnd.y != 0.f, stop.place + ": Straßenende fehlt");
+        if (!towns && stop.place != "adorf") continue;
+        project::LevelDocument document;
+        fuhglgraphics::procedural::GeneratedWorld world;
+        if (!project::loadLevel(".", "levels/" + stop.place + ".json", manifest, document, error)) { check(false, stop.place + ": " + error); continue; }
+        document.world->landscape->trees = document.world->landscape->bushes = 0;
+        if (!project::generateLevelWorld(".", manifest, *document.world, world, error)) { check(false, stop.place + ": " + error); continue; }
+        physics::CollisionWorld collision(world);
+        runtime::NpcAgents npcs;
+        if (!npcs.build({}, collision, error, {}, false, true)) { check(false, stop.place + ": " + error); continue; }
+        for (const float side : {0.f, 2.6f}) {
+            int a, b;
+            const float x = stop.roadEnd.x + side, z = stop.roadEnd.y;
+            // In Adorf stehen Fässer um die Stelle: zwei Schritte daneben reichen, `Threshold::inside` ist größer.
+            check(npcs.grid().nearestWalkable({x, world.heightAt(x, z), z}, 2, a, b), stop.place + (side > 0.f ? ": Wegweiser steht nicht frei" : ": Straßenende nicht begehbar"));
+        }
+        std::cout << stop.place << ": Höhe am Wegweiser " << world.heightAt(stop.roadEnd.x + 2.6f, stop.roadEnd.y) - world.heightAt(stop.roadEnd.x, stop.roadEnd.y) << '\n';
+    }
+    if (towns) return failures ? 1 : 0;
     const bool all = argc > 1 && std::string(argv[1]) == "alle";
     const auto *start = land.gateOf("adorf"), *goal = land.gateOf("greiz");
     std::vector<int> parent;

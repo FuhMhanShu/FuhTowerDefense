@@ -216,6 +216,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"stable", {stable.rest}, 0.f, stable.surface, "wood"},
             Model{"windmill", farm::millFrames(mill.rest), 0.f, mill.surface, "wood"},
             Model{"water-mill", {farm::waterMillBody()}, 0.f}, Model{"mill-wheel", farm::millWheelFrames(), 0.f},
+            Model{"way-out", {wayside::signpost()}, 0.f, {}, "stone"}, // am Straßenende der Orte
             Model{"land-gate", {landGate.rest}, 0.f, landGate.surface, "stone"}, // offene Welt, siehe wayside.hpp
             glowing("sign-errand", wayside::sign(false), {.30f, .20f, .02f}, false),
             glowing("sign-deliver", wayside::sign(true), {.30f, .20f, .02f}, false),
