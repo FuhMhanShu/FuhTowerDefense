@@ -8,6 +8,7 @@
 #include "daycycle.hpp"
 #include "fire.hpp"
 #include "hudart.hpp"
+#include "bau.hpp"
 #include "itemart.hpp"
 #include "held.hpp"
 #include "inventory.hpp"
@@ -344,6 +345,7 @@ inline void rageHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
         }
         hud.meters.push_back(std::move(meter));
     }
+    sitesHud(registry, hud);
     if (rage.doubled > 0.f) hud.meters.push_back({"bonus-double", bonusKinds[DoubleDamage].name, whole(rage.doubled), std::min(.99f, rage.doubled / doubleSeconds), fuhgl::math::Vec3{.98f, .62f, .12f}, {}});
     if (rage.frost > 0.f) hud.meters.push_back({"bonus-frost", bonusKinds[FrostForAll].name, whole(rage.frost), std::min(.99f, rage.frost / frostSeconds), fuhgl::math::Vec3{.36f, .70f, .98f}, {}});
     const fuhgame::runtime::Pickup* oldest = nullptr;
@@ -408,9 +410,11 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         if (building) hud.corner.push_back({"skills", "star", tr("hud.skills"), "K"});
         if (clock.phase == Phase::Day) hud.corner.push_back({"map", "map", tr("hud.map"), "M"});
         if (clock.phase == Phase::Day && !resting) hud.corner.push_back({"night", "moon", tr("hud.night"), "N"});
+        if (clock.phase == Phase::Day && clock.time < 20.0 && !resting && sideShare(clock.day) > 0.f) hud.notes.push_back(tr("side.tonight"));
         // Mauer, König und Turm: was nachts am dringendsten ist.
         const auto walls = hudState<Walls>(registry);
         if (waves.king >= 0.f) hud.warning = leaderName(*waves.leader).str() + ": " + std::to_string(int(std::ceil(100.f * waves.kingShare()))) + " %";
+        else if (sideShare(clock.day) > 0.f && (clock.phase == Phase::Dusk || (clock.phase == Phase::Night && clock.time < 6.0))) hud.warning = tr("warn.side");
         else if (waves.sieges > 0 && clock.phase == Phase::Night && std::fmod(waves.time, 8.0) < 4.0) hud.warning = tr("warn.siege"); // im Wechsel mit dem Angriff
         else if (!walls.attacked.empty())
             hud.warning = tr(walls.stage.at(walls.attacked) <= 0 ? "warn.breach" : isGate(walls.attacked) ? "warn.gate" : "warn.wall", {{"number", numberOf(walls.attacked)}});

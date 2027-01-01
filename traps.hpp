@@ -6,6 +6,7 @@
 #include "daycycle.hpp"
 #include "texts.hpp"
 #include "trapkinds.hpp"
+#include "works.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/module_bodies.hpp>
@@ -82,6 +83,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     traps.message.clear();
                     if (!kind) continue;
                     if (traps.fuses.count(id)) continue;
+                    if (underWork(registry, id)) { traps.message = tr("build.busy"); continue; }
                     if (traps.winding.count(id)) continue; // wird noch aufgezogen, steht in der Anzeige
                     if (traps.armed.count(id)) { // nachts sofort, am Tag erst beim zweiten Klick
                         if (!day || again) release.push_back(id);
@@ -99,7 +101,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                 registry.each<runtime::Sensor>([&](entity::Entity entity, runtime::Sensor& sensor) {
                     if (!sensor.fire && !traps.armed.count(sensor.at)) { spent.push_back(entity); return; } // die anderen gehören fire.hpp
                     if (!traps.armed.count(sensor.at)) return;
-                    if (sensor.hit) traps.fuses.emplace(sensor.at, fuseSeconds);
+                    if (sensor.hit && !underWork(registry, sensor.at)) traps.fuses.emplace(sensor.at, fuseSeconds);
                 });
                 for (const auto& id : release) {
                     traps.message = "ausgelöst"; // Protokoll
@@ -173,7 +175,7 @@ inline fuhgame::project::NativeSystem trapSystem() {
                     if (std::string(trapKind(id)->id) == "barrel" && !watched.count(id))
                         registry.emplace<runtime::Sensor>(registry.create(), runtime::Sensor{id, .6f});
                 registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
-                    if (const auto* kind = trapKind(prop.at)) prop.model = std::string(kind->id) + (turning.count(prop.at) ? "-post" : traps.armed.count(prop.at) ? "-armed" : "-site");
+                    if (const auto* kind = trapKind(prop.at)) prop.model = std::string(kind->id) + (turning.count(prop.at) ? "-post" : traps.armed.count(prop.at) && !underWork(registry, prop.at) ? "-armed" : "-site");
                 });
                 *registry.get<Traps>(state) = std::move(traps);
             }};

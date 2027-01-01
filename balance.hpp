@@ -14,6 +14,7 @@
 #include "texts.hpp"
 #include "towers.hpp"
 #include "trapkinds.hpp"
+#include "works.hpp"
 
 #include <fuhglgraphics/io/json.hpp>
 
@@ -96,7 +97,7 @@ private:
 
 inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error) {
     BalanceReader in;
-    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "story", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways", "endless"});
+    in.object(root, "balance.json", "", {"formatVersion", "time", "towers", "skills", "enemies", "nights", "placeNights", "sides", "build", "tutorialNight", "walls", "traps", "free", "fire", "rage", "bonus", "story", "chest", "hero", "lairs", "crypt", "cave", "growth", "gear", "journey", "ways", "endless"});
     int version = 0;
     in.number(root, "", "formatVersion", version, 1, 1);
 
@@ -265,6 +266,35 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     if (!root.at("placeNights").isObject()) in.fail("placeNights", "fehlt oder ist kein Objekt");
     else
         for (const auto& [place, own] : root.at("placeNights").obj) readNights(own, "placeNights." + place, placeNights[place]);
+    const auto& build = in.object(root, "", "build", {"crews", "help", "tower", "wall", "ditch", "trap", "repair"});
+    in.number(build, "build", "crews", buildCrews, 1, 8);
+    in.number(build, "build", "help", buildHelp, 1, 10);
+    in.number(build, "build", "trap", trapSeconds, 0, 600);
+    in.number(build, "build", "repair", repairSeconds, 0, 600);
+    for (const auto& [key, list] : {std::pair{"tower", &towerSeconds}, {"wall", &wallSeconds}, {"ditch", &ditchBuildSeconds}}) {
+        list->clear();
+        if (!in.ok()) break;
+        if (!build.at(key).isArray() || build.at(key).arr.empty()) { in.fail(std::string("build.") + key, "braucht je Stufe eine Dauer"); break; }
+        for (const auto& value : build.at(key).arr) {
+            if (!value.isNumber() || value.number < 0.0 || value.number > 600.0) { in.fail(std::string("build.") + key, "0 bis 600 Sekunden"); break; }
+            list->push_back(float(value.number));
+        }
+    }
+    sides.clear();
+    if (!root.at("sides").isObject()) in.fail("sides", "fehlt oder ist kein Objekt");
+    else
+        for (const auto& [place, own] : root.at("sides").obj) {
+            const std::string path = "sides." + place;
+            const auto& json = in.object(root.at("sides"), "sides", place.c_str(), {"from", "share"});
+            if (!in.ok()) break;
+            Side side{json.at("from").asString(), {}};
+            if (side.from.empty() || !json.at("share").isArray() || json.at("share").arr.size() != nightsOf(place).size()) { in.fail(path, "braucht from und je Nacht einen Anteil in share"); break; }
+            for (const auto& share : json.at("share").arr) {
+                if (!share.isNumber() || share.number < 0.0 || share.number > .6) { in.fail(path, "share: 0 bis 0,6"); break; }
+                side.share.push_back(float(share.number));
+            }
+            sides[place] = std::move(side);
+        }
     if (in.ok()) readNight(root.at("tutorialNight"), "tutorialNight", tutorialNight);
 
     const auto materials = [&](const fuhglgraphics::io::Json& json, const std::string& path, Materials& cost) {

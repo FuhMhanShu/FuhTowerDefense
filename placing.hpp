@@ -329,6 +329,7 @@ inline fuhgame::project::NativeSystem placingSystem() {
                 else {
                     runtime::Siting siting;
                     siting.away = {{"base", 7.f}, {"burg", 9.f}, {"zombie-spawn", 14.f}};
+                    if (const auto* side = sideHere()) siting.away.push_back({side->from, 14.f});
                     if (places.line >= 0) {
                         const auto& kind = lineKinds[places.line];
                         const bool ditch = std::string(kind.id) == "ditch";

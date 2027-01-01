@@ -67,12 +67,13 @@ inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::
             if (profile.weighs) {
                 value = 0.f;
                 for (int kind = 0; kind < int(towerTypes.size()); ++kind) {
-                    if (kind == magicTower && mages >= 2) continue; // mehr trägt das Mana nicht
+                    if (kind == magicTower && (mages >= 2 || built.size() < 3)) continue; // mehr trägt das Mana nicht, und zuerst braucht es Türme auf allen Wegen
                     int same = 0;
                     for (const auto& [other, tower] : built) same += tower.type == kind;
                     const float gain = 2.f * worth(kind, 0, -1) / float(towerPrice(kind, int(built.size()))) / (1.f + .35f * float(same)); // ein neuer Platz deckt auch einen neuen Winkel ab
                     if (gain > value) value = gain, type = kind;
                 }
+                if (built.size() < 4) value *= 3.f; // erst in die Breite, dann ausbauen
             }
             wishes.push_back({{slot + "+", {"@" + slot, "tower-" + std::to_string(type)}}, value});
             continue;

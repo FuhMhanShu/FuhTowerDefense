@@ -7,6 +7,7 @@
 #include "sections.hpp"
 #include "texts.hpp"
 #include "waves.hpp"
+#include "works.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
@@ -78,6 +79,8 @@ inline fuhgame::runtime::SpendRequest sectionPayment(const std::string& id, cons
     return {id, "game.wood", double(cost.wood), {{"game.stone", double(cost.stone)}, {"game.iron", double(cost.iron)}}};
 }
 
+struct SidePreview {}; ///< die Pfeile der zweiten Angriffsseite
+
 inline fuhgame::project::NativeSystem wallSystem() {
     using namespace fuhgame;
     // Vor dem Bauplatz-System: Das entfernt Klicks und Zahlungen, hier werden sie nur gelesen.
@@ -144,7 +147,8 @@ inline fuhgame::project::NativeSystem wallSystem() {
                     const int stage = walls.stage[id];
                     const bool repair = stage > 0 && walls.health[id] < stageOf(id, stage).health;
                     const bool finished = !repair && stage + 1 >= stageCount(id);
-                    if (!day && !finished) walls.message = tr("build.only-day");
+                    if (underWork(registry, id)) walls.message = tr("build.busy");
+                    else if (!day && !finished) walls.message = tr("build.only-day");
                     else if (!again || finished) walls.message = offer(walls, id);
                     else if (walls.pending.empty()) {
                         walls.pending[id] = repair;
@@ -208,6 +212,15 @@ inline fuhgame::project::NativeSystem wallSystem() {
 #endif
                 if (shown && !preview) registry.emplace<runtime::RoutePreview>(state, runtime::RoutePreview{horde::start, horde::route()});
                 else if (!shown && preview) registry.remove<runtime::RoutePreview>(state);
+                // Kommt heute Nacht auch jemand von der zweiten Seite, zeigen Pfeile auch diesen Weg.
+                const bool both = shown && sideShare(currentClock(registry).day) > 0.f;
+                std::vector<entity::Entity> second;
+                registry.each<SidePreview>([&](entity::Entity entity, SidePreview&) { second.push_back(entity); });
+                if (both && second.empty()) {
+                    const auto entity = registry.create();
+                    registry.emplace<SidePreview>(entity);
+                    registry.emplace<runtime::RoutePreview>(entity, runtime::RoutePreview{sideHere()->from, {"base"}});
+                } else if (!both) for (const auto entity : second) registry.destroy(entity);
                 *registry.get<Walls>(state) = std::move(walls);
             }};
 }

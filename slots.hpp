@@ -9,6 +9,7 @@
 #include "tower.hpp"
 #include "towers.hpp"
 #include "trapkinds.hpp"
+#include "works.hpp"
 
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/combat.hpp>
@@ -291,6 +292,7 @@ inline fuhgame::project::NativeSystem slotSystem() {
                     const bool again = !slot.empty() && slot == selection.slot;
                     selection.slot = slot;
                     if (!again) selection.message = slot.empty() ? "" : towerOffer(selection, slot);
+                    else if (underWork(registry, slot)) selection.message = tr("build.busy");
                     else if (selection.pending.empty()) {
                         const auto found = selection.built.find(slot);
                         Tower next;

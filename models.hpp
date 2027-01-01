@@ -10,6 +10,7 @@
 #include "npc_transitions.hpp"
 #include "undead.hpp"
 #include "barriers.hpp"
+#include "bau.hpp"
 #include "band.hpp"
 #include "elsterberg.hpp"
 #include "farm.hpp"
@@ -130,6 +131,12 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"valkyrie-hit", puffModel({.55f, .82f, 1.f}, 2.f), 0.f},
             Model{"bonus-glanz", puffModel({1.f, .86f, .40f}, 1.2f), 0.f},
             Model{"stone-hit", weapons::rockHit(1.1f), 0.f},
+            Model{"tower-bau-1", {unfinished(keep.rest, .2f * tower::platform)}, 0.f, unfinished(keep.surface, .2f * tower::platform), "stone"},
+            Model{"tower-bau-2", {unfinished(keep.rest, .5f * tower::platform)}, 0.f, unfinished(keep.surface, .5f * tower::platform), "stone"},
+            Model{"tower-bau-3", {unfinished(keep.rest, .8f * tower::platform)}, 0.f, unfinished(keep.surface, .8f * tower::platform), "stone"},
+            Model{"bau-turm", towerScaffold(1.9f, tower::platform), 0.f},
+            Model{"bau-mauer", wallScaffold(.5f * sectionLength), 0.f},
+            Model{"bau-falle", wallScaffold(1.6f), 0.f},
             Model{"tower", {keep.rest}, 0.f, keep.surface, "stone"},
             Model{"tower-2", {keep2.rest}, 0.f, keep2.surface, "stone"},
             Model{"tower-3", {keep3.rest}, 0.f, keep3.surface, "stone"},
@@ -368,6 +375,11 @@ inline fuhgame::project::NativeSystem decoSystem() {
                 glow.intensity = 14.f;
                 glow.radius = 18.f;
                 registry.emplace<runtime::Lamp>(gate, glow);
+                if (const auto side = sides.find(currentLevel(registry).id); side != sides.end() && !onTutorial(registry) && !endlessGame(registry)) { // die zweite Seite
+                    add(side->second.from.c_str(), "graves", 1, 0.0, 0.0);
+                    glow.at = side->second.from;
+                    registry.emplace<runtime::Lamp>(registry.create(), glow);
+                }
             }};
 }
 
