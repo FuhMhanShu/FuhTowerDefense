@@ -68,7 +68,7 @@ jobs:
           # Adorf ist der Prüfstand; ohne --level beginnt das Spiel mit dem Tutorial.
           Q=wait:60,hud:quest.next,wait:10,hud:quest.later,wait:10,hud:quest.next,wait:5 # am dritten Morgen bittet die Kräuterfrau um Hilfe: nein
           run() { timeout 150 build/fuh_tower_defense klein --quality standard --level adorf "$@" 2>&1; }
-          horde() { timeout 400 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
+          horde() { timeout 900 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
           # Am Tag keine Zombies.
           run --ticks 900 | tee calm.log
           grep -q "Spawned 0, removed 0" calm.log
@@ -415,8 +415,8 @@ jobs:
           grep -q "Model thrower-attack:" won.log
           if grep -Eq "Unknown model|Cannot" won.log; then exit 1; fi
           # Fünf Nächte mit den echten Werten: 72 bis 386 Gegner. Ohne Türme ist in Nacht 1 Schluss, zwei Türme reichen nicht, vier
-          # ausgebaute Armbrüste allein auch nicht. Gemischt mit Zäunen, Skills und Pfeilhagel hält Adorf, mit Fallen und dem fünften Turm
-          # auch Osterburg und Markneukirchen. Ein Fass mitten im Pulk räumt mindestens acht ab.
+          # ausgebaute Armbrüste allein auch nicht. Der normale KI-Spieler hält Adorf und Markneukirchen; eine feste Tastenfolge mit Zäunen,
+          # Fallen, Skills, Pfeilhagel und fünf Türmen hält Osterburg. Ein Fass mitten im Pulk räumt mindestens acht ab.
           s() { echo "tower-slot-$1,tower-slot-$1"; }
           n() { echo "key:n,$P,until:Tag_$1:16000"; }
           f() { echo "key:n,wait:2400,barrel-1,wait:900,barrel-2,wait:600,boulder-1,$P,$P,$1"; }
@@ -431,11 +431,14 @@ jobs:
           grep -q "ist gefallen" horde1.log
           horde --pick $C,$T1,$K,${N}_2:16000,$C,$K,$T3,${N}_3:16000,$Q,$C,$T1,$T4,$K,${N}_4:16000,$C,$T3,$T4,$T1,${N}_5:16000,$C,$T1,$K,$T3,$T4,key:n,wait:30000 | tee horde2.log
           grep -q "ist gefallen" horde2.log
-          horde --pick $C,$T1,key:b,$K,$F,$(n 2),$C,$L,$F,$T1,key:b,$T4,key:n,$P,$P,until:Tag_3:16000,$Q,$C,$L,$F,$K,$T4,$T3,key:n,$P,$P,until:Tag_4:16000,$C,$L,$F,$T1,$K,$T3,$T4,key:n,$P,$P,until:Tag_5:16000,$C,$L,$F,$T1,$K,$T3,$T4,$T1,$K,key:n,$P,$P,$P,$P,wait:14000 | tee horde3.log
-          X=$C,$T1,key:b,$K,$F,$D,$(n 2),$C,$L,$F,$D,$T1,key:b,$T4,$(f until:Tag_3:16000,$Q),$C,$L,$F,$D,$K,$T4,$T3,$(f until:Tag_4:16000)
-          X=$X,$C,$L,$F,$D,$T1,$K,$T3,$T4,$(s 5),$(f until:Tag_5:16000),$C,$L,$F,$D,$T1,$K,$T3,$T4,$(s 5),$T1,$K,$(s 5),$(f $P,$P,wait:14000)
+          ki() { VOGT_KI=normal VOGT_KI_SAAT=1 horde --level $1 --pick until:KI_fertig:100000,until:KI_fertig:100000; }
+          b() { echo "$1,wait:2400,$1,wait:2400,$1,wait:2000"; } # Eine Baustelle nimmt nichts an: warten, dann ausbauen
+          ki adorf | tee horde3.log
+          X=$C,$T1,key:b,$K,$F,$D,$(b $T1,$K),$(n 2),$C,$L,$F,$D,$T1,key:b,$T4,$(b $T1,$K,$T4,$F),$(f until:Tag_3:16000)
+          X=$X,$Q,$C,$L,$D,$(b $F,$K,$T4,$T3,$T1),$(f until:Tag_4:16000),$C,$L,$D,$(b $F,$T1,$K,$T3,$T4,$(s 5)),$(f until:Tag_5:16000)
+          X=$X,$C,$L,$D,$(b $F,$T1,$K,$T3,$T4,$(s 5)),$(f $P,$P,wait:14000)
           horde --level osterburg --pick $X | tee horde4.log
-          horde --level markneukirchen --pick $X | tee horde5.log
+          ki markneukirchen | tee horde5.log
           for n in 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
           grep -Eq "Spawned 1[01][0-9][0-9], removed 1" horde3.log # alle fünf Nächte zusammen
           # Magie mit Wilma draußen: Sie schaltet in Nacht 2 das Zombie-Katapult aus.
@@ -445,12 +448,12 @@ jobs:
           grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde6.log
           # Bauplan: Die Höhle bei Adorf gibt die Salve frei; vorher geht Stufe 4 nicht. Fünf Schützen schießen, der Spielstand behält Plan und Richtung.
           ausbau() { XDG_DATA_HOME="$PWD/saves-turm" timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
-          U=tower-slot-3,tower-slot-3,tower-slot-3,tower-slot-3,wait:5
+          U=tower-slot-3,wait:1500,tower-slot-3,wait:1500,tower-slot-3,wait:1800,tower-slot-3,wait:5 # jede Stufe erst fertig bauen
           mkdir voll && cp -r project.json audio.json balance.json levels prefabs quests assets effects texts voll/ && cp rich/game.json voll/
           python3 -c "import json; g = json.load(open('rich/game.json')); [v.update(initial=5000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('voll/game.json', 'w'))"
           ausbau $U,hud:upgrade-0,wait:5 | tee plan1.log
           grep -q "HUD button upgrade-0: disabled" plan1.log
-          ausbau lair-3,until:Baupläne_1/4:6000,key:b,$U,hud:upgrade-0,wait:5,hud:upgrade,wait:5,save,wait:5 | tee plan2.log
+          ausbau lair-3,until:Baupläne_1/4:6000,key:b,$U,wait:1800,hud:upgrade-0,wait:2000,hud:upgrade,wait:5,save,wait:5 | tee plan2.log
           grep -q "Native HUD: Ausgebaut. Armbrust fertig ausgebaut" plan2.log
           grep -q "Model tower-5:" plan2.log
           ausbau load,wait:5,key:n,wait:4500 | tee plan3.log
@@ -500,7 +503,7 @@ jobs:
           grep -q "NPC steps into water or walls: 0" frei3.log
           # Mauern ziehen: vier Stücke, eines wird Tor, die Reihe wird ausgebaut, eines abgerissen, eines geht nicht durchs Haus; Speichern und Laden.
           Z=hud:group-2,hud:place-wall,site:-74/14,site:-50/13,hud:place-stop
-          setzen $Z,hud:place-gate,wall-12,wait:5,hud:place-stop,save,wall-13,hud:row,wait:3,wall-11,hud:remove,wait:5 | tee ziehen1.log
+          setzen $Z,hud:place-gate,wall-12,wait:5,hud:place-stop,save,wait:900,wall-13,hud:row,wait:3,wall-11,hud:remove,wait:300 | tee ziehen1.log
           grep -q "Native HUD: frei gebaut: 3" ziehen1.log
           grep -Eq "^Cues:.* build.fence=1 build.gate=1 build.palisade=1" ziehen1.log
           setzen load,wait:5 | tee ziehen2.log
