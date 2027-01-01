@@ -13,27 +13,50 @@ permissions:
   contents: read
 
 jobs:
-  magie-vergleich:
+  spiel:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mesa installieren
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
+      - name: Spiel bauen und Modelle einmal berechnen
+        env: {FUHGL_BACKEND: surfaceless, EGL_PLATFORM: surfaceless, LIBGL_ALWAYS_SOFTWARE: "1", FUHGAME_CACHE_DIR: cache}
+        run: |
+          FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
+          strip build/fuh_tower_defense
+          touch -d "@$(date +%s)" build/fuh_tower_defense # tar merkt sich nur ganze Sekunden, der Zwischenspeicher hängt an der Zeit
+          mkdir -p cache
+          timeout 400 build/fuh_tower_defense . --level adorf --quality standard --ticks 1 --pick wait:5 | grep ^Loading
+          tar -I 'zstd -3 -T0' -cf spiel.tar.zst build/fuh_tower_defense cache
+      - uses: actions/upload-artifact@v4
+        with: {name: spiel-vergleich, path: spiel.tar.zst, compression-level: 0, retention-days: 1}
+
+  # Gleiche Werte geben dieselbe Partie, eine je Taktik genügt. Alle sechs laufen nebeneinander.
+  magie-vergleich:
+    needs: spiel
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         variante: [vorher, nachher]
+        taktik: [magie, gemischt-magie, gemischt-ohne-magie]
     env:
       FUHGL_BACKEND: surfaceless
       EGL_PLATFORM: surfaceless
       LIBGL_ALWAYS_SOFTWARE: "1"
+      FUHGAME_CACHE_DIR: ${{ github.workspace }}/cache
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      - uses: actions/download-artifact@v4
+        with: {name: spiel-vergleich}
       - name: Mesa installieren
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri python3-pil python3-numpy
-      - name: Spiel mit festgepinnter Engine bauen
-        run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
+          tar -I zstd -xf spiel.tar.zst
+          sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
       - name: Spielwerte des Ausgangsstands verwenden
         if: matrix.variante == 'vorher'
         env:
@@ -43,16 +66,12 @@ jobs:
         run: |
           set -o pipefail
           git show "${BASE_SHA}:balance.json" | python3 tools/prepare_balance_baseline.py > balance.json
-      - name: Adorf je Taktik zweimal spielen
-        # Ein Spielprozess gleichzeitig: Modelle und Gelände belegen erheblichen Arbeitsspeicher.
-        run: >-
-          python3 tools/simulate_balance.py --orte adorf
-          --taktiken magie:ohne-kraft,gemischt-magie:ohne-kraft,gemischt-ohne-magie:ohne-kraft
-          --wiederholungen 2 --parallel 1 --ziel magie-${{ matrix.variante }}.csv
-      - name: Messergebnisse ablegen
+      - name: Adorf spielen
+        run: python3 tools/simulate_balance.py --orte adorf --taktiken ${{ matrix.taktik }}:ohne-kraft --wiederholungen 1 --parallel 1 --ziel magie.csv
+      - name: Messergebnis ablegen
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: magie-${{ matrix.variante }}
-          path: magie-${{ matrix.variante }}.csv
+          name: magie-${{ matrix.variante }}-${{ matrix.taktik }}
+          path: magie.csv
           if-no-files-found: warn

@@ -252,7 +252,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
             for (std::size_t k = 0; k < order.size(); ++k) night.push_back({order[k].second, at + spawnSeconds * double(k)});
         }
         std::stable_sort(night.begin(), night.end(), [](const Arrival& a, const Arrival& b) { return a.at < b.at; });
-        if (in.ok() && night.size() > 500) in.fail(here, "hat mehr als 500 Gegner");
+        if (in.ok() && night.size() > 4000) in.fail(here, "hat mehr als 4000 Gegner");
         if (in.ok() && kings > 1) in.fail(here, "höchstens ein Anführer je Nacht");
     };
     const auto readNights = [&](const Json& list, const std::string& path, Nights& all) { // die Zahl der Nächte steht in der Datei

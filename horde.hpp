@@ -120,19 +120,19 @@ inline Vec3 kingPaint(const Vec3& p, const Vec3& colour) {
 
 // ---- Bilder ----
 
-inline Frames frames(const sc::Sculpt& body, Vec3 (*paint)(const Vec3&, const Vec3&), Poses at, int count, float last, float scale = 1.f) {
-    auto out = zombie::posed(lighten(body.build(zombie::voxel, paint), zombie::tolerance, true), count, at, last);
+inline Frames frames(const sc::Sculpt& body, Vec3 (*paint)(const Vec3&, const Vec3&), Poses at, int count, float last, float scale = 1.f, bool far = false) {
+    auto out = zombie::posed(far ? lighten(body.build(zombie::farVoxel, paint), zombie::farTolerance, true) : lighten(body.build(zombie::voxel, paint), zombie::tolerance, true), count, at, last);
     for (auto& mesh : out)
         for (std::size_t v = 0; v < mesh.vertexCount(); ++v)
             for (int k = 0; k < 3; ++k) mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + std::size_t(k)] *= scale;
     return out;
 }
 
-inline Frames throwerWalk(int n = 14) { return frames(thrower(true), throwerPaint, enemy_motion::throwerWalk, n, float(n)); }
-inline Frames throwerDie(int n = 10) { return frames(thrower(false), throwerPaint, zombie::die, n, float(n - 1)); }
-inline Frames throwerThrow(int n = 16) {
-    auto all = frames(thrower(true), throwerPaint, throwStone, n, float(n));
-    const auto empty = frames(thrower(false), throwerPaint, throwStone, n, float(n));
+inline Frames throwerWalk(int n = 14, bool far = false) { return frames(thrower(true), throwerPaint, enemy_motion::throwerWalk, n, float(n), 1.f, far); }
+inline Frames throwerDie(int n = 10, bool far = false) { return frames(thrower(false), throwerPaint, zombie::die, n, float(n - 1), 1.f, far); }
+inline Frames throwerThrow(int n = 16, bool far = false) {
+    auto all = frames(thrower(true), throwerPaint, throwStone, n, float(n), 1.f, far);
+    const auto empty = frames(thrower(false), throwerPaint, throwStone, n, float(n), 1.f, far);
     for (int k = 0; k < n * 2 / 5; ++k) all[std::size_t(k)] = empty[std::size_t(k)]; // geworfen, noch kein neuer Stein
     return all;
 }
