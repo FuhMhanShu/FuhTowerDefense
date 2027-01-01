@@ -160,7 +160,7 @@ int main(int argc, char** argv) {
     module.models = towerdefense::konzept::models; // nur für Konzeptgrafiken
 #else
     // Rund zehn Sekunden Rechenzeit: nur einmal je Programmstand, danach aus dem Datenordner.
-    const auto store = runtime::saveGameDirectory("fuh-tower-defense") / "cache" / "models.bin";
+    const auto store = runtime::cacheDirectory("fuh-tower-defense") / "models.bin";
     const auto key = project::fileStamp(project::executablePath(argv[0])) + ' ' + towerdefense::modelValues();
     module.models = [store, key] { return project::cachedModels(store, key, towerdefense::gameModels); };
 #endif
@@ -201,7 +201,7 @@ int main(int argc, char** argv) {
         return lines;
     };
     module.hud = towerdefense::explainedHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
-    const auto drawings = runtime::saveGameDirectory("fuh-tower-defense") / "cache" / "pictures.bin"; // gezeichnet nur einmal je Programmstand
+    const auto drawings = runtime::cacheDirectory("fuh-tower-defense") / "pictures.bin"; // gezeichnet nur einmal je Programmstand
     module.hudPictures = [art = folder / "assets/hud", drawings, stamp = project::fileStamp(project::executablePath(argv[0]))] {
         auto all = hud::cachedPictures(drawings, stamp, [] {
             auto drawn = towerdefense::hudart::pictures();

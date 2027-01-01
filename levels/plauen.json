@@ -53,9 +53,9 @@
       "variantAsset": null,
       "transform": {
         "translation": [
-          -209.75,
-          28.69,
-          85.75
+          -31.25,
+          22.25,
+          -29.25
         ],
         "rotation-degrees": [
           0,
@@ -3030,8 +3030,7 @@
           "z": -25.2,
           "radius": 3
         }
-      ],
-      "walkAll": true
+      ]
     }
   },
   "logic": {

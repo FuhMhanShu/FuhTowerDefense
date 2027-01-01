@@ -105,7 +105,7 @@ FUHGL_BACKEND=surfaceless EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 \
 
 Für einen Vergleich mit den bisherigen Werten dieselben Taktiken auf einer Projektkopie mit der vorherigen `balance.json` spielen (`--projekt PFAD`, `--spiel PFAD`, neues `--ziel`). Die Simulation unterscheidet den Tod Wilmas von einer verlorenen Basis; fehlende oder unvollständige Spielprotokolle gelten als technische Fehler und werden erneut versucht. Ein technischer Fehler führt zu Exitcode 1, nicht zu einem gezählten Verlust.
 
-Der separate GitHub-Actions-Workflow `balance-vergleich.yml` startet bei Änderungen an den Spielwerten oder der Simulation je zwei Adorf-Partien pro Taktik und Variante (Basis des PRs und neue Werte). Beide CSV-Dateien werden als Artefakte abgelegt; technische Fehler lassen den Lauf scheitern, das spielerische Ergebnis muss ausgewertet werden.
+Der separate GitHub-Actions-Workflow `balance-vergleich.yml` startet bei Änderungen an den Spielwerten oder der Simulation je eine Adorf-Partie pro Taktik und Variante (Basis des PRs und neue Werte), alle sechs nebeneinander. Gleiche Werte ergeben dieselbe Partie. Die CSV-Dateien werden als Artefakte abgelegt; technische Fehler lassen den Lauf scheitern, das spielerische Ergebnis muss ausgewertet werden.
 
 Die neuen Werte sind ein erster Versuch; die Abnahme von S9 setzt reale Partien aller Orte und Hordensturm voraus. Keine neue Technologie, keine fremden Bestandteile: reine Anpassung vorhandener Spielwerte und Tests.
 
