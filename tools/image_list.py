@@ -22,7 +22,7 @@ def pictures():
 
     # ---- Belagerungsgeräte: echte Studio-Aufnahmen aller Baustufen ----
     for device, x in SIEGE_ROWS.items():
-        add(f"belagerung-{device}", thing(x, SIEGE_Z, 8.6, 0, tilt=22, away=65, middle=.27),
+        add(f"belagerung-{device}", thing(x + (.5 if device == "sturmleiter" else 0), SIEGE_Z, 8.6, 0, tilt=22, away=65, middle=.27),
             crop=WIDE, size=(1280, 720))
 
     # ---- Handbuch: Gegner ----

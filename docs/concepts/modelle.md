@@ -74,6 +74,16 @@ und Speicherbedarf. Die Studio-Reihen erzeugt
 `python3 tools/make_images.py belagerung` (vier Geräte, jeweils Stufen 1 bis 3
 von links nach rechts).
 
+### Studio-Aufnahmen
+
+Echte Spielbilder (hohe Grafikqualität, Linux/EGL mit Software-Rendering),
+jeweils Stufe 1, 2 und 3 von links nach rechts:
+
+![Blide: alle drei Baustufen](../images/belagerung-blide.jpg)
+![Rammbock: alle drei Baustufen](../images/belagerung-rammbock.jpg)
+![Sturmleiter: alle drei Baustufen](../images/belagerung-sturmleiter.jpg)
+![Schutzwand: alle drei Baustufen](../images/belagerung-schutzwand.jpg)
+
 **Herkunft/Prüfstatus (2027-01-01, Basis 9bdd671):** eigenständig erstellte
 Modellgeometrie mit unveränderten Primitiven, Materialankern und vorberechneten
 Posen der gepinnten Grafik-/Engine-Versionen. Routineänderung ohne neues

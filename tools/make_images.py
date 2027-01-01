@@ -109,7 +109,7 @@ def studio(folder):
     scenery += [{"model": n, "x": -200 + 1.55 * (i % 6), "z": 60.0 * (i // 6), "turn": 190.0} for i, n in enumerate(FIGURES)]  # Gruppenbild
     scenery += [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": float(turn)} for n, turn in HOUSES.items()]
     scenery += [{"model": f"belagerung-{device}-{stage}", "x": x + (stage - 2) * SIEGE_SPACING,
-                 "z": SIEGE_Z, "turn": 215.0} for device, x in SIEGE_ROWS.items() for stage in range(1, 4)]
+                 "z": SIEGE_Z, "turn": {"blide": 257.0, "sturmleiter": 195.0}.get(device, 215.0)} for device, x in SIEGE_ROWS.items() for stage in range(1, 4)]
     level = json.loads((ROOT / "levels/adorf.json").read_text(encoding="utf-8"))
     level["authored"] = list(things)
     look = level["world"]["landscape"]
