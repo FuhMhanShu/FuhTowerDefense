@@ -67,6 +67,13 @@ Die festen Kampagnennächte bleiben bestehen. Für Version 1.0 ist zusätzlich [
   `balance.json` gehört deshalb in beide Dateien.
 - **Abstand:** `spawnOf()` in `waves.hpp` setzt `SpawnRequest::space`: 1 m, Tank 1,8 m, König 3 m. Den Rest macht die Engine
   ([Mengen und Schwärme](https://github.com/FuhMhanShu/FuhGameEngine/blob/main/docs/concepts/game-logic.md#mengen-und-schwärme)).
-- **Obergrenze:** 500 Gegner je Nacht in `balance.json`, 512 Figuren gleichzeitig in der Engine.
+- **Obergrenze:** 4000 Gegner je Nacht in `balance.json`, 4096 Figuren gleichzeitig in der Engine.
+- **Ferne Modelle:** Jeder Untote hat eine zweite Fassung mit 280 bis 600 statt 2.200 bis 3.700 Dreiecken, die ab etwa 20 m zu sehen ist.
+  Sie entsteht aus derselben Form mit gröberem Raster (`farVoxel` in `zombie.hpp`). Wer einen Gegner baut, gibt `ModelMesh::distant` mit;
+  `models_test` prüft Größe, Bilder und Dreiecke.
 - **Gemessen** mit Mauern und vier Türmen in Adorf, auf einem Server ohne Grafikkarte: 400 Zombies kosten im Mittel 2,6 ms je Takt, im
   langsamsten 5,1 ms. 16,7 ms wären erlaubt. Wie flüssig das Bild auf echter Hardware ist, muss noch gemessen werden.
+- **Viele hundert:** 2000 Zombies liefen in Adorf gleichzeitig, der Spieltakt lag auf demselben Server bei rund 8 ms. Die Nächte der Kampagne
+  bleiben kleiner. Auf Raspberry Pi 5 und echter Grafikkarte ist das nicht gemessen.
+
+![400 Untote auf dem Marktplatz von Adorf, ein Testlauf](../images/grosse-horde.jpg)

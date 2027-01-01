@@ -215,6 +215,29 @@ int main() {
     ok &= check("fass", {towerdefense::trapmodels::barrelArmed()}, 800);
     ok &= check("fassplatz", {towerdefense::trapmodels::barrelSite()}, 1500);
     ok &= check("graben", {towerdefense::barriers::ditch()}, 2500);
+    // Ferne Fassungen der Untoten: gleich viele Bilder, wenige Dreiecke, Füße am selben Boden, ungefähr gleich groß.
+    {
+        std::set<std::string> sparse;
+        for (const auto& model : towerdefense::gameModels()) {
+            if (model.distant.empty()) continue;
+            sparse.insert(model.name);
+            const auto count = [](const auto& mesh) { return mesh.indices.size() / 3; };
+            const auto reach = [](const auto& mesh, std::size_t axis, float sign) {
+                float most = -1e9f;
+                for (std::size_t v = 0; v < mesh.vertexCount(); ++v) most = std::max(most, sign * mesh.vertices[v * fuhgl::render::MeshData::kFloatsPerVertex + axis]);
+                return most;
+            };
+            bool fine = model.distant.size() == model.frames.size() && count(model.distant[0]) >= 80 && count(model.distant[0]) <= 620;
+            for (std::size_t i = 0; fine && i < model.frames.size(); ++i)
+                for (std::size_t axis = 0; axis < 3; ++axis)
+                    for (const float sign : {1.f, -1.f}) fine = fine && std::abs(reach(model.distant[i], axis, sign) - reach(model.frames[i], axis, sign)) < .16f;
+            if (model.name.find("transition") == std::string::npos) std::cout << "fern " << model.name << ": " << count(model.frames[0]) << " -> " << count(model.distant[0]) << " Dreiecke\n";
+            if (!fine) std::cerr << model.name << ": ferne Fassung passt nicht\n";
+            ok &= fine;
+        }
+        for (const char* name : {"zombie", "zombie-farmer", "zombie-monk", "zombie-maid", "zombie-guard", "thrower", "runner", "tank", "crawler", "plague", "knight", "digger", "torchbearer", "hound"})
+            for (const char* clip : {"", "-death", "-attack"}) ok &= sparse.count(std::string(name) + clip) == 1;
+    }
     // Mauerwerk: eigene Teile mit Texturkoordinaten, deutlich leichter als Fugen aus Dreiecken.
     for (const auto& wall : {towerdefense::tower::mesh().surface, towerdefense::props::baseParts().surface, towerdefense::barriers::stoneWall().surface,
                              towerdefense::barriers::stoneWall(true).surface}) {

@@ -243,10 +243,10 @@ inline Vec3 plaguePaint(const Vec3& p, const Vec3& colour) {
 }
 
 /// Gang, Sterben und Angriff eines Körpers; geformt wird er nur einmal.
-struct Set { Frames walk, die, attack; std::array<std::vector<fuhgame::project::ModelSocket>, 3> sockets{}; }; ///< sockets: wo sie etwas tragen kann, worn.hpp
+struct Set { Frames walk, die, attack, farWalk, farDie, farAttack; std::array<std::vector<fuhgame::project::ModelSocket>, 3> sockets{}; }; ///< sockets: wo sie etwas tragen kann, worn.hpp
 inline void grow(Set& set, float scale) { ///< Netze und Haltepunkte
     if (scale == 1.f) return;
-    for (auto* frames : {&set.walk, &set.die, &set.attack})
+    for (auto* frames : {&set.walk, &set.die, &set.attack, &set.farWalk, &set.farDie, &set.farAttack})
         for (auto& mesh : *frames)
             for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex)
                 for (std::size_t k = 0; k < 3; ++k) mesh.vertices[v + k] *= scale;
@@ -257,15 +257,23 @@ inline void grow(Set& set, float scale) { ///< Netze und Haltepunkte
         }
 }
 inline Set animate(const Body& body, Paint paint, float scale = 1.f, Poses walk = zombie::walk, Poses die = zombie::die, Poses attack = zombie::attack) {
-    auto model = lighten(body.flesh.build(zombie::voxel, paint), zombie::tolerance, true);
-    for (const auto& gear : body.gear) {
-        sc::append(model.mesh, gear.part.data);
-        for (std::size_t v = 0; v < gear.part.data.vertexCount(); ++v) {
-            model.joints.insert(model.joints.end(), {decltype(model.joints)::value_type(gear.joint), 0, 0, 0});
-            model.weights.insert(model.weights.end(), {1.f, 0.f, 0.f, 0.f});
+    const auto whole = [&](bool far) {
+        auto model = far ? lighten(body.flesh.build(zombie::farVoxel, paint), zombie::farTolerance, true) : lighten(body.flesh.build(zombie::voxel, paint), zombie::tolerance, true);
+        fuhgl::render::ReduceOptions rough;
+        rough.tolerance = .02f;
+        for (const auto& gear : body.gear) {
+            const auto part = far ? fuhgl::render::reduceMesh(gear.part.data, rough) : gear.part.data;
+            sc::append(model.mesh, part);
+            for (std::size_t v = 0; v < part.vertexCount(); ++v) {
+                model.joints.insert(model.joints.end(), {decltype(model.joints)::value_type(gear.joint), 0, 0, 0});
+                model.weights.insert(model.weights.end(), {1.f, 0.f, 0.f, 0.f});
+            }
         }
-    }
-    Set set{zombie::posed(model, 14, walk, 14.f), zombie::posed(model, 10, die, 9.f), zombie::posed(model, 10, attack, 9.f)};
+        return model;
+    };
+    const auto model = whole(false), far = whole(true);
+    Set set{zombie::posed(model, 14, walk, 14.f), zombie::posed(model, 10, die, 9.f), zombie::posed(model, 10, attack, 9.f),
+            zombie::posed(far, 14, walk, 14.f), zombie::posed(far, 10, die, 9.f), zombie::posed(far, 10, attack, 9.f)};
     const auto places = worn::measured(model);
     set.sockets = {worn::sockets(places, 14, walk, 14.f), worn::sockets(places, 10, die, 9.f), worn::sockets(places, 10, attack, 9.f)};
     grow(set, scale);
@@ -281,6 +289,7 @@ inline std::vector<fuhgame::runtime::Model> models() {
         all.push_back(Model{name + "-death", std::move(set.die), 0.f});
         all.push_back(Model{name + "-attack", std::move(set.attack), 0.f});
         for (std::size_t clip = 0; clip < 3; ++clip) all[all.size() - 3 + clip].sockets = std::move(set.sockets[clip]);
+        all[all.size() - 3].distant = std::move(set.farWalk), all[all.size() - 2].distant = std::move(set.farDie), all.back().distant = std::move(set.farAttack);
     };
     add("zombie-farmer", animate(farmer(), clothPaint), 1.1f);
     add("zombie-monk", animate(monk(), palePaint), 1.1f);
@@ -293,7 +302,7 @@ inline std::vector<fuhgame::runtime::Model> models() {
     // Der Gruftherr (crypt.hpp): derselbe Ritter, größer und in schwarzem Eisen.
     auto lord = rider;
     grow(lord, 1.25f);
-    for (auto* frames : {&lord.walk, &lord.die, &lord.attack})
+    for (auto* frames : {&lord.walk, &lord.die, &lord.attack, &lord.farWalk, &lord.farDie, &lord.farAttack})
         for (auto& mesh : *frames)
             for (std::size_t v = 0; v + 10 < mesh.vertices.size(); v += fuhgl::render::MeshData::kFloatsPerVertex) {
                 float* colour = &mesh.vertices[v + 6];

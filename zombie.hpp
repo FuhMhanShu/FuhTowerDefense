@@ -27,6 +27,7 @@ inline std::vector<sc::Bone> bones() {
 }
 
 constexpr float voxel = .0125f, tolerance = .0024f; // Raster und erlaubte Abweichung aller Untoten; feiner als ein Finger
+constexpr float farVoxel = .04f, farTolerance = .010f; // dieselbe Form für die Ferne (ab etwa 20 m): Knöpfe, Zähne und Finger verschwinden im groben Raster
 
 const Vec3 skin{.43f, .55f, .32f}, blotch{.36f, .46f, .27f}, rot{.26f, .33f, .18f}, shirt{.44f, .36f, .24f}, trousers{.13f, .16f, .23f},
     leather{.10f, .07f, .05f}, metal{.55f, .47f, .25f}, hair{.08f, .06f, .04f}, flesh{.36f, .04f, .04f},
@@ -282,6 +283,11 @@ inline std::vector<fuhgl::render::MeshData> posed(const sc::Model& model, int co
         frames.push_back(std::move(mesh));
     }
     return frames;
+}
+
+/// Der ganze Körper, nah oder für die Ferne.
+inline sc::Model body(bool far = false) {
+    return far ? lighten(sculpt().build(farVoxel, paint), farTolerance, true) : lighten(sculpt().build(voxel, paint), tolerance, true);
 }
 
 inline std::vector<fuhgl::render::MeshData> dieFrames(int count, float voxel) {

@@ -79,6 +79,11 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames6 = job([] { return horde_models::kingWalk(); });
     auto frames7 = job([] { return horde_models::kingDie(); });
     auto frames8 = job([] { return horde_models::kingAttack(); });
+    auto distant = job([] { // dieselben Haltungen mit wenigen Dreiecken, für die große Menge in der Ferne
+        const auto body = zombie::body(true);
+        return std::array{zombie::posed(body, 16, zombie::walk, 16.f), zombie::posed(body, 10, zombie::die, 9.f), zombie::posed(body, 12, zombie::attack, 11.f),
+                          horde_models::throwerWalk(14, true), horde_models::throwerDie(10, true), horde_models::throwerThrow(16, true)};
+    });
     auto frames9 = job([] { return tower::shootFrames(12); });
     auto frames10 = job([] { return weapons::catapultFrames(10); });
     auto snipers = job([] { return tower::shootFrames(12, .016f, true); });
@@ -247,6 +252,8 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"cow-brown", farm::cow(true), 0.f},
             Model{"sheep", farm::sheep(), 0.f},
             Model{"chickens", farm::chickens(), 0.f}};
+    auto sparse = distant.get();
+    for (std::size_t i = 0; i < sparse.size(); ++i) models[i].distant = std::move(sparse[i]); // Zombie und Werfer: Gang, Sterben, Angriff
     { // Auch der einfache Zombie kann etwas tragen (worn.hpp), gemessen an einem groben Abdruck
         const auto places = worn::measured(zombie::sculpt().build(.03f, zombie::paint));
         models[0].sockets = worn::sockets(places, 16, zombie::walk, 16.f);
