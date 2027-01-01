@@ -37,6 +37,9 @@ int main() {
     built.clear();
     for (int i = 1; i <= 4; ++i) built["tower-slot-" + std::to_string(i)] = {magicTower, 0};
     for (const auto& goal : ki::towerGoals(expert, built, {}, taste)) check(goal.steps[1] != "tower-3", "der Profi baut nie mehr Magie, als das Mana trägt");
+    built = {{"tower-slot-1", {0, 0}}};
+    goals = ki::towerGoals(expert, built, {}, taste);
+    check(!goals.empty() && goals[0].id.back() == '+', "der Profi stellt erst einen zweiten Turm, statt auf Stufe 2 zu sparen");
     for (int type = 0; type < int(towerTypes.size()); ++type)
         for (int level = 1; level < towerLevels; ++level) check(ki::worth(type, level, -1) > ki::worth(type, level - 1, -1), "jede Stufe ist mehr wert");
 

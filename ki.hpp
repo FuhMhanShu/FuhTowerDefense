@@ -70,7 +70,7 @@ inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::
                     if (kind == magicTower && mages >= 2) continue; // mehr trägt das Mana nicht
                     int same = 0;
                     for (const auto& [other, tower] : built) same += tower.type == kind;
-                    const float gain = worth(kind, 0, -1) / float(towerPrice(kind, int(built.size()))) / (1.f + .35f * float(same));
+                    const float gain = 2.f * worth(kind, 0, -1) / float(towerPrice(kind, int(built.size()))) / (1.f + .35f * float(same)); // ein neuer Platz deckt auch einen neuen Winkel ab
                     if (gain > value) value = gain, type = kind;
                 }
             }
