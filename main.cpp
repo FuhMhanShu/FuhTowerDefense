@@ -163,7 +163,7 @@ int main(int argc, char** argv) {
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
-        if (towerdefense::ki::finished()) lines.front() = "KI fertig"; // darauf wartet tools/ki_spieler.py
+        if (towerdefense::ki::finished()) lines.front() = "KI fertig"; // Protokoll: darauf wartet tools/ki_spieler.py
         if (towerdefense::onLand(registry)) {
             lines.push_back(towerdefense::landText(registry));
             if (const auto task = towerdefense::landTask(registry); !task.empty()) lines.push_back(task);
