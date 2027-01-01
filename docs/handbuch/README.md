@@ -39,7 +39,7 @@ Der allererste Start dauert länger, danach geht es schneller.
 
 | Phase | Dauer | Was du tust |
 | --- | --- | --- |
-| **Tag** | 150 Sekunden | Kisten, Gräber und die Höhle plündern, bauen, reparieren |
+| **Tag** | 240 Sekunden | Kisten, Gräber und die Höhle plündern, bauen, reparieren |
 | **Dämmerung** | 10 Sekunden | Der erste Gegner ist unterwegs. Mauern und Fallen lassen sich nicht mehr bauen |
 | **Nacht** | bis der letzte Gegner weg ist | Türme bauen und ausbauen geht weiter, dazu Tore öffnen und Fallen auslösen |
 

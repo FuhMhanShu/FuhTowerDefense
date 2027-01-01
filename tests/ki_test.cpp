@@ -43,6 +43,8 @@ int main() {
     for (int type = 0; type < int(towerTypes.size()); ++type)
         for (int level = 1; level < towerLevels; ++level) check(ki::worth(type, level, -1) > ki::worth(type, level - 1, -1), "jede Stufe ist mehr wert");
 
+    check(ki::worth(magicTower, 2, -1, 2) < .6f * ki::worth(magicTower, 2, -1, 1), "zwei Magietürme teilen sich das Mana");
+
     ki::Player one;
     one.profile = &normal;
     check(ki::buy(one, {{"tower-slot-1+", {"a", "b"}}}, "vorher") && one.hands.size() == 2 && one.trying == "tower-slot-1+", "ein Kauf beginnt");

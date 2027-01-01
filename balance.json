@@ -4,7 +4,7 @@
   "towers": {
     "health": [110, 180, 280, 380, 500],
     "manaMax": 100,
-    "manaPerSecond": 7,
+    "manaPerSecond": 12,
     "archer": {
       "minRange": 0,
       "speed": 45,

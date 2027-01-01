@@ -8,7 +8,16 @@
 4. Bleibt Zeit, das nahe Grab plündern. Die Höhle bringt am meisten, kostet aber ein Viertel von Wilmas Leben.
 5. **N** drücken. In Nacht 1 kommen nur einfache Zombies, aber über siebzig davon.
 
+## Zwei Seiten
+
+![Pfeile zeigen beide Wege](../images/zwei-seiten.jpg)
+
+In Adorf kommt die Horde ab der zweiten Nacht auch aus der Gasse im Süden, zuerst jeder Fünfte, später fast jeder Dritte. Am Tag zeigen Pfeile beide Wege.
+Dieser Weg führt an der vorderen Mauer vorbei. Die Bauplätze am Markt und vor der Basis decken beide. Anführer und Zombie-Katapulte bleiben auf der Hauptstraße.
+
 ## Was hält, was nicht
+
+> Gemessen vor der Bauzeit, der zweiten Seite und den zäheren Nächten (01.01.2027). Heute ist es überall schwerer, neue Zahlen folgen.
 
 Der automatische Test spielt jede Aufstellung über fünf Nächte. So viele der 40 Leben bleiben übrig:
 

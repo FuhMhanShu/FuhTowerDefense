@@ -20,6 +20,25 @@ Einen fertigen Turm anklicken und dann auf die Karte baut ihn aus, auch nachts: 
 
 Am Morgen sind alle Türme wieder heil. Ein Ausbau repariert sofort. Ein zerstörter Turm ist weg, sein Platz ist wieder frei.
 
+## Bauen dauert
+
+Was du bezahlst, steht erst als Baustelle da. Zwei Bautrupps arbeiten der Reihe nach, der Rest wartet.
+
+![Ein Turm im Gerüst, oben links die Restzeit](../images/baustelle.jpg)
+
+| Bau | Sekunden |
+| --- | --- |
+| Turm | 10 |
+| Ausbau auf Stufe 2, 3, 4, 5 | 12, 16, 22, 28 |
+| Zaun, Palisade, Steinmauer | 3, 5, 8 |
+| Graben, Öl einfüllen | 5, 4 |
+| Falle | 5 |
+| Reparatur einer Mauer | 3 |
+
+- **Im Bau** schießt ein Turm nicht, auch nicht beim Ausbau. Eine Mauer ist erst schwach und wird mit der Arbeit fester. Eine Falle ist noch nicht scharf.
+- **Wilma hilft:** Steht sie in der Nähe und kämpft nicht, geht es doppelt so schnell.
+- **Nachts ausbauen** geht, aber der Turm fehlt dir so lange.
+
 ## Stufe 4 und 5
 
 Nach Stufe 3 wählst du bei Armbrust und Katapult **eine von zwei Richtungen**. Sie gilt für diesen Turm bis zum Schluss und kostet außer Gold auch Eisen.
