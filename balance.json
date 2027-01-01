@@ -493,7 +493,24 @@
     ]
   },
   "build": {"crews": 2, "help": 2, "tower": [10, 12, 16, 22, 28], "wall": [3, 5, 8], "ditch": [5, 4], "trap": 5, "repair": 3},
-  "sides": {"adorf": {"from": "zombie-spawn-2", "share": [0, 0.2, 0.25, 0.3, 0.3]}},
+  "sides": {
+    "adorf": {"from": "zombie-spawn-2", "share": [0, 0.2, 0.25, 0.3, 0.3]},
+    "osterburg": {"from": "zombie-spawn-2", "share": [0, 0.3, 0.35, 0.4, 0.4]},
+    "markneukirchen": {"from": "zombie-spawn-2", "share": [0, 0.1, 0.15, 0.2, 0.2]},
+    "elsterberg": {"from": "zombie-spawn-2", "share": [0, 0.3, 0.35, 0.4, 0.4]},
+    "syrau": {"from": "zombie-spawn-2", "share": [0, 0.15, 0.2, 0.2, 0.2]},
+    "greiz": {"from": "zombie-spawn-2", "share": [0.2, 0.3, 0.35, 0.4, 0.4]},
+    "voigtsberg": {"from": "zombie-spawn-2", "share": [0.1, 0.1, 0.15, 0.2, 0.2]},
+    "mylau": {"from": "zombie-spawn-2", "share": [0.1, 0.1, 0.15, 0.2, 0.2]},
+    "poehl": {"from": "zombie-spawn-2", "share": [0.15, 0.25, 0.3, 0.3, 0.35]},
+    "plauen": {"from": "zombie-spawn-2", "share": [0, 0.05, 0.1, 0.1, 0.15]},
+    "schneckenstein": {"from": "zombie-spawn-2", "share": [0.1, 0.1, 0.1, 0.15, 0.15]},
+    "schoeneck": {"from": "zombie-spawn-2", "share": [0.1, 0.1, 0.15, 0.2, 0.2]},
+    "erlbach": {"from": "zombie-spawn-2", "share": [0.1, 0.1, 0.1, 0.15, 0.15]},
+    "aschberg": {"from": "zombie-spawn-2", "share": [0.1, 0.15, 0.2]},
+    "landwuest": {"from": "zombie-spawn-2", "share": [0.1, 0.15, 0.2]},
+    "badelster": {"from": "zombie-spawn-2", "share": [0.1, 0.15, 0.2]}
+  },
   "tutorialNight": [{"at": 0, "zombie": 5}, {"at": 10, "zombie": 7}, {"at": 22, "zombie": 6, "runner": 2}],
   "walls": {
     "ditchFill": 900,

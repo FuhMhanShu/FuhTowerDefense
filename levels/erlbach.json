@@ -48,6 +48,28 @@
       }
     },
     {
+      "id": "zombie-spawn-2",
+      "prefabAsset": "spawn_point",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -16.25,
+          14.34,
+          152.75
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
       "id": "waypoint-1",
       "prefabAsset": "waypoint",
       "variantAsset": null,
@@ -3686,7 +3708,8 @@
           "z": 154.67,
           "radius": 7.4
         }
-      ]
+      ],
+      "walkAll": true
     }
   },
   "logic": {

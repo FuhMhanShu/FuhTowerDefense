@@ -36,6 +36,10 @@
 #include "weapons.hpp"
 #include "zombie.hpp"
 
+#include <functional>
+#include <iterator>
+#include <fstream>
+#include <sstream>
 #include <fuhgame/project/native_modules.hpp>
 #include <fuhgame/runtime/spawn.hpp>
 
@@ -62,6 +66,17 @@ inline void standing(fuhgame::project::ModelMesh& model) {
     else if (is({"field-tools", "beet", "sandkasten", "garden", "waescheleine", "schaukel", "wall-site", "fence", "palisade", "stone-wall", "gate", "iron-gate", "ditch", "oil-ditch",
              "stumpf", "boulder-site", "boulder-armed", "barrel-site", "barrel-armed", "graves", "chest"})) model.stand = ModelStand::Lean;
     else if (model.name == "lantern") model.stand = ModelStand::Follow; // steht neben dem Weg
+}
+
+/// Woran die Modelle außer am Programm hängen: Größen aus balance.json und die Häuser von Milmesgrund. Wer in gameModels()
+/// einen weiteren Spielwert benutzt, trägt ihn hier ein, sonst zeigt das Spiel Modelle von gestern.
+inline std::string modelValues() {
+    std::ostringstream out;
+    for (const auto& type : towerTypes) for (const auto& level : type.levels) out << level.splash << ' ';
+    for (const auto& kind : trapKinds) out << kind.radius << ' ';
+    std::ifstream houses(siedlung::file(), std::ios::binary);
+    out << std::hash<std::string>{}(std::string{std::istreambuf_iterator<char>(houses), {}});
+    return out.str();
 }
 
 inline std::vector<fuhgame::runtime::Model> gameModels() {

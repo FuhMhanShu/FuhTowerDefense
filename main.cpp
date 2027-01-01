@@ -39,6 +39,7 @@
 #endif
 
 #include <fuhgame/host/desktop.hpp>
+#include <fuhgame/hud/picture_cache.hpp>
 #include <fuhgame/project/model_cache.hpp>
 #include <fuhgame/project/project_export.hpp>
 #include <fuhgame/runtime/save_game.hpp>
@@ -158,10 +159,9 @@ int main(int argc, char** argv) {
 #ifdef TD_KONZEPT
     module.models = towerdefense::konzept::models; // nur für Konzeptgrafiken
 #else
-    // Rund zehn Sekunden Rechenzeit: nur einmal je Programmstand und balance.json, danach aus dem Datenordner.
+    // Rund zehn Sekunden Rechenzeit: nur einmal je Programmstand, danach aus dem Datenordner.
     const auto store = runtime::saveGameDirectory("fuh-tower-defense") / "cache" / "models.bin";
-    const auto key = project::fileStamp(project::executablePath(argv[0])) + ' ' + project::fileStamp(folder / "balance.json") +
-                     ' ' + project::fileStamp(towerdefense::siedlung::file());
+    const auto key = project::fileStamp(project::executablePath(argv[0])) + ' ' + towerdefense::modelValues();
     module.models = [store, key] { return project::cachedModels(store, key, towerdefense::gameModels); };
 #endif
     module.readout = [](const entity::Registry& registry) {
@@ -201,11 +201,15 @@ int main(int argc, char** argv) {
         return lines;
     };
     module.hud = towerdefense::explainedHud; // die Textzeilen oben bleiben für Protokoll, Tests und Editor
-    module.hudPictures = [art = folder / "assets/hud"] {
-        auto all = towerdefense::hudart::pictures();
-        towerdefense::hudart::itemPictures(all);
-        towerdefense::hudart::itemShots(all); // wo es ein Modell gibt, zeigt das Fach das Modell
-        towerdefense::storyart::pictures(all);
+    const auto drawings = runtime::saveGameDirectory("fuh-tower-defense") / "cache" / "pictures.bin"; // gezeichnet nur einmal je Programmstand
+    module.hudPictures = [art = folder / "assets/hud", drawings, stamp = project::fileStamp(project::executablePath(argv[0]))] {
+        auto all = hud::cachedPictures(drawings, stamp, [] {
+            auto drawn = towerdefense::hudart::pictures();
+            towerdefense::hudart::itemPictures(drawn);
+            towerdefense::hudart::itemShots(drawn); // wo es ein Modell gibt, zeigt das Fach das Modell
+            towerdefense::storyart::pictures(drawn);
+            return drawn;
+        });
         for (const char* name : {"reisekarte", "aspekte", "wilma", "tafel-chronik", "tafel-sturm", "tafel-glocke", "tafel-enthuellung", "tafel-wahl", "tafel-entlassen", "tafel-horn", "tafel-epilog"}) // Grund der Tafeln, von tools/make_map.py und tools/make_inventory_art.py
             if (auto picture = hud::loadHudPicture((art / (std::string(name) + ".png")).string(), name)) all.push_back(std::move(*picture));
             else std::cerr << "assets/hud/" << name << ".png fehlt, die Tafel bleibt leer\n";
