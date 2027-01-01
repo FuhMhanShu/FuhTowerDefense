@@ -37,6 +37,63 @@ Bilder aller Modelle zeigt das [Handbuch](../handbuch/README.md).
 
 `tests/models_test.cpp` hält die Obergrenzen fest.
 
+## Belagerungsgeräte
+
+Die vier Geräte in `siegemodels.hpp` sind eigenständige **Modell- und Klangbausteine**,
+noch keine spielbaren Einheiten. Das vorhandene Zombie-Katapult bleibt unverändert.
+Der Modellursprung sitzt auf dem Boden, die Vorderseite zeigt nach −Z.
+
+| Gerät | Stufe 1 | Stufe 2 | Stufe 3 | Aktionsclip |
+| --- | --- | --- | --- | --- |
+| Blide | freies A-Gestell, beweglicher Arm und Gegengewicht | höheres Gestell, verstärktes Gegengewicht | Eisenlager und Winde | Wurfarm und Schleuder schwingen, Gegengewicht hängt frei |
+| Rammbock | fahrbares offenes Gestell | geneigtes Holzdach und Verstrebung | Eisenverkleidung, Reifräder und Seitenschutz | Balken und Aufhängungen stoßen vor und zurück |
+| Sturmleiter | hölzerne Holme und Sprossen | längere Leiter, Eisenbeschläge | weitere Sprossen und Querbeschläge | Leiter richtet sich um den Fußpunkt auf |
+| Schutzwand | stehender Brettschirm auf Kufen | größere Fläche mit Stoffbespannung | Eisenbeschläge an Oberkante und Querleiste | Schirm neigt sich nach vorn und zurück |
+
+**Modell-API:** `belagerung-<gerät>-<1|2|3>` (IDs: `blide`, `rammbock`, `sturmleiter`,
+`schutzwand`), dazu jeweils `-aktion` als 16 vorberechnete Einzelbilder. Bild 0
+und 15 sind die Ruhepose. Die Clips bewegen nur das Modell; sie erzeugen keine
+Geschosse, Treffer, Kollisionen, Ressourcen, Gegner oder Regeln. Kein automatischer
+Klangtrigger; dafür stehen die [Klangereignisse](audio.md#belagerungsgeräte) bereit.
+
+| Gerät | Dreiecke pro Bild (Stufe 1 / 2 / 3) |
+| --- | ---: |
+| Blide | 220 / 268 / 328 |
+| Rammbock | 696 / 768 / 984 |
+| Sturmleiter | 264 / 360 / 444 |
+| Schutzwand | 108 / 120 / 144 |
+
+Alle 24 Katalogeinträge bleiben unter 1.200 Dreiecken je Bild und die gesamten
+Vertex- und Indexrohdaten brauchen rund 5,85 MiB. Brettfugen, Maserung und
+Eisenstruktur kommen wie bei anderen Modellen aus den bestehenden Relieftexturen.
+Eine FPS-Messung auf dem Raspberry Pi 5 steht aus.
+
+**Prüfen:** `cmake --build build --target siegemodels_test && build/siegemodels_test`
+prüft Stufen, Materialanker, Bewegung, Bodenkontakt, Indizes, Geometriebudget
+und Speicherbedarf. Die Studio-Reihen erzeugt
+`python3 tools/make_images.py belagerung` (vier Geräte, jeweils Stufen 1 bis 3
+von links nach rechts).
+
+### Studio-Aufnahmen
+
+Echte Spielbilder (hohe Grafikqualität, Linux/EGL mit Software-Rendering),
+jeweils Stufe 1, 2 und 3 von links nach rechts:
+
+![Blide: alle drei Baustufen](../images/belagerung-blide.jpg)
+![Rammbock: alle drei Baustufen](../images/belagerung-rammbock.jpg)
+![Sturmleiter: alle drei Baustufen](../images/belagerung-sturmleiter.jpg)
+![Schutzwand: alle drei Baustufen](../images/belagerung-schutzwand.jpg)
+
+**Herkunft/Prüfstatus (2027-01-01, Basis 9bdd671):** eigenständig erstellte
+Modellgeometrie mit unveränderten Primitiven, Materialankern und vorberechneten
+Posen der gepinnten Grafik-/Engine-Versionen. Routineänderung ohne neues
+technisches Verfahren; daher keine gesonderte Patentrecherche. Keine neuen
+externen Assets, Abhängigkeiten oder Lizenzänderungen. Die Klangereignisse
+verweisen ausschließlich auf bereits katalogisierte Aufnahmen
+(`tools/audio/herkunft.json`, [CREDITS](../../CREDITS.md)).
+Die kommerzielle Freigabe und Prüfung der bestehenden Engine-Lizenzen bleiben
+wie bisher beim Eigentümer ([LICENSING](../../LICENSING.md)); dies ist keine FTO-Freigabe.
+
 ## Bewegungen (S6.1)
 
 Wilmas Skelett wird wie bisher beim Start in fertige Mesh-Bilder umgerechnet. Die

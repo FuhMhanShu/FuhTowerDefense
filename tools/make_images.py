@@ -34,6 +34,11 @@ HOUSES = {"farmhouse": 0, "barn": 0, "stable": 0, "windmill": 0, "castle-keep": 
           "ruin-tower": 0, "ruin-tower-rebuilt": 0, "hunger-tower": 0, "ruin-palas": 0, "ruin-chapel": 0, "ruin-well": 0}
 SMALL = ["lantern", "torch", "haystack", "hay-cart", "field-tools", "garden", "scarecrow", "apple-tree", "cow", "cow-brown", "sheep", "chickens",
          "villager", "villager-woman", "stag-walk", "deer", "dog-walk", "wohnmobil", "siege", "riesengeige", "musikpavillon", "drei-kreuze"]
+# Separate Studio-Plätze: drei Stufen je Gerät in einer Reihe, außerhalb der
+# vorhandenen Ausstellungsstücke. Nur das Fotostudio wird verändert.
+SIEGE_ROWS = {"blide": -240, "rammbock": -80, "sturmleiter": 80, "schutzwand": 240}
+SIEGE_Z = -260
+SIEGE_SPACING = 4.8
 HUGE = ["hunter", "giant", "topasfelsen", "hoher-stein", "dorflinde", "brunnenhaus", "berghuette", "blumenwiese"]
 
 
@@ -103,6 +108,8 @@ def studio(folder):
     scenery = [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": 20.0 if n.startswith("villager") else 200.0} for n in [HELD, *FIGURES, *SMALL, *HUGE]]
     scenery += [{"model": n, "x": -200 + 1.55 * (i % 6), "z": 60.0 * (i // 6), "turn": 190.0} for i, n in enumerate(FIGURES)]  # Gruppenbild
     scenery += [{"model": n, "x": spot(n)[0], "z": spot(n)[1], "turn": float(turn)} for n, turn in HOUSES.items()]
+    scenery += [{"model": f"belagerung-{device}-{stage}", "x": x + (stage - 2) * SIEGE_SPACING,
+                 "z": SIEGE_Z, "turn": {"blide": 257.0, "sturmleiter": 195.0}.get(device, 215.0)} for device, x in SIEGE_ROWS.items() for stage in range(1, 4)]
     level = json.loads((ROOT / "levels/adorf.json").read_text(encoding="utf-8"))
     level["authored"] = list(things)
     look = level["world"]["landscape"]

@@ -294,7 +294,12 @@ int main() {
     }
     ok &= check("kuh", towerdefense::farm::cow(false), 2500);
     ok &= check("schafe", towerdefense::farm::sheep(), 3200);
+    std::set<std::string> registeredSiege;
     for (const auto& model : towerdefense::gameModels()) {
+        if (model.name.rfind("belagerung-", 0) == 0) {
+            ok &= registeredSiege.insert(model.name).second && !model.materials.empty() &&
+                  model.solid == fuhgame::project::ModelSolid::No;
+        }
         for (const char* name : {"villager", "villager-woman", "cow", "cow-brown", "sheep-one", "deer", "stag", "dog"})
             if (model.name == std::string(name) + "-walk") ok &= check(model.name.c_str(), model.frames, 2800) && model.stride > 0.f;
         // Auch die einzelnen Animationsbilder müssen gültig und klein bleiben, nicht nur das erste.
@@ -322,6 +327,9 @@ int main() {
             if (!valid) { std::cerr << "NPC-Animationsbild ungültig: " << model.name << '\n'; ok = false; }
         }
     }
+    for (const auto& model : towerdefense::siegemodels::models())
+        ok &= registeredSiege.count(model.name) == 1;
+    ok &= registeredSiege.size() == 24;
     ok &= check("apfelbaum", {towerdefense::farm::fruitTree(false)}, 3000);
     // reduceMesh behält Gelenke: Der Zombie bewegt sich und ist leichter als der Rohling.
     const auto raw = towerdefense::zombie::sculpt().build(.016f, towerdefense::zombie::paint);

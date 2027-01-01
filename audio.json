@@ -18,6 +18,14 @@
     "finale": {"file": "assets/audio/musik/finale.ogg", "gain": 1.05, "fade": 3}
   },
   "sounds": {
+    "belagerung.blide.wurf": {"files": ["assets/audio/katapult-schuss-1.ogg", "assets/audio/katapult-schuss-3.ogg", "assets/audio/katapult-schuss-5.ogg"], "gain": 0.85, "near": 20, "far": 150, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.blide.treffer": {"files": ["assets/audio/katapult-treffer-1.ogg", "assets/audio/katapult-treffer-3.ogg", "assets/audio/katapult-treffer-5.ogg"], "gain": 0.85, "near": 20, "far": 160, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.rammbock.stoss": {"files": ["assets/audio/ramme-1.ogg", "assets/audio/ramme-3.ogg", "assets/audio/ramme-5.ogg"], "gain": 0.95, "near": 20, "far": 170, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.rammbock.knarren": {"files": ["assets/audio/fern-knarren-1.ogg", "assets/audio/fern-knarren-3.ogg"], "gain": 0.55, "near": 9, "far": 65, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.sturmleiter.aufstellen": {"files": ["assets/audio/holz-gebaut-1.ogg", "assets/audio/holz-gebaut-3.ogg", "assets/audio/holz-gebaut-5.ogg"], "gain": 0.65, "near": 10, "far": 75, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.sturmleiter.aufschlag": {"files": ["assets/audio/holz-schlag-2.ogg", "assets/audio/holz-schlag-4.ogg", "assets/audio/holz-schlag-6.ogg"], "gain": 0.75, "near": 10, "far": 90, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.schutzwand.schieben": {"files": ["assets/audio/fern-knarren-2.ogg", "assets/audio/fern-knarren-4.ogg"], "gain": 0.55, "near": 8, "far": 65, "cooldown": 0.2, "pitchSpread": 0.04},
+    "belagerung.schutzwand.treffer": {"files": ["assets/audio/holz-schlag-1.ogg", "assets/audio/holz-schlag-3.ogg", "assets/audio/holz-schlag-5.ogg"], "gain": 0.75, "near": 12, "far": 100, "cooldown": 0.2, "pitchSpread": 0.04},
     "shot.archer-shot": {"files": ["assets/audio/armbrust-schuss-1.ogg", "assets/audio/armbrust-schuss-2.ogg", "assets/audio/armbrust-schuss-3.ogg", "assets/audio/armbrust-schuss-4.ogg", "assets/audio/armbrust-schuss-5.ogg", "assets/audio/armbrust-schuss-6.ogg", "assets/audio/armbrust-schuss-7.ogg", "assets/audio/armbrust-schuss-8.ogg"], "gain": 0.5, "cooldown": 0.04, "far": 95},
     "shot.sniper-shot": {"files": ["assets/audio/scharfschuss-1.ogg", "assets/audio/scharfschuss-2.ogg", "assets/audio/scharfschuss-3.ogg", "assets/audio/scharfschuss-4.ogg", "assets/audio/scharfschuss-5.ogg"], "gain": 0.8, "cooldown": 0.04, "far": 95},
     "shot.catapult-shot": {"files": ["assets/audio/katapult-schuss-1.ogg", "assets/audio/katapult-schuss-2.ogg", "assets/audio/katapult-schuss-3.ogg", "assets/audio/katapult-schuss-4.ogg", "assets/audio/katapult-schuss-5.ogg", "assets/audio/katapult-schuss-6.ogg"], "gain": 0.7, "far": 110},

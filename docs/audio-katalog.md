@@ -28,20 +28,20 @@ Erzeugt von `tools/make_recorded_audio.py --katalog`, nicht von Hand ändern. Wi
 | `armbrust-schuss` | 8 | Abzug aus Holz, Sehne schnellt, Bogen federt, Bolzen zieht ab | 0.6 bis 0.8 s | Mono, 44.1 kHz | `shot.archer-shot` | bolzen, bruch, kenneyrpg, saege, schwung, wm |
 | `scharfschuss` | 5 | Große Standarmbrust: schwerere Mechanik, tiefere Sehne, langer Bolzenzug | 0.8 bis 0.9 s | Mono, 44.1 kHz | `shot.sniper-shot` | bolzen, kenney, kenneyrpg, rpg, saege, schwung, wm |
 | `armbrust-treffer` | 8 | Bolzen schlägt in Leib und Leder | 0.4 bis 0.6 s | Mono, 44.1 kHz | `hit.archer-hit` | bolzen, kenney, nass, thwack |
-| `katapult-schuss` | 6 | Seil spannt, Wurfarm schlägt an den Querbalken, Rahmen schwankt nach | 1.3 bis 1.9 s | Mono, 32/44.1 kHz | `shot.catapult-shot` | bolzen, kenney, kenneyrpg, rpg, schwung, wm |
+| `katapult-schuss` | 6 | Seil spannt, Wurfarm schlägt an den Querbalken, Rahmen schwankt nach | 1.3 bis 1.9 s | Mono, 32/44.1 kHz | `belagerung.blide.wurf`, `shot.catapult-shot` | bolzen, kenney, kenneyrpg, rpg, schwung, wm |
 | `katapult-feuer` | 4 | Wie das Katapult, dazu faucht die brennende Kugel davon | 1.6 bis 2.0 s | Mono, 32/44.1 kHz | `shot.fire-shot` | bolzen, kenney, kenneyrpg, rpg, schwung, wm |
-| `katapult-treffer` | 6 | Fels schlägt ein: Druck im Boden, Bruch, Splitter prasseln nach | 1.1 bis 1.6 s | Mono, 32 kHz | `hit.catapult-hit` | bang, bruch, kenney, mud, rpg, sfx2 |
+| `katapult-treffer` | 6 | Fels schlägt ein: Druck im Boden, Bruch, Splitter prasseln nach | 1.1 bis 1.6 s | Mono, 32 kHz | `belagerung.blide.treffer`, `hit.catapult-hit` | bang, bruch, kenney, mud, rpg, sfx2 |
 | `stein-treffer` | 5 | Geworfener Stein trifft | 0.7 bis 0.9 s | Mono, 32/44.1 kHz | `hit.stone-hit` | bruch, kenney, rpg, sfx2 |
 | `frost-schuss` | 6 | Eis bricht vom Turm, kalte Luft zieht mit | 0.7 s | Mono, 44.1 kHz | `shot.frost-shot` | bruch, kenney, schwung, sfx2 |
 | `frost-treffer` | 6 | Eis splittert auf Körper und Boden | 0.5 bis 1.0 s | Mono, 44.1 kHz | `hit.frost-hit` | bruch, kenney, mud, rpg, sfx2 |
 | `magie-schuss` | 6 | Angestrichenes Glas und Klangschale spannen sich, dann reißt Luft | 1.2 bis 1.3 s | Mono, 44.1 kHz | `shot.magic-shot` | kenney, schwung, vcsl |
 | `magie-treffer` | 6 | Gebundene Kraft entlädt sich: dumpfer Schlag, Glas und Metall schwingen aus | 1.2 bis 1.6 s | Mono, 32/44.1 kHz | `hit.magic-hit` | bruch, kenney, vcsl |
 | `turm-gebaut` | 3 | Zimmerleute: Hammerschläge, Balken rastet ein, Stein setzt sich | 1.7 bis 1.9 s | Mono, 32 kHz | `built.tower` | bruch, kenney, kenneyrpg, rpg, sfx2, wm |
-| `holz-gebaut` | 5 | Pfähle und Latten werden festgeschlagen | 0.9 bis 1.5 s | Mono, 32 kHz | `build.fence`, `build.palisade`, `build.gate` | bruch, kenney, kenneyrpg, sfx2, wm |
+| `holz-gebaut` | 5 | Pfähle und Latten werden festgeschlagen | 0.9 bis 1.5 s | Mono, 32 kHz | `belagerung.sturmleiter.aufstellen`, `build.fence`, `build.palisade`, `build.gate` | bruch, kenney, kenneyrpg, sfx2, wm |
 | `stein-gebaut` | 5 | Quader wird geschoben, setzt auf, Mörtelkelle | 1.4 bis 1.6 s | Mono, 32 kHz | `build.stone-wall` | kenney, owl, rpg, schleif, sfx2, wm |
 | `graben-gebaut` | 4 | Spaten in Erde, Erdreich fällt | 1.6 bis 1.9 s | Mono, 32 kHz | `build.oil-ditch`, `build.ditch` | kenney, messer, mud, rpg, sfx2 |
 | `eisen-gebaut` | 3 | Eisentor wird eingehängt, Kette und Riegel | 1.5 bis 1.6 s | Mono, 44.1 kHz | `build.iron-gate` | kenney, rpg, vcsl, wm |
-| `holz-schlag` | 8 | Hiebe gegen Holz, das federt und splittert | 0.4 bis 1.0 s | Mono, 32 kHz | `struck` | bruch, kenney, kenneyrpg, wm |
+| `holz-schlag` | 8 | Hiebe gegen Holz, das federt und splittert | 0.4 bis 1.0 s | Mono, 32 kHz | `belagerung.sturmleiter.aufschlag`, `belagerung.schutzwand.treffer`, `struck` | bruch, kenney, kenneyrpg, wm |
 | `stein-schlag` | 8 | Hiebe gegen Mauerwerk, Sand rieselt | 0.7 bis 0.9 s | Mono, 32 kHz | `struck.tower`, `struck.stone-wall` | bruch, kenney, rpg, sfx2 |
 | `eisen-schlag` | 7 | Hiebe gegen Eisen, das nachklingt und klappert | 0.9 bis 1.2 s | Mono, 32/44.1 kHz | `struck.iron-gate` | kenney, rpg, vcsl, wm |
 | `holz-bruch` | 4 | Balken brechen, Bretter fallen | 1.4 bis 1.6 s | Mono, 32 kHz | `broken`, `death.ram`, `death.siege` | bruch, kenney, kenneyrpg, wm |
@@ -82,7 +82,7 @@ Erzeugt von `tools/make_recorded_audio.py --katalog`, nicht von Hand ändern. Wi
 | `seuche-platzt` | 4 | Seuchenträger platzt: nass, weich, tropft nach | 1.2 bis 1.4 s | Mono, 32 kHz | `hit.plague-hit` | kenney, mud, nass, tier |
 | `hieb` | 6 | Untote schlagen zu | 0.6 bis 0.8 s | Mono, 32 kHz | `strike` | kenney, kenneyrpg, schwung |
 | `klaue` | 6 | Klauen reißen an Leder und Stoff | 0.5 bis 0.8 s | Mono, 44.1 kHz | `hit.hero-hurt` | kenney, kenneyrpg, schwung |
-| `ramme` | 5 | Rammkopf aus Eisen auf Holz, Kette schlägt nach | 1.3 bis 1.9 s | Mono, 32/44.1 kHz | `strike.ram` | bang, bruch, kenney, kenneyrpg, rpg, wm |
+| `ramme` | 5 | Rammkopf aus Eisen auf Holz, Kette schlägt nach | 1.3 bis 1.9 s | Mono, 32/44.1 kHz | `belagerung.rammbock.stoss`, `strike.ram` | bang, bruch, kenney, kenneyrpg, rpg, wm |
 | `schaufel` | 4 | Spaten sticht zu, Grab bricht auf | 1.0 bis 1.5 s | Mono, 32 kHz | `hit.erd-auf` | bruch, kenney, messer, mud, rpg |
 | `geiger` | 6 | Untoter Geiger: gespielte Violine, Bogen kratzt, Töne liegen knapp daneben | 2.3 bis 2.8 s | Mono, 32 kHz | `voice.fiddler` | vsco |
 | `trommler` | 5 | Untoter Trommler: Rührtrommel mit Seilspannung, im Dreiertakt | 3.9 bis 4.8 s | Mono, 24 kHz | `voice.drummer` | vcsl |
@@ -179,7 +179,7 @@ Erzeugt von `tools/make_recorded_audio.py --katalog`, nicht von Hand ändern. Wi
 | `fern-werkstatt` | 4 | Handwerker irgendwo im Ort: Schmied, Zimmermann, Säge, Karren | 2.6 bis 5.1 s | Mono, 24 kHz | `detail.day` | bolzen, hof, saege, vcsl, wm |
 | `fern-hof` | 4 | Hof in der Nähe: Hennen, Pferd, Schafe | 1.6 bis 2.9 s | Mono, 24 kHz | `detail.day` | hof, stall |
 | `fern-stimmen` | 3 | Marktleute in der Ferne, unverständlich | 5.8 bis 6.0 s | Mono, 24 kHz | `detail.day` | terra |
-| `fern-knarren` | 4 | Holz und Stein arbeiten in der Nacht | 2.2 bis 2.5 s | Mono, 24 kHz | `detail.dusk`, `detail.night`, `detail.cave`, `detail.rain` | kenneyrpg, sfx, wm |
+| `fern-knarren` | 4 | Holz und Stein arbeiten in der Nacht | 2.2 bis 2.5 s | Mono, 24 kHz | `belagerung.rammbock.knarren`, `belagerung.schutzwand.schieben`, `detail.dusk`, `detail.night`, `detail.cave` und 1 weitere | kenneyrpg, sfx, wm |
 | `fern-geroell` | 3 | Unter Tage löst sich irgendwo ein Stein | 2.7 bis 3.0 s | Mono, 24 kHz | `detail.cave`, `detail.cave-versunkene-kapelle`, `detail.day-schneckenstein`, `detail.day-aschberg` | bruch, kenney, rpg |
 | `fern-ahnen` | 3 | Stimmen der Ahnen, kaum zu fassen | 7.2 bis 7.6 s | Mono, 24 kHz | `detail.fog`, `detail.cave-versunkene-kapelle` | chant |
 
