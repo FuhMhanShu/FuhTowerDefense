@@ -3,6 +3,7 @@
 
 #include <fuhgame/hud/game_hud.hpp>
 
+#include <array>
 #include <cmath>
 #include <string>
 #include <utility>

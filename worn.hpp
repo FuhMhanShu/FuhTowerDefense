@@ -6,6 +6,7 @@
 #include "items.hpp"
 #include "wilma.hpp"
 
+#include <array>
 #include <fuhgame/project/model_sockets.hpp>
 
 #include <map>
