@@ -1224,6 +1224,14 @@
     {
       "id": "land-0611-features",
       "path": "assets/geo/land-0611_features.json"
+    },
+    {
+      "id": "sniper-shot",
+      "path": "effects/sniper-shot.vfx.json"
+    },
+    {
+      "id": "hero-blade",
+      "path": "effects/hero-blade.vfx.json"
     }
   ]
 }

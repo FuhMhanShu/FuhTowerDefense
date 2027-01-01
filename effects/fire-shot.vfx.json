@@ -81,6 +81,25 @@
         "blend": "additive",
         "streak": 0.04
       }
+    },
+    {
+      "id": "3-band",
+      "kind": "trail",
+      "start": 0,
+      "end": 20,
+      "size": 1,
+      "intensity": 1.0,
+      "color": [
+        1,
+        0.42,
+        0.08,
+        0.5
+      ],
+      "ribbon": {
+        "seconds": 0.28,
+        "width": 0.5,
+        "blend": "additive"
+      }
     }
   ]
 }

@@ -120,6 +120,7 @@ jobs:
           timeout 240 build/fuh_tower_defense storm --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,${R}key:k,key:h,key:n,wait:2100,go:foe,wait:330,key:q,key:j,key:x,key:f,key:g,key:p,key:u,key:o,until:Tag_2:9000 2>&1 | tee storm.log
           test "$(grep -c "HUD button .*: pressed" storm.log)" = 16
           grep -Eq "^Impact effects: [1-9][0-9]*, failed systems: 0" storm.log # Blitze als Partikel
+          grep -Eq "^Animation marks: [1-9]" storm.log # Wilmas Hieb zieht ein Band
           grep -Eq "^Cues:.* hit.hero-bolt=[1-9].*hit.hero-circle=1 hit.hero-cry=1 hit.hero-gold=1 .*hit.hero-whirl=[1-9].*hit.hero-wind=1" storm.log
           if grep -Eq "Never shown|Unknown model|^No sound" storm.log; then exit 1; fi
           # Reise: Adorf halten, nach Elsterberg ziehen, dort bauen, zurück und wieder hin; beides steht noch.
@@ -180,7 +181,7 @@ jobs:
           test "$(grep "^Hero at" pad.log | head -2 | cut -d' ' -f3 | sort -u | wc -l)" = 2
           # Grafikschalter: Das Bild ohne Extras ist ein anderes, unbekannte Namen werden gemeldet.
           run --size 480x270 --pick wait:30 --menu graphics --screenshot look.ppm | tee look.log
-          grep -q "Menu pause: 11 items" look.log
+          grep -q "Menu pause: 12 items" look.log
           run --size 480x270 --pick wait:30 --menu graphics --graphics all=off --screenshot plain.ppm > plain.log
           if cmp -s look.ppm plain.ppm; then exit 1; fi
           # Lesen und Sehen: Die große Anzeige ist ein anderes Bild, unbekannte Größen werden gemeldet.

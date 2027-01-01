@@ -46,6 +46,12 @@ def flash(colour, intensity, size, seconds=.35):
             "intensityCurve": [[0, 1], [.3, .7], [1, 0]]}
 
 
+def trail(name, colour, width, seconds, end, *, alpha=False, strength=1.0):
+    """Ein Band, das dem bewegten Effekt folgt und zum Ende schmal und durchsichtig wird. `seconds`: so viel vom Weg sieht man."""
+    return {"id": name, "kind": "trail", "start": 0, "end": end, "size": 1, "intensity": strength, "color": list(colour),
+            "ribbon": {"seconds": seconds, "width": width, "blend": "alpha" if alpha else "additive"}}
+
+
 FIRE, EMBER, SMOKE, DUST, GREEN, ICE, VIOLET, STORM, GOLD = ((1, .55, .16, .55), (1, .5, .12, .9), (.20, .18, .17, .34), (.52, .44, .34, .30), (.42, .85, .16, .45), (.55, .85, 1, .5),
                                                              (.72, .32, 1, .5), (.45, .9, 1, .8), (1, .76, .2, .9))
 SHRINK, SOFT, FLARE = ((0, 1), (.4, .8), (1, 0)), ((0, 0), (.15, 1), (.5, .7), (1, 0)), ((0, .3), (.12, 1), (1, .1))
@@ -55,13 +61,20 @@ EFFECTS = {
     "magic-shot": ("Spur der Magiekugel", [
         steady("schweif", (.34, .05, .85, .42), 1.0, 190, .3, .55, spread=.5, gravity=.2, drag=1.5, grow=0, box=(.32, .32, .32), size_over=SHRINK, **CALM),
         steady("funken", (.62, .22, 1, .95), .20, 70, 1.6, .8, spread=1.6, gravity=-1.0, drag=1.0, grow=0, box=(.15, .15, .15), streak=.03, size_over=SHRINK, **CALM),
-        flash((.7, .35, 1), 3, 1.6, 20) | {"intensityCurve": [[0, 1], [1, 1]]}]),
+        flash((.7, .35, 1), 3, 1.6, 20) | {"intensityCurve": [[0, 1], [1, 1]]},
+        trail("band", (.55, .18, 1, .55), .42, .35, 20)]),
+    "sniper-shot": ("Spur des schweren Bolzens", [
+        trail("band", (.80, .90, 1, .40), .10, .22, 20)]),
+    "hero-blade": ("Schwung der Klinge", [
+        trail("bogen", (1, .84, .55, .42), .24, .16, .36, strength=.7)]),
     "frost-shot": ("Spur des Frostsplitters", [
         steady("reif", (.12, .42, .85, .30), .85, 150, .3, .7, spread=.5, gravity=-.4, drag=1.4, grow=.3, box=(.32, .32, .32), fade=SOFT, **CALM),
-        steady("flocken", (.45, .78, 1, .95), .15, 60, .9, 1.0, spread=1.4, gravity=-2.2, drag=1.2, grow=0, box=(.12, .12, .12), size_over=SHRINK, **CALM)]),
+        steady("flocken", (.45, .78, 1, .95), .15, 60, .9, 1.0, spread=1.4, gravity=-2.2, drag=1.2, grow=0, box=(.12, .12, .12), size_over=SHRINK, **CALM),
+        trail("band", (.25, .62, 1, .45), .30, .30, 20)]),
     "fire-shot": ("Schweif der Feuerkugel", [
         steady("qualm", (.34, .30, .29, .6), 1.6, 16, .5, .8, spread=.5, gravity=1.2, drag=1.2, grow=.8, box=(.15, .15, .15), volume=4, heat=1.0, **CALM),
-        steady("glut", EMBER, .26, 60, 1.6, .7, spread=1.4, gravity=-3, drag=.8, grow=0, box=(.2, .2, .2), streak=.04, **CALM)]),
+        steady("glut", EMBER, .26, 60, 1.6, .7, spread=1.4, gravity=-3, drag=.8, grow=0, box=(.2, .2, .2), streak=.04, **CALM),
+        trail("band", (1, .42, .08, .50), .50, .28, 20)]),
     "barrel-blast": ("Ölfass explodiert", [
         burst("feuerball", (.40, .36, .34, .97), 13, 30, 8.5, 1.4, gravity=2.2, drag=3.0, grow=1.0, alpha=True, volume=7, hot=1.15, spread=1.2, box=(.7, .4, .7), over=.12),
         burst("rauch", (.46, .43, .42, .8), 14, 14, 3.6, 2.4, gravity=1.8, drag=1.4, grow=1.1, alpha=True, volume=4.5, spread=.9, box=(1.0, .5, 1.0), start=.18, over=.3, wind=(.5, 0, .2)),
@@ -100,11 +113,11 @@ EFFECTS = {
         steady("funken", (.55, 1, .25, .95), .30, 110, 1.5, 1.9, spread=1.5, gravity=1.4, drag=.5, grow=0, box=(1.5, 3.8, .35), streak=.05, wind=(0, 0, 0), seconds=600)]),
     "gruft-schein": ("Schein aus dem Eingang der Gruft", [
         steady("nebel", (.24, .42, .20, .55), 3.4, 5, .7, 3.4, spread=.8, gravity=-.02, drag=.6, grow=.9, box=(1.3, .2, 1.6), volume=3, wind=(0, 0, 0), seconds=600),
-        steady("saeule", (.30, 1, .20, .16), 2.8, 13, 8.5, 5.0, spread=.05, gravity=.2, drag=.10, grow=.30, box=(.8, .5, .8), wind=(0, 0, 0), seconds=600), # steigt über die Dächer, damit man den Ort von weitem findet
+        steady("saeule", (.30, 1, .20, .16), 2.6, 12, 2.4, 3.0, spread=.12, gravity=0, drag=.15, grow=.2, box=(.8, .5, .8), wind=(0, 0, 0), seconds=600), # nur haushoch
         steady("funken", (.55, 1, .30, .95), .26, 34, 2.6, 3.0, spread=.30, gravity=.5, drag=.2, grow=0, box=(1.6, .6, 1.4), streak=.06, wind=(.1, 0, .05), seconds=600)]),
     "hoehlen-schein": ("Glut und Rauch aus dem Eingang der Drachenhöhle", [
         steady("nebel", (.30, .24, .22, .60), 3.4, 5, .7, 3.4, spread=.8, gravity=-.02, drag=.6, grow=.9, box=(1.3, .2, 1.6), volume=3, wind=(0, 0, 0), seconds=600),
-        steady("saeule", (1, .38, .08, .15), 2.8, 13, 8.5, 5.0, spread=.05, gravity=.2, drag=.10, grow=.30, box=(.8, .5, .8), wind=(0, 0, 0), seconds=600), # steigt über die Dächer, damit man den Ort von weitem findet
+        steady("saeule", (1, .38, .08, .15), 2.6, 12, 2.4, 3.0, spread=.12, gravity=0, drag=.15, grow=.2, box=(.8, .5, .8), wind=(0, 0, 0), seconds=600), # nur haushoch
         steady("funken", (1, .60, .16, .95), .26, 34, 2.6, 3.0, spread=.30, gravity=.5, drag=.2, grow=0, box=(1.6, .6, 1.4), streak=.06, wind=(.1, 0, .05), seconds=600)]),
     "riss-wirbel": ("Wirbel um den Riss, grün", [
         steady("spur", (.45, 1, .22, .9), .55, 90, .3, 1.2, spread=.8, gravity=.1, drag=1.2, grow=0, box=(.05, .05, .05), wind=(0, 0, 0), seconds=600)]),
@@ -190,12 +203,12 @@ EFFECTS = {
 def main():
     (ROOT / "effects").mkdir(exist_ok=True)
     project = json.loads((ROOT / "project.json").read_text(encoding="utf-8"))
-    project["assets"] = [a for a in project["assets"] if not a["path"].endswith(".vfx.json")]
+    known = {a["id"] for a in project["assets"]}
     for name, (title, layers) in EFFECTS.items():
         layers = [layer | {"id": f"{k + 1}-{layer['id']}"} for k, layer in enumerate(layers)]
         effect = {"formatVersion": 1, "name": title, "duration": max(layer["end"] for layer in layers), "layers": layers}
         (ROOT / f"effects/{name}.vfx.json").write_text(json.dumps(effect, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        project["assets"].append({"id": name, "path": f"effects/{name}.vfx.json"})
+        if name not in known: project["assets"].append({"id": name, "path": f"effects/{name}.vfx.json"})
     (ROOT / "project.json").write_text(json.dumps(project, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(EFFECTS), "Effekte,", sum(len(e[1]) for e in EFFECTS.values()), "Schichten")
 

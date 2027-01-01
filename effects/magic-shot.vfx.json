@@ -132,6 +132,25 @@
           1
         ]
       ]
+    },
+    {
+      "id": "4-band",
+      "kind": "trail",
+      "start": 0,
+      "end": 20,
+      "size": 1,
+      "intensity": 1.0,
+      "color": [
+        0.55,
+        0.18,
+        1,
+        0.55
+      ],
+      "ribbon": {
+        "seconds": 0.35,
+        "width": 0.42,
+        "blend": "additive"
+      }
     }
   ]
 }
