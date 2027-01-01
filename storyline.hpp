@@ -260,10 +260,12 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
     if (scene && scene->picture.empty()) {
         const auto& line = scene->lines[std::size_t(now.line)];
         const Person who = speaker(line);
-        hud.guide = HudGuide{who.picture, who.name, line.text, now.line + 1, int(scene->lines.size())};
-        hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "skills" || button.id == "map" || button.id == "gear" || button.id == "hero-skills"; }), hud.corner.end()); // Platz neben der Sprechtafel
-        hud.corner.insert(hud.corner.begin(), {{"story-next", "talk", tr("story.next"), "C"}, {"story-skip", "close", tr("story.skip")}});
-        if (onTutorial(registry)) hud.corner.erase(hud.corner.begin() + 1); // dort überspringt ein Knopf schon alles
+        HudDialog talk{who.picture, who.name, line.text, {{"story-next", "talk", tr("story.next"), "C"}}}; // unten über den Karten, das Spiel geht weiter
+        if (!onTutorial(registry)) talk.options.push_back({"story-skip", "close", tr("story.skip")}); // dort überspringt ein Knopf schon alles
+        talk.row = true;
+        talk.step = now.line + 1;
+        talk.steps = int(scene->lines.size());
+        hud.dialog = std::move(talk);
         return;
     }
     if (!storyBoard(now)) return;

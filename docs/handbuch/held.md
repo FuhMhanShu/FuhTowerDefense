@@ -56,6 +56,11 @@ Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten u
 
 ## Fähigkeiten
 
+![Die Leiste mit fünf Fähigkeiten, der Blitzschlag lädt nach](../images/faehigkeiten-leiste.jpg)
+
+**Plätze 1 bis 6:** Was Wilma lernt, liegt von selbst auf der nächsten freien Zahl. Umlegen: **K** drücken, die Fähigkeit anklicken, dann **Auf Taste … weiterschieben**. Liegt dort
+schon eine, tauschen beide. Nach der 6 liegt sie auf keiner Zahl und geht nur noch mit ihrem Buchstaben.
+
 <!-- zahlen:held-faehigkeiten -->
 | Fähigkeit | Taste | Aspekt, Rang | Wirkung | Wartezeit |
 | --- | --- | --- | --- | --- |

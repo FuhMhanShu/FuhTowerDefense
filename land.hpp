@@ -759,8 +759,8 @@ inline void landHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Gam
     if (hud.clock) hud.clock->title = now.around.empty() ? tr("land.around") : now.around, hud.clock->text = now.around.empty() ? tr("land.around-text") : "", hud.clock->progress = -1.f;
     hud.corner.insert(hud.corner.begin(), {"map", "map", tr("hud.map"), "M"});
     const auto* tracked = land.errand(now.tracked);
-    if (now.talking > 0.f) hud.guide = HudGuide{now.face, now.who, now.text};
-    else if (tracked && now.step(tracked->id) > 0 && now.step(tracked->id) < Land::Done)
+    if (now.talking > 0.f) hud.dialog = HudDialog{now.face, now.who, now.text, {}};
+    if (tracked && now.step(tracked->id) > 0 && now.step(tracked->id) < Land::Done)
         hud.guide = HudGuide{"chronicle", tracked->title, errandTask(*tracked, now.step(tracked->id)) + " (" + wayText(now.at, errandGoal(*tracked, now.step(tracked->id))) + ")"};
     if (!journey.open) return;
 

@@ -60,6 +60,8 @@ Tag 1 ist schön, in Nacht 2 regnet es, ab Nacht 3 kommen Gewitter. Etwa jede dr
 | **Bauen** (B) | Türme und Fallen auf den Boden setzen, [Mauern ziehen](mauern.md#mauern-ziehen); Bauten, Mauern, Tore und Gräben wählen | Türme, Ausbau, Reparatur, Tore, Skillbaum |
 | **Wilma** (H) | Boden: hinlaufen, Gegner: angreifen. Bauplätze sind nicht im Weg | Plündern (alle Kisten), gelernte Fähigkeiten, Zur Basis, Halt |
 
+**Knöpfe oben rechts** zeigen Bild und Taste. Wie sie heißen, steht darunter, wenn die Maus darauf liegt.
+
 **Kamera:** Beim Bauen ist sie frei. Mit Wilma bleibt sie immer bei ihr; verdeckt ein Haus die Sicht, weicht sie von selbst aus.
 
 Umgeschaltet wird mit den Reitern unten links. Ein Klick auf eine Kiste, ein Grab oder die Gruft wechselt von selbst zu Wilma.
@@ -79,7 +81,8 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
 | **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihre [Aspekte](held.md#aspekte) |
 | **I** | [Ausrüstung](held.md#ausrüstung) von Wilma |
-| **F X**, **Q J**, **G P**, **U O** | [Fähigkeiten](held.md#fähigkeiten) von Klinge, Sturm, Hüterin und Spürnase |
+| **1** bis **6** | [Fähigkeiten](held.md#fähigkeiten) auf deiner Leiste |
+| **F X**, **Q J**, **G P**, **U O** | dieselben Fähigkeiten direkt: Klinge, Sturm, Hüterin und Spürnase |
 | **Y** | [Superkraft](wut.md) auslösen, wenn die Wut voll ist |
 | **M** | [Reisekarte](reise.md) (nur am Tag) |
 | **N** | Nacht starten |

@@ -9,6 +9,7 @@
 #include "endless.hpp"
 #include "fire.hpp"
 #include "held.hpp"
+#include "ki.hpp"
 #include "journeymap.hpp"
 #include "hud.hpp"
 #include "tips.hpp"
@@ -87,6 +88,10 @@ int main(int argc, char** argv) {
         std::cerr << "Offene Welt ungültig: " << error << '\n';
         return 1;
     }
+    if (!towerdefense::ki::start(std::getenv("VOGT_KI"), std::getenv("VOGT_KI_SAAT"))) {
+        std::cerr << "VOGT_KI: anfaenger, normal oder profi\n";
+        return 1;
+    }
     towerdefense::siedlung::file() = (folder / towerdefense::siedlung::file()).string();
 
     // Splash is a desktop-only presentation; editor and automated CLI runs
@@ -117,6 +122,7 @@ int main(int argc, char** argv) {
     project::NativeModuleCatalog catalog;
     project::NativeModule module;
     module.id = "native.tower-defense";
+    if (towerdefense::ki::active()) module.systems.push_back(outdoors(towerdefense::ki::system())); // Testläufe, drückt Knöpfe wie ein Mensch
     module.systems.push_back(outdoors(towerdefense::waveSystem()));
     module.systems.push_back(towerdefense::endlessSystem());
     module.systems.push_back(towerdefense::daySystem());
@@ -157,6 +163,7 @@ int main(int argc, char** argv) {
     module.readout = [](const entity::Registry& registry) {
         // Höchstens acht Zeilen über alle Module.
         std::vector<std::string> lines{towerdefense::clockText(registry)};
+        if (towerdefense::ki::finished()) lines.front() = "KI fertig"; // Protokoll: darauf wartet tools/ki_spieler.py
         if (towerdefense::onLand(registry)) {
             lines.push_back(towerdefense::landText(registry));
             if (const auto task = towerdefense::landTask(registry); !task.empty()) lines.push_back(task);

@@ -83,6 +83,8 @@ inline fuhgame::hud::HudStyle comicStyle() {
     style.opacity = .94f;
     style.shadow = .28f;
     style.dots = true;
+    style.talkBelow = true;
+    style.compact = true;
     return style;
 }
 
@@ -288,12 +290,13 @@ inline void heroHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             chests.enabled = alive && day && full > 0;
             hud.actions.push_back(std::move(chests));
         }
-        for (int i = 0; i < heroAbilities; ++i) { // nur, was sie kann
+        for (int place = 0; place < abilityPlaces; ++place) { // die Leiste, wie der Spieler sie belegt hat
+            const int i = growth.places[std::size_t(place)];
+            if (i < 0 || !growth.knows(HeroAbility(i))) continue;
             const auto& kind = abilityKinds[std::size_t(i)];
             const auto which = HeroAbility(i);
-            if (!growth.knows(which)) continue;
             const float left = growth.left[std::size_t(i)], active = growth.active[std::size_t(i)];
-            HudButton card{kind.id, kind.id, kind.name, kind.key};
+            HudButton card{kind.id, kind.id, kind.name, std::to_string(place + 1)};
             card.enabled = alive;
             card.chosen = active > 0.f;
             if (left > 0.f) card.wait = left / growth.wait(which), card.badge = std::to_string(int(std::ceil(active > 0.f ? active : left)));

@@ -132,6 +132,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                                                      {"key.r", "place-turn"}, {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}, {"key.y", "power"}, {"key.z", "power"}, {"key.c", "story-next"}})
                         if (command.name == key) clock.pressed.push_back(button);
                     if (command.name == "key.i") clock.build = false;
+                    if (command.name.size() == 5 && command.name.rfind("key.", 0) == 0 && command.name[4] >= '1' && command.name[4] <= '6' && !questTalk(registry)) clock.pressed.push_back(std::string("slot-") + command.name[4]);
                     if (command.name.rfind("hud.", 0) == 0) clock.pressed.push_back(command.name.substr(4));
                     clock.learnOrders += command.name == "key.l";
                     if (command.name == "key.v") clock.preview = clock.preview + 1 < weatherCount ? clock.preview + 1 : -1;

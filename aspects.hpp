@@ -56,7 +56,8 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             if (r == learned + 1 && points > 0) mark.button.badge = "+";
             mark.x = .047f + .25f * float(b);
             mark.y = .90f - .165f * float(r - 1); // von unten nach oben
-            if (ability) mark.text = tr("aspect.key", {{"key", shownKey(ability->key)}});
+            if (const int place = ability ? growth.placeOf(HeroAbility(ability - abilityKinds.data())) : -1; ability)
+                mark.text = tr("aspect.key", {{"key", place >= 0 ? std::to_string(place + 1) : shownKey(ability->key)}});
             else if (r == heroSkillLevels) mark.text = tr("aspect.mastery");
             board.marks.push_back(std::move(mark));
             if (r > 1) board.links.push_back({idOf(b, r - 1), idOf(b, r), r <= learned});
@@ -80,6 +81,10 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
         learn.enabled = points > 0;
         learn.chosen = points > 0;
         board.buttons.push_back(std::move(learn));
+    }
+    if (ability && rank <= learned) {
+        const int place = growth.placeOf(HeroAbility(ability - abilityKinds.data()));
+        board.buttons.push_back({std::string("place-") + ability->id, "turn", place >= 0 ? tr("aspect.place", {{"key", place + 1}}) : tr("aspect.no-place")});
     }
     board.buttons.push_back({"hero-skills", "close", tr("common.close"), "K"});
     hud.board = std::move(board);
