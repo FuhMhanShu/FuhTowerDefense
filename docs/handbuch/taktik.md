@@ -34,7 +34,7 @@ Wilma plündert dabei nur Kisten, lernt keine Aspekte und findet keine Baupläne
 
 ## Tipps
 
-- **Erst eine Mauerreihe richtig, dann die zweite.** Zwei Reihen aus Zäunen hielten im Test schlechter als eine starke vor der Basis.
+- **Erst eine Mauerreihe richtig, dann die zweite.** Im Test hielten zwei Reihen mit demselben Material schlechter als eine vor der Basis.
 - **Langes zuerst.** Katapult und Magie am Morgen beginnen, die Armbrust geht auch noch nachts.
 - **Den Pulk treffen, nicht den Ersten.** Ein Fass oder Rollstein lohnt sich, wenn zehn auf einmal danebenstehen.
 - **Stauen, dann treffen.** Schon ein Zaun hält die Horde lange genug für Katapult und Fässer.

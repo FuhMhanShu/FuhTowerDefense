@@ -40,6 +40,8 @@ Beute, die das Bauen beschleunigt: Ein Bausatz stellt die vorderste Baustelle so
 
 ## Offen
 
+- **Minikarte** (gewünscht 01.01.2027): zeigt Gegner nur, wenn ein Turm, Wilma oder ein anderer Verbündeter sie sieht, und hebt Kritisches hervor: Bresche,
+  beworfener Turm, Angriff auf die Basis. Die Engine bekommt dafür eine neutrale Karte im HUD, was sie zeigt, entscheidet das Spiel.
 - Prüfen mit echten Spielern und auf dem Pi 5
 
 **Schutzrechte:** nicht prüfpflichtig, Spielregeln, Zeitgeber und eigene Modelle ohne fremde Bestandteile.
