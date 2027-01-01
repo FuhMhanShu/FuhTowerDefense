@@ -136,7 +136,7 @@ Macht wenig Schaden, bremst aber alle im Umkreis. Gebremste schimmern blau. Mehr
 
 ![Magie, Stufe 1 bis 3](../images/handbuch/turm-magie.jpg)
 
-Trifft den stärksten Gegner in Reichweite und alle dicht um ihn herum. Alle Magie-Türme teilen sich 100 Mana, je Sekunde kommen 7 dazu. Ist es leer, warten sie.
+Trifft den stärksten Gegner in Reichweite und alle dicht um ihn herum. Alle Magie-Türme teilen sich 100 Mana, je Sekunde kommen 12 dazu. Ist es leer, warten sie.
 
 <!-- zahlen:turm-magic -->
 | Stufe | Kosten | Schaden je Schuss | Schuss alle | Reichweite | Umkreis | Mana je Schuss | Hält aus |

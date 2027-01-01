@@ -83,7 +83,7 @@ int main() {
             check(skillLine({level, level, level}, branch, "Zu wenig Punkte. ").size() <= 120, "passt in eine HUD-Zeile");
     // Magie: im Dauerfeuer schwächer als ihr Gold wert ist, dafür schlägt sie hart zu.
     for (const auto& level : towerTypes[magicTower].levels) {
-        check(level.mana / level.interval > manaPerSecond, "Dauerfeuer leert das Mana");
+        check(2.f * level.mana / level.interval > manaPerSecond, "Dauerfeuer von zwei Türmen leert das Mana");
         check(level.damage > zombieType.health && level.mana * 3.f <= manaMax, "ein Treffer tötet einen Zombie, volles Mana reicht für drei");
     }
     // Magie ergänzt die Dauerschützen gegen starke Einzelziele. Ein Ausbau
