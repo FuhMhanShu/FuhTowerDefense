@@ -341,7 +341,7 @@ jobs:
           # Ohne Türme verloren; zwei Türme ohne Ausbau fallen den Werfern und dem König zum Opfer.
           run --pick key:n,wait:7000,key:n,wait:12000 | tee lost.log
           grep -q "ist gefallen" lost.log
-          run --pick $S,key:n,wait:7000,key:n,wait:8000,key:n,wait:12000 | tee thrown.log
+          run --pick $S,key:n,wait:7000,key:n,wait:8000,$Q,key:n,wait:12000 | tee thrown.log
           grep -q "ist gefallen" thrown.log
           grep -q "Native HUD: Türme: 0" thrown.log
           cp klein/balance.json rich/ # der Tippfehler von oben
