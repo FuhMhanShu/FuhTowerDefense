@@ -42,6 +42,7 @@ grep -Eq "walkable cells [1-9]" smoke.log
 grep -q "Benchmark high" smoke.log
 grep -Eq "[1-9][0-9]* plants in view as impostors" smoke.log
 grep -q "Native HUD: Tag 1 " smoke.log
+python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 # Am Tag keine Zombies.
 run --ticks 900 | tee calm.log
 grep -q "Spawned 0, removed 0" calm.log
@@ -530,7 +531,6 @@ sturm load,wait:5,key:n,until:vorbei:9000,wait:5,hud:sturm-again,wait:30 | tee s
 grep -q "Once more" sturm3.log
 grep -q "Hordensturm: Schwierigkeit wählen" sturm3.log
 python3 -c "import glob, json; assert json.load(open(glob.glob('sturm/*/sturm-rekorde.json')[0]))['adorf-0']['nights'] == 2"
-python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 }
 
 declare -F "teil_$teil" > /dev/null || { echo "Unbekannter Teil $teil" >&2; exit 2; }
