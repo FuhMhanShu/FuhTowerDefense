@@ -47,6 +47,22 @@ for name, cue in audio['sounds'].items():
     check(cue['files'] or name in ('hero.step', 'hero.strike'), f'{name}: ohne Datei')
 check(len(audio['sounds']) <= 256, 'mehr als 256 Ereignisse')  # Grenze der Engine
 
+# Belagerungsmodelle: eigene Ereignisnamen, bereits katalogisierte Mono-Varianten.
+siege_cues = {
+    'blide': ('wurf', 'treffer'), 'rammbock': ('stoss', 'knarren'),
+    'sturmleiter': ('aufstellen', 'aufschlag'), 'schutzwand': ('schieben', 'treffer'),
+}
+for device, actions in siege_cues.items():
+    for action in actions:
+        name = f'belagerung.{device}.{action}'
+        cue = audio['sounds'].get(name, {})
+        variants = cue.get('files', [])
+        check(len(set(variants)) >= 2, f'{name}: mindestens zwei verschiedene Varianten')
+        check(all(f[len('assets/audio/'):-4] in origin for f in variants), f'{name}: Herkunft')
+        check(cue.get('bus', 'effects') == 'effects' and 0 < cue.get('near', 0) < cue.get('far', 0),
+              f'{name}: räumlicher Effekt')
+
+
 if shutil.which('ffmpeg'):
     import numpy as np
 

@@ -48,6 +48,11 @@ add_executable(models_test EXCLUDE_FROM_ALL tests/models_test.cpp)
 target_compile_features(models_test PRIVATE cxx_std_17)
 target_link_libraries(models_test PRIVATE FuhGameEngine::fuhgame_hosts)
 
+# Belagerungsgeräte: kleine CPU-Prüfung aller Modelle und Aktionsbilder.
+add_executable(siegemodels_test EXCLUDE_FROM_ALL tests/siegemodels_test.cpp)
+target_compile_features(siegemodels_test PRIVATE cxx_std_17)
+target_link_libraries(siegemodels_test PRIVATE FuhGameEngine::fuhgame_hosts)
+
 # S6.4: Quell- und Zielposen plus Meshes/Haltepunkte der Übergänge.
 add_executable(npc_transition_test EXCLUDE_FROM_ALL tests/npc_transition_test.cpp)
 target_compile_features(npc_transition_test PRIVATE cxx_std_17)

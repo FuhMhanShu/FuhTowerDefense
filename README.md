@@ -61,6 +61,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 | [Kampfgefühl S7.1](docs/concepts/balance.md#s71-kritische-nahkampftreffer): Wilmas Nahkampf kann kritisch treffen, mit größerer Schadenszahl und Ausrufezeichen | gerichtete Trefferreaktion, Sichtprüfung |
 | [S7.2: Kamerareaktionen](docs/handbuch/README.md#lesen-und-sehen): kurze Reaktion bei kritischen Schlägen, erlittenen Treffern und ausgewählten Zaubern, abschaltbar | Sichtprüfung |
 | [S7.3: Trefferpause](docs/concepts/balance.md#s73-trefferpause): 50–65 ms lokale Pose, abschaltbar; keine Spielzeitverzögerung | Sichtprüfung |
+| [Belagerungsgeräte](docs/concepts/modelle.md#belagerungsgeräte): 12 Modelle und Aktionsclips im Modellkatalog, passende Klänge | Spielmechanik, Pi-5-Messung und Hörabnahme |
 | Acht Gegner, dazu fünf Kleider für den einfachen Zombie | Zauberer, Zombie-Tiere, Dämonen |
 | Armbrust, Katapult, Frost, Magie; Armbrust und Katapult mit fünf Stufen, Bauplänen und zwei Ausbaurichtungen | Ausbaurichtungen für Frost und Magie, Fallenstufen |
 | Freies Bauen: Türme, Fallen, Zaun, Palisade, Steinmauer, Tore und Gräben; freie Wegsuche der Horde | Balancing, Verteidigung gehaltener Orte in Wilmas Abwesenheit |

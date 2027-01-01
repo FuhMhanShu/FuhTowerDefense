@@ -65,6 +65,25 @@ Für einen neuen Gegner reicht oft nichts: `death.hexe` fällt auf `death` zurü
 
 Regen, Donner, Vögel und Grillen erzeugt auch die Engine selbst, Donner passend zum Blitz. Der Bus `ambient` ist deshalb leiser als früher, die Aufnahmen liegen darüber.
 
+## Belagerungsgeräte
+
+Die [neuen Modellbausteine](modelle.md#belagerungsgeräte) haben eigene, räumliche
+Ereignisse mit mehreren vorhandenen Aufnahmevarianten. Die Namen können später
+für eine Laufzeitanbindung verwendet werden; zurzeit werden sie nicht ausgelöst.
+Die Baustufen teilen sich die Ereignisse. Es werden keine neuen Tondateien
+eingeführt und keine vorhandenen Aufnahmen verändert.
+
+| Gerät | Ereignisse | Vorhandene Klangfamilien |
+| --- | --- | --- |
+| Blide | `belagerung.blide.wurf`, `belagerung.blide.treffer` | `katapult-schuss`, `katapult-treffer` |
+| Rammbock | `belagerung.rammbock.stoss`, `belagerung.rammbock.knarren` | `ramme`, `fern-knarren` |
+| Sturmleiter | `belagerung.sturmleiter.aufstellen`, `belagerung.sturmleiter.aufschlag` | `holz-gebaut`, `holz-schlag` |
+| Schutzwand | `belagerung.schutzwand.schieben`, `belagerung.schutzwand.treffer` | `fern-knarren`, `holz-schlag` |
+
+Pegel, Reichweite und Varianten stehen in `audio.json`. Die Herkunft jedes
+Clips ist weiterhin im [Audiokatalog](../audio-katalog.md) und in
+`tools/audio/herkunft.json` dokumentiert. Die Hörabnahme im Spiel ist noch offen.
+
 ## Mischung
 
 - **Pegel:** Jede Klangfamilie ist so laut wie ihr Vorgänger (`tools/audio/pegel.json`), Spitzen im Master höchstens -1,5 dBTP.

@@ -25,6 +25,7 @@
 #include "sagen.hpp"
 #include "siedlung.hpp"
 #include "siege.hpp"
+#include "siegemodels.hpp"
 #include "tower.hpp"
 #include "towers.hpp"
 #include "trapkinds.hpp"
@@ -263,6 +264,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     for (auto& model : musikstadt::models()) models.push_back(std::move(model));
     for (auto& model : players.get()) models.push_back(std::move(model));
     for (auto& model : heroes.get()) models.push_back(std::move(model));
+    for (auto& model : siegemodels::models()) models.push_back(std::move(model));
     for (auto& model : powermodels::models()) models.push_back(std::move(model));
     for (auto& model : storyart::models()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));

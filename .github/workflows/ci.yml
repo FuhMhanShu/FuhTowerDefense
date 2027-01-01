@@ -42,7 +42,7 @@ jobs:
         run: FUHGAME_ENGINE_DIR="$RUNNER_TEMP/FuhGameEngine" tools/build.sh -DFUHGL_LINUX_BACKEND=EGL
 
       - name: CSG-Modelle prüfen
-        run: cmake --build build --parallel 4 --target models_test animation_test enemy_animation_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test ki_test && build/models_test && build/animation_test && build/enemy_animation_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test && build/audio_test && build/ki_test
+        run: cmake --build build --parallel 4 --target models_test siegemodels_test animation_test enemy_animation_test towers_test sections_test growth_test journey_test land_test story_test sturm_test audio_test ki_test && build/models_test && build/siegemodels_test && build/animation_test && build/enemy_animation_test && build/towers_test && build/sections_test && build/growth_test && build/journey_test && build/land_test && build/story_test && build/sturm_test && build/audio_test && build/ki_test
 
       - name: Quests prüfen (Graphen, Folgen, Nachschub)
         run: cmake --build build --parallel 4 --target quests_test quest_reference_test && build/quests_test && build/quest_reference_test
