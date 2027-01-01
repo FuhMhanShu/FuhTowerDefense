@@ -1,6 +1,6 @@
 # Verteidigung: Seiten und Bauzeit
 
-> Status: **läuft**, die zweite Seite bisher nur in Adorf.
+> Status: **läuft**, die zweite Seite gibt es in allen 16 Orten.
 
 Ziel: Der Tag soll Zeit für Nebenaufgaben lassen, und wo du zuerst baust, soll zählen.
 
@@ -12,8 +12,12 @@ Ziel: Der Tag soll Zeit für Nebenaufgaben lassen, und wo du zuerst baust, soll 
 - Anführer und Zombie-Katapulte kommen immer auf der Hauptstraße. Im Tutorial und im Hordensturm gibt es keine zweite Seite.
 - Wer von der Seite kommt, sucht sich den Weg zur Basis selbst.
 
-**Ein neuer Ort** braucht eine Platzierung `zombie-spawn-2` auf einer freien Straße, 80 bis 190 m Laufweg von der Basis und abseits des Hauptwegs.
-Eine Suche auf dem Wegegitter hat am 01.01.2027 in allen 16 Orten mindestens eine solche Stelle gefunden. Ob sie gut aussieht, muss man ansehen.
+**Ein neuer Ort** braucht eine Platzierung `zombie-spawn-2`, 90 bis 135 m Laufweg von der Basis:
+
+- Mindestens zwei Bauplätze liegen höchstens 18 m neben dem Weg (Reichweite der Armbrust), zusammen auf rund 45 m. Sonst läuft die Seite
+  unbehelligt durch: In einem Versuch ohne diese Regel verlor der normale KI-Spieler neun von 13 gemessenen Orten.
+- Ein Teil des Wegs liegt abseits der Hauptstraße.
+- Liegen Platzierungen weiter als rund 175 m auseinander, braucht die Landschaft `"walkAll": true`, sonst fehlt am Rand der Boden.
 
 ## Bauzeit
 
@@ -28,7 +32,6 @@ Ein Turm im Bau steht schon im Weg, hat aber Reichweite 0. Ein Mauerstück begin
 
 ## Offen
 
-- Zweite Seite in den übrigen 15 Orten
 - Beute, die das Bauen beschleunigt
 - Prüfen mit echten Spielern und auf dem Pi 5
 
