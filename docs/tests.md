@@ -2,6 +2,10 @@
 
 ## Heute automatisiert (`.github/workflows/ci.yml`)
 
+Der Job `bauen` baut das Spiel einmal. Danach laufen `modelltests` und die sechs Teile der **Spielprobe** nebeneinander. Die Abläufe stehen in
+`tests/spielprobe.sh`; ein Teil allein: `tests/spielprobe.sh mauern` in einer frischen Kopie des Projekts. Wird ein Teil rot, nennt die letzte Zeile
+den Befehl, die Protokolle hängen als `spielprobe-TEIL` am Lauf.
+
 - Projekt, Level und Prefabs passen zusammen (`tests/check_project.py`)
 - Geodaten haben Quellenangaben, auch im Spiel (`tests/check_project.py`)
 - Geodaten-Download gegen einen lokalen Testserver (`tests/test_fetch_geo.py`)

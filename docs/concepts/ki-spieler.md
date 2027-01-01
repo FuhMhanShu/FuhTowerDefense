@@ -33,23 +33,25 @@ Wilma und Superkräfte. `VOGT_KI_SAAT` ändert den Zufall des Spielers; ganz gle
 
 ## Ergebnisse
 
-Stand 01.01.2027, je eine Partie, Leben nach den fünf Nächten (Start: 40):
+Stand 01.01.2027 mit Bauzeit, 240 Sekunden Tag, zäheren Nächten und der zweiten Seite in Adorf. Je eine Partie, Leben nach jeder Nacht (Start: 40):
 
 | Ort | Anfänger | Normal | Profi |
 | --- | --- | --- | --- |
-| Adorf | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 37 37 |
-| Osterburg | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 40 40 |
-| Elsterberg | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 40 40 |
-| Syrau | 40 40 40 40 40 | 40 40 40 40 40 | 40 40 40 40 40 |
+| Adorf | 40 30 17 7 **0** | 40 40 40 40 40 | 40 40 40 40 35 |
+| Osterburg | 40 40 40 40 11 | 40 40 40 40 40 | nicht gemessen |
+| Elsterberg | 40 40 40 40 24 | 40 40 40 40 40 | nicht gemessen |
+| Syrau | 40 39 38 38 23 | 40 40 40 40 40 | nicht gemessen |
+| Markneukirchen | 40 40 40 34 **0** | 40 40 40 40 40 | nicht gemessen |
+
+Vorher hielten alle drei Spieler die ersten vier Orte fast ohne Verlust. Nur der Profi in Adorf spielte schon mit dem höheren Mana von 12 statt 7 je Sekunde; die
+anderen Spieler bauen keine Magie.
 
 **Was daraus folgt:**
 
-- **Zu leicht:** Alle drei halten alle vier Orte. Der Anfänger baut nur Katapulte, leert eine Kiste am Tag und lässt Wilma stehen, trotzdem kommt niemand durch.
-- **Gut spielen lohnt sich nicht:** Der Profi schneidet nicht besser ab, in Adorf sogar etwas schlechter.
-- **Der Tag ist für den Anfänger leer:** In Adorf hat er von 150 Sekunden etwa 120 bis 130 nichts mehr zu tun.
-
-Das ist je eine Partie und nur in vier von sechzehn Orten. Die Folgerung für die Spielwerte gehört zum nächsten Schritt: mehrere Angriffsseiten, längerer Tag und
-Bauzeit, gemeinsam ausbalanciert.
+- **Wer fast nichts tut, verliert jetzt** Leben, in Adorf und Markneukirchen den Ort.
+- **Für den normalen Spieler ist es weiter zu leicht.** Außerhalb von Adorf fehlt noch die zweite Seite.
+- **Magie war eine Falle:** Zwei Türme teilten sich so wenig Mana, dass der Profi damit in Adorf verlor.
+- **Der Tag des Anfängers bleibt leer,** jetzt etwa 200 von 240 Sekunden. Er nutzt weder Quests noch Gräber noch das Land.
 
 ## Was er nicht kann
 

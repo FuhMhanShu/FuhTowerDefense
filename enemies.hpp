@@ -105,6 +105,23 @@ inline const Night& nightOf(int day) {
     return all[std::size_t(std::clamp(day, 1, int(all.size())) - 1)];
 }
 
+/// Eine zweite Seite, von der die Horde kommt: ab welcher Nacht welcher Teil (balance.json, "sides").
+struct Side { std::string from; std::vector<float> share; };
+inline std::map<std::string, Side> sides; // Level-ID als Schlüssel
+inline const Side* sideHere() {
+    const auto found = tutorialNights || sturmNights ? sides.end() : sides.find(nightPlace);
+    return found == sides.end() ? nullptr : &found->second;
+}
+inline float sideShare(int day) {
+    const auto* side = sideHere();
+    return !side || side->share.empty() ? 0.f : side->share[std::size_t(std::clamp(day, 1, int(side->share.size())) - 1)];
+}
+/// Gleichmäßig verteilt und immer gleich. Anführer und Katapulte kommen auf der Hauptstraße.
+inline bool fromSide(int day, int index, const EnemyType& type) {
+    const float share = sideShare(day);
+    return share > 0.f && !isLeader(type) && &type != &siegeType && int(float(index + 1) * share) > int(float(index) * share);
+}
+
 inline int waveSize(int day) { return int(nightOf(day).size()); }
 
 // Der `index`-te Gegner (ab 0) der Nacht `day`.

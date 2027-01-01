@@ -47,9 +47,11 @@ inline const Profile* profileNamed(const std::string& id) {
 struct Goal { std::string id; std::vector<std::string> steps; };
 
 /// Nutzen eines Turms je Sekunde, grob wie ihn ein erfahrener Spieler schätzt: Fläche zählt gegen Gruppen, Bremsen hilft allen anderen.
-inline float worth(int type, int level, int path) {
+/// Alle Magietürme (`mages`, dieser eingerechnet) teilen sich das Mana: Was nachwächst, begrenzt ihre Schüsse.
+inline float worth(int type, int level, int path, int mages = 1) {
     const auto& values = levelOf(type, level, path);
-    return damagePerSecond(values) * (1.f + .55f * values.splash + .25f * float(values.pierce)) * (values.range / 22.f) + 9.f * values.slow + 3.f * values.fireSeconds;
+    const float fed = values.mana > 0.f ? std::min(1.f, manaPerSecond * values.interval / (values.mana * float(std::max(1, mages)))) : 1.f;
+    return fed * damagePerSecond(values) * (1.f + .55f * values.splash + .25f * float(values.pierce)) * (values.range / 22.f) + 9.f * values.slow + 3.f * values.fireSeconds;
 }
 
 /// Was er als Nächstes am liebsten hätte, das Beste zuerst. Reine Rechnung, damit Tests sie prüfen können.
@@ -67,12 +69,13 @@ inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::
             if (profile.weighs) {
                 value = 0.f;
                 for (int kind = 0; kind < int(towerTypes.size()); ++kind) {
-                    if (kind == magicTower && mages >= 2) continue; // mehr trägt das Mana nicht
+                    if (kind == magicTower && (mages >= 2 || built.size() < 3)) continue; // mehr trägt das Mana nicht, und zuerst braucht es Türme auf allen Wegen
                     int same = 0;
                     for (const auto& [other, tower] : built) same += tower.type == kind;
-                    const float gain = 2.f * worth(kind, 0, -1) / float(towerPrice(kind, int(built.size()))) / (1.f + .35f * float(same)); // ein neuer Platz deckt auch einen neuen Winkel ab
+                    const float gain = 2.f * worth(kind, 0, -1, mages + 1) / float(towerPrice(kind, int(built.size()))) / (1.f + .9f * float(same)); // ein neuer Platz deckt auch einen neuen Winkel ab, und gemischt hält es besser
                     if (gain > value) value = gain, type = kind;
                 }
+                if (built.size() < 4) value *= 3.f; // erst in die Breite, dann ausbauen
             }
             wishes.push_back({{slot + "+", {"@" + slot, "tower-" + std::to_string(type)}}, value});
             continue;
@@ -90,7 +93,7 @@ inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::
             button += "-" + std::to_string(path);
         }
         const auto& price = levelOf(tower.type, next, path);
-        const float value = profile.weighs ? (worth(tower.type, next, path) - worth(tower.type, tower.level, tower.path)) / float(std::max(1, price.cost)) : 100.f - 10.f * float(next) - float(i);
+        const float value = profile.weighs ? (worth(tower.type, next, path, mages) - worth(tower.type, tower.level, tower.path, mages)) / float(std::max(1, price.cost)) : 100.f - 10.f * float(next) - float(i);
         if (!profile.upgradesEarly && int(built.size()) < towerSlots) continue;
         wishes.push_back({{slot + "^" + std::to_string(next), {"@" + slot, button}}, value});
     }

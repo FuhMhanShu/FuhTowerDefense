@@ -209,6 +209,8 @@
       ]
     ]
   },
+  "build": {"crews": 2, "help": 2, "tower": [0], "wall": [0], "ditch": [0], "trap": 0, "repair": 0},
+  "sides": {},
   "tutorialNight": [{"at": 0, "zombie": 1}, {"at": 3, "zombie": 1}, {"at": 6, "zombie": 1}, {"at": 9, "zombie": 1}, {"at": 12, "zombie": 1}, {"at": 15, "runner": 1}],
   "walls": {
     "ditchFill": 900,

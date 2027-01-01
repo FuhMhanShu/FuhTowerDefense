@@ -82,10 +82,10 @@ inline float toughness(const fuhgame::entity::Registry& registry, int day) {
            toughPerNight * float(day - 1);
 }
 
-inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number, float tough) {
+inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number, float tough, const std::string& side = {}) { // `side`: Side::from
     const std::string id = type.id;
     const std::string model = modelOf(type, number);
-    fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, horde::start, horde::route(), type.health * tough, model, model + "-death",
+    fuhgame::runtime::SpawnRequest request{enemyName(type, number), id, side.empty() ? horde::start : side, side.empty() ? horde::route() : std::vector<std::string>{"base"}, type.health * tough, model, model + "-death",
                                            model + "-attack", type.arriveDistance, type.strength * (.5f + .5f * tough)}; // greift vor der Burgmauer an
 #if TD_HAS_NPC_MOTION
     // Pilot: der einfache Zombie. Andere Kostüme und Gegner behalten ihre
@@ -308,7 +308,7 @@ inline fuhgame::project::NativeSystem waveSystem() {
                     --waves.left;
                     waves.sieges += &type == &siegeType;
                     if (&type == &diggerType) waves.diggers[enemyName(type, waves.number)] = {0.0, type.raiseMost};
-                    auto enemy = spawnOf(type, waves.number, waves.tough);
+                    auto enemy = spawnOf(type, waves.number, waves.tough, fromSide(waves.day, index, type) ? sideHere()->from : std::string());
                     if (isLeader(type)) {
                         waves.leader = &type;
                         waves.crown = finaleHere(registry) ? finalKingHealth : 1.f;

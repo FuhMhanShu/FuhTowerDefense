@@ -6,6 +6,7 @@
 #include <iterator>
 
 #include <iostream>
+#include <utility>
 
 int main() {
     using namespace towerdefense;
@@ -83,7 +84,7 @@ int main() {
             check(skillLine({level, level, level}, branch, "Zu wenig Punkte. ").size() <= 120, "passt in eine HUD-Zeile");
     // Magie: im Dauerfeuer schwächer als ihr Gold wert ist, dafür schlägt sie hart zu.
     for (const auto& level : towerTypes[magicTower].levels) {
-        check(level.mana / level.interval > manaPerSecond, "Dauerfeuer leert das Mana");
+        check(2.f * level.mana / level.interval > manaPerSecond, "Dauerfeuer von zwei Türmen leert das Mana");
         check(level.damage > zombieType.health && level.mana * 3.f <= manaMax, "ein Treffer tötet einen Zombie, volles Mana reicht für drei");
     }
     // Magie ergänzt die Dauerschützen gegen starke Einzelziele. Ein Ausbau
@@ -100,6 +101,7 @@ int main() {
     }
     {
         // Zwei Türme, Mana für drei Schüsse: Der vierte wartet, bis genug nachgeladen ist.
+        const float real = std::exchange(manaPerSecond, 7.f); // eigener Wert: Hier geht es um den Ablauf, nicht um die Spielwerte
         const float cost = manaMax / 3.f;
         float mana = 3.f * cost;
         std::vector<ManaUser> users{{0.f, 0.f, cost}, {0.f, 0.f, cost}};
@@ -117,6 +119,7 @@ int main() {
         check(shots == 3, "drei Schüsse, dann leer");
         run(cost / manaPerSecond);
         check(shots == 4, "nach dem Aufladen wieder einer");
+        manaPerSecond = real;
     }
     // Nächte kommen in Pulks: in der richtigen Reihenfolge, dicht beieinander, dazwischen Luft; jede Nacht größer als die davor.
     for (int day = 1; day <= lastDay(); ++day) {
