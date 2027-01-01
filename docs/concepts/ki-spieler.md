@@ -12,7 +12,7 @@ zeigt, und macht einen Handgriff nach dem anderen.
 | Ein Handgriff alle | 3,5 s | 1,4 s | 0,6 s |
 | Türme | eine Lieblingsart, Ausbau erst am Ende | gemischt, dann reihum ausbauen | immer das mit dem meisten Nutzen je Gold |
 | Kisten am Tag | eine | alle | alle |
-| Mauern und Fallen | keine | Reihe vor der Basis, 2 Fallen | beide Reihen, 6 Fallen |
+| Mauern und Fallen | keine | Reihe vor der Basis, 2 Fallen | Reihe vor der Basis, 6 Fallen |
 | Können und Aspekte | nein | ja | ja |
 | Wilma im Kampf | nein | ja, mit Fähigkeiten | ja, früher und öfter |
 | Superkraft | nach 12 s | nach 2 s ab 5 Untoten | passend zur Lage ab 8 |

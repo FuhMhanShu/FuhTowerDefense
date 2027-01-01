@@ -37,7 +37,7 @@ struct Profile {
 inline constexpr Profile profiles[] = {
     {"anfaenger", 3.5f, 1, false, false, false, false, false, 0, 0, 1, 12.f, false},
     {"normal", 1.4f, 3, false, true, true, true, false, 5, 2, 5, 2.f, true},
-    {"profi", .6f, 3, true, true, true, true, true, 10, 6, 8, .5f, true}};
+    {"profi", .6f, 3, true, true, true, true, true, 5, 6, 8, .5f, true}};
 inline const Profile* profileNamed(const std::string& id) {
     for (const auto& profile : profiles) if (id == profile.id) return &profile;
     return nullptr;
@@ -259,6 +259,7 @@ inline void decide(const fuhgame::entity::Registry& registry, Player& one) {
         }
     }
     const std::string now = standing(registry);
+    if (!day && profile.mixes) return; // nachts fehlt ein Turm, solange er ausgebaut wird; das Gold wartet bis zum Morgen
     if (buy(one, towerGoals(profile, hudState<BuildSelection>(registry).built, currentPlans(registry), one.taste), now)) return;
     if (!day) return;
     std::vector<Goal> more; // kostet Holz, Stein und Eisen, kein Gold

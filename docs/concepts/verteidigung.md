@@ -21,7 +21,7 @@ Ziel: Der Tag soll Zeit für Nebenaufgaben lassen, und wo du zuerst baust, soll 
 
 ## Bauzeit
 
-`balance.json`, Abschnitt `build`: Bautrupps, Dauer je Stufe und Wilmas Hilfe. Eine Dauer von 0 heißt sofort fertig, so bleibt das Testspiel `tests/klein` schnell.
+`balance.json`, Abschnitt `build`: Bautrupps, Dauer je Turmart und Stufe (`archer`, `catapult`, `frost`, `magic`) und Wilmas Hilfe. Eine Dauer von 0 heißt sofort fertig, so bleibt das Testspiel `tests/klein` schnell.
 
 | Datei | Inhalt |
 | --- | --- |

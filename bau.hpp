@@ -21,13 +21,13 @@ namespace towerdefense {
 constexpr int towerStages = 3; ///< so oft wächst das Mauerwerk eines neuen Turms sichtbar
 
 /// Sekunden für das, was gerade bezahlt wurde; 0: sofort fertig.
-inline float buildSeconds(const std::string& id, int level, bool repair = false) {
+inline float buildSeconds(const std::string& id, int level, bool repair = false, int type = 0) { // `type`: Turmart
     const auto of = [&](const auto& list) { return list.empty() ? 0.f : list[std::size_t(std::clamp(level, 0, int(list.size()) - 1))]; };
     if (repair) return repairSeconds;
     if (trapKind(id)) return trapSeconds;
     if (isDitch(id)) return of(ditchBuildSeconds);
     if (isSection(id)) return of(wallSeconds);
-    return of(towerSeconds);
+    return of(towerSeconds[std::size_t(std::clamp(type, 0, int(towerSeconds.size()) - 1))]);
 }
 
 /// Ein Schritt für alle Baustellen: die ersten `crews` kommen voran. `helped`: Wilma steht daneben. Gibt die fertigen zurück.
@@ -123,7 +123,7 @@ inline fuhgame::project::NativeSystem buildSystem() {
                         const bool repair = order != walls->pending.end() && order->second;
                         work.total = buildSeconds(spent.id, stage == walls->stage.end() ? 0 : stage->second, repair);
                         work.from = -1.f; // die Kraft zu Beginn steht erst fest, wenn das Stück steht
-                    } else if (spent.id.rfind("tower-slot-", 0) == 0) work.total = buildSeconds(spent.id, towers->ordered.level), work.fresh = !towers->built.count(spent.id);
+                    } else if (spent.id.rfind("tower-slot-", 0) == 0) work.total = buildSeconds(spent.id, towers->ordered.level, false, towers->ordered.type), work.fresh = !towers->built.count(spent.id);
                     if (work.total <= 0.f) return;
                     works.all.erase(std::remove_if(works.all.begin(), works.all.end(), [&](const Work& other) { return other.id == work.id; }), works.all.end());
                     works.fresh.push_back(std::move(work));

@@ -492,7 +492,7 @@
       ]
     ]
   },
-  "build": {"crews": 2, "help": 2, "tower": [10, 12, 16, 22, 28], "wall": [3, 5, 8], "ditch": [5, 4], "trap": 5, "repair": 3, "kitsPerLair": 1, "kitChest": 2},
+  "build": {"crews": 2, "help": 2, "archer": [8, 10, 14, 20, 26], "catapult": [24, 28, 36, 46, 58], "frost": [14, 18, 24], "magic": [32, 38, 48], "wall": [3, 5, 8], "ditch": [5, 4], "trap": 5, "repair": 3, "kitsPerLair": 1, "kitChest": 2},
   "sides": {
     "adorf": {"from": "zombie-spawn-2", "share": [0, 0.2, 0.25, 0.3, 0.3]},
     "osterburg": {"from": "zombie-spawn-2", "share": [0, 0.3, 0.35, 0.4, 0.4]},
@@ -626,7 +626,8 @@
     "lives": 40,
     "toughPerPlace": 0.2,
     "toughPerLevel": 0.03,
-    "toughPerNight": 0.42,
+    "toughPerNight": 0.7,
+    "toughFirst": 0.42,
     "toughPlaces": 2,
     "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }

@@ -89,6 +89,12 @@ inline fuhgame::hud::HudStyle comicStyle() {
     return style;
 }
 
+/// „24 s“ am Bild der Karte: Wie lange ein Bau dauert, entscheidet mit.
+inline std::string buildBadge(int type, int level) {
+    const float seconds = buildSeconds("tower-slot-1", level, false, type);
+    return seconds > 0.f ? std::to_string(int(std::lround(seconds))) + " s" : std::string();
+}
+
 inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     const Clock clock = currentClock(registry);
     const bool day = clock.phase == Phase::Day;
@@ -105,6 +111,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
             HudButton card{"tower-" + std::to_string(type), towerTypes[std::size_t(type)].id, towerTypes[std::size_t(type)].name};
             card.cost = goldCost(towerPrice(type, int(towers.built.size())));
             card.enabled = int(towers.built.size()) < mostTowers();
+            card.badge = buildBadge(type, 0);
             card.chosen = !placeChosen && type == places.tower;
             hud.actions.push_back(std::move(card));
         }
@@ -145,7 +152,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
                     const auto& path = type.paths[std::size_t(i)];
                     HudButton card{"upgrade-" + std::to_string(i), std::string("path-") + path.id, path.name};
                     card.enabled = plans.has(path.id);
-                    if (card.enabled) card.cost = price(path.levels[0]);
+                    if (card.enabled) card.cost = price(path.levels[0]), card.badge = buildBadge(found->second.type, level + 1);
                     hud.actions.push_back(std::move(card));
                     hud.details.push_back(path.name.str() + ": " + path.text.str());
                     hud.details.push_back(plans.has(path.id) ? "   " + towerValues(found->second.type, level + 1, i, towers.skills) : "   " + tr("build.plan-at", {{"place", planPlace(path.id)}}));
@@ -154,7 +161,7 @@ inline void buildHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
                 const bool more = level + 1 < topLevel(found->second.type);
                 HudButton card{"upgrade", "up", tr(more ? "build.stage" : "build.complete", {{"level", level + 2}})};
                 card.enabled = more;
-                if (more) card.cost = price(levelOf(found->second.type, level + 1, way));
+                if (more) card.cost = price(levelOf(found->second.type, level + 1, way)), card.badge = buildBadge(found->second.type, level + 1);
                 hud.actions.push_back(std::move(card));
             }
             hud.actions.push_back({"remove", "close", tr("build.remove")});

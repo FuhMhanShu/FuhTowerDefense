@@ -266,14 +266,14 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     if (!root.at("placeNights").isObject()) in.fail("placeNights", "fehlt oder ist kein Objekt");
     else
         for (const auto& [place, own] : root.at("placeNights").obj) readNights(own, "placeNights." + place, placeNights[place]);
-    const auto& build = in.object(root, "", "build", {"crews", "help", "tower", "wall", "ditch", "trap", "repair", "kitsPerLair", "kitChest"});
+    const auto& build = in.object(root, "", "build", {"crews", "help", "archer", "catapult", "frost", "magic", "wall", "ditch", "trap", "repair", "kitsPerLair", "kitChest"});
     in.number(build, "build", "crews", buildCrews, 1, 8);
     in.number(build, "build", "help", buildHelp, 1, 10);
     in.number(build, "build", "trap", trapSeconds, 0, 600);
     in.number(build, "build", "repair", repairSeconds, 0, 600);
     in.number(build, "build", "kitsPerLair", lairKits, 0, 9);
     in.number(build, "build", "kitChest", landKitEvery, 1, 99);
-    for (const auto& [key, list] : {std::pair{"tower", &towerSeconds}, {"wall", &wallSeconds}, {"ditch", &ditchBuildSeconds}}) {
+    for (const auto& [key, list] : {std::pair{"archer", &towerSeconds[0]}, {"catapult", &towerSeconds[1]}, {"frost", &towerSeconds[2]}, {"magic", &towerSeconds[3]}, {"wall", &wallSeconds}, {"ditch", &ditchBuildSeconds}}) {
         list->clear();
         if (!in.ok()) break;
         if (!build.at(key).isArray() || build.at(key).arr.empty()) { in.fail(std::string("build.") + key, "braucht je Stufe eine Dauer"); break; }
@@ -522,11 +522,12 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(special, "gear.powers", "harvest", gearPowerValues.harvest, 0, 99);
     in.number(special, "gear.powers", "dwarfGold", gearPowerValues.dwarfGold, 0, 999);
 
-    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPerNight", "toughPlaces", "arrival"});
+    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPerNight", "toughFirst", "toughPlaces", "arrival"});
     in.number(journey, "journey", "lives", placeLives, 1, 999);
     in.number(journey, "journey", "toughPerPlace", toughPerPlace, 0, 5);
     in.number(journey, "journey", "toughPerLevel", toughPerLevel, 0, 2);
     in.number(journey, "journey", "toughPerNight", toughPerNight, 0, 2);
+    in.number(journey, "journey", "toughFirst", toughFirst, 0, 2);
     in.number(journey, "journey", "toughPlaces", toughPlaces, 0, 99);
     in.goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
 

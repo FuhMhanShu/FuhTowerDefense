@@ -149,7 +149,7 @@ def tabellen():
     j = b["journey"]
     ware = lambda w: ", ".join(f"{zahl(w[i])} {n}" for i, n in (("gold", "Gold"), ("wood", "Holz"), ("stone", "Stein"), ("iron", "Eisen")) if w[i])
     out["nachschub"] = tabelle(["Gehaltener Ort", "Schickt jeden Morgen"], [[p["name"], ware(p["supply"])] for p in load("assets/reise.json")["places"] if (ROOT / f"levels/{p['id']}.json").exists()])
-    out["zaeher"] = tabelle(["Je gehaltenem Ort", "Je Stufe Wilmas", "Je weiterer Nacht", "Leben eines Ortes", "Geschenk zur Ankunft"], [[f"+{prozent(j['toughPerPlace'])}", f"+{prozent(j['toughPerLevel'])}", f"+{prozent(j['toughPerNight'])}", zahl(j["lives"]), ware(j["arrival"])]])
+    out["zaeher"] = tabelle(["Je gehaltenem Ort", "Je Stufe Wilmas", "Je weiterer Nacht", "Leben eines Ortes", "Geschenk zur Ankunft"], [[f"+{prozent(j['toughPerPlace'])}", f"+{prozent(j['toughPerLevel'])}", f"+{prozent(j['toughPerNight'])}, in Adorf +{prozent(j['toughFirst'])}", zahl(j["lives"]), ware(j["arrival"])]])
     werte = (("damage", "Schaden"), ("health", "Leben"), ("armour", "Schutz"), ("speed", "Lauftempo"), ("loot", "Beute"), ("pace", "Schlagtempo"), ("ready", "Kürzere Wartezeit"), ("rest", "Erholung am Tag"), ("leech", "Leben je Treffer"), ("rage", "Wut"))
     punkte = ("health", "leech")
     out["ausruestung"] = tabelle(["Eigenschaft", "Gewöhnlich", "Selten", "Episch", "Einzigartig"], [

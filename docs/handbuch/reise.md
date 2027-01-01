@@ -84,5 +84,5 @@ Karte beim Ort. Türme allein reichen ab dem dritten Ort kaum noch, dort zählen
 <!-- zahlen:zaeher -->
 | Je gehaltenem Ort | Je Stufe Wilmas | Je weiterer Nacht | Leben eines Ortes | Geschenk zur Ankunft |
 | --- | --- | --- | --- | --- |
-| +20 % | +3 % | +42 % | 40 | 200 Gold, 10 Holz |
+| +20 % | +3 % | +70 %, in Adorf +42 % | 40 | 200 Gold, 10 Holz |
 <!-- /zahlen -->

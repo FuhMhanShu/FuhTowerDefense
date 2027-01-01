@@ -42,6 +42,9 @@ int main() {
 
     // Dauern steigen mit der Stufe
     check(buildSeconds("tower-slot-1", 0) > 0.f && buildSeconds("tower-slot-1", 4) > buildSeconds("tower-slot-1", 0) && buildSeconds("wall-1", 2) > buildSeconds("wall-1", 0), "höhere Stufen dauern länger");
+    for (int level = 0; level < 3; ++level)
+        check(buildSeconds("tower-slot-1", level, false, 0) < buildSeconds("tower-slot-1", level, false, 2) && buildSeconds("tower-slot-1", level, false, 2) < buildSeconds("tower-slot-1", level, false, 1) &&
+              buildSeconds("tower-slot-1", level, false, 1) < buildSeconds("tower-slot-1", level, false, 3), "Armbrust vor Frost vor Katapult vor Magie");
     check(buildSeconds("wall-1", 2, true) == repairSeconds && buildSeconds("barrel-1", 0) == trapSeconds && buildSeconds("ditch-1", 0) == ditchBuildSeconds[0], "Reparatur, Falle, Graben");
 
     // Zweite Seite: erst ab der zweiten Nacht, der Anteil stimmt, Anführer und Katapulte bleiben auf der Straße
