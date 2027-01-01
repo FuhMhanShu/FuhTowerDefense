@@ -25,7 +25,7 @@ Kann er etwas nicht bezahlen, spart er darauf. In Gesprächen sagt er nein, weil
 ```sh
 python3 tools/ki_spieler.py --orte adorf,syrau --saaten 2 --parallel 2
 python3 tools/ki_spieler.py --orte alle --profile normal
-VOGT_KI=profi build/fuh_tower_defense   # beim Spielen zusehen
+VOGT_KI=profi build/fuh_tower_defense --level adorf   # beim Spielen zusehen
 ```
 
 Eine Partie dauert zwei bis vier Minuten. Jede Partie steht danach als Zeile in `ki.jsonl`: je Nacht Leben, Türme, Mauern, Käufe, Leerlauf am Tag, Stürze von
