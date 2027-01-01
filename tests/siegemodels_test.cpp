@@ -46,13 +46,17 @@ int main() {
         std::cout << model.name << ": " << model.frames.front().indices.size() / 3 << " Dreiecke, "
                   << model.frames.size() << " Bilder\n";
     }
+    check(actionPose(0) == 0.f && actionPose(actionFrames - 1) == 0.f,
+          "exakte numerische Clipgrenzen");
     for (std::size_t i = 0; i + 1 < catalog.size(); i += 2) {
         const auto& rest = catalog[i];
         const auto& action = catalog[i + 1];
         check(rest.frames.size() == 1 && action.frames.size() == actionFrames, "Clipanzahl");
         check(action.name == rest.name + "-aktion", "Clip-ID");
         check(rest.frames[0].vertices == action.frames.front().vertices &&
-              rest.frames[0].vertices == action.frames.back().vertices, "nahtlose Ruhepose " + rest.name);
+              rest.frames[0].vertices == action.frames.back().vertices &&
+              rest.frames[0].indices == action.frames.front().indices &&
+              rest.frames[0].indices == action.frames.back().indices, "nahtlose Ruhepose " + rest.name);
         for (const auto& frame : action.frames)
             check(frame.indices.size() == rest.frames[0].indices.size(), "konstante Topologie " + rest.name);
         check(action.frames[actionFrames / 2].vertices != rest.frames[0].vertices, "sichtbare Bewegung " + rest.name);

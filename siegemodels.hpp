@@ -200,6 +200,7 @@ inline void schutzwand(MeshBuilder& mesh, int level, float motion) {
 // Aufziehen, schnelle Aktion, langsames Zurückgehen. Enden entsprechen der
 // Ruhepose; der Host kann Einzelbilder oder den ganzen Clip anzeigen.
 inline float actionPose(int frame) {
+    if (frame <= 0 || frame >= actionFrames - 1) return 0.f;
     const float phase = float(frame) / float(actionFrames - 1);
     const auto smooth = [](float t) { return t * t * (3.f - 2.f * t); };
     if (phase <= .25f) return .14f * smooth(phase / .25f);
@@ -221,11 +222,17 @@ inline std::vector<ModelMesh> models() {
     result.reserve(devices.size() * 3 * 2);
     for (const auto device : devices) for (int level = 1; level <= 3; ++level) {
         const auto modelName = name(device, level);
-        result.push_back({modelName, {mesh(device, level)}, 0.f});
+        const MeshData rest = mesh(device, level);
+        result.push_back({modelName, {rest}, 0.f});
         std::vector<MeshData> frames;
         frames.reserve(actionFrames);
-        for (int frame = 0; frame < actionFrames; ++frame)
+        // Dieselben Vertex- und Indexdaten an beiden Clipgrenzen: getrennte
+        // Berechnungen können trotz gleicher Pose je nach Compiler geringfügig
+        // andere Gleitkommawerte ergeben (z. B. bei der geneigten Sturmleiter).
+        frames.push_back(rest);
+        for (int frame = 1; frame < actionFrames - 1; ++frame)
             frames.push_back(mesh(device, level, actionPose(frame)));
+        frames.push_back(rest);
         result.push_back({modelName + "-aktion", std::move(frames), 0.f});
     }
     return result;
