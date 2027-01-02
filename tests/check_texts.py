@@ -15,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 QUESTS = set()  # Schlüssel aus quests/*.json
-SCENES = set()  # Schlüssel aus assets/szenen/*.cinematic.json
 CONTROLS = []  # aus game.json: Ihre Titel sind Schlüssel aus spiel.json
 FILES = sorted(ROOT.glob("*.hpp")) + [ROOT / "main.cpp", ROOT / "startup/splash.cpp"]  # im Startbild stehen sonst nur Namen und Lizenzkürzel
 
@@ -57,13 +56,22 @@ def quest_keys(quest):
             yield node["action"]["arguments"]["text"]
 
 
+def scene_keys():
+    """Textschlüssel der Zwischenszenen. Ein Wort ohne Punkt ist ein Name und steht so da."""
+    for path in (ROOT / "scenes").glob("*.cinematic.json"):
+        scene = load(path)  # der Name steht im Pausemenü, wenn man sie dort wiederfindet
+        yield from (word for word in (scene.get("name", ""),) if re.fullmatch(r"film\.[a-z0-9.-]+", word))
+        for caption in scene.get("captions", []):
+            yield from (word for word in (caption["text"], caption.get("speaker", "")) if re.fullmatch(r"film\.[a-z0-9.-]+", word))
+
+
 def data_texts():
     """Deutsche Sätze, die bei den Daten stehen."""
     out = set()
     story = load(ROOT / "assets/geschichte.json")
     out |= {person["name"] for person in story["people"]} | set(story["credits"])
     for scene in story["scenes"]:
-        out |= {line[1] for line in scene["lines"]} | ({scene["title"]} if "title" in scene else set())
+        out |= {line[1] for line in scene.get("lines", [])} | ({scene["title"]} if "title" in scene else set())
     journey = load(ROOT / "assets/reise.json")
     for place in journey["places"]:
         out |= {place["about"], place["call"], place["thanks"]}
@@ -88,9 +96,6 @@ def data_texts():
                 messages(part)
     for path in (ROOT / "quests").glob("*.json"):  # Quests nennen Schlüssel, siehe quest_keys
         QUESTS.update(quest_keys(load(path)))
-    for path in (ROOT / "assets/szenen").glob("*.json"):
-        scene = load(path)
-        SCENES.update({scene["name"]} | {caption[key] for caption in scene.get("captions", []) for key in ("text", "speaker") if caption.get(key)})
     for path in (ROOT / "levels").glob("*.json"):
         messages(json.loads(path.read_text(encoding="utf-8")))
     return out - {""}
@@ -150,10 +155,10 @@ def main():
         used.add(key)
         if key not in german:
             errors.append(f"Quest-Schlüssel „{key}“ fehlt in texts/de")
-    for key in sorted(SCENES):
+    for key in scene_keys():
         used.add(key)
         if key not in german:
-            errors.append(f"Szenen-Schlüssel „{key}“ fehlt in texts/de")
+            errors.append(f"Zwischenszene: Schlüssel „{key}“ fehlt in texts/de")
     for control in CONTROLS:
         used.add(control["title"])
         if control["title"] not in german:

@@ -167,7 +167,7 @@ Die Kampagne gliedert sich in Prolog, Akt I (Adorf), Akt II (die Reise mit Glock
 
 | Kapitel | Ort | Thema | Teil der Glocke | Status |
 | --- | --- | --- | --- | --- |
-| Prolog | Plauen, heute | Der Riss | – | spielbar, Erzählung geplant |
+| Prolog | Plauen, heute | Der Riss | – | spielbar, inszeniert |
 | 1 | Adorf | Hoffnung | Klöppel | spielbar |
 | 2a | Syrau | Ursprung | Erz | spielbar |
 | 2b | Osterburg | Loyalität | Krone | spielbar |
@@ -179,7 +179,7 @@ Die Kampagne gliedert sich in Prolog, Akt I (Adorf), Akt II (die Reise mit Glock
 
 ### Prolog: Plauen, heute
 
-Schauplatz ist die Straße **Am Stillen Grund** (Level: [Am Milmesgrund](milmesgrund.md)). Grundablauf spielbar, Erzählung geplant. Seit Tagen bebt die Erde in kleinen Stößen.
+Schauplatz ist die Straße **Am Stillen Grund** (Level: [Am Milmesgrund](milmesgrund.md)). Spielbar, mit vier Zwischenszenen (02.01.2027). Abweichung: Wilma trägt ihr Kostüm schon am Nachmittag, sie kommt gerade vom Markt. Seit Tagen bebt die Erde in kleinen Stößen.
 
 **P0. Bildtafel, Traum (Wiederholungsebene).** Wilma schwebt am Rand eines hellen Nebels. Eine vertraute Frau tritt hervor, ihr Gesicht bleibt im Dunst. Sie spricht: „Du hast noch große Aufgaben vor dir." Wilma kennt diese Frau aus vielen Träumen. (Kurze Rückblende, überspringbar; kehrt vor dem Riss wieder.)
 
@@ -540,12 +540,13 @@ Alle Texte stehen in `assets/geschichte.json`, die englischen in `texts/en/gesch
 | `place` | Level, in dem die Szene spielt; ohne Angabe überall |
 | `lines` | Zeilen mit `who` (Kennung aus `people`, ohne Angabe die Chronik) und `text` (kurz, damit er in die Tafel passt) |
 | `title`, `picture` | Bildtafel aus `assets/hud`: Die Zeit steht. Ohne Bild läuft das Gespräch neben dem Spiel |
+| `film` | Zwischenszene aus `scenes/` statt `lines` und `picture`; ihre Worte stehen in `texts/*/szenen.json` |
 | `part` | Glockenteil, das die Szene bringt |
 | `choice` | danach kommt die Schlusswahl |
 
 | Auslöser | Wann |
 | --- | --- |
-| `tutorial`, `tutorial-end` | Anfang und Ende des Prologs |
+| `tutorial`, `tutorial-night`, `tutorial-end`, `tutorial-go` | Prolog: Anfang, Beginn der Nacht, Morgen danach, Wilma am Riss |
 | `arrival`, `held` | erster Tag im Ort, Ort gehalten |
 | `cellar`, `cellar-done` | im Dungeon, Anführer besiegt |
 | `parts`, `bell` | alle fünf Teile gefunden, Glocke gegossen |
@@ -555,7 +556,6 @@ Alle Texte stehen in `assets/geschichte.json`, die englischen in `texts/en/gesch
 
 ### Geplante Erweiterungen des Storyboards
 
-- Neue Prolog-Elemente (Traumgestalt P0, Elsbeth, Herr Pfund, Trebuchet-Dialog) sind reine `when: tutorial`-Szenen und berühren die sieben Tutorial-Schritte nicht.
 - **Chronik-Strang (C1 bis C4):** Orte Rodewisch, Falkenstein, Oelsnitz (Voigtsberg, hochgestuft) und Weida (Mildenfurth und Cronschwitz neben der Osterburg). Je drei Nächte, eine eigene Kernmechanik je Ort, Aufbau über die bestehende Geo- und Level-Pipeline. Die vier Chronikseiten werden ein Sammelobjekt im Spielstand (Vorschlag für Auslöser: `chronic-1` bis `chronic-4` oder je Ort `arrival` und `held`).
 - **Plauener Stufen:** fünf eigene Level (Vorschlag: Elstertal, Unterstadt/Neustadt, Markt/Johanniskirchhof, Burgweg/Dobenau, Schlossberg). Die Zurufe des Königs verteilen sich auf die Stufen (`king-0` bis `king-2`); Enthüllung, Schlusswahl, Epilog und Abspann bleiben unverändert.
 - **Doku anpassen, sobald der Chronik-Strang Pflicht wird:** `reise.md` und `schauplaetze.md` erhalten den Chronik-Strang als Pflicht. Er liefert keinen Glockenteil und keine Belege, darum bleibt die Regel „Kernhandlung ohne optionale Schauplätze" für Teile und Belege gewahrt. CI und `story_test` müssen die C-Kapitel und die Plauener Stufen als Pflicht mitspielen; beide Enden bleiben auch ohne die optionalen Kapitel erreichbar.

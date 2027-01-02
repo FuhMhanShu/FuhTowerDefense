@@ -51,7 +51,7 @@ Der [Hordensturm](docs/handbuch/hordensturm.md) bietet dazu Nächte ohne Ende an
 
 | Im Spiel | Noch offen / in Arbeit |
 | --- | --- |
-| [Tutorial](docs/concepts/milmesgrund.md) mit Anleitung Schritt für Schritt; [Story](docs/concepts/story.md) mit Dialogen, [Zwischenszenen](docs/concepts/zwischenszenen.md), Bildtafeln, Nebenaufgabe und Abspann | Visionen und Erinnerungsfunde |
+| [Tutorial](docs/concepts/milmesgrund.md) mit Anleitung Schritt für Schritt; [Story](docs/concepts/story.md) mit Dialogen, Bildtafeln, Nebenaufgabe und Abspann | Visionen und Erinnerungsfunde |
 | Adorf, Markneukirchen und die Straße „Am Milmesgrund“ mit echten Geodaten, Osterburg und Elsterberg frei nachgebaut | echte Geländedaten für die beiden Burgen |
 | Wilma als Spielfigur: läuft auf Klick, kämpft, plündert Kisten, bewachte Gräber und Höhlen, dazu vier Aspekte mit acht Fähigkeiten und [Ausrüstung](docs/concepts/beute-ausbau.md#wilmas-ausrüstung) mit Inventar, Vergleich, Sets und Einzelstücken, sichtbar an der Figur | eigene Formen für Setteile |
 | Reisekarte mit Hilferufen, Nachschub und Zurückerobern; Gruft unter Adorf, Drachenhöhle unter Syrau, drei Dungeons am Weg, Speichern am Tag | freies Umland |

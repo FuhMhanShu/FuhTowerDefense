@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Projekt, Level und Prefabs prüfen
-        run: python3 tests/check_project.py && python3 tests/check_audio.py && python3 tests/check_texts.py && python3 tools/make_scenes.py --check
+        run: python3 tests/check_project.py && python3 tests/check_audio.py && python3 tests/check_texts.py
       - name: Handbuch, Verweise und Bilder prüfen
         run: python3 tests/check_docs.py
       - name: Balancing-Simulation testen

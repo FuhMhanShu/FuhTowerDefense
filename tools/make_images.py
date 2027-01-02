@@ -61,6 +61,7 @@ def studio(folder):
     shutil.copytree(ROOT / "assets", folder / "assets", ignore=shutil.ignore_patterns("*_osm*", "adorf.png"))
     shutil.copytree(ROOT / "prefabs", folder / "prefabs")
     shutil.copytree(ROOT / "quests", folder / "quests")
+    shutil.copytree(ROOT / "scenes", folder / "scenes")
     shutil.copytree(ROOT / "effects", folder / "effects")
     shutil.copytree(ROOT / "texts", folder / "texts")
     for name in ("balance.json", "project.json", "audio.json"):
@@ -131,7 +132,7 @@ def studio(folder):
 
 def rich(folder):
     """Kopie des Projekts mit vollen Vorräten, damit eine Szene schnell aufgebaut ist."""
-    for name in ("assets", "prefabs", "quests", "levels", "effects", "texts"):
+    for name in ("assets", "prefabs", "quests", "scenes", "levels", "effects", "texts"):
         shutil.copytree(ROOT / name, folder / name)
     shutil.copy(ROOT / "balance.json", folder)
     shutil.copy(ROOT / "project.json", folder)
@@ -286,9 +287,6 @@ def main():
             where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade", "@": "looted", "$": "furious", "&": "lucky"}[place[0]] if place[0] in "+!*%~^$&@" else ROOT
             level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^$&@")]
             env = {**os.environ}
-            if "--szenen" in options:  # mit Zwischenszenen (docs/concepts/zwischenszenen.md)
-                options = [o for o in options if o != "--szenen"]
-                env.update(VOGT_SZENEN="1", FUHGAME_SAVE_DIR=str(folder / f"szenen-{number}"))
             towers = [o for o in options if isinstance(o, dict)]
             if towers:
                 options = [o for o in options if not isinstance(o, dict)]

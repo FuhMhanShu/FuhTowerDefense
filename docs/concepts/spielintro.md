@@ -30,7 +30,7 @@ Der Film ist ein Motion-Comic aus sieben eigens erzeugten, hochwertigen stilisie
 - Native Laufzeitfassung in `assets/startup/` (MPEG-1 und Ogg Vorbis). Die vorhandenen ersten beiden Splash-Screens bleiben unverändert.
 - Derselbe MIT-Decoder PL_MPEG und die vorhandene Audio-Engine; keine neuen Laufzeitbibliotheken.
 - Leertaste, Enter und Escape überspringen den aktuellen Abschnitt.
-- Nach dem ersten Ansehen im Spiel unter Pausemenü → „Szenen“ ([Zwischenszenen](zwischenszenen.md#vorspann)).
+- Wer ihn beim Start gesehen hat, findet ihn im Pausemenü unter **Szenen** wieder: `scenes/vorspann.cinematic.json`, Bild und Ton aus `assets/startup/`. `cinema.hpp` meldet den Decoder dafür über `NativeModule::media` an. Zum Prüfen: `VOGT_SZENE=vorspann`.
 - Offline-Konvertierung über `python tools/make_startup_media.py <master.mp4>`.
 
 ## Technische Integration und Abnahme

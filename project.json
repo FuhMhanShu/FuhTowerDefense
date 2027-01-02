@@ -1234,16 +1234,28 @@
       "path": "effects/hero-blade.vfx.json"
     },
     {
-      "id": "szene-milmesgrund",
-      "path": "assets/szenen/szene-milmesgrund.cinematic.json"
+      "id": "prolog-garten",
+      "path": "scenes/prolog-garten.cinematic.json"
     },
     {
-      "id": "szene-adorf",
-      "path": "assets/szenen/szene-adorf.cinematic.json"
+      "id": "prolog-riss",
+      "path": "scenes/prolog-riss.cinematic.json"
     },
     {
-      "id": "szene-vorspann",
-      "path": "assets/szenen/szene-vorspann.cinematic.json"
+      "id": "prolog-morgen",
+      "path": "scenes/prolog-morgen.cinematic.json"
+    },
+    {
+      "id": "prolog-hinein",
+      "path": "scenes/prolog-hinein.cinematic.json"
+    },
+    {
+      "id": "traum-nebel",
+      "path": "effects/traum-nebel.vfx.json"
+    },
+    {
+      "id": "vorspann",
+      "path": "scenes/vorspann.cinematic.json"
     },
     {
       "id": "vorspann-film",

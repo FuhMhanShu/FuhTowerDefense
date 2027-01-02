@@ -1,11 +1,7 @@
-// Zwischenszenen (docs/concepts/zwischenszenen.md): wann sie kommen, und der Decoder des Vorspanns als Bildquelle der Engine.
-// Was zu sehen ist, steht in assets/szenen/, geschrieben von tools/make_scenes.py.
+// Der Film vom Programmstart im Pausemenü unter "Szenen" (docs/concepts/spielintro.md). Die erzählten Szenen startet storyline.hpp.
 #pragma once
 
-#include "endlesskept.hpp"
 #include "startup/movie.hpp"
-#include "state.hpp"
-#include "tutorial.hpp"
 
 #include <fuhgame/project/media.hpp>
 #include <fuhgame/project/native_modules.hpp>
@@ -19,25 +15,17 @@
 
 namespace towerdefense {
 
-/// Testläufe ohne Fenster spielen ohne Szenen: Sie halten die Zeit an und verschöben jeden Ablauf. VOGT_SZENEN=1 schaltet sie dort ein.
-inline bool cinema = false;
-inline std::string wantedScene; ///< VOGT_SZENEN=szene-...: diese statt der üblichen, zum Ansehen und Prüfen
-
-/// Einmal je Level, im ersten Schritt. Ob jemand sie schon kennt, weiß die Engine ("once").
-inline fuhgame::project::NativeSystem cinemaSystem() {
+/// Zum Ansehen und Prüfen: VOGT_SZENE=vorspann spielt diese Szene gleich zu Beginn.
+inline fuhgame::project::NativeSystem wantedScene(std::string id) {
     using namespace fuhgame;
     struct Asked {};
-    return {{"tower-defense.cinema", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::PlayCinematic>()}},
-            [](entity::Registry& registry, const entity::SystemStep&) {
+    return {{"tower-defense.wanted-scene", entity::Phase::Fixed, -2, {entity::ComponentAccess::write<runtime::PlayCinematic>()}},
+            [id = std::move(id)](entity::Registry& registry, const entity::SystemStep&) {
                 bool asked = false;
                 registry.each<Asked>([&](entity::Entity, Asked&) { asked = true; });
-                if (asked || !cinema) return;
+                if (asked) return;
                 registry.emplace<Asked>(registry.create());
-                if (endlessGame(registry)) return; // dort wird nichts erzählt
-                const auto level = currentLevel(registry);
-                const char* scene = onTutorial(registry) ? "szene-milmesgrund" : level.id == "adorf" ? "szene-adorf" : nullptr;
-                if (!wantedScene.empty()) scene = wantedScene.c_str();
-                if (scene) registry.emplace<runtime::PlayCinematic>(registry.create(), runtime::PlayCinematic{scene});
+                registry.emplace<runtime::PlayCinematic>(registry.create(), runtime::PlayCinematic{id});
             }};
 }
 
@@ -81,7 +69,7 @@ inline std::unique_ptr<fuhgame::project::MediaReader> openFilm(const std::filesy
 
 /// Wer den Vorspann beim Start gesehen hat, findet ihn im Pausemenü unter "Szenen" (die Liste der Engine, eine ID je Zeile).
 inline void rememberFilm(const std::filesystem::path& saves) {
-    const std::string id = "szene-vorspann";
+    const std::string id = "vorspann";
     std::ifstream in(saves / "scenes.txt");
     for (std::string line; std::getline(in, line);) if (line == id) return;
     in.close();

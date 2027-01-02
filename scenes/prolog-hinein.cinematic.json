@@ -1,0 +1,185 @@
+{
+ "formatVersion": 1,
+ "name": "Prolog: Durch den Riss",
+ "duration": 8500,
+ "holdWorld": false,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 0,
+ "shots": [
+  {
+   "id": "bild-hinein",
+   "start": 0,
+   "end": 8500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       6.6,
+       1.7,
+       -7.4
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       1.5,
+       1.6,
+       -1.8
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    },
+    {
+     "at": 5500,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       3.6,
+       1.7,
+       -4.6
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       0,
+       2.4,
+       0
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 8500,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       0.4,
+       2.0,
+       -1.3
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       0,
+       2.6,
+       2
+      ]
+     },
+     "fov": 58,
+     "ease": "in"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-licht",
+   "start": 5200,
+   "end": 8300,
+   "from": 0,
+   "to": 1,
+   "color": [
+    0.72,
+    1.0,
+    0.55
+   ]
+  },
+  {
+   "id": "blende-ganz",
+   "start": 8300,
+   "end": 8500,
+   "from": 1,
+   "to": 1,
+   "color": [
+    0.72,
+    1.0,
+    0.55
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "id": "zeile-1",
+   "start": 600,
+   "end": 4200,
+   "kind": "subtitle",
+   "speaker": "Jana",
+   "text": "film.prolog-hinein.1"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-wilma",
+   "start": 0,
+   "end": 6200,
+   "model": "hero",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "riss",
+      "offset": [
+       4.3,
+       0,
+       -5.6
+      ]
+     }
+    },
+    {
+     "at": 6000,
+     "point": {
+      "place": "riss",
+      "offset": [
+       0.1,
+       0,
+       0.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-jana",
+   "start": 0,
+   "end": 8500,
+   "model": "jana",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "riss",
+      "offset": [
+       6.5,
+       0,
+       -6.6
+      ]
+     },
+     "turn": 130
+    }
+   ],
+   "cycle": 3200
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 4800,
+   "kind": "sound",
+   "name": "rift.opens",
+   "place": "riss"
+  }
+ ]
+}

@@ -18,6 +18,7 @@ struct Scene {
     std::string id, when, place;                            ///< `when`: siehe sceneTriggers; `place`: Level oder leer
     Told title;
     std::string picture;                                    ///< Bildtafel: Die Zeit steht. Ohne Bild läuft das Gespräch nebenher
+    std::string film;                                       ///< Zwischenszene der Engine (scenes/*.cinematic.json) statt Tafel oder Gespräch
     std::string part;                                       ///< Teil der Glocke, den die Szene bringt
     bool choice = false;                                    ///< endet mit der Wahl
     std::vector<StoryLine> lines;
@@ -27,7 +28,7 @@ inline std::vector<Scene> scenes;                           ///< in der Reihenfo
 inline std::vector<Told> storyCredits;                      ///< Abspann, eine Zeile je Eintrag
 
 /// Wann eine Szene kommen kann. "king-…" sind Zurufe in der letzten Nacht, je eine Zeile.
-inline constexpr std::array<const char*, 19> sceneTriggers{"tutorial", "tutorial-end", "arrival", "held", "cellar", "cellar-done", "parts", "bell", "last-day",
+inline constexpr std::array<const char*, 21> sceneTriggers{"tutorial", "tutorial-night", "tutorial-end", "tutorial-go", "arrival", "held", "cellar", "cellar-done", "parts", "bell", "last-day",
                                                            "king-0", "king-1", "king-2", "finale", "release", "horn", "moss", "stump-1", "stump-2", "stump-3"};
 
 struct BellPart { const char* id; Word name; const char* place; Word hint; };
@@ -117,7 +118,7 @@ inline bool storyOpen(const fuhgame::entity::Registry& registry) { return storyB
 /// Was gerade gilt; daraus folgt, welche Szene dran ist.
 struct StoryMoment {
     std::string level;
-    bool tutorial = false, tutorialEnd = false, day = true;
+    bool tutorial = false, tutorialNight = false, tutorialEnd = false, tutorialGo = false, day = true;
     bool held = false, cellar = false, looted = false;
     bool lastDay = false;               ///< Tag vor der letzten Nacht
     bool bell = false;
@@ -128,7 +129,9 @@ inline bool sceneFits(const Scene& scene, const StoryMoment& now, const Story& s
     if (story.seen.count(scene.id) || (!scene.place.empty() && scene.place != now.level)) return false;
     const auto& when = scene.when;
     if (when.rfind("king-", 0) == 0) return !now.day && now.king == when.back() - '0';
-    if (when == "tutorial") return now.tutorial && !now.tutorialEnd;
+    if (when == "tutorial") return now.tutorial && !now.tutorialEnd && !now.tutorialNight;
+    if (when == "tutorial-night") return now.tutorialNight;
+    if (when == "tutorial-go") return now.tutorialGo;
     if (when == "tutorial-end") return now.tutorial && now.tutorialEnd;
     if (now.tutorial || !now.day) return false; // nachts hört niemand zu
     if (when == "arrival") return !now.held && !now.cellar;
@@ -146,6 +149,11 @@ inline bool sceneFits(const Scene& scene, const StoryMoment& now, const Story& s
 inline const Scene* nextScene(const StoryMoment& now, const Story& story) {
     for (const auto& scene : scenes) if (sceneFits(scene, now, story)) return &scene;
     return nullptr;
+}
+/// Alle Szenen zu diesem Auslöser sind vorbei (oder es gibt keine).
+inline bool told(const Story& story, const char* when) {
+    for (const auto& scene : scenes) if (scene.when == when && (!story.seen.count(scene.id) || story.scene == scene.id)) return false;
+    return true;
 }
 /// So lange steht eine Zeile, wenn niemand weiterklickt.
 inline double lineSeconds(const std::string& text) { return 2.5 + double(text.size()) / 15.0; }
