@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 QUESTS = set()  # Schlüssel aus quests/*.json
+SCENES = set()  # Schlüssel aus assets/szenen/*.cinematic.json
 CONTROLS = []  # aus game.json: Ihre Titel sind Schlüssel aus spiel.json
 FILES = sorted(ROOT.glob("*.hpp")) + [ROOT / "main.cpp", ROOT / "startup/splash.cpp"]  # im Startbild stehen sonst nur Namen und Lizenzkürzel
 
@@ -87,6 +88,9 @@ def data_texts():
                 messages(part)
     for path in (ROOT / "quests").glob("*.json"):  # Quests nennen Schlüssel, siehe quest_keys
         QUESTS.update(quest_keys(load(path)))
+    for path in (ROOT / "assets/szenen").glob("*.json"):
+        scene = load(path)
+        SCENES.update({scene["name"]} | {caption[key] for caption in scene.get("captions", []) for key in ("text", "speaker") if caption.get(key)})
     for path in (ROOT / "levels").glob("*.json"):
         messages(json.loads(path.read_text(encoding="utf-8")))
     return out - {""}
@@ -146,6 +150,10 @@ def main():
         used.add(key)
         if key not in german:
             errors.append(f"Quest-Schlüssel „{key}“ fehlt in texts/de")
+    for key in sorted(SCENES):
+        used.add(key)
+        if key not in german:
+            errors.append(f"Szenen-Schlüssel „{key}“ fehlt in texts/de")
     for control in CONTROLS:
         used.add(control["title"])
         if control["title"] not in german:

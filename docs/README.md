@@ -30,7 +30,7 @@ Die Konzeptseiten kennzeichnen vorhandene Funktionen und geplante Erweiterungen.
 | Thema | Seite |
 | --- | --- |
 | Handlung und Figuren | [Story des Mittelalter-Grundspiels](concepts/story.md), [Epochen](concepts/epochen.md), [mögliche Fortsetzungen/DLCs](concepts/fortsetzungen.md) |
-| Cinematic und Spielintro | [Prototyp 02 – Der Ruf der Ahnen](concepts/spielintro.md) (MP4-Referenz und integrierter Splash-Prototyp) |
+| Cinematic und Spielintro | [Prototyp 02 – Der Ruf der Ahnen](concepts/spielintro.md) (MP4-Referenz und integrierter Splash-Prototyp), [Zwischenszenen](concepts/zwischenszenen.md) |
 | Zahlen ändern | [balance.json](concepts/balance.md) |
 | Orte automatisch durchspielen lassen | [KI-Spieler](concepts/ki-spieler.md) |
 | Seiten und Bauzeit verstehen | [Verteidigung](concepts/verteidigung.md) |

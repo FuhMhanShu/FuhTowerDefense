@@ -43,6 +43,13 @@ grep -q "Benchmark high" smoke.log
 grep -Eq "[1-9][0-9]* plants in view as impostors" smoke.log
 grep -q "Native HUD: Tag 1 " smoke.log
 python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
+# Zwischenszenen: nur auf Wunsch in Testläufen, sonst halten sie die Zeit an.
+if grep -q "^Cinematic" smoke.log; then exit 1; fi
+VOGT_SZENEN=1 FUHGAME_SAVE_DIR=$PWD/szenen run --once --ticks 1 --pick wait:900 | tee szene.log
+grep -q "^Cinematic over: szene-adorf" szene.log
+VOGT_SZENEN=szene-vorspann FUHGAME_SAVE_DIR=$PWD/szenen run --once --size 640x360 --ticks 1 --pick wait:60 --screenshot film.ppm | tee film.log
+grep -q "^Cinematic: szene-vorspann" film.log
+python3 -c "from PIL import Image, ImageStat; assert min(ImageStat.Stat(Image.open('film.ppm').convert('L')).stddev) > 20, 'Film bleibt dunkel'"
 # Am Tag keine Zombies.
 run --ticks 900 | tee calm.log
 grep -q "Spawned 0, removed 0" calm.log

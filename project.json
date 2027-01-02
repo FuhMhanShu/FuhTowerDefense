@@ -1232,6 +1232,26 @@
     {
       "id": "hero-blade",
       "path": "effects/hero-blade.vfx.json"
+    },
+    {
+      "id": "szene-milmesgrund",
+      "path": "assets/szenen/szene-milmesgrund.cinematic.json"
+    },
+    {
+      "id": "szene-adorf",
+      "path": "assets/szenen/szene-adorf.cinematic.json"
+    },
+    {
+      "id": "szene-vorspann",
+      "path": "assets/szenen/szene-vorspann.cinematic.json"
+    },
+    {
+      "id": "vorspann-film",
+      "path": "assets/startup/trailer.parts"
+    },
+    {
+      "id": "vorspann-ton",
+      "path": "assets/startup/trailer.ogg"
     }
   ]
 }

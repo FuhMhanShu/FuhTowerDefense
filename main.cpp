@@ -5,6 +5,7 @@
 #include "audio.hpp"
 #include "balance.hpp"
 #include "bau.hpp"
+#include "cinema.hpp"
 #include "comicfont.hpp"
 #include "crypt.hpp"
 #include "daycycle.hpp"
@@ -119,7 +120,12 @@ int main(int argc, char** argv) {
         const auto settings = runtime::loadSoundSettings(runtime::saveGameDirectory("fuh-tower-defense"));
         if (towerdefense::startup::show(folder, settings.music / 10.f) == towerdefense::startup::Result::Quit ||
             splashOnly) return 0;
+        towerdefense::rememberFilm(runtime::saveGameDirectory("fuh-tower-defense"));
     }
+    const char* scenes = std::getenv("VOGT_SZENEN");
+    towerdefense::cinema = !noSplash || scenes;
+    if (scenes && std::string_view(scenes).rfind("szene-", 0) == 0) towerdefense::wantedScene = scenes;
+    for (int i = 1; i < argc; ++i) if (std::string_view(argv[i]) == "--no-splash" && !(backend && std::string_view(backend) == "surfaceless")) towerdefense::cinema = true;
 #endif
 
     project::NativeModuleCatalog catalog;
@@ -127,6 +133,8 @@ int main(int argc, char** argv) {
     module.id = "native.tower-defense";
     if (towerdefense::ki::active()) module.systems.push_back(outdoors(towerdefense::ki::system())); // Testläufe, drückt Knöpfe wie ein Mensch
     module.systems.push_back(outdoors(towerdefense::waveSystem()));
+    module.systems.push_back(towerdefense::cinemaSystem());
+    module.media = {{".parts", towerdefense::openFilm}};
     module.systems.push_back(towerdefense::endlessSystem());
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::cameraSystem());

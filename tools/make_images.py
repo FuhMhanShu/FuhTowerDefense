@@ -286,6 +286,9 @@ def main():
             where = folder / "studio" if place == "studio" else folder / {"+": "rich", "!": "boss", "*": "veteran", "%": "besieged", "~": "quiet", "^": "parade", "@": "looted", "$": "furious", "&": "lucky"}[place[0]] if place[0] in "+!*%~^$&@" else ROOT
             level = ["--editor"] if place == "editor" else [] if place == "studio" else ["--level", place.strip("+!*%~^$&@")]
             env = {**os.environ}
+            if "--szenen" in options:  # mit Zwischenszenen (docs/concepts/zwischenszenen.md)
+                options = [o for o in options if o != "--szenen"]
+                env.update(VOGT_SZENEN="1", FUHGAME_SAVE_DIR=str(folder / f"szenen-{number}"))
             towers = [o for o in options if isinstance(o, dict)]
             if towers:
                 options = [o for o in options if not isinstance(o, dict)]
