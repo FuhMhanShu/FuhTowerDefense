@@ -438,6 +438,44 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.ellipse({.46f, .60f}, {.35f, .32f}, plank).polygon({{.32f, .30f}, {.24f, .08f}, {.46f, .17f}, {.68f, .08f}, {.60f, .30f}}, plank, .01f).stroke({.32f, .31f}, {.60f, .31f}, .055f, straw);
         coin(p, .46f, .60f, .17f); coin(p, .80f, .80f, .15f);
     });
+    const auto bottle = [](auto& p, float x, float y, float s, Vec3 brew) {
+        p.ellipse({x, y}, {.27f * s, .27f * s}, {.80f, .90f, .92f}).dot({x, y + .04f * s}, {.22f * s, .20f * s}, brew);
+        p.polygon({{x - .09f * s, y - .22f * s}, {x - .09f * s, y - .46f * s}, {x + .09f * s, y - .46f * s}, {x + .09f * s, y - .22f * s}}, {.80f, .90f, .92f}, .008f).stroke({x - .10f * s, y - .50f * s}, {x + .10f * s, y - .50f * s}, .10f * s, plank);
+        p.dot({x - .09f * s, y - .05f * s}, {.05f * s, .07f * s}, cream);
+    };
+    add("flask", [bottle](auto& p) {
+        p.polygon({{.14f, .52f}, {.24f, .24f}, {.36f, .40f}, {.50f, .08f}, {.64f, .36f}, {.80f, .20f}, {.90f, .56f}, {.78f, .90f}, {.22f, .90f}}, fire, .015f);
+        bottle(p, .5f, .66f, .92f, {.96f, .36f, .10f});
+    });
+    add("mist", [](auto& p) {
+        cloud(p, .50f, .62f, .44f, {.34f, .52f, .22f}); cloud(p, .36f, .42f, .28f, {.48f, .70f, .28f}); cloud(p, .68f, .40f, .26f, {.56f, .78f, .34f});
+        for (const float x : {.38f, .60f}) p.dot({x, .62f}, {.055f, .07f}, dark);
+        p.dot({.49f, .74f}, {.03f, .04f}, dark);
+    });
+    add("ambush", [](auto& p) { // Kapuze im Dunkeln, davor die Klinge
+        p.polygon({{.5f, .04f}, {.78f, .22f}, {.86f, .62f}, {.94f, .94f}, {.06f, .94f}, {.14f, .62f}, {.22f, .22f}}, {.24f, .26f, .34f}, .02f);
+        p.ellipse({.5f, .46f}, {.22f, .27f}, dark);
+        for (const float x : {.41f, .59f}) p.dot({x, .44f}, {.05f, .03f}, {1.f, .84f, .30f});
+        sword(p, .16f, .92f, .86f, .62f);
+    });
+    add("net", [](auto& p) {
+        for (int i = 0; i < 5; ++i) { const float t = .14f + .18f * float(i); p.stroke({t, .12f + .10f * std::abs(t - .5f)}, {.5f + 1.05f * (t - .5f), .88f}, .035f, straw).stroke({.10f, t}, {.90f, t + .04f}, .035f, straw); }
+        for (const float x : {.10f, .36f, .64f, .90f}) p.dot({x, .90f}, {.055f, .055f}, steel);
+    });
+    add("class-witch", [bottle](auto& p) { // Spitzhut über dem Kolben
+        bottle(p, .5f, .72f, .80f, {.50f, .84f, .34f});
+        p.polygon({{.5f, .02f}, {.68f, .36f}, {.94f, .44f}, {.5f, .52f}, {.06f, .44f}, {.32f, .36f}}, {.40f, .24f, .52f}, .018f).stroke({.33f, .36f}, {.67f, .36f}, .05f, straw);
+    });
+    add("class-highwayman", [](auto& p) { // Schlapphut mit Feder und Halstuch
+        p.ellipse({.5f, .58f}, {.24f, .28f}, {.94f, .74f, .58f}).polygon({{.24f, .58f}, {.76f, .58f}, {.70f, .84f}, {.5f, .96f}, {.30f, .84f}}, red, .012f);
+        for (const float x : {.41f, .59f}) p.dot({x, .49f}, {.035f, .04f}, dark);
+        p.ellipse({.5f, .36f}, {.46f, .10f}, bark).polygon({{.28f, .36f}, {.32f, .12f}, {.5f, .07f}, {.68f, .12f}, {.72f, .36f}}, bark, .012f).stroke({.28f, .32f}, {.72f, .32f}, .05f, plank);
+        p.polygon({{.64f, .30f}, {.84f, .04f}, {.96f, .06f}, {.90f, .20f}, {.72f, .34f}}, cream, .01f);
+    });
+    add("lock", [](auto& p) {
+        p.stroke({.34f, .48f}, {.34f, .28f}, .09f, steel).stroke({.34f, .28f}, {.66f, .28f}, .09f, steel).stroke({.66f, .28f}, {.66f, .48f}, .09f, steel);
+        p.polygon({{.22f, .46f}, {.78f, .46f}, {.78f, .90f}, {.22f, .90f}}, straw, .02f).dot({.5f, .62f}, {.06f, .07f}, dark).stroke({.5f, .64f}, {.5f, .78f}, .05f, dark);
+    });
     add("haul", [](auto& p) { star(p, .5f, .5f, .46f, fire, 10, .72f); coin(p, .5f, .5f, .27f); });
     add("learn-0", [](auto& p) { sword(p, .16f, .84f, .84f, .14f); sword(p, .84f, .84f, .16f, .14f); });
     add("learn-1", [](auto& p) { // Stiefel mit Flügel

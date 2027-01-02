@@ -518,6 +518,14 @@
       "path": "effects/bonus-glanz.vfx.json"
     },
     {
+      "id": "hero-mist",
+      "path": "effects/hero-mist.vfx.json"
+    },
+    {
+      "id": "hero-net",
+      "path": "effects/hero-net.vfx.json"
+    },
+    {
       "id": "hero-wind",
       "path": "effects/hero-wind.vfx.json"
     },
@@ -1292,6 +1300,14 @@
     {
       "id": "adorf-aufbruch",
       "path": "scenes/adorf-aufbruch.cinematic.json"
+    },
+    {
+      "id": "adorf-marthe",
+      "path": "scenes/adorf-marthe.cinematic.json"
+    },
+    {
+      "id": "wegelagerer",
+      "path": "scenes/wegelagerer.cinematic.json"
     }
   ]
 }

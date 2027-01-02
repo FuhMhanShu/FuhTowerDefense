@@ -160,6 +160,8 @@ inline fuhgame::project::NativeSystem storySystem() {
                 moment.cellar = level.dungeon && !onLand(registry);
                 moment.held = !level.dungeon && journey.held.count(level.id) > 0;
                 moment.bell = journey.bell;
+                moment.dayNumber = clock.day;
+                moment.road = !moment.cellar && !tutorial && level.id != foundry;
                 moment.places = int(journey.held.size());
                 moment.lastDay = !level.dungeon && clock.day == lastDay(); // welche Orte dazu etwas sagen, steht bei der Szene ("place")
                 moment.lastNight = night && !tutorial && !journey.calling && clock.day == lastDay();

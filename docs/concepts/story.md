@@ -546,6 +546,7 @@ Alle Texte stehen in `assets/geschichte.json`, die englischen in `texts/en/gesch
 | `title`, `picture` | Bildtafel aus `assets/hud`: Die Zeit steht. Ohne Bild läuft das Gespräch neben dem Spiel |
 | `film` | Zwischenszene aus `scenes/` statt `lines` und `picture`; ihre Worte stehen in `texts/*/szenen.json` |
 | `part` | Glockenteil, das die Szene bringt |
+| `teaches` | Klasse, die Wilma danach kennt |
 | `choice` | danach kommt die Schlusswahl |
 
 | Auslöser | Wann |
@@ -553,6 +554,8 @@ Alle Texte stehen in `assets/geschichte.json`, die englischen in `texts/en/gesch
 | `tutorial`, `tutorial-night`, `tutorial-end`, `tutorial-go` | Prolog: Anfang, Beginn der Nacht, Morgen danach, Wilma am Riss |
 | `arrival`, `held` | erster Tag im Ort, Ort gehalten |
 | `cellar`, `cellar-done` | im Dungeon, Anführer besiegt |
+| `second-day` | ab dem zweiten Tag im Ort oder wenn er gehalten ist |
+| `road` | unterwegs oder in einem anderen Ort, sobald ein Ort gehalten ist; ein Film ohne `place` hängt nur an Wilma |
 | `clapper` | mit dem Klöppel zurück am Tag |
 | `parts`, `bell` | alle fünf Teile gefunden, Glocke gegossen |
 | `moss`, `stump-1` bis `stump-3` | erster Ort gehalten, so viele Stümpfe gezeichnet |

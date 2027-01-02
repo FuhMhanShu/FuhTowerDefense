@@ -49,14 +49,27 @@ Sie befehligt wie bisher Türme, Tore und Fallen, kann selbst mitkämpfen und st
 Erfahrung gibt es für Tagkämpfe und Funde, getrennt von den Skillpunkten der Türme. Wer besser wird, kommt weiter und schneller ins Land und
 trägt mehr heim.
 
-| Aspekt | Spielweise | Fähigkeiten | Meisterschaft |
+| Weg | Spielweise | Fähigkeiten | Meisterschaft |
 | --- | --- | --- | --- |
 | **Klinge** | mitten hinein | Rundumschlag, Klingensturm | Treffer heilen |
 | **Sturm** | aus der Entfernung | Blitzschlag, Donnerwetter | kürzere Wartezeiten |
 | **Hüterin** | aushalten, die Verteidigung stützen | Kriegsruf, Runenkreis | steht einmal am Tag wieder auf |
 | **Spürnase** | schnell und reich | Windschritt, Goldrausch | täglich ein Fund |
+| **Sud** | Feuer und Gift | Flammenflasche, Hexennebel | drei Flaschen auf einmal |
+| **Hinterhalt** | gezielt und hart | Aus dem Schatten, Fangnetz | schwerere kritische Treffer |
 
-Fünf Ränge je Aspekt, 19 Punkte bis Stufe 20: Die Wahl prägt das Spiel fast bis zum Schluss. Zahlen stehen im [Handbuch](../handbuch/held.md#aspekte).
+Klinge und Hüterin gehören Wilma, je zwei weitere Wege ihrer Klasse (02.01.2027, ersetzt die vier festen Aspekte):
+
+| Klasse | Lehrmeister | Wege | Stand |
+| --- | --- | --- | --- |
+| Alchemistin | Marthe, Adorf (`adorf-marthe`) | Sturm, Sud | im Spiel |
+| Wegelagerin | Krähe, unterwegs (`wegelagerer`) | Spürnase, Hinterhalt | im Spiel |
+| Waldschrätin | der Moosmann, nach drei Stümpfen | – | geplant |
+| Raubritterin | ein Raubritter bei der Osterburg | – | geplant |
+
+Neue Klasse: Zeile in `callingKinds` (`gear.hpp`), zwei Wege hinten an `HeroBranch`, vier Fähigkeiten auf Q, J, U und O, Werte in `balance.json`, Szene mit `teaches` in `geschichte.json`. Alte Spielstände mit vier Aspekten bekommen die Klasse, in der mehr Punkte steckten; die übrigen Punkte sind frei.
+
+Fünf Ränge je Weg, 19 Punkte bis Stufe 20: Die Wahl prägt das Spiel fast bis zum Schluss. Zahlen stehen im [Handbuch](../handbuch/held.md#klassen-und-wege).
 
 Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
@@ -68,7 +81,7 @@ Ausrüstung (Waffe, Rüstung, Tasche) kommt aus Dungeons und bewachten Kisten.
 
 | Baustein | Idee |
 | --- | --- |
-| **Aktive Fähigkeiten** | acht sind im Spiel, zwei je Aspekt; Ideen: Sprung, Schildstoß |
+| **Aktive Fähigkeiten** | zwölf sind im Spiel, zwei je Weg; Ideen: Sprung, Schildstoß |
 | **Zufällige Beute** | Seltenheiten von gewöhnlich bis einzigartig, jedes Stück mit eigenen Werten |
 | **Stufen** | Erfahrung hebt ihre Stufe, jede Stufe gibt einen Skillpunkt |
 | **Gegnerhorden** | auch am Tag Gruppen mit Anführern, die besondere Eigenschaften und bessere Beute haben |

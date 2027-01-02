@@ -1,5 +1,4 @@
 {
- "film.vorspann": "Der Ruf der Ahnen",
  "film.frau": "Die Frau im Nebel",
  "film.prolog-garten.1": "Wilma. Du hast noch große Aufgaben vor dir.",
  "film.prolog-garten.2": "Schon wieder dieser Traum. Wer bist du?",
@@ -67,5 +66,22 @@
  "film.adorf-aufbruch.6": "Ich weiß. Du hast sie ja gebaut.",
  "film.adorf-aufbruch.7": "Syrau, Elsterberg, Neukirchen und die Osterburg. Dort stehen noch Mauern.",
  "film.adorf-aufbruch.8": "Ich reite zu meinen Vettern auf die Osterburg. Kommt nach, wenn Ihr könnt.",
- "film.adorf-aufbruch.9": "Fünf Teile, ein halbes Land. Und kein Navi."
+ "film.adorf-aufbruch.9": "Fünf Teile, ein halbes Land. Und kein Navi.",
+ "film.adorf-marthe.1": "Jemand muss die Toten ja grüßen. Sonst kommen sie von selbst.",
+ "film.adorf-marthe.2": "Und? Grüßen sie zurück?",
+ "film.adorf-marthe.3": "Seit einer Woche. Ich bin Marthe. Die Leute nennen mich Hexe, wenn sie gesund sind.",
+ "film.adorf-marthe.4": "Und wenn sie krank sind?",
+ "film.adorf-marthe.5": "Dann klopfen sie nachts. Sieh her: Harz, Schwefel, ein guter Schnaps.",
+ "film.adorf-marthe.6": "Das brennt ja auf nassem Gras!",
+ "film.adorf-marthe.7": "Mut haben viele. Ein Rezept haben wenige. Ich zeige dir, wie man es mischt.",
+ "film.adorf-marthe.8": "Auf dem Markt dürfte ich das nie verkaufen.",
+ "film.adorf-marthe.9": "Dann verschenk es. Nachts, im Bogen.",
+ "film.wegelagerer.1": "Halt! Der Weg kostet. Heute besonders viel.",
+ "film.wegelagerer.2": "Ich habe Blechflügel und schlechte Laune.",
+ "film.wegelagerer.3": "Du bist die aus Adorf. Fünf Nächte, sagt man, und die Stadt steht noch.",
+ "film.wegelagerer.4": "Dann weißt du ja, was ich mit Leuten mache, die mir im Weg stehen.",
+ "film.wegelagerer.5": "Ha! Steckt die Messer weg. Die gefällt mir.",
+ "film.wegelagerer.6": "Tote haben kein Gold. Also zeige ich dir, wie man sie trotzdem ausnimmt.",
+ "film.wegelagerer.7": "Und mein Geldbeutel? Den hätte ich gern zurück.",
+ "film.vorspann": "Der Ruf der Ahnen"
 }

@@ -256,8 +256,20 @@ inline void decide(const fuhgame::entity::Registry& registry, Player& one) {
         }
         if (profile.learns && growth.points() > 0 && !one.skilled) {
             one.skilled = growth.points() <= 1;
-            int branch = profile.weighs ? 0 : int(one.dice() % unsigned(heroBranches));
-            while (growth.learned[std::size_t(branch)] >= heroSkillLevels && branch + 1 < heroBranches) ++branch;
+            if (growth.calling < 0 && growth.known() >= callingsToChoose) { // erst die Klasse, dann ihre Wege
+                int which = profile.weighs ? int(Witch) : int(one.dice() % unsigned(heroCallings));
+                while (!(growth.taught >> which & 1u)) which = (which + 1) % heroCallings;
+                const std::string id = callingKinds[std::size_t(which)].id;
+                one.hands = {"mode-hero", "hero-skills", "class-" + id, "choose-" + id, "hero-skills"};
+                one.skilled = false;
+                return;
+            }
+            std::vector<int> ways{BladeAspect};
+            if (growth.calling >= 0) for (const int way : callingKinds[std::size_t(growth.calling)].ways) ways.push_back(way);
+            ways.push_back(GuardAspect);
+            std::size_t at = profile.weighs ? 0 : one.dice() % unsigned(ways.size());
+            while (growth.learned[std::size_t(ways[at])] >= heroSkillLevels && at + 1 < ways.size()) ++at;
+            const int branch = ways[at];
             one.hands = {"mode-hero", "hero-skills", "aspect-" + std::to_string(branch) + "-1", "learn-" + std::to_string(branch), "hero-skills"};
             return;
         }

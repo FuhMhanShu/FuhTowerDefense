@@ -13,7 +13,7 @@ zeigt, und macht einen Handgriff nach dem anderen.
 | Türme | eine Lieblingsart, Ausbau erst am Ende | gemischt, dann reihum ausbauen, nur am Tag | wie Normal, Ausbau schon vor dem fünften Turm |
 | Kisten am Tag | eine | alle | alle |
 | Mauern und Fallen | keine | Reihe vor der Basis, 2 Fallen | Reihe vor der Basis, 6 Fallen |
-| Können und Aspekte | nein | ja | ja |
+| Können und Klasse | nein | ja | ja |
 | Wilma im Kampf | nein | ja, mit Fähigkeiten | ja, früher und öfter |
 | Superkraft | nach 12 s | nach 2 s ab 5 Untoten | passend zur Lage ab 8 |
 | Ruft die Nacht | nie | wenn nichts mehr zu tun ist und alles steht | ebenso |

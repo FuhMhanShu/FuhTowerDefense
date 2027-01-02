@@ -19,6 +19,7 @@ struct Scene {
     Told title;
     std::string picture;                                    ///< Bildtafel: Die Zeit steht. Ohne Bild läuft das Gespräch nebenher
     std::string film;                                       ///< Zwischenszene der Engine (scenes/*.cinematic.json) statt Tafel oder Gespräch
+    std::string teaches;                                    ///< Klasse, die Wilma danach kennt (gear.hpp, callingKinds)
     std::string part;                                       ///< Teil der Glocke, den die Szene bringt
     bool choice = false;                                    ///< endet mit der Wahl
     std::vector<StoryLine> lines;
@@ -28,7 +29,7 @@ inline std::vector<Scene> scenes;                           ///< in der Reihenfo
 inline std::vector<Told> storyCredits;                      ///< Abspann, eine Zeile je Eintrag
 
 /// Wann eine Szene kommen kann. "king-…" sind Zurufe in der letzten Nacht, je eine Zeile.
-inline constexpr std::array<const char*, 23> sceneTriggers{"tutorial", "tutorial-night", "tutorial-end", "tutorial-go", "arrival", "held", "cellar", "cellar-done", "clapper", "parts", "bell", "last-day", "last-night",
+inline constexpr std::array<const char*, 25> sceneTriggers{"tutorial", "tutorial-night", "tutorial-end", "tutorial-go", "arrival", "held", "cellar", "cellar-done", "clapper", "second-day", "road", "parts", "bell", "last-day", "last-night",
                                                            "king-0", "king-1", "king-2", "finale", "release", "horn", "moss", "stump-1", "stump-2", "stump-3"};
 
 struct BellPart { const char* id; Word name; const char* place; Word hint; };
@@ -122,6 +123,8 @@ struct StoryMoment {
     bool held = false, cellar = false, looted = false;
     bool lastDay = false;               ///< Tag vor der letzten Nacht
     bool lastNight = false;             ///< die letzte Nacht hat begonnen
+    bool road = false;                  ///< unterwegs im Land oder an einem anderen Ort als Adorf
+    int dayNumber = 1;
     bool bell = false;
     int places = 0;                     ///< gehaltene Orte
     int king = -1;                      ///< Phase des Königs im Finale
@@ -141,6 +144,8 @@ inline bool sceneFits(const Scene& scene, const StoryMoment& now, const Story& s
     if (when == "cellar") return now.cellar && !now.looted;
     if (when == "cellar-done") return now.cellar && now.looted;
     if (when == "clapper") return !now.cellar && story.parts.count("kloeppel") > 0; // zurück aus der Gruft
+    if (when == "second-day") return !now.cellar && (now.dayNumber >= 2 || now.held);
+    if (when == "road") return now.road && now.places > 0;
     if (when == "parts") return now.held && story.complete() && !now.bell;
     if (when == "bell") return now.bell;
     if (when == "last-day") return now.lastDay && !now.held;

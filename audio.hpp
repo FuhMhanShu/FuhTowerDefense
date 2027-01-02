@@ -157,7 +157,8 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 const auto& grown = now.growth;
                 if (grown.level() > before.growth.level()) play("hero.level");
                 else if (grown.message != before.growth.message && says(grown.message, "gear.found")) play("gear.found");
-                if (grown.learned != before.growth.learned) play("hero.learned");
+                if (grown.calling != before.growth.calling) play("hero.level");
+                else if (grown.learned != before.growth.learned) play("hero.learned");
                 if (now.plans > before.plans) play("gear.found"), play("hero.learned");
                 const auto worn = [](const Growth& growth) { std::string all; for (const auto& piece : growth.worn) all += gearName(piece) + std::to_string(gearWorth(piece)) + ' '; return all; };
                 if (worn(grown) != worn(before.growth)) play("gear.worn");
@@ -180,7 +181,7 @@ inline fuhgame::project::NativeSystem soundSystem() {
                 for (std::size_t i = 0; i < heroAbilities; ++i) {
                     const bool on = grown.active[i] > 0.f, was = before.growth.active[i] > 0.f;
                     if (on && !was && (i == BladeStorm || i == Thunder)) play(std::string("skill.") + abilityKinds[i].id);
-                    if (!on && was && i != Whirl && i != Bolt) play("skill.fades");
+                    if (!on && was && i != Whirl && i != Bolt && i != Flask && i != Net) play("skill.fades");
                 }
 
                 // Wilmas Schritte und Hiebe, dann die Umgebung

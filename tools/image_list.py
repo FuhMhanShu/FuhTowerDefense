@@ -9,6 +9,12 @@ def twice(*names, times=2):
     return ",".join(",".join([n] * times) for n in names)
 
 
+STURM = ("--mode", "hordensturm")  # dort kennt Wilma alle Klassen
+def become(name):
+    """Hordensturm beginnen und eine Klasse wählen."""
+    return f"wait:20,hud:sturm-grade-0,wait:20,key:h,key:k,hud:class-{name},hud:choose-{name},key:k"
+
+
 def learn(*aspects):
     """Tafel öffnen und je Eintrag einen Rang dieses Aspekts lernen."""
     return "key:k," + ",".join(f"hud:aspect-{a}-1,hud:learn-{a}" for a in aspects)
@@ -104,9 +110,9 @@ def pictures():
         scene("adorf", "wait:900", "key:h", "wait:5", "look:-14/-5:44", "view:30/70/45", hud=True, extra=("--size", "1280x720")), columns=1, size=(1280, 1450))
     big = ("--size", "1280x720")
     first = "chest-1,until:Kiste:_+:3000"
-    add("held-koennen", scene("adorf", first, learn(0, 0, 0, 1, 1, 1, 1, 2, 3), "hud:aspect-1-3,wait:3", hud=True, trained=True, extra=big))
+    add("held-koennen", scene("adorf", become("witch"), first, learn(0, 0, 0, 1, 1, 2, 4, 4, 4), "hud:aspect-4-3,wait:3", hud=True, trained=True, extra=(*big, *STURM)))
     add("held-rundumschlag", scene("adorf", first, learn(0), "key:k", "lair-1,until:Grab_1:_noch:4000,wait:110,look:lair-1:15,view:38/20/45,hud:whirl,wait:4", hud=True, trained=True, extra=(*big, "--ticks", "1")))
-    add("held-gewitter", scene("adorf", first, learn(0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3), "key:k,key:h,go:-61/2,key:n,wait:1500,go:foe,wait:200,key:x,key:j,wait:16",
+    add("held-gewitter", scene("adorf", become("witch"), first, learn(0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 4), "key:k,key:h,go:-61/2,key:n,wait:1500,go:foe,wait:200,key:x,key:j,wait:16",
                                hud=True, trained=True, extra=(*big, "--ticks", "1")))
     add("reisekarte", scene("adorf", "wait:60", "key:m", "wait:5", hud=True, extra=("--size", "1280x720")))
     add("dungeons-am-weg", *[scene(name, "wait:10", look, "view:62/20/45", "wait:2", hud=False) for name, look in

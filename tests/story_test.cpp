@@ -49,6 +49,15 @@ int main() {
     tell(below, story);
     check(story.parts.count("kloeppel") == 1, "Klöppel gefunden");
     check(tell(now, story) == "adorf-gegenklang ", "Marga kennt den Gegenklang");
+    now.dayNumber = 2;
+    check(tell(now, story) == "adorf-marthe ", "am zweiten Tag zeigt Marthe ihre Kunst");
+    auto road = at("land-0303", 0);
+    road.road = true;
+    check(tell(road, story).empty(), "vor dem ersten gehaltenen Ort lauert niemand");
+    road.places = 1;
+    Story elsewhere = story;
+    check(tell(road, elsewhere).find("wegelagerer") != std::string::npos, "danach hält die Bande sie auf");
+    for (const auto& kind : callingKinds) check(count([&](const Scene& scene) { return scene.teaches == kind.id; }) == 1, std::string(kind.id) + ": eine Lehrmeisterin");
     now.day = false;
     check(tell(now, story).empty(), "gewöhnliche Nacht");
     now.lastNight = true;

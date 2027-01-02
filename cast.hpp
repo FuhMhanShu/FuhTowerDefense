@@ -16,7 +16,7 @@ struct Look {
     Vec3 hairColour, top, legs, shoes, skin;
     float skirt = 0.f;                  ///< Saumhöhe eines langen Kleides oder Mantels; 0 = Hose
     bool slim = true, beard = false, hood = false, bib = false, cap = false, tabard = false, cape = false, lady = false;
-    bool kerchief = false, apron = false;
+    bool kerchief = false, apron = false, hat = false, mask = false, basket = false;
     Vec3 linen{.88f, .87f, .84f};       ///< Farbe des Kopftuchs
 };
 
@@ -127,6 +127,19 @@ inline held::Body person(const Look& look) {
     if (look.kerchief) { // Kopftuch, im Nacken geknotet
         const Vec3 linen = look.linen;
         head.part.box({0, 1.665f, -.150f}, {.060f, .045f, .045f}, linen * .85f);
+    }
+    if (look.hat) { // Schlapphut mit Feder
+        const Vec3 felt{.20f, .15f, .12f};
+        head.part.cylinder({0, 1.812f, .015f}, {0, 1.832f, .005f}, .255f, .250f, 16, felt, true);
+        head.part.cylinder({0, 1.832f, .005f}, {0, 1.955f, -.015f}, .142f, .112f, 14, felt * 1.15f, true);
+        head.part.cylinder({0, 1.834f, .005f}, {0, 1.862f, .0f}, .147f, .142f, 14, {.52f, .12f, .10f}, true);
+        for (int i = 0; i < 4; ++i) head.part.box({.135f + .012f * float(i), 1.87f + .060f * float(i), -.03f - .035f * float(i)}, {.016f, .075f, .060f - .010f * float(i)}, {.90f, .88f, .80f});
+    }
+    if (look.mask) // Halstuch vor Mund und Nase
+        head.part.cylinder({0, 1.575f, .075f}, {0, 1.690f, .060f}, .098f, .134f, 12, {.56f, .14f, .12f}, true);
+    if (look.basket) { // Korb mit Kräutern an der linken Hüfte
+        belt.part.cylinder({.27f, .84f, .02f}, {.27f, 1.00f, .02f}, .095f, .130f, 12, {.60f, .44f, .24f}, true);
+        for (int i = 0; i < 6; ++i) belt.part.box({.27f + .065f * std::cos(1.05f * float(i)), 1.04f + .012f * float(i % 3), .02f + .065f * std::sin(1.05f * float(i))}, {.045f, .085f, .045f}, i % 3 ? Vec3{.28f, .50f, .18f} : Vec3{.66f, .40f, .72f});
     }
     if (look.apron) { // Lederschürze mit Rußflecken, am Gürtel die Zange
         const Vec3 hide{.36f, .22f, .13f};
@@ -262,6 +275,15 @@ inline std::vector<fuhgame::runtime::Model> models() {
     Look woman{Hair::Dark, {.30f, .20f, .13f}, {.28f, .36f, .50f}, {.26f, .32f, .44f}, {.20f, .14f, .10f}, skin};
     woman.skirt = .18f, woman.lady = woman.kerchief = true;
     add(all, "buergerin", woman, {{"", listen, 0.f}});
+    Look marthe{Hair::Grey, {.70f, .68f, .64f}, {.30f, .36f, .24f}, {.26f, .30f, .20f}, {.20f, .14f, .10f}, {.80f, .60f, .48f}};
+    marthe.skirt = .16f, marthe.lady = marthe.kerchief = marthe.basket = true, marthe.linen = {.46f, .30f, .48f};
+    add(all, "marthe", marthe, {standing, talking, walking});
+    Look crow{Hair::Ponytail, {.12f, .10f, .11f}, {.24f, .22f, .26f}, {.16f, .14f, .14f}, {.20f, .13f, .09f}, {.80f, .58f, .44f}};
+    crow.lady = crow.hat = true;
+    add(all, "kraehe", crow, {standing, talking, walking});
+    Look robber{Hair::Dark, {.22f, .15f, .10f}, {.36f, .28f, .18f}, {.22f, .18f, .14f}, {.18f, .12f, .08f}, {.78f, .56f, .44f}};
+    robber.hood = robber.mask = true;
+    add(all, "raeuber", robber, {standing, walking});
     all.push_back({"kloeppel", {clapper()}, 0.f});
     Look forebear{Hair::Veil, {.74f, .86f, .92f}, {.62f, .78f, .88f}, {.56f, .72f, .84f}, {.56f, .72f, .84f}, {.34f, .44f, .54f}};
     forebear.skirt = .10f, forebear.lady = true;

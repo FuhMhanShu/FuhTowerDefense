@@ -58,7 +58,7 @@ def ablehnen():
 
 
 GESPRAECH = ablehnen()
-LERNEN = ",".join(f"hud:aspect-{zweig}-1,hud:learn-{zweig}" for zweig in range(4))
+LERNEN = ",".join(f"hud:aspect-{zweig}-1,hud:learn-{zweig}" for zweig in (0, 2))  # Klinge und Hüterin; für mehr fehlt die Klasse
 
 
 def nacht(taktik, tag):

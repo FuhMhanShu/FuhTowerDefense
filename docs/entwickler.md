@@ -19,7 +19,7 @@ Systemen, je Thema eine Datei:
 | Thema | Dateien |
 | --- | --- |
 | Zahlen | `balance.json`, geladen und geprüft in `balance.hpp` |
-| Heldin und Aspekte | `held.hpp`, `wilma.hpp`, `heromodel.hpp`, `aspects.hpp`, `gear.hpp`, `growth.hpp` |
+| Heldin und Klassen | `held.hpp`, `wilma.hpp`, `heromodel.hpp`, `aspects.hpp`, `gear.hpp`, `growth.hpp` |
 | Gräber und Höhlen | `lairs.hpp` |
 | Reise, Hilferufe und Reisekarte | `assets/reise.json`, `journey.hpp`, `journeymap.hpp` |
 | Gruft, Levelwechsel, Spielstand | `crypt.hpp`, `state.hpp`, `kept.hpp` |

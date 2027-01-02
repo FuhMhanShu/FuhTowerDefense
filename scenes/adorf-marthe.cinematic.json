@@ -1,0 +1,555 @@
+{
+ "formatVersion": 1,
+ "name": "Adorf: Marthe, die Kräuterfrau",
+ "duration": 41000,
+ "holdWorld": true,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 1500,
+ "shots": [
+  {
+   "id": "bild-graeber",
+   "start": 0,
+   "end": 8000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       -7,
+       3.4,
+       -13
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       0,
+       1.0,
+       -1
+      ]
+     },
+     "fov": 44,
+     "ease": "smooth"
+    },
+    {
+     "at": 8000,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       -3.6,
+       2.2,
+       -9.5
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       0.2,
+       1.2,
+       -3.4
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-marthe",
+   "start": 8000,
+   "end": 21500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       2.4,
+       1.7,
+       -7.2
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       -0.4,
+       1.3,
+       -4.0
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    },
+    {
+     "at": 13500,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       1.9,
+       1.7,
+       -6.5
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       -0.5,
+       1.45,
+       -4.0
+      ]
+     },
+     "fov": 30,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-wurf",
+   "start": 21500,
+   "end": 27500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       4.0,
+       1.7,
+       -8.0
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       -1.6,
+       1.0,
+       -4.8
+      ]
+     },
+     "fov": 46,
+     "ease": "smooth"
+    },
+    {
+     "at": 6000,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       4.8,
+       1.9,
+       -8.6
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       -2.6,
+       1.0,
+       -4.8
+      ]
+     },
+     "fov": 46,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-beide",
+   "start": 27500,
+   "end": 41000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       0.9,
+       1.6,
+       -8.6
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       0.4,
+       1.25,
+       -4.4
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 13500,
+     "eye": {
+      "place": "gruft",
+      "offset": [
+       0.7,
+       1.6,
+       -7.6
+      ]
+     },
+     "look": {
+      "place": "gruft",
+      "offset": [
+       0.4,
+       1.35,
+       -4.4
+      ]
+     },
+     "fov": 36,
+     "ease": "smooth"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-auf",
+   "start": 0,
+   "end": 1200,
+   "from": 1,
+   "to": 0
+  }
+ ],
+ "captions": [
+  {
+   "id": "zeile-1",
+   "start": 1400,
+   "end": 5000,
+   "kind": "subtitle",
+   "speaker": "Marthe",
+   "text": "film.adorf-marthe.1"
+  },
+  {
+   "id": "zeile-2",
+   "start": 5400,
+   "end": 7900,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-marthe.2"
+  },
+  {
+   "id": "zeile-3",
+   "start": 8600,
+   "end": 13000,
+   "kind": "subtitle",
+   "speaker": "Marthe",
+   "text": "film.adorf-marthe.3"
+  },
+  {
+   "id": "zeile-4",
+   "start": 13500,
+   "end": 16500,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-marthe.4"
+  },
+  {
+   "id": "zeile-5",
+   "start": 16900,
+   "end": 20900,
+   "kind": "subtitle",
+   "speaker": "Marthe",
+   "text": "film.adorf-marthe.5"
+  },
+  {
+   "id": "zeile-6",
+   "start": 24200,
+   "end": 27000,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-marthe.6"
+  },
+  {
+   "id": "zeile-7",
+   "start": 28200,
+   "end": 33200,
+   "kind": "subtitle",
+   "speaker": "Marthe",
+   "text": "film.adorf-marthe.7"
+  },
+  {
+   "id": "zeile-8",
+   "start": 33700,
+   "end": 36800,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-marthe.8"
+  },
+  {
+   "id": "zeile-9",
+   "start": 37200,
+   "end": 40400,
+   "kind": "subtitle",
+   "speaker": "Marthe",
+   "text": "film.adorf-marthe.9"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-marthe",
+   "start": 0,
+   "end": 41000,
+   "model": "marthe-talk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": 150
+    },
+    {
+     "at": 6500,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": 150
+    },
+    {
+     "at": 7600,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": -67.8
+    },
+    {
+     "at": 21800,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": -67.8
+    },
+    {
+     "at": 22600,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": 78
+    },
+    {
+     "at": 27000,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": 78
+    },
+    {
+     "at": 28000,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       -0.7,
+       0,
+       -4.0
+      ]
+     },
+     "turn": -67.8
+    }
+   ],
+   "cycle": 3500
+  },
+  {
+   "id": "figur-wilma",
+   "start": 0,
+   "end": 5200,
+   "model": "hero",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       7,
+       0,
+       -9
+      ]
+     }
+    },
+    {
+     "at": 5200,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       1.5,
+       0,
+       -4.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-wilma-2",
+   "start": 5200,
+   "end": 41000,
+   "model": "hero-idle",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       1.5,
+       0,
+       -4.9
+      ]
+     },
+     "turn": 112.2
+    },
+    {
+     "at": 22900,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       1.5,
+       0,
+       -4.9
+      ]
+     },
+     "turn": 112.2
+    },
+    {
+     "at": 23800,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       1.5,
+       0,
+       -4.9
+      ]
+     },
+     "turn": 88
+    },
+    {
+     "at": 27200,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       1.5,
+       0,
+       -4.9
+      ]
+     },
+     "turn": 88
+    },
+    {
+     "at": 28200,
+     "point": {
+      "place": "gruft",
+      "offset": [
+       1.5,
+       0,
+       -4.9
+      ]
+     },
+     "turn": 112.2
+    }
+   ],
+   "cycle": 2600
+  }
+ ],
+ "effects": [
+  {
+   "id": "effekt-glas",
+   "start": 23600,
+   "end": 25600,
+   "effect": "fire-hit",
+   "point": {
+    "place": "gruft",
+    "offset": [
+     -6.2,
+     0.3,
+     -5.2
+    ]
+   }
+  },
+  {
+   "id": "effekt-brand",
+   "start": 23600,
+   "end": 27500,
+   "effect": "roller-fire",
+   "point": {
+    "place": "gruft",
+    "offset": [
+     -6.2,
+     0.1,
+     -5.2
+    ]
+   }
+  },
+  {
+   "id": "effekt-rauch",
+   "start": 30800,
+   "end": 33300,
+   "effect": "hero-mist",
+   "point": {
+    "place": "gruft",
+    "offset": [
+     -2.6,
+     0.3,
+     -3.2
+    ]
+   }
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 0,
+   "kind": "music",
+   "name": "daemmerung",
+   "fade": 2000
+  },
+  {
+   "id": "c1",
+   "at": 23600,
+   "kind": "sound",
+   "name": "hit.fire-hit",
+   "place": "gruft"
+  }
+ ]
+}

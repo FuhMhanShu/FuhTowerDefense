@@ -1,0 +1,533 @@
+{
+ "formatVersion": 1,
+ "name": "Die Bande an der Straße",
+ "duration": 36500,
+ "holdWorld": true,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 1500,
+ "shots": [
+  {
+   "id": "bild-umstellt",
+   "start": 0,
+   "end": 6500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "hero": true,
+      "offset": [
+       -4.5,
+       3.6,
+       -7.5
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     "fov": 46,
+     "ease": "smooth"
+    },
+    {
+     "at": 6500,
+     "eye": {
+      "hero": true,
+      "offset": [
+       -3.2,
+       2.4,
+       -6.2
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       0,
+       1.1,
+       -0.6
+      ]
+     },
+     "fov": 44,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-kraehe",
+   "start": 6500,
+   "end": 17500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "hero": true,
+      "offset": [
+       1.5,
+       1.7,
+       1.6
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       -0.1,
+       1.4,
+       -2.6
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 11000,
+     "eye": {
+      "hero": true,
+      "offset": [
+       1.1,
+       1.65,
+       0.7
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       -0.2,
+       1.5,
+       -2.6
+      ]
+     },
+     "fov": 32,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-wilma",
+   "start": 17500,
+   "end": 23000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "hero": true,
+      "offset": [
+       -1.3,
+       1.5,
+       -2.9
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       0,
+       1.4,
+       0
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    },
+    {
+     "at": 5500,
+     "eye": {
+      "hero": true,
+      "offset": [
+       -1.0,
+       1.5,
+       -2.3
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       0,
+       1.5,
+       0
+      ]
+     },
+     "fov": 34,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-beide",
+   "start": 23000,
+   "end": 36500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "hero": true,
+      "offset": [
+       -4.1,
+       1.6,
+       -1.5
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       0,
+       1.25,
+       -1.4
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    },
+    {
+     "at": 13500,
+     "eye": {
+      "hero": true,
+      "offset": [
+       -3.6,
+       1.6,
+       -1.5
+      ]
+     },
+     "look": {
+      "hero": true,
+      "offset": [
+       0,
+       1.3,
+       -1.4
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-auf",
+   "start": 0,
+   "end": 900,
+   "from": 1,
+   "to": 0
+  }
+ ],
+ "captions": [
+  {
+   "id": "zeile-1",
+   "start": 1500,
+   "end": 5900,
+   "kind": "subtitle",
+   "speaker": "Krähe",
+   "text": "film.wegelagerer.1"
+  },
+  {
+   "id": "zeile-2",
+   "start": 6900,
+   "end": 9800,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.wegelagerer.2"
+  },
+  {
+   "id": "zeile-3",
+   "start": 10200,
+   "end": 16900,
+   "kind": "subtitle",
+   "speaker": "Krähe",
+   "text": "film.wegelagerer.3"
+  },
+  {
+   "id": "zeile-4",
+   "start": 17900,
+   "end": 22500,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.wegelagerer.4"
+  },
+  {
+   "id": "zeile-5",
+   "start": 23400,
+   "end": 27400,
+   "kind": "subtitle",
+   "speaker": "Krähe",
+   "text": "film.wegelagerer.5"
+  },
+  {
+   "id": "zeile-6",
+   "start": 27800,
+   "end": 32200,
+   "kind": "subtitle",
+   "speaker": "Krähe",
+   "text": "film.wegelagerer.6"
+  },
+  {
+   "id": "zeile-7",
+   "start": 32600,
+   "end": 36000,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.wegelagerer.7"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-wilma",
+   "start": 0,
+   "end": 36500,
+   "model": "hero-idle",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       0,
+       0,
+       0
+      ]
+     },
+     "turn": 0
+    }
+   ],
+   "cycle": 2600
+  },
+  {
+   "id": "figur-kraehe",
+   "start": 0,
+   "end": 5200,
+   "model": "kraehe-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       -0.6,
+       0,
+       -7.5
+      ]
+     }
+    },
+    {
+     "at": 5200,
+     "point": {
+      "hero": true,
+      "offset": [
+       -0.2,
+       0,
+       -2.7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-kraehe-2",
+   "start": 5200,
+   "end": 36500,
+   "model": "kraehe-talk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       -0.2,
+       0,
+       -2.7
+      ]
+     },
+     "turn": 180
+    }
+   ],
+   "cycle": 3000
+  },
+  {
+   "id": "figur-raeuber-0",
+   "start": 0,
+   "end": 4200,
+   "model": "raeuber-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       6.5,
+       0,
+       -3.5
+      ]
+     }
+    },
+    {
+     "at": 4200,
+     "point": {
+      "hero": true,
+      "offset": [
+       2.8,
+       0,
+       -1.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-raeuber-b0",
+   "start": 4200,
+   "end": 36500,
+   "model": "raeuber",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       2.8,
+       0,
+       -1.6
+      ]
+     },
+     "turn": 119.7
+    }
+   ],
+   "cycle": 2700
+  },
+  {
+   "id": "figur-raeuber-1",
+   "start": 0,
+   "end": 4500,
+   "model": "raeuber-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       5.5,
+       0,
+       5.5
+      ]
+     }
+    },
+    {
+     "at": 4500,
+     "point": {
+      "hero": true,
+      "offset": [
+       2.4,
+       0,
+       2.3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-raeuber-b1",
+   "start": 4500,
+   "end": 36500,
+   "model": "raeuber",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       2.4,
+       0,
+       2.3
+      ]
+     },
+     "turn": 46.2
+    }
+   ],
+   "cycle": 2900
+  },
+  {
+   "id": "figur-raeuber-2",
+   "start": 0,
+   "end": 4800,
+   "model": "raeuber-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       -5.5,
+       0,
+       6
+      ]
+     }
+    },
+    {
+     "at": 4800,
+     "point": {
+      "hero": true,
+      "offset": [
+       -2.3,
+       0,
+       2.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-raeuber-b2",
+   "start": 4800,
+   "end": 36500,
+   "model": "raeuber",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "hero": true,
+      "offset": [
+       -2.3,
+       0,
+       2.6
+      ]
+     },
+     "turn": -41.5
+    }
+   ],
+   "cycle": 3100
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 0,
+   "kind": "music",
+   "name": "nacht",
+   "fade": 1500
+  }
+ ]
+}

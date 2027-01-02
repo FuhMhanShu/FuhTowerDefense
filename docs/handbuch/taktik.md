@@ -31,7 +31,7 @@ Ein automatischer Spieler spielt jeden Ort mit denselben Knöpfen und Preisen wi
 | dieselbe | Schöneck | 6 |
 | dazu sechs Fallen, schneller und überlegter gespielt | Plauen | 20 |
 
-Wilma plündert dabei nur Kisten, lernt keine Aspekte und findet keine Baupläne. Da ist also Luft nach oben.
+Wilma plündert dabei nur Kisten, lernt keine Klasse und findet keine Baupläne. Da ist also Luft nach oben.
 
 ## Tipps
 

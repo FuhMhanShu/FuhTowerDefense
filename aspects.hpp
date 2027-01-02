@@ -1,4 +1,4 @@
-// Wilmas vier Aspekte als Tafel (hud::HudBoard): je Aspekt ein Pfad mit fünf Rängen. Rang 1 und 3 bringen eine Fähigkeit,
+// Wilmas Können als Tafel (hud::HudBoard): Klinge, Hüterin und die zwei Wege ihrer Klasse, je fünf Ränge. Rang 1 und 3 bringen eine Fähigkeit,
 // Rang 5 die Meisterschaft, jeder Rang bessere Werte. Regeln: gear.hpp, Wirkung im Spiel: growth.hpp.
 #pragma once
 
@@ -23,6 +23,8 @@ inline std::vector<std::string> aspectEffects(int branch, int rank) {
     if (branch == BladeAspect) return {tr("aspect.effect.damage", {{"share", aspectPercent(skillDamage[at])}})};
     if (branch == StormAspect) return {trn("aspect.effect.spark", 1 + rank / 3, {{"share", aspectPercent(skillSpark[at])}})};
     if (branch == GuardAspect) return {tr("aspect.effect.health", {{"points", int(skillHealth[at])}}), tr("aspect.effect.armour", {{"share", aspectPercent(skillArmour[at])}})};
+    if (branch == BrewAspect) return {tr("aspect.effect.brew", {{"share", aspectPercent(skillBrew[at])}})};
+    if (branch == AmbushAspect) return {tr("aspect.effect.critical", {{"share", aspectPercent(skillCritical[at])}})};
     return {tr("aspect.effect.speed", {{"speed", aspectPercent(skillSpeed[at])}, {"rest", aspectPercent(skillRest[at])}}), tr("aspect.effect.loot", {{"share", aspectPercent(skillLoot[at])}})};
 }
 
@@ -30,20 +32,28 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
     const Growth growth = currentGrowth(registry);
     if (growth.view != Growth::SkillView) return;
     using fuhgl::math::Vec3;
-    constexpr Vec3 colours[heroBranches] = {{.93f, .40f, .26f}, {.38f, .66f, .98f}, {.98f, .76f, .24f}, {.46f, .78f, .36f}};
-    constexpr const char* emblems[heroBranches] = {"learn-0", "bolt", "halt", "learn-1"};
+    constexpr Vec3 colours[heroBranches] = {{.93f, .40f, .26f}, {.38f, .66f, .98f}, {.98f, .76f, .24f}, {.46f, .78f, .36f}, {.72f, .42f, .86f}, {.62f, .66f, .74f}};
+    constexpr const char* emblems[heroBranches] = {"learn-0", "bolt", "halt", "learn-1", "flask", "ambush"};
     const auto idOf = [](int branch, int rank) { return "aspect-" + std::to_string(branch) + "-" + std::to_string(rank); };
     const auto abilityAt = [](int branch, int rank) -> const AbilityKind* {
         for (const auto& kind : abilityKinds) if (kind.branch == branch && kind.rank == rank) return &kind;
         return nullptr;
     };
-    const int branch = std::clamp(growth.branch, 0, heroBranches - 1), rank = growth.rank > 0 ? std::min(growth.rank, int(heroSkillLevels)) : std::min(growth.learned[std::size_t(branch)] + 1, int(heroSkillLevels));
+    const int branch = growth.branch >= 0 && growth.branch < heroBranches && growth.open(growth.branch) ? growth.branch : int(BladeAspect), rank = growth.rank > 0 ? std::min(growth.rank, int(heroSkillLevels)) : std::min(growth.learned[std::size_t(branch)] + 1, int(heroSkillLevels));
     const int points = growth.points();
 
     fuhgame::hud::HudBoard board;
     board.title = trn("aspect.title", points, {{"level", growth.level()}});
     board.picture = "aspekte";
-    for (int b = 0; b < heroBranches; ++b)
+    const int calling = growth.calling;
+    const int look = growth.look;
+    std::array<int, 4> columns{BladeAspect, GuardAspect, -1, -1}; // -1: gehört zu einer Klasse, die sie noch nicht hat
+    if (calling >= 0) columns[2] = callingKinds[std::size_t(calling)].ways[0], columns[3] = callingKinds[std::size_t(calling)].ways[1];
+    const bool day = currentClock(registry).phase == Phase::Day, classes = look >= 0 || calling < 0;
+    if (classes) columns[2] = columns[3] = -1;
+    for (std::size_t c = 0; c < columns.size(); ++c) {
+        const int b = columns[c];
+        if (b < 0) continue;
         for (int r = 1; r <= heroSkillLevels; ++r) {
             const int learned = growth.learned[std::size_t(b)];
             const auto* ability = abilityAt(b, r);
@@ -54,7 +64,7 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             mark.button.tint = r <= learned ? colours[b] : Vec3{.62f, .60f, .58f};
             mark.button.chosen = b == branch && r == rank;
             if (r == learned + 1 && points > 0) mark.button.badge = "+";
-            mark.x = .047f + .25f * float(b);
+            mark.x = .047f + .25f * float(c);
             mark.y = .90f - .165f * float(r - 1); // von unten nach oben
             if (const int place = ability ? growth.placeOf(HeroAbility(ability - abilityKinds.data())) : -1; ability)
                 mark.text = tr("aspect.key", {{"key", place >= 0 ? std::to_string(place + 1) : shownKey(ability->key)}});
@@ -62,8 +72,54 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             board.marks.push_back(std::move(mark));
             if (r > 1) board.links.push_back({idOf(b, r - 1), idOf(b, r), r <= learned});
         }
-
-    for (int b = 0; b < heroBranches; ++b) board.labels.push_back({heroBranchNames[std::size_t(b)], .121f + .25f * float(b), .115f, 21.f});
+        board.labels.push_back({heroBranchNames[std::size_t(b)], .121f + .25f * float(c), .115f, 21.f});
+    }
+    board.buttons.clear();
+    if (calling >= 0) board.title = callingKinds[std::size_t(calling)].name.str() + ". " + board.title;
+    if (classes) { // rechts stehen die Klassen zur Wahl
+        for (int i = 0; i < heroCallings; ++i) {
+            const auto& kind = callingKinds[std::size_t(i)];
+            const bool met = growth.taught >> i & 1u;
+            fuhgame::hud::HudBoard::Mark mark;
+            mark.button.id = std::string("class-") + kind.id;
+            mark.button.picture = met ? mark.button.id : "lock";
+            mark.button.title = met ? kind.name.str() : tr("class.unknown");
+            mark.button.chosen = met && look == i;
+            mark.button.enabled = met;
+            mark.x = .547f + .25f * float(i % 2);
+            mark.y = .30f + .33f * float(i / 2);
+            board.marks.push_back(std::move(mark));
+        }
+        board.info = fuhgame::hud::HudInfo{"star", tr("class.none"), growth.known() < callingsToChoose ? tr("class.none.text", {{"count", growth.known()}}) : tr("class.ready.text"), -1.f, ""};
+        if (look >= 0 && (growth.taught >> look & 1u)) {
+            const auto& kind = callingKinds[std::size_t(look)];
+            board.info = fuhgame::hud::HudInfo{std::string("class-") + kind.id, kind.name, kind.text, -1.f, ""};
+            board.details = {tr("class.learned-from", {{"teacher", kind.teacher}}), tr("class.ways", {{"one", heroBranchNames[std::size_t(kind.ways[0])]}, {"two", heroBranchNames[std::size_t(kind.ways[1])]}})};
+            for (const auto& ability : abilityKinds) if (ability.branch == kind.ways[0] || ability.branch == kind.ways[1]) board.details.push_back("  " + ability.name.str());
+            if (look == calling) board.details.push_back(tr("class.now"));
+            else if (growth.known() < callingsToChoose) board.details.push_back(tr("class.one-more"));
+            else if (!day) board.details.push_back(tr("class.night"));
+            else if (calling >= 0 && !growth.mayChoose(look, currentClock(registry).day)) board.details.push_back(tr("class.today"));
+            else if (calling >= 0) board.details.push_back(tr("class.refund"));
+            if (look != calling) {
+                fuhgame::hud::HudButton choose{std::string("choose-") + kind.id, "up", tr("class.choose", {{"class", kind.name}})};
+                choose.enabled = choose.chosen = day && growth.mayChoose(look, currentClock(registry).day);
+                board.buttons.push_back(std::move(choose));
+            }
+        }
+        if (look >= 0) {
+            board.buttons.push_back({"class-change", "turn", tr("class.back")});
+            board.buttons.push_back({"hero-skills", "close", tr("common.close"), "K"});
+            hud.board = std::move(board);
+            return;
+        }
+    }
+    if (classes && growth.rank <= 0 && points <= 0) { // solange nichts gewählt ist, erklärt die Tafel die Klassen
+        board.buttons.push_back({"hero-skills", "close", tr("common.close"), "K"});
+        hud.board = std::move(board);
+        return;
+    }
+    board.details.clear();
 
     const int learned = growth.learned[std::size_t(branch)];
     const auto* ability = abilityAt(branch, rank);
@@ -86,6 +142,7 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
         const int place = growth.placeOf(HeroAbility(ability - abilityKinds.data()));
         board.buttons.push_back({std::string("place-") + ability->id, "turn", place >= 0 ? tr("aspect.place", {{"key", place + 1}}) : tr("aspect.no-place")});
     }
+    if (calling >= 0 && growth.known() >= callingsToChoose && board.buttons.size() < 3) board.buttons.push_back({"class-change", "turn", tr("class.change")});
     board.buttons.push_back({"hero-skills", "close", tr("common.close"), "K"});
     hud.board = std::move(board);
 }

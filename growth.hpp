@@ -82,6 +82,8 @@ inline Json writeKept(const Growth& growth) {
     for (int i = 0; i < abilityPlaces; ++i) out.obj["place" + std::to_string(i)] = json(growth.places[std::size_t(i)]);
     out.obj["put"] = json(double(growth.put));
     for (int i = 0; i < heroBranches; ++i) out.obj["skill" + std::to_string(i)] = json(growth.learned[std::size_t(i)]);
+    out.obj["class"] = json(growth.calling < 0 ? std::string() : std::string(callingKinds[std::size_t(growth.calling)].id));
+    out.obj["relearned"] = json(growth.relearned);
     for (int i = 0; i < gearSlots; ++i) if (growth.worn[std::size_t(i)]) out.obj["worn" + std::to_string(i)] = gearJson(growth.worn[std::size_t(i)]);
     for (std::size_t i = 0; i < growth.bag.size(); ++i) out.obj["bag" + std::to_string(i)] = gearJson(growth.bag[i]);
     return out;
@@ -98,6 +100,10 @@ inline void readKept(const Json& from, Growth& growth) {
         readNumber(from, ("skill" + std::to_string(i)).c_str(), steps);
         steps = std::clamp(steps, 0, int(heroSkillLevels));
     }
+    readNumber(from, "relearned", growth.relearned);
+    if (from.contains("class")) growth.calling = callingOf(from.at("class").asString());
+    else if (growth.learned[StormAspect] > 0 || growth.learned[ScoutAspect] > 0) growth.calling = growth.learned[StormAspect] >= growth.learned[ScoutAspect] ? Witch : Highwayman; // Spielstand mit vier Aspekten
+    for (int i = 0; i < heroBranches; ++i) if (!growth.open(i)) growth.learned[std::size_t(i)] = 0; // diese Punkte sind wieder frei
     for (int i = 0; i < gearSlots; ++i)
         if (const std::string key = "worn" + std::to_string(i); from.contains(key))
             if (const GearItem piece = readGear(from.at(key)); piece.slot == i) growth.worn[std::size_t(i)] = piece;
@@ -107,6 +113,15 @@ inline void readKept(const Json& from, Growth& growth) {
                 if (!bagFits(growth.bag, piece, piece.x, piece.y)) piece.x = piece.y = -1;
                 if (piece.x < 0) stowGear(growth, piece); else growth.bag.push_back(piece);
             }
+}
+
+/// Welche Klassen sie kennt: Szenen mit `teaches`, die schon kamen. Im Hordensturm gibt es keine Geschichte, dort stehen alle offen.
+inline unsigned taughtCallings(const fuhgame::entity::Registry& registry) {
+    if (endlessGame(registry)) return (1u << heroCallings) - 1u;
+    unsigned all = 0;
+    const Story story = currentStory(registry);
+    for (const auto& scene : scenes) if (!scene.teaches.empty() && story.seen.count(scene.id) && story.scene != scene.id) if (const int which = callingOf(scene.teaches); which >= 0) all |= 1u << which;
+    return all;
 }
 
 inline Growth currentGrowth(const fuhgame::entity::Registry& registry) {
@@ -152,7 +167,7 @@ inline fuhgame::project::NativeSystem growthSystem() {
                 if (clock.phase == Phase::Day && clock.time < 1.0) foes.struck.clear();
 
                 const auto fresh = [&](HeroAbility ability) { return growth.left[ability] > growth.wait(ability) - .1f; };
-                if (fresh(Whirl) || fresh(Bolt) || growth.active[BladeStorm] > 0.f || growth.active[Thunder] > 0.f) // wer durch ihre Fähigkeiten fällt, zählt für sie
+                if (fresh(Whirl) || fresh(Bolt) || fresh(Net) || growth.active[Flask] > 0.f || growth.active[Mist] > 0.f || growth.active[BladeStorm] > 0.f || growth.active[Thunder] > 0.f) // wer durch ihre Fähigkeiten fällt, zählt für sie
                     registry.each<runtime::Defeated>([&](entity::Entity, runtime::Defeated& event) { foes.struck.insert(event.id); });
                 const auto earn = [&](int gold) { if (gold > 0) registry.emplace<runtime::VariableRequest>(registry.create(), runtime::VariableRequest{"game.gold", double(gold)}); };
                 const int before = growth.level();
@@ -173,17 +188,29 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     }
                 }
 
+                if (const unsigned taught = taughtCallings(registry) | (growth.calling >= 0 ? 1u << growth.calling : 0u); taught != growth.taught) {
+                    growth.taught = taught;
+                }
                 // Ansichten: K und I auf und zu; ein Klick in die Welt schließt sie.
                 const auto lastView = growth.view;
                 const auto toggle = [&](Growth::View view) { growth.view = growth.view == view ? Growth::Plain : view; };
                 if (clock.pushed("hero-skills")) toggle(Growth::SkillView);
                 if (clock.pushed("gear")) toggle(Growth::GearView);
                 registry.each<runtime::Picked>([&](entity::Entity, runtime::Picked&) { growth.view = Growth::Plain; });
+                for (int i = 0; i < heroCallings; ++i) {
+                    if (clock.pushed(std::string("class-") + callingKinds[std::size_t(i)].id)) growth.look = i;
+                    if (!clock.pushed(std::string("choose-") + callingKinds[std::size_t(i)].id) || clock.phase != Phase::Day || !growth.mayChoose(i, clock.day)) continue;
+                    if (growth.calling >= 0) growth.relearned = clock.day;
+                    growth.choose(i);
+                    growth.look = -1, growth.branch = callingKinds[std::size_t(i)].ways[0], growth.rank = 1;
+                    growth.message = tr("class.chosen", {{"class", callingKinds[std::size_t(i)].name}});
+                }
+                if (clock.pushed("class-change")) growth.look = growth.look < 0 ? std::max(0, growth.calling) : -1;
                 for (int branch = 0; branch < heroBranches; ++branch)
                     for (int rank = 1; rank <= heroSkillLevels; ++rank)
-                        if (clock.pushed("aspect-" + std::to_string(branch) + "-" + std::to_string(rank))) growth.branch = branch, growth.rank = rank;
+                        if (clock.pushed("aspect-" + std::to_string(branch) + "-" + std::to_string(rank)) && growth.open(branch)) growth.branch = branch, growth.rank = rank, growth.look = -1;
                 for (int branch = 0; branch < heroBranches; ++branch)
-                    if (auto& steps = growth.learned[std::size_t(branch)]; clock.pushed("learn-" + std::to_string(branch)) && growth.points() > 0 && steps < heroSkillLevels) {
+                    if (auto& steps = growth.learned[std::size_t(branch)]; clock.pushed("learn-" + std::to_string(branch)) && growth.open(branch) && growth.points() > 0 && steps < heroSkillLevels) {
                         ++steps;
                         growth.branch = branch;
                         growth.rank = std::min(steps + 1, heroSkillLevels);
@@ -242,8 +269,8 @@ inline fuhgame::project::NativeSystem growthSystem() {
                 };
                 const auto use = [&](HeroAbility ability) {
                     const int place = growth.placeOf(ability);
-                    if (!(clock.pushed(abilityKinds[std::size_t(ability)].id) || (place >= 0 && clock.pushed("slot-" + std::to_string(place + 1)))) || !alive || growth.left[ability] > 0.f || !growth.knows(ability)) return false;
-                    if ((ability == Bolt || ability == Thunder) && hero.seen.empty()) { growth.message = tr("hero.no-undead"); return false; }
+                    if (!(clock.pushed(abilityKinds[std::size_t(ability)].id) || clock.pushed(std::string("ability-") + abilityKinds[std::size_t(ability)].key) || (place >= 0 && clock.pushed("slot-" + std::to_string(place + 1)))) || !alive || growth.left[ability] > 0.f || !growth.knows(ability)) return false;
+                    if ((ability == Bolt || ability == Thunder || ability == Flask) && hero.seen.empty()) { growth.message = tr("hero.no-undead"); return false; }
                     growth.left[ability] = growth.wait(ability);
                     growth.active[ability] = abilityValues[ability].seconds;
                     growth.beat[ability] = 0.f;
@@ -279,6 +306,50 @@ inline fuhgame::project::NativeSystem growthSystem() {
                     const float share = abilityValues[Circle].share * growth.power(Circle);
                     registry.each<runtime::Hero>([&](entity::Entity, runtime::Hero& value) { value.health = std::min(currentHealth(growth), value.health + share * currentHealth(growth)); });
                     registry.emplace<Mending>(registry.create(), Mending{share, hero.nearby});
+                }
+                if (use(Flask)) { // Glas zerspringt, der Boden brennt
+                    const auto& values = abilityValues[Flask];
+                    const std::size_t throws = std::size_t(growth.mastered(BrewAspect) ? masterFlasks : values.targets);
+                    std::vector<fuhgl::math::Vec3> spots; // nicht alle auf denselben Fleck
+                    for (const auto& foe : hero.seen) {
+                        if (spots.size() >= throws || foe.distance > values.reach) break;
+                        if (std::any_of(spots.begin(), spots.end(), [&](const auto& spot) { return length(spot - foe.feet) < values.radius; })) continue;
+                        spots.push_back(foe.feet);
+                        foes.struck.insert(foe.id);
+                        blast(foe.feet, values, growth.power(Flask), "fire-hit", combatFeedback::bolt, combatFeedback::boltHold);
+                        runtime::Fire fire;
+                        fire.point = foe.feet;
+                        fire.radius = values.radius;
+                        fire.seconds = values.seconds;
+                        fire.flames.seconds = 2.f;
+                        fire.flames.damage = hero.damage * values.share * growth.power(Flask);
+                        fire.model = "roller-fire";
+                        registry.emplace<runtime::Fire>(registry.create(), std::move(fire));
+                    }
+                }
+                use(Mist);
+                if (beats(Mist)) {
+                    const auto& values = abilityValues[Mist];
+                    runtime::Blast cloud;
+                    cloud.point = hero.feet;
+                    cloud.radius = values.radius;
+                    cloud.damage = hero.damage * values.damage * growth.power(Mist);
+                    cloud.slow = values.share;
+                    cloud.slowSeconds = values.beat + .6f;
+                    cloud.impact = "hero-mist";
+                    registry.emplace<runtime::Blast>(registry.create(), std::move(cloud));
+                }
+                if (use(Ambush)) picture(hero.feet, "hero-wind");
+                if (use(Net)) {
+                    const auto& values = abilityValues[Net];
+                    runtime::Blast net;
+                    net.point = hero.feet;
+                    net.radius = values.radius;
+                    net.damage = hero.damage * values.damage * growth.power(Net);
+                    net.slow = values.share;
+                    net.slowSeconds = values.seconds * growth.power(Net);
+                    net.impact = "hero-net";
+                    registry.emplace<runtime::Blast>(registry.create(), std::move(net));
                 }
                 if (use(Dash)) picture(hero.feet, "hero-wind");
                 if (use(Haul)) picture(hero.feet, "hero-gold");
