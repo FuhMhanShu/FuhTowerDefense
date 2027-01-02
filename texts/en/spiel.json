@@ -112,7 +112,7 @@
  "class.choose": "Become {class}",
  "class.chosen": "Wilma is now {class}.",
  "class.highwayman": "Highwaywoman",
- "class.highwayman.teacher": "Crow and her gang on the road",
+ "class.highwayman.teacher": "Crow and her gang",
  "class.highwayman.text": "Quick, cunning and greedy. Hits hard and finds more loot.",
  "class.learned-from": "Learned from: {teacher}",
  "class.night": "She only chooses by day.",
@@ -120,13 +120,12 @@
  "class.none.text": "Some people in this land will show Wilma their craft. Once she knows two, she may choose. So far: {count}.",
  "class.now": "This is Wilma's class.",
  "class.ready.text": "Look at a class and choose. Later Wilma can change once a day.",
- "class.refund": "When she changes, the points of the old class come back.",
- "class.title": "Class: {class}",
+ "class.refund": "The points of the old one come back.",
  "class.today": "She has already changed today.",
  "class.unknown": "Still unknown",
  "class.ways": "Paths: {one} and {two}",
  "class.witch": "Alchemist",
- "class.witch.teacher": "Marthe, the herb woman of Adorf",
+ "class.witch.teacher": "Marthe in Adorf",
  "class.witch.text": "Fire, mist and lightning. Strong against many at once.",
  "clock.day": "Day {day}",
  "clock.held": "is held",
@@ -731,5 +730,6 @@
  "way.done": "cleared out",
  "way.empty": "There is nothing left to find here.",
  "way.go": "Go and explore",
- "way.not-yet": "But first {place} must be safe."
+ "way.not-yet": "But first {place} must be safe.",
+ "class.one-more": "First she has to know a second one."
 }

@@ -17,7 +17,7 @@ Ein neuer Build ist nicht nötig.
 | `free` | [freies Bauen](freies-bauen.md): `towers`, `traps` und `sections` (Mauerstücke), so viele mehr als vorbereitete Plätze; `rise`: Aufschlag je weiterem Bau |
 | `traps` | Kosten, Schaden, Größe, Zündzeit, Tempo des Rollsteins, Tempo, Umdrehungen und Pause des Balkens, `beamBrake`: Schwung je Treffer, `push`: Flugweite |
 | `chest` | Inhalt einer Kiste |
-| `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der vier Aspekte je Rang (`blade`, `storm`, `guard`, `scout`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |
+| `growth` | Wilma: Erfahrung je Stufe (`levels`, insgesamt), Erfahrung je Gold eines Gegners, Kiste und Fundort, Werte der Wege je Rang (`blade`, `storm`, `guard`, `scout`, `brew`, `ambush`), `betterPerRank`: so viel stärker wird eine Fähigkeit mit jedem weiteren Rang, `abilities`: Wartezeit, Schaden, Reichweite |
 | `gear` | [Ausrüstung](beute-ausbau.md#wilmas-ausrüstung): Fundchance in Grab 1, Grab 2, Höhle; `drop`: Chance je Untotem, den Wilma besiegt; mittlerer Wert je Eigenschaft und Seltenheit, `perLevel`: Zuwachs je Stufe; `extra`: Anteil einer Zusatzeigenschaft; `set`: Setteil statt Episch; `mostArmour`, `mostReady`: Obergrenzen; `powers`: Wirkungen der Einzelstücke |
 | `hero` | Leben, Schaden und Tempo von Wilma, Erholung am Tag, `guard`: Umkreis in Metern, den sie bewacht; `notice`: so nah weckt sie Wächter; `criticalChance`: Chance (0–1) je normalem Nahkampfschlag, `criticalMultiplier`: Schadensfaktor (1–3) |
 | `fire` | [Öl und Feuer](../handbuch/fallen.md#öl-und-feuer): Schaden, Dauer, Überspringen, Anteil bei Regen |

@@ -19,7 +19,7 @@
 | Baustein | Konzept | Stand |
 | --- | --- | --- |
 | Verteidigung in der Nacht | [Handbuch](handbuch/README.md) | im Spiel |
-| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, vier Aspekte, einfache Ausrüstung |
+| Wilma | [Wilma](concepts/held.md) | im Spiel: Kampf, Klassen, Ausrüstung |
 | Beute: Ausrüstung, Baupläne, Turm- und Fallenstufen | [Beute und Ausbau](concepts/beute-ausbau.md) | geplant, nächster Schritt |
 | Orte auf Dauer halten | [Orte halten](concepts/orte-halten.md) | geplant |
 | Dungeons | [Dungeons](concepts/dungeons.md) | erster im Spiel: Gruft unter Adorf |

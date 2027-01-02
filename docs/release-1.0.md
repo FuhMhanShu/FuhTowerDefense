@@ -11,7 +11,7 @@ Stand: 27.12.2026. Diese Übersicht trennt den spielbaren Entwicklungsstand vom 
 | Hordensturm | Endlosmodus im Hauptmenü mit befreiten Orten, drei Schwierigkeiten, Belohnungen, lokalen Rekorden und eigenem Spielstand |
 | Mittelalter-Reise | Adorf, Syrau, Osterburg (Weida), Elsterberg, Markneukirchen, Greiz, Voigtsberg, Mylau, Pöhl und Plauen; fünf Nächte pro Ort, Hilferufe, Nachschub, Rückeroberung |
 | Dungeons | Gruft unter Adorf, Drachenhöhle unter Syrau, Raubritterkeller, Versunkene Kapelle, Alter Stollen; Dunkelheit, Fackeln, Wilmas Laterne, Wächter und Anführer |
-| Rollenspiel | Wilma, vier Aspekte mit acht Fähigkeiten, Stufen, Ausrüstung, Beute |
+| Rollenspiel | Wilma, zwei Klassen und zwei Grundwege mit zwölf Fähigkeiten (zwei weitere Klassen geplant), Stufen, Ausrüstung, Beute |
 | Verteidigung | vier Turmarten, freies Platzieren von Türmen und Fallen, Mauern und Tore, Gräben, Wut, drei Superkräfte und Boni |
 | Progression | Armbrust und Katapult mit fünf Stufen und zwei Ausbaurichtungen, Baupläne als Beute |
 | Technik | Reisekarte, Spielstände am Tag, Grafikoptionen, Klänge und Musik, automatisierte Prüfungen unter Linux x64 |

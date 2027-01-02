@@ -129,15 +129,17 @@ def tabellen():
     punkte = lambda werte: "+" + " / ".join(zahl(x) for x in werte)
     stufen = g["levels"]
     out["held-stufen"] = tabelle(["Stufe", "Erfahrung insgesamt"], [[f"{i + 2} bis {min(i + 6, len(stufen) + 1)}", " / ".join(zahl(x) for x in stufen[i:i + 5])] for i in range(0, len(stufen), 5)])
-    k, s, h2, n = g["blade"], g["storm"], g["guard"], g["scout"]
-    out["held-koennen"] = tabelle(["Aspekt", "Dauerhaft, Rang 1 bis 5", "Fähigkeiten (Rang 1, Rang 3)", "Meisterschaft (Rang 5)"], [
+    k, s, h2, n, sud, hinterhalt = (g[i] for i in ("blade", "storm", "guard", "scout", "brew", "ambush"))
+    out["held-koennen"] = tabelle(["Weg", "Dauerhaft, Rang 1 bis 5", "Fähigkeiten (Rang 1, Rang 3)", "Meisterschaft (Rang 5)"], [
         ["**Klinge**", p(k["damage"]) + " Schaden", "Rundumschlag, Klingensturm", f"Blutdurst: Jeder Treffer heilt {zahl(k['leech'])} Leben"],
-        ["**Sturm**", "Hiebe springen auf Nachbarn über: " + p(s["spark"], "") + " Schaden", "Blitzschlag, Donnerwetter", f"Gewitterherz: {zahl(100 * s['quicker'])} % kürzere Wartezeiten"],
         ["**Hüterin**", punkte(h2["health"]) + " Leben, " + p(h2["armour"]) + " Schutz", "Kriegsruf, Runenkreis", f"Walküre: Einmal am Tag steht sie mit {zahl(100 * h2['rise'])} % Leben wieder auf"],
-        ["**Spürnase**", p(n["speed"]) + " Tempo, " + p(n["rest"]) + " Erholung, " + p(n["loot"]) + " Beute", "Windschritt, Goldrausch", "Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung"]])
+        ["**Sturm** (Alchemistin)", "Hiebe springen auf Nachbarn über: " + p(s["spark"], "") + " Schaden", "Blitzschlag, Donnerwetter", f"Gewitterherz: {zahl(100 * s['quicker'])} % kürzere Wartezeiten"],
+        ["**Sud** (Alchemistin)", "Alle Fähigkeiten wirken stärker: " + p(sud["potency"]), "Flammenflasche, Hexennebel", f"Hexenküche: {zahl(sud['flasks'])} Flaschen auf einmal"],
+        ["**Spürnase** (Wegelagerin)", p(n["speed"]) + " Tempo, " + p(n["rest"]) + " Erholung, " + p(n["loot"]) + " Beute", "Windschritt, Goldrausch", "Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung"],
+        ["**Hinterhalt** (Wegelagerin)", p(hinterhalt["critical"]) + " kritische Treffer", "Aus dem Schatten, Fangnetz", f"Kalte Klinge: Kritische Treffer bringen {zahl(round(100 * hinterhalt['sharper']))} Prozentpunkte mehr"]])
     f = g["abilities"]
     fach, prozent = lambda x: f"{zahl(x)}-facher Schaden", lambda x: f"{zahl(round(100 * x, 1))} %"
-    out["held-faehigkeiten"] = tabelle(["Fähigkeit", "Taste", "Aspekt, Rang", "Wirkung", "Wartezeit"], [[*zeile, f"{zahl(f[i]['wait'])} s"] for i, zeile in (
+    out["held-faehigkeiten"] = tabelle(["Fähigkeit", "Taste", "Weg, Rang", "Wirkung", "Wartezeit"], [[*zeile, f"{zahl(f[i]['wait'])} s"] for i, zeile in (
         ("whirl", ["Rundumschlag", "F", "Klinge 1", f"{fach(f['whirl']['damage'])} an allen im Umkreis von {zahl(f['whirl']['radius'])} m, sie fliegen weg"]),
         ("bladestorm", ["Klingensturm", "X", "Klinge 3", f"{zahl(f['bladestorm']['seconds'])} s lang alle {zahl(f['bladestorm']['beat'])} s {fach(f['bladestorm']['damage'])} ringsum, auch im Laufen"]),
         ("bolt", ["Blitzschlag", "Q", "Sturm 1", f"{fach(f['bolt']['damage'])} an den {zahl(f['bolt']['targets'])} nächsten Untoten, bis {zahl(f['bolt']['reach'])} m weit"]),
@@ -145,7 +147,11 @@ def tabellen():
         ("cry", ["Kriegsruf", "G", "Hüterin 1", f"{zahl(f['cry']['seconds'])} s lang schlägt sie {zahl(f['cry']['pace'])}-mal so schnell und nimmt {prozent(f['cry']['armour'])} weniger Schaden"]),
         ("circle", ["Runenkreis", "P", "Hüterin 3", f"heilt Wilma um {prozent(f['circle']['share'])} und flickt Türme und Mauern in der Nähe ebenso"]),
         ("dash", ["Windschritt", "U", "Spürnase 1", f"{zahl(f['dash']['seconds'])} s lang {zahl(f['dash']['pace'])}-mal so schnell, {prozent(f['dash']['armour'])} weniger Schaden"]),
-        ("haul", ["Goldrausch", "O", "Spürnase 3", f"{zahl(f['haul']['seconds'])} s lang bringen besiegte Untote {prozent(f['haul']['share'])} mehr Gold"]))])
+        ("haul", ["Goldrausch", "O", "Spürnase 3", f"{zahl(f['haul']['seconds'])} s lang bringen besiegte Untote {prozent(f['haul']['share'])} mehr Gold"]),
+        ("flask", ["Flammenflasche", "U", "Sud 1", f"{fach(f['flask']['damage'])} im Umkreis von {zahl(f['flask']['radius'])} m, bis {zahl(f['flask']['reach'])} m weit; der Boden brennt {zahl(f['flask']['seconds'])} s"]),
+        ("mist", ["Hexennebel", "O", "Sud 3", f"{zahl(f['mist']['seconds'])} s lang alle {zahl(f['mist']['beat'])} s {fach(f['mist']['damage'])} im Umkreis von {zahl(f['mist']['radius'])} m, Untote sind dort {prozent(f['mist']['share'])} langsamer"]),
+        ("ambush", ["Aus dem Schatten", "Q", "Hinterhalt 1", f"{zahl(f['ambush']['seconds'])} s lang ist jeder Hieb kritisch, sie schlägt {zahl(f['ambush']['pace'])}-mal so schnell"]),
+        ("net", ["Fangnetz", "J", "Hinterhalt 3", f"hält Untote im Umkreis von {zahl(f['net']['radius'])} m {zahl(f['net']['seconds'])} s fast fest, {fach(f['net']['damage'])}"]))])
     j = b["journey"]
     ware = lambda w: ", ".join(f"{zahl(w[i])} {n}" for i, n in (("gold", "Gold"), ("wood", "Holz"), ("stone", "Stein"), ("iron", "Eisen")) if w[i])
     out["nachschub"] = tabelle(["Gehaltener Ort", "Schickt jeden Morgen"], [[p["name"], ware(p["supply"])] for p in load("assets/reise.json")["places"] if (ROOT / f"levels/{p['id']}.json").exists()])

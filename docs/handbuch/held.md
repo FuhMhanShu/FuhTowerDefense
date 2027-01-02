@@ -26,24 +26,37 @@ Autos geht sie nicht, sie sucht den Weg darum herum. Dorfleute grüßen, wenn si
 | 60 | 4 | 0,7 s | 5,5 m/s | 2 Leben je s | 6 m Umkreis |
 <!-- /zahlen -->
 
-## Aspekte
+## Klassen und Wege
 
 Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten und für geplünderte Gräber. Jede Stufe bringt einen Punkt.
-**K** öffnet die Tafel mit ihren vier Aspekten. Ein Klick auf einen Rang erklärt ihn, der Knopf rechts lernt den nächsten.
+**K** öffnet die Tafel mit Wilmas Können. Ein Klick auf einen Rang erklärt ihn, der Knopf rechts lernt den nächsten.
 
-![Vier Aspekte mit je fünf Rängen](../images/held-koennen.jpg)
+![Die Alchemistin: zwei Grundwege und zwei eigene](../images/held-koennen.jpg)
+
+**Klinge** und **Hüterin** kann Wilma von Anfang an. Zwei weitere Wege bringt ihre Klasse mit:
+
+| Klasse | Gelernt bei | Spielweise | Wege |
+| --- | --- | --- | --- |
+| **Alchemistin** | Marthe in Adorf, ab dem zweiten Tag | Feuer, Nebel und Blitze gegen viele auf einmal | Sturm, Sud |
+| **Wegelagerin** | Krähe und ihrer Bande, sobald du nach dem ersten gehaltenen Ort unterwegs bist | schnell, listig, mehr Beute | Spürnase, Hinterhalt |
+
+- **Wählen:** Kennt Wilma zwei Klassen, klicke auf der Tafel eine an und dann auf **werden**. Das geht nur am Tag.
+- **Wechseln:** einmal am Tag mit **Klasse wechseln**. Die Punkte der alten Klasse kommen zurück.
+- **Im Hordensturm** kennt sie alle Klassen von Anfang an.
 
 <!-- zahlen:held-koennen -->
-| Aspekt | Dauerhaft, Rang 1 bis 5 | Fähigkeiten (Rang 1, Rang 3) | Meisterschaft (Rang 5) |
+| Weg | Dauerhaft, Rang 1 bis 5 | Fähigkeiten (Rang 1, Rang 3) | Meisterschaft (Rang 5) |
 | --- | --- | --- | --- |
 | **Klinge** | +8 / 16 / 26 / 36 / 48 % Schaden | Rundumschlag, Klingensturm | Blutdurst: Jeder Treffer heilt 1,5 Leben |
-| **Sturm** | Hiebe springen auf Nachbarn über: 20 / 28 / 36 / 45 / 55 % Schaden | Blitzschlag, Donnerwetter | Gewitterherz: 20 % kürzere Wartezeiten |
 | **Hüterin** | +8 / 16 / 26 / 38 / 52 Leben, +3 / 6 / 10 / 14 / 18 % Schutz | Kriegsruf, Runenkreis | Walküre: Einmal am Tag steht sie mit 50 % Leben wieder auf |
-| **Spürnase** | +6 / 12 / 18 / 24 / 30 % Tempo, +30 / 60 / 100 / 140 / 180 % Erholung, +10 / 20 / 32 / 45 / 60 % Beute | Windschritt, Goldrausch | Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung |
+| **Sturm** (Alchemistin) | Hiebe springen auf Nachbarn über: 20 / 28 / 36 / 45 / 55 % Schaden | Blitzschlag, Donnerwetter | Gewitterherz: 20 % kürzere Wartezeiten |
+| **Sud** (Alchemistin) | Alle Fähigkeiten wirken stärker: +6 / 12 / 19 / 27 / 36 % | Flammenflasche, Hexennebel | Hexenküche: 3 Flaschen auf einmal |
+| **Spürnase** (Wegelagerin) | +6 / 12 / 18 / 24 / 30 % Tempo, +30 / 60 / 100 / 140 / 180 % Erholung, +10 / 20 / 32 / 45 / 60 % Beute | Windschritt, Goldrausch | Glückspilz: Jeden Tag steckt in einer Kiste auch Ausrüstung |
+| **Hinterhalt** (Wegelagerin) | +5 / 10 / 15 / 21 / 28 % kritische Treffer | Aus dem Schatten, Fangnetz | Kalte Klinge: Kritische Treffer bringen 75 Prozentpunkte mehr |
 <!-- /zahlen -->
 
-- **Spezialisieren oder mischen:** Bis Stufe 20 gibt es 19 Punkte für 20 Ränge. Lange reicht es nur für ein oder zwei Aspekte.
-- **Jeder Rang** macht auch die schon gelernten Fähigkeiten dieses Aspekts stärker.
+- **Spezialisieren oder mischen:** Bis Stufe 20 gibt es 19 Punkte für 20 Ränge. Lange reicht es nur für ein oder zwei Wege.
+- **Jeder Rang** macht auch die schon gelernten Fähigkeiten dieses Weges stärker.
 
 <!-- zahlen:held-stufen -->
 | Stufe | Erfahrung insgesamt |
@@ -62,7 +75,7 @@ Erfahrung gibt es für Gegner, gegen die sie selbst gekämpft hat, für Kisten u
 schon eine, tauschen beide. Nach der 6 liegt sie auf keiner Zahl und geht nur noch mit ihrem Buchstaben.
 
 <!-- zahlen:held-faehigkeiten -->
-| Fähigkeit | Taste | Aspekt, Rang | Wirkung | Wartezeit |
+| Fähigkeit | Taste | Weg, Rang | Wirkung | Wartezeit |
 | --- | --- | --- | --- | --- |
 | Rundumschlag | F | Klinge 1 | 1,3-facher Schaden an allen im Umkreis von 4 m, sie fliegen weg | 9 s |
 | Klingensturm | X | Klinge 3 | 4 s lang alle 0,4 s 0,8-facher Schaden ringsum, auch im Laufen | 32 s |
@@ -72,6 +85,10 @@ schon eine, tauschen beide. Nach der 6 liegt sie auf keiner Zahl und geht nur no
 | Runenkreis | P | Hüterin 3 | heilt Wilma um 35 % und flickt Türme und Mauern in der Nähe ebenso | 35 s |
 | Windschritt | U | Spürnase 1 | 4 s lang 1,7-mal so schnell, 40 % weniger Schaden | 18 s |
 | Goldrausch | O | Spürnase 3 | 12 s lang bringen besiegte Untote 60 % mehr Gold | 50 s |
+| Flammenflasche | U | Sud 1 | 1,4-facher Schaden im Umkreis von 2,6 m, bis 14 m weit; der Boden brennt 5 s | 11 s |
+| Hexennebel | O | Sud 3 | 7 s lang alle 0,5 s 0,22-facher Schaden im Umkreis von 6 m, Untote sind dort 50 % langsamer | 34 s |
+| Aus dem Schatten | Q | Hinterhalt 1 | 5 s lang ist jeder Hieb kritisch, sie schlägt 1,25-mal so schnell | 24 s |
+| Fangnetz | J | Hinterhalt 3 | hält Untote im Umkreis von 7 m 2,5 s fast fest, 0,6-facher Schaden | 28 s |
 <!-- /zahlen -->
 
 Der Schaden ist ein Vielfaches ihres Hiebs. Waffen und die Klinge machen also auch Blitze stärker.

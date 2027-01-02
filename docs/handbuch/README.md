@@ -12,7 +12,7 @@ Dieses Handbuch beschreibt den aktuell spielbaren Entwicklungsstand, nicht den v
 | [Zu Fuß durchs Land](land.md) | die offene Welt: Tore, Dörfer, kleine Aufträge, Rudel, Truhen |
 | [Geschichte](geschichte.md) | Gespräche, die Teile der Glocke, der Moosmann, das Ende |
 | [Hordensturm](hordensturm.md) | Endlosmodus: Nächte ohne Ende, Belohnungen, Rekorde |
-| [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, vier Aspekte und Ausrüstung |
+| [Wilma](held.md) | deine Figur: laufen, plündern, kämpfen, Klassen und Ausrüstung |
 | [Gegner](gegner.md) | alle Typen, Stärken und Schwächen |
 | [Sagengestalten](sagen.md) | der Wilde Jäger, der Riese vom Schneckenstein, der Fürst vom Hohen Stein |
 | [Beschauliche Orte](oberland.md) | Landwüst, Elster und Aschberg: drei Nächte zum Durchatmen |
@@ -79,7 +79,7 @@ Platz baut auch, nämlich die zuletzt gewählte Turmart.
 | **B** | Betriebsart Bauen, nochmal: Turmart wechseln (Armbrust, Katapult, Frost, Magie) |
 | **H** | Betriebsart Wilma |
 | **T** | Tore öffnen oder schließen: das gewählte, sonst alle |
-| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihre [Aspekte](held.md#aspekte) |
+| **K**, **L** | beim Bauen: Skillbaum der Türme durchblättern, lernen. Bei Wilma öffnet **K** ihr [Können](held.md#klassen-und-wege) |
 | **I** | [Ausrüstung](held.md#ausrüstung) von Wilma |
 | **1** bis **6** | [Fähigkeiten](held.md#fähigkeiten) auf deiner Leiste |
 | **F X**, **Q J**, **G P**, **U O** | dieselben Fähigkeiten direkt: Klinge, Sturm, Hüterin und Spürnase |
@@ -116,7 +116,7 @@ Anstecken genügt. Sobald du ihn benutzt, zeigen Knöpfe und Hinweise seine Besc
 | **Steuerkreuz links, rechts** | Bauen, Wilma |
 | **Steuerkreuz hoch, runter** | Karte, Ausrüstung |
 | **LB** und **Steuerkreuz** | hoch: Nacht starten, runter: Tore, links: drehen, rechts: Skill lernen |
-| **Back**, **rechter Stick drücken** | Skills und Aspekte, Gespräch weiter |
+| **Back**, **rechter Stick drücken** | Skills und Können, Gespräch weiter |
 | **LB** und **Back** | speichern |
 | **Start** | Menü |
 
@@ -147,7 +147,7 @@ Unter jedem Eintrag steht, was er bewirkt. Die Wahl gilt sofort und bleibt gespe
 Im Startbildschirm oder in der Pause (**Esc**) wechselt **Einstellungen → Sprache** zwischen Deutsch und Englisch, sofort und für das nächste Mal gemerkt. Beim ersten Start
 gilt die Sprache deines Systems, wenn es sie hier gibt, sonst Deutsch.
 
-![Reisekarte und Aspekte auf Englisch](../images/englisch.jpg)
+![Reisekarte und Können auf Englisch](../images/englisch.jpg)
 
 ## Grafik einstellen
 

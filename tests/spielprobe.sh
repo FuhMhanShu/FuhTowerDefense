@@ -93,16 +93,23 @@ test "$(grep -c "HUD button .*: pressed" growth.log)" = 5
 grep -Eq "Native HUD: Wilma .*, Stufe [4-9]" growth.log
 run --pick key:h,hud:whirl | tee novice.log
 grep -q "HUD button whirl: not there" novice.log # erst mit dem ersten Rang der Klinge
-# Alle acht Fähigkeiten wirken; das Gewitter und die Blitze besiegen Untote, der Runenkreis heilt.
+# Klassen: Wer Marthe und Krähe kennt, wählt eine. Alle Fähigkeiten beider Klassen wirken; Blitze und Feuer besiegen Untote, der Runenkreis heilt.
 mkdir storm && cp -r klein/game.json project.json audio.json levels prefabs quests scenes assets effects texts storm/
 python3 -c "import json; b = json.load(open('klein/balance.json')); b['growth'].update(levels=list(range(1, 20)), chestXp=99); json.dump(b, open('storm/balance.json', 'w'))"
-R=$(for b in 0 1 2 3; do printf "hud:aspect-$b-1,hud:learn-$b,hud:learn-$b,hud:learn-$b,"; done)
-timeout 240 build/fuh_tower_defense storm --skip-scenes --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,${R}key:k,key:h,key:n,wait:2100,go:foe,wait:330,key:1,key:j,key:x,key:3,key:g,key:p,key:u,key:o,until:Tag_2:9000 2>&1 | tee storm.log
-test "$(grep -c "HUD button .*: pressed" storm.log)" = 16
-grep -Eq "^Impact effects: [1-9][0-9]*, failed systems: 0" storm.log # Blitze als Partikel
-grep -Eq "^Animation marks: [1-9]" storm.log # Wilmas Hieb zieht ein Band
-grep -Eq "^Cues:.* hit.hero-bolt=[1-9].*hit.hero-circle=1 hit.hero-cry=1 hit.hero-gold=1 .*hit.hero-whirl=[1-9].*hit.hero-wind=1" storm.log
-if grep -Eq "Never shown|Unknown model|^No sound" storm.log; then exit 1; fi
+klasse() { FUHGAME_SAVE_DIR=$PWD/klasse timeout 240 build/fuh_tower_defense storm --skip-scenes --quality standard --level adorf --pick "$1" 2>&1; }
+klasse wait:10,save > /dev/null
+python3 tests/spielstand.py klasse '{"story": {"seen": {"adorf-marthe": 1, "wegelagerer": 1}}}'
+ways() { for b in $*; do printf "hud:aspect-$b-1,hud:learn-$b,hud:learn-$b,hud:learn-$b,"; done; }
+for class in "witch 0 2 1 4" "highwayman 0 2 3 5"; do
+  set -- $class
+  klasse load,wait:5,chest-1,until:Kiste:_+:3000,key:k,hud:class-$1,hud:choose-$1,$(ways $2 $3 $4 $5)key:k,key:h,key:n,wait:2100,go:foe,wait:330,key:u,key:1,key:j,key:x,key:3,key:g,key:p,key:o,key:q,until:Tag_2:9000 | tee $1.log
+  test "$(grep -c "HUD button .*: pressed" $1.log)" = 18
+  grep -Eq "^Impact effects: [1-9][0-9]*, failed systems: 0" $1.log # Blitze, Feuer und Netz als Partikel
+  grep -Eq "^Animation marks: [1-9]" $1.log # Wilmas Hieb zieht ein Band
+  if grep -Eq "Never shown|Unknown model|^No sound" $1.log; then exit 1; fi
+done
+grep -Eq "^Cues:.* hit.fire-hit=[1-9].*hit.hero-bolt=[1-9].*hit.hero-circle=1 hit.hero-cry=1 .*hit.hero-mist=[1-9].*hit.hero-whirl=[1-9]" witch.log
+grep -Eq "^Cues:.* hit.hero-circle=1 hit.hero-cry=1 hit.hero-gold=1 .*hit.hero-net=1 .*hit.hero-whirl=[1-9].*hit.hero-wind=[12]" highwayman.log
 # Reise: Adorf halten, nach Elsterberg ziehen, dort bauen, zurück und wieder hin; beides steht noch.
 mkdir reise && cp -r klein/balance.json project.json audio.json levels prefabs quests scenes assets effects texts reise/
 python3 -c "import json; g = json.load(open('klein/game.json')); [v.update(initial=3000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('reise/game.json', 'w'))"

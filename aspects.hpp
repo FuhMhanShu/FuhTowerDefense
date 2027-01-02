@@ -75,7 +75,7 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
         board.labels.push_back({heroBranchNames[std::size_t(b)], .121f + .25f * float(c), .115f, 21.f});
     }
     board.buttons.clear();
-    if (calling >= 0) board.labels.push_back({tr("class.title", {{"class", callingKinds[std::size_t(calling)].name}}), .745f, .055f, 21.f});
+    if (calling >= 0) board.title = callingKinds[std::size_t(calling)].name.str() + ". " + board.title;
     if (classes) { // rechts stehen die Klassen zur Wahl
         for (int i = 0; i < heroCallings; ++i) {
             const auto& kind = callingKinds[std::size_t(i)];
@@ -97,10 +97,10 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             board.details = {tr("class.learned-from", {{"teacher", kind.teacher}}), tr("class.ways", {{"one", heroBranchNames[std::size_t(kind.ways[0])]}, {"two", heroBranchNames[std::size_t(kind.ways[1])]}})};
             for (const auto& ability : abilityKinds) if (ability.branch == kind.ways[0] || ability.branch == kind.ways[1]) board.details.push_back("  " + ability.name.str());
             if (look == calling) board.details.push_back(tr("class.now"));
-            else if (growth.known() < callingsToChoose) board.details.push_back(tr("class.none.text", {{"count", growth.known()}}));
+            else if (growth.known() < callingsToChoose) board.details.push_back(tr("class.one-more"));
             else if (!day) board.details.push_back(tr("class.night"));
             else if (calling >= 0 && !growth.mayChoose(look, currentClock(registry).day)) board.details.push_back(tr("class.today"));
-            else board.details.push_back(tr("class.refund"));
+            else if (calling >= 0) board.details.push_back(tr("class.refund"));
             if (look != calling) {
                 fuhgame::hud::HudButton choose{std::string("choose-") + kind.id, "up", tr("class.choose", {{"class", kind.name}})};
                 choose.enabled = choose.chosen = day && growth.mayChoose(look, currentClock(registry).day);
@@ -114,7 +114,7 @@ inline void aspectHud(const fuhgame::entity::Registry& registry, fuhgame::hud::G
             return;
         }
     }
-    if (classes && growth.rank <= 0) { // solange nichts gewählt ist, erklärt die Tafel die Klassen
+    if (classes && growth.rank <= 0 && points <= 0) { // solange nichts gewählt ist, erklärt die Tafel die Klassen
         board.buttons.push_back({"hero-skills", "close", tr("common.close"), "K"});
         hud.board = std::move(board);
         return;

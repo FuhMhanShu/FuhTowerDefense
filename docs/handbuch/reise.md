@@ -48,7 +48,7 @@ Lieber laufen? [Zu Fuß durchs Land](land.md).
 
 | Reist mit | Bleibt im Ort und wartet dort |
 | --- | --- |
-| Wilma mit Stufe, Aspekten und Ausrüstung | Türme, Mauern, Fallen |
+| Wilma mit Stufe, Klasse und Ausrüstung | Türme, Mauern, Fallen |
 | Gold, Holz, Stein, Eisen, Bausätze | Leben, Tag, geplünderte Kisten und Gräber |
 | Skills der Türme und freie Punkte | |
 
@@ -79,7 +79,7 @@ Türme und Mauern sind verloren, Vorräte, Stufe und Skills behältst du. Die Le
 ## Es wird schwerer
 
 Mit jeder Nacht, mit den ersten beiden gehaltenen Orten und mit jeder Stufe von Wilma werden die Untoten zäher. Ihr Schaden wächst halb so schnell. Wie viel es gerade ist, steht auf der
-Karte beim Ort. Türme allein reichen ab dem dritten Ort kaum noch, dort zählen Wilmas [Aspekte](held.md#aspekte).
+Karte beim Ort. Türme allein reichen ab dem dritten Ort kaum noch, dort zählen Wilmas [Klasse](held.md#klassen-und-wege).
 
 <!-- zahlen:zaeher -->
 | Je gehaltenem Ort | Je Stufe Wilmas | Je weiterer Nacht | Leben eines Ortes | Geschenk zur Ankunft |

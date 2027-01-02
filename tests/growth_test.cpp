@@ -131,7 +131,7 @@ int main() {
         rank = kind.rank - 1;
         check(!now.knows(ability), "noch nicht gelernt");
         rank = kind.rank;
-        check(now.knows(ability) && now.power(ability) == 1.f && now.wait(ability) > 0.f, "gelernt");
+        check(now.knows(ability) && std::abs(now.power(ability) - 1.f - skillBrew[std::size_t(now.learned[BrewAspect])]) < 1e-5f && now.wait(ability) > 0.f, "gelernt");
         rank = heroSkillLevels;
         check(now.power(ability) > 1.f && now.mastered(kind.branch), "stärker mit jedem Rang");
         check(abilityValues[std::size_t(i)].seconds < now.wait(ability), "wirkt nicht ohne Pause");

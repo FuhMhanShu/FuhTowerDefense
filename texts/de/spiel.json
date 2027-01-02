@@ -112,7 +112,7 @@
  "class.choose": "{class} werden",
  "class.chosen": "Wilma ist jetzt {class}.",
  "class.highwayman": "Wegelagerin",
- "class.highwayman.teacher": "Krähe und ihrer Bande an der Straße",
+ "class.highwayman.teacher": "Krähe und ihrer Bande",
  "class.highwayman.text": "Schnell, listig und gierig. Trifft hart und findet mehr Beute.",
  "class.learned-from": "Gelernt bei: {teacher}",
  "class.night": "Gewählt wird nur am Tag.",
@@ -120,13 +120,12 @@
  "class.none.text": "Im Land gibt es Leute, die Wilma ihre Kunst zeigen. Kennt sie zwei, darf sie wählen. Bisher: {count}.",
  "class.now": "Das ist Wilmas Klasse.",
  "class.ready.text": "Sieh dir eine Klasse an und wähle. Wechseln kann Wilma später einmal am Tag.",
- "class.refund": "Beim Wechsel kommen die Punkte der alten Klasse zurück.",
- "class.title": "Klasse: {class}",
+ "class.refund": "Die Punkte der alten kommen zurück.",
  "class.today": "Heute hat sie schon gewechselt.",
  "class.unknown": "Noch unbekannt",
  "class.ways": "Wege: {one} und {two}",
  "class.witch": "Alchemistin",
- "class.witch.teacher": "Marthe, der Kräuterfrau in Adorf",
+ "class.witch.teacher": "Marthe in Adorf",
  "class.witch.text": "Feuer, Nebel und Blitze. Stark gegen viele auf einmal.",
  "clock.day": "Tag {day}",
  "clock.held": "ist gehalten",
@@ -731,5 +730,6 @@
  "way.done": "leer geräumt",
  "way.empty": "Hier ist nichts mehr zu holen.",
  "way.go": "Hingehen und erkunden",
- "way.not-yet": "Doch erst muss {place} sicher sein."
+ "way.not-yet": "Doch erst muss {place} sicher sein.",
+ "class.one-more": "Erst muss sie noch eine zweite kennen."
 }
