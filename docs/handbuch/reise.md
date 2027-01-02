@@ -49,7 +49,7 @@ Lieber laufen? [Zu Fuß durchs Land](land.md).
 | Reist mit | Bleibt im Ort und wartet dort |
 | --- | --- |
 | Wilma mit Stufe, Aspekten und Ausrüstung | Türme, Mauern, Fallen |
-| Gold, Holz, Stein, Eisen | Leben, Tag, geplünderte Kisten und Gräber |
+| Gold, Holz, Stein, Eisen, Bausätze | Leben, Tag, geplünderte Kisten und Gräber |
 | Skills der Türme und freie Punkte | |
 
 Auch mitten in der Verteidigung darfst du am Tag weiterziehen. Der Ort hält still, bis du zurück bist. Unterwegs ruht sich Wilma aus.
@@ -84,5 +84,5 @@ Karte beim Ort. Türme allein reichen ab dem dritten Ort kaum noch, dort zählen
 <!-- zahlen:zaeher -->
 | Je gehaltenem Ort | Je Stufe Wilmas | Je weiterer Nacht | Leben eines Ortes | Geschenk zur Ankunft |
 | --- | --- | --- | --- | --- |
-| +20 % | +3 % | +42 % | 40 | 200 Gold, 10 Holz |
+| +20 % | +3 % | +70 %, in manchen Orten ab +38 % | 40 | 200 Gold, 10 Holz |
 <!-- /zahlen -->

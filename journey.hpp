@@ -92,6 +92,8 @@ inline std::vector<int> routeBetween(int from, int to) {
 // Aus balance.json ("journey")
 inline int placeLives = 50;                    ///< Leben jedes Ortes
 inline float toughPerPlace = 0.f, toughPerLevel = 0.f, toughPerNight = 0.f; ///< so viel zäher werden Untote je gehaltenem Ort, je Stufe Wilmas und je Nacht
+inline std::map<std::string, float> toughNights; ///< Orte mit eigenem Wert statt `toughPerNight`
+inline float toughNight(const std::string& place) { const auto own = toughNights.find(place); return own == toughNights.end() ? toughPerNight : own->second; }
 inline int toughPlaces = 1;                    ///< mehr Orte zählen dafür nicht
 inline int arrivalGold = 0;                    ///< gibt der Ort, wenn Wilma dort zum ersten Mal ankommt
 inline Materials arrivalStock;

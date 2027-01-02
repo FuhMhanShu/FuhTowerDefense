@@ -154,6 +154,14 @@ inline std::vector<fuhgame::hud::HudPicture> pictures() {
         p.capsule({.24f, .84f}, {.60f, .40f}, .05f, .05f, plank);
         p.polygon({{.36f, .24f}, {.52f, .08f}, {.90f, .42f}, {.74f, .58f}}, iron, .02f).stroke({.52f, .17f}, {.80f, .42f}, .035f, {.84f, .90f, .97f});
     });
+    add("kit", [](auto& p) { // Bausatz: Werkzeugkiste mit Hammerstiel und Winkel
+        p.capsule({.34f, .46f}, {.24f, .12f}, .045f, .045f, plank);
+        p.polygon({{.10f, .10f}, {.36f, .04f}, {.39f, .16f}, {.13f, .22f}}, iron, .015f);
+        p.polygon({{.58f, .46f}, {.58f, .14f}, {.86f, .14f}, {.86f, .22f}, {.67f, .22f}, {.67f, .46f}}, iron, .01f);
+        p.polygon({{.08f, .44f}, {.92f, .44f}, {.88f, .90f}, {.12f, .90f}}, plank, .03f);
+        p.capsule({.11f, .58f}, {.89f, .58f}, .03f, .03f, gold);
+        p.ellipse({.5f, .70f}, {.07f, .08f}, gold);
+    });
     add("sword", [](auto& p) { sword(p, .20f, .82f, .86f, .12f); });
     add("hero", [](auto& p) { // Wilma: Flügelreif, rotes Haar mit Zopf, Pelzkragen
         const Vec3 hair{.96f, .53f, .20f}, shade{.74f, .34f, .11f}, fur{.84f, .80f, .74f}, fair{.99f, .82f, .69f}, iris{.16f, .56f, .38f};

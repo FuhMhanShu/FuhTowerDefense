@@ -17,24 +17,26 @@ Dieser Weg führt an der vorderen Mauer vorbei. Die Bauplätze am Markt und vor 
 
 ## Was hält, was nicht
 
-> Gemessen vor der Bauzeit, der zweiten Seite und den zäheren Nächten (01.01.2027). Heute ist es überall schwerer, neue Zahlen folgen.
+Ein automatischer Spieler spielt jeden Ort mit denselben Knöpfen und Preisen wie du. So viele der 40 Leben bleiben übrig:
 
-Der automatische Test spielt jede Aufstellung über fünf Nächte. So viele der 40 Leben bleiben übrig:
-
-| Taktik | Ort | Ergebnis |
+| Spielweise | Ort | Ergebnis |
 | --- | --- | --- |
-| Zwei Türme, nie weitergebaut | Adorf | verloren in Nacht 2 |
-| Vier ausgebaute Armbrüste, sonst nichts | Adorf | verloren in Nacht 5 |
-| Katapult und Frost hinter einer Reihe Zäune | Adorf | verloren in Nacht 5 |
-| Armbrust, Katapult und Frost gemischt, Zäune, Skills und Pfeilhagel | Adorf | 34 |
-| dazu Fässer, Rollstein und ein fünfter Turm | Osterburg | 13 |
-| dieselbe | Elsterberg | 8 |
-| dieselbe | Markneukirchen | 25 |
+| Nur eine Turmart, keine Mauern, Wilma kämpft nicht | Adorf | verloren in Nacht 4 |
+| Türme gemischt, Mauerreihe vor der Basis, Skills, Wilma kämpft | Adorf | 26 |
+| dieselbe | Osterburg, Markneukirchen | 40 |
+| dieselbe | Elsterberg | 25 |
+| dieselbe | Greiz | 23 |
+| dieselbe | Syrau | 15 |
+| dieselbe | Plauen | 12 |
+| dieselbe | Schöneck | 6 |
+| dazu sechs Fallen, schneller und überlegter gespielt | Plauen | 20 |
 
 Wilma plündert dabei nur Kisten, lernt keine Aspekte und findet keine Baupläne. Da ist also Luft nach oben.
 
 ## Tipps
 
+- **Erst eine Mauerreihe richtig, dann die zweite.** Im Test hielten zwei Reihen mit demselben Material schlechter als eine vor der Basis.
+- **Langes zuerst.** Katapult und Magie am Morgen beginnen, die Armbrust geht auch noch nachts.
 - **Den Pulk treffen, nicht den Ersten.** Ein Fass oder Rollstein lohnt sich, wenn zehn auf einmal danebenstehen.
 - **Stauen, dann treffen.** Schon ein Zaun hält die Horde lange genug für Katapult und Fässer.
 - **Werfer zuerst.** Ein Stein nach dem anderen bringt jeden Turm zu Fall.

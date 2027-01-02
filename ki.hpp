@@ -17,6 +17,7 @@
 #include <deque>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -28,7 +29,7 @@ struct Profile {
     float pause;
     int chests;          ///< so viele Kisten am Tag
     bool upgradesEarly;  ///< sonst erst, wenn alle fünf Plätze stehen
-    bool learns, fights, mixes, weighs; ///< Können lernen; Wilma kämpfen lassen; Turmarten mischen; nach Nutzen je Gold kaufen
+    bool learns, fights, mixes, weighs; ///< Können lernen; Wilma kämpfen lassen; Turmarten mischen; Kraft, Zweig und Angriff mit Bedacht wählen
     int walls, traps;    ///< so viele Abschnitte und Fallen will er haben
     int powerAt;         ///< Superkraft erst ab so vielen Untoten
     float powerDelay;    ///< Sekunden, bis er merkt, dass die Wut voll ist
@@ -37,7 +38,7 @@ struct Profile {
 inline constexpr Profile profiles[] = {
     {"anfaenger", 3.5f, 1, false, false, false, false, false, 0, 0, 1, 12.f, false},
     {"normal", 1.4f, 3, false, true, true, true, false, 5, 2, 5, 2.f, true},
-    {"profi", .6f, 3, true, true, true, true, true, 10, 6, 8, .5f, true}};
+    {"profi", .6f, 3, true, true, true, true, true, 5, 6, 8, .5f, true}};
 inline const Profile* profileNamed(const std::string& id) {
     for (const auto& profile : profiles) if (id == profile.id) return &profile;
     return nullptr;
@@ -58,25 +59,12 @@ inline float worth(int type, int level, int path, int mages = 1) {
 inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::string, Tower>& built, const Plans& plans, const std::vector<int>& taste) {
     struct Wish { Goal goal; float value; };
     std::vector<Wish> wishes;
-    int mages = 0;
-    for (const auto& [slot, tower] : built) mages += tower.type == magicTower;
     for (int i = 0; i < towerSlots; ++i) {
         const std::string slot = "tower-slot-" + std::to_string(i + 1);
         const auto found = built.find(slot);
         if (found == built.end()) {
             int type = taste[std::size_t(i) % taste.size()];
             float value = 1000.f - float(i);
-            if (profile.weighs) {
-                value = 0.f;
-                for (int kind = 0; kind < int(towerTypes.size()); ++kind) {
-                    if (kind == magicTower && (mages >= 2 || built.size() < 3)) continue; // mehr trägt das Mana nicht, und zuerst braucht es Türme auf allen Wegen
-                    int same = 0;
-                    for (const auto& [other, tower] : built) same += tower.type == kind;
-                    const float gain = 2.f * worth(kind, 0, -1, mages + 1) / float(towerPrice(kind, int(built.size()))) / (1.f + .9f * float(same)); // ein neuer Platz deckt auch einen neuen Winkel ab, und gemischt hält es besser
-                    if (gain > value) value = gain, type = kind;
-                }
-                if (built.size() < 4) value *= 3.f; // erst in die Breite, dann ausbauen
-            }
             wishes.push_back({{slot + "+", {"@" + slot, "tower-" + std::to_string(type)}}, value});
             continue;
         }
@@ -92,8 +80,7 @@ inline std::vector<Goal> towerGoals(const Profile& profile, const std::map<std::
             if (path < 0) continue; // der Bauplan fehlt noch
             button += "-" + std::to_string(path);
         }
-        const auto& price = levelOf(tower.type, next, path);
-        const float value = profile.weighs ? (worth(tower.type, next, path, mages) - worth(tower.type, tower.level, tower.path, mages)) / float(std::max(1, price.cost)) : 100.f - 10.f * float(next) - float(i);
+        const float value = 100.f - 10.f * float(next) - float(i); // gleichmäßig ausbauen: gemessen besser als nach Schaden je Goldstück, das überschätzte die Magie
         if (!profile.upgradesEarly && int(built.size()) < towerSlots) continue;
         wishes.push_back({{slot + "^" + std::to_string(next), {"@" + slot, button}}, value});
     }
@@ -118,6 +105,7 @@ struct Player {
     // Messwerte der laufenden Nacht und des Tages davor.
     int clicks = 0, bought = 0, refused = 0, falls = 0, powers = 0, lives = -1, defeated = 0;
     double idle = 0.0;
+    double dusk = 0.0, stuck = 0.0; ///< Beginn der Nacht, nächste Meldung, falls sie nicht endet
     bool lying = false, night = false, finished = false;
 };
 
@@ -137,6 +125,8 @@ inline bool start(const char* name, const char* seed) {
     else one.taste = {int(one.dice() % 2u)}; // er mag eine Art und bleibt dabei
     return true;
 }
+
+inline constexpr double longNight = 400.0; ///< keine Nacht dauert so lange, wenn alle Untoten ankommen können
 
 /// Woran er merkt, dass ein Kauf geklappt hat.
 inline std::string standing(const fuhgame::entity::Registry& registry) {
@@ -273,6 +263,7 @@ inline void decide(const fuhgame::entity::Registry& registry, Player& one) {
         }
     }
     const std::string now = standing(registry);
+    if (!day && profile.mixes) return; // nachts fehlt ein Turm, solange er ausgebaut wird; das Gold wartet bis zum Morgen
     if (buy(one, towerGoals(profile, hudState<BuildSelection>(registry).built, currentPlans(registry), one.taste), now)) return;
     if (!day) return;
     std::vector<Goal> more; // kostet Holz, Stein und Eisen, kein Gold
@@ -290,7 +281,7 @@ inline void decide(const fuhgame::entity::Registry& registry, Player& one) {
     if (buy(one, more, now)) return;
     // Nichts mehr zu tun.
     const bool emptied = hudState<Loot>(registry).empty.size() >= std::size_t(std::min(3, profile.chests)) || one.time - one.lootSince > 70.0 || !alive;
-    if (!emptied) return;
+    if (!emptied || !hudState<Works>(registry).all.empty()) return; // wer die Nacht ruft, während noch gebaut wird, steht mit halben Türmen da
     if (one.doneAt < 0.0) one.doneAt = one.time;
     if (profile.callsNight && one.time - one.doneAt > 4.0 && !(clock.day == 1 && clock.time < 20.0)) press({"night"});
 }
@@ -309,7 +300,7 @@ inline fuhgame::project::NativeSystem system() {
                 const bool lying = hero.placed && hero.health <= 0.f;
                 one.falls += lying && !one.lying;
                 one.lying = lying;
-                if (clock.phase != Phase::Day && !one.night) one.night = true;
+                if (clock.phase != Phase::Day && !one.night) one.night = true, one.dusk = one.time, one.stuck = one.time + longNight;
                 const bool held = heldHere(registry), over = held || waves.fallen;
                 if (over || (one.night && clock.phase == Phase::Day)) { // der Morgen nach einer Nacht
                     report("KI-Nacht", registry, one, "");
@@ -322,6 +313,19 @@ inline fuhgame::project::NativeSystem system() {
                     one.clicks = one.bought = one.refused = one.falls = one.powers = 0;
                     one.idle = 0.0, one.doneAt = -1.0, one.night = one.looted = one.learned = one.skilled = false;
                     one.later.clear();
+                }
+                if (one.night && one.time >= one.stuck) { // jemand steht fest: wer und wo
+                    one.stuck = one.time + 60.0;
+                    std::ostringstream where;
+                    registry.each<runtime::Lookout>([&](entity::Entity, const runtime::Lookout& lookout) {
+                        for (const auto& foe : lookout.seen) where << ' ' << foe.id << '@' << std::lround(foe.feet.x) << '/' << std::lround(foe.feet.z);
+                    });
+                    std::cout << "KI-Haenger {\"ort\":\"" << currentLevel(registry).id << "\",\"tag\":" << clock.day << ",\"sekunden\":" << int(one.time - one.dusk) << ",\"wer\":\"" << where.str() << "\"}" << std::endl;
+                    if (one.time - one.dusk > 2.0 * longNight) {
+                        one.finished = true;
+                        report("KI-Ende", registry, one, ",\"ergebnis\":\"haengt\"");
+                        return;
+                    }
                 }
                 if (one.doneAt >= 0.0 && clock.phase == Phase::Day) one.idle += step.seconds;
                 if (one.time < one.next) return;

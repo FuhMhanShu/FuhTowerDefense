@@ -6,6 +6,7 @@
 #include <fuhgame/entity/registry.hpp>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <string>
 #include <vector>
@@ -14,7 +15,9 @@ namespace towerdefense {
 
 // Aus balance.json ("build")
 inline int buildCrews = 2;
-inline std::vector<float> towerSeconds, wallSeconds, ditchBuildSeconds; ///< je Stufe, die gebaut wird
+inline std::array<std::vector<float>, 4> towerSeconds;          ///< je Turmart und Stufe: eine Armbrust steht schnell, ein Katapult will geplant sein
+inline std::vector<float> wallSeconds, ditchBuildSeconds;       ///< je Stufe, die gebaut wird
+inline int lairKits = 1, landKitEvery = 2; ///< Bausätze je Lager und in jeder wievielten Truhe im Land
 inline float trapSeconds = 0.f, repairSeconds = 0.f, buildHelp = 2.f;
 
 struct Work {
@@ -27,9 +30,18 @@ struct Work {
 struct Works {
     std::vector<Work> all, fresh; ///< `fresh`: in diesem Schritt bezahlt
     bool helping = false;
+    bool ordered = false; ///< ein Bausatz ist unterwegs
     float hammer = 0.f;
     const Work* at(const std::string& id) const { for (const auto& work : all) if (work.id == id) return &work; return nullptr; }
 };
+/// Ein Bausatz aus der Beute macht die vorderste Baustelle sofort fertig. Der Bestand ist der Spielwert „kits“ und reist mit.
+inline constexpr const char* kitVariable = "game.kits";
+/// Die Baustelle, die ein Bausatz fertigstellt; leer: keine.
+inline std::string useKit(Works& works) {
+    if (works.all.empty()) return {};
+    works.all.front().done = works.all.front().total;
+    return works.all.front().id;
+}
 struct Scaffold { std::string id; };
 
 inline bool underWork(const fuhgame::entity::Registry& registry, const std::string& id) {

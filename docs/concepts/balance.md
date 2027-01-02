@@ -26,7 +26,7 @@ Ein neuer Build ist nicht nötig.
 | `placeNights` | eigene Nächte je Ort, aufgebaut wie `nights`; `nacht-der-glocke` ist die eine Nacht, in der Marga gießt |
 | `endless` | [Hordensturm](endlosmodus.md): Untote in Nacht 1 (`first`), je Nacht mehr (`perNight`), höchstens (`most`), `bossEvery`, Sekunden von Pulk zu Pulk, Nachschub `gold` (Anfang, je Nacht, höchstens), `share` und `tough` je Schwierigkeit |
 | `story` | [Geschichte](story.md): `kingHealth` (so vielfaches Leben hat der König im Finale), `bell…` (Schaden, Rückstoß, Schläge und Takt der Glocke), `vine…` (Ranken des Moosmanns: Umkreis, Bremse, Takt und Dauer in den großen Nächten) |
-| `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace`, `toughPerLevel` und `toughPerNight` (so viel zäher werden Untote je gehaltenem Ort, je Stufe und je Nacht), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
+| `journey` | [Reise](offene-welt.md): Leben je Ort, `toughPerPlace`, `toughPerLevel` und `toughPerNight` (so viel zäher werden Untote je gehaltenem Ort, je Stufe und je Nacht), `toughNights` (eigener Wert je Ort), `toughPlaces` (mehr Orte zählen dafür nicht), Geschenk zur Ankunft. Nachschub und Texte der Orte stehen in `assets/reise.json` |
 | `lairs`, `crypt`, `cave`, `ways` | Grab 1, Grab 2 und Höhle; zwei Sarkophage und Altar der Gruft; zwei Knochenlager und Hort der Drachenhöhle; die drei Kammern der Dungeons am Weg: `guards` (Gegner aus `enemies`, höchstens neun), `boss` (so vielfaches Leben hat der erste) und die Beute |
 
 **Nicht hier:** Startvorräte stehen in `game.json`, Partikeleffekte in [`effects/`](effekte.md), Tempo und Größe der Gegner in `prefabs/enemies/`.

@@ -21,7 +21,7 @@ Ziel: Der Tag soll Zeit für Nebenaufgaben lassen, und wo du zuerst baust, soll 
 
 ## Bauzeit
 
-`balance.json`, Abschnitt `build`: Bautrupps, Dauer je Stufe und Wilmas Hilfe. Eine Dauer von 0 heißt sofort fertig, so bleibt das Testspiel `tests/klein` schnell.
+`balance.json`, Abschnitt `build`: Bautrupps, Dauer je Turmart und Stufe (`archer`, `catapult`, `frost`, `magic`) und Wilmas Hilfe. Eine Dauer von 0 heißt sofort fertig, so bleibt das Testspiel `tests/klein` schnell.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -30,9 +30,18 @@ Ziel: Der Tag soll Zeit für Nebenaufgaben lassen, und wo du zuerst baust, soll 
 
 Ein Turm im Bau steht schon im Weg, hat aber Reichweite 0. Ein Mauerstück beginnt mit einem Viertel seiner Kraft. Baustellen bleiben beim Verlassen des Ortes stehen.
 
+## Bausätze
+
+Beute, die das Bauen beschleunigt: Ein Bausatz stellt die vorderste Baustelle sofort fertig (`useKit()` in `works.hpp`).
+
+- **Vorrat:** der Spielwert `kits` in `game.json`. Er reist mit wie Gold; alte Spielstände beginnen bei 0.
+- **Fundorte:** `build.kitsPerLair` (je Lager, im hintersten einer mehr) und `build.kitChest` (jede wievielte Truhe im Land) in `balance.json`.
+- **Kaufen** kann man sie nicht, sonst wäre Gold wieder gleich Bauzeit.
+
 ## Offen
 
-- Beute, die das Bauen beschleunigt
+- **Minikarte** (gewünscht 01.01.2027): zeigt Gegner nur, wenn ein Turm, Wilma oder ein anderer Verbündeter sie sieht, und hebt Kritisches hervor: Bresche,
+  beworfener Turm, Angriff auf die Basis. Die Engine bekommt dafür eine neutrale Karte im HUD, was sie zeigt, entscheidet das Spiel.
 - Prüfen mit echten Spielern und auf dem Pi 5
 
 **Schutzrechte:** nicht prüfpflichtig, Spielregeln, Zeitgeber und eigene Modelle ohne fremde Bestandteile.

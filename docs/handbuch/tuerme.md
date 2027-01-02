@@ -28,16 +28,40 @@ Was du bezahlst, steht erst als Baustelle da. Zwei Bautrupps arbeiten der Reihe 
 
 | Bau | Sekunden |
 | --- | --- |
-| Turm | 10 |
-| Ausbau auf Stufe 2, 3, 4, 5 | 12, 16, 22, 28 |
 | Zaun, Palisade, Steinmauer | 3, 5, 8 |
 | Graben, Öl einfüllen | 5, 4 |
 | Falle | 5 |
 | Reparatur einer Mauer | 3 |
 
+| Turm | Neu | Stufe 2 | Stufe 3 | Stufe 4 | Stufe 5 |
+| --- | --- | --- | --- | --- | --- |
+| Armbrust | 8 s | 10 s | 14 s | 20 s | 26 s |
+| Frost | 14 s | 18 s | 24 s | – | – |
+| Katapult | 24 s | 28 s | 36 s | 46 s | 58 s |
+| Magie | 32 s | 38 s | 48 s | – | – |
+
+Die Zeit steht auch am Bild jeder Karte. **Was das heißt:**
+
+- **Katapult und Magie** gehören in den Tag. Wer sie erst in der Dämmerung bezahlt, hat sie beim ersten Pulk nicht.
+- **Die Armbrust** ist die Antwort mitten in der Nacht: Sie steht, bevor der nächste Pulk da ist.
+
 - **Im Bau** schießt ein Turm nicht, auch nicht beim Ausbau. Eine Mauer ist erst schwach und wird mit der Arbeit fester. Eine Falle ist noch nicht scharf.
 - **Wilma hilft:** Steht sie in der Nähe und kämpft nicht, geht es doppelt so schnell.
 - **Nachts ausbauen** geht, aber der Turm fehlt dir so lange.
+
+### Bausätze
+
+![Zwei Baustellen, darunter der Knopf für einen Bausatz](../images/bausatz.jpg)
+
+Ein Bausatz macht die Baustelle, die als Nächste dran ist, **sofort fertig**. Der Knopf steht unter der Restzeit, dein Vorrat oben rechts bei den Zahlen zum Bauen.
+
+| Fundort | Bausätze |
+| --- | --- |
+| Grab oder Kammer, sobald die Wächter besiegt sind | 1 |
+| Höhle oder letzte Kammer eines Dungeons | 2 |
+| Jede zweite Truhe im [Land](land.md) | 1 |
+
+Am meisten bringt er nachts: Ein Turm auf Stufe 4 oder 5 fehlt sonst fast eine Minute.
 
 ## Stufe 4 und 5
 

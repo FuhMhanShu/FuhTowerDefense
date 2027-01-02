@@ -57,6 +57,9 @@ Weitere Orte lassen sich mit dem [Geo-Import](../tutorials/04-geo-import.md) vor
 | 2 | **Umland:** geht in Stufe 3 auf | ersetzt |
 | 2b | **[Orte auf Dauer halten](orte-halten.md):** Angriffe in der Ferne, Warnung auf der Karte, Rückkehr und Ausbau | offen |
 | 3 | **Zusammenhängende Welt:** 84 Abschnitte, Dörfer, Mühlen, 332 Aufträge, Rudel, Truhen. Orte bleiben 1 : 1 und laden hinter ihrem Tor | im Spiel |
+| 4 | **Verstreute Quests:** eigene kleine Geschichten mit Entscheidung und Folge, abseits der Wege zu finden | gewünscht (01.01.2027) |
+| 5 | **[Dungeons in mehreren Ebenen](dungeons.md#düster-groß-und-unberechenbar):** unterschiedliche Bauarten im ganzen Land, sie füllen sich regelmäßig neu | gewünscht (01.01.2027) |
+| 6 | **Dörfer als Schauplätze:** Entdeckte Orte lassen sich betreten, verteidigen und zurückerobern. Welche und wie viele der über 280 Dörfer, ist offen | gewünscht (01.01.2027) |
 
 Die Orte werden getrennt geladen, damit das Spiel auf dem Raspberry Pi läuft: Adorf allein hat gut drei Millionen Dreiecke.
 

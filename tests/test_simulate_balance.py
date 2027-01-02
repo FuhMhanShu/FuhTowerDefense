@@ -21,7 +21,8 @@ def lauf(tag, leben=40, zusatz=""):
 
 
 # Ohne zweite Seite und ohne Bauzeit, wie vor dem 01.01.2027
-SOFORT = {"sides": {}, "build": {"crews": 2, "help": 1, "tower": [0], "wall": [0], "ditch": [0], "trap": 0, "repair": 0}}
+SOFORT = {"sides": {}, "build": {"crews": 2, "help": 1, "wall": [0], "ditch": [0], "trap": 0, "repair": 0,
+                                  "archer": [0], "catapult": [0], "frost": [0], "magic": [0], "kitsPerLair": 0, "kitChest": 1}}
 
 
 class SimulationTest(unittest.TestCase):
@@ -33,10 +34,17 @@ class SimulationTest(unittest.TestCase):
         self.assertNotIn("criticalChance", original["hero"])
 
     def test_baseline_mit_s71_behaelt_werte(self):
-        original = {"hero": {"damage": 7, "criticalChance": .2, "criticalMultiplier": 2}, "sides": {"adorf": {}}, "build": {"crews": 3}}
+        original = {"hero": {"damage": 7, "criticalChance": .2, "criticalMultiplier": 2}, "sides": {"adorf": {}}, "build": {"crews": 3, "kitsPerLair": 1, "kitChest": 2}}
         self.assertEqual(compatible_baseline(original), original)
         with self.assertRaises(ValueError):
             compatible_baseline({"hero": {"criticalChance": .2}})
+
+    def test_baseline_mit_einer_bauzeit_fuer_alle_tuerme(self):
+        original = {"hero": {"criticalChance": .2, "criticalMultiplier": 2}, "sides": {}, "build": {"tower": [10, 12]}, "journey": {"toughPerNight": .42}}
+        result = compatible_baseline(original)
+        self.assertEqual(result["build"], {"archer": [10, 12], "catapult": [10, 12], "frost": [10, 12], "magic": [10, 12], "kitsPerLair": 0, "kitChest": 1})
+        self.assertEqual(result["journey"], {"toughPerNight": .42, "toughNights": {}})
+        self.assertIn("tower", original["build"])
 
     def test_abbruch_zeigt_fehlerursache(self):
         failure = subprocess.CompletedProcess([], 1, "", "Spielwerte ungültig: hero.criticalChance")
