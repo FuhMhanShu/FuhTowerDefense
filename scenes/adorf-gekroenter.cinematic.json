@@ -1,0 +1,625 @@
+{
+ "formatVersion": 1,
+ "name": "Adorf: Der gekrönte Tote",
+ "duration": 33000,
+ "holdWorld": true,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 1500,
+ "shots": [
+  {
+   "id": "bild-warten",
+   "start": 0,
+   "end": 7000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -8.0,
+       1.5,
+       -7.6
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -4.8,
+       1.4,
+       -9.6
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 7000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -7.4,
+       1.5,
+       -8.0
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -4.8,
+       1.45,
+       -9.6
+      ]
+     },
+     "fov": 35,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-nebel",
+   "start": 7000,
+   "end": 15500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "waypoint-2",
+      "offset": [
+       17,
+       1.0,
+       -5
+      ]
+     },
+     "look": {
+      "place": "waypoint-2",
+      "offset": [
+       3,
+       2.2,
+       -1
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    },
+    {
+     "at": 8500,
+     "eye": {
+      "place": "waypoint-2",
+      "offset": [
+       13.5,
+       1.1,
+       -4.2
+      ]
+     },
+     "look": {
+      "place": "waypoint-2",
+      "offset": [
+       3,
+       2.5,
+       -1
+      ]
+     },
+     "fov": 36,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-haelt",
+   "start": 15500,
+   "end": 25000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "waypoint-2",
+      "offset": [
+       8.0,
+       1.3,
+       3.2
+      ]
+     },
+     "look": {
+      "place": "waypoint-2",
+      "offset": [
+       3.6,
+       2.9,
+       -0.8
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 9500,
+     "eye": {
+      "place": "waypoint-2",
+      "offset": [
+       7.2,
+       1.5,
+       2.4
+      ]
+     },
+     "look": {
+      "place": "waypoint-2",
+      "offset": [
+       3.6,
+       3.1,
+       -0.8
+      ]
+     },
+     "fov": 32,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-wilma",
+   "start": 25000,
+   "end": 33000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -7.7,
+       1.5,
+       -11.4
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -5.1,
+       1.45,
+       -9.4
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    },
+    {
+     "at": 8000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -7.2,
+       1.5,
+       -11.0
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -5.1,
+       1.5,
+       -9.4
+      ]
+     },
+     "fov": 33,
+     "ease": "smooth"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-auf",
+   "start": 0,
+   "end": 1000,
+   "from": 1,
+   "to": 0
+  },
+  {
+   "id": "blende-zu",
+   "start": 32200,
+   "end": 33000,
+   "from": 0,
+   "to": 1
+  }
+ ],
+ "captions": [
+  {
+   "id": "zeile-1",
+   "start": 900,
+   "end": 3900,
+   "kind": "subtitle",
+   "speaker": "Leif",
+   "text": "film.adorf-gekroenter.1"
+  },
+  {
+   "id": "zeile-2",
+   "start": 4700,
+   "end": 6900,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-gekroenter.2"
+  },
+  {
+   "id": "zeile-3",
+   "start": 8600,
+   "end": 12600,
+   "kind": "subtitle",
+   "speaker": "Leif",
+   "text": "film.adorf-gekroenter.3"
+  },
+  {
+   "id": "zeile-4",
+   "start": 17600,
+   "end": 22600,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-gekroenter.4"
+  },
+  {
+   "id": "zeile-5",
+   "start": 25400,
+   "end": 28300,
+   "kind": "subtitle",
+   "speaker": "Leif",
+   "text": "film.adorf-gekroenter.5"
+  },
+  {
+   "id": "zeile-6",
+   "start": 28700,
+   "end": 32200,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-gekroenter.6"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-wilma",
+   "start": 0,
+   "end": 33000,
+   "model": "hero-idle",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -5,
+       0,
+       -9.5
+      ]
+     },
+     "turn": 80
+    }
+   ],
+   "cycle": 2600
+  },
+  {
+   "id": "figur-leif",
+   "start": 0,
+   "end": 33000,
+   "model": "leif",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -4.1,
+       0,
+       -8.3
+      ]
+     },
+     "turn": 80
+    }
+   ],
+   "cycle": 2500
+  },
+  {
+   "id": "figur-koenig",
+   "start": 7000,
+   "end": 14500,
+   "model": "king",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       -6,
+       0,
+       -0.6
+      ]
+     }
+    },
+    {
+     "at": 7500,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       3.6,
+       0,
+       -0.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-koenig-2",
+   "start": 14500,
+   "end": 25000,
+   "model": "king",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       3.6,
+       0,
+       -0.8
+      ]
+     },
+     "turn": -90
+    },
+    {
+     "at": 3500,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       3.6,
+       0,
+       -0.8
+      ]
+     },
+     "turn": -90
+    },
+    {
+     "at": 6000,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       3.6,
+       0,
+       -0.8
+      ]
+     },
+     "turn": -150
+    }
+   ],
+   "cycle": 60000
+  },
+  {
+   "id": "figur-tote-0",
+   "start": 7000,
+   "end": 25000,
+   "model": "zombie",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       -3,
+       0,
+       -4.6
+      ]
+     }
+    },
+    {
+     "at": 18000,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       14,
+       0,
+       -4.08
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-tote-1",
+   "start": 7600,
+   "end": 25000,
+   "model": "zombie",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       -5,
+       0,
+       2.6
+      ]
+     }
+    },
+    {
+     "at": 17400,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       12,
+       0,
+       1.68
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-tote-2",
+   "start": 8100,
+   "end": 25000,
+   "model": "zombie",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       -8,
+       0,
+       -3
+      ]
+     }
+    },
+    {
+     "at": 16900,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       9,
+       0,
+       -2.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-tote-3",
+   "start": 7300,
+   "end": 25000,
+   "model": "zombie",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       -7,
+       0,
+       4.5
+      ]
+     }
+    },
+    {
+     "at": 17700,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       10,
+       0,
+       3.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-tote-4",
+   "start": 7900,
+   "end": 25000,
+   "model": "zombie",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       -10,
+       0,
+       0.6
+      ]
+     }
+    },
+    {
+     "at": 17100,
+     "point": {
+      "place": "waypoint-2",
+      "offset": [
+       7,
+       0,
+       0.08
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "effekt-nebel",
+   "start": 5500,
+   "end": 33000,
+   "effect": "traum-nebel",
+   "point": {
+    "place": "waypoint-2",
+    "offset": [
+     2,
+     -0.4,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "effekt-nebel-2",
+   "start": 5500,
+   "end": 33000,
+   "effect": "traum-nebel",
+   "point": {
+    "place": "waypoint-2",
+    "offset": [
+     -2,
+     -0.4,
+     2
+    ]
+   }
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 0,
+   "kind": "music",
+   "name": "koenig",
+   "fade": 1500
+  },
+  {
+   "id": "c1",
+   "at": 4200,
+   "kind": "sound",
+   "name": "king.comes",
+   "place": "waypoint-2"
+  },
+  {
+   "id": "c2",
+   "at": 11000,
+   "kind": "sound",
+   "name": "voice",
+   "place": "waypoint-2"
+  },
+  {
+   "id": "c3",
+   "at": 20500,
+   "kind": "sound",
+   "name": "voice.king",
+   "place": "waypoint-2"
+  }
+ ]
+}

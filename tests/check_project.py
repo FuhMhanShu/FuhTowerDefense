@@ -93,7 +93,7 @@ assert set(films) == set(files), f"Zwischenszenen ohne Datei oder Auslöser: {so
 known = {a["id"] for a in project["assets"]}
 for name, scene in films.items():
     film = load(files[name])
-    ids = levels[f"levels/{scene.get('place', 'milmesgrund' if scene['when'].startswith('tutorial') else '')}.json"][1]
+    ids = {a["id"] for a in load(f"levels/{scene.get('place', 'milmesgrund' if scene['when'].startswith('tutorial') else '')}.json")["authored"]}  # auch Keller
     points = [p for s in film["shots"] for k in s["keys"] for p in (k["eye"], k["look"])] + [k["point"] for a in film.get("actors", []) for k in a["keys"]] + [e["point"] for e in film.get("effects", [])]
     for point in points:
         assert "place" not in point or point["place"] in ids, f"{files[name]}: {point['place']} fehlt im Level"

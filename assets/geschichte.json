@@ -102,66 +102,38 @@
    "id": "adorf-ankunft",
    "when": "arrival",
    "place": "adorf",
-   "lines": [
-    [
-     "marga",
-     "Ihr seid kein Ritter."
-    ],
-    [
-     "wilma",
-     "Woran sieht man das?"
-    ],
-    [
-     "marga",
-     "Ihr habt Euch bei der Magd bedankt. Und Eure Flügel sind aus Blech."
-    ],
-    [
-     "marga",
-     "Ich gieße Glocken. Eine aus dem richtigen Erz treibt die Toten zurück, sagt man. Helft uns fünf Nächte, dann helfe ich Euch."
-    ]
-   ]
+   "film": "adorf-ankunft"
   },
   {
    "id": "gruft",
    "when": "cellar",
    "place": "gruft",
-   "lines": [
-    [
-     "wilma",
-     "Riecht nach Keller und schlechtem Gewissen. Irgendwo hier liegt Margas Klöppel."
-    ]
-   ]
+   "film": "gruft-abstieg"
   },
   {
    "id": "gruft-ende",
    "when": "cellar-done",
    "place": "gruft",
    "part": "kloeppel",
-   "lines": [
-    [
-     "wilma",
-     "Schwer wie ein Amboss. Das ist der Klöppel! Marga wird Augen machen."
-    ]
-   ]
+   "film": "gruft-kloeppel"
+  },
+  {
+   "id": "adorf-gegenklang",
+   "when": "clapper",
+   "place": "adorf",
+   "film": "adorf-gegenklang"
+  },
+  {
+   "id": "adorf-letzte-nacht",
+   "when": "last-night",
+   "place": "adorf",
+   "film": "adorf-gekroenter"
   },
   {
    "id": "adorf-gehalten",
    "when": "held",
    "place": "adorf",
-   "lines": [
-    [
-     "marga",
-     "Fünf Nächte. Ihr steht noch, wir stehen noch. So etwas habe ich lange nicht gezählt."
-    ],
-    [
-     "marga",
-     "Eine geweihte Glocke braucht fünf Dinge: Klöppel, Erz, Krone, Form und den richtigen Ton. Sie liegen übers ganze Land verstreut."
-    ],
-    [
-     "wilma",
-     "Dann sammle ich eben. Auf dem Markt nennt man das Schnäppchenjagd."
-    ]
-   ]
+   "film": "adorf-aufbruch"
   },
   {
    "id": "syrau-ankunft",
@@ -223,15 +195,15 @@
    "lines": [
     [
      "heinrich",
-     "Wer kommt da? Nennt Euren Namen, Ritter!"
+     "Wilm vom Stillen Grund! Ihr kommt, wenn andere reiten."
     ],
     [
      "wilma",
-     "Wilm. Wilm vom Stillen Grund."
+     "Du hast gesagt, hier stehen noch Mauern."
     ],
     [
      "heinrich",
-     "Nie gehört. Aber Ihr kommt, wenn andere reiten. Ich bin Heinrich, Vogt von Plauen, ohne Plauen. Stellt Euch neben mich."
+     "Noch. Der Vogt von Plauen, ohne Plauen, verteidigt das Haus seiner Vettern. Stellt Euch neben mich."
     ]
    ]
   },

@@ -81,7 +81,7 @@ inline void pictures(std::vector<fuhgame::hud::HudPicture>& all) {
         back(p, f);
         head(p, f);
         fringe(p, f);
-        p.polygon({{.23f, .42f}, {.26f, .22f}, {.5f, .10f}, {.74f, .22f}, {.77f, .42f}, {.62f, .29f}, {.38f, .29f}}, {.92f, .82f, .58f}, .015f);
+        p.polygon({{.23f, .42f}, {.26f, .22f}, {.5f, .10f}, {.74f, .22f}, {.77f, .42f}, {.62f, .29f}, {.38f, .29f}}, {.24f, .48f, .54f}, .015f);
         p.dot({.36f, .60f}, {.05f, .022f}, dark * 2.4f).dot({.62f, .40f}, {.030f, .016f}, dark * 2.4f);
     });
     add("face-heinrich", [&](auto& p) { // Vogt: Bart, Krone, schwarzer Mantel mit Gold

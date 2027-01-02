@@ -1,0 +1,964 @@
+{
+ "formatVersion": 1,
+ "name": "Adorf: Ankunft",
+ "duration": 72000,
+ "holdWorld": true,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 1500,
+ "shots": [
+  {
+   "id": "bild-dorf",
+   "start": 0,
+   "end": 10000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       49,
+       27,
+       -15
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -29,
+       0,
+       -10
+      ]
+     },
+     "fov": 44,
+     "ease": "smooth"
+    },
+    {
+     "at": 10000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       22,
+       12,
+       -14.5
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -19,
+       1,
+       -10
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-riss",
+   "start": 10000,
+   "end": 18000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       0.5,
+       1.5,
+       -7.2
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -11,
+       2.6,
+       -11
+      ]
+     },
+     "fov": 44,
+     "ease": "smooth"
+    },
+    {
+     "at": 8000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -1.4,
+       1.5,
+       -7.6
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -7.5,
+       1.6,
+       -10.4
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-marga",
+   "start": 18000,
+   "end": 35500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -2.0,
+       1.6,
+       -7.4
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -4.8,
+       1.35,
+       -10.8
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    },
+    {
+     "at": 17500,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -2.5,
+       1.6,
+       -7.8
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -4.8,
+       1.4,
+       -10.8
+      ]
+     },
+     "fov": 33,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-leif",
+   "start": 35500,
+   "end": 46500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -9.0,
+       1.6,
+       -6.4
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -5.1,
+       1.3,
+       -8.9
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    },
+    {
+     "at": 11000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -8.2,
+       1.6,
+       -6.9
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -5.0,
+       1.4,
+       -8.9
+      ]
+     },
+     "fov": 35,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-heinrich",
+   "start": 46500,
+   "end": 64500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -7.0,
+       1.6,
+       -9.0
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -1.8,
+       1.35,
+       -9.7
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    },
+    {
+     "at": 18000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -5.0,
+       1.6,
+       -9.35
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -1.8,
+       1.5,
+       -9.65
+      ]
+     },
+     "fov": 36,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-markt",
+   "start": 64500,
+   "end": 72000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       1.5,
+       2.6,
+       -11.6
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -13,
+       1.0,
+       -7.6
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    },
+    {
+     "at": 7500,
+     "eye": {
+      "place": "held",
+      "offset": [
+       5,
+       5.4,
+       -13
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -29,
+       1.0,
+       -6
+      ]
+     },
+     "fov": 44,
+     "ease": "smooth"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-auf",
+   "start": 0,
+   "end": 2200,
+   "from": 1,
+   "to": 0,
+   "color": [
+    0.72,
+    1.0,
+    0.55
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "id": "titel",
+   "start": 2600,
+   "end": 8600,
+   "kind": "title",
+   "text": "film.adorf-ankunft.titel",
+   "speaker": "film.adorf-ankunft.titel.unten"
+  },
+  {
+   "id": "zeile-1",
+   "start": 13000,
+   "end": 16800,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-ankunft.1"
+  },
+  {
+   "id": "zeile-2",
+   "start": 18200,
+   "end": 20600,
+   "kind": "subtitle",
+   "speaker": "Marga",
+   "text": "film.adorf-ankunft.2"
+  },
+  {
+   "id": "zeile-3",
+   "start": 20900,
+   "end": 23000,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-ankunft.3"
+  },
+  {
+   "id": "zeile-4",
+   "start": 23300,
+   "end": 27300,
+   "kind": "subtitle",
+   "speaker": "Marga",
+   "text": "film.adorf-ankunft.4"
+  },
+  {
+   "id": "zeile-5",
+   "start": 27600,
+   "end": 30600,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-ankunft.5"
+  },
+  {
+   "id": "zeile-6",
+   "start": 30900,
+   "end": 35000,
+   "kind": "subtitle",
+   "speaker": "Marga",
+   "text": "film.adorf-ankunft.6"
+  },
+  {
+   "id": "zeile-7",
+   "start": 36000,
+   "end": 40200,
+   "kind": "subtitle",
+   "speaker": "Leif",
+   "text": "film.adorf-ankunft.7"
+  },
+  {
+   "id": "zeile-8",
+   "start": 40700,
+   "end": 45600,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-ankunft.8"
+  },
+  {
+   "id": "zeile-9",
+   "start": 48600,
+   "end": 52400,
+   "kind": "subtitle",
+   "speaker": "Vogt Heinrich",
+   "text": "film.adorf-ankunft.9"
+  },
+  {
+   "id": "zeile-10",
+   "start": 52700,
+   "end": 55400,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.adorf-ankunft.10"
+  },
+  {
+   "id": "zeile-11",
+   "start": 55700,
+   "end": 60200,
+   "kind": "subtitle",
+   "speaker": "Vogt Heinrich",
+   "text": "film.adorf-ankunft.11"
+  },
+  {
+   "id": "zeile-12",
+   "start": 60500,
+   "end": 64200,
+   "kind": "subtitle",
+   "speaker": "Vogt Heinrich",
+   "text": "film.adorf-ankunft.12"
+  },
+  {
+   "id": "zeile-13",
+   "start": 65000,
+   "end": 71000,
+   "kind": "subtitle",
+   "speaker": "Marga",
+   "text": "film.adorf-ankunft.13"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-riss",
+   "start": 9500,
+   "end": 20500,
+   "model": "riss",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -11,
+       0,
+       -12
+      ]
+     },
+     "turn": -112
+    }
+   ],
+   "cycle": 1714
+  },
+  {
+   "id": "figur-licht",
+   "start": 9500,
+   "end": 20500,
+   "model": "riss-licht",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -11,
+       0,
+       -12
+      ]
+     },
+     "turn": -112
+    }
+   ],
+   "cycle": 1714
+  },
+  {
+   "id": "figur-strudel",
+   "start": 9500,
+   "end": 20500,
+   "model": "riss-strudel",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -11,
+       0,
+       -12
+      ]
+     },
+     "turn": -112
+    }
+   ],
+   "cycle": 1714
+  },
+  {
+   "id": "figur-wilma",
+   "start": 11600,
+   "end": 16400,
+   "model": "hero",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -10.8,
+       0,
+       -11.9
+      ]
+     }
+    },
+    {
+     "at": 4800,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-wilma-2",
+   "start": 16400,
+   "end": 72000,
+   "model": "hero-idle",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": -61.4
+    },
+    {
+     "at": 19000,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": -61.4
+    },
+    {
+     "at": 20000,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": -138.4
+    },
+    {
+     "at": 31500,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": -138.4
+    },
+    {
+     "at": 32500,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": -95.4
+    },
+    {
+     "at": 48500,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": -95.4
+    },
+    {
+     "at": 49600,
+     "point": {
+      "place": "held",
+      "offset": [
+       -6,
+       0,
+       -10
+      ]
+     },
+     "turn": 88
+    }
+   ],
+   "cycle": 2600
+  },
+  {
+   "id": "figur-marga",
+   "start": 11000,
+   "end": 17800,
+   "model": "marga-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       4,
+       0,
+       -13.5
+      ]
+     }
+    },
+    {
+     "at": 6800,
+     "point": {
+      "place": "held",
+      "offset": [
+       -3.8,
+       0,
+       -11.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-marga-2",
+   "start": 17800,
+   "end": 72000,
+   "model": "marga-talk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -3.8,
+       0,
+       -11.2
+      ]
+     },
+     "turn": 118.6
+    }
+   ],
+   "cycle": 3300
+  },
+  {
+   "id": "figur-leute-0",
+   "start": 9000,
+   "end": 72000,
+   "model": "buerger",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       1.5,
+       0,
+       -14.5
+      ]
+     },
+     "turn": 121.0
+    }
+   ],
+   "cycle": 2900
+  },
+  {
+   "id": "figur-leute-1",
+   "start": 9000,
+   "end": 72000,
+   "model": "buergerin",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       2.6,
+       0,
+       -13.4
+      ]
+     },
+     "turn": 111.6
+    }
+   ],
+   "cycle": 3070
+  },
+  {
+   "id": "figur-leute-2",
+   "start": 9000,
+   "end": 72000,
+   "model": "buergerin",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -7.2,
+       0,
+       -16.2
+      ]
+     },
+     "turn": -169.0
+    }
+   ],
+   "cycle": 3240
+  },
+  {
+   "id": "figur-leute-3",
+   "start": 9000,
+   "end": 72000,
+   "model": "buerger",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -8.4,
+       0,
+       -15.6
+      ]
+     },
+     "turn": -156.8
+    }
+   ],
+   "cycle": 3410
+  },
+  {
+   "id": "figur-leute-4",
+   "start": 9000,
+   "end": 72000,
+   "model": "buergerin",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -0.4,
+       0,
+       -6.2
+      ]
+     },
+     "turn": 55.8
+    }
+   ],
+   "cycle": 3580
+  },
+  {
+   "id": "figur-leif",
+   "start": 33500,
+   "end": 37500,
+   "model": "leif-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       0.5,
+       0,
+       -5.5
+      ]
+     }
+    },
+    {
+     "at": 4000,
+     "point": {
+      "place": "held",
+      "offset": [
+       -4.4,
+       0,
+       -8.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-leif-2",
+   "start": 37500,
+   "end": 72000,
+   "model": "leif-talk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -4.4,
+       0,
+       -8.2
+      ]
+     },
+     "turn": 41.6
+    }
+   ],
+   "cycle": 2700
+  },
+  {
+   "id": "figur-vogt",
+   "start": 42500,
+   "end": 48500,
+   "model": "heinrich-walk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       5.5,
+       0,
+       -8
+      ]
+     }
+    },
+    {
+     "at": 6000,
+     "point": {
+      "place": "held",
+      "offset": [
+       -1.8,
+       0,
+       -9.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-vogt-2",
+   "start": 48500,
+   "end": 72000,
+   "model": "heinrich-talk",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       -1.8,
+       0,
+       -9.6
+      ]
+     },
+     "turn": 84.6
+    }
+   ],
+   "cycle": 3600
+  }
+ ],
+ "effects": [
+  {
+   "id": "effekt-auf",
+   "start": 9500,
+   "end": 13000,
+   "effect": "riss-auf",
+   "point": {
+    "place": "held",
+    "offset": [
+     -11,
+     3.4,
+     -12
+    ]
+   }
+  },
+  {
+   "id": "effekt-zu",
+   "start": 19600,
+   "end": 22500,
+   "effect": "riss-auf",
+   "point": {
+    "place": "held",
+    "offset": [
+     -11,
+     3.4,
+     -12
+    ]
+   }
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 0,
+   "kind": "music",
+   "name": "thema",
+   "fade": 2000
+  },
+  {
+   "id": "c1",
+   "at": 10100,
+   "kind": "sound",
+   "name": "rift.opens",
+   "place": "held"
+  }
+ ]
+}

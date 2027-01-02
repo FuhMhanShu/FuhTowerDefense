@@ -637,14 +637,14 @@
    "at": 0,
    "kind": "music",
    "name": "daemmerung",
-   "fade": 2.0
+   "fade": 2000
   },
   {
    "id": "c1",
    "at": 12200,
    "kind": "music",
    "name": "tag",
-   "fade": 2.0
+   "fade": 2000
   },
   {
    "id": "c2",
