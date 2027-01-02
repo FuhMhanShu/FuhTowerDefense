@@ -182,7 +182,25 @@ vorher und nachher. Am Morgen steht unter der Uhr kurz, was die Nacht gebracht h
 | Violetter Kristall | Mana, nachts, sobald ein Magie-Turm steht |
 | Rotes Schild | Angriff auf eine Mauer, beworfener Turm, Leben des Königs, Wächter am Grab |
 | Unten links | was gewählt ist, oder Wilma mit ihrem Leben |
+| Unten rechts | die [Minikarte](#minikarte) |
 | Sprechblasen | Beute und Meldungen, verschwinden nach einigen Sekunden |
 | Zahlen über Figuren | Schaden: gelb bei Gegnern, rot bei Wilma, an Türmen und Mauern |
+
+### Minikarte
+
+![Große Minikarte in der Nacht](../images/minikarte.jpg)
+
+Norden ist oben, helle Flächen sind begehbar. Ein Klick macht die Karte groß, der nächste schließt sie. Dann holt **Minikarte** oben rechts sie zurück.
+
+| Zeichen | Bedeutung |
+| --- | --- |
+| Blaues Quadrat | Turm, im Bau sandfarben |
+| Gelbes Quadrat | die Basis |
+| Graues Quadrat | Mauer oder Tor |
+| Grüner Pfeil | Wilma und ihre Blickrichtung |
+| Rote Punkte | Untote. Orange: Panzer, Ramme, Zombie-Katapult. Lila und groß: ein Anführer |
+| **Roter Kreis** | hier passiert etwas: Turm oder Mauer wird getroffen, die Basis verliert Leben, Wilma ist schwer verletzt |
+
+**Du siehst nur, was jemand sieht:** Türme etwas weiter, als sie schießen, die Basis 32 Meter weit, Wilma 30. Wo niemand steht, bleibt die Karte leer.
 
 ![Wilma kämpft, über den Getroffenen steht der Schaden](../images/schadenszahlen.jpg)

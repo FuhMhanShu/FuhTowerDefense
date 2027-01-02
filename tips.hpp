@@ -61,7 +61,7 @@ inline void addTips(const fuhgame::entity::Registry& registry, GameHud& hud) {
     static const std::array<Word, 3> trapWords{"tip.boulder", "tip.barrel", "tip.beam"};
     static const std::map<std::string, Word> words{
         {"chests", "tip.chests"}, {"home", "tip.home"}, {"halt", "tip.halt"}, {"gates", "tip.gates"}, {"remove", "tip.remove"}, {"row", "tip.row"}, {"night", "tip.night"}, {"map", "tip.map"},
-        {"gear", "tip.gear"}, {"hero-skills", "tip.aspects"}, {"skills", "tip.skills"}, {"fetch", "tip.fetch"}, {"kit", "tip.kit"}, {"mode-build", "tip.build"}, {"mode-hero", "tip.hero"}};
+        {"gear", "tip.gear"}, {"hero-skills", "tip.aspects"}, {"skills", "tip.skills"}, {"fetch", "tip.fetch"}, {"kit", "tip.kit"}, {"minimap", "tip.minimap"}, {"mode-build", "tip.build"}, {"mode-hero", "tip.hero"}};
     const auto towers = hudState<BuildSelection>(registry);
     const auto walls = hudState<Walls>(registry);
     const Growth growth = currentGrowth(registry);
@@ -112,6 +112,7 @@ inline void addTips(const fuhgame::entity::Registry& registry, GameHud& hud) {
         for (auto& button : *buttons) button.tip = tipFor(button);
     for (auto& meter : hud.meters)
         for (auto& button : meter.buttons) button.tip = tipFor(button);
+    if (hud.map) hud.map->button.tip = tipFor(hud.map->button);
 }
 
 constexpr double dawnSeconds = 14.0; // so lange steht am Morgen das Ergebnis der Nacht
