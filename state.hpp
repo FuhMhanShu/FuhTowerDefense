@@ -18,6 +18,7 @@
 #include "traps.hpp"
 #include "walls.hpp"
 #include "waves.hpp"
+#include "minimap.hpp"
 
 namespace towerdefense {
 
@@ -64,6 +65,7 @@ inline fuhgame::project::NativeState nativeState() {
                 registry.each<QuestNews>([&](entity::Entity, const QuestNews& value) { out.obj["quests"] = writeKept(value); });
                 registry.each<Loot>([&](entity::Entity, const Loot& value) { out.obj["loot"] = writeKept(value); });
                 registry.each<Lairs>([&](entity::Entity, const Lairs& value) { out.obj[lairPart(registry)] = writeKept(value); });
+                registry.each<MiniMap>([&](entity::Entity, const MiniMap& value) { out.obj["minimap"] = writeKept(value); });
                 registry.each<Works>([&](entity::Entity, const Works& value) { out.obj["works"] = writeKept(value); });
                 registry.each<Walls>([&](entity::Entity, const Walls& value) { out.obj["walls"] = writeKept(value); });
                 registry.each<FreePlaces>([&](entity::Entity, const FreePlaces& value) { out.obj["free"] = writeKept(value); });

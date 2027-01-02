@@ -77,6 +77,8 @@ run --pick hud:story-skip,wait:5,hud:tower-2,hud:tower-2,tower-slot-1,hud:tower-
 test "$(grep -c "HUD button .*: pressed" hud.log)" = 7
 grep -q "Native HUD: Türme: 1" hud.log
 grep -q "Native HUD: Zu wenig Punkte. Schaden 0/3" hud.log
+run --pick hud:story-skip,wait:5,hud:minimap,wait:5,hud:minimap,wait:5,hud:minimap,wait:5 | tee minikarte.log # groß, zu, wieder da
+test "$(grep -c "HUD button minimap: pressed" minikarte.log)" = 3
 run --pick tower-slot-1,go:-40/7,wait:5,hud:halt | tee hudbuild.log
 grep -q "Native HUD: Wilma 40/40: wartet" hudbuild.log
 grep -q "HUD button halt: not there" hudbuild.log

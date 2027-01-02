@@ -133,6 +133,7 @@ int main(int argc, char** argv) {
     module.systems.push_back(towerdefense::growthSystem()); // gleich danach: liest dessen Knöpfe
     module.systems.push_back(outdoors(towerdefense::buildSystem()));
     module.systems.push_back(outdoors(towerdefense::siteSystem()));
+    module.systems.push_back(outdoors(towerdefense::miniMapSystem()));
     module.systems.push_back(outdoors(towerdefense::decoSystem()));
     module.systems.push_back(outdoors(towerdefense::mendSystem()));
     module.systems.push_back(towerdefense::heroSystem()); // vor dem Plündern

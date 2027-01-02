@@ -9,6 +9,7 @@
 #include "fire.hpp"
 #include "hudart.hpp"
 #include "bau.hpp"
+#include "minimap.hpp"
 #include "itemart.hpp"
 #include "held.hpp"
 #include "inventory.hpp"
@@ -368,6 +369,46 @@ inline void rageHud(const fuhgame::entity::Registry& registry, GameHud& hud) {
     if (!rage.message.empty()) hud.notes.push_back(rage.message);
 }
 
+/// Kleine Karte unten rechts: nur was jemand sieht, und was gerade angegriffen wird (minimap.hpp).
+inline void miniMapHud(const fuhgame::entity::Registry& registry, fuhgame::hud::GameHud& hud) {
+    using namespace fuhgame;
+    using Shape = hud::HudMap::Shape;
+    const auto state = hudState<MiniMap>(registry);
+    if (state.size == 0) { hud.corner.insert(hud.corner.begin(), {"minimap", "map", tr("hud.minimap")}); return; }
+    hud::HudMap map;
+    map.side = state.size == 2 ? 220.f : 128.f;
+    map.button = {"minimap", "map", tr("hud.minimap")};
+    map.fit = {"base", horde::start};
+    if (const auto* side = sideHere()) map.fit.push_back(side->from);
+    const auto alarm = [&](const std::string& at) { return state.alarm.count(at) > 0; };
+    const fuhgl::math::Vec3 danger{.98f, .30f, .16f}, own{.30f, .62f, .95f};
+    const auto walls = hudState<Walls>(registry);
+    for (const auto& [id, stage] : walls.stage)
+        if ((stage > 0 && !isDitch(id)) || alarm(id)) map.marks.push_back({id, {}, alarm(id) ? danger : fuhgl::math::Vec3{.48f, .40f, .34f}, 4.f, Shape::Square, 0.f, 0.f, false, alarm(id)});
+    // Untote: nur, wen ein Turm, die Basis oder Wilma sieht. Anführer und Belagerer fallen auf.
+    registry.each<runtime::Lookout>([&](entity::Entity, const runtime::Lookout& lookout) {
+        for (const auto& foe : lookout.seen) {
+            if (foe.id.rfind("wave-", 0) != 0) continue;
+            const auto& type = enemyByName(foe.id);
+            const bool leader = isLeader(type), heavy = &type == &siegeType || &type == &ramType || &type == &tankType;
+            map.marks.push_back({"", foe.feet, leader ? fuhgl::math::Vec3{.70f, .26f, .86f} : heavy ? fuhgl::math::Vec3{.95f, .52f, .12f} : fuhgl::math::Vec3{.84f, .16f, .12f},
+                                 leader ? 9.f : heavy ? 6.f : 3.6f, Shape::Dot, 0.f, 0.f, true, false});
+        }
+    });
+    const auto towers = hudState<BuildSelection>(registry);
+    for (const auto& [id, tower] : towers.built) {
+        const bool building = underWork(registry, id);
+        map.marks.push_back({id, {}, alarm(id) ? danger : building ? fuhgl::math::Vec3{.80f, .70f, .50f} : own, 6.5f, Shape::Square, 0.f, building ? 12.f : MiniMap::folkSight * levelOf(tower.type, tower.level, tower.path).range, false, alarm(id)});
+    }
+    map.marks.push_back({"base", {}, alarm("base") ? danger : fuhgl::math::Vec3{.98f, .80f, .26f}, 9.f, Shape::Square, 0.f, MiniMap::baseSight, false, alarm("base")});
+    const auto hero = hudState<runtime::Hero>(registry);
+    if (hero.placed) {
+        const bool lying = hero.health <= 0.f, weak = !lying && hero.health < .35f * currentStats(currentGrowth(registry)).health && currentClock(registry).phase != Phase::Day;
+        map.marks.push_back({"", hero.feet, lying ? fuhgl::math::Vec3{.55f, .55f, .55f} : weak ? danger : fuhgl::math::Vec3{.36f, .84f, .38f}, 7.5f, lying ? Shape::Dot : Shape::Arrow, hero.yaw, lying ? 0.f : MiniMap::heroSight, false, weak});
+    }
+    hud.map = std::move(map);
+}
+
 inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
     GameHud hud;
     hud.style = comicStyle();
@@ -437,6 +478,7 @@ inline GameHud gameHud(const fuhgame::entity::Registry& registry) {
         hud.corner.erase(std::remove_if(hud.corner.begin(), hud.corner.end(), [](const HudButton& button) { return button.id == "map"; }), hud.corner.end());
     }
     if (!dungeon) rageHud(registry, hud);
+    if (!dungeon && !onTutorial(registry)) miniMapHud(registry, hud);
     if (onLand(registry)) landHud(registry, hud);
     if (!dungeon) journeyHud(registry, hud);
     storyHud(registry, hud);
