@@ -2,7 +2,14 @@
 
 ![Marga spricht mit Wilma, das Spiel läuft weiter](../images/geschichte-gespraech.jpg)
 
-Die Kampagne beginnt am Milmesgrund, führt durch das Vogtland von 1354 und endet in Plauen, mit einem Abspann. Diese Seite verrät das Ende nicht.
+Die Kampagne beginnt am Stillen Grund in Plauen, führt durch das Vogtland von 1354 und endet in Plauen, mit einem Abspann. Diese Seite verrät das Ende nicht.
+
+## Szenen
+
+![Die Frau im Nebel erscheint im Riss](../images/prolog-erscheinung.jpg)
+
+Wichtige Momente sind kurze Filme in der Spielwelt, bisher im Prolog. Zweimal **Leertaste** oder zweimal die linke Maustaste überspringt sie. Wer unter
+„Lesen und Sehen“ die Kamerareaktionen ausschaltet, sieht ruhige Bilder statt Fahrten.
 
 ## Gespräche
 

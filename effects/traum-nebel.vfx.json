@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "name": "Nebel im Traum",
+  "duration": 600,
+  "layers": [
+    {
+      "id": "1-nebel",
+      "kind": "particles",
+      "start": 0,
+      "end": 600,
+      "size": 5.0,
+      "color": [
+        0.9,
+        0.95,
+        1.0,
+        0.5
+      ],
+      "emitter": {
+        "spawnBox": [
+          5,
+          0.6,
+          2.5
+        ],
+        "direction": [
+          0,
+          0.9,
+          0
+        ],
+        "rate": 7,
+        "speed": 0.35,
+        "spread": 0.7,
+        "lifetime": 4.5,
+        "grow": 0.9,
+        "gravity": 0.05,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 0.6,
+        "blend": "alpha",
+        "volume": 3,
+        "heat": 0
+      }
+    }
+  ]
+}

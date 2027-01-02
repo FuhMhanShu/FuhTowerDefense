@@ -23,7 +23,7 @@ int main() {
 
     // Jede Szene hat Text, jeder Ort eine Begrüßung und einen Abschied, jedes Teil genau eine Szene.
     for (const auto& scene : scenes) {
-        check(!scene.lines.empty() && (scene.when.rfind("king-", 0) != 0 || scene.lines.size() == 1), scene.id + ": Zeilen");
+        check(scene.lines.empty() == !scene.film.empty() && (scene.when.rfind("king-", 0) != 0 || scene.lines.size() == 1), scene.id + ": Zeilen");
         for (const auto& line : scene.lines) check(!line.text.empty() && line.text.words.size() < 190, scene.id + ": Zeile passt in die Sprechtafel");
     }
     const auto count = [](auto fits) { return std::count_if(scenes.begin(), scenes.end(), fits); };

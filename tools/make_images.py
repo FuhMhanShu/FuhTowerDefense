@@ -61,6 +61,7 @@ def studio(folder):
     shutil.copytree(ROOT / "assets", folder / "assets", ignore=shutil.ignore_patterns("*_osm*", "adorf.png"))
     shutil.copytree(ROOT / "prefabs", folder / "prefabs")
     shutil.copytree(ROOT / "quests", folder / "quests")
+    shutil.copytree(ROOT / "scenes", folder / "scenes")
     shutil.copytree(ROOT / "effects", folder / "effects")
     shutil.copytree(ROOT / "texts", folder / "texts")
     for name in ("balance.json", "project.json", "audio.json"):
@@ -131,7 +132,7 @@ def studio(folder):
 
 def rich(folder):
     """Kopie des Projekts mit vollen Vorräten, damit eine Szene schnell aufgebaut ist."""
-    for name in ("assets", "prefabs", "quests", "levels", "effects", "texts"):
+    for name in ("assets", "prefabs", "quests", "scenes", "levels", "effects", "texts"):
         shutil.copytree(ROOT / name, folder / name)
     shutil.copy(ROOT / "balance.json", folder)
     shutil.copy(ROOT / "project.json", folder)

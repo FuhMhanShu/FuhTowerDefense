@@ -10,6 +10,7 @@
 #include "tutorial.hpp"
 #include "waves.hpp"
 
+#include <fuhgame/runtime/cinematic.hpp>
 #include <fuhgame/hud/game_hud.hpp>
 #include <fuhgame/runtime/combat.hpp>
 #include <fuhgame/runtime/game_sounds.hpp>
@@ -153,7 +154,8 @@ inline fuhgame::project::NativeSystem storySystem() {
                 StoryMoment moment;
                 moment.level = level.id;
                 moment.tutorial = tutorial;
-                registry.each<Tutorial>([&](entity::Entity, const Tutorial& value) { moment.tutorialEnd = value.step == Tutorial::Leave; });
+                registry.each<Tutorial>([&](entity::Entity, const Tutorial& value) { moment.tutorialEnd = value.step == Tutorial::Leave; moment.tutorialGo = value.going; });
+                moment.tutorialNight = tutorial && clock.phase == Phase::Night;
                 moment.day = day;
                 moment.cellar = level.dungeon && !onLand(registry);
                 moment.held = !level.dungeon && journey.held.count(level.id) > 0;
@@ -172,6 +174,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                     now.line = 0;
                     now.shown = 0.0;
                     if (!scene.picture.empty()) sound("story.board");
+                    if (!scene.film.empty()) registry.emplace<runtime::PlayCinematic>(registry.create(), runtime::PlayCinematic{scene.film});
                 };
                 const Scene* scene = sceneNamed(now.scene);
                 bool danger = false; // solange Wächter kämpfen, redet niemand dazwischen
@@ -186,8 +189,15 @@ inline fuhgame::project::NativeSystem storySystem() {
                         } else start(*next);
                         scene = sceneNamed(now.scene);
                     }
-                if (scene && !day && scene->picture.empty()) scene = nullptr, now.scene.clear(); // die Nacht unterbricht jedes Gespräch
-                if (scene && (journey.open || now.chronicle) && scene->picture.empty()) scene = nullptr; // über Karte und Chronik wartet das Gespräch
+                if (scene && !day && scene->picture.empty() && scene->film.empty()) scene = nullptr, now.scene.clear(); // die Nacht unterbricht jedes Gespräch
+                std::vector<entity::Entity> over; // ein Film ist vorbei, ob gesehen, übersprungen oder nicht gefunden
+                registry.each<runtime::CinematicEnded>([&](entity::Entity entity, const runtime::CinematicEnded& ended) {
+                    over.push_back(entity);
+                    if (scene && scene->film == ended.cinematic) now.scene.clear();
+                });
+                for (const auto entity : over) registry.destroy(entity);
+                if (scene && !scene->film.empty()) scene = nullptr; // die Engine führt Regie
+                else if (scene && (journey.open || now.chronicle) && scene->picture.empty()) scene = nullptr; // über Karte und Chronik wartet das Gespräch
                 else if (scene) {
                     now.shown += step.seconds;
                     const bool board = !scene->picture.empty(), last = now.line + 1 >= int(scene->lines.size());
@@ -252,6 +262,7 @@ inline void storyHud(const fuhgame::entity::Registry& registry, fuhgame::hud::Ga
     }
     const auto speaker = [](const StoryLine& line) { return line.who >= 0 ? people[std::size_t(line.who)] : Person{"", {}, "chronicle"}; };
     const Scene* scene = now.chronicle ? nullptr : sceneNamed(now.scene);
+    if (scene && !scene->film.empty()) scene = nullptr; // Untertitel zeigt die Engine
     if (hud.board && !storyBoard(now)) { // die Reisekarte kennt den Weg zur Chronik
         if (!journey.forced && hud.board->buttons.size() < 4)
             hud.board->buttons.insert(hud.board->buttons.end() - (hud.board->buttons.empty() ? 0 : 1), HudButton{"chronicle", "chronicle", tr("story.chronicle")});

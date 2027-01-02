@@ -530,6 +530,138 @@
           1
         ]
       }
+    },
+    {
+      "id": "garten",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          54,
+          24.16,
+          14
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "zaun",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          45.2,
+          22.61,
+          -1.4
+        ],
+        "rotation-degrees": [
+          0,
+          225,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "laterne",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -40.8,
+          23.6,
+          94.1
+        ],
+        "rotation-degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "nachbarin",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          51.2,
+          23.11,
+          6.6
+        ],
+        "rotation-degrees": [
+          0,
+          45,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "freundin",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          54.7,
+          24.13,
+          13.1
+        ],
+        "rotation-degrees": [
+          0,
+          70,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "abschied",
+      "prefabAsset": "waypoint",
+      "variantAsset": null,
+      "transform": {
+        "translation": [
+          -47.9,
+          23.42,
+          95.0
+        ],
+        "rotation-degrees": [
+          0,
+          130,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "generator": null,
@@ -6227,6 +6359,18 @@
           "x": 120.1,
           "z": -51.6,
           "turn": 339.5
+        },
+        {
+          "model": "belagerung-blide-1",
+          "x": 56.6,
+          "z": 15.6,
+          "turn": 55
+        },
+        {
+          "model": "belagerung-schutzwand-1",
+          "x": 52.2,
+          "z": 18.6,
+          "turn": 150
         }
       ],
       "plants": [
@@ -8609,7 +8753,7 @@
         "then": [
           {
             "do": "message",
-            "text": "Plauen, Am Milmesgrund, heute"
+            "text": "Plauen, Am Stillen Grund, heute"
           }
         ]
       },

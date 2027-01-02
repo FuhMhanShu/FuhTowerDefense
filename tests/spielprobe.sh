@@ -16,13 +16,13 @@ export FUHGL_BACKEND=${FUHGL_BACKEND:-surfaceless} EGL_PLATFORM=${EGL_PLATFORM:-
 
 # ---- Was mehrere Teile brauchen ----
 # Die Mechanik prüft ein Testspiel mit alten, kleinen Nächten (tests/klein); die Horden kommen am Ende mit den echten Werten.
-mkdir klein && cp -r project.json game.json audio.json levels prefabs quests assets effects texts klein/ && cp tests/klein/balance.json klein/
+mkdir klein && cp -r project.json game.json audio.json levels prefabs quests scenes assets effects texts klein/ && cp tests/klein/balance.json klein/
 # Adorf ist der Prüfstand; ohne --level beginnt das Spiel mit dem Tutorial.
 Q=wait:60,hud:quest.next,wait:10,hud:quest.later,wait:10,hud:quest.next,wait:5 # am dritten Morgen bittet die Kräuterfrau um Hilfe: nein
 run() { timeout 150 build/fuh_tower_defense klein --quality standard --level adorf "$@" 2>&1; }
 horde() { timeout 900 build/fuh_tower_defense . --quality standard --level adorf "$@" 2>&1; }
 S=tower-slot-1,tower-slot-1,tower-slot-2,tower-slot-2,tower-slot-3,tower-slot-3
-mkdir rich && cp -r klein/balance.json project.json audio.json levels prefabs quests assets effects texts rich/
+mkdir rich && cp -r klein/balance.json project.json audio.json levels prefabs quests scenes assets effects texts rich/
 python3 -c "import json; g = json.load(open('klein/game.json')); [v.update(initial=900) for v in g['variables'] if v['id'] in ('wood', 'stone', 'iron')]; json.dump(g, open('rich/game.json', 'w'))"
 C=chest-1,chest-2,chest-3,until:wartet_auf_Befehle:3600
 T1=tower-slot-1,tower-slot-1
@@ -85,7 +85,7 @@ grep -q "HUD button halt: not there" hudbuild.log
 run --pick hud:mode-hero,hud:chests,until:Kisten_voll:_0:6000 | tee hudhero.log
 grep -q "Native HUD: Kisten voll: 0" hudhero.log
 # Können und Ausrüstung: Erfahrung für besiegte Wächter, Fund mit Werten, beides überlebt Speichern und Laden.
-mkdir strong && cp -r klein/game.json project.json audio.json levels prefabs quests assets effects texts strong/
+mkdir strong && cp -r klein/game.json project.json audio.json levels prefabs quests scenes assets effects texts strong/
 sed 's/"levels": \[20, 50, 95, 150/"levels": [1, 2, 3, 4/' klein/balance.json > strong/balance.json
 timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:aspect-2-1,hud:learn-2,key:k,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
 test "$(grep -c "HUD button .*: pressed" growth.log)" = 5
@@ -93,7 +93,7 @@ grep -Eq "Native HUD: Wilma .*, Stufe [4-9]" growth.log
 run --pick key:h,hud:whirl | tee novice.log
 grep -q "HUD button whirl: not there" novice.log # erst mit dem ersten Rang der Klinge
 # Alle acht Fähigkeiten wirken; das Gewitter und die Blitze besiegen Untote, der Runenkreis heilt.
-mkdir storm && cp -r klein/game.json project.json audio.json levels prefabs quests assets effects texts storm/
+mkdir storm && cp -r klein/game.json project.json audio.json levels prefabs quests scenes assets effects texts storm/
 python3 -c "import json; b = json.load(open('klein/balance.json')); b['growth'].update(levels=list(range(1, 20)), chestXp=99); json.dump(b, open('storm/balance.json', 'w'))"
 R=$(for b in 0 1 2 3; do printf "hud:aspect-$b-1,hud:learn-$b,hud:learn-$b,hud:learn-$b,"; done)
 timeout 240 build/fuh_tower_defense storm --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,${R}key:k,key:h,key:n,wait:2100,go:foe,wait:330,key:1,key:j,key:x,key:3,key:g,key:p,key:u,key:o,until:Tag_2:9000 2>&1 | tee storm.log
@@ -103,7 +103,7 @@ grep -Eq "^Animation marks: [1-9]" storm.log # Wilmas Hieb zieht ein Band
 grep -Eq "^Cues:.* hit.hero-bolt=[1-9].*hit.hero-circle=1 hit.hero-cry=1 hit.hero-gold=1 .*hit.hero-whirl=[1-9].*hit.hero-wind=1" storm.log
 if grep -Eq "Never shown|Unknown model|^No sound" storm.log; then exit 1; fi
 # Reise: Adorf halten, nach Elsterberg ziehen, dort bauen, zurück und wieder hin; beides steht noch.
-mkdir reise && cp -r klein/balance.json project.json audio.json levels prefabs quests assets effects texts reise/
+mkdir reise && cp -r klein/balance.json project.json audio.json levels prefabs quests scenes assets effects texts reise/
 python3 -c "import json; g = json.load(open('klein/game.json')); [v.update(initial=3000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('reise/game.json', 'w'))"
 T=$(for i in 1 2 3 4 5; do printf "tower-slot-$i,tower-slot-$i,tower-slot-$i,"; done)
 timeout 400 build/fuh_tower_defense reise --quality standard --level adorf --pick ${T}key:n,until:Tag_2:9000,key:n,until:Tag_3:9000,$Q,key:n,until:Adorf_ist_gehalten:12000,wait:320,hud:place-elsterberg,hud:explore-raubritterkeller,until:Kammern_offen:_3:300,treppe,until:legt_zusammen:900,tower-slot-1,tower-slot-1,wait:10,key:m,hud:place-adorf,hud:travel,until:Türme:_5:200,key:m,hud:place-elsterberg,hud:travel,until:Türme:_1:200,key:m,wait:5 2>&1 | tee journey.log
@@ -117,14 +117,14 @@ timeout 400 build/fuh_tower_defense reise --quality standard --level adorf --pic
 if grep -Eq "Never shown|not there|disabled" marthe.log; then exit 1; fi
 grep -q "Quest: Vor dem Tor hängt Marthes Laterne" marthe.log
 # Ein neuer Ort: ein Befehl, danach steht er auf der Karte, Wilma findet Kisten und Höhle, und die Horde kommt an.
-mkdir neu && cp -r assets texts levels prefabs quests effects tools tests docs licenses ./*.json ./*.md items.hpp quests.hpp LICENSE neu/
+mkdir neu && cp -r assets texts levels prefabs quests scenes effects tools tests docs licenses ./*.json ./*.md items.hpp quests.hpp LICENSE neu/
 (cd neu && python3 tools/new_place.py netzschkau Netzschkau 12.40 50.70 --about Marktflecken --road elsterberg && python3 tests/check_project.py && python3 tests/check_docs.py && ../build/journey_test)
 cp klein/balance.json neu/
 timeout 400 build/fuh_tower_defense neu --quality standard --level netzschkau --pick key:m,hud:place-netzschkau,until:Karte:_Netzschkau:60,key:m,chest-1,chest-2,chest-3,until:Kisten_voll:_0:4000,lair-3,until:Höhle:_+:5400,tower-slot-1,tower-slot-1,key:n,until:Tag_2:9000 2>&1 | tee neu.log
 if grep -Eq "Never shown|not there|found no way|Unknown model" neu.log; then exit 1; fi
 grep -Eq "Native HUD: Besiegt: [1-9]" neu.log
 # Ein Ort fällt: Die Karte öffnet sich von selbst, zurückerobern beginnt mit leeren Bauplätzen.
-mkdir fall && cp -r klein/game.json project.json audio.json levels prefabs quests assets effects texts fall/
+mkdir fall && cp -r klein/game.json project.json audio.json levels prefabs quests scenes assets effects texts fall/
 python3 -c "import json; b = json.load(open('klein/balance.json')); b['journey']['lives'] = 5; json.dump(b, open('fall/balance.json', 'w'))"
 timeout 240 build/fuh_tower_defense fall --quality standard --level adorf --pick tower-slot-5,tower-slot-5,key:n,until:ist_gefallen:9000,key:m,hud:travel,until:legt_zusammen:200,wait:5 2>&1 | tee lost.log
 if grep -Eq "Never shown|not there|disabled" lost.log; then exit 1; fi
@@ -144,18 +144,20 @@ if grep -Eq "unable to|Never shown|Cannot" land.log; then exit 1; fi
 # Tutorial: Start ohne --level, alle Schritte bis zur Reise nach Adorf; die Leben beginnen dort neu, die Erfahrung bleibt.
 start() { timeout 200 build/fuh_tower_defense . --quality standard "$@" 2>&1; }
 Z=$(python3 -c "import json; p = {o['id']: o['transform']['translation'] for o in json.load(open('levels/milmesgrund.json'))['authored']}; print('%g/%g' % (p['ziel'][0], p['ziel'][2]))")
-start --pick key:h,wait:30,go:$Z,wait:240,chest-1,until:Kiste:_+:3000,tower-slot-1,wait:5,tower-slot-1,wait:30,wall-2,wait:5,wall-2,wait:30,key:n,until:Tag_2:9000,look:riss:40,riss,wait:3600 | tee tutorial.log
+start --pick wait:3,scene:skip,wait:3,key:h,wait:30,go:$Z,wait:240,chest-1,until:Kiste:_+:3000,tower-slot-1,wait:5,tower-slot-1,wait:30,wall-2,wait:5,wall-2,wait:600,key:n,wait:605,scene::600,scene:skip,until:Tag_2:9000,wait:5,scene:skip,wait:5,look:riss:40,riss,wait:3600 | tee tutorial.log
 grep -q "^Level milmesgrund" tutorial.log
+for film in garten riss morgen hinein; do grep -q "^Cinematic over: prolog-$film" tutorial.log; done # die vier Szenen des Prologs
+if grep -E "^Cinematic .*:.*(missing|no )" tutorial.log; then exit 1; fi
 grep -q "Travel: adorf" tutorial.log
-grep -Eq "^Cues:.* hit\.(plopp|sternchen|erdpuff)=[1-9].* rift.opens=1" tutorial.log # der Riss bricht auf, Besiegte verabschieden sich
+grep -Eq "^Cues:.* hit\.(plopp|sternchen|erdpuff)=[1-9].* rift.opens=2" tutorial.log # der Riss bricht auf und verschluckt Wilma, Besiegte verabschieden sich
 grep -Eq "Native HUD: Besiegt.* Leben 40," tutorial.log
 grep -q "Native HUD: Türme: 0" tutorial.log
 grep -q "Native HUD: Tag 1 " tutorial.log
 if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then exit 1; fi
-start --pick wait:30,hud:tutorial-skip,wait:30 | tee skip.log # wer es kennt, springt weiter
+start --pick wait:3,scene:skip,wait:30,hud:tutorial-skip,wait:30 | tee skip.log # wer es kennt, springt weiter
 grep -q "Travel: adorf" skip.log
 # Wilma geht bis an die Hauswand, nicht hindurch; die Kamera bleibt bei ihr und weicht dem Haus aus.
-start --pick key:h,go:68.9/22,wait:600,hero | tee house.log
+start --pick wait:3,scene:skip,wait:3,key:h,go:68.9/22,wait:600,hero | tee house.log
 grep -Eq "^Solid scenery: [1-9][0-9]{3,}" house.log
 grep -Eq "^Hero at 6[0-5]\.[0-9]+/[0-9.]+ standing, camera (2[6-9]|3[0-9])[0-9.]* m, [5-7][0-9.]* degrees, step [1-9]" house.log
 # Controller: Steuerkreuz rechts wählt Wilma, der linke Stick schickt sie los.
@@ -212,7 +214,7 @@ run --pick load,wait:5 | tee cryptload.log
 grep -q "Native HUD: Sarkophage offen: 0" cryptload.log
 # Inventar: Die Beute der Gruft ist im Spielstand, Tafel, Vergleichskarte und Ordnen gehen, abgelegt wird in die Tasche.
 # Ein Update ändert das Level: Der Spielstand lädt trotzdem.
-mkdir neuer && cp -r klein/balance.json klein/game.json project.json audio.json levels prefabs quests assets effects texts neuer/
+mkdir neuer && cp -r klein/balance.json klein/game.json project.json audio.json levels prefabs quests scenes assets effects texts neuer/
 python3 -c "import json; s = json.load(open('$(ls saves/*/quick.json)')); p = 'neuer/levels/' + s['level'] + '.json'; d = json.load(open(p)); d['authored'].reverse(); d['authored'][0]['transform']['translation'][1] += 0.01; json.dump(d, open(p, 'w'))"
 timeout 240 build/fuh_tower_defense neuer --quality standard --level adorf --pick load,wait:5 2>&1 | tee neuer.log
 grep -q "from an older version" neuer.log && grep -q "Loaded save game" neuer.log
@@ -261,7 +263,7 @@ run --pick key:n,wait:300,save | tee nosave.log
 grep -q "Not saved: Speichern geht nur am Tag" nosave.log
 run --pick key:h,go:-40/7,key:n,wait:2250,go:foe --ticks 600 | tee fight.log
 grep -Eq "Native HUD: Besiegt: [1-9]" fight.log
-python3 -c "import json; b = json.load(open('klein/balance.json')); b['hero'].update(health=2, damage=0.2); json.dump(b, open('weak.json', 'w'))" && mkdir weak && cp -r klein/game.json project.json audio.json levels prefabs quests assets effects texts weak/ && mv weak.json weak/balance.json
+python3 -c "import json; b = json.load(open('klein/balance.json')); b['hero'].update(health=2, damage=0.2); json.dump(b, open('weak.json', 'w'))" && mkdir weak && cp -r klein/game.json project.json audio.json levels prefabs quests scenes assets effects texts weak/ && mv weak.json weak/balance.json
 timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:ist_gefallen:4000 2>&1 | tee fallen.log
 if grep -q "Never shown" fallen.log; then exit 1; fi
 timeout 150 build/fuh_tower_defense weak --quality standard --level adorf --pick key:h,go:-61/2,key:n,until:Tag_2:9000,wait:5 2>&1 | tee risen.log
@@ -426,7 +428,7 @@ grep -Eq "^Cues:.* shot.magic-shot=[1-9]" horde6.log
 # Bauplan: Die Höhle bei Adorf gibt die Salve frei; vorher geht Stufe 4 nicht. Fünf Schützen schießen, der Spielstand behält Plan und Richtung.
 ausbau() { XDG_DATA_HOME="$PWD/saves-turm" timeout 200 build/fuh_tower_defense voll --quality standard --level adorf --pick "$1" 2>&1; }
 U=tower-slot-3,wait:1500,tower-slot-3,wait:1500,tower-slot-3,wait:1800,tower-slot-3,wait:5 # jede Stufe erst fertig bauen
-mkdir voll && cp -r project.json audio.json balance.json levels prefabs quests assets effects texts voll/ && cp rich/game.json voll/
+mkdir voll && cp -r project.json audio.json balance.json levels prefabs quests scenes assets effects texts voll/ && cp rich/game.json voll/
 python3 -c "import json; g = json.load(open('rich/game.json')); [v.update(initial=5000) for v in g['variables'] if v['id'] == 'gold']; json.dump(g, open('voll/game.json', 'w'))"
 ausbau $U,hud:upgrade-0,wait:5 | tee plan1.log
 grep -q "HUD button upgrade-0: disabled" plan1.log
@@ -437,7 +439,7 @@ ausbau load,wait:5,key:n,wait:4500 | tee plan3.log
 grep -Eq "^Cues:.* shot.archer-shot=[1-9][0-9]" plan3.log
 grep -q "Baupläne 1/4" plan3.log
 # Wut und Boni: Mit kleiner Leiste zünden alle drei Superkräfte, Wilma holt einen Bonus; im Tutorial gibt es beides nicht.
-mkdir wut && cp -r project.json audio.json levels prefabs quests assets effects texts wut/ && cp rich/game.json wut/
+mkdir wut && cp -r project.json audio.json levels prefabs quests scenes assets effects texts wut/ && cp rich/game.json wut/
 python3 -c "import json; b = json.load(open('balance.json')); b['rage']['need'] = 3; b['bonus']['every'] = 2; json.dump(b, open('wut/balance.json', 'w'))"
 wut() { timeout 200 build/fuh_tower_defense wut --quality standard --level adorf --pick "$1" 2>&1; }
 wut tower-slot-2,hud:tower-0,key:n,until:Wut_3/3:6000,hud:power-valkyries,wait:320,until:Wut_3/3:4000,hud:power-roller,wait:520,until:Wut_3/3:4000,hud:power-arrows,wait:60 | tee wut1.log
@@ -447,10 +449,10 @@ grep -q "Superkräfte 3 (Pfeilhagel)" wut1.log
 wut tower-slot-2,hud:tower-0,key:n,until:Boni_0/1:6000,hud:fetch,until:Boni_1/:3000 | tee wut2.log
 grep -Eq "^Cues:.* bonus.drops=[1-9].* bonus.taken=[1-9]" wut2.log
 if grep -E "Unknown model|not there|Never shown" wut?.log; then exit 1; fi
-timeout 200 build/fuh_tower_defense wut --quality standard --level milmesgrund --pick wait:200 2>&1 | tee wut3.log
+timeout 200 build/fuh_tower_defense wut --quality standard --level milmesgrund --pick wait:3,scene:skip,wait:200 2>&1 | tee wut3.log
 if grep -q "Wut [0-9]" wut3.log; then exit 1; fi
 # Zombie-Katapult allein: bewirft den Turm von außerhalb seiner Reichweite und schleudert Zombies; Wilma schaltet es aus.
-mkdir belagert && cp -r project.json audio.json levels prefabs quests assets effects texts belagert/ && cp rich/game.json belagert/
+mkdir belagert && cp -r project.json audio.json levels prefabs quests scenes assets effects texts belagert/ && cp rich/game.json belagert/
 python3 -c "import json; b = json.load(open('balance.json')); b['nights'][0] = [{'at': 0, 'siege': 1}]; json.dump(b, open('belagert/balance.json', 'w'))"
 siege() { timeout 150 build/fuh_tower_defense belagert --quality standard --level adorf --pick "$1" 2>&1; }
 siege $T1,key:n,wait:9000 | tee siege1.log

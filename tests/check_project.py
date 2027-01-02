@@ -86,6 +86,19 @@ stops = {p["id"] for p in journey["places"]}
 for path, (level, ids) in levels.items():
     assert path == project["startLevel"] or level["id"] in stops, f"{path}: Ort fehlt in assets/reise.json"
 assert set(load("balance.json")["journey"]["toughNights"]) <= stops, "balance.json: toughNights nennt einen unbekannten Ort"
+# Zwischenszenen: Jede wird gebraucht, und was sie zeigt, steht in ihrem Level (prüft auch das Spiel, aber erst, wenn sie läuft)
+films = {s["film"]: s for s in load("assets/geschichte.json")["scenes"] if "film" in s}
+files = {a["id"]: a["path"] for a in project["assets"] if a["path"].endswith(".cinematic.json")}
+assert set(films) == set(files), f"Zwischenszenen ohne Datei oder Auslöser: {sorted(set(films) ^ set(files))}"
+known = {a["id"] for a in project["assets"]}
+for name, scene in films.items():
+    film = load(files[name])
+    ids = levels[f"levels/{scene.get('place', 'milmesgrund' if scene['when'].startswith('tutorial') else '')}.json"][1]
+    points = [p for s in film["shots"] for k in s["keys"] for p in (k["eye"], k["look"])] + [k["point"] for a in film.get("actors", []) for k in a["keys"]] + [e["point"] for e in film.get("effects", [])]
+    for point in points:
+        assert "place" not in point or point["place"] in ids, f"{files[name]}: {point['place']} fehlt im Level"
+    for effect in film.get("effects", []):
+        assert effect["effect"] in known, f"{files[name]}: Effekt {effect['effect']} fehlt"
 variables = {v["id"] for v in load(project["game"])["variables"]}
 assert {"gold", "skillpoints", "journey", "fallen", "wood", "stone", "iron", "kits"} <= variables, "HUD-Variablen fehlen"
 # Geodaten brauchen Quellenangaben, auch im Spiel: auf dem Startbildschirm (game.json, "credits")
