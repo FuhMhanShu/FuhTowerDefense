@@ -23,7 +23,7 @@ inline float heroHealth = 40.f, heroDamage = 3.f, heroInterval = .7f, heroSpeed 
 /// Kritische Treffer nur bei Wilmas normalen Nahkampfschlägen; getrennte Zufallsfolge vom Beutesystem.
 inline float heroCriticalChance = .10f, heroCriticalMultiplier = 1.5f;
 
-inline HeroStats baseStats() { return {heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f}; }
+inline HeroStats baseStats() { return {heroHealth, heroDamage, heroInterval, heroSpeed, heroRest, 0.f, 1.f, 1.f, 0.f, 1.f, heroCriticalChance, heroCriticalMultiplier}; }
 /// Werte des Helden mit Können, Ausrüstung und Kriegsruf.
 inline HeroStats currentStats(const Growth& growth) {
     return heroStats(baseStats(), growth);
@@ -93,8 +93,8 @@ inline fuhgame::runtime::Hero newHero(const fuhgame::entity::Registry& registry)
     const HeroStats stats = currentStats(currentGrowth(registry));
     hero.health = stats.health;
     hero.damage = stats.damage;
-    hero.criticalHits.chance = heroCriticalChance;
-    hero.criticalHits.multiplier = heroCriticalMultiplier;
+    hero.criticalHits.chance = stats.critical;
+    hero.criticalHits.multiplier = stats.criticalTimes;
     hero.criticalCameraKick = combatFeedback::critical;
     hero.hurtCameraKick = combatFeedback::hurt;
     hero.criticalHitstopSeconds = combatFeedback::criticalHold;
@@ -157,6 +157,8 @@ inline fuhgame::project::NativeSystem heroSystem() {
                 hero.interval = stats.interval;
                 hero.speed = stats.speed;
                 hero.armour = stats.armour;
+                hero.criticalHits.chance = stats.critical;
+                hero.criticalHits.multiplier = stats.criticalTimes;
                 hero.wears = wearsOf(growth);
                 hero.health = std::min(hero.health, stats.health); // etwa nach dem Ablegen einer Rüstung
                 const bool day = clock.phase == Phase::Day;

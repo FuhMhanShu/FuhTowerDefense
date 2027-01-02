@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "name": "Fangnetz",
+  "duration": 1.0,
+  "layers": [
+    {
+      "id": "1-welle",
+      "kind": "particles",
+      "start": 0.0,
+      "end": 0.96,
+      "size": 0.55,
+      "color": [
+        0.86,
+        0.74,
+        0.42,
+        0.8
+      ],
+      "emitter": {
+        "spawnBox": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "direction": [
+          0,
+          0.35,
+          0
+        ],
+        "rate": 1000,
+        "speed": 17,
+        "spread": 2.8,
+        "lifetime": 0.6,
+        "grow": 1.2,
+        "gravity": -6,
+        "wind": [
+          0,
+          0,
+          0
+        ],
+        "drag": 3.4,
+        "blend": "additive",
+        "streak": 0.045
+      },
+      "emissionCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.0625,
+          1
+        ],
+        [
+          0.0645,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sizeOverLife": [
+        [
+          0,
+          1
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

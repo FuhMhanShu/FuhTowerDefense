@@ -49,7 +49,7 @@ int main() {
     check(growth.level() == 2 && growth.points() == 1, "erster Aufstieg");
     growth.xp = 1e6f;
     check(growth.level() == heroTopLevel && growth.points() == heroTopLevel - 1 && growth.progress() == 1.f, "Höchststufe");
-    check(heroTopLevel - 1 < heroBranches * heroSkillLevels && heroTopLevel - 1 >= 3 * heroSkillLevels, "eine Wahl bleibt bis zum Schluss");
+    check(heroTopLevel - 1 < 4 * heroSkillLevels && heroTopLevel - 1 >= 3 * heroSkillLevels, "eine Wahl bleibt bis zum Schluss");
     // Jede Stufe jedes Zweigs bringt etwas und schadet nie.
     for (int branch = 0; branch < heroBranches; ++branch)
         for (int level = 1; level <= heroSkillLevels; ++level) {
@@ -58,7 +58,7 @@ int main() {
             more.learned[std::size_t(branch)] = level;
             const auto a = heroStats(base, less), b = heroStats(base, more);
             check(b.damage >= a.damage && b.health >= a.health && b.speed >= a.speed && b.rest >= a.rest && b.loot >= a.loot && b.armour >= a.armour, "Können schadet nicht");
-            check(b.damage > a.damage || b.speed > a.speed || b.health > a.health || skillSpark[std::size_t(level)] > skillSpark[std::size_t(level - 1)], "jeder Rang bringt etwas");
+            check(b.damage > a.damage || b.speed > a.speed || b.health > a.health || b.critical > a.critical || more.power(Whirl) > less.power(Whirl) || skillSpark[std::size_t(level)] > skillSpark[std::size_t(level - 1)], "jeder Rang bringt etwas");
         }
     // Fähigkeiten: Rang 1 und 3, jeder weitere Rang macht sie stärker; Tasten und Namen kommen nur einmal vor.
     {   // Plätze 1 bis 6: Gelerntes rückt nach, verschieben tauscht, Weggelegtes bleibt weg.
@@ -84,16 +84,48 @@ int main() {
         now.settlePlaces();
         int filled = 0;
         for (const int place : now.places) filled += place >= 0;
-        check(filled == abilityPlaces, "acht Fähigkeiten, sechs Plätze");
+        check(filled == abilityPlaces, "mehr Fähigkeiten als Plätze");
         now.learned = {};
         now.settlePlaces();
         check(now.places == noPlaces(), "Vergessenes geht weg");
+    }
+    {   // Klassen: wählen ab zwei bekannten, zwei eigene Wege, wechseln gibt die Punkte zurück.
+        Growth now;
+        now.xp = 1e6f;
+        now.taught = 1u << Witch;
+        check(now.open(BladeAspect) && now.open(GuardAspect) && !now.open(StormAspect) && !now.open(BrewAspect) && !now.open(ScoutAspect), "ohne Klasse nur die Grundlagen");
+        check(!now.mayChoose(Witch, 1), "eine allein ist keine Wahl");
+        now.taught |= 1u << Highwayman;
+        check(now.mayChoose(Witch, 1) && now.mayChoose(Highwayman, 1), "ab zwei darf sie wählen");
+        now.choose(Witch);
+        now.learned[BladeAspect] = 2, now.learned[StormAspect] = 3, now.learned[BrewAspect] = 3;
+        now.settlePlaces();
+        check(now.open(StormAspect) && now.open(BrewAspect) && !now.open(AmbushAspect) && now.placeOf(Flask) >= 0 && !now.mayChoose(Witch, 1), "Alchemistin");
+        const int before = now.points();
+        now.relearned = 4;
+        check(!now.mayChoose(Highwayman, 4) && now.mayChoose(Highwayman, 5), "ein Wechsel am Tag");
+        Growth again;
+        readKept(writeKept(now), again);
+        check(again.calling == Witch && again.learned == now.learned && again.relearned == 4, "gespeichert");
+        now.choose(Highwayman);
+        check(now.points() == before + 6 && now.learned[BladeAspect] == 2 && now.placeOf(Flask) < 0 && now.placeOf(Bolt) < 0, "Punkte der alten Klasse zurück");
+        auto old = writeKept(Growth{}); // Spielstand mit den vier Aspekten von früher
+        old.obj.erase("class");
+        old.obj["skill0"] = json(2), old.obj["skill1"] = json(3), old.obj["skill3"] = json(1);
+        Growth moved;
+        readKept(old, moved);
+        check(moved.calling == Witch && moved.learned[StormAspect] == 3 && moved.learned[ScoutAspect] == 0 && moved.learned[BladeAspect] == 2, "alter Spielstand bekommt die passende Klasse");
+        for (const auto& kind : callingKinds) { // vier Fähigkeiten auf vier Tasten, in jeder Klasse dieselben
+            std::set<std::string> used;
+            for (const auto& ability : abilityKinds) if (ability.branch == kind.ways[0] || ability.branch == kind.ways[1]) used.insert(ability.key);
+            check(used == std::set<std::string>{"J", "O", "Q", "U"}, kind.id);
+        }
     }
     std::set<std::string> keys, names;
     for (int i = 0; i < heroAbilities; ++i) {
         const auto& kind = abilityKinds[std::size_t(i)];
         const auto ability = HeroAbility(i);
-        check(keys.insert(kind.key).second && names.insert(kind.id).second && std::string("NTBKLIHVMRWASDCE").find(kind.key) == std::string::npos, "eigene, freie Taste");
+        check((keys.insert(kind.key).second || (kind.branch != BladeAspect && kind.branch != GuardAspect)) && names.insert(kind.id).second && std::string("NTBKLIHVMRWASDCE").find(kind.key) == std::string::npos, "eigene, freie Taste");
         Growth now;
         auto& rank = now.learned[std::size_t(kind.branch)];
         rank = kind.rank - 1;

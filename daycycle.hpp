@@ -129,8 +129,8 @@ inline fuhgame::project::NativeSystem daySystem() {
                     if (is("key.h", "hud.mode-hero")) clock.build = false;
                     clock.skillOrders += command.name == "key.k" && clock.build && !currentLevel(registry).dungeon; // beim Helden: sein Können, growth.hpp
                     if (command.name == "key.k" && (!clock.build || currentLevel(registry).dungeon)) clock.pressed.push_back("hero-skills");
-                    for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.x", "bladestorm"}, {"key.q", "bolt"}, {"key.j", "thunder"}, {"key.g", "cry"}, {"key.p", "circle"},
-                                                     {"key.r", "place-turn"}, {"key.u", "dash"}, {"key.o", "haul"}, {"key.m", "map"}, {"key.y", "power"}, {"key.z", "power"}, {"key.c", "story-next"}})
+                    for (const auto& [key, button] : {std::pair{"key.i", "gear"}, {"key.f", "whirl"}, {"key.x", "bladestorm"}, {"key.q", "ability-Q"}, {"key.j", "ability-J"}, {"key.g", "cry"}, {"key.p", "circle"},
+                                                     {"key.r", "place-turn"}, {"key.u", "ability-U"}, {"key.o", "ability-O"}, {"key.m", "map"}, {"key.y", "power"}, {"key.z", "power"}, {"key.c", "story-next"}})
                         if (command.name == key) clock.pressed.push_back(button);
                     if (command.name == "key.i") clock.build = false;
                     if (command.name.size() == 5 && command.name.rfind("key.", 0) == 0 && command.name[4] >= '1' && command.name[4] <= '6' && !questTalk(registry)) clock.pressed.push_back(std::string("slot-") + command.name[4]);

@@ -118,6 +118,19 @@
    "film": "gruft-kloeppel"
   },
   {
+   "id": "adorf-marthe",
+   "when": "second-day",
+   "place": "adorf",
+   "film": "adorf-marthe",
+   "teaches": "witch"
+  },
+  {
+   "id": "wegelagerer",
+   "when": "road",
+   "film": "wegelagerer",
+   "teaches": "highwayman"
+  },
+  {
    "id": "adorf-gegenklang",
    "when": "clapper",
    "place": "adorf",

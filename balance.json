@@ -590,6 +590,8 @@
     "storm": {"spark": [0.2, 0.28, 0.36, 0.45, 0.55], "quicker": 0.2},
     "guard": {"health": [8, 16, 26, 38, 52], "armour": [0.03, 0.06, 0.1, 0.14, 0.18], "rise": 0.5},
     "scout": {"speed": [0.06, 0.12, 0.18, 0.24, 0.3], "rest": [0.3, 0.6, 1, 1.4, 1.8], "loot": [0.1, 0.2, 0.32, 0.45, 0.6]},
+    "brew": {"potency": [0.06, 0.12, 0.19, 0.27, 0.36], "flasks": 3},
+    "ambush": {"critical": [0.05, 0.1, 0.15, 0.21, 0.28], "sharper": 0.75},
     "betterPerRank": 0.12,
     "abilities": {
       "whirl": {"damage": 1.3, "radius": 4, "push": 4, "wait": 9},
@@ -599,7 +601,11 @@
       "cry": {"seconds": 8, "pace": 1.5, "armour": 0.35, "wait": 40},
       "circle": {"share": 0.35, "wait": 35},
       "dash": {"seconds": 4, "pace": 1.7, "armour": 0.4, "wait": 18},
-      "haul": {"seconds": 12, "share": 0.6, "wait": 50}
+      "haul": {"seconds": 12, "share": 0.6, "wait": 50},
+      "flask": {"damage": 1.4, "radius": 2.6, "reach": 14, "seconds": 5, "share": 0.3, "targets": 1, "wait": 11},
+      "mist": {"seconds": 7, "beat": 0.5, "damage": 0.22, "radius": 6, "share": 0.5, "wait": 34},
+      "ambush": {"seconds": 5, "pace": 1.25, "wait": 24},
+      "net": {"seconds": 2.5, "damage": 0.6, "radius": 7, "share": 0.92, "wait": 28}
     }
   },
   "gear": {

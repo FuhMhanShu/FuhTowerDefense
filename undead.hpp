@@ -310,6 +310,8 @@ inline std::vector<fuhgame::runtime::Model> models() {
             }
     add("crypt-lord", std::move(lord), 1.5f);
     all.push_back(Model{"plague-hit", burst(3.2f), 0.f});
+    all.push_back(Model{"hero-mist", burst(4.f), 0.f});
+    all.push_back(Model{"hero-net", burst(2.f), 0.f});
     return all;
 }
 

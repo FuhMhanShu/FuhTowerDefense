@@ -451,7 +451,7 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     finds("cave", caveKinds);
     finds("ways", wayKinds);
 
-    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "blade", "storm", "guard", "scout", "betterPerRank", "abilities"});
+    const auto& growth = in.object(root, "", "growth", {"levels", "xpPerGold", "chestXp", "findXp", "blade", "storm", "guard", "scout", "brew", "ambush", "betterPerRank", "abilities"});
     in.numbers(growth, "growth", "levels", levelXp.data(), levelXp.size(), 1, 1e6);
     for (std::size_t i = 1; in.ok() && i < levelXp.size(); ++i)
         if (levelXp[i] <= levelXp[i - 1]) in.fail("growth.levels", "muss aufsteigen");
@@ -477,10 +477,17 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     steps(scout, "scout", "speed", skillSpeed, 2);
     steps(scout, "scout", "rest", skillRest, 20);
     steps(scout, "scout", "loot", skillLoot, 10);
+    const auto& brew = aspect("brew", {"potency", "flasks"});
+    steps(brew, "brew", "potency", skillBrew, 2);
+    in.number(brew, "growth.brew", "flasks", masterFlasks, 1, 9);
+    const auto& ambush = aspect("ambush", {"critical", "sharper"});
+    steps(ambush, "ambush", "critical", skillCritical, .9);
+    in.number(ambush, "growth.ambush", "sharper", sharper, 0, 5);
     in.number(growth, "growth", "betterPerRank", betterPerRank, 0, 2);
     // Jede Fähigkeit nennt genau die Werte, die sie braucht.
     static const std::array<std::set<std::string>, heroAbilities> needs{{{"wait", "damage", "radius", "push"}, {"wait", "seconds", "beat", "damage", "radius", "push"}, {"wait", "damage", "reach", "targets"},
-        {"wait", "seconds", "beat", "damage", "radius", "reach", "targets"}, {"wait", "seconds", "pace", "armour"}, {"wait", "share"}, {"wait", "seconds", "pace", "armour"}, {"wait", "seconds", "share"}}};
+        {"wait", "seconds", "beat", "damage", "radius", "reach", "targets"}, {"wait", "seconds", "pace", "armour"}, {"wait", "share"}, {"wait", "seconds", "pace", "armour"}, {"wait", "seconds", "share"},
+        {"wait", "seconds", "damage", "radius", "reach", "share", "targets"}, {"wait", "seconds", "beat", "damage", "radius", "share"}, {"wait", "seconds", "pace"}, {"wait", "seconds", "damage", "radius", "share"}}};
     std::set<std::string> names;
     for (const auto& kind : abilityKinds) names.insert(kind.id);
     const auto& abilities = in.object(growth, "growth", "abilities", names);
@@ -657,7 +664,7 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
     for (std::size_t i = 0; in.ok() && i < root.at("scenes").arr.size(); ++i) {
         const Json& json = root.at("scenes").arr[i];
         const std::string path = "scenes[" + std::to_string(i) + "]";
-        allowed(json, path, {"id", "when", "place", "title", "picture", "part", "choice", "lines", "film"});
+        allowed(json, path, {"id", "when", "place", "title", "picture", "part", "choice", "lines", "film", "teaches"});
         Scene scene;
         scene.id = in.line(json, path, "id", 40);
         scene.when = in.line(json, path, "when", 40);
@@ -669,6 +676,10 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
             scene.part = in.line(json, path, "part", 40);
             if (std::none_of(bellParts.begin(), bellParts.end(), [&](const BellPart& part) { return scene.part == part.id; })) in.fail(path + ".part", "kein Teil der Glocke");
             found.insert(scene.part);
+        }
+        if (in.ok() && json.contains("teaches")) {
+            scene.teaches = in.line(json, path, "teaches", 40);
+            if (callingOf(scene.teaches) < 0) in.fail(path + ".teaches", "keine Klasse");
         }
         scene.choice = in.ok() && json.contains("choice") && json.at("choice").boolean;
         if (in.ok() && json.contains("film")) { // die Worte stehen in der Zwischenszene
