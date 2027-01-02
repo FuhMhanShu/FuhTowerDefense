@@ -118,6 +118,18 @@
   ],
   "assets": [
     {
+      "id": "vorspann",
+      "path": "scenes/vorspann.cinematic.json"
+    },
+    {
+      "id": "vorspann-film",
+      "path": "assets/startup/trailer.parts"
+    },
+    {
+      "id": "vorspann-ton",
+      "path": "assets/startup/trailer.ogg"
+    },
+    {
       "id": "kraeuterfrau",
       "path": "quests/kraeuterfrau.quest.json"
     },

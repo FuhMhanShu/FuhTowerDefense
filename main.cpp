@@ -5,6 +5,7 @@
 #include "audio.hpp"
 #include "balance.hpp"
 #include "bau.hpp"
+#include "cinema.hpp"
 #include "comicfont.hpp"
 #include "crypt.hpp"
 #include "daycycle.hpp"
@@ -119,6 +120,7 @@ int main(int argc, char** argv) {
         const auto settings = runtime::loadSoundSettings(runtime::saveGameDirectory("fuh-tower-defense"));
         if (towerdefense::startup::show(folder, settings.music / 10.f) == towerdefense::startup::Result::Quit ||
             splashOnly) return 0;
+        towerdefense::rememberFilm(runtime::saveGameDirectory("fuh-tower-defense"));
     }
 #endif
 
@@ -127,6 +129,8 @@ int main(int argc, char** argv) {
     module.id = "native.tower-defense";
     if (towerdefense::ki::active()) module.systems.push_back(outdoors(towerdefense::ki::system())); // Testläufe, drückt Knöpfe wie ein Mensch
     module.systems.push_back(outdoors(towerdefense::waveSystem()));
+    module.media = {{".parts", towerdefense::openFilm}};
+    if (const char* scene = std::getenv("VOGT_SZENE")) module.systems.push_back(towerdefense::wantedScene(scene));
     module.systems.push_back(towerdefense::endlessSystem());
     module.systems.push_back(towerdefense::daySystem());
     module.systems.push_back(towerdefense::cameraSystem());
