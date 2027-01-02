@@ -59,13 +59,13 @@ jobs:
           sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
       - name: Spielwerte des Ausgangsstands verwenden
         if: matrix.variante == 'vorher'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # HEAD ist der Merge-Commit des PR, sein erster Elternteil der heutige Stand von main. `base.sha` zeigt auf den
+        # Stand beim Öffnen und fehlt im flachen Klon, sobald main weiterläuft.
         # Der aktuelle Spielbuild prüft die Pflichtfelder streng. Neue Felder
         # müssen für die alte Messung neutral bleiben, nicht den neuen Werten entsprechen.
         run: |
           set -o pipefail
-          git show "${BASE_SHA}:balance.json" | python3 tools/prepare_balance_baseline.py > balance.json
+          git show "HEAD^1:balance.json" | python3 tools/prepare_balance_baseline.py > balance.json
       - name: Adorf spielen
         run: python3 tools/simulate_balance.py --orte adorf --taktiken ${{ matrix.taktik }}:ohne-kraft --wiederholungen 1 --parallel 1 --ziel magie.csv
       - name: Messergebnis ablegen
