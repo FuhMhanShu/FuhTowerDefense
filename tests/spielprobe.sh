@@ -74,11 +74,11 @@ run --pick chest-1,until:wartet_auf_Befehle:3600,key:n,until:Tag_2:9000,chest-1,
 grep -q "Native HUD: Kiste: +30 Gold" day.log
 grep -q "Native HUD: Kisten voll: 2" day.log
 # Gezeichnete Anzeige: Karten bauen und lernen, der Klick auf den Boden bewegt den Helden nur in seiner Betriebsart.
-run --pick hud:story-skip,wait:5,hud:tower-2,hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
-test "$(grep -c "HUD button .*: pressed" hud.log)" = 7
+run --pick wait:5,hud:tower-2,hud:tower-2,tower-slot-1,hud:tower-0,wall-2,hud:section,hud:skills,hud:skill-0,wait:5 | tee hud.log
+test "$(grep -c "HUD button .*: pressed" hud.log)" = 6
 grep -q "Native HUD: Türme: 1" hud.log
 grep -q "Native HUD: Zu wenig Punkte. Schaden 0/3" hud.log
-run --pick hud:story-skip,wait:5,hud:minimap,wait:5,hud:minimap,wait:5,hud:minimap,wait:5 | tee minikarte.log # groß, zu, wieder da
+run --pick wait:5,hud:minimap,wait:5,hud:minimap,wait:5,hud:minimap,wait:5 | tee minikarte.log # groß, zu, wieder da
 test "$(grep -c "HUD button minimap: pressed" minikarte.log)" = 3
 run --pick tower-slot-1,go:-40/7,wait:5,hud:halt | tee hudbuild.log
 grep -q "Native HUD: Wilma 40/40: wartet" hudbuild.log
@@ -195,7 +195,7 @@ run --pick look:lair-1:40,lair-1,until:Grab_1:_noch:4000,key:n,wait:5 | tee lair
 if grep -q "Never shown" lairdusk.log; then exit 1; fi
 grep -q "removed 3, NPCs present 1" lairdusk.log
 # Ohne Knopf: die Straße hinaus ins Land und durchs Stadttor wieder hinein
-run --pick hud:story-skip,wait:5,key:h,wait:3,go:-83/-71.5,until:Unterwegs_im:3000,wait:30,go:-66/-228,wait:400,go:-66/-244,until:Tag_1:3000,wait:5,hero | tee zufuss.log
+run --pick wait:5,key:h,wait:3,go:-83/-71.5,until:Unterwegs_im:3000,wait:30,go:-66/-228,wait:400,go:-66/-244,until:Tag_1:3000,wait:5,hero | tee zufuss.log
 if grep -q "Never shown" zufuss.log; then exit 1; fi
 grep -q "Travel: land-0310" zufuss.log
 grep -q "Travel: adorf at zombie-spawn" zufuss.log
