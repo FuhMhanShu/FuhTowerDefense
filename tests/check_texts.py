@@ -59,7 +59,9 @@ def quest_keys(quest):
 def scene_keys():
     """Textschlüssel der Zwischenszenen. Ein Wort ohne Punkt ist ein Name und steht so da."""
     for path in (ROOT / "scenes").glob("*.cinematic.json"):
-        for caption in load(path).get("captions", []):
+        scene = load(path)  # der Name steht im Pausemenü, wenn man sie dort wiederfindet
+        yield from (word for word in (scene.get("name", ""),) if re.fullmatch(r"film\.[a-z0-9.-]+", word))
+        for caption in scene.get("captions", []):
             yield from (word for word in (caption["text"], caption.get("speaker", "")) if re.fullmatch(r"film\.[a-z0-9.-]+", word))
 
 

@@ -88,7 +88,7 @@ for path, (level, ids) in levels.items():
 assert set(load("balance.json")["journey"]["toughNights"]) <= stops, "balance.json: toughNights nennt einen unbekannten Ort"
 # Zwischenszenen: Jede wird gebraucht, und was sie zeigt, steht in ihrem Level (prüft auch das Spiel, aber erst, wenn sie läuft)
 films = {s["film"]: s for s in load("assets/geschichte.json")["scenes"] if "film" in s}
-files = {a["id"]: a["path"] for a in project["assets"] if a["path"].endswith(".cinematic.json")}
+files = {a["id"]: a["path"] for a in project["assets"] if a["path"].endswith(".cinematic.json") and a["id"] != "vorspann"}  # der Vorspann kommt beim Programmstart
 assert set(films) == set(files), f"Zwischenszenen ohne Datei oder Auslöser: {sorted(set(films) ^ set(files))}"
 known = {a["id"] for a in project["assets"]}
 for name, scene in films.items():
