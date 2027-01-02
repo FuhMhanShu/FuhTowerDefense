@@ -48,6 +48,12 @@ int main() {
     below.looted = true;
     tell(below, story);
     check(story.parts.count("kloeppel") == 1, "Klöppel gefunden");
+    check(tell(now, story) == "adorf-gegenklang ", "Marga kennt den Gegenklang");
+    now.day = false;
+    check(tell(now, story).empty(), "gewöhnliche Nacht");
+    now.lastNight = true;
+    check(tell(now, story) == "adorf-letzte-nacht ", "der gekrönte Tote kommt in der letzten Nacht");
+    now.day = true, now.lastNight = false;
     now.held = true;
     now.places = 1;
     check(tell(now, story).find("moosmann-ruf") != std::string::npos, "danach ruft der Moosmann");

@@ -44,7 +44,7 @@ def shoot(game, folder, name):
     if target.exists():
         return Image.open(target).convert("RGB")
     env = dict(os.environ, FUHGAME_SAVE_DIR=str(folder / f"stand-{name}"))
-    base = [str(game), str(ROOT), "--level", level, "--ticks", "1"]
+    base = [str(game), str(ROOT), "--skip-scenes", "--level", level, "--ticks", "1"]
     if level != "milmesgrund":  # ein Spielstand, in dem die Glocke schon hängt
         subprocess.run([*base, "--quality", "standard", "--pick", "wait:30,save"], env=env, check=True, stdout=subprocess.DEVNULL)
         path = next((folder / f"stand-{name}").glob("*/quick.json"))

@@ -1,0 +1,171 @@
+{
+ "formatVersion": 1,
+ "name": "Die Gruft unter Adorf",
+ "duration": 13000,
+ "holdWorld": true,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 1500,
+ "shots": [
+  {
+   "id": "bild-hinab",
+   "start": 0,
+   "end": 13000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "ankunft",
+      "offset": [
+       2.76,
+       1.9,
+       3.2
+      ]
+     },
+     "look": {
+      "place": "ankunft",
+      "offset": [
+       -0.44,
+       1.2,
+       -1.0
+      ]
+     },
+     "fov": 50,
+     "ease": "smooth"
+    },
+    {
+     "at": 13000,
+     "eye": {
+      "place": "ankunft",
+      "offset": [
+       1.56,
+       1.6,
+       1.9
+      ]
+     },
+     "look": {
+      "place": "ankunft",
+      "offset": [
+       -0.14,
+       1.45,
+       -0.3
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-auf",
+   "start": 0,
+   "end": 2200,
+   "from": 1,
+   "to": 0
+  }
+ ],
+ "captions": [
+  {
+   "id": "titel",
+   "start": 1200,
+   "end": 5400,
+   "kind": "title",
+   "text": "film.gruft-abstieg.titel",
+   "speaker": "film.gruft-abstieg.titel.unten"
+  },
+  {
+   "id": "zeile-1",
+   "start": 5800,
+   "end": 9200,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.gruft-abstieg.1"
+  },
+  {
+   "id": "zeile-2",
+   "start": 9500,
+   "end": 12600,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.gruft-abstieg.2"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-wilma",
+   "start": 0,
+   "end": 13000,
+   "model": "hero-idle",
+   "repeat": true,
+   "ground": false,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "ankunft",
+      "offset": [
+       -0.04,
+       0,
+       -0.1
+      ]
+     },
+     "turn": 170
+    },
+    {
+     "at": 8000,
+     "point": {
+      "place": "ankunft",
+      "offset": [
+       -0.04,
+       0,
+       -0.1
+      ]
+     },
+     "turn": 170
+    },
+    {
+     "at": 9500,
+     "point": {
+      "place": "ankunft",
+      "offset": [
+       -0.04,
+       0,
+       -0.1
+      ]
+     },
+     "turn": 225
+    }
+   ],
+   "cycle": 2600
+  }
+ ],
+ "effects": [
+  {
+   "id": "effekt-schein",
+   "start": 0,
+   "end": 13000,
+   "effect": "fackelschein",
+   "point": {
+    "place": "ankunft",
+    "offset": [
+     0.76,
+     1.9,
+     1.0
+    ]
+   }
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 0,
+   "kind": "music",
+   "name": "gruft",
+   "fade": 2000
+  }
+ ]
+}

@@ -8,7 +8,7 @@ Die Kampagne beginnt am Stillen Grund in Plauen, führt durch das Vogtland von 1
 
 ![Die Frau im Nebel erscheint im Riss](../images/prolog-erscheinung.jpg)
 
-Wichtige Momente sind kurze Filme in der Spielwelt, bisher im Prolog. Zweimal **Leertaste** oder zweimal die linke Maustaste überspringt sie. Wer unter
+Wichtige Momente sind kurze Filme in der Spielwelt, bisher im Prolog und in Adorf. Zweimal **Leertaste** oder zweimal die linke Maustaste überspringt sie. Wer unter
 „Lesen und Sehen“ die Kamerareaktionen ausschaltet, sieht ruhige Bilder statt Fahrten.
 
 **Escape** hält die Szene an und öffnet das Pausemenü. Dort steht unter **Szenen** auch der Film vom Programmstart.

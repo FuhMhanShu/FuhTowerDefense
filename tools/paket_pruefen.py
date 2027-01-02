@@ -50,7 +50,7 @@ def main():
         picture = desk / "bild.ppm"
         # Der zweite Start muss die gespeicherten Figuren des ersten finden.
         for run in (1, 2):
-            done = subprocess.run([str(game), "--level", "adorf", "--quality", "standard", "--size", "640x360", "--screenshot", str(picture)],
+            done = subprocess.run([str(game), "--skip-scenes", "--level", "adorf", "--quality", "standard", "--size", "640x360", "--screenshot", str(picture)],
                                   cwd=desk, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900)
             log = done.stdout.decode("utf-8", "replace")
             print(f"--- Start {run}, Ende mit {done.returncode}\n" + log[-3000:])

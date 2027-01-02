@@ -32,7 +32,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         for name in names:
             shot = Path(folder) / "bild.ppm"
-            subprocess.run([args.spiel, ROOT, "--quality", "high", "--no-hud", "--size", "1280x720", "--level", "land-0303" if name == "land" else name, "--pick", SHOTS.get(name, OUTSIDE),
+            subprocess.run([args.spiel, ROOT, "--skip-scenes", "--quality", "high", "--no-hud", "--size", "1280x720", "--level", "land-0303" if name == "land" else name, "--pick", SHOTS.get(name, OUTSIDE),
                             "--ticks", "1", "--screenshot", shot], check=True, stdout=subprocess.DEVNULL, timeout=400)
             Image.open(shot).save(ROOT / f"assets/hud/laden-{name}.jpg", quality=82)
             print(name, flush=True)

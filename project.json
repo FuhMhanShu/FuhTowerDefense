@@ -422,6 +422,10 @@
       "path": "effects/riss.vfx.json"
     },
     {
+      "id": "fackelschein",
+      "path": "effects/fackelschein.vfx.json"
+    },
+    {
       "id": "gruft-schein",
       "path": "effects/gruft-schein.vfx.json"
     },
@@ -1264,6 +1268,30 @@
     {
       "id": "traum-nebel",
       "path": "effects/traum-nebel.vfx.json"
+    },
+    {
+      "id": "adorf-ankunft",
+      "path": "scenes/adorf-ankunft.cinematic.json"
+    },
+    {
+      "id": "adorf-gekroenter",
+      "path": "scenes/adorf-gekroenter.cinematic.json"
+    },
+    {
+      "id": "gruft-abstieg",
+      "path": "scenes/gruft-abstieg.cinematic.json"
+    },
+    {
+      "id": "gruft-kloeppel",
+      "path": "scenes/gruft-kloeppel.cinematic.json"
+    },
+    {
+      "id": "adorf-gegenklang",
+      "path": "scenes/adorf-gegenklang.cinematic.json"
+    },
+    {
+      "id": "adorf-aufbruch",
+      "path": "scenes/adorf-aufbruch.cinematic.json"
     }
   ]
 }

@@ -162,6 +162,7 @@ inline fuhgame::project::NativeSystem storySystem() {
                 moment.bell = journey.bell;
                 moment.places = int(journey.held.size());
                 moment.lastDay = !level.dungeon && clock.day == lastDay(); // welche Orte dazu etwas sagen, steht bei der Szene ("place")
+                moment.lastNight = night && !tutorial && !journey.calling && clock.day == lastDay();
                 registry.each<Lairs>([&](entity::Entity, const Lairs& lairs) { moment.looted = level.dungeon && lairs.places.back().looted; });
                 if (finaleHere(registry) && waves.king >= 0.f && waves.crown > 1.f) moment.king = waves.kingPhase;
 

@@ -16,6 +16,8 @@ struct Look {
     Vec3 hairColour, top, legs, shoes, skin;
     float skirt = 0.f;                  ///< Saumhöhe eines langen Kleides oder Mantels; 0 = Hose
     bool slim = true, beard = false, hood = false, bib = false, cap = false, tabard = false, cape = false, lady = false;
+    bool kerchief = false, apron = false;
+    Vec3 linen{.88f, .87f, .84f};       ///< Farbe des Kopftuchs
 };
 
 inline held::Body person(const Look& look) {
@@ -68,6 +70,13 @@ inline held::Body person(const Look& look) {
             z.cut(sc::ball({0, 1.72f, .21f}, {.090f, .100f, .085f}), look.skin);
             break;
     }
+    if (look.kerchief) { // liegt eng am Kopf, der Ansatz der Haare bleibt frei
+        const Vec3 linen = look.linen;
+        z.add(sc::ball({0, 1.800f, -.018f}, {.138f, .112f, .138f}), linen, Head, .004f);
+        z.add(sc::capsule({0, 1.74f, -.105f}, {0, 1.655f, -.135f}, .072f, .036f), linen, Head, .02f);
+        z.add(sc::capsule({0, 1.64f, -.145f}, {.03f, 1.50f, -.165f}, .030f, .012f), linen * .9f, Head, .01f);
+        z.cut(sc::ball({0, 1.725f, .205f}, {.092f, .090f, .080f}), look.skin);
+    }
     if (look.beard) {
         z.add(sc::capsule({-.055f, 1.655f, .125f}, {.055f, 1.655f, .125f}, .035f, .035f), locks, Head, .015f);
         z.add(sc::capsule({0, 1.64f, .135f}, {0, 1.56f, .150f}, .050f, .026f), locks, Head, .02f);
@@ -115,6 +124,18 @@ inline held::Body person(const Look& look) {
         head.part.cylinder({0, 1.815f, .01f}, {0, 1.885f, .0f}, .142f, .115f, 12, {.24f, .30f, .24f}, true);
         head.part.box({0, 1.822f, .165f}, {.17f, .016f, .11f}, {.20f, .25f, .20f});
     }
+    if (look.kerchief) { // Kopftuch, im Nacken geknotet
+        const Vec3 linen = look.linen;
+        head.part.box({0, 1.665f, -.150f}, {.060f, .045f, .045f}, linen * .85f);
+    }
+    if (look.apron) { // Lederschürze mit Rußflecken, am Gürtel die Zange
+        const Vec3 hide{.36f, .22f, .13f};
+        chest.part.quadOut({-.105f, 1.02f, .158f}, {.105f, 1.02f, .158f}, {.080f, 1.38f, .176f}, {-.080f, 1.38f, .176f}, hide, {0, 1.2f, 0});
+        belt.part.quadOut({-.150f, 1.03f, .158f}, {.150f, 1.03f, .158f}, {.185f, .46f, .292f}, {-.185f, .46f, .292f}, hide, {0, .8f, 0});
+        belt.part.quadOut({-.060f, .80f, .214f}, {.050f, .78f, .219f}, {.070f, .66f, .248f}, {-.050f, .67f, .246f}, hide * .45f, {0, .7f, 0});
+        belt.part.cylinder({0, .99f, 0}, {0, 1.03f, 0}, .188f, .182f, 10, hide * .7f, true);
+        belt.part.box({.195f, .84f, .03f}, {.022f, .32f, .035f}, {.30f, .31f, .34f});
+    }
     if (look.tabard) { // zerstoßener Wappenrock: ein goldener Streifen, kein Zeichen, das später verraten könnte
         const Vec3 gold{.72f, .55f, .18f};
         chest.part.quadOut({-.095f, 1.03f, .150f}, {-.035f, 1.03f, .156f}, {-.030f, 1.40f, .160f}, {-.085f, 1.42f, .150f}, gold, {0, 1.2f, 0});
@@ -135,6 +156,16 @@ inline Poses talk(float ph) {
     p[ArmR].rotation = turn(-.42f - .18f * std::sin(w), 0, -.20f);
     p[ForeR].rotation = turn(-1.15f - .35f * std::sin(2.f * w + .5f), .20f * std::sin(w));
     p[ForeL].rotation = turn(-.50f - .12f * std::sin(w + 1.f));
+    return p;
+}
+/// Zuhören: Hände vor dem Bauch gefaltet, ein Nicken dann und wann.
+inline Poses listen(float ph) {
+    using namespace held;
+    const float w = 6.2831853f * ph;
+    auto p = stand(ph);
+    p[Head].rotation = turn(.05f + .07f * std::max(0.f, std::sin(2.f * w)), .10f * std::sin(w));
+    p[ArmL].rotation = turn(-.30f, 0, -.10f), p[ArmR].rotation = turn(-.30f, 0, .10f);
+    p[ForeL].rotation = turn(-1.00f, -.75f), p[ForeR].rotation = turn(-1.05f, .75f);
     return p;
 }
 /// Hämmern am Zaun, leicht gebückt.
@@ -167,6 +198,21 @@ inline Poses beckon(float ph) {
     p[ForeR].rotation = turn(-.55f + .25f * reach);
     for (const int leg : {LegL, LegR}) p[std::size_t(leg)].rotation = turn(.05f);
     return p;
+}
+
+/// Der Klöppel der großen Glocke, liegend: dunkle Bronze auf drei Hölzern.
+inline fuhgl::render::MeshData clapper() {
+    decltype(held::Gear::part) part;
+    const Vec3 bronze{.34f, .25f, .13f}, worn{.62f, .46f, .20f};
+    part.cylinder({-.95f, .26f, 0}, {.45f, .27f, 0}, .055f, .085f, 10, bronze, true);
+    part.cylinder({.45f, .27f, 0}, {.60f, .28f, 0}, .085f, .185f, 12, bronze, true);
+    part.cylinder({.60f, .28f, 0}, {.80f, .28f, 0}, .185f, .185f, 12, worn, true);
+    part.cylinder({.80f, .28f, 0}, {.95f, .28f, 0}, .185f, .090f, 12, bronze, true);
+    part.cylinder({.95f, .28f, 0}, {1.15f, .27f, 0}, .060f, .050f, 10, bronze, true);
+    part.cylinder({-1.10f, .26f, -.06f}, {-1.10f, .26f, .06f}, .13f, .13f, 12, worn * .8f, true);
+    for (const float x : {-.72f, .28f}) part.box({x, .05f, 0}, {.13f, .10f, .62f}, {.44f, .31f, .18f}); // liegt auf zwei Hölzern
+    part.box({.70f, .025f, 0}, {.13f, .05f, .62f}, {.44f, .31f, .18f});
+    return std::move(part.data);
 }
 
 struct Clip { const char* ending; Poses (*pose)(float); float stride; };
@@ -204,6 +250,19 @@ inline std::vector<fuhgame::runtime::Model> models() {
     Look heinrich{Hair::Dark, {.20f, .13f, .09f}, {.16f, .14f, .16f}, {.12f, .10f, .12f}, {.20f, .13f, .09f}, {.76f, .56f, .44f}};
     heinrich.skirt = .58f, heinrich.slim = false, heinrich.beard = heinrich.tabard = heinrich.cape = true;
     add(all, "heinrich", heinrich, {standing, talking, walking});
+    Look marga{Hair::Dark, {.50f, .25f, .12f}, {.62f, .26f, .22f}, {.52f, .22f, .19f}, {.22f, .14f, .09f}, {.84f, .62f, .48f}};
+    marga.skirt = .24f, marga.lady = marga.kerchief = marga.apron = true, marga.linen = {.20f, .40f, .46f};
+    add(all, "marga", marga, {standing, talking, walking});
+    Look leif{Hair::Dark, {.72f, .52f, .26f}, {.28f, .40f, .24f}, {.22f, .17f, .13f}, {.24f, .16f, .10f}, skin};
+    leif.hood = true, leif.skirt = .74f;
+    add(all, "leif", leif, {standing, talking, walking});
+    Look man{Hair::Grey, {.44f, .36f, .28f}, {.44f, .34f, .24f}, {.30f, .26f, .22f}, {.20f, .14f, .10f}, {.80f, .58f, .46f}};
+    man.slim = false, man.beard = true;
+    add(all, "buerger", man, {{"", listen, 0.f}});
+    Look woman{Hair::Dark, {.30f, .20f, .13f}, {.28f, .36f, .50f}, {.26f, .32f, .44f}, {.20f, .14f, .10f}, skin};
+    woman.skirt = .18f, woman.lady = woman.kerchief = true;
+    add(all, "buergerin", woman, {{"", listen, 0.f}});
+    all.push_back({"kloeppel", {clapper()}, 0.f});
     Look forebear{Hair::Veil, {.74f, .86f, .92f}, {.62f, .78f, .88f}, {.56f, .72f, .84f}, {.56f, .72f, .84f}, {.34f, .44f, .54f}};
     forebear.skirt = .10f, forebear.lady = true;
     add(all, "ahnin", forebear, {{"", beckon, 0.f}}, .022f, {.10f, .22f, .26f});

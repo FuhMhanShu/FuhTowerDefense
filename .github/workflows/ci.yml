@@ -44,7 +44,7 @@ jobs:
           strip build/fuh_tower_defense build/*_test
           touch -d "@$(date +%s)" build/fuh_tower_defense # tar merkt sich nur ganze Sekunden, der Zwischenspeicher hängt an der Zeit
           mkdir -p cache
-          timeout 400 build/fuh_tower_defense . --level adorf --quality standard --ticks 1 --pick wait:5 | grep ^Loading
+          timeout 400 build/fuh_tower_defense . --skip-scenes --level adorf --quality standard --ticks 1 --pick wait:5 | grep ^Loading
           tar -I 'zstd -3 -T0' -cf spiel.tar.zst build/fuh_tower_defense build/*_test cache
       - uses: actions/upload-artifact@v4
         with: {name: spiel, path: spiel.tar.zst, compression-level: 0, retention-days: 1}

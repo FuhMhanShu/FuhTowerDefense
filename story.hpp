@@ -28,7 +28,7 @@ inline std::vector<Scene> scenes;                           ///< in der Reihenfo
 inline std::vector<Told> storyCredits;                      ///< Abspann, eine Zeile je Eintrag
 
 /// Wann eine Szene kommen kann. "king-…" sind Zurufe in der letzten Nacht, je eine Zeile.
-inline constexpr std::array<const char*, 21> sceneTriggers{"tutorial", "tutorial-night", "tutorial-end", "tutorial-go", "arrival", "held", "cellar", "cellar-done", "parts", "bell", "last-day",
+inline constexpr std::array<const char*, 23> sceneTriggers{"tutorial", "tutorial-night", "tutorial-end", "tutorial-go", "arrival", "held", "cellar", "cellar-done", "clapper", "parts", "bell", "last-day", "last-night",
                                                            "king-0", "king-1", "king-2", "finale", "release", "horn", "moss", "stump-1", "stump-2", "stump-3"};
 
 struct BellPart { const char* id; Word name; const char* place; Word hint; };
@@ -121,6 +121,7 @@ struct StoryMoment {
     bool tutorial = false, tutorialNight = false, tutorialEnd = false, tutorialGo = false, day = true;
     bool held = false, cellar = false, looted = false;
     bool lastDay = false;               ///< Tag vor der letzten Nacht
+    bool lastNight = false;             ///< die letzte Nacht hat begonnen
     bool bell = false;
     int places = 0;                     ///< gehaltene Orte
     int king = -1;                      ///< Phase des Königs im Finale
@@ -133,11 +134,13 @@ inline bool sceneFits(const Scene& scene, const StoryMoment& now, const Story& s
     if (when == "tutorial-night") return now.tutorialNight;
     if (when == "tutorial-go") return now.tutorialGo;
     if (when == "tutorial-end") return now.tutorial && now.tutorialEnd;
+    if (when == "last-night") return now.lastNight && !now.held;
     if (now.tutorial || !now.day) return false; // nachts hört niemand zu
     if (when == "arrival") return !now.held && !now.cellar;
     if (when == "held") return now.held;
     if (when == "cellar") return now.cellar && !now.looted;
     if (when == "cellar-done") return now.cellar && now.looted;
+    if (when == "clapper") return !now.cellar && story.parts.count("kloeppel") > 0; // zurück aus der Gruft
     if (when == "parts") return now.held && story.complete() && !now.bell;
     if (when == "bell") return now.bell;
     if (when == "last-day") return now.lastDay && !now.held;

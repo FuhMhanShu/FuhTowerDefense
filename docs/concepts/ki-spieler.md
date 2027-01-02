@@ -28,6 +28,8 @@ python3 tools/ki_spieler.py --orte alle --profile normal
 VOGT_KI=profi build/fuh_tower_defense --level adorf   # beim Spielen zusehen
 ```
 
+Alle Läufe starten mit `--skip-scenes`: Zwischenszenen enden sofort und kosten keine Spielzeit.
+
 Eine Partie dauert zwei bis vier Minuten. Jede Partie steht danach als Zeile in `ki.jsonl`: je Nacht Leben, Türme, Mauern, Käufe, Leerlauf am Tag, Stürze von
 Wilma und Superkräfte. `VOGT_KI_SAAT` ändert den Zufall des Spielers; ganz gleich verlaufen zwei Partien trotzdem nicht immer.
 
