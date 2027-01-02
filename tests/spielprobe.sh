@@ -157,7 +157,7 @@ if grep -Eq "Never shown|Cannot (spawn|remove)|found no way" tutorial.log; then 
 start --pick wait:3,scene:skip,wait:30,hud:tutorial-skip,wait:30 | tee skip.log # wer es kennt, springt weiter
 grep -q "Travel: adorf" skip.log
 # Wilma geht bis an die Hauswand, nicht hindurch; die Kamera bleibt bei ihr und weicht dem Haus aus.
-start --pick key:h,go:68.9/22,wait:600,hero | tee house.log
+start --pick wait:3,scene:skip,wait:3,key:h,go:68.9/22,wait:600,hero | tee house.log
 grep -Eq "^Solid scenery: [1-9][0-9]{3,}" house.log
 grep -Eq "^Hero at 6[0-5]\.[0-9]+/[0-9.]+ standing, camera (2[6-9]|3[0-9])[0-9.]* m, [5-7][0-9.]* degrees, step [1-9]" house.log
 # Controller: Steuerkreuz rechts wählt Wilma, der linke Stick schickt sie los.
