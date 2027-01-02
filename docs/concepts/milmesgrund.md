@@ -6,19 +6,26 @@ Hier beginnt das Spiel. Einzeln starten: `build/fuh_tower_defense . --level milm
 
 ## Ablauf
 
-Plauen, heute. Wilma kommt vom Mittelaltermarkt zurück, das Wohnmobil steht noch auf der Straße. Dann reißt am Ende der Straße die
-Luft auf. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Ziel.
+Im Spiel heißt die Straße **Am Stillen Grund**. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Ziel.
 
-| Schritt | Aufgabe | Erledigt, wenn |
+| | Was geschieht | Erledigt, wenn |
 | --- | --- | --- |
+| Szene | **Traum und Garten:** die Frau im Nebel, der Trebuchet, Elsbeth, Herr Pfund, Jana | |
 | 1 | auf die Straße klicken | Wilma 5 m gelaufen ist |
 | 2 | Marktkiste öffnen | eine Kiste leer ist |
-| 3 | Armbrust bauen, der Riss geht auf | ein Turm steht |
-| 4 | Zaun bauen | ein Abschnitt steht |
-| 5 | Nacht starten | die Dämmerung beginnt; bis dahin wartet die Uhr |
-| 6 | sechs Untote abwehren | der Morgen kommt |
-| 7 | Wilma in den Riss schicken | Reise nach Adorf |
+| 3 | Armbrust zur Probe aufstellen | ein Turm steht |
+| 4 | Zaun für Herrn Pfund bauen | ein Abschnitt steht |
+| 5 | Nacht werden lassen | die Dämmerung beginnt; bis dahin wartet die Uhr |
+| Szene | **Der Riss bricht auf:** eine Gestalt kommt heraus und steht unter der Laterne | |
+| 6 | Untote abwehren | der Morgen kommt |
+| Szene | **Die Erscheinung:** Glocke, die Frau, Schatten, Vogt Heinrich | |
+| 7 | Wilma in den Riss schicken | sie ihn erreicht |
+| Szene | **Durch den Riss,** dann Adorf | |
 
+![Die Frau im Nebel erscheint im Riss](../images/prolog-erscheinung.jpg)
+
+- **Szenen:** `scenes/prolog-*.cinematic.json`, Auslöser in `assets/geschichte.json` (`film`), Worte in `texts/*/szenen.json`. Jede lässt sich überspringen.
+- **Darsteller:** `cast.hpp`. Tagsüber stehen Jana, Elsbeth und Herr Pfund auch im Spiel, nachts sind sie im Haus.
 - **Danach frisch:** Gold, Leben, Tag und Bauten beginnen in Adorf neu, nur die Erfahrung von Wilma kommt mit.
 - **Überspringen:** Knopf oben rechts.
 - **Code:** `tutorial.hpp`. Die Schritte ergeben sich aus dem Spielstand, darum stimmen sie auch nach dem Laden. Die Gegner stehen in
@@ -30,10 +37,6 @@ Luft auf. Ein Feld unter der Uhr sagt, was zu tun ist, ein Pfeil zeigt auf das Z
 
 Der Riss besteht aus drei Modellen an einer Stelle (`riftModel`: dunkler Grund, giftgrünes Licht, violetter Strudel), einem flackernden Licht und
 [Partikeln](effekte.md). Zwei Wirbel umkreisen ihn und ziehen Spuren. Beim Aufbrechen gibt es Wolke, Blitze und Donner (`rift.opens`).
-
-## Geplante Erzählung (noch nicht im Spiel)
-
-Wilma hat eine persönliche Verbindung zur Geschichte des Vogtlands. Im Morgenlicht erscheint im Riss eine ihr aus einem Familienbild vertraute Frau, weitere Stimmen und kurz eine fremde Silhouette. Sie hört einen Hilferuf und entscheidet sich, den Menschen jenseits des Risses zu helfen und die Ursache der Gefahr für ihre Straße zu finden. Die sieben Tutorialschritte bleiben gleich; kurze Sprechblasen und eine überspringbare Bildtafel ergänzen den siebten Schritt. Weder die Identität des Königs noch Wilmas wahre Herkunft werden vorweggenommen. Siehe [Story (Spoiler)](story.md#prolog-plauen-heute).
 
 ## Was echt ist und was nicht
 
