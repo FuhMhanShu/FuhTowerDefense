@@ -41,6 +41,11 @@ def steady(name, colour, size, rate, speed, life, *, spread, gravity, drag, grow
                         "wind": list(wind), "drag": drag, **({"blend": "alpha", "volume": volume, "heat": heat} if volume else {"blend": "additive", "streak": streak})}}
 
 
+def fire(height, strength=1.0, seconds=40):
+    """Räumliche Flamme mit flimmernder Luft auf der hohen Grafikstufe, sonst eine Partikelflamme."""
+    return {"id": "feuer", "kind": "fire", "start": 0, "end": seconds, "size": height, "intensity": strength}
+
+
 def flash(colour, intensity, size, seconds=.35):
     return {"id": "licht", "kind": "light", "start": 0, "end": seconds, "intensity": intensity, "size": size, "color": [*colour, 1],
             "intensityCurve": [[0, 1], [.3, .7], [1, 0]]}
@@ -106,7 +111,8 @@ EFFECTS = {
         burst("flamme", (1, .27, .035, .55), .75, 16, 2.8, .5, gravity=3.5, drag=.8, spread=.25, box=(.26, .5, .26), streak=.2, over=.45)]),
     "oil-fire": ("Brennendes Öl", [
         steady("qualm", (.34, .30, .29, .75), 3.6, 5, 2.6, 1.5, spread=.3, gravity=2.0, drag=.8, grow=1.0, box=(1.4, .3, 1.0), volume=4, heat=1.0),
-        steady("flammen", (1, .27, .035, .50), .7, 26, 4.4, .75, spread=.35, gravity=4.0, drag=.8, grow=0, box=(1.6, .1, 1.5), streak=.22)]),
+        steady("flammen", (1, .27, .035, .50), .7, 26, 4.4, .75, spread=.35, gravity=4.0, drag=.8, grow=0, box=(1.6, .1, 1.5), streak=.22),
+        fire(2.1, .6)]),
     "riss": ("Der Riss steht offen", [
         steady("nebel", (.30, .20, .42, .62), 4.2, 5, .9, 3.2, spread=.7, gravity=.05, drag=.6, grow=.9, box=(1.7, .25, 1.1), volume=3, wind=(0, 0, 0), seconds=600),
         steady("giftschein", (.36, 1, .16, .16), 1.5, 9, .5, 1.6, spread=.5, gravity=.5, drag=.8, grow=.5, box=(1.2, 3.4, .3), wind=(0, 0, 0), seconds=600),
