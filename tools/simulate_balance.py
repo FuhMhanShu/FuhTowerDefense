@@ -91,7 +91,7 @@ def partie(spiel, projekt, ort, taktik, wiederholung, messung):
     verlauf = []
     try:
         for tag in range(1, NAECHTE + 1):
-            lauf = subprocess.run([str(spiel), str(projekt), "--quality", "standard", "--language", "de", "--size", "320x180", "--level", ort, "--pick", nacht(taktik, tag)],
+            lauf = subprocess.run([str(spiel), str(projekt), "--skip-scenes", "--quality", "standard", "--language", "de", "--size", "320x180", "--level", ort, "--pick", nacht(taktik, tag)],
                                   capture_output=True, text=True, errors="replace", timeout=900, env={**os.environ, "FUHGAME_SAVE_DIR": str(ordner)})
             text = lauf.stdout + lauf.stderr
             if lauf.returncode:

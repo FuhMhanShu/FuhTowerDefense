@@ -51,7 +51,7 @@ class Scenes:
         path.write_text(json.dumps(data))
         shot = self.folder / "shot.ppm"
         options = [] if place == "studio" else ["--level", level]
-        run = subprocess.run([str(self.game), ".", *options, "--no-hud", "--size", f"{W}x{H}", "--screenshot", str(shot), "--pick", pick],
+        run = subprocess.run([str(self.game), ".", "--skip-scenes", *options, "--no-hud", "--size", f"{W}x{H}", "--screenshot", str(shot), "--pick", pick],
                              cwd=root, capture_output=True, text=True)
         path.write_text(before)
         if run.returncode:

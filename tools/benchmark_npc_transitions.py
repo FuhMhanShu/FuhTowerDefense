@@ -21,7 +21,7 @@ def run(binary, project, save, size, frames):
     env = {**os.environ, "XDG_DATA_HOME": str(save), "FUHGAME_SAVE_DIR": str(save / "games")}
     save.mkdir(parents=True, exist_ok=True)
     report = save / "benchmark.json"
-    cmd = [str(binary), str(project), "--quality", "standard", "--level", "adorf",
+    cmd = [str(binary), str(project), "--skip-scenes", "--quality", "standard", "--level", "adorf",
            "--size", size, "--pick", picks, "--benchmark", str(frames),
            "--benchmark-stages", "standard", "--report", str(report)]
     result = subprocess.run(cmd, env=env, text=True, capture_output=True, timeout=600)

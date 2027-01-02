@@ -19,20 +19,20 @@
      "eye": {
       "place": "ankunft",
       "offset": [
-       0.76,
-       2.3,
-       -6.2
+       2.76,
+       1.9,
+       3.2
       ]
      },
      "look": {
       "place": "ankunft",
       "offset": [
-       -0.14,
+       -0.44,
        1.2,
-       -0.2
+       -1.0
       ]
      },
-     "fov": 48,
+     "fov": 50,
      "ease": "smooth"
     },
     {
@@ -40,20 +40,20 @@
      "eye": {
       "place": "ankunft",
       "offset": [
-       0.36,
+       1.56,
        1.6,
-       -3.9
+       1.9
       ]
      },
      "look": {
       "place": "ankunft",
       "offset": [
-       -0.04,
+       -0.14,
        1.45,
-       -0.1
+       -0.3
       ]
      },
-     "fov": 38,
+     "fov": 40,
      "ease": "smooth"
     }
    ]
@@ -113,7 +113,7 @@
        -0.1
       ]
      },
-     "turn": 5
+     "turn": 170
     },
     {
      "at": 8000,
@@ -125,7 +125,7 @@
        -0.1
       ]
      },
-     "turn": 5
+     "turn": 170
     },
     {
      "at": 9500,
@@ -137,10 +137,26 @@
        -0.1
       ]
      },
-     "turn": -25
+     "turn": 225
     }
    ],
    "cycle": 2600
+  }
+ ],
+ "effects": [
+  {
+   "id": "effekt-schein",
+   "start": 0,
+   "end": 13000,
+   "effect": "fackelschein",
+   "point": {
+    "place": "ankunft",
+    "offset": [
+     0.76,
+     1.9,
+     1.0
+    ]
+   }
   }
  ],
  "cues": [

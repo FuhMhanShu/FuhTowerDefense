@@ -1,0 +1,1 @@
+{"formatVersion": 1, "name": "Fackelschein", "duration": 600, "layers": [{"id": "1-licht", "kind": "light", "start": 0, "end": 600, "intensity": 3.2, "size": 7, "color": [1, 0.62, 0.28, 1], "intensityCurve": [[0, 0.92], [0.2, 1], [0.37, 0.86], [0.55, 1], [0.76, 0.9], [1, 0.92]]}]}

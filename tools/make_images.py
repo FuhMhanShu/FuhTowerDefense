@@ -202,7 +202,7 @@ def furious(folder, every=100000):
 
 def built(folder, game, env, level, towers):
     """Spielstand, in dem Türme beliebiger Stufe stehen und alle Baupläne gefunden sind; `load` holt ihn. towers: Platz -> (Art, Stufe ab 0, Richtung)."""
-    subprocess.run([str(game.resolve()), ".", "--level", level, "--quality", "standard", "--pick", "wait:5,save,wait:5", "--screenshot", str(folder / "leer.ppm")], cwd=folder, capture_output=True, env=env, check=True)
+    subprocess.run([str(game.resolve()), ".", "--skip-scenes", "--level", level, "--quality", "standard", "--pick", "wait:5,save,wait:5", "--screenshot", str(folder / "leer.ppm")], cwd=folder, capture_output=True, env=env, check=True)
     file = next(Path(env["XDG_DATA_HOME"]).rglob("quick.json"))
     save = json.loads(file.read_text(encoding="utf-8"))
     state = save["game"]["modules"]["native.tower-defense"]
@@ -292,7 +292,7 @@ def main():
                 options = [o for o in options if not isinstance(o, dict)]
                 env["XDG_DATA_HOME"] = str(folder / f"save-{number}")
                 built(where, args.spiel, env, place.strip("+!*%~^$&@"), towers[0])
-            run = subprocess.run([str(args.spiel.resolve()), ".", *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
+            run = subprocess.run([str(args.spiel.resolve()), ".", *([] if any("scene:" in str(option) for option in options) else ["--skip-scenes"]), *level, "--screenshot", str(shot), *options], cwd=where, capture_output=True, text=True,
                                  env=env)
             if run.returncode or not shot.exists():
                 print(f"FEHLER {place} {options}\n{run.stdout[-600:]}{run.stderr[-600:]}", file=sys.stderr)

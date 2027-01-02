@@ -200,16 +200,18 @@ inline Poses beckon(float ph) {
     return p;
 }
 
-/// Der Klöppel der großen Glocke, liegend: dunkle Bronze, drei Kreuze auf dem Ballen.
+/// Der Klöppel der großen Glocke, liegend: dunkle Bronze auf drei Hölzern.
 inline fuhgl::render::MeshData clapper() {
     decltype(held::Gear::part) part;
     const Vec3 bronze{.34f, .25f, .13f}, worn{.62f, .46f, .20f};
-    part.cylinder({-.95f, .16f, 0}, {.45f, .17f, 0}, .055f, .085f, 10, bronze, true);
-    part.cylinder({.45f, .17f, 0}, {.60f, .18f, 0}, .085f, .185f, 12, bronze, true);
-    part.cylinder({.60f, .18f, 0}, {.80f, .18f, 0}, .185f, .185f, 12, worn, true);
-    part.cylinder({.80f, .18f, 0}, {.95f, .18f, 0}, .185f, .090f, 12, bronze, true);
-    part.cylinder({.95f, .18f, 0}, {1.15f, .17f, 0}, .060f, .050f, 10, bronze, true);
-    part.cylinder({-1.10f, .16f, -.06f}, {-1.10f, .16f, .06f}, .13f, .13f, 12, worn * .8f, true);
+    part.cylinder({-.95f, .26f, 0}, {.45f, .27f, 0}, .055f, .085f, 10, bronze, true);
+    part.cylinder({.45f, .27f, 0}, {.60f, .28f, 0}, .085f, .185f, 12, bronze, true);
+    part.cylinder({.60f, .28f, 0}, {.80f, .28f, 0}, .185f, .185f, 12, worn, true);
+    part.cylinder({.80f, .28f, 0}, {.95f, .28f, 0}, .185f, .090f, 12, bronze, true);
+    part.cylinder({.95f, .28f, 0}, {1.15f, .27f, 0}, .060f, .050f, 10, bronze, true);
+    part.cylinder({-1.10f, .26f, -.06f}, {-1.10f, .26f, .06f}, .13f, .13f, 12, worn * .8f, true);
+    for (const float x : {-.72f, .28f}) part.box({x, .05f, 0}, {.13f, .10f, .62f}, {.44f, .31f, .18f}); // liegt auf zwei Hölzern
+    part.box({.70f, .025f, 0}, {.13f, .05f, .62f}, {.44f, .31f, .18f});
     return std::move(part.data);
 }
 

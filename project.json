@@ -410,6 +410,10 @@
       "path": "effects/riss.vfx.json"
     },
     {
+      "id": "fackelschein",
+      "path": "effects/fackelschein.vfx.json"
+    },
+    {
       "id": "gruft-schein",
       "path": "effects/gruft-schein.vfx.json"
     },

@@ -44,7 +44,7 @@ def partie(spiel, projekt, ort, profil, saat, werte, modelle):
         if modelle and modelle.exists(): # spart zehn Sekunden Rechenzeit je Partie
             (ordner / "cache").mkdir()
             shutil.copy(modelle, ordner / "cache/models.bin")
-        lauf = subprocess.run([str(spiel), str(projekt), "--quality", "standard", "--language", "de", "--size", "320x180", "--level", ort, "--pick", "until:KI_fertig:100000,until:KI_fertig:100000"],
+        lauf = subprocess.run([str(spiel), str(projekt), "--skip-scenes", "--quality", "standard", "--language", "de", "--size", "320x180", "--level", ort, "--pick", "until:KI_fertig:100000,until:KI_fertig:100000"],
                               capture_output=True, text=True, errors="replace", timeout=3600, env={**os.environ, "VOGT_KI": profil, "VOGT_KI_SAAT": str(saat), "FUHGAME_SAVE_DIR": str(ordner)})
         zeile["naechte"], ende = lesen(lauf.stdout)
         if lauf.returncode: zeile["fehler"] = f"Abbruch {lauf.returncode}: {(lauf.stderr or lauf.stdout).strip()[-300:]}"

@@ -675,6 +675,7 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
             scene.film = in.line(json, path, "film", 40);
             if (json.contains("lines") || json.contains("picture")) in.fail(path + ".film", "verträgt sich nicht mit lines und picture");
         } else if (in.ok() && (!json.at("lines").isArray() || json.at("lines").arr.empty())) in.fail(path + ".lines", "braucht mindestens eine Zeile oder film");
+        if (in.ok() && scene.when == "last-night" && scene.film.empty()) in.fail(path + ".film", "nachts unterbricht der Kampf jedes Gespräch, nur ein Film hält die Zeit an");
         if (in.ok() && scene.film.empty())
             for (std::size_t k = 0; in.ok() && k < json.at("lines").arr.size(); ++k) {
                 const Json& line = json.at("lines").arr[k];

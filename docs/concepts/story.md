@@ -168,7 +168,7 @@ Die Kampagne gliedert sich in Prolog, Akt I (Adorf), Akt II (die Reise mit Glock
 | Kapitel | Ort | Thema | Teil der Glocke | Status |
 | --- | --- | --- | --- | --- |
 | Prolog | Plauen, heute | Der Riss | – | spielbar, inszeniert |
-| 1 | Adorf | Hoffnung | Klöppel | spielbar |
+| 1 | Adorf | Hoffnung | Klöppel | spielbar, inszeniert |
 | 2a | Syrau | Ursprung | Erz | spielbar |
 | 2b | Osterburg | Loyalität | Krone | spielbar |
 | 2c | Elsterberg | Wahrheit | Form | spielbar |
@@ -216,6 +216,10 @@ Hinter der Traumgestalt tritt eine zweite Gestalt in den Dunst des Risses: ein M
 Jana bleibt am Riss zurück. Sie verspricht, die Straße freizuhalten und die Erdstöße weiter zu beobachten. (Ankerin für den Epilog.) Danach beginnen Gold, Leben, Tag und Bauten in Adorf neu; nur Wilmas Erfahrung reist mit.
 
 ### Akt I: Adorf (Kapitel 1)
+
+Spielbar mit sechs Zwischenszenen (02.01.2027): Ankunft mit Marga, Leif und Heinrich (A1 und A2 in einem Film), Abstieg in die Gruft und Fund des Klöppels (A4), Gegenklang (A5), der gekrönte Tote zu Beginn der letzten Nacht, Aufbruch. Abweichung: Heinrich kennt Wilma ab Adorf als „Wilm vom Stillen Grund“, in der Osterburg begrüßt er sie deshalb wieder.
+
+![Der gekrönte Tote kommt in der letzten Nacht über den Markt](../images/adorf-gekroenter.jpg)
 
 **A1. Ankunft.** Wilma kommt durch den Riss und wird sofort von neugierigen Blicken umringt: ein Dorf, Palisaden, Dachschiefer-Gruben im Hintergrund, und Leute, die ein Walkürenkostüm noch nie gesehen haben. Der Bewohner Leif drängelt vor: Er hat in der Nacht davor die Untoten gesehen und in der Fremden mit dem Schwert die Rettung erkannt.
 
@@ -549,8 +553,10 @@ Alle Texte stehen in `assets/geschichte.json`, die englischen in `texts/en/gesch
 | `tutorial`, `tutorial-night`, `tutorial-end`, `tutorial-go` | Prolog: Anfang, Beginn der Nacht, Morgen danach, Wilma am Riss |
 | `arrival`, `held` | erster Tag im Ort, Ort gehalten |
 | `cellar`, `cellar-done` | im Dungeon, Anführer besiegt |
+| `clapper` | mit dem Klöppel zurück am Tag |
 | `parts`, `bell` | alle fünf Teile gefunden, Glocke gegossen |
 | `moss`, `stump-1` bis `stump-3` | erster Ort gehalten, so viele Stümpfe gezeichnet |
+| `last-night` | die letzte Nacht beginnt, nur als `film` |
 | `last-day`, `king-0` bis `king-2` | Tag vor der letzten Nacht, Zurufe des Königs mitten im Kampf (je eine Zeile) |
 | `finale`, `release`, `horn` | Plauen gehalten, gewähltes Ende |
 
