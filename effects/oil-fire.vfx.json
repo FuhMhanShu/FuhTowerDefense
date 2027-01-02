@@ -81,6 +81,14 @@
         "blend": "additive",
         "streak": 0.22
       }
+    },
+    {
+      "id": "3-feuer",
+      "kind": "fire",
+      "start": 0,
+      "end": 40,
+      "size": 2.1,
+      "intensity": 0.6
     }
   ]
 }

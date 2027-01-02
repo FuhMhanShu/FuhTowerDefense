@@ -10,7 +10,7 @@ Kugel aus Rauschen durchleuchtet, glüht zuerst und kühlt zu Rauch ab.
 | Effekt | Wo | Teile |
 | --- | --- | --- |
 | `barrel-blast` | Ölfass | Feuerball, Rauch, Glut, Lichtblitz |
-| `oil-fire`, `flames` | Ölgraben, Pfütze, brennende Untote | Qualm und Funken, dazu leuchtende Flammenzungen als Modell |
+| `oil-fire`, `flames` | Ölgraben, Pfütze, brennende Untote | Qualm und Funken, dazu leuchtende Flammenzungen als Modell; am Öl auf hoher Stufe räumliche Flammen mit flimmernder Luft, sonst eine Partikelflamme |
 | `catapult-hit`, `stone-hit` | Katapult, Rollstein, Werfer | Staubwolke, Brocken |
 | `plague-hit` | Seuchenträger platzt | Giftwolke, Spritzer |
 | `magic-hit`, `frost-hit` | Türme Magie und Frost | Kern, Druckwelle, Funken, aufsteigende Lichter; Nebel, Reifring, Splitter, Schnee; dazu das Modell |
