@@ -320,7 +320,7 @@ inline fuhgame::project::NativeSystem system() {
                     registry.each<runtime::Lookout>([&](entity::Entity, const runtime::Lookout& lookout) {
                         for (const auto& foe : lookout.seen) where << ' ' << foe.id << '@' << std::lround(foe.feet.x) << '/' << std::lround(foe.feet.z);
                     });
-                    std::cout << "KI-Haenger " << currentLevel(registry).id << " Nacht " << clock.day << " seit " << int(one.time - one.dusk) << " s:" << where.str() << std::endl;
+                    std::cout << "KI-Haenger {\"ort\":\"" << currentLevel(registry).id << "\",\"tag\":" << clock.day << ",\"sekunden\":" << int(one.time - one.dusk) << ",\"wer\":\"" << where.str() << "\"}" << std::endl;
                     if (one.time - one.dusk > 2.0 * longNight) {
                         one.finished = true;
                         report("KI-Ende", registry, one, ",\"ergebnis\":\"haengt\"");
