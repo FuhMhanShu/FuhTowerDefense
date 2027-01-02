@@ -125,12 +125,6 @@
    "teaches": "witch"
   },
   {
-   "id": "wegelagerer",
-   "when": "road",
-   "film": "wegelagerer",
-   "teaches": "highwayman"
-  },
-  {
    "id": "adorf-gegenklang",
    "when": "clapper",
    "place": "adorf",
@@ -726,6 +720,12 @@
      "Eben. Die Bank vor der Hütte gehört Euch. Wenn unten alles zu laut wird, wisst Ihr jetzt, wohin."
     ]
    ]
+  },
+  {
+   "id": "wegelagerer",
+   "when": "road",
+   "film": "wegelagerer",
+   "teaches": "highwayman"
   },
   {
    "id": "moosmann-ruf",

@@ -1,5 +1,4 @@
 {
- "film.vorspann": "The Call of the Ancestors",
  "film.frau": "The woman in the mist",
  "film.prolog-garten.1": "Wilma. Great tasks still lie ahead of you.",
  "film.prolog-garten.2": "That dream again. Who are you?",
@@ -83,5 +82,6 @@
  "film.wegelagerer.4": "Then you know what I do to people who stand in my way.",
  "film.wegelagerer.5": "Ha! Put the knives away. I like her.",
  "film.wegelagerer.6": "The dead carry no gold. So I will show you how to rob them anyway.",
- "film.wegelagerer.7": "And my purse? I would like that back."
+ "film.wegelagerer.7": "And my purse? I would like that back.",
+ "film.vorspann": "The Call of the Ancestors"
 }
