@@ -381,6 +381,9 @@ def main():
     on_street("tower-slot-1", "tower_slot", 172, 7.4)
     on_street("tower-slot-2", "tower_slot", 187, -7.4)
     for name, aside in (("wall-1", -7.), ("wall-2", 0.), ("wall-4", 7.)): on_street(name, "wall_section", 203, aside)
+    # Zwischenszenen (scenes/prolog-*.cinematic.json) und die Nachbarn im Tutorial
+    for name, x, z, turn in (("garten", 54, 14, 0), ("zaun", 45.2, -1.4, 225), ("laterne", -40.8, 94.1, 0), ("nachbarin", 51.2, 6.6, 45), ("freundin", 54.7, 13.1, 70), ("abschied", -47.9, 95., 130)):
+        place(name, "waypoint", x, z, turn)
     for i, (name, up) in enumerate((("ziel", .6), ("chest-1", 1.8), ("tower-slot-1", 1.4), ("wall-2", 2.4), ("riss", 8.2)), 1): # Pfeil des Tutorials
         x, y, z = next(o["transform"]["translation"] for o in objects if o["id"] == name)
         place(f"zeiger-{i}", "waypoint", x, z)
@@ -388,7 +391,8 @@ def main():
     spots = [(o["transform"]["translation"][0], o["transform"]["translation"][2], 4.2 if "slot" in o["id"] or o["id"] == "base" else 2.6) for o in objects]
     paving, gates = make_paving(src, street, rings)
     garden, plants = make_scenery(src, street, rings, woods, spots, gates)
-    scenery = [{"model": p["model"], "x": p["x"], "z": p["z"], "turn": 0} for p in paving] + [{"model": g["model"] + part, "x": g["x"], "z": g["z"], "turn": 0} for g in groups for part in ("", "-dach") if not part or any(steep(f, .985 if h["red"] or h["kind"] == "haus" else .93) for h in g["houses"] for f in h["roofs"])] + garden
+    scenery = [{"model": p["model"], "x": p["x"], "z": p["z"], "turn": 0} for p in paving] + [{"model": g["model"] + part, "x": g["x"], "z": g["z"], "turn": 0} for g in groups for part in ("", "-dach") if not part or any(steep(f, .985 if h["red"] or h["kind"] == "haus" else .93) for h in g["houses"] for f in h["roofs"])] + garden + [
+        {"model": "belagerung-blide-1", "x": 56.6, "z": 15.6, "turn": 55}, {"model": "belagerung-schutzwand-1", "x": 52.2, "z": 18.6, "turn": 150}]  # Wilmas Großprojekt
     (ROOT / "assets/geo/milmesgrund_haeuser.json").write_text(json.dumps({"attribution": SOURCE, "groups": groups, "paving": paving}, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     say = lambda text: {"do": "message", "text": text}
     level = {

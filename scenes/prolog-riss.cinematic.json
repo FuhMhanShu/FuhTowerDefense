@@ -1,0 +1,631 @@
+{
+ "formatVersion": 1,
+ "name": "Prolog: Der Riss",
+ "duration": 39000,
+ "holdWorld": true,
+ "skippable": true,
+ "hideHero": true,
+ "bars": 0.1,
+ "release": 1500,
+ "shots": [
+  {
+   "id": "bild-stille",
+   "start": 0,
+   "end": 7000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       5,
+       3.6,
+       -7
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -10,
+       1,
+       14
+      ]
+     },
+     "fov": 46,
+     "ease": "smooth"
+    },
+    {
+     "at": 7000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       3.2,
+       2.5,
+       -4.6
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       -8,
+       1.2,
+       12
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-aufriss",
+   "start": 7000,
+   "end": 15500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       13,
+       2.2,
+       -15
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       0,
+       3.6,
+       0
+      ]
+     },
+     "fov": 46,
+     "ease": "linear"
+    },
+    {
+     "at": 1500,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       13,
+       2.2,
+       -15
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       0,
+       3.6,
+       0
+      ]
+     },
+     "fov": 46,
+     "ease": "smooth"
+    },
+    {
+     "at": 8500,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       9,
+       1.5,
+       -10.5
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     "fov": 42,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-gestalt",
+   "start": 15500,
+   "end": 23500,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       6.5,
+       1.1,
+       -9.5
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       0.5,
+       1.5,
+       -0.5
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 8000,
+     "eye": {
+      "place": "riss",
+      "offset": [
+       7.4,
+       1.3,
+       -8.6
+      ]
+     },
+     "look": {
+      "place": "riss",
+      "offset": [
+       2.6,
+       1.4,
+       -3.2
+      ]
+     },
+     "fov": 36,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-laterne",
+   "start": 23500,
+   "end": 29000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "laterne",
+      "offset": [
+       -0.9,
+       1.4,
+       -4.6
+      ]
+     },
+     "look": {
+      "place": "laterne",
+      "offset": [
+       -0.9,
+       1.5,
+       -0.4
+      ]
+     },
+     "fov": 38,
+     "ease": "smooth"
+    },
+    {
+     "at": 5500,
+     "eye": {
+      "place": "laterne",
+      "offset": [
+       -0.7,
+       1.45,
+       -3.3
+      ]
+     },
+     "look": {
+      "place": "laterne",
+      "offset": [
+       -0.5,
+       1.55,
+       -0.6
+      ]
+     },
+     "fov": 34,
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "id": "bild-wilma",
+   "start": 29000,
+   "end": 39000,
+   "blend": 0,
+   "keys": [
+    {
+     "at": 0,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -2.6,
+       1.2,
+       3.4
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       0.1,
+       1.35,
+       0
+      ]
+     },
+     "fov": 40,
+     "ease": "smooth"
+    },
+    {
+     "at": 10000,
+     "eye": {
+      "place": "held",
+      "offset": [
+       -1.7,
+       1.35,
+       2.5
+      ]
+     },
+     "look": {
+      "place": "held",
+      "offset": [
+       0.1,
+       1.5,
+       0
+      ]
+     },
+     "fov": 34,
+     "ease": "smooth"
+    }
+   ]
+  }
+ ],
+ "fades": [
+  {
+   "id": "blende-auf",
+   "start": 0,
+   "end": 1200,
+   "from": 1,
+   "to": 0
+  },
+  {
+   "id": "blende-blitz",
+   "start": 7300,
+   "end": 7700,
+   "from": 0,
+   "to": 0.85,
+   "color": [
+    0.8,
+    1.0,
+    0.7
+   ]
+  },
+  {
+   "id": "blende-blitz-aus",
+   "start": 7700,
+   "end": 8700,
+   "from": 0.85,
+   "to": 0,
+   "color": [
+    0.8,
+    1.0,
+    0.7
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "id": "zeile-1",
+   "start": 1600,
+   "end": 5600,
+   "kind": "subtitle",
+   "speaker": "Jana",
+   "text": "film.prolog-riss.1"
+  },
+  {
+   "id": "zeile-2",
+   "start": 29400,
+   "end": 32200,
+   "kind": "subtitle",
+   "speaker": "Jana",
+   "text": "film.prolog-riss.2"
+  },
+  {
+   "id": "zeile-3",
+   "start": 32600,
+   "end": 35400,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.prolog-riss.3"
+  },
+  {
+   "id": "zeile-4",
+   "start": 35700,
+   "end": 38600,
+   "kind": "subtitle",
+   "speaker": "Wilma",
+   "text": "film.prolog-riss.4"
+  }
+ ],
+ "actors": [
+  {
+   "id": "figur-wilma",
+   "start": 0,
+   "end": 39000,
+   "model": "hero-idle",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       0,
+       0,
+       0
+      ]
+     },
+     "turn": 149
+    }
+   ],
+   "cycle": 2600
+  },
+  {
+   "id": "figur-jana",
+   "start": 0,
+   "end": 39000,
+   "model": "jana",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "held",
+      "offset": [
+       1.9,
+       0,
+       -1.2
+      ]
+     },
+     "turn": 150
+    }
+   ],
+   "cycle": 3200
+  },
+  {
+   "id": "figur-riss",
+   "start": 7500,
+   "end": 39000,
+   "model": "riss",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "riss",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "turned": true
+     }
+    }
+   ],
+   "cycle": 1714
+  },
+  {
+   "id": "figur-licht",
+   "start": 7500,
+   "end": 39000,
+   "model": "riss-licht",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "riss",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "turned": true
+     }
+    }
+   ],
+   "cycle": 1714
+  },
+  {
+   "id": "figur-strudel",
+   "start": 7500,
+   "end": 39000,
+   "model": "riss-strudel",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "riss",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "turned": true
+     }
+    }
+   ],
+   "cycle": 1714
+  },
+  {
+   "id": "figur-toter",
+   "start": 15800,
+   "end": 23500,
+   "model": "zombie-farmer",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "riss",
+      "offset": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "at": 7700,
+     "point": {
+      "place": "riss",
+      "offset": [
+       4.6,
+       0,
+       -5.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "figur-toter-2",
+   "start": 23500,
+   "end": 29000,
+   "model": "zombie-farmer",
+   "repeat": true,
+   "ground": true,
+   "keys": [
+    {
+     "at": 0,
+     "point": {
+      "place": "laterne",
+      "offset": [
+       -4.2,
+       0,
+       2.6
+      ]
+     }
+    },
+    {
+     "at": 4200,
+     "point": {
+      "place": "laterne",
+      "offset": [
+       -0.4,
+       0,
+       -0.6
+      ]
+     }
+    },
+    {
+     "at": 5500,
+     "point": {
+      "place": "laterne",
+      "offset": [
+       -0.4,
+       0,
+       -0.6
+      ]
+     },
+     "turn": 0
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "effekt-auf",
+   "start": 7400,
+   "end": 12000,
+   "effect": "riss-auf",
+   "point": {
+    "place": "riss",
+    "offset": [
+     0,
+     3.5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "effekt-dunst",
+   "start": 7600,
+   "end": 39000,
+   "effect": "riss",
+   "point": {
+    "place": "riss",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "effekt-wirbel",
+   "start": 8000,
+   "end": 39000,
+   "effect": "riss-wirbel",
+   "point": {
+    "place": "riss",
+    "offset": [
+     1.2,
+     3.6,
+     0
+    ]
+   }
+  },
+  {
+   "id": "effekt-wirbel-2",
+   "start": 8000,
+   "end": 39000,
+   "effect": "riss-wirbel-violett",
+   "point": {
+    "place": "riss",
+    "offset": [
+     -1.2,
+     4.4,
+     0
+    ]
+   }
+  }
+ ],
+ "cues": [
+  {
+   "id": "c0",
+   "at": 0,
+   "kind": "music",
+   "name": "nacht",
+   "fade": 2.0
+  },
+  {
+   "id": "c1",
+   "at": 7300,
+   "kind": "sound",
+   "name": "rift.opens",
+   "place": "riss"
+  },
+  {
+   "id": "c2",
+   "at": 18000,
+   "kind": "sound",
+   "name": "voice",
+   "place": "riss"
+  },
+  {
+   "id": "c3",
+   "at": 26500,
+   "kind": "sound",
+   "name": "voice",
+   "place": "laterne"
+  }
+ ]
+}

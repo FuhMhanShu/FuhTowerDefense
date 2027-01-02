@@ -10,6 +10,7 @@
 #include "held.hpp"
 #include "loot.hpp"
 #include "slots.hpp"
+#include "story.hpp"
 #include "texts.hpp"
 #include "walls.hpp"
 
@@ -30,6 +31,8 @@ struct Tutorial {
     int step = Walk;
     double time = 0.0;
     bool leaving = false, opened = false;
+    bool going = false;                 ///< Wilma steht am Riss und will hinüber
+    int folk = -1;                      ///< welche Nachbarn gerade dastehen: 0 Nachmittag, 1 Nacht, 2 Morgen
     fuhgl::math::Vec3 start{};
     bool placed = false;
 };
@@ -151,6 +154,7 @@ inline fuhgame::project::NativeSystem tutorialSystem() {
     using namespace fuhgame;
     struct Pointer { std::string at; };
     struct RiftSwirl { float phase = 0.f; };
+    struct Neighbour { double speed = 5.0; }; // Bilder je Sekunde
     return {{"tower-defense.tutorial", entity::Phase::Fixed, 0, {entity::ComponentAccess::write<Tutorial>()}},
             [](entity::Registry& registry, const entity::SystemStep& step) {
                 if (!onTutorial(registry)) return;
@@ -183,7 +187,25 @@ inline fuhgame::project::NativeSystem tutorialSystem() {
                 const std::array<bool, Tutorial::Leave> done{walked || chest || tower, chest || tower, tower, wall || fighting, fighting || later, later};
                 while (now.step < Tutorial::Leave && done[std::size_t(now.step)]) ++now.step;
 
-                if (now.step >= Tutorial::Tower && !now.opened) { // der Riss geht auf
+                const Story story = currentStory(registry);
+                const int folk = later ? 2 : fighting ? 1 : 0;
+                if (now.folk != folk && (folk == 0 ? told(story, "tutorial") : folk == 1 || told(story, "tutorial-end"))) { // wer draußen ist, solange kein Film läuft
+                    now.folk = folk;
+                    std::vector<entity::Entity> gone;
+                    registry.each<Neighbour>([&](entity::Entity entity, const Neighbour&) { gone.push_back(entity); });
+                    for (const auto entity : gone) registry.destroy(entity);
+                    const auto stands = [&](const char* at, const char* model, double speed) {
+                        const auto one = registry.create();
+                        registry.emplace<Neighbour>(one, Neighbour{speed});
+                        registry.emplace<runtime::Prop>(one, runtime::Prop{at, model});
+                    };
+                    if (folk == 0) stands("nachbarin", "jana", 5.0), stands("freundin", "elsbeth", 5.0), stands("zaun", "pfund-hammer", 17.0);
+                    if (folk == 2) stands("abschied", "jana", 5.0);
+                }
+                registry.each<Neighbour>([&](entity::Entity entity, const Neighbour& who) {
+                    if (auto* prop = registry.get<runtime::Prop>(entity)) prop->frame = std::size_t(now.time * who.speed) % 16;
+                });
+                if (now.step >= Tutorial::Fight && !now.opened && told(story, "tutorial-night")) { // der Riss ist offen; wie er aufbricht, zeigt der Film
                     now.opened = true;
                     const auto tear = registry.create();
                     registry.emplace<runtime::Prop>(tear, runtime::Prop{rift, rift});
@@ -203,10 +225,6 @@ inline fuhgame::project::NativeSystem tutorialSystem() {
                         const auto swirl = registry.create();
                         registry.emplace<runtime::LastingEffect>(swirl, runtime::LastingEffect{rift, i ? "riss-wirbel-violett" : "riss-wirbel", {}, false});
                         registry.emplace<RiftSwirl>(swirl, RiftSwirl{float(i) * 3.1415927f});
-                    }
-                    if (!later) {
-                        registry.emplace<runtime::PlaySound>(registry.create(), runtime::PlaySound{"rift.opens", rift, {}});
-                        registry.emplace<runtime::LastingEffect>(registry.create(), runtime::LastingEffect{rift, "riss-auf", {0.f, 3.5f, 0.f}, true});
                     }
                 }
                 registry.each<RiftSwirl>([&](entity::Entity entity, RiftSwirl& swirl) {
@@ -236,9 +254,10 @@ inline fuhgame::project::NativeSystem tutorialSystem() {
                 registry.each<HeroAtDoor>([&](entity::Entity entity, HeroAtDoor& at) {
                     if (at.door != rift) return;
                     reached.push_back(entity);
-                    go = go || now.step == Tutorial::Leave;
+                    now.going = now.going || now.step == Tutorial::Leave;
                 });
                 for (const auto entity : reached) registry.destroy(entity);
+                go = go || (now.going && told(story, "tutorial-go"));
                 if (go && !now.leaving) {
                     now.leaving = true;
                     registry.emplace<runtime::TravelRequest>(registry.create(), runtime::TravelRequest{afterTutorial, "", true});

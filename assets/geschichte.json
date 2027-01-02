@@ -81,34 +81,22 @@
   {
    "id": "prolog",
    "when": "tutorial",
-   "lines": [
-    [
-     "jana",
-     "Du siehst aus, als kämst du aus einem Märchen. War der Markt so schlimm?"
-    ],
-    [
-     "wilma",
-     "Frag nicht. Drei Tage Regen und ein Ritter mit Funkgerät. Hast du das Beben gespürt?"
-    ]
-   ]
+   "film": "prolog-garten"
+  },
+  {
+   "id": "prolog-nacht",
+   "when": "tutorial-night",
+   "film": "prolog-riss"
   },
   {
    "id": "prolog-ende",
    "when": "tutorial-end",
-   "lines": [
-    [
-     "wilma",
-     "Hörst du die Glocke? Da drüben ist jemand. Die Frau im Dunst sieht aus wie auf unserem Familienbild."
-    ],
-    [
-     "jana",
-     "Du weißt nicht, was da drüben ist."
-    ],
-    [
-     "wilma",
-     "Nein. Aber ich weiß, wer hinter mir steht."
-    ]
-   ]
+   "film": "prolog-morgen"
+  },
+  {
+   "id": "prolog-hinein",
+   "when": "tutorial-go",
+   "film": "prolog-hinein"
   },
   {
    "id": "adorf-ankunft",

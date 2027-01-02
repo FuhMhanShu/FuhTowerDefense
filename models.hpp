@@ -3,6 +3,7 @@
 
 #include "abgang.hpp"
 #include "materials.hpp"
+#include "cast.hpp"
 #include "folk.hpp"
 #include "dragon.hpp"
 #include "heromodel.hpp"
@@ -108,7 +109,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     auto frames13 = job([] { return props::chestFrames(); });
     struct Siege { siege::Frames walk, die, attack, fly; };
     auto engine = job([] { const auto crew = siege::crewBody(); return Siege{siege::walkFrames(crew), siege::dieFrames(crew), siege::throwFrames(crew), siege::flyFrames(crew)}; });
-    auto figures = job(undead::models), others = job(nachtvolk::models), legends = job(sagen::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models);
+    auto figures = job(undead::models), others = job(nachtvolk::models), legends = job(sagen::models), players = job(band::models), heroes = job(held::models), folk = job(folk::models), actors = job(cast::models);
     auto homes = job(siedlung::groups);
     const auto keep = tower::mesh(), keep2 = tower::mesh(1), keep3 = tower::mesh(2), keep4 = tower::mesh(3), keep5 = tower::mesh(4);
     const auto castle = props::baseParts();
@@ -298,6 +299,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     for (auto& model : powermodels::models()) models.push_back(std::move(model));
     for (auto& model : storyart::models()) models.push_back(std::move(model));
     for (auto& model : folk.get()) models.push_back(std::move(model));
+    for (auto& model : actors.get()) models.push_back(std::move(model));
     // Siedlung von heute (Level „Am Milmesgrund“), siehe siedlung.hpp und vorstadt.hpp
     for (auto& group : homes.get()) {
         models.push_back(Model{group.name, {std::move(group.rest)}, 0.f, std::move(group.plaster), group.name.rfind("pflaster-", 0) == 0 ? "brick" : "plaster"});

@@ -168,7 +168,7 @@ inline fuhgame::project::NativeSystem daySystem() {
                     clock.phase = Phase::Night, clock.time = 0.0;
 
                 auto& light = registry.get<runtime::Daylight>(state)->level;
-                const float target = clock.phase == Phase::Day ? 1.f : clock.phase == Phase::Dusk ? 0.45f : 0.f;
+                const float target = clock.phase == Phase::Day ? 1.f : clock.phase == Phase::Dusk ? (tutorialNights ? 0.f : 0.45f) : 0.f; // im Prolog ist es schon dunkel, wenn der Riss aufbricht
                 const float change = float(step.seconds) / 4.f; // fließender Wechsel
                 light += std::clamp(target - light, -change, change);
                 auto& sky = *registry.get<runtime::Daylight>(state);

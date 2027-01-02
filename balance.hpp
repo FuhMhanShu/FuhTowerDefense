@@ -657,7 +657,7 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
     for (std::size_t i = 0; in.ok() && i < root.at("scenes").arr.size(); ++i) {
         const Json& json = root.at("scenes").arr[i];
         const std::string path = "scenes[" + std::to_string(i) + "]";
-        allowed(json, path, {"id", "when", "place", "title", "picture", "part", "choice", "lines"});
+        allowed(json, path, {"id", "when", "place", "title", "picture", "part", "choice", "lines", "film"});
         Scene scene;
         scene.id = in.line(json, path, "id", 40);
         scene.when = in.line(json, path, "when", 40);
@@ -671,8 +671,11 @@ inline bool readStory(const fuhglgraphics::io::Json& root, std::string& error) {
             found.insert(scene.part);
         }
         scene.choice = in.ok() && json.contains("choice") && json.at("choice").boolean;
-        if (in.ok() && (!json.at("lines").isArray() || json.at("lines").arr.empty())) in.fail(path + ".lines", "braucht mindestens eine Zeile");
-        if (in.ok())
+        if (in.ok() && json.contains("film")) { // die Worte stehen in der Zwischenszene
+            scene.film = in.line(json, path, "film", 40);
+            if (json.contains("lines") || json.contains("picture")) in.fail(path + ".film", "verträgt sich nicht mit lines und picture");
+        } else if (in.ok() && (!json.at("lines").isArray() || json.at("lines").arr.empty())) in.fail(path + ".lines", "braucht mindestens eine Zeile oder film");
+        if (in.ok() && scene.film.empty())
             for (std::size_t k = 0; in.ok() && k < json.at("lines").arr.size(); ++k) {
                 const Json& line = json.at("lines").arr[k];
                 const std::string here = path + ".lines[" + std::to_string(k) + "]";
