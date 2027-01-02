@@ -45,7 +45,7 @@ grep -Eq "[1-9][0-9]* plants in view as impostors" smoke.log
 grep -q "Native HUD: Tag 1 " smoke.log
 python3 -c "from PIL import Image; Image.open('smoke.ppm').save('smoke.png')"
 # Der Film vom Programmstart, wie ihn das Pausemenü unter "Szenen" zeigt.
-VOGT_SZENE=vorspann run --once --size 640x360 --ticks 1 --pick wait:60 --screenshot film.ppm | tee film.log
+VOGT_SZENE=vorspann timeout 150 build/fuh_tower_defense klein --quality standard --level adorf --once --size 640x360 --ticks 1 --pick wait:60 --screenshot film.ppm 2>&1 | tee film.log
 grep -q "^Cinematic: vorspann" film.log
 python3 -c "from PIL import Image, ImageStat; assert min(ImageStat.Stat(Image.open('film.ppm').convert('L')).stddev) > 20, 'Film bleibt dunkel'"
 # Am Tag keine Zombies.
