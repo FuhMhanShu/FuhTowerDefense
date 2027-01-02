@@ -38,10 +38,16 @@ Beute, die das Bauen beschleunigt: Ein Bausatz stellt die vorderste Baustelle so
 - **Fundorte:** `build.kitsPerLair` (je Lager, im hintersten einer mehr) und `build.kitChest` (jede wievielte Truhe im Land) in `balance.json`.
 - **Kaufen** kann man sie nicht, sonst wäre Gold wieder gleich Bauzeit.
 
+## Minikarte
+
+Gewünscht am 01.01.2027. Die Engine zeichnet (`hud::HudMap`), das Spiel sagt, was darauf steht.
+
+- **Zustand und Alarme:** `minimap.hpp`. Ein Alarm beginnt, wenn ein Bauwerk Kraft oder der Ort Leben verliert, und dauert 5 Sekunden, bei Zerstörung 10.
+- **Marken, Farben, Sichtweiten:** `miniMapHud()` in `hud.hpp`.
+- **Nicht dabei:** Dungeons, das offene Land und das Tutorial. Häuser versperren keine Sicht.
+
 ## Offen
 
-- **Minikarte** (gewünscht 01.01.2027): zeigt Gegner nur, wenn ein Turm, Wilma oder ein anderer Verbündeter sie sieht, und hebt Kritisches hervor: Bresche,
-  beworfener Turm, Angriff auf die Basis. Die Engine bekommt dafür eine neutrale Karte im HUD, was sie zeigt, entscheidet das Spiel.
 - Prüfen mit echten Spielern und auf dem Pi 5
 
 **Schutzrechte:** nicht prüfpflichtig, Spielregeln, Zeitgeber und eigene Modelle ohne fremde Bestandteile.

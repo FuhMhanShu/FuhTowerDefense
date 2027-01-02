@@ -1,6 +1,7 @@
 // Bauzeit (bau.hpp) und zweite Angriffsseite (enemies.hpp): reine Rechnung, ohne Spiel.
 #include "../balance.hpp"
 #include "../bau.hpp"
+#include "../minimap.hpp"
 
 #include <iostream>
 
@@ -39,6 +40,19 @@ int main() {
     check(useKit(kits) == "tower-slot-1", "der Bausatz nimmt die vorderste Baustelle");
     const auto ready = stepWorks(kits, .01f, nobody);
     check(ready.size() == 1 && ready[0].id == "tower-slot-1" && kits.all.size() == 1 && kits.at("wall-1")->done < 2.f, "nur diese ist fertig");
+
+    // Minikarte: nur wer Kraft verliert, schlägt Alarm; er vergeht von selbst
+    MiniMap map;
+    map.look("wall-1", 10.f), map.look("wall-1", 12.f);
+    check(map.alarm.empty(), "Bauen ist kein Alarm");
+    map.look("wall-1", 11.f);
+    check(map.alarm.count("wall-1") == 1, "ein Treffer schon");
+    map.step(MiniMap::alarmSeconds + .1f);
+    check(map.alarm.empty(), "der Alarm vergeht");
+    map.size = 2;
+    MiniMap seen;
+    readKept(writeKept(map), seen);
+    check(seen.size == 2, "die gewählte Größe bleibt");
 
     // Dauern steigen mit der Stufe
     check(buildSeconds("tower-slot-1", 0) > 0.f && buildSeconds("tower-slot-1", 4) > buildSeconds("tower-slot-1", 0) && buildSeconds("wall-1", 2) > buildSeconds("wall-1", 0), "höhere Stufen dauern länger");
