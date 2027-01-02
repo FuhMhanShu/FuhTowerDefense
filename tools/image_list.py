@@ -153,8 +153,9 @@ def pictures():
     add("horde", scene("adorf", ",".join(twice(f"wall-{i}", times=3) for i in range(1, 6)), "key:n", "wait:5400", "look:-34/0:34", "view:34/50/45", full=True), size=(1280, 720))
     add("zombie-katapult", scene("elsterberg", twice("wall-1", "wall-2", "wall-4", "wall-5", times=3), twice("wall-3"), twice("tower-slot-1", times=4), "key:n", "wait:3174",
                                  "look:14.5/67.5:25", "view:17/64/48", siege=True, extra=("--ticks", "1")), size=(1280, 720))
-    oil = ",".join(twice(f"ditch-{i}", times=3) for i in (1, 2, 4, 5)) + "," + ",".join(twice(f"wall-{i}") for i in range(1, 6)) + ",wall-3"
-    add("feuer", scene("adorf", oil, "key:n", "wait:3300", "ditch-2,ditch-4", "wait:75", "key:h", "look:-32/4:60", "view:30/262/15", full=True, extra=("--size", "1280x720")), size=(1280, 720))
+    first, second = ",".join(twice(f"ditch-{i}") for i in (1, 2, 4, 5)), ",".join(f"ditch-{i},wait:5,ditch-{i}" for i in (1, 2, 4, 5))
+    oil = f"{first},wait:2400,{second},wait:2400"  # eine Baustelle nimmt nichts an
+    add("feuer", scene("adorf", oil, "key:n", "wait:900", "ditch-2,ditch-4", "wait:75", "look:-32/4:60", "view:30/262/15", full=True, extra=("--size", "1280x720")), size=(1280, 720))
     add("druckwelle", scene("adorf", "barrel-3,barrel-3,barrel-4,barrel-4", "key:n", "wait:2690", "barrel-3", "wait:26", "look:barrel-3:22", "view:26/50/45", full=True, extra=("--ticks", "1")), size=(1280, 720))
     look = ("key:n,wait:3140,key:h", "look:-67/3:27", "view:36/20/52")
     for name, kind, path in (("salve", 0, 0), ("scharfschuetze", 0, 1), ("feuerkugeln", 1, 0), ("hagelschlag", 1, 1)):

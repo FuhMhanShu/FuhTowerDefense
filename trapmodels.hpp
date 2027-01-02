@@ -178,15 +178,15 @@ inline std::vector<fuhgl::render::MeshData> bodyFlames(int count = 9) {
     }
     return frames;
 }
-/// Brennende Fläche als Schleife: ein Streifen (`halfX`, `halfZ`) oder eine runde Pfütze (`halfZ` 0).
-inline std::vector<fuhgl::render::MeshData> burningGround(float halfX, float halfZ, int tongues, float high, int count = 10) {
+/// Brennende runde Pfütze als Schleife.
+inline std::vector<fuhgl::render::MeshData> burningPuddle(float radius, int tongues, float high, int count = 10) {
     std::vector<fuhgl::render::MeshData> frames;
     for (int k = 0; k < count; ++k) {
         Kit m;
-        if (halfZ <= 0.f) m.add(kit::ball({0, .02f, 0}, {halfX, .06f, halfX}), {.05f, .035f, .045f});
+        m.add(kit::ball({0, .02f, 0}, {radius, .06f, radius}), {.05f, .035f, .045f});
         for (int i = 0; i < tongues; ++i) {
-            const float s = float(i), a = 2.4f * s, r = halfX * .88f * std::sqrt((s + .4f) / float(tongues));
-            const fuhgl::math::Vec3 foot = halfZ > 0.f ? fuhgl::math::Vec3{halfX * (2.f * (s + .5f) / float(tongues) - 1.f), .32f, halfZ * std::sin(2.6f * s)} : fuhgl::math::Vec3{r * std::cos(a), .05f, r * std::sin(a)};
+            const float s = float(i), a = 2.4f * s, r = radius * .88f * std::sqrt((s + .4f) / float(tongues));
+            const fuhgl::math::Vec3 foot = fuhgl::math::Vec3{r * std::cos(a), .05f, r * std::sin(a)};
             const float size = .72f + .28f * std::sin(4.1f * s);
             tongue(m, foot, .30f * size, high * size, float(k) / float(count), s);
         }

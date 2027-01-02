@@ -220,7 +220,7 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
             Model{"oil-ditch", {barriers::oilDitch()}, 0.f},
             Model{"oil-ditch-burnt", {barriers::oilDitch(true)}, 0.f},
             Model{"flames", trapmodels::bodyFlames(), 0.f},
-            Model{"oil-puddle-fire", trapmodels::burningGround(barrelPuddle * .8f, 0.f, 15, 1.35f), 0.f},
+            Model{"oil-puddle-fire", trapmodels::burningPuddle(barrelPuddle * .8f, 15, 1.35f), 0.f},
             Model{"fence-damaged", {barriers::fence(true)}, 0.f},
             Model{"palisade-damaged", {barriers::palisade(true)}, 0.f},
             Model{"stone-wall-damaged", {ruin.rest}, 0.f, ruin.surface, "stone"},
@@ -288,9 +288,6 @@ inline std::vector<fuhgame::runtime::Model> gameModels() {
     for (auto& model : others.get()) models.push_back(std::move(model));
     for (auto& model : oberland::models()) models.push_back(std::move(model));
     for (auto& model : legends.get()) models.push_back(std::move(model));
-    Model blaze{"oil-ditch-fire", trapmodels::burningGround(3.3f, .6f, 21, 1.9f), 0.f}; // der verkohlte Graben mit Flammen darin
-    for (auto& frame : blaze.frames) fuhgl::render::sculpt::append(frame, barriers::oilDitch(true));
-    models.push_back(std::move(blaze));
     for (auto& model : models) if (model.name == "flames") model.shine[0] = .12f, model.shine[1] = .02f, model.shine[2] = 0.f, model.besideEffect = true;
     for (auto& model : musikstadt::models()) models.push_back(std::move(model));
     for (auto& model : players.get()) models.push_back(std::move(model));

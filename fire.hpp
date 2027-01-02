@@ -128,9 +128,9 @@ inline fuhgame::project::NativeSystem fireSystem() {
                     if (std::string(trapKind(id)->id) == "barrel") watch(id, 1.f);
                 registry.each<runtime::Prop>([&](entity::Entity, runtime::Prop& prop) {
                     const bool burning = fires.burning.count(prop.at) > 0;
-                    if (fires.burnt.count(prop.at) && prop.model == oilDitch) prop.model = burning ? "oil-ditch-fire" : "oil-ditch-burnt";
+                    if (fires.burnt.count(prop.at) && prop.model == oilDitch) prop.model = "oil-ditch-burnt"; // die Flammen kommen aus effects/oil-fire.vfx.json
                     else if (burning && trapKind(prop.at)) prop.model = "oil-puddle-fire";
-                    if (burning) prop.frame = std::size_t(fires.time * 14.f) % 10;
+                    if (burning && trapKind(prop.at)) prop.frame = std::size_t(fires.time * 14.f) % 10;
                     else if (hasOil(walls, prop.at) || trapKind(prop.at)) prop.frame = 0;
                 });
                 *registry.get<Fires>(state) = std::move(fires);

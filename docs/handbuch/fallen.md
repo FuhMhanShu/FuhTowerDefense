@@ -37,7 +37,7 @@ Danach brennt eine Pfütze weiter, und wer die Explosion überlebt, steht in Fla
 
 ## Öl und Feuer
 
-![Zwei Ölgräben brennen vor dem Tor](../images/feuer.jpg)
+![Brennende Ölgräben](../images/feuer.jpg)
 
 Bau einen [Spießgraben](mauern.md#gräben) eine Stufe weiter aus, dann ist er ein **Ölgraben**. Nachts zündet ihn ein Klick an. Brennende Untote laufen
 weiter und stecken ihre Nachbarn an, deshalb lohnt sich Feuer am meisten im dichten Pulk vor dem Tor.
