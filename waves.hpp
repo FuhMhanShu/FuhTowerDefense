@@ -79,7 +79,7 @@ inline float toughness(const fuhgame::entity::Registry& registry, int day) {
     if (onTutorial(registry)) return 1.f;
     if (sturmNights) return 1.f + sturmGradeTough + toughPerLevel * float(currentGrowth(registry).level() - 1) + sturmTough * float(day - 1);
     return 1.f + toughPerPlace * float(std::min(heldPlaces(registry), toughPlaces)) + toughPerLevel * float(currentGrowth(registry).level() - 1) +
-           (currentLevel(registry).id == places.front().id ? toughFirst : toughPerNight) * float(day - 1);
+           toughNight(currentLevel(registry).id) * float(day - 1);
 }
 
 inline fuhgame::runtime::SpawnRequest spawnOf(const EnemyType& type, int number, float tough, const std::string& side = {}) { // `side`: Side::from

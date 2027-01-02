@@ -522,12 +522,17 @@ inline bool readBalance(const fuhglgraphics::io::Json& root, std::string& error)
     in.number(special, "gear.powers", "harvest", gearPowerValues.harvest, 0, 99);
     in.number(special, "gear.powers", "dwarfGold", gearPowerValues.dwarfGold, 0, 999);
 
-    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPerNight", "toughFirst", "toughPlaces", "arrival"});
+    const auto& journey = in.object(root, "", "journey", {"lives", "toughPerPlace", "toughPerLevel", "toughPerNight", "toughNights", "toughPlaces", "arrival"});
     in.number(journey, "journey", "lives", placeLives, 1, 999);
     in.number(journey, "journey", "toughPerPlace", toughPerPlace, 0, 5);
     in.number(journey, "journey", "toughPerLevel", toughPerLevel, 0, 2);
     in.number(journey, "journey", "toughPerNight", toughPerNight, 0, 2);
-    in.number(journey, "journey", "toughFirst", toughFirst, 0, 2);
+    toughNights.clear();
+    if (!journey.at("toughNights").isObject()) in.fail("journey.toughNights", "fehlt oder ist kein Objekt");
+    else for (const auto& [place, value] : journey.at("toughNights").obj) {
+        if (!value.isNumber() || value.number < 0.0 || value.number > 2.0) { in.fail("journey.toughNights." + place, "0 bis 2"); break; }
+        toughNights[place] = float(value.number);
+    }
     in.number(journey, "journey", "toughPlaces", toughPlaces, 0, 99);
     in.goods(journey, "journey", "arrival", arrivalGold, arrivalStock);
 

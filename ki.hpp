@@ -17,6 +17,7 @@
 #include <deque>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -104,6 +105,7 @@ struct Player {
     // Messwerte der laufenden Nacht und des Tages davor.
     int clicks = 0, bought = 0, refused = 0, falls = 0, powers = 0, lives = -1, defeated = 0;
     double idle = 0.0;
+    double dusk = 0.0, stuck = 0.0; ///< Beginn der Nacht, nächste Meldung, falls sie nicht endet
     bool lying = false, night = false, finished = false;
 };
 
@@ -123,6 +125,8 @@ inline bool start(const char* name, const char* seed) {
     else one.taste = {int(one.dice() % 2u)}; // er mag eine Art und bleibt dabei
     return true;
 }
+
+inline constexpr double longNight = 400.0; ///< keine Nacht dauert so lange, wenn alle Untoten ankommen können
 
 /// Woran er merkt, dass ein Kauf geklappt hat.
 inline std::string standing(const fuhgame::entity::Registry& registry) {
@@ -296,7 +300,7 @@ inline fuhgame::project::NativeSystem system() {
                 const bool lying = hero.placed && hero.health <= 0.f;
                 one.falls += lying && !one.lying;
                 one.lying = lying;
-                if (clock.phase != Phase::Day && !one.night) one.night = true;
+                if (clock.phase != Phase::Day && !one.night) one.night = true, one.dusk = one.time, one.stuck = one.time + longNight;
                 const bool held = heldHere(registry), over = held || waves.fallen;
                 if (over || (one.night && clock.phase == Phase::Day)) { // der Morgen nach einer Nacht
                     report("KI-Nacht", registry, one, "");
@@ -309,6 +313,19 @@ inline fuhgame::project::NativeSystem system() {
                     one.clicks = one.bought = one.refused = one.falls = one.powers = 0;
                     one.idle = 0.0, one.doneAt = -1.0, one.night = one.looted = one.learned = one.skilled = false;
                     one.later.clear();
+                }
+                if (one.night && one.time >= one.stuck) { // jemand steht fest: wer und wo
+                    one.stuck = one.time + 60.0;
+                    std::ostringstream where;
+                    registry.each<runtime::Lookout>([&](entity::Entity, const runtime::Lookout& lookout) {
+                        for (const auto& foe : lookout.seen) where << ' ' << foe.id << '@' << std::lround(foe.feet.x) << '/' << std::lround(foe.feet.z);
+                    });
+                    std::cout << "KI-Haenger " << currentLevel(registry).id << " Nacht " << clock.day << " seit " << int(one.time - one.dusk) << " s:" << where.str() << std::endl;
+                    if (one.time - one.dusk > 2.0 * longNight) {
+                        one.finished = true;
+                        report("KI-Ende", registry, one, ",\"ergebnis\":\"haengt\"");
+                        return;
+                    }
                 }
                 if (one.doneAt >= 0.0 && clock.phase == Phase::Day) one.idle += step.seconds;
                 if (one.time < one.next) return;

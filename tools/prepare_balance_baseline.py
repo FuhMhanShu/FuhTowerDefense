@@ -23,6 +23,15 @@ def compatible_baseline(original):
     # Vor dem 01.01.2027: keine zweite Angriffsseite, alles sofort fertig gebaut.
     baseline.setdefault("sides", {})
     baseline.setdefault("build", {"crews": 2, "help": 1, "tower": [0], "wall": [0], "ditch": [0], "trap": 0, "repair": 0})
+    build = baseline["build"]
+    # Vor dem 02.01.2027: eine Bauzeit für alle Türme, keine Bausätze, in jedem Ort gleich zähe Nächte.
+    if "tower" in build:
+        seconds = build.pop("tower")
+        build.update({kind: list(seconds) for kind in ("archer", "catapult", "frost", "magic")})
+    build.setdefault("kitsPerLair", 0)
+    build.setdefault("kitChest", 1)
+    if "journey" in baseline:
+        baseline["journey"].setdefault("toughNights", {})
     return baseline
 
 

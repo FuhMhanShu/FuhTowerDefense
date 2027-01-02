@@ -22,12 +22,13 @@ Ein automatischer Spieler spielt jeden Ort mit denselben Knöpfen und Preisen wi
 | Spielweise | Ort | Ergebnis |
 | --- | --- | --- |
 | Nur eine Turmart, keine Mauern, Wilma kämpft nicht | Adorf | verloren in Nacht 4 |
-| Türme gemischt, Mauerreihe vor der Basis, Skills, Wilma kämpft | Adorf | 31 |
+| Türme gemischt, Mauerreihe vor der Basis, Skills, Wilma kämpft | Adorf | 26 |
 | dieselbe | Osterburg, Markneukirchen | 40 |
 | dieselbe | Elsterberg | 25 |
 | dieselbe | Greiz | 23 |
 | dieselbe | Syrau | 15 |
 | dieselbe | Plauen | 12 |
+| dieselbe | Schöneck | 6 |
 | dazu sechs Fallen, schneller und überlegter gespielt | Plauen | 20 |
 
 Wilma plündert dabei nur Kisten, lernt keine Aspekte und findet keine Baupläne. Da ist also Luft nach oben.

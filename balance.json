@@ -627,7 +627,7 @@
     "toughPerPlace": 0.2,
     "toughPerLevel": 0.03,
     "toughPerNight": 0.7,
-    "toughFirst": 0.42,
+    "toughNights": {"adorf": 0.42, "schoeneck": 0.38, "erlbach": 0.42, "voigtsberg": 0.48, "mylau": 0.55},
     "toughPlaces": 2,
     "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }

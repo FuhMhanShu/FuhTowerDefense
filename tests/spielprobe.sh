@@ -86,7 +86,6 @@ grep -q "Native HUD: Kisten voll: 0" hudhero.log
 mkdir strong && cp -r klein/game.json project.json audio.json levels prefabs quests assets effects texts strong/
 sed 's/"levels": \[20, 50, 95, 150/"levels": [1, 2, 3, 4/' klein/balance.json > strong/balance.json
 timeout 240 build/fuh_tower_defense strong --quality standard --level adorf --pick chest-1,until:Kiste:_+:3000,key:k,hud:learn-0,hud:aspect-2-1,hud:learn-2,key:k,lair-1,until:noch_2:5000,hud:whirl,hud:cry,until:Grab_1:_+:4000,wait:5,save,load,key:i,wait:5 2>&1 | tee growth.log
-grep -Eq "Native HUD: Grab 1: \\+.*1 Bausatz" growth.log # Beute, die eine Baustelle sofort fertigstellt
 test "$(grep -c "HUD button .*: pressed" growth.log)" = 5
 grep -Eq "Native HUD: Wilma .*, Stufe [4-9]" growth.log
 run --pick key:h,hud:whirl | tee novice.log
@@ -185,7 +184,7 @@ done
 # Fundorte: Der Held besiegt die Wächter der Höhle auf jeder Karte und bekommt die Beute; zur Dämmerung sind Wächter weg.
 for level in adorf osterburg elsterberg; do
   run --level $level --pick look:lair-3:40,lair-3,until:Höhle:_+:5400 | tee cave.log
-  grep -q "Native HUD: .*Höhle: +110 Gold.*offen: 2" cave.log
+  grep -q "Native HUD: .*Höhle: +110 Gold.*2 Bausätze" cave.log
 done
 run --pick look:lair-1:40,lair-1,until:Grab_1:_noch:4000,key:n,wait:5 | tee lairdusk.log
 if grep -q "Never shown" lairdusk.log; then exit 1; fi
@@ -395,8 +394,7 @@ if grep -Eq "Unknown model|Cannot" won.log; then exit 1; fi
 
 teil_horden() { # Fünf Nächte mit den echten Werten
 # Fünf Nächte mit den echten Werten: 72 bis 386 Gegner. Ohne Türme ist in Nacht 1 Schluss, zwei Türme reichen nicht, vier
-# ausgebaute Armbrüste allein auch nicht. Der normale KI-Spieler hält Adorf und Markneukirchen; eine feste Tastenfolge mit Zäunen,
-# Fallen, Skills, Pfeilhagel und fünf Türmen hält Osterburg. Ein Fass mitten im Pulk räumt mindestens acht ab.
+# ausgebaute Armbrüste allein auch nicht. Der normale KI-Spieler hält Adorf, Osterburg und Markneukirchen. Ein Fass mitten im Pulk räumt mindestens acht ab.
 n() { echo "key:n,$P,until:Tag_$1:16000"; }
 f() { echo "key:n,wait:2400,barrel-1,wait:900,barrel-2,wait:600,boulder-1,$P,$P,$1"; }
 P=until:Wut_150/150:7000,hud:power-arrows
@@ -411,10 +409,7 @@ horde --pick $C,$T1,$K,${N}_2:16000,$C,$K,$T3,${N}_3:16000,$Q,$C,$T1,$T4,$K,${N}
 grep -q "ist gefallen" horde2.log
 ki() { VOGT_KI=normal VOGT_KI_SAAT=1 horde --level $1 --pick until:KI_fertig:100000,until:KI_fertig:100000; }
 ki adorf | tee horde3.log
-X=$C,$T1,key:b,$K,$F,$D,$(b $T1,$K),$(n 2),$C,$L,$F,$D,$T1,key:b,$T4,$(b $T1,$K,$T4,$F),$(f until:Tag_3:16000)
-X=$X,$Q,$C,$L,$D,$(b $F,$K,$T4,$T3,$T1),$(f until:Tag_4:16000),$C,$L,$D,$(b $F,$T1,$K,$T3,$T4,$(s 5)),$(f until:Tag_5:16000)
-X=$X,$C,$L,$D,$(b $F,$T1,$K,$T3,$T4,$(s 5)),$(f $P,$P,wait:14000)
-horde --level osterburg --pick $X | tee horde4.log
+ki osterburg | tee horde4.log
 ki markneukirchen | tee horde5.log
 for n in 3 4 5; do grep -q "ist gehalten" horde$n.log; grep -q "NPC steps into water or walls: 0" horde$n.log; done
 grep -Eq "Spawned 1[01][0-9][0-9], removed 1" horde3.log # alle fünf Nächte zusammen

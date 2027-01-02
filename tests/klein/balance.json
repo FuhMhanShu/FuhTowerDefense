@@ -327,7 +327,7 @@
     "toughPerPlace": 0,
     "toughPerLevel": 0,
     "toughPerNight": 0,
-    "toughFirst": 0,
+    "toughNights": {},
     "toughPlaces": 3,
     "arrival": {"gold": 200, "wood": 10, "stone": 0, "iron": 0}
   }

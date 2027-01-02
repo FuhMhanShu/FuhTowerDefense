@@ -33,27 +33,38 @@ Wilma und Superkräfte. `VOGT_KI_SAAT` ändert den Zufall des Spielers; ganz gle
 
 ## Ergebnisse
 
-Stand 01.01.2027, abends: Bauzeit je Turmart, zweite Seite in allen Orten, 70 % zähere Untote je Nacht (Adorf 42 %). Je eine Partie, Leben nach jeder Nacht
+Stand 02.01.2027: Bauzeit je Turmart, zweite Seite in allen Orten, Untote je Nacht 70 % zäher, in fünf Orten weniger (`toughNights`). Je eine Partie, Leben nach jeder Nacht
 (Start: 40):
 
 | Ort | Anfänger | Normal | Profi |
 | --- | --- | --- | --- |
-| Adorf | 40 26 10 **0** | 40 31 31 31 31 | 40 36 31 31 31 |
+| Adorf | 40 26 10 **0** | 40 26 26 26 26 | 40 36 31 31 31 |
 | Osterburg | nicht gemessen | 40 40 40 40 40 | nicht gemessen |
 | Elsterberg | nicht gemessen | 40 40 40 40 25 | nicht gemessen |
 | Syrau | nicht gemessen | 40 37 30 30 15 | nicht gemessen |
 | Markneukirchen | nicht gemessen | 40 40 40 40 40 | nicht gemessen |
 | Greiz | nicht gemessen | 40 38 38 38 23 | nicht gemessen |
 | Landwüst (drei Nächte) | nicht gemessen | 39 32 32 | nicht gemessen |
+| Mylau | nicht gemessen | 40 38 38 38 38 | nicht gemessen |
+| Pöhl | nicht gemessen | 40 30 30 30 15 | nicht gemessen |
+| Schöneck | nicht gemessen | 35 18 18 18 6 | nicht gemessen |
+| Schneckenstein | nicht gemessen | 40 30 30 30 24 | nicht gemessen |
+| Erlbach | nicht gemessen | 40 24 24 24 10 | nicht gemessen |
+| Voigtsberg | nicht gemessen | 40 25 25 25 25 | nicht gemessen |
+| Bad Elster, Aschberg (drei Nächte) | nicht gemessen | 40 40 40 | nicht gemessen |
 | Plauen | nicht gemessen | 37 27 27 27 12 | 37 37 35 35 20 |
 
 **Was daraus folgt:**
 
-- **Der normale Spieler verliert jetzt Leben,** hält aber jeden gemessenen Ort. Osterburg und Markneukirchen sind für ihn noch zu leicht.
+- **Der normale Spieler verliert jetzt Leben,** hält aber jeden Ort. Osterburg, Markneukirchen, Bad Elster und Aschberg sind für ihn noch zu leicht.
+- **Überall 70 % war zu viel:** Schöneck, Erlbach und Voigtsberg fielen dann, Mylau einmal. Eine zweite Partie in Adorf endete mit 31 statt 26, so groß ist der Zufall.
 - **Wer fast nichts tut, verliert Adorf** in der vierten Nacht.
 - **Zwei Mauerreihen waren schlechter als eine:** Mit denselben Türmen verlor der Profi Adorf, sobald er auch die vordere Reihe baute. Vermutlich reicht das
   Material dann für keine Reihe richtig, und die Horde bricht gesammelt durch. Er baut deshalb nur noch die hintere.
 - **Frisch begonnen:** Auf der Reise kommen bis zu 40 % für gehaltene Orte dazu, aber auch Ausrüstung, Stufen und Baupläne. Das ist nicht gemessen.
+
+**Hängt eine Nacht,** meldet er nach 400 Sekunden mit `KI-Haenger`, welche Untoten wo stehen, und gibt nach 800 mit `haengt` auf. So fiel auf, dass zwei große
+Untote endlos um einen Wegpunkt kreisten (behoben in der FuhGameEngine).
 
 ## Was er nicht kann
 
